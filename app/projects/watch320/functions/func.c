@@ -831,6 +831,11 @@ void evt_message(size_msg_t msg)
             break;
 #endif
 
+#if (SENSOR_HR_SEL == SENSOR_HR_VC30FX)
+        case EVT_VC30FX_ISR:
+            vc30fx_usr_device_handler(0, 1);
+            break;
+#endif
         case EVT_HALT:
             func_cb.sta = FUNC_BT_UPDATE;		//出现异常后要处理事情
             break;
@@ -898,7 +903,7 @@ void func_message(size_msg_t msg)
             break;
 
         case KL_BACK:   //堆栈后台
-            if (func_cb.sta == FUNC_CLOCK || func_cb.flag_sort) {
+            if (func_cb.sta == FUNC_CLOCK) {//|| func_cb.flag_sort
                 f_clock_t *f_clk = (f_clock_t *)func_cb.f_cb;
                 if (f_clk->sub_frm) {
                     compo_form_destroy(f_clk->sub_frm);     //下拉界面存在双窗体

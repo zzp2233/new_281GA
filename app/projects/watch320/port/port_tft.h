@@ -14,13 +14,13 @@
 #define TFT_SPI_CS_DIS()        GPIOASET = BIT(5);
 
 #if (CHIP_PACKAGE_SELECT == CHIP_5691G)
-#define PORT_TFT_BL             GPIO_PF1
-#define LCD_BL_EN()             {GPIOFDIR &= ~BIT(1); GPIOFDE  |= BIT(1); GPIOFSET  = BIT(1);}
-#define LCD_BL_DIS()            {GPIOFDIR |= BIT(1); GPIOFDE  &= ~BIT(1);}
+#define PORT_TFT_BL             GPIO_PE3
+#define LCD_BL_EN()             {GPIOEDIR &= ~BIT(3); GPIOEDE  |= BIT(3); GPIOESET  = BIT(3);}
+#define LCD_BL_DIS()            {GPIOEDIR |= BIT(3); GPIOEDE  &= ~BIT(3);}
 #elif (CHIP_PACKAGE_SELECT == CHIP_5691C_F)
-#define PORT_TFT_BL             GPIO_PE1
-#define LCD_BL_EN()             {GPIOEDIR &= ~BIT(1); GPIOEDE  |= BIT(1); GPIOESET  = BIT(1);}
-#define LCD_BL_DIS()            {GPIOEDIR |= BIT(1); GPIOEDE  &= ~BIT(1);}
+#define PORT_TFT_BL             GPIO_PE6
+#define LCD_BL_EN()             {GPIOEDIR &= ~BIT(6); GPIOEDE  |= BIT(6); GPIOESET  = BIT(6);}
+#define LCD_BL_DIS()            {GPIOEDIR |= BIT(6); GPIOEDE  &= ~BIT(6);}
 #elif (CHIP_PACKAGE_SELECT == CHIP_5690G || CHIP_PACKAGE_SELECT == CHIP_5690F)
 #define PORT_TFT_BL             GPIO_PF6
 #define LCD_BL_EN()             {GPIOFDIR &= ~BIT(6); GPIOFDE  |= BIT(6); GPIOFSET  = BIT(6);}
