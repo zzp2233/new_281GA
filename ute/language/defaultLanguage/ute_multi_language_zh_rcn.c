@@ -3,7 +3,7 @@
 *@brief utf8 words list c file
 *@details language: 中文(简体）
 *@author
-*@date   2024-11-29 10:40:08
+*@date   2024-11-29 10:52:28
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -280,6 +280,7 @@ const char * const i18n_zh_rcn[] =
     [STR_PM] = "\xe4\xb8\x8b\xe5\x8d\x88\x00", // [267] 下午
     [STR_PLEASE_ENTER_SOS] = "\xe8\xaf\xb7\xe8\xbe\x93\xe5\x85\xa5\x53\x4f\x53\xe7\x94\xb5\xe8\xaf\x9d\xe5\x8f\xb7\xe7\xa0\x81\x00", // [268] 请输入SOS电话号码
     [STR_NO_CALL_RECORD] = "\xe6\x97\xa0\xe9\x80\x9a\xe8\xaf\x9d\xe8\xae\xb0\xe5\xbd\x95\x00", // [269] 无通话记录
+    [STR_BLOOD_OXYGEN_UINT] = "\xe8\xa1\x80\xe6\xb0\xa7\xe9\xa5\xb1\xe5\x92\x8c\xe5\xba\xa6\x00", // [270] 血氧饱和度
     [STR_HIGHEST] = "\xe6\x9c\x80\xe9\xab\x98\x00", // [270] 最高
     [STR_LOWSET] = "\xe6\x9c\x80\xe4\xbd\x8e\x00", // [271] 最低
     [STR_SLIDE_REST] = "\xe6\xbb\x91\xe5\x8a\xa8\xe9\x87\x8d\xe5\x90\xaf\x00", // [272] 滑动重启
