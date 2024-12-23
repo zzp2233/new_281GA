@@ -107,15 +107,8 @@ void func_set_sub_language_list_icon_click(void)
     {
         return;
     }
-    if(sys_cb.power_on_state==false)
-    {
-        func_switch_to(FUNC_SCAN, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
-//        func_cb.sta = FUNC_SCAN;
-    }
     compo_listbox_update(listbox);
     uteModuleSystemtimeSetLanguage(tbl_language_list[icon_idx].vidx);
-
-
 }
 
 //语言设置功能事件处理
@@ -152,10 +145,7 @@ static void func_set_sub_language_list_message(size_msg_t msg)
             break;
 
         default:
-            if(sys_cb.power_on_state == true)
-            {
-                func_message(msg);
-            }
+            func_message(msg);
             break;
     }
 
