@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-04-22 17:40:07
+*@date   2025-05-23 17:52:04
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -34,7 +34,7 @@ enum
     STR_SPORT_CRICKET, // 板球
     STR_SPORT_RUGBY, // 橄榄球
     STR_SPORT_HOCKEY, // 曲棍球
-    STR_SPORT_DANCE, // 舞蹈
+    STR_SPORT_DANCE, // 跳舞
     STR_SPORT_SPINNING, // 动感单车
     STR_SPORT_YOGA, // 瑜伽
     STR_SPORT_SIT_UP, // 仰卧起坐
@@ -83,11 +83,6 @@ enum
     STR_MEDIA_VOL, // 媒体音量
     STR_CALL_VOL, // 通话音量
     STR_SETTING_LANGUAGE, // 语言选择
-    STR_LANGUAGE_CN, // 简体中文
-    STR_LANGUAGE_ENG, // English
-    STR_LANGUAGE_FN, // Français
-    STR_LANGUAGE_RU, // Русский
-    STR_LANGUAGE_JP, // 日語
     STR_BEATHER_DURATION, // 呼吸时长
     STR_CUSTOM_TIME, // 时间
     STR_SETTING_CALENDAR, // 日历
@@ -211,9 +206,6 @@ enum
     STR_CALENDAR_SEVEN, // 日
     STR_MORE, // 更多
     STR_COMMON_APP, // 常用应用
-    STR_ITALY, // Italiano
-    STR_GERMAN, // Deutsch
-    STR_ARABIC, // العربية
     STR_APP_DOWNLOAD, // 扫码下载APP或扫码配对
     STR_BLOOD_OXYGEN, // 血氧
     STR_ALTITUDE, // 海拔
@@ -227,7 +219,6 @@ enum
     STR_MIN_JOINT, // ##分钟
     STR_SECOND_JOINT, // ##秒
     STR_ADD_CLOCK, // 添加闹钟
-    STR_TRADITIONAL_CHINESE, // 繁体中文
     STR_TO_DAY, // 今天
     STR_END, // 结束
     STR_NO_GET_WEATHER, // 未获取到天气，请连接APP后重试。
@@ -241,16 +232,12 @@ enum
     STR_NO_CONTACTS, // 没有联系人
     STR_BREATHE_FINISH, // 训练完成
     STR_BREATHE_TIME, // 训练时长
-    STR_LOW_BATTERY, // 电量过低
+    STR_LOW_BATTERY, // 低电量
     STR_TIMER_FINIFH, // 计时结束
     STR_INS, // 同步中...
     STR_SYNC_SUC, // 同步成功
     STR_SYNC_FAIL, // 同步失败
     STR_MUTE, // 静音
-    STR_TURKEY, // Türkçe
-    STR_PORTUGUESE, // Português
-    STR_SPANISH, // Español
-    STR_THAI, // ภาษาไทย
     STR_WOMEN_HEALTH, // 女性健康
     STR_PLEASE_APP_DATA, // 请前往APP同步数据
     STR_MENSTRUAL_CYCLE, // 月经期
@@ -266,7 +253,7 @@ enum
     STR_SOS, // SOS
     STR_RESTING_HEART, // 静息心率
     STR_WEEK7_HEART, // 最近7天平均静息心率
-    STR_HEART_ABOUT, // 静息心率是指在清醒、不活跃的安静状态下，每分钟的心跳次数，是衡量心脏健康的重要指标之一可选择在清晨清醒后安静状态下测量，理想的静息心率是50~80次/分钟
+    STR_HEART_ABOUT, // 静息心率是指在清醒、不活动的安静状态下，每分钟的心跳次数，是衡量心脏健康的重要指标之一。可选择在清晨清醒后安静状态下测量，理想的静息心率是50~80次/分钟。
     STR_OXYGEN_ABOUT_1, // 血氧饱和度(SpO2)是血液中氧合血红蛋(HbO2)的百分比，即血液中氧气的浓度，是维持人体正常机能的重要生理参数。
     STR_OXYGEN_ABOUT_2, // 测量须知:1.本设备支持测量范围为70%-100%2.请确保手表佩戴在距离腕骨一指处，不要太靠下，并系紧表带。3.测量过程中请尽可能保持静止，保持表盘朝上。4.佩戴方式错误、测量过程中的晃动、双臂垂在两侧、手臂毛发、纹身或处于寒冷环境等因素影响测量精准度可能会下降。5.测量结果仅供参考，不做为医疗诊断依据。
     STR_DO_DELAY_CLOCK, // 是否删除闹钟？
@@ -285,9 +272,45 @@ enum
     STR_CALL_CLOSED_IS_OPEN, // 呼叫开关已禁用，您想打开它吗？
     STR_WATCHFACE_AND_THEME, // 表盘&主题
     STR_DIAL_SOS, // 拨打SOS？
+    STR_LOW_BATTERY_MODE, // 电量剩余##%，是否开启省电模式？
+    STR_SILENT_MODE_PROMAT, // 在静音模式下，来电无铃声提醒（闹钟除外）。
+    STR_BREATHE_EXPLAIN, // 请保持静止，将注意力集中在呼吸上。
+    STR_MOOD_EXPLAIN1, // 压力在心理学上指精神上束缚和紧张的感受，适当压力有助于提高工作和学习的效率，压力过大则会影响到身心健康。压力指标是通过心率变异性(HRV)的数值变化进行计算，用来评定身体状态改变的指标。
+    STR_POSITIVE, // 积极
+    STR_CALM, // 平和
+    STR_NEGATIVE, // 消极
+    STR_MOOD_EXPLAIN2, // 测量通知 1. 设备支持的测量范围:正静和负。
+    STR_PRESSURE_EXPLAIN1, // 压力在心理学上指精神上束缚和紧张的感受，适当压力有助于提高工作和学习的效率，压力过大则会影响到身心健康。压力指标是通过心率变异性(HRV)的数值变化进行计算，用来评定身体状态改变的指标。
+    STR_PRESSURE_EXPLAIN2, // 1.本设备支持测量范围为1-1002.请确保手环佩戴在距离腕骨一指处，不要太靠下，并系紧表带。3.测量过程中请尽可能保持静止，保持表盘朝上。4.处于运动状态和佩戴部位频繁活动时，会影响测量的准确性。5.测量结果仅供参考，不作为医疗诊断依据。
+    STR_RELAXED, // 轻松
+    STR_NORMAL, // 正常
+    STR_MEDIUM, // 中等
+    STR_HIGH, // 偏高
+    STR_VBRATION, // 振动强度
+    STR_SOUND_AND_VIBRATION, // 声音和震动
+    STR_HIGH_1, // 高
+    STR_MIDDLE, // 中
+    STR_LOW, // 低
+    STR_TESTING, // 测量中...
+    STR_STATE_TEST, // 开始测量
+    STR_BLE_SUCCESSFUL, // 蓝牙连接成功
+    STR_BLE_OFF, // 手机蓝牙已断开
+    STR_LANGUAGE_CN, // 简体中文
+    STR_LANGUAGE_ENG, // English
+    STR_LANGUAGE_FN, // Français
+    STR_LANGUAGE_RU, // Русский
+    STR_LANGUAGE_JP, // 日語
+    STR_ITALY, // Italiano
+    STR_GERMAN, // Deutsch
+    STR_ARABIC, // العربية
+    STR_TRADITIONAL_CHINESE, // 繁体中文
+    STR_THAI, // ภาษาไทย
+    STR_SPANISH, // Español
+    STR_TURKEY, // Türkçe
+    STR_PORTUGUESE, // Português
     STR_INDONESUAN, // Indonesia
-    STR_MALAYSIA, // Melayu
     STR_VIETNAMESE, // Tiếng Việt
+    STR_MALAYSIA, // Melayu
 };
 
 extern const char * const *i18n;
