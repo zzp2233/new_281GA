@@ -10,7 +10,7 @@
 #define _UTE_PROJECT_CONFIG_AB281DB_H_
 
 #define DEFAULT_BLE_DEV_NAME "huafit S10"
-#define UTE_SW_VERSION "AB281DBV000080"
+#define UTE_SW_VERSION "AB281DBV000098"
 
 /*! 指定资源路径,如果不定义则使用对应项目号的路径,wang.luo 2025-01-07 */
 #define UTE_UI_CONFIG_PATCH "AB281DB"
@@ -143,16 +143,16 @@
 
 /* 电池曲线 zn.zeng 2022-01-03*/
 #define UTE_DRV_BATTERY_000      3450  //3564
-#define UTE_DRV_BATTERY_010      3678  //3698
-#define UTE_DRV_BATTERY_020      3725  //3744
-#define UTE_DRV_BATTERY_030      3755  //3765
-#define UTE_DRV_BATTERY_040      3773  //3780
-#define UTE_DRV_BATTERY_050      3797  //3807
-#define UTE_DRV_BATTERY_060      3836  //3856
-#define UTE_DRV_BATTERY_070      3902  //3908
-#define UTE_DRV_BATTERY_080      3963  //3964
-#define UTE_DRV_BATTERY_090      4050  //4045
-#define UTE_DRV_BATTERY_100      4126  //4128
+#define UTE_DRV_BATTERY_010      3682  //3698
+#define UTE_DRV_BATTERY_020      3730  //3744
+#define UTE_DRV_BATTERY_030      3759  //3765
+#define UTE_DRV_BATTERY_040      3778  //3780
+#define UTE_DRV_BATTERY_050      3805  //3807
+#define UTE_DRV_BATTERY_060      3848  //3856
+#define UTE_DRV_BATTERY_070      3920  //3908
+#define UTE_DRV_BATTERY_080      3976  //3964
+#define UTE_DRV_BATTERY_090      4073  //4045
+#define UTE_DRV_BATTERY_100      4160  //4128
 
 // #define UTE_DRV_TP_X_AXIS_EXCHANGE 1 // 交换X轴左右坐标
 // #define UTE_DRV_TP_Y_AXIS_EXCHANGE 1 // 交换Y轴上下坐标
@@ -177,12 +177,13 @@
 /*! 默认表盘索引 zn.zeng, 2021-10-25  */
 #define DEFAULT_WATCH_INDEX 2
 /*! 最大表盘数量，不包括在线表盘 zn.zeng, 2021-10-23  */
-#define UTE_MODULE_SCREENS_WATCH_CNT_MAX 5
+#define UTE_MODULE_SCREENS_WATCH_CNT_MAX 6
 /*! 表盘排序地址数组,wang.luo 2024-11-26 */
-#define UTE_MODULE_WATCHS_SORT_ADDRESS_ARRAYS { UI_BUF_DIALPLATE_D19131001_BIN,\
-                                                UI_BUF_DIALPLATE_D19129001_BIN,\
+#define UTE_MODULE_WATCHS_SORT_ADDRESS_ARRAYS { UI_BUF_DIALPLATE_D19130001_BIN,\
+                                                UI_BUF_DIALPLATE_D19131001_BIN,\
                                                 UI_BUF_DIALPLATE_D19135001_BIN,\
-                                                UI_BUF_DIALPLATE_D19130001_BIN,\
+                                                UI_BUF_DIALPLATE_D19129001_BIN,\
+                                                UI_BUF_DIALPLATE_D18497001_BIN,\
                                                 UI_BUF_DIALPLATE_D18650001_BIN,\
                                               }
 
@@ -242,7 +243,7 @@
 #endif
 
 #define UTE_MODULE_POWERON_LANGUAGE_SELECT_SUPPORT 1
-
+#define UTE_MODULE_SCREENS_NEW_DWON_MENU_SUPPORT      1 //新下拉菜单
 #define UTE_MODULE_SCREENS_POWERON_SUPPORT            1 //开机logo界面
 #define UTE_MODULE_SCREENS_UP_MENU_SUPPORT            0 //上拉菜单
 #define UTE_MODULE_SCREENS_DWON_MENU_SUPPORT          1 //下拉菜单
