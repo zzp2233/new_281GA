@@ -1117,7 +1117,7 @@ static void func_style_enter(void)
 #elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
     compo_listbox_move_init_modify(listbox, 100, compo_listbox_gety_byidx(listbox, SET_LIST_CNT - 2));
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
-    compo_listbox_move_init_modify(listbox, 100, compo_listbox_gety_byidx(listbox, SET_LIST_CNT - 2));
+    compo_listbox_move_init_modify(listbox, 170, compo_listbox_gety_byidx(listbox, SET_LIST_CNT - 2));
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
     compo_listbox_move_init_modify(listbox, 80+40, compo_listbox_gety_byidx(listbox, SET_LIST_CNT - 2)+40);
 #elif GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT

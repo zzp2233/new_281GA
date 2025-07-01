@@ -1151,6 +1151,7 @@ enum
     COMPO_ID_BTN_5MIN   = 5,
     COMPO_ID_BTN_10MIN  = 10,
     COMPO_ID_BTN_30MIN  = 30,
+    COMPO_ID_BTN_60MIN  = 60,
     COMPO_ID_BTN_CUSTOM,
 
     ///PAGE_CUSTOM
@@ -1221,6 +1222,8 @@ static const timer_txt_item_t tbl_timer_txt_item[] =
     {"5",       COMPO_ID_BTN_5MIN,  GUI_SCREEN_CENTER_X+GUI_SCREEN_CENTER_X/2,   GUI_SCREEN_HEIGHT/2.74*2+CONTROL_LENGTH,       UI_BUF_I341001_27_MORE_TIMER_BG1_BIN},
     {"10",      COMPO_ID_BTN_10MIN, GUI_SCREEN_CENTER_X-GUI_SCREEN_CENTER_X/2,   GUI_SCREEN_HEIGHT/2.74*3+CONTROL_LENGTH*2,       UI_BUF_I341001_27_MORE_TIMER_BG1_BIN},
     {"30",      COMPO_ID_BTN_30MIN, GUI_SCREEN_CENTER_X+GUI_SCREEN_CENTER_X/2,   GUI_SCREEN_HEIGHT/2.74*3+CONTROL_LENGTH*2,       UI_BUF_I341001_27_MORE_TIMER_BG1_BIN},
+    {"60",      COMPO_ID_BTN_60MIN, GUI_SCREEN_CENTER_X-GUI_SCREEN_CENTER_X/2,   GUI_SCREEN_HEIGHT/2.74*3+CONTROL_LENGTH*3,       UI_BUF_I341001_27_MORE_TIMER_BG1_BIN},
+    {i18n[STR_CUSTOM],      COMPO_ID_BTN_CUSTOM, GUI_SCREEN_CENTER_X+GUI_SCREEN_CENTER_X/2,  GUI_SCREEN_HEIGHT/2.74*3+CONTROL_LENGTH*3,       UI_BUF_I341001_27_MORE_TIMER_BG1_BIN},
 };
 
 //item列表，创建时遍历一下
@@ -1526,6 +1529,7 @@ static void func_timer_button_click(void)
                 case COMPO_ID_BTN_5MIN:
                 case COMPO_ID_BTN_10MIN:
                 case COMPO_ID_BTN_30MIN:
+                case COMPO_ID_BTN_60MIN:
                     sys_cb.timer_custom_sec = sys_cb.timer_left_sec = sys_cb.timer_total_sec = id * 60;
                     sys_cb.timer_sta = TIMER_STA_RESET;
                     page_next = TIMER_PAGE_COUNTDOWN;

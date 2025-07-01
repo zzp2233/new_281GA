@@ -2381,8 +2381,8 @@ static const ui_handle_t ui_handle =
                 .y      = 104-57+32/2 - 106/2,
                 .w      = 62,
                 .h      = 32,
-                .res_on = UI_BUF_I341001_20_ALARM_CLOCK_OPEN_BIN,
-                .res_off= UI_BUF_I341001_20_ALARM_CLOCK_GRAY_BUTTON_BIN,
+                .res_on = UI_BUF_I341001_28_SET_SWITCH_OPEN_BUTTON_BIN,
+                .res_off= UI_BUF_I341001_28_SET_SWITCH_CLOSE_BUTTON_BIN,
             },
         },
 
@@ -2428,8 +2428,8 @@ static const ui_handle_t ui_handle =
                 .y      = 210-163+32/2 - 106/2,
                 .w      = 62,
                 .h      = 32,
-                .res_on = UI_BUF_I341001_20_ALARM_CLOCK_OPEN_BIN,
-                .res_off= UI_BUF_I341001_20_ALARM_CLOCK_GRAY_BUTTON_BIN,
+                .res_on = UI_BUF_I341001_28_SET_SWITCH_OPEN_BUTTON_BIN,
+                .res_off= UI_BUF_I341001_28_SET_SWITCH_CLOSE_BUTTON_BIN,
             },
         },
 

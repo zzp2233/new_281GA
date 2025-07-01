@@ -177,8 +177,8 @@ enum
 
 static const u32 tbl_wrist_switch_res[] =
 {
-    UI_BUF_I341001_20_ALARM_CLOCK_OPEN_BIN,         //ON
-    UI_BUF_I341001_20_ALARM_CLOCK_GRAY_BUTTON_BIN,  //OFF
+    UI_BUF_I341001_28_SET_SWITCH_OPEN_BUTTON_BIN,   //ON
+    UI_BUF_I341001_28_SET_SWITCH_CLOSE_BUTTON_BIN,  //OFF
 };
 
 static void switch_set_sub_wrist(void)

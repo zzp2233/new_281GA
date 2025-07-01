@@ -86,13 +86,13 @@ compo_form_t *func_system_sub_system_form_create(void)
     compo_form_set_title(frm, i18n[STR_SYSTEM_SET]);
 
     //新建菜单列表
-    compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_TITLE);
+    compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_TITLE_NORMAL);
     compo_listbox_set(listbox, tbl_system_list, SYSTEM_LIST_CNT);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
 
     for(int i=0; i<SYSTEM_LIST_CNT; i++)
     {
-        compo_picturebox_t *pic = compo_picturebox_create_for_page(frm,listbox->page,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
+        compo_picturebox_t *pic = compo_picturebox_create_for_page(frm, listbox->page, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
         compo_picturebox_set_pos(pic, 330, 112/2 + i*116);
     }
     //compo_listbox_set_sta_icon(listbox,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
@@ -347,7 +347,9 @@ static void func_system_sub_system_switch_to_clock(void)
 static void func_system_sub_system_process(void)
 {
     f_set_list_t *f_set = (f_set_list_t *)func_cb.f_cb;
+#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     compo_listbox_move(f_set->listbox);
+#endif
     func_process();
 }
 
@@ -364,8 +366,10 @@ static void func_system_sub_system_enter(void)
     {
         halt(HALT_GUI_COMPO_LISTBOX_TYPE);
     }
+#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
-#if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#endif
+#if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
     compo_listbox_move_init_modify(listbox, 100, compo_listbox_gety_byidx(listbox, SYSTEM_LIST_CNT - 2));
 #elif GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT
     compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, SYSTEM_LIST_CNT - 2));
@@ -412,7 +416,9 @@ void func_system_sub_exit(void)
 //    printf("func_set_sub_exit\r\n");
     f_set_list_t *f_set = (f_set_list_t *)func_cb.f_cb;
     compo_listbox_t *listbox = f_set->listbox;
-    func_free(listbox->mcb);                                            //释放移动控制块
+#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+    func_free(listbox->mcb);                                         //释放移动控制块
+#endif
     func_cb.last = FUNC_SYSTEM;
 }
 
