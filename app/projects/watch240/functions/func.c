@@ -43,6 +43,7 @@ extern void func_alarm_clock(void);
 extern void func_alarm_clock_sub_set(void);
 extern void func_alarm_clock_sub_repeat(void);
 extern void func_alarm_clock_sub_edit(void);
+extern void func_alarm_clock_sub_label(void);
 extern void func_alarm_clock_sub_pop(void);
 extern void func_disturd_sub_set(void);
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
@@ -299,6 +300,7 @@ compo_form_t *func_alarm_clock_form_create(void);
 compo_form_t *func_alarm_clock_sub_set_form_create(void);
 compo_form_t *func_alarm_clock_sub_repeat_form_create(void);
 compo_form_t *func_alarm_clock_sub_edit_form_create(void);
+compo_form_t *func_alarm_clock_sub_label_form_create(void);
 compo_form_t *func_alarm_clock_sub_pop_form_create(void);
 compo_form_t *func_blood_oxygen_form_create(void);
 compo_form_t *func_breathe_form_create(void);
@@ -443,6 +445,7 @@ const func_t tbl_func_create[] =
     {FUNC_ALARM_CLOCK_SUB_SET,          func_alarm_clock_sub_set_form_create},
     {FUNC_ALARM_CLOCK_SUB_REPEAT,       func_alarm_clock_sub_repeat_form_create},
     {FUNC_ALARM_CLOCK_SUB_EDIT,         func_alarm_clock_sub_edit_form_create},
+    {FUNC_ALARM_CLOCK_SUB_LABEL,         func_alarm_clock_sub_label_form_create},
     {FUNC_ALARM_CLOCK_SUB_POP,          func_alarm_clock_sub_pop_form_create},
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
     {FUNC_BLOOD_OXYGEN,                 func_blood_oxygen_form_create},
@@ -663,6 +666,7 @@ const func_t tbl_func_entry[] =
     {FUNC_ALARM_CLOCK_SUB_SET,          func_alarm_clock_sub_set},      //闹钟--设置
     {FUNC_ALARM_CLOCK_SUB_REPEAT,       func_alarm_clock_sub_repeat},   //闹钟--重复
     {FUNC_ALARM_CLOCK_SUB_EDIT,         func_alarm_clock_sub_edit},     //闹钟--编辑
+    {FUNC_ALARM_CLOCK_SUB_LABEL,         func_alarm_clock_sub_label},     //闹钟--标签
     {FUNC_ALARM_CLOCK_SUB_POP,          func_alarm_clock_sub_pop},      //闹钟--弹出
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
     {FUNC_BLOOD_OXYGEN,                 func_blood_oxygen},             //血氧

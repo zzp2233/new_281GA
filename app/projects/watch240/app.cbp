@@ -1089,6 +1089,9 @@
 		<Unit filename="functions/func_alarm_clock_sub_edit.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_alarm_clock_sub_label.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_alarm_clock_sub_pop.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1558,6 +1561,10 @@
 		<Unit filename="ui.h" />
 		<Unit filename="ui_external.h" />
 		<Unit filename="xcfg.h" />
-		<Extensions />
+		<Extensions>
+			<code_completion />
+			<envvars />
+			<debugger />
+		</Extensions>
 	</Project>
 </CodeBlocks_project_file>
