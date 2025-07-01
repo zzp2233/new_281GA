@@ -23,6 +23,17 @@ enum
     STEP_TXT_VALUE_ID=1,
     KCAL_TXT_VALUE_ID,
     KM_TXT_VALUE_ID,
+    TIME_TXT_VALUE_ID,
+
+    STEP_TXT_VALUE_ID1,
+    KCAL_TXT_VALUE_ID1,
+    KM_TXT_VALUE_ID1,
+    TIME_TXT_VALUE_ID1,
+
+    STEP_TXT_VALUE_ID2,
+    KCAL_TXT_VALUE_ID2,
+    KM_TXT_VALUE_ID2,
+    TIME_TXT_VALUE_ID2,
 
     STEP_TXT_UNIT_ID,
     KCAL_TXT_UNIT_ID,
@@ -31,6 +42,7 @@ enum
     KCAL_ARC_ID,
     KM_ARC_ID,
     STEP_ARC_ID,
+    ACT_TIME_ARC,//活动时间
 
     STEP_DAY_TXT_VALUE_ID,
     STEP_DAY_TXT_VALUE_TARGET_ID,
@@ -2571,14 +2583,13 @@ static void func_activity_disp_handle(void)
 }
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
-#define STEP_DEBUG   1
+#define STEP_DEBUG   0
 
 compo_form_t *func_activity_form_create(void)
 {
 ///新建窗体和背景
     compo_form_t *frm = compo_form_create(true);
     char txt_buf[20];
-    uint16_t distance = uteModuleSportGetCurrDayDistanceData();
     uint32_t totalStepCnt = 0;
     uint32_t totalStepCnt_handle = 0;
     uteModuleSportGetCurrDayStepCnt(&totalStepCnt,NULL,NULL);
@@ -2600,17 +2611,6 @@ compo_form_t *func_activity_form_create(void)
         }
 
     }
-    u8 pic_dis = totalStepCnt_handle!=0 ? (100/(totalStepCnt_handle)/10 ) : 0;
-    if(pic_dis>10)pic_dis=10;
-    u8 km_integer  = distance/100;                //距离 整数
-    u8 km_decimals = distance%100;               //距离 小数
-    if(uteModuleSystemtimeGetDistanceMiType())//英里
-    {
-        uint16_t distance = km_integer*1000+km_decimals*10;
-        distance = distance*0.6213712;
-        km_integer  = distance/1000;
-        km_decimals = distance%1000/10;
-    }
 
     ///设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
@@ -2620,16 +2620,24 @@ compo_form_t *func_activity_form_create(void)
     area_t txt_leng;
 #define TXT_SPACING  113
     //第一页
+    u8 pic_dis = (targetNotifyData.todayKcalTarget!=0 )? \
+                 (uteModuleSportGetCurrDayKcalData() * 100 /targetNotifyData.todayKcalTarget /10) : 0;
+    if(pic_dis>10)pic_dis=10;
     pic = compo_picturebox_create(frm,UI_BUF_I341001_5_ACTIVITY_KACL_GIF_BIN);
     compo_picturebox_set_pos(pic,21 + 326 / 2,326/2+84);
     compo_picturebox_cut(pic,pic_dis,11);
     compo_setid(pic,KCAL_ARC_ID);
 
+    pic_dis = (targetNotifyData.sportTimeTargetSetMin!=0 )? \
+              (targetNotifyData.currentDayAllSportTimeSec / 60 * 100 /targetNotifyData.sportTimeTargetSetMin /10) : 0;
+    if(pic_dis>10)pic_dis=10;
     pic = compo_picturebox_create(frm,UI_BUF_I341001_5_ACTIVITY_DURATION_GIF_BIN);
     compo_picturebox_set_pos(pic,21 + 326 / 2,326/2+84);
     compo_picturebox_cut(pic,pic_dis,11);
-    compo_setid(pic,KM_ARC_ID);
+    compo_setid(pic,ACT_TIME_ARC);
 
+    pic_dis = totalStepCnt_handle!=0 ? (100/(totalStepCnt_handle)/10 ) : 0;
+    if(pic_dis>10)pic_dis=10;
     pic = compo_picturebox_create(frm,UI_BUF_I341001_5_ACTIVITY_STEPS_GIF_BIN);
     compo_picturebox_set_pos(pic,21 + 326 / 2,326/2+84);
     compo_picturebox_cut(pic,pic_dis,11);
@@ -2653,7 +2661,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_pos(textbox,206, 327);
     compo_textbox_set(textbox, txt_buf);
     compo_textbox_set_forecolor(textbox,make_color(0x00,0xfd,0x9e));
-    compo_setid(textbox,KM_TXT_VALUE_ID);
+    compo_setid(textbox,STEP_TXT_VALUE_ID);
 
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%d",targetNotifyData.currentDayAllSportTimeSec / 60);
@@ -2663,7 +2671,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_pos(textbox,206, 374);
     compo_textbox_set(textbox, txt_buf);
     compo_textbox_set_forecolor(textbox,make_color(0x48,0x72,0xff));
-    compo_setid(textbox,KCAL_TXT_VALUE_ID);
+    compo_setid(textbox,TIME_TXT_VALUE_ID);
     //第二页
 ///////////////////////////////////////////////////////////////////////////////////
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_KCAL_BIN);
@@ -2684,7 +2692,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_pos(textbox,94,40 + GUI_SCREEN_HEIGHT);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set(textbox, txt_buf);
-    compo_setid(textbox,KCAL_TXT_VALUE_ID);
+    compo_setid(textbox,KCAL_TXT_VALUE_ID1);
 
     txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, strlen(i18n[STR_KCAL]));
@@ -2709,7 +2717,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_pos(textbox,94,40 + GUI_SCREEN_HEIGHT + TXT_SPACING);
     compo_textbox_set(textbox, txt_buf);
-    compo_setid(textbox,STEP_TXT_VALUE_ID);
+    compo_setid(textbox,STEP_TXT_VALUE_ID1);
 
     txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, strlen(i18n[STR_STEP]));
@@ -2734,14 +2742,13 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_pos(textbox,94,40 + GUI_SCREEN_HEIGHT + TXT_SPACING*2);
     compo_textbox_set(textbox, txt_buf);
-    compo_setid(textbox,KM_TXT_VALUE_ID);
+    compo_setid(textbox,TIME_TXT_VALUE_ID1);
 
     txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, strlen(i18n[STR_MIN]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,173+8+txt_leng.wid,40+GUI_SCREEN_HEIGHT + TXT_SPACING*2,230-173+8+txt_leng.wid,50);
     compo_textbox_set(textbox, i18n[STR_MIN]);
-    compo_setid(textbox,KM_TXT_UNIT_ID);
 
 ///////////////////////////////////////////////////////////////////////////////
     //第三页
@@ -2759,6 +2766,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,30,397 + GUI_SCREEN_HEIGHT,100,50);
     compo_textbox_set(textbox, txt_buf);
+    compo_setid(textbox,STEP_TXT_VALUE_ID2);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_STEP]));
     compo_textbox_set_align_center(textbox, false);
@@ -2835,6 +2843,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,30,397 + GUI_SCREEN_HEIGHT + STEP_Y,100,50);
     compo_textbox_set(textbox, txt_buf);
+    compo_setid(textbox,KCAL_TXT_VALUE_ID2);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_KCAL]));
     compo_textbox_set_align_center(textbox, false);
@@ -2913,6 +2922,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,30,397 + GUI_SCREEN_HEIGHT + STEP_Y*2,100,50);
     compo_textbox_set(textbox, txt_buf);
+    compo_setid(textbox,TIME_TXT_VALUE_ID2);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_MIN]));
     compo_textbox_set_align_center(textbox, false);
@@ -2985,66 +2995,98 @@ compo_form_t *func_activity_form_create(void)
 
 static void func_activity_disp_handle(void)
 {
-    compo_picturebox_t *arc_kcal = compo_getobj_byid(KCAL_ARC_ID);
-    compo_picturebox_t *arc_km   = compo_getobj_byid(KM_ARC_ID);
-    compo_picturebox_t *arc_step = compo_getobj_byid(STEP_ARC_ID);
-    compo_textbox_t *textbox_kcal = compo_getobj_byid(KCAL_TXT_VALUE_ID);
-    compo_textbox_t *textbox_km = compo_getobj_byid(KM_TXT_VALUE_ID);
-    compo_textbox_t *textbox_step = compo_getobj_byid(STEP_TXT_VALUE_ID);
-    compo_textbox_t *textbox_km_unit = compo_getobj_byid(KM_TXT_UNIT_ID);
     f_activity_t *f_activity = (f_activity_t *)func_cb.f_cb;
+    if(tick_check_expire(f_activity->tick, 1000))
+    {
+        f_activity->tick = tick_get();
+        compo_picturebox_t *arc_kcal = compo_getobj_byid(KCAL_ARC_ID);//卡路里
+        compo_picturebox_t *arc_time   = compo_getobj_byid(ACT_TIME_ARC);
+        compo_picturebox_t *arc_step = compo_getobj_byid(STEP_ARC_ID);//步数
+        compo_textbox_t *textbox_kcal = compo_getobj_byid(KCAL_TXT_VALUE_ID);
+        compo_textbox_t *textbox_time = compo_getobj_byid(TIME_TXT_VALUE_ID);
+        compo_textbox_t *textbox_step = compo_getobj_byid(STEP_TXT_VALUE_ID);
 
-    char txt_buf[20];
-    uint16_t distance = uteModuleSportGetCurrDayDistanceData();
-    uint32_t totalStepCnt = 0;
-    uint32_t totalStepCnt_handle = 0;
-    uteModuleSportGetCurrDayStepCnt(&totalStepCnt,NULL,NULL);
-    if(totalStepCnt > uteModuleSportGetStepsTargetCnt())
-    {
-        totalStepCnt_handle = uteModuleSportGetStepsTargetCnt();
-    }
-    else
-    {
-        if(totalStepCnt!=0)
+        compo_textbox_t *textbox_kcal1 = compo_getobj_byid(KCAL_TXT_VALUE_ID1);
+        compo_textbox_t *textbox_time1 = compo_getobj_byid(TIME_TXT_VALUE_ID1);
+        compo_textbox_t *textbox_step1 = compo_getobj_byid(STEP_TXT_VALUE_ID1);
+
+        compo_textbox_t *textbox_kcal2 = compo_getobj_byid(KCAL_TXT_VALUE_ID2);
+        compo_textbox_t *textbox_time2 = compo_getobj_byid(TIME_TXT_VALUE_ID2);
+        compo_textbox_t *textbox_step2 = compo_getobj_byid(STEP_TXT_VALUE_ID2);
+
+        ute_module_target_notify_data_t targetNotifyData;
+        uteModuleSportGetTodayTargetNotifyData(&targetNotifyData);
+
+        char txt_buf[20];
+        uint16_t distance = uteModuleSportGetCurrDayDistanceData();
+        uint32_t totalStepCnt = 0;
+        uint32_t totalStepCnt_handle = 0;
+        uteModuleSportGetCurrDayStepCnt(&totalStepCnt,NULL,NULL);
+        if(totalStepCnt > uteModuleSportGetStepsTargetCnt())
         {
-            totalStepCnt_handle = uteModuleSportGetStepsTargetCnt()/totalStepCnt;
+            totalStepCnt_handle = uteModuleSportGetStepsTargetCnt();
         }
         else
         {
-            totalStepCnt_handle = 0;
+            if(totalStepCnt!=0)
+            {
+                totalStepCnt_handle = uteModuleSportGetStepsTargetCnt()/totalStepCnt;
+            }
+            else
+            {
+                totalStepCnt_handle = 0;
+            }
         }
+        u8 pic_dis = totalStepCnt_handle!=0 ? (100/(totalStepCnt_handle)/10 ) : 0;
+        compo_picturebox_cut(arc_time,pic_dis,11);
+
+        pic_dis = (targetNotifyData.todayKcalTarget!=0 )? \
+                  (uteModuleSportGetCurrDayKcalData() * 100 /targetNotifyData.todayKcalTarget /10) : 0;
+        if(pic_dis>10)pic_dis=10;
+        compo_picturebox_cut(arc_kcal,pic_dis,11);
+
+        pic_dis = (targetNotifyData.sportTimeTargetSetMin!=0 )? \
+                  (targetNotifyData.currentDayAllSportTimeSec / 60 * 100 /targetNotifyData.sportTimeTargetSetMin /10) : 0;
+        if(pic_dis>10)pic_dis=10;
+        compo_picturebox_cut(arc_step,pic_dis,11);
+
+
+        memset(txt_buf,'\0',sizeof(txt_buf));
+        snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",totalStepCnt);
+        compo_textbox_set(textbox_step, txt_buf);
+
+        memset(txt_buf,'\0',sizeof(txt_buf));
+        snprintf(txt_buf,sizeof(txt_buf),"%d",targetNotifyData.currentDayAllSportTimeSec / 60);
+        compo_textbox_set(textbox_time, txt_buf);
+
+        memset(txt_buf,'\0',sizeof(txt_buf));
+        snprintf((char *)txt_buf, sizeof(txt_buf),"%d",uteModuleSportGetCurrDayKcalData());///千卡数据
+        compo_textbox_set(textbox_kcal, txt_buf);
+
+        memset(txt_buf,'\0',sizeof(txt_buf));
+        snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",totalStepCnt);
+        compo_textbox_set(textbox_step1, txt_buf);
+
+        memset(txt_buf,'\0',sizeof(txt_buf));
+        snprintf(txt_buf,sizeof(txt_buf),"%d",targetNotifyData.currentDayAllSportTimeSec / 60);
+        compo_textbox_set(textbox_time1, txt_buf);
+
+        memset(txt_buf,'\0',sizeof(txt_buf));
+        snprintf((char *)txt_buf, sizeof(txt_buf),"%d",uteModuleSportGetCurrDayKcalData());///千卡数据
+        compo_textbox_set(textbox_kcal1, txt_buf);
+
+        memset(txt_buf,'\0',sizeof(txt_buf));
+        snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",totalStepCnt);
+        compo_textbox_set(textbox_step2, txt_buf);
+
+        memset(txt_buf,'\0',sizeof(txt_buf));
+        snprintf(txt_buf,sizeof(txt_buf),"%d",targetNotifyData.currentDayAllSportTimeSec / 60);
+        compo_textbox_set(textbox_time2, txt_buf);
+
+        memset(txt_buf,'\0',sizeof(txt_buf));
+        snprintf((char *)txt_buf, sizeof(txt_buf),"%d",uteModuleSportGetCurrDayKcalData());///千卡数据
+        compo_textbox_set(textbox_kcal2, txt_buf);
     }
-    u8 pic_dis = totalStepCnt_handle!=0 ? (100/(totalStepCnt_handle)/10 ) : 0;
-    u8 km_integer  = distance/100;                //距离 整数
-    u8 km_decimals = distance%100;               //距离 小数
-    if(uteModuleSystemtimeGetDistanceMiType())//英里
-    {
-        uint16_t distance = km_integer*1000+km_decimals*10;
-        distance = distance*0.6213712;
-        km_integer  = distance/1000;
-        km_decimals = distance%1000/10;
-    }
-
-    compo_picturebox_cut(arc_kcal,pic_dis,11);
-    compo_picturebox_cut(arc_km,pic_dis,11);
-    compo_picturebox_cut(arc_step,pic_dis,11);
-
-    if(f_activity->uint_km != uteModuleSystemtimeGetDistanceMiType())
-    {
-        compo_textbox_set(textbox_km_unit, uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KILOMETRE]);
-    }
-
-    memset(txt_buf,'\0',sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",totalStepCnt);
-    compo_textbox_set(textbox_step, txt_buf);
-
-    memset(txt_buf,'\0',sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%d.%02d",km_integer, distance);///公里数据
-    compo_textbox_set(textbox_km, txt_buf);
-
-    memset(txt_buf,'\0',sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",uteModuleSportGetCurrDayKcalData());///千卡数据
-    compo_textbox_set(textbox_kcal, txt_buf);
 }
 
 #else
