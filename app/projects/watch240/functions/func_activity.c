@@ -2570,6 +2570,9 @@ static void func_activity_disp_handle(void)
     compo_textbox_set(textbox_step_week, txt_buf);
 }
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+
+#define STEP_DEBUG   1
+
 compo_form_t *func_activity_form_create(void)
 {
 ///新建窗体和背景
@@ -2579,6 +2582,8 @@ compo_form_t *func_activity_form_create(void)
     uint32_t totalStepCnt = 0;
     uint32_t totalStepCnt_handle = 0;
     uteModuleSportGetCurrDayStepCnt(&totalStepCnt,NULL,NULL);
+    ute_module_target_notify_data_t targetNotifyData;
+    uteModuleSportGetTodayTargetNotifyData(&targetNotifyData);
     if(totalStepCnt > uteModuleSportGetStepsTargetCnt())
     {
         totalStepCnt_handle = uteModuleSportGetStepsTargetCnt();
@@ -2651,8 +2656,7 @@ compo_form_t *func_activity_form_create(void)
     compo_setid(textbox,KM_TXT_VALUE_ID);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    extern ute_module_sport_data_t uteModuleSprotData;
-    snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleSprotData.moreSportData.totalSportTime / 60);
+    snprintf(txt_buf,sizeof(txt_buf),"%d",targetNotifyData.currentDayAllSportTimeSec / 60);
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2663,11 +2667,11 @@ compo_form_t *func_activity_form_create(void)
     //第二页
 ///////////////////////////////////////////////////////////////////////////////////
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_KCAL_BIN);
-    compo_picturebox_set_pos(pic, 30 + 48 / 2, 2 + 48/2+448);
+    compo_picturebox_set_pos(pic, 30 + 48 / 2, 25 + 48/2+GUI_SCREEN_HEIGHT);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_CALORIE]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,94,2 + 448,300,50);
+    compo_textbox_set_location(textbox,94,2 + GUI_SCREEN_HEIGHT,300,50);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_forecolor(textbox, make_color(0xff,0x48,0x6b));
     compo_textbox_set(textbox, i18n[STR_CALORIE]);
@@ -2677,7 +2681,7 @@ compo_form_t *func_activity_form_create(void)
     snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleSportGetCurrDayKcalData());
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
-    compo_textbox_set_pos(textbox,94,40 + 448);
+    compo_textbox_set_pos(textbox,94,40 + GUI_SCREEN_HEIGHT);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set(textbox, txt_buf);
     compo_setid(textbox,KCAL_TXT_VALUE_ID);
@@ -2685,15 +2689,15 @@ compo_form_t *func_activity_form_create(void)
     txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, strlen(i18n[STR_KCAL]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,173+8+txt_leng.wid,40+448,230-173+8+txt_leng.wid,50);
+    compo_textbox_set_location(textbox,173+8+txt_leng.wid,40+GUI_SCREEN_HEIGHT,230-173+8+txt_leng.wid,50);
     compo_textbox_set(textbox, i18n[STR_KCAL]);
 ///////////////////////////////////////////////////////////////////////////////////
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_STEPS_BIN);
-    compo_picturebox_set_pos(pic, 30 + 48 / 2, 2 + 48/2+448+TXT_SPACING);
+    compo_picturebox_set_pos(pic, 30 + 48 / 2, 25 + 48/2+GUI_SCREEN_HEIGHT+TXT_SPACING);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_SET_STEP_COUNT]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,94,2 + 448 + TXT_SPACING,300,50);
+    compo_textbox_set_location(textbox,94,2 + GUI_SCREEN_HEIGHT + TXT_SPACING,300,50);
     compo_textbox_set_forecolor(textbox, make_color(0x00,0xfd,0x9e));
     compo_textbox_set(textbox, i18n[STR_SET_STEP_COUNT]);
 
@@ -2703,7 +2707,7 @@ compo_form_t *func_activity_form_create(void)
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_pos(textbox,94,40 + 448 + TXT_SPACING);
+    compo_textbox_set_pos(textbox,94,40 + GUI_SCREEN_HEIGHT + TXT_SPACING);
     compo_textbox_set(textbox, txt_buf);
     compo_setid(textbox,STEP_TXT_VALUE_ID);
 
@@ -2714,131 +2718,267 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set(textbox, i18n[STR_STEP]);
     ///////////////////////////////////////////////////////////////////////////////////
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_DIS_BIN);
-    compo_picturebox_set_pos(pic, 30 + 48 / 2, 2 + 48/2+448+TXT_SPACING*2);
+    compo_picturebox_set_pos(pic, 30 + 48 / 2, 25 + 48/2+GUI_SCREEN_HEIGHT+TXT_SPACING*2);
 
     textbox = compo_textbox_create(frm, 10);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,94,2 + 448 + TXT_SPACING*2,300,50);
+    compo_textbox_set_location(textbox,94,2 + GUI_SCREEN_HEIGHT + TXT_SPACING*2,300,50);
     compo_textbox_set_forecolor(textbox, make_color(0x48,0x72,0xff));
     compo_textbox_set(textbox, "活动时长");
 
     /*活动时长*/
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",uteModuleSprotData.moreSportData.totalSportTime / 60);///公里数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",targetNotifyData.currentDayAllSportTimeSec / 60);///公里数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_pos(textbox,94,40 + 448 + TXT_SPACING*2);
+    compo_textbox_set_pos(textbox,94,40 + GUI_SCREEN_HEIGHT + TXT_SPACING*2);
     compo_textbox_set(textbox, txt_buf);
     compo_setid(textbox,KM_TXT_VALUE_ID);
 
     txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, strlen(i18n[STR_MIN]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,173+8+txt_leng.wid,40+448 + TXT_SPACING*2,230-173+8+txt_leng.wid,50);
+    compo_textbox_set_location(textbox,173+8+txt_leng.wid,40+GUI_SCREEN_HEIGHT + TXT_SPACING*2,230-173+8+txt_leng.wid,50);
     compo_textbox_set(textbox, i18n[STR_MIN]);
     compo_setid(textbox,KM_TXT_UNIT_ID);
 
 ///////////////////////////////////////////////////////////////////////////////
     //第三页
-    //pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_DETAILS_STEPS_BG_BIN);
-    //compo_picturebox_set_pos(pic, 342/2+16, 338/2+850);
-
+#define STEP_Y 356
     textbox = compo_textbox_create(frm, strlen(i18n[STR_SET_STEP_COUNT]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,30,866,300,50);
+    compo_textbox_set_location(textbox,30,345 + GUI_SCREEN_HEIGHT,300,50);
     compo_textbox_set_forecolor(textbox, make_color(0x00,0xfd,0x9e));
     compo_textbox_set(textbox, i18n[STR_SET_STEP_COUNT]);
 
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",totalStepCnt);///步数数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
-    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,10,924,GUI_SCREEN_CENTER_X-13,50);
-    compo_textbox_set_right_align(textbox, true);
+    compo_textbox_set_location(textbox,30,397 + GUI_SCREEN_HEIGHT,100,50);
     compo_textbox_set(textbox, txt_buf);
 
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_STEP]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,135,397 + GUI_SCREEN_HEIGHT,230,50);
+    compo_textbox_set_alpha(textbox, 125);
+    compo_textbox_set(textbox, i18n[STR_STEP]);
+
+
     uint32_t target_step = uteModuleSportGetStepsTargetCnt();
-    // uint32_t target_step = 0;
     if(target_step == 0)target_step = 8000;
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"/%ld",target_step);///步数数据目标
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",target_step);///目标数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_24_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,926,GUI_SCREEN_CENTER_X-13,50);
-    compo_textbox_set_forecolor(textbox, make_color(153,153,153));
+    compo_textbox_set_right_align(textbox,true);
+    compo_textbox_set_location(textbox,305 - 100 / 2,436 + GUI_SCREEN_HEIGHT,100,50);
+    compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, txt_buf);
+
+    textbox = compo_textbox_create(frm, 5);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_right_align(textbox,true);
+    compo_textbox_set_location(textbox,125 - 150 / 2,181 + GUI_SCREEN_HEIGHT * 2,150,50);
+    compo_textbox_set_alpha(textbox, 125);
+    compo_textbox_set(textbox, "目标");
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",target_step);///目标数据
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_32_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,203,181 + GUI_SCREEN_HEIGHT * 2,100,50);
+    compo_textbox_set_alpha(textbox, 125);
+    compo_textbox_set(textbox, txt_buf);
+
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_BG_DATE_BIN);
+    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 451 + GUI_SCREEN_HEIGHT + 168 / 2);
 
     uint32_t step_date[24];
     uteModuleSportLoadTodayEveryHourStepHistoryData(step_date);
     compo_chartbox_t*chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 24);///图表内的柱形图
-    compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X+3,1070,306,140);
+    compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X + 10,446 + GUI_SCREEN_HEIGHT + 168 / 2,336,113);
     compo_chartbox_set_pixel(chart, 1);
-
-    // printf("mb:target_step:%ld\n",target_step);
+#if STEP_DEBUG
+    for(u8 i = 0; i < 24; i ++)
+    {
+        step_date[i] = get_random(8001);
+    }
+    step_date[23] = 8000;
+    step_date[1] =0;
+#endif
     chart_t chart_info;
     chart_info.y = 0;
     chart_info.width = 6;   ///像素点
     for (int i=0; i<24; i++)
     {
-        // printf("step:%ld\n",step_date[i]);
         chart_info.x = i*chart_info.width + i*7;
         chart_info.height = step_date[i]*(140*1000/target_step)/1000;///心率数据转换为柱形条显示数据
-        compo_chartbox_set_value(chart, i, chart_info, make_color(0,236,203));
+        compo_chartbox_set_value(chart, i, chart_info, make_color(0x00,0xfd,0x9e));
     }
-
-
-//////////////////////////////////////////////////////////////////////////////////
-    uint32_t week_step_data;
-    uint32_t week_step_date[7];
-    uint32_t target_week_step = uteModuleSportLoadWeekDayStepHistoryData(week_step_date, &week_step_data);
-    // target_week_step =18000;
-
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_WEEK_STEP]));
+    /***************************热量*******************/
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_CALORIE]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,30,1220,300,widget_text_get_max_height());
-    compo_textbox_set_forecolor(textbox, make_color(0x12,0xa9,0x94));
-    compo_textbox_set(textbox, i18n[STR_WEEK_STEP]);
+    compo_textbox_set_location(textbox,30,345 + GUI_SCREEN_HEIGHT + STEP_Y,300,50);
+    compo_textbox_set_forecolor(textbox, make_color(0xff,0x48,0x6b));
+    compo_textbox_set(textbox, i18n[STR_CALORIE]);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",week_step_data);///week步数数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",uteModuleSportGetCurrDayKcalData());///步数数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
-    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_38_BIN);
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,1299,230,widget_text_get_max_height());
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,30,397 + GUI_SCREEN_HEIGHT + STEP_Y,100,50);
     compo_textbox_set(textbox, txt_buf);
 
-    pic = compo_picturebox_create(frm,uteModuleSystemtimeReadLanguage() == CHINESE_LANGUAGE_ID ? UI_BUF_I341001_5_ACTIVITY_WEEK_DATE_BG_ZH_BIN : UI_BUF_I341001_5_ACTIVITY_WEEK_DATE_BG_EN_BIN);
-    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 1448);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_KCAL]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,135,397 + GUI_SCREEN_HEIGHT + STEP_Y,230,50);
+    compo_textbox_set_alpha(textbox, 125);
+    compo_textbox_set(textbox, i18n[STR_KCAL]);
 
-    chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 7);///图表内的柱形图
-    compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X,1433,332,140);
+
+    uint32_t target_kcal = targetNotifyData.todayKcalTarget;
+    if(target_kcal == 0)target_kcal = 600;
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",target_kcal);///目标数据
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_24_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_right_align(textbox,true);
+    compo_textbox_set_location(textbox,305 - 100 / 2,436 + GUI_SCREEN_HEIGHT + STEP_Y,100,50);
+    compo_textbox_set_alpha(textbox, 125);
+    compo_textbox_set(textbox, txt_buf);
+
+    textbox = compo_textbox_create(frm, 5);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_right_align(textbox,true);
+    compo_textbox_set_location(textbox,125 - 150 / 2,181 + GUI_SCREEN_HEIGHT * 2 + STEP_Y,150,50);
+    compo_textbox_set_alpha(textbox, 125);
+    compo_textbox_set(textbox, "目标");
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",target_kcal);///目标数据
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_32_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,203,181 + GUI_SCREEN_HEIGHT * 2 + STEP_Y,100,50);
+    compo_textbox_set_alpha(textbox, 125);
+    compo_textbox_set(textbox, txt_buf);
+
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_BG_DATE_BIN);
+    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 451 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y);
+
+    uint32_t kcal_date[24];
+    uteModuleSportLoadTodayEveryHourKcalHistoryData(kcal_date);
+    chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 24);///图表内的柱形图
+    compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X + 10,446 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y,336,113);
     compo_chartbox_set_pixel(chart, 1);
 
-    /*memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",target_week_step);///week步数数据
-    textbox = compo_textbox_create(frm, strlen(txt_buf));
-    compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_12_BIN);
-    compo_textbox_set_location(textbox,15,912-78/2,230,30);
-    compo_textbox_set_forecolor(textbox, make_color(128,128,128));
-    compo_textbox_set(textbox, txt_buf);*/
-
+#if STEP_DEBUG
+    for(u8 i = 0; i < 24; i ++)
+    {
+        kcal_date[i] = get_random(6001);
+    }
+    kcal_date[23] = 600;
+    kcal_date[1] =0;
+#endif
     chart_info;
     chart_info.y = 0;
-    chart_info.width = 18;   ///像素点
-    for (int i=0; i<7; i++)
+    chart_info.width = 6;   ///像素点
+    for (int i=0; i<24; i++)
     {
-        //week_step_date[i] =6000;
-        chart_info.x = i*chart_info.width + i*34;
-        chart_info.height = week_step_date[i]*(140*1000/target_week_step)/1000;///心率数据转换为柱形条显示数据
-        compo_chartbox_set_value(chart, i, chart_info, make_color(0,236,203));
+        chart_info.x = i*chart_info.width + i*7;
+        chart_info.height = kcal_date[i]*(140*1000/target_kcal)/1000;///心率数据转换为柱形条显示数据
+        compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x48,0x6b));
     }
 
-    compo_shape_t *shape = compo_shape_create_for_page(frm, frm->page_body, COMPO_SHAPE_TYPE_RECTANGLE);
-    compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,926-78/2,218,1);
-    compo_shape_set_color(shape,make_color(51,51,51));
+    /**********************活动时长****************/
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,30,345 + GUI_SCREEN_HEIGHT + STEP_Y*2,300,50);
+    compo_textbox_set_forecolor(textbox, make_color(0x48,0x72,0xff));
+    compo_textbox_set(textbox, "活动时长");
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",targetNotifyData.currentDayAllSportTimeSec / 60);///步数数据
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,30,397 + GUI_SCREEN_HEIGHT + STEP_Y*2,100,50);
+    compo_textbox_set(textbox, txt_buf);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_MIN]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,135,397 + GUI_SCREEN_HEIGHT + STEP_Y*2,230,50);
+    compo_textbox_set_alpha(textbox, 125);
+    compo_textbox_set(textbox, i18n[STR_MIN]);
+
+
+    uint32_t tag_time = targetNotifyData.sportTimeTargetSetMin;
+    if(tag_time == 0)tag_time = 30;
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",tag_time);///目标数据
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_24_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_right_align(textbox,true);
+    compo_textbox_set_location(textbox,305 - 100 / 2,436 + GUI_SCREEN_HEIGHT + STEP_Y*2,100,50);
+    compo_textbox_set_alpha(textbox, 125);
+    compo_textbox_set(textbox, txt_buf);
+
+    textbox = compo_textbox_create(frm, 5);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_right_align(textbox,true);
+    compo_textbox_set_location(textbox,125 - 150 / 2,181 + GUI_SCREEN_HEIGHT * 2 + STEP_Y*2,150,50);
+    compo_textbox_set_alpha(textbox, 125);
+    compo_textbox_set(textbox, "目标");
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",tag_time);///目标数据
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_32_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,203,181 + GUI_SCREEN_HEIGHT * 2 + STEP_Y*2,100,50);
+    compo_textbox_set_alpha(textbox, 125);
+    compo_textbox_set(textbox, txt_buf);
+
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_BG_DATE_BIN);
+    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 451 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y*2);
+
+    uint16_t act_time[24];
+    uteModuleSportLoadTodayEveryHourSportTimeHistoryData(act_time);
+    chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 24);///图表内的柱形图
+    compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X + 10,446 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y*2,336,113);
+    compo_chartbox_set_pixel(chart, 1);
+
+#if STEP_DEBUG
+    for(u8 i = 0; i < 24; i ++)
+    {
+        act_time[i] = get_random(31);
+    }
+    act_time[23] = 30;
+    act_time[1] =0;
+#endif
+    chart_info;
+    chart_info.y = 0;
+    chart_info.width = 6;   ///像素点
+    for (int i=0; i<24; i++)
+    {
+        chart_info.x = i*chart_info.width + i*7;
+        chart_info.height = act_time[i]*(140*1000/tag_time)/1000;///心率数据转换为柱形条显示数据
+        compo_chartbox_set_value(chart, i, chart_info, make_color(0x48,0x72,0xff));
+    }
+
+//////////////////////////////////////////////////////////////////////////////////
+
 
     return frm;
 }
@@ -3003,12 +3143,23 @@ static void func_activity_enter(void)
 #elif GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT
     f_activity->uint_km = uteModuleSystemtimeGetDistanceMiType();//英里
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif 0 //GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     f_activity->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
     page_move_info_t info =
     {
         .title_used = true,
         .page_size = 1572,
+        .page_count = 1,
+        .quick_jump_perc = 40,
+    };
+    compo_page_move_init(f_activity->ptm, func_cb.frm_main->page_body, &info);
+    f_activity->uint_km = uteModuleSystemtimeGetDistanceMiType();//英里
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    f_activity->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
+    page_move_info_t info =
+    {
+        .title_used = true,
+        .page_size = 1874,
         .page_count = 1,
         .quick_jump_perc = 40,
     };
