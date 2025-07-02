@@ -220,16 +220,16 @@ compo_form_t *func_power_on_language_form_create(void)
     compo_form_t *frm = compo_form_create(true);
 
     //设置标题栏
-    // compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    // compo_form_set_title(frm, i18n[STR_SETTING_LANGUAGE]);
+    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
+    compo_form_set_title(frm, i18n[STR_SETTING_LANGUAGE]);
 
     //新建列表
     compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_SELECT);
     compo_listbox_set(listbox, tbl_power_on_language_list, LANGUAGE_LIST_CNT);
-    compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
+    compo_listbox_set_bgimg(listbox, UI_BUF_I341001_1_START_LANGUAGE_BG_BIN);
 
 
-    compo_listbox_set_sta_icon(listbox, UI_BUF_I341001_20_ALARM_CLOCK_SELECT_BIN, /*UI_BUF_COMPO_SELECT_ADD_BIN*/0);
+    compo_listbox_set_sta_icon(listbox, UI_BUF_I341001_1_START_OK_BIN, 0);
     compo_listbox_set_bithook(listbox, func_sel_language_bit);
 
     compo_setid(listbox, COMPO_ID_LISTBOX);

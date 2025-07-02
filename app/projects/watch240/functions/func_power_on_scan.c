@@ -14,6 +14,7 @@ typedef struct f_power_on_scan_t_
 enum
 {
     COMPO_ID_BTN_SKIP = 1,
+    COMPO_ID_BTN_ABOUT,
 };
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
 
@@ -171,25 +172,44 @@ compo_form_t *func_power_on_scan_form_create(void)
     //新建窗体
     compo_form_t *frm = compo_form_create(true);
 
-    compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_1_START_NEXT_BIN);
-    compo_button_set_location(btn,GUI_SCREEN_CENTER_X, 16/2+410,26,16);
-    compo_setid(btn,COMPO_ID_BTN_SKIP);
+    //设置标题栏
+    //compo_form_add_image(frm, UI_BUF_I341001_1_START_RETURN_BIN, 40, 33);
+    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TIME | COMPO_FORM_MODE_SHOW_ICON);
+    compo_form_set_title_icon(frm, UI_BUF_I341001_1_START_RETURN_BIN);
+
+    compo_button_t *btn = compo_button_create(frm);
+    compo_button_set_location(btn, 35, 33, 70, 66);
+    compo_setid(btn, COMPO_ID_BTN_SKIP);
+
+    compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_ABOUT_BIN);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 321);
+    btn = compo_button_create(frm);
+    compo_button_set_location(btn, GUI_SCREEN_CENTER_X, 321, 50, 50);
+    compo_setid(btn, COMPO_ID_BTN_ABOUT);
 
     compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_APP_DOWNLOAD]) );
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,330,328,80);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,372,328,70);
     compo_textbox_set_multiline(textbox,true);
     widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
     compo_textbox_set(textbox,i18n[STR_APP_DOWNLOAD]);
 
-    static const uint8_t maxSizeQrCodeLink = 140;
+    ///创建页码点
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_POINT_BIN);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 419+6);
+    compo_picturebox_cut(picbox, 0, 2);
+
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_QR_CODE_BIN);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 184);
+
+    /*static const uint8_t maxSizeQrCodeLink = 140;
     char *qr_str = (char *)uteModulePlatformMemoryAlloc(maxSizeQrCodeLink);
     uteApplicationCommonGetDeviceQrCodeLink(qr_str,maxSizeQrCodeLink);
     compo_qrcodebox_t *qrbox = compo_qrcodebox_create(frm, QRCODE_TYPE_2D, maxSizeQrCodeLink);
     compo_qrcodebox_set(qrbox, qr_str);
-    compo_qrcodebox_set_bitwid_by_qrwid(qrbox, 120);
+    compo_qrcodebox_set_bitwid_by_qrwid(qrbox, 160);
     compo_qrcodebox_set_bitwid(qrbox, 120);
     uteModulePlatformMemoryFree(qr_str);
-    compo_qrcodebox_set_pos(qrbox,GUI_SCREEN_CENTER_X,155);
+    compo_qrcodebox_set_pos(qrbox, GUI_SCREEN_CENTER_X, 184);*/
 
     return frm;
 }
@@ -199,9 +219,11 @@ static void func_power_on_click_handler(void)
     switch (id)
     {
         case COMPO_ID_BTN_SKIP:
-            uteTaskGuiStartScreen(FUNC_CLOCK, 0, __func__);
+            func_switch_to(FUNC_POWER_ON_LANGUAGE, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);
+            //uteTaskGuiStartScreen(FUNC_CLOCK, 0, __func__);
             break;
-
+        case COMPO_ID_BTN_ABOUT:
+            break;
         default:
             break;
     }

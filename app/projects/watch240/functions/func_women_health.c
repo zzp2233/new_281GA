@@ -106,7 +106,7 @@ compo_form_t *func_women_health_form_create(void)
 }
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
-static const f_women_health_t    f_women_health[]=
+static const f_women_health_t f_women_health[]=
 {
     [NO_DATA]          ={ .pic_x=GUI_SCREEN_CENTER_X, .pic_y=109+142/2, .txt_x=GUI_SCREEN_CENTER_X,  .txt_y=28/2+292, .txt_w=308, .txt_h=40, .str_id=STR_PLEASE_APP_DATA, .res_addr=UI_BUF_I341001_23_SOS_PHONE_BIN},//前往app同步
     [MENSTRUAL_CYCLE]  ={ .pic_x=GUI_SCREEN_CENTER_X, .pic_y=112/2+118, .txt_x=GUI_SCREEN_CENTER_X,  .txt_y=28/2+317, .txt_w=308, .txt_h=40, .str_id=STR_MENSTRUAL_CYCLE, .res_addr=UI_BUF_I341001_26_WOMEN_HEALTH_00_BIN},//月经

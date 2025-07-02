@@ -289,7 +289,8 @@ compo_form_t *func_power_on_form_create(void)
     //新建窗体
     compo_form_t *frm = compo_form_create(true);
 
-    compo_picturebox_t *pic = compo_picturebox_create(frm, UI_BUF_I341001_1_START_LOGO_BIN);///背景图片
+    compo_picturebox_t *pic = compo_picturebox_create(frm, UI_BUF_I341001_1_START_LOGO_GIF_BIN);///背景图片
+    compo_picturebox_cut(pic, 0, 36);
     compo_picturebox_set_pos(pic,GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
     compo_setid(pic, COMPO_PIC_ID);
 
@@ -297,22 +298,25 @@ compo_form_t *func_power_on_form_create(void)
 }
 static void func_power_on_disp_process(void)
 {
-    f_power_on_t* f_power_on = (f_power_on_t*)func_cb.f_cb;
-    if(tick_check_expire(f_power_on->tick,200))
+    f_power_on_t *f_power_on = (f_power_on_t *)func_cb.f_cb;
+    if(tick_check_expire(f_power_on->tick, 200))
     {
-        f_power_on->tick = tick_get();
-        f_power_on->pic_num_disp ++;
+        compo_picturebox_t *pic  = compo_getobj_byid(COMPO_PIC_ID);
 
-        if(f_power_on->pic_num_disp<24)
+        f_power_on->tick = tick_get();
+        f_power_on->pic_num_disp++;
+
+        if(f_power_on->pic_num_disp < 36)
         {
+            compo_picturebox_cut(pic, f_power_on->pic_num_disp, 36);
         }
         else
         {
             func_cb.sta = FUNC_CLOCK;
-            sys_cb.power_on_state=true;
+            sys_cb.power_on_state = true;
             if(!uteApplicationCommonIsHasConnectOurApp())
             {
-                sys_cb.power_on_state=false;
+                sys_cb.power_on_state = false;
                 ute_module_systemtime_time_t time;
                 uteModuleSystemtimeGetTime(&time);
 

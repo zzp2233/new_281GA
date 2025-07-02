@@ -217,8 +217,8 @@ static void func_set_sub_sav_disp(void)
 #define MOTOR_MAX_LEVEL     4  //马达最大等级
 
 
-#define  ON_PIC     UI_BUF_I341001_20_ALARM_CLOCK_OPEN_BIN
-#define  OFF_PIC    UI_BUF_I341001_20_ALARM_CLOCK_GRAY_BUTTON_BIN
+#define  ON_PIC     UI_BUF_I341001_28_SET_SWITCH_OPEN_BUTTON_BIN
+#define  OFF_PIC    UI_BUF_I341001_28_SET_SWITCH_CLOSE_BUTTON_BIN
 
 //声音与振动页面
 compo_form_t *func_set_sub_sav_form_create(void)
