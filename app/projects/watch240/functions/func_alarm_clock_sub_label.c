@@ -44,6 +44,15 @@ bool alarm_label_get_switch(ALARM_LABEL label)
     }
     return false;
 }
+const uint32_t alarm_label[ALARM_LABEL_COUNT] =
+{
+    UI_BUF_I341001_20_ALARM_CLOCK_ICON_ALARM_CLOCK_BIN,
+    UI_BUF_I341001_20_ALARM_CLOCK_ICON_SLEEP_BIN,
+    UI_BUF_I341001_20_ALARM_CLOCK_ICON_MEETING_BIN,
+    UI_BUF_I341001_20_ALARM_CLOCK_ICON_DATING_BIN,
+    UI_BUF_I341001_20_ALARM_CLOCK_ICON_DINNER_BIN,
+};
+
 compo_form_t *func_alarm_clock_sub_label_form_create(void)
 {
     //新建窗体和背景
@@ -57,23 +66,23 @@ compo_form_t *func_alarm_clock_sub_label_form_create(void)
 #define MOVE_X 102
 #define MOVE_Y 133
 
-    compo_button_t * btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_ICON_ALARM_CLOCK_BIN);
+    compo_button_t * btn_ok = compo_button_create_by_image(frm,alarm_label[0]);
     compo_button_set_pos(btn_ok,53 + 58 / 2,84 + 58 / 2);
     compo_setid(btn_ok,COMD_PIC_LABEL_ALARM);
 
-    btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_ICON_SLEEP_BIN);
+    btn_ok = compo_button_create_by_image(frm,alarm_label[1]);
     compo_button_set_pos(btn_ok,53 + 58 / 2 + MOVE_X,84 + 58 / 2);
     compo_setid(btn_ok,COMD_PIC_LABEL_SLEEP);
 
-    btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_ICON_MEETING_BIN);
+    btn_ok = compo_button_create_by_image(frm,alarm_label[2]);
     compo_button_set_pos(btn_ok,53 + 58 / 2 + MOVE_X * 2,84 + 58 / 2);
     compo_setid(btn_ok,COMD_PIC_LABEL_MEETING);
 
-    btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_ICON_DATING_BIN);
+    btn_ok = compo_button_create_by_image(frm,alarm_label[3]);
     compo_button_set_pos(btn_ok,53 + 58 / 2 + MOVE_X / 2,84 + 58 / 2 + MOVE_Y);
     compo_setid(btn_ok,COMD_PIC_LABEL_DATING);
 
-    btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_ICON_DINNER_BIN);
+    btn_ok = compo_button_create_by_image(frm,alarm_label[4]);
     compo_button_set_pos(btn_ok,53 + 58 / 2 + MOVE_X + MOVE_X / 2,84 + 58 / 2 + MOVE_Y);
     compo_setid(btn_ok,COMD_PIC_LABEL_DINNER);
 
