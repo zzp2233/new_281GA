@@ -7,25 +7,182 @@
 #include "func_cover.h"
 typedef struct f_alarm_clock_sub_label_t_
 {
-
+    u8 label;
 } f_alarm_clock_sub_label_t;
+
+enum
+{
+    COMD_PIC_LABEL_ALARM = 1,
+    COMD_PIC_LABEL_SLEEP,
+    COMD_PIC_LABEL_MEETING,
+    COMD_PIC_LABEL_DATING,
+    COMD_PIC_LABEL_DINNER,
+
+    COMD_PIC_SWITCH_ALARM,
+    COMD_PIC_SWITCH_SLEEP,
+    COMD_PIC_SWITCH_MEETING,
+    COMD_PIC_SWITCH_DATING,
+    COMD_PIC_SWITCH_DINNER,
+
+    COMD_BUTTON_CONFIRM,
+};
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+#define ALARM_LABEL_COUNT (5)
+typedef enum
+{
+    LABEL_ALARM = 0,
+    LABEL_SLEEP,
+    LABEL_MEETING,
+    LABEL_DATING,
+    LABEL_DINNER,
+} ALARM_LABEL;
+bool alarm_label_get_switch(ALARM_LABEL label)
+{
+    if(label == get_alarm_label(sys_cb.alarm_edit_idx))
+    {
+        return true;
+    }
+    return false;
+}
 compo_form_t *func_alarm_clock_sub_label_form_create(void)
 {
     //新建窗体和背景
     compo_form_t *frm = compo_form_create(true);
-
+    compo_picturebox_t * pic = NULL;
+    compo_textbox_t *textbox = NULL;
     //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, "标签");
+
+#define MOVE_X 102
+#define MOVE_Y 133
+
+    compo_button_t * btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_ICON_ALARM_CLOCK_BIN);
+    compo_button_set_pos(btn_ok,53 + 58 / 2,84 + 58 / 2);
+    compo_setid(btn_ok,COMD_PIC_LABEL_ALARM);
+
+    btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_ICON_SLEEP_BIN);
+    compo_button_set_pos(btn_ok,53 + 58 / 2 + MOVE_X,84 + 58 / 2);
+    compo_setid(btn_ok,COMD_PIC_LABEL_SLEEP);
+
+    btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_ICON_MEETING_BIN);
+    compo_button_set_pos(btn_ok,53 + 58 / 2 + MOVE_X * 2,84 + 58 / 2);
+    compo_setid(btn_ok,COMD_PIC_LABEL_MEETING);
+
+    btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_ICON_DATING_BIN);
+    compo_button_set_pos(btn_ok,53 + 58 / 2 + MOVE_X / 2,84 + 58 / 2 + MOVE_Y);
+    compo_setid(btn_ok,COMD_PIC_LABEL_DATING);
+
+    btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_ICON_DINNER_BIN);
+    compo_button_set_pos(btn_ok,53 + 58 / 2 + MOVE_X + MOVE_X / 2,84 + 58 / 2 + MOVE_Y);
+    compo_setid(btn_ok,COMD_PIC_LABEL_DINNER);
+
+
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_location(textbox,58 + 48 / 2, 141 + 34 /2,100,40);
+    compo_textbox_set(textbox, i18n[STR_ALARM_CLOCK]);
+
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_location(textbox,58 + 48 / 2 + MOVE_X, 141 + 34 /2,100,40);
+    compo_textbox_set(textbox, "起床");
+
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_location(textbox,58 + 48 / 2 + MOVE_X * 2, 141 + 34 /2,100,40);
+    compo_textbox_set(textbox, "会议");
+
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_location(textbox,58 + 48 / 2 + MOVE_X / 2, 141 + 34 /2 + MOVE_Y,100,40);
+    compo_textbox_set(textbox, "约会");
+
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_location(textbox,58 + 48 / 2 + MOVE_X / 2 + MOVE_X, 141 + 34 /2 + MOVE_Y,100,40);
+    compo_textbox_set(textbox, "聚餐");
+
+
+    pic = compo_picturebox_create(frm,alarm_label_get_switch(LABEL_ALARM)? UI_BUF_I341001_20_ALARM_CLOCK_SELECT_00_BIN:UI_BUF_I341001_20_ALARM_CLOCK_SELECT_01_BIN);
+    compo_picturebox_set_pos(pic,72 + 20 / 2,178 + 20 / 2);
+    compo_setid(pic,COMD_PIC_SWITCH_ALARM);
+
+    pic = compo_picturebox_create(frm,alarm_label_get_switch(LABEL_SLEEP)? UI_BUF_I341001_20_ALARM_CLOCK_SELECT_00_BIN:UI_BUF_I341001_20_ALARM_CLOCK_SELECT_01_BIN);
+    compo_picturebox_set_pos(pic,72 + 20 / 2 + MOVE_X,178 + 20 / 2);
+    compo_setid(pic,COMD_PIC_SWITCH_SLEEP);
+
+    pic = compo_picturebox_create(frm,alarm_label_get_switch(LABEL_MEETING)? UI_BUF_I341001_20_ALARM_CLOCK_SELECT_00_BIN:UI_BUF_I341001_20_ALARM_CLOCK_SELECT_01_BIN);
+    compo_picturebox_set_pos(pic,72 + 20 / 2 + MOVE_X*2,178 + 20 / 2);
+    compo_setid(pic,COMD_PIC_SWITCH_MEETING);
+
+    pic = compo_picturebox_create(frm,alarm_label_get_switch(LABEL_DATING)? UI_BUF_I341001_20_ALARM_CLOCK_SELECT_00_BIN:UI_BUF_I341001_20_ALARM_CLOCK_SELECT_01_BIN);
+    compo_picturebox_set_pos(pic,72 + 20 / 2 + MOVE_X / 2,178 + 20 / 2 + MOVE_Y);
+    compo_setid(pic,COMD_PIC_SWITCH_DATING);
+
+    pic = compo_picturebox_create(frm,alarm_label_get_switch(LABEL_DINNER)? UI_BUF_I341001_20_ALARM_CLOCK_SELECT_00_BIN:UI_BUF_I341001_20_ALARM_CLOCK_SELECT_01_BIN);
+    compo_picturebox_set_pos(pic,72 + 20 / 2 + MOVE_X + MOVE_X / 2,178 + 20 / 2 + MOVE_Y);
+    compo_setid(pic,COMD_PIC_SWITCH_DINNER);
+
+    btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_CONFIRM_BIN);
+    compo_button_set_pos(btn_ok,GUI_SCREEN_CENTER_X,346 + 80 / 2);
+    compo_setid(btn_ok,COMD_BUTTON_CONFIRM);
+
+
 
     return frm;
 }
 
 static void func_alarm_clock_sub_label_process(void)
 {
+    f_alarm_clock_sub_label_t *f_alarm_clock_sub_label = (f_alarm_clock_sub_label_t *)func_cb.f_cb;
+    static u8 label = 0;
+    compo_picturebox_t* pic = NULL;
+    if(label != f_alarm_clock_sub_label->label)
+    {
+        label = f_alarm_clock_sub_label->label;
+        for(u8 i = 0; i < ALARM_LABEL_COUNT; i++)
+        {
+            pic = compo_getobj_byid(COMD_PIC_SWITCH_ALARM + i);
+            if(label == i)
+            {
+                compo_picturebox_set(pic,UI_BUF_I341001_20_ALARM_CLOCK_SELECT_00_BIN);
+            }
+            else
+            {
+                compo_picturebox_set(pic,UI_BUF_I341001_20_ALARM_CLOCK_SELECT_01_BIN);
+            }
+        }
+
+    }
     func_process();
 }
+
+void func_alarm_clock_sub_label_click()
+{
+    f_alarm_clock_sub_label_t *f_alarm_clock_sub_label = (f_alarm_clock_sub_label_t *)func_cb.f_cb;
+    int id = compo_get_button_id();
+    switch (id)
+    {
+        case COMD_PIC_LABEL_ALARM:
+            f_alarm_clock_sub_label->label = LABEL_ALARM;
+            break;
+        case COMD_PIC_LABEL_SLEEP:
+            f_alarm_clock_sub_label->label = LABEL_SLEEP;
+            break;
+        case COMD_PIC_LABEL_MEETING:
+            f_alarm_clock_sub_label->label = LABEL_MEETING;
+            break;
+        case COMD_PIC_LABEL_DATING:
+            f_alarm_clock_sub_label->label = LABEL_DATING;
+            break;
+        case COMD_PIC_LABEL_DINNER:
+            f_alarm_clock_sub_label->label = LABEL_DINNER;
+            break;
+        case COMD_BUTTON_CONFIRM:
+            set_alarm_label(sys_cb.alarm_edit_idx,f_alarm_clock_sub_label->label);
+            func_cb.sta = FUNC_ALARM_CLOCK_SUB_EDIT;
+            break;
+        default:
+            break;
+    }
+}
+
 static void func_alarm_clock_sub_label_message(size_msg_t msg)
 {
 
@@ -34,7 +191,7 @@ static void func_alarm_clock_sub_label_message(size_msg_t msg)
         case MSG_CTP_TOUCH:
             break;
         case MSG_CTP_CLICK:
-            //func_alarm_clock_sub_edit_card_click();
+            func_alarm_clock_sub_label_click();
             break;
 
         case MSG_CTP_SHORT_UP:

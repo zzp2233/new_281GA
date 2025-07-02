@@ -1469,6 +1469,28 @@ typedef struct func_alarm_sub_edit_hour_format_t_
     u8 am_pm;
 } func_alarm_sub_edithour_format_t;
 
+typedef enum
+{
+    LABEL_ALARM = 0,
+    LABEL_SLEEP,
+    LABEL_MEETING,
+    LABEL_DATING,
+    LABEL_DINNER,
+} ALARM_LABEL;
+
+// 获取闹钟标签
+u8 get_alarm_label( u8 index)
+{
+    ALARM_LABEL label;
+    //预留
+    return label;
+}
+
+void set_alarm_label(u8 index,  ALARM_LABEL label)
+{
+    //预留
+}
+
 static uint16_t label[5]=
 {
     STR_ALARM_CLOCK,    //闹钟
@@ -1656,7 +1678,7 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
 
     compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,20,180,34);
     compo_cardbox_text_set_align_center(cardbox,0, false);
-    u8 index = 0;//标签接口
+    u8 index = get_alarm_label(sys_cb.alarm_edit_idx);//标签接口
     compo_cardbox_text_set(cardbox,0,i18n[label[index]]);
     return frm;
 }
