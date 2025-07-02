@@ -10,7 +10,7 @@
 #define _UTE_PROJECT_CONFIG_AB281M_H_
 
 #define DEFAULT_BLE_DEV_NAME "T8"
-#define UTE_SW_VERSION "AB281MV000085"
+#define UTE_SW_VERSION "AB281MV000134"
 
 /*! 指定资源路径,如果不定义则使用对应项目号的路径,wang.luo 2025-01-07 */
 #define UTE_UI_CONFIG_PATCH "AB281M"
@@ -203,6 +203,8 @@
 #define UTE_WATCHS_DIALPLATE_CUBE_INDEX 1       // 立方体表盘索引
 #define UTE_WATCHS_DIALPLATE_LIGHT_CUBE_INDEX 0// 立方体光束表盘索引
 
+#define UTE_WATCHS_DIALPLATE_CUBE_APP_BG_UI 1       // 界面缩放UI
+
 #define UTE_MENU_STYLE_DOUBLE_NEXT_ENABLE   1  //双击切换菜单
 // 菜单样式枚举值集合 - 用于UI菜单显示风格配置
 #define UTE_CUI_SCREEN_MENU_STYLE { \
@@ -224,6 +226,10 @@
 /*! 床头钟模式(充电界面不息屏),wang.luo 2025-04-29 */
 #define UTE_MODULE_BEDSIDE_MODE_SUPPORT 1
 #define UTE_MODULE_BEDSIDE_MODE_LIGHT_LOW_SUPPORT 1 //床头灯默认亮度最底
+/*! 床头钟模式默认开关,wang.luo 2025-04-29 */
+// #define UTE_MODULE_BEDSIDE_MODE_DEFAULT_OPEN 1
+/*! 表盘预览图使用平面模式,wang.luo 2024-11-16 */
+#define UTE_MODULE_WATCH_PREVIEW_STYLE 1
 
 #define GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT      0
 #define GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT      1
