@@ -837,8 +837,8 @@ compo_form_t *func_stopwatch_form_create(void)
     char str_buff[10];
     txt_num = compo_textbox_create(frm, 8);     //当前计时
     compo_setid(txt_num, COMPO_ID_NUM_STOPWATCH_TIME);
-    compo_textbox_set_pos(txt_num, GUI_SCREEN_CENTER_X/2, sys_cb.stopwatch_rec_cnt ? 65 : 148);
-    compo_textbox_set_font(txt_num, UI_BUF_0FONT_FONT_NUM_54_BIN);
+    compo_textbox_set_pos(txt_num, GUI_SCREEN_CENTER_X/2-32, sys_cb.stopwatch_rec_cnt ? 65 : 148);
+    compo_textbox_set_font(txt_num, UI_BUF_0FONT_FONT_NUM_64_BIN);
     snprintf(str_buff, sizeof(str_buff), "%02d:%02d.%02d", min, sec, msec / 10);
     compo_textbox_set(txt_num, str_buff);
     compo_textbox_set_align_center(txt_num, false);
@@ -913,6 +913,10 @@ static void func_stopwatch_button_click(u32 key_flag)
                         compo_listbox_move_init_modify(listbox, 130+56*2, compo_listbox_gety_byidx(listbox,sys_cb.stopwatch_rec_cnt+1));
                     compo_listbox_update(listbox);
                 }
+                else
+                {
+                    compo_button_set_bgimg(btn_rest,UI_BUF_I341001_27_MORE_STOPWATCH_GRAY_STOPWATCH_BIN);
+                }
             }
             else//复位
             {
@@ -964,7 +968,7 @@ static void func_stopwatch_button_click(u32 key_flag)
             break;
     }
 
-    compo_textbox_set_pos(num_time, GUI_SCREEN_CENTER_X/2, sys_cb.stopwatch_rec_cnt ? 65 : 148);
+    compo_textbox_set_pos(num_time, GUI_SCREEN_CENTER_X/2-32, sys_cb.stopwatch_rec_cnt ? 65 : 148);
 }
 
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT

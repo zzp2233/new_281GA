@@ -1117,7 +1117,7 @@ static void func_timer_button_click(void)
 }
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
-#define PAGE_LOCATION_LAST            -303-34
+#define PAGE_LOCATION_LAST            -403-34
 #define PAGE_HEIGHT                   700
 #define CONTROL_LENGTH                20
 #define TIME_SET_TXT_SPACING          82
@@ -1222,8 +1222,8 @@ static const timer_txt_item_t tbl_timer_txt_item[] =
     {"5",       COMPO_ID_BTN_5MIN,  GUI_SCREEN_CENTER_X+GUI_SCREEN_CENTER_X/2,   GUI_SCREEN_HEIGHT/2.74*2+CONTROL_LENGTH,       UI_BUF_I341001_27_MORE_TIMER_BG1_BIN},
     {"10",      COMPO_ID_BTN_10MIN, GUI_SCREEN_CENTER_X-GUI_SCREEN_CENTER_X/2,   GUI_SCREEN_HEIGHT/2.74*3+CONTROL_LENGTH*2,       UI_BUF_I341001_27_MORE_TIMER_BG1_BIN},
     {"30",      COMPO_ID_BTN_30MIN, GUI_SCREEN_CENTER_X+GUI_SCREEN_CENTER_X/2,   GUI_SCREEN_HEIGHT/2.74*3+CONTROL_LENGTH*2,       UI_BUF_I341001_27_MORE_TIMER_BG1_BIN},
-    {"60",      COMPO_ID_BTN_60MIN, GUI_SCREEN_CENTER_X-GUI_SCREEN_CENTER_X/2,   GUI_SCREEN_HEIGHT/2.74*3+CONTROL_LENGTH*3,       UI_BUF_I341001_27_MORE_TIMER_BG1_BIN},
-    {i18n[STR_CUSTOM],      COMPO_ID_BTN_CUSTOM, GUI_SCREEN_CENTER_X+GUI_SCREEN_CENTER_X/2,  GUI_SCREEN_HEIGHT/2.74*3+CONTROL_LENGTH*3,       UI_BUF_I341001_27_MORE_TIMER_BG1_BIN},
+    {"60",      COMPO_ID_BTN_60MIN, GUI_SCREEN_CENTER_X-GUI_SCREEN_CENTER_X/2,   GUI_SCREEN_HEIGHT/2.74*4+CONTROL_LENGTH*3,       UI_BUF_I341001_27_MORE_TIMER_BG1_BIN},
+    {" ",       COMPO_ID_BTN_CUSTOM,GUI_SCREEN_CENTER_X+GUI_SCREEN_CENTER_X/2,   GUI_SCREEN_HEIGHT/2.74*4+CONTROL_LENGTH*3,       UI_BUF_I341001_27_MORE_TIMER_BG1_BIN},
 };
 
 //item列表，创建时遍历一下
@@ -1305,6 +1305,14 @@ static compo_form_t *func_timer_form_create_by_type(u8 page_type)
                 compo_setid(btn, tbl_timer_txt_item[idx].btn_id);
                 compo_button_set_pos(btn, tbl_timer_txt_item[idx].x, tbl_timer_txt_item[idx].y);
 
+                if (idx == TIMER_TXT_ITEM_CNT - 1)
+                {
+                    txt = compo_textbox_create_for_page(frm, page, strlen(i18n[STR_CUSTOM]));
+                    compo_textbox_set_location(txt, tbl_timer_txt_item[idx].x, tbl_timer_txt_item[idx].y, 98, 80);
+                    compo_textbox_set(txt, i18n[STR_CUSTOM]);
+                    break;
+                }
+
                 txt = compo_textbox_create_for_page(frm, page, strlen(tbl_timer_txt_item[idx].text));
                 compo_textbox_set_pos(txt, tbl_timer_txt_item[idx].x, tbl_timer_txt_item[idx].y-20);
                 compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_48_BIN);
@@ -1315,9 +1323,6 @@ static compo_form_t *func_timer_form_create_by_type(u8 page_type)
                 compo_textbox_set_pos(txt, tbl_timer_txt_item[idx].x, tbl_timer_txt_item[idx].y+28);
                 compo_textbox_set(txt, substr);
             }
-            btn = compo_button_create_page_by_image(frm, page, UI_BUF_I341001_27_MORE_TIMER_ADD_BIN);
-            compo_setid(btn, COMPO_ID_BTN_CUSTOM);
-            compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT/2.74*4+CONTROL_LENGTH);
 
             if (func_cb.sta == FUNC_TIMER)
             {
@@ -1348,6 +1353,8 @@ static compo_form_t *func_timer_form_create_by_type(u8 page_type)
             {
                 txt = compo_textbox_create(frm, 2);
                 compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_48_BIN);
+                if (tbl_timer_btn_item[i].y < GUI_SCREEN_CENTER_Y-TIME_SET_TXT_SPACING_SHIFT || tbl_timer_btn_item[i].y > GUI_SCREEN_CENTER_Y+TIME_SET_TXT_SPACING_SHIFT)
+                    compo_textbox_set_forecolor(txt, COLOR_GRAY);
                 compo_textbox_set(txt,tbl_timer_btn_item[i].text );
                 compo_setid(txt,tbl_timer_btn_item[i].txt_id);
                 compo_textbox_set_pos(txt,tbl_timer_btn_item[i].x,tbl_timer_btn_item[i].y-TIME_SET_TXT_SPACING_SHIFT);
@@ -1387,7 +1394,7 @@ static compo_form_t *func_timer_form_create_by_type(u8 page_type)
             compo_setid(btn, COMPO_ID_BTN_START);
             compo_button_set_pos(btn, 188+156/2, 347+80/2);
 
-            btn = compo_button_create_by_image(frm, UI_BUF_I341001_20_ALARM_CLOCK_CENCEL_BIN);  //close
+            btn = compo_button_create_by_image(frm, UI_BUF_I341001_27_MORE_TIMER_CANCEL_BIN);  //close
             compo_setid(btn, COMPO_ID_BTN_NO);
             compo_button_set_pos(btn, 24+156/2, 347+80/2);
             //新建数字
@@ -1396,9 +1403,9 @@ static compo_form_t *func_timer_form_create_by_type(u8 page_type)
             sec = SEC_TO_SEC(sys_cb.timer_left_sec);
             txt = compo_textbox_create(frm, 12);
             compo_setid(txt, COMPO_ID_NUM_COUNTDOWN);
-            compo_textbox_set_align_center(txt, true);     //左对齐显示
-            compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X, 168);
-            compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_54_BIN);
+            compo_textbox_set_align_center(txt, false);     //左对齐显示
+            compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X/2-32, 168);
+            compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_64_BIN);
             snprintf(str_buff, sizeof(str_buff), "%02d:%02d:%02d", hour, min, sec);
             compo_textbox_set(txt, str_buff);
 
