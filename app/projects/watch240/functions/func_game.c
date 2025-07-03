@@ -97,7 +97,7 @@ static const compo_listbox_item_t tbl_game_list[] =
 #if UTE_MODULE_SCREENS_BIRD_SUPPORT
     {STR_FLY_BIRD,    UI_BUF_I341001_17_GAME_BIRD_GAME_BIN,      .func_sta = FUNC_BIRD}, //小鸟
 #endif
-#if UTE_MODULE_SCREENS_TETRIS_SUPPORT
+#if 0//UTE_MODULE_SCREENS_TETRIS_SUPPORT
     {STR_FLY_BIRD,    UI_BUF_I341001_17_GAME_TETRIS_BIN,         .func_sta = FUNC_TETRIS},  //俄罗斯方块
 #endif
 };
