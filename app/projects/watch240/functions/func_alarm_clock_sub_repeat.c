@@ -34,7 +34,7 @@
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 static const compo_listbox_item_t tbl_weeks_list[] =
 {
-    {.str_idx = STR_EVERY_DAY,  .res_addr = UI_BUF_I341001_20_ALARM_CLOCK_OPEN_BIN, .item_mode = COMPO_LISTBOX_ITEM_MODE_NORMAL, .vidx = SYS_CTL_ACLOCK_EVERYDAY},
+    {.str_idx = STR_EVERY_DAY,  .item_mode = COMPO_LISTBOX_ITEM_MODE_NORMAL,},
     {.str_idx = STR_SUNDAY,     .item_mode = COMPO_LISTBOX_ITEM_MODE_SWITCH, .vidx = SYS_CTL_ACLOCK_SUN},
     {.str_idx = STR_MONDAY,     .item_mode = COMPO_LISTBOX_ITEM_MODE_SWITCH, .vidx = SYS_CTL_ACLOCK_MON},
     {.str_idx = STR_TUESDAY,    .item_mode = COMPO_LISTBOX_ITEM_MODE_SWITCH, .vidx = SYS_CTL_ACLOCK_TUE},
@@ -70,6 +70,8 @@ enum
     //图像
 //    COMPO_ID_PIC_REPETAT_NO_CLICK,
     COMPO_ID_PIC_REPETAT_YES_CLICK,
+
+    COMPO_ID_PIC_SWITCH,
 
 };
 typedef struct f_alarm_clock_sub_repeat_t_
@@ -394,6 +396,7 @@ static void func_alarm_clock_sub_repeat_button_click(void)
 
 }
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+static bool everyday_switch;
 //创建闹钟--重复窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
 compo_form_t *func_alarm_clock_sub_repeat_form_create(void)
 {
@@ -407,22 +410,27 @@ compo_form_t *func_alarm_clock_sub_repeat_form_create(void)
     //新建列表
     compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_TITLE_NORMAL);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_20_ALARM_CLOCK_LINE_BIN);
+
     listbox->item_height = 103;
+    compo_listbox_set(listbox, tbl_weeks_list, WEEKS_LIST_CNT);
+
     for (u8 i=0; i<LISTBOX_ITEM_CNT; i++)
     {
         widget_set_pos(listbox->item_bgimg[i],0, listbox->item_height - 1);
+
     }
-    compo_listbox_set(listbox, tbl_weeks_list, WEEKS_LIST_CNT);
 
     compo_setid(listbox, COMPO_ID_LISTBOX);
     compo_listbox_set_sta_icon(listbox, UI_BUF_I341001_20_ALARM_CLOCK_SELECT_BIN, 0);
 
-    //compo_listbox_item_t const *item = &listbox->item[listbox->item_idx[0]];
-    // u32 icon2 = UI_BUF_I341001_20_ALARM_CLOCK_OPEN_BIN;//(listbox->get_bit != NULL && listbox->get_bit(item->vidx) != 0) ? UI_BUF_I341001_20_ALARM_CLOCK_OPEN_BIN : UI_BUF_I341001_20_ALARM_CLOCK_GRAY_BUTTON_BIN;
-    // widget_icon_set(listbox->item[0], icon2);
+    u32 res_addr = (ALARM_GET_CYCLE(sys_cb.alarm_edit_idx) == 0x7f) ? UI_BUF_I341001_20_ALARM_CLOCK_OPEN_BIN : UI_BUF_I341001_20_ALARM_CLOCK_GRAY_BUTTON_BIN;
+    everyday_switch = (ALARM_GET_CYCLE(sys_cb.alarm_edit_idx) == 0x7f) ? true :false;
+    compo_picturebox_t *pic = compo_picturebox_create_for_page(frm, listbox->page, res_addr);
+    compo_picturebox_set_pos(pic, 286 + 58 / 2, 112/2);
+    compo_setid(pic, COMPO_ID_PIC_SWITCH);
 
     compo_listbox_set_bithook(listbox, bsp_sys_get_ctlbit);
-    compo_listbox_set_focus_byidx(listbox, 0);
+    compo_listbox_set_focus_byidx(listbox, 1);
 
     s32 last_y = compo_listbox_gety_byidx(listbox, WEEKS_LIST_CNT);
     //新建按钮
@@ -430,7 +438,7 @@ compo_form_t *func_alarm_clock_sub_repeat_form_create(void)
     btn = compo_button_create_page_by_image(frm,listbox->page, UI_BUF_I341001_20_ALARM_CLOCK_CONFIRM_BIN);
     compo_setid(btn, COMPO_ID_BTN_REPETAT_YES);
     compo_button_set_pos(btn, GUI_SCREEN_CENTER_X,last_y);
-    for (int i=0; i<WEEKS_LIST_CNT; i++)         //获取当前闹钟设置的星期
+    for (int i=0; i<WEEKS_LIST_CNT -1; i++)         //获取当前闹钟设置的星期
     {
         bsp_sys_set_ctlbit(SYS_CTL_ACLOCK_MON + i,(ALARM_GET_CYCLE(sys_cb.alarm_edit_idx) >> i) & 1);
     }
@@ -448,12 +456,44 @@ static void func_alarm_clock_sub_repeat_button_click(void)
     int week_idx;
     f_alarm_clock_sub_repeat_t *f_aclock = (f_alarm_clock_sub_repeat_t *)func_cb.f_cb;
     compo_listbox_t *listbox = f_aclock->listbox;
-
+    compo_picturebox_t *pic = compo_getobj_byid(COMPO_ID_PIC_SWITCH);
     week_idx = compo_listbox_select(listbox, ctp_get_sxy());
     if (week_idx >= 0)
     {
-        bsp_sys_reverse_ctlbit(tbl_weeks_list[week_idx].vidx);
+        if (week_idx == 0)
+        {
+            if(everyday_switch)
+            {
+                everyday_switch = false;
+                for (int i=0; i<WEEKS_LIST_CNT -1; i++)         //获取当前闹钟设置的星期
+                {
+                    bsp_sys_set_ctlbit(SYS_CTL_ACLOCK_MON + i,1);
+                }
+
+
+
+            }
+            else
+            {
+                everyday_switch = true;
+                for (int i=0; i<WEEKS_LIST_CNT -1; i++)         //获取当前闹钟设置的星期
+                {
+                    bsp_sys_set_ctlbit(SYS_CTL_ACLOCK_MON + i,0);
+                }
+            }
+            for (int i= 1; i<WEEKS_LIST_CNT; i++)         //获取当前闹钟设置的星期
+            {
+                bsp_sys_reverse_ctlbit(tbl_weeks_list[i].vidx);
+            }
+        }
+        else
+        {
+            bsp_sys_reverse_ctlbit(tbl_weeks_list[week_idx].vidx);
+            everyday_switch = false;
+        }
         compo_listbox_update(listbox);
+        u32 res_add = everyday_switch ? UI_BUF_I341001_20_ALARM_CLOCK_OPEN_BIN : UI_BUF_I341001_20_ALARM_CLOCK_GRAY_BUTTON_BIN;
+        compo_picturebox_set(pic, res_add);
     }
 
     switch (id)
