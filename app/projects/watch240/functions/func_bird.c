@@ -363,7 +363,7 @@ compo_form_t *func_bird_form_create(void)
     frm = compo_form_create(true);
 
     //背景图
-    compo = (component_t *)compo_picturebox_create_page(frm, UI_BUF_I341001_17_GAME_BIRD_BG00_BIN);
+    compo = (component_t *)compo_picturebox_create(frm, UI_BUF_I341001_17_GAME_BIRD_BG00_BIN);
     compo_picturebox_set_pos((compo_picturebox_t *)compo, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
 
     //stop pic
