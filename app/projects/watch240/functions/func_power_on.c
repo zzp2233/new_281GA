@@ -299,7 +299,7 @@ compo_form_t *func_power_on_form_create(void)
 static void func_power_on_disp_process(void)
 {
     f_power_on_t *f_power_on = (f_power_on_t *)func_cb.f_cb;
-    if(tick_check_expire(f_power_on->tick, 200))
+    if(tick_check_expire(f_power_on->tick, 100))
     {
         compo_picturebox_t *pic  = compo_getobj_byid(COMPO_PIC_ID);
 
