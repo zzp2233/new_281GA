@@ -16,6 +16,7 @@ typedef struct f_about_t_
 {
     page_tp_move_t *ptm;
 } f_about_t;
+
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
 #define SHAPE_HEIGTH  GUI_SCREEN_HEIGHT/4.5
 
@@ -283,6 +284,8 @@ compo_form_t *func_set_sub_about_form_create(void)
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
 #define SHAPE_HEIGTH  GUI_SCREEN_HEIGHT/4.5
 
+#define UTE_MODULE_SETTING_SUB_ABOUT_LONG_PAGE_SUPPORT 1
+
 //关于页面
 compo_form_t *func_set_sub_about_form_create(void)
 {
@@ -343,6 +346,17 @@ compo_form_t *func_set_sub_about_form_create(void)
     compo_textbox_set_align_center(txt,false);
     compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1 +GUI_SCREEN_CENTER_Y/1.8);
     compo_textbox_set_forecolor(txt, make_color(0x80,0x80,0x80));
+
+    ///创建页码点
+    compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_POINT_BIN);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 419+6);
+    compo_picturebox_cut(picbox, 1, 2);
+    compo_picturebox_set_visible(picbox, sys_cb.power_on_state ? false : true);
+
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_QR_CODE_BIN);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 554+170);
+    compo_picturebox_set_size(picbox, 310, 310);
+    compo_picturebox_set_visible(picbox, sys_cb.power_on_state ? true : false);
 
     return frm;
 }
@@ -595,9 +609,16 @@ static void func_set_sub_about_message(size_msg_t msg)
                 }
                 break;
 #endif  // UTE_MODULE_SETTING_SUB_ABOUT_LONG_PAGE_SUPPORT
+
+#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+            case MSG_CTP_SHORT_RIGHT:
+                func_switch_to(FUNC_POWER_ON_SCAN, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);
+                break;
+#else
             case MSG_CTP_SHORT_DOWN:
                 uteTaskGuiStartScreen(FUNC_POWER_ON_SCAN, FUNC_SWITCH_UD_ZOOM_DOWN | FUNC_SWITCH_AUTO,__func__);
                 break;
+#endif
             case KL_BACK:
                 uteTaskGuiStartScreen(FUNC_LONG_PRESS, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO,__func__);
                 break;
@@ -658,7 +679,7 @@ static void func_set_sub_about_enter(void)
     page_move_info_t info =
     {
         .title_used = true,
-        .page_size =  406,
+        .page_size =  sys_cb.power_on_state ? 902 : 578,
         .page_count = 1,
         .quick_jump_perc =10,
     };

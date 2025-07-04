@@ -1386,6 +1386,12 @@
 		<Unit filename="functions/func_scan.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_scan_about.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="functions/func_scan_expand.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_setting.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1562,10 +1568,6 @@
 		<Unit filename="ui.h" />
 		<Unit filename="ui_external.h" />
 		<Unit filename="xcfg.h" />
-		<Extensions>
-			<code_completion />
-			<envvars />
-			<debugger />
-		</Extensions>
+		<Extensions />
 	</Project>
 </CodeBlocks_project_file>

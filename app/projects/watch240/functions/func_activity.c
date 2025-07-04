@@ -55,6 +55,8 @@ enum
 
     STEP_DAY_TXT_UNIT_ID,
     STEP_WEEK_TXT_UNIT_ID,
+
+    COMPO_ID_SCROLLBAR,
 };
 
 typedef struct f_activity_t_
@@ -66,6 +68,8 @@ typedef struct f_activity_t_
     u8 activity_state;
     page_tp_move_t *ptm;
     bool uint_km;
+    u32 tick1;
+    bool touch_flag;
 } f_activity_t;
 
 
@@ -2677,6 +2681,13 @@ compo_form_t *func_activity_form_create(void)
 
 //////////////////////////////////////////////////////////////////////////////////
 
+    compo_scroll_t* scroll = compo_scroll_create(frm, SCROLL_TYPE_VERTICAL);
+    compo_setid(scroll, COMPO_ID_SCROLLBAR);
+    compo_scroll_set_w_r(scroll, 10);
+    compo_scroll_set_range(scroll, 96);
+    compo_scroll_set_pos(scroll, 356, 78);
+    compo_scroll_set_value(scroll, 0);
+    compo_scroll_set_edge_circle(scroll, true);
 
     return frm;
 }
@@ -2774,6 +2785,26 @@ static void func_activity_disp_handle(void)
         memset(txt_buf,'\0',sizeof(txt_buf));
         snprintf((char *)txt_buf, sizeof(txt_buf),"%d",uteModuleSportGetCurrDayKcalData());///千卡数据
         compo_textbox_set(textbox_kcal2, txt_buf);
+    }
+
+    s32 dx, dy;
+    s16 value = abs_s(f_activity->ptm->move_offset) * 1000 / abs_s(f_activity->ptm->down_spring_offset);
+    compo_scroll_t* scroll = compo_getobj_byid(COMPO_ID_SCROLLBAR);
+    compo_scroll_set_pos(scroll, 356, 78 - f_activity->ptm->move_offset);
+    compo_scroll_set_value(scroll, value);
+
+    if (f_activity->touch_flag)
+    {
+        f_activity->tick1 = tick_get();
+        widget_set_visible(scroll->scroll_bg, true);
+        widget_set_visible(scroll->scroll_fg, true);
+        f_activity->touch_flag = false;
+    }
+    f_activity->touch_flag = ctp_get_dxy(&dx, &dy);
+    if(tick_check_expire(f_activity->tick1, 3000))
+    {
+        widget_set_visible(scroll->scroll_bg, false);
+        widget_set_visible(scroll->scroll_fg, false);
     }
 }
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
@@ -3194,6 +3225,7 @@ static void func_activity_enter(void)
     };
     compo_page_move_init(f_activity->ptm, func_cb.frm_main->page_body, &info);
     f_activity->uint_km = uteModuleSystemtimeGetDistanceMiType();//英里
+    f_activity->touch_flag = true;
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     f_activity->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
     page_move_info_t info =

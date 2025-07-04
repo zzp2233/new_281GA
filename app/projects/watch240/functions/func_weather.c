@@ -418,7 +418,6 @@ enum
     CARBOX_LIST_2ID,
     COMPO_ID_TITLE_TIME,
     COMPO_ID_TXT_TIME,
-    COMPO_ID_SCROLLBAR,
 };
 
 typedef struct
@@ -669,33 +668,18 @@ compo_form_t *func_weather_form_create(void)
         return frm;
     }
 
-    picbox = compo_picturebox_create(frm, weather_bg);///背景图片
-    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y-1);
+    // 第二页 bg
+//    compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+//    compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y + GUI_SCREEN_HEIGHT - 24, GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT + 60);
+//    compo_shape_set_color(shape, make_color(110, 184, 242));
+    ///背景图片
+    picbox = compo_picturebox_create(frm, weather_bg);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
+    //compo_picturebox_set_size(picbox, GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT);
 
     picbox = compo_picturebox_create(frm, future_weather_icon[weather_list[get_weather_id[0]].res_addr]);///
     compo_picturebox_set_pos(picbox, 22+61, 98+61);
 
-    /*if(weather_no_data_flag)
-    {
-        picbox = compo_picturebox_create(frm, UI_BUF_I341001_12_WEATHER_102_56X76_BIN);
-        compo_picturebox_cut(picbox, 10, 11);
-        compo_picturebox_set_pos(picbox, 186+38, 118);
-
-        picbox = compo_picturebox_create(frm, UI_BUF_I341001_12_WEATHER_102_56X76_BIN);
-        compo_picturebox_cut(picbox, 10, 11);
-        compo_picturebox_set_pos(picbox, 186+84, 118);
-    }
-    else
-    {
-        compo_number_t *num = compo_number_create(frm, UI_BUF_I341001_12_WEATHER_102_56X76_BIN, 4);
-        compo_number_set_margin(num, 5);
-        compo_number_set_radix(num, 11, true);
-        compo_number_set(num, weather_date.fristDayCurrTemperature);
-        compo_number_set_align(num, 2);
-        compo_number_set_pos(num, 200, 100);
-        picbox = compo_picturebox_create(frm, displayInfo.isFahrenheit ? UI_BUF_I341001_12_WEATHER_01_BIN : UI_BUF_I341001_12_WEATHER_00_BIN);
-        compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X+compo_number_get_rel_location(num).wid/2+GUI_SCREEN_CENTER_X/3+10, GUI_SCREEN_CENTER_Y-GUI_SCREEN_CENTER_Y/2-6);
-    }*/
     memset(str_buff,0,sizeof(str_buff));
     if(weather_no_data_flag)
     {
@@ -737,7 +721,6 @@ compo_form_t *func_weather_form_create(void)
     txt = compo_textbox_create(frm,strlen(i18n[weather_list[get_weather_id[0]].txt_num]));
     compo_textbox_set_pos(txt,200,202);
     compo_textbox_set_align_center(txt, false);
-    //compo_textbox_set_forecolor(txt, make_color(0x98,0xd0,0xff));
     compo_textbox_set(txt, i18n[weather_list[get_weather_id[0]].txt_num]);
 
     //更新时间
@@ -747,7 +730,7 @@ compo_form_t *func_weather_form_create(void)
         if (weather_date.updateTime.day == time.day)
         {
             func_12hour_convert_t hours = func_convert_to_12hour(weather_date.updateTime.hour);
-            snprintf(str_buff, sizeof(str_buff), "%d:%d", hours.hour, weather_date.updateTime.min);
+            snprintf(str_buff, sizeof(str_buff), "%02d:%02d", hours.hour, weather_date.updateTime.min);
         }
         else
         {
@@ -771,24 +754,18 @@ compo_form_t *func_weather_form_create(void)
     else
         compo_textbox_set(txt, "更新时间");
 
-    //紫外线icon
-    //picbox = compo_picturebox_create(frm,UI_BUF_I341001_12_WEATHER_UV_BIN);///背景图片
-    //compo_picturebox_set_pos(picbox, 72+22,293+22);
-    //紫外线data
+    //紫外线data txt
     txt = compo_textbox_create(frm,strlen(i18n[weather_uv[uteModuleWeatherGetUltravioletLevel(weather_date.fristDayWeatherUltraviolet)]]));
     compo_textbox_set_location(txt, 0, 308, GUI_SCREEN_WIDTH-19, 40);
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_right_align(txt, true);
     compo_textbox_set(txt,i18n[weather_uv[uteModuleWeatherGetUltravioletLevel(weather_date.fristDayWeatherUltraviolet)]]);
-    //紫外线txt
     txt = compo_textbox_create(frm,strlen(i18n[STR_UV]));
     compo_textbox_set_pos(txt,19,308);
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set(txt,i18n[STR_UV]);
-    //湿度icon
-    //picbox = compo_picturebox_create(frm,UI_BUF_I341001_12_WEATHER_HUMIDITY_BIN);///背景图片
-    //compo_picturebox_set_pos(picbox, 261+14,294+20);
-    //湿度data
+
+    //湿度data txt
     memset(str_humidity_buff,0,sizeof(str_humidity_buff));
     snprintf(str_humidity_buff,sizeof(str_humidity_buff),"%d%%",weather_date.fristDayWeatherHumidity);
     txt = compo_textbox_create(frm,strlen(str_humidity_buff));
@@ -796,31 +773,35 @@ compo_form_t *func_weather_form_create(void)
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_right_align(txt, true);
     compo_textbox_set(txt,str_humidity_buff);
-    //湿度txt
     txt = compo_textbox_create(frm,strlen(i18n[STR_HUMIDITY]));
     compo_textbox_set_pos(txt, 19, 361);
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set(txt,i18n[STR_HUMIDITY]);
+
     ///设置标题栏名字///
     txt = compo_textbox_create(frm,strlen(i18n[STR_WEATHER]));
     compo_textbox_set_location(txt,GUI_SCREEN_WIDTH/12,GUI_SCREEN_HEIGHT/21.8,140,GUI_SCREEN_HEIGHT/(284/28));
     compo_textbox_set(txt, i18n[STR_WEATHER]);
     compo_textbox_set_align_center(txt, false);
 
-    //未来天气txt 第二页
+    //第二页
+    // 未来天气txt
     txt = compo_textbox_create(frm,strlen(i18n[STR_FUTURE_WEATHER]));
     compo_textbox_set_location(txt,GUI_SCREEN_WIDTH/12,GUI_SCREEN_HEIGHT+GUI_SCREEN_HEIGHT/21.8,260,GUI_SCREEN_HEIGHT/(284/28));
     compo_textbox_set(txt,i18n[STR_FUTURE_WEATHER]);
     compo_textbox_set_align_center(txt, false);
 
+    //更新提醒
     txt = compo_textbox_create(frm,strlen(i18n[STR_PLEASE_APP_DATA]));
     compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 808, 320, widget_text_get_max_height());
     compo_textbox_set(txt,i18n[STR_PLEASE_APP_DATA]);
+    compo_textbox_set_visible(txt, (weather_date.updateTime.day + 2) < time.day ? true : false);
 
     //服务商logo
     picbox = compo_picturebox_create(frm,UI_BUF_I341001_12_WEATHER_ICON_LOGO01_BIN);
-    compo_picturebox_set_pos(picbox, 282+24, 860);
-    for(int i=0; i<4; i++)
+    compo_picturebox_set_pos(picbox, 282+24, (weather_date.updateTime.day + 2) < time.day ? 860 : 830);
+
+    for(int i = 0; i < 4; i++)
     {
         //星期 txt
         txt = compo_textbox_create(frm, 20);
@@ -855,7 +836,6 @@ compo_form_t *func_weather_form_create(void)
         compo_textbox_set_right_align(txt, true);
         compo_textbox_set(txt, str_buff);
     }
-    //widget_page_set_client(frm->page_body, 0, page_y);
 
     compo_scroll_t* scroll = compo_scroll_create(frm, SCROLL_TYPE_VERTICAL);
     compo_setid(scroll, CARBOX_ID);
@@ -3614,7 +3594,7 @@ static void func_weather_enter(void)
         .page_size = 900,
         .page_count = 1,
         .quick_jump_perc = 80,
-        .jump_perc = 20,
+        //.jump_perc = 20,
         //.up_over_perc = 10,
         //.down_over_perc = 10,
     };

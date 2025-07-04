@@ -15,6 +15,7 @@ enum
 {
     COMPO_ID_BTN_SKIP = 1,
     COMPO_ID_BTN_ABOUT,
+    COMPO_ID_BTN_EXPAND,
 };
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
 
@@ -198,8 +199,9 @@ compo_form_t *func_power_on_scan_form_create(void)
     compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 419+6);
     compo_picturebox_cut(picbox, 0, 2);
 
-    picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_QR_CODE_BIN);
-    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 184);
+    btn = compo_button_create_by_image(frm, UI_BUF_I341001_1_START_QR_CODE_BIN);
+    compo_button_set_pos(btn,GUI_SCREEN_CENTER_X, 184);
+    compo_setid(btn, COMPO_ID_BTN_EXPAND);
 
     /*static const uint8_t maxSizeQrCodeLink = 140;
     char *qr_str = (char *)uteModulePlatformMemoryAlloc(maxSizeQrCodeLink);
@@ -223,6 +225,10 @@ static void func_power_on_click_handler(void)
             //uteTaskGuiStartScreen(FUNC_CLOCK, 0, __func__);
             break;
         case COMPO_ID_BTN_ABOUT:
+            func_switch_to(FUNC_SCAN_ABOUT, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
+            break;
+        case COMPO_ID_BTN_EXPAND:
+            func_switch_to(FUNC_SCAN_EXPAND, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
             break;
         default:
             break;
@@ -368,11 +374,16 @@ static void func_power_on_scan_message(size_msg_t msg)
                 func_power_on_click_handler();
 #endif
                 break;
+
+#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
             case MSG_CTP_SHORT_RIGHT:
                 func_switch_to(FUNC_POWER_ON_LANGUAGE, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);
                 break;
             case MSG_CTP_SHORT_UP:
+#else
+            case MSG_CTP_SHORT_LEFT:
                 func_switch_to(FUNC_SET_SUB_ABOUT, FUNC_SWITCH_UD_ZOOM_UP | FUNC_SWITCH_AUTO);
+#endif
                 break;
             case MSG_CTP_LONG:
                 task_stack_init();  //任务堆栈
