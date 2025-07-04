@@ -470,7 +470,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_MIN_VLA);
 
-    picbox = compo_picturebox_create(frm, UI_BUF_I341001_7_SPO2_ICON_MINI_1_BIN);
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_7_SPO2_ICON_MAX_1_BIN);
     compo_picturebox_set_pos(picbox, 46 + 26 / 2,358+21/2);
     compo_setid(picbox,COMPO_ID_PIC_MAX);
 
