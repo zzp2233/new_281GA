@@ -59,6 +59,22 @@ compo_form_t *func_oxygen_about_form_create(void)
     return frm;
 }
 
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+compo_form_t *func_oxygen_about_form_create(void)
+{
+    compo_form_t *frm = compo_form_create(true);
+    u16 page_size=0;
+
+    // //设置标题栏
+    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
+    compo_form_set_title(frm, i18n[STR_BLOOD_OXYGEN_UINT]);
+
+    ///设置图片
+    compo_picturebox_t * picbox = compo_picturebox_create(frm, UI_BUF_I341001_7_SPO2_BLOOD_OXYGEN_SATURATION_BIN);
+    compo_picturebox_set_pos(picbox, 33 + 213 / 2, 89 + 142 / 2);
+
+    return frm;
+}
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
 compo_form_t *func_oxygen_about_form_create(void)
 {
@@ -230,10 +246,15 @@ static void func_oxygen_about_message(size_msg_t msg)
 static void func_oxygen_about_process(void)
 {
     f_oxygen_about_t *f_oxygen_about = (f_oxygen_about_t *)func_cb.f_cb;
+
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+
+#elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
     if(f_oxygen_about->ptm)
     {
         compo_page_move_process(f_oxygen_about->ptm);
     }
+#endif
     func_process();
 }
 
@@ -243,7 +264,9 @@ static void func_oxygen_about_enter(void)
     func_cb.f_cb = func_zalloc(sizeof(f_oxygen_about_t));
     func_cb.frm_main = func_oxygen_about_form_create();
     f_oxygen_about_t *f_oxygen_about = (f_oxygen_about_t *)func_cb.f_cb;
-#if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+
+#elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
     f_oxygen_about->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
     page_move_info_t info =
     {
