@@ -590,6 +590,7 @@ static void func_blood_oxygen_disp_handle(void)
 static void func_blood_oxygen_date_refresh(void)
 {
     compo_textbox_t *text_value = compo_getobj_byid(COMPO_ID_TXT_VALUE);
+    compo_textbox_t *text_uint = compo_getobj_byid(COMPO_ID_PIC_UNIT);
     compo_textbox_t *max_value = compo_getobj_byid(COMPO_ID_MAX_VLA);
     compo_textbox_t *min_value = compo_getobj_byid(COMPO_ID_MIN_VLA);
     compo_textbox_t *txt_nodate = compo_getobj_byid(COMPO_ID_TXT_NODATE);
@@ -613,7 +614,7 @@ static void func_blood_oxygen_date_refresh(void)
         snprintf(txt_buf,sizeof(txt_buf),"--");
     }
     compo_textbox_set(text_value,txt_buf);
-
+    compo_textbox_set_visible(text_uint,oxygen_val ? true : false);
     compo_textbox_set_visible(text_tip,oxygen_val ? true : false);
 
     uteModuleBloodoxygenGetLastTestTime(&time);
@@ -712,8 +713,7 @@ static void func_blood_oxygen_layout_init(u8 state)
             compo_textbox_set_visible(text_time,true);
             compo_textbox_set_visible(text_value,true);
             compo_textbox_set_visible(pic_uint,true);
-            compo_textbox_set_visible(text_start,true);
-            compo_textbox_set_visible(text_start,true);
+            compo_textbox_set(text_start,"开始测量");
             compo_textbox_set_visible(text_start,true);
             compo_button_set_visible(btn_start, true);
             compo_picturebox_set_visible(picbox_about,true);
@@ -741,8 +741,6 @@ static void func_blood_oxygen_layout_init(u8 state)
             compo_textbox_set_visible(text_value,false);
             compo_textbox_set_visible(pic_uint,false);
             compo_textbox_set_visible(text_start,false);
-            compo_textbox_set_visible(text_start,false);
-            compo_textbox_set_visible(text_start,false);
             compo_button_set_visible(btn_start, false);
             compo_picturebox_set_visible(picbox_about,false);
             compo_button_set_visible(btn_about, false);
@@ -768,8 +766,7 @@ static void func_blood_oxygen_layout_init(u8 state)
             compo_textbox_set_visible(text_time,true);
             compo_textbox_set_visible(text_value,true);
             compo_textbox_set_visible(pic_uint,true);
-            compo_textbox_set_visible(text_start,true);
-            compo_textbox_set_visible(text_start,true);
+            compo_textbox_set(text_start,"重新测量");
             compo_textbox_set_visible(text_start,true);
             compo_button_set_visible(btn_start, true);
             compo_picturebox_set_visible(picbox_about,true);
@@ -798,8 +795,6 @@ static void func_blood_oxygen_layout_init(u8 state)
             compo_textbox_set_visible(text_value,false);
             compo_textbox_set_visible(pic_uint,false);
             compo_textbox_set_visible(text_start,false);
-            compo_textbox_set_visible(text_start,false);
-            compo_textbox_set_visible(text_start,false);
             compo_button_set_visible(btn_start, false);
             compo_picturebox_set_visible(picbox_about,false);
             compo_button_set_visible(btn_about, false);
@@ -825,8 +820,6 @@ static void func_blood_oxygen_layout_init(u8 state)
             compo_textbox_set_visible(text_time,false);
             compo_textbox_set_visible(text_value,false);
             compo_textbox_set_visible(pic_uint,false);
-            compo_textbox_set_visible(text_start,false);
-            compo_textbox_set_visible(text_start,false);
             compo_textbox_set_visible(text_start,false);
             compo_button_set_visible(btn_start, false);
             compo_picturebox_set_visible(picbox_about,false);
