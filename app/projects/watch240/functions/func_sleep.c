@@ -468,7 +468,7 @@ compo_form_t *func_sleep_form_create(void)
     }
     else
     {
-        snprintf(buf, sizeof(buf), "--");///* 总睡眠小时*/
+        //snprintf(buf, sizeof(buf), "--");///* 总睡眠小时*/
         pic = compo_picturebox_create(frm, UI_BUF_I341001_9_SLEEP_NO_DATE00_BIN);
         compo_picturebox_set_pos(pic, 75+32, 205);
     }
@@ -489,7 +489,7 @@ compo_form_t *func_sleep_form_create(void)
     }
     else
     {
-        snprintf(buf, sizeof(buf), "--");///* 总睡眠分钟*/
+        //snprintf(buf, sizeof(buf), "--");///* 总睡眠分钟*/
         pic = compo_picturebox_create(frm, UI_BUF_I341001_9_SLEEP_NO_DATE00_BIN);
         compo_picturebox_set_pos(pic, 203+32, 205);
     }
@@ -499,7 +499,7 @@ compo_form_t *func_sleep_form_create(void)
     compo_textbox_set_autoroll_mode(txt, 0);
     compo_textbox_set(txt, i18n[STR_MIN]);
 //////////////////////////////////////////////////////////////////////
-    pic = compo_picturebox_create(frm, UI_BUF_I341001_9_SLEEP_DATE_BG1_BIN);///* 无数据*/
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_9_SLEEP_DATE_BG1_BIN);///* 画图背景*/
     compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 311);
 
     memset(buf,0,sizeof(buf));
@@ -509,6 +509,12 @@ compo_form_t *func_sleep_form_create(void)
     }
     else
     {
+        txt = compo_textbox_create(frm,strlen(i18n[STR_NO_DATA]));///* 无数据*/
+        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 311, 300, 80);
+        compo_textbox_set_multiline(txt, true);
+        widget_text_set_ellipsis(txt->txt, false);      //避免既有滚动又有省略号的情况
+        compo_textbox_set(txt, i18n[STR_NO_DATA]);
+
         snprintf(buf, sizeof(buf), "--:--");
     }
     txt = compo_textbox_create(frm,strlen(buf));

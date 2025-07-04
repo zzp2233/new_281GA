@@ -380,9 +380,10 @@ static void func_power_on_scan_message(size_msg_t msg)
                 func_switch_to(FUNC_POWER_ON_LANGUAGE, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);
                 break;
             case MSG_CTP_SHORT_UP:
+                func_switch_to(FUNC_SET_SUB_ABOUT, FUNC_SWITCH_UD_ZOOM_UP | FUNC_SWITCH_AUTO);
 #else
             case MSG_CTP_SHORT_LEFT:
-                func_switch_to(FUNC_SET_SUB_ABOUT, FUNC_SWITCH_UD_ZOOM_UP | FUNC_SWITCH_AUTO);
+                func_switch_to(FUNC_SET_SUB_ABOUT, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
 #endif
                 break;
             case MSG_CTP_LONG:
