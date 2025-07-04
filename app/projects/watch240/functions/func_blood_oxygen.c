@@ -57,7 +57,15 @@ enum
     COMPO_ID_PIC_MIN,
     COMPO_ID_PIC_CHART,
     COMPO_ID_TXT_NODATE,
-    COMPO_ID_SHAPE_BG,
+
+    COMPO_ID_PIC_GIF,
+    COMPO_ID_TXT_TIP,
+
+    COMPO_ID_TXT_MES_FAIL,
+
+    COMPO_ID_TXT_WEAR_FAIL,
+
+    COMPO_ID_BTN_RSTART,
 };
 
 typedef struct f_blood_oxygen_t_
@@ -511,13 +519,46 @@ compo_form_t *func_blood_oxygen_form_create(void)
         compo_chartbox_set_value(chart, i, chart_info, COLOR_RED);
     }
 
-    //compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
-    //compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT);
-    //compo_shape_set_visible(shape,false);
-    //compo_shape_set_color(shape,make_color(0x00,0x00,0x00));
-    //compo_setid(shape,COMPO_ID_SHAPE_BG);
+    //测量中界面
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_7_SPO2_ICON_GIF_BIN);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 137 + 124 / 2);
+    compo_picturebox_cut(picbox, 0, 12);
+    compo_picturebox_set_visible(picbox,false);
+    compo_setid(picbox,COMPO_ID_PIC_GIF);
+
+    textbox = compo_textbox_create(frm, 12);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,300 + 46 / 2,300,46);
+    compo_textbox_set_visible(textbox,false);
+    compo_textbox_set(textbox,"测量中...");
+    compo_setid(textbox,COMPO_ID_TXT_TEST);
+
+    textbox = compo_textbox_create(frm, 30);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,358 + 46 / 2,300,46);
+    compo_textbox_set_visible(textbox,false);
+    compo_textbox_set(textbox,"请保持手腕静止");
+    compo_setid(textbox,COMPO_ID_TXT_TIP);
 
 
+    //测量失败
+    textbox = compo_textbox_create(frm, 100);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,300,150);
+    compo_textbox_set_visible(textbox,false);
+    compo_textbox_set_multiline(textbox,true);
+    compo_textbox_set(textbox,"请系紧佩戴，确保手表背面紧贴手腕，并保持静止。");
+    compo_setid(textbox,COMPO_ID_TXT_MES_FAIL);
+
+    btn = compo_button_create_by_image(frm,UI_BUF_I341001_7_SPO2_AGAIN01_BIN);
+    compo_button_set_pos(btn,GUI_SCREEN_CENTER_X,346 + 80 / 2);
+    compo_button_set_visible(btn, false);
+    compo_setid(btn,COMPO_ID_BTN_RSTART);
+
+    //佩戴检测失败
+    textbox = compo_textbox_create(frm, 30);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,300,100);
+    compo_textbox_set_visible(textbox,false);
+    compo_textbox_set_multiline(textbox,true);
+    compo_textbox_set(textbox,"请佩戴手表测量");
+    compo_setid(textbox,COMPO_ID_TXT_WEAR_FAIL);
 
     return frm;
 }
@@ -525,30 +566,286 @@ compo_form_t *func_blood_oxygen_form_create(void)
 static void func_blood_oxygen_disp_handle(void)
 {
     f_blood_oxygen_t *f_bo = (f_blood_oxygen_t *)func_cb.f_cb;
-    compo_picturebox_t * picbox = compo_getobj_byid(COMPO_ID_PIC_BG);
-    compo_picturebox_t * pic_uint = compo_getobj_byid(COMPO_ID_PIC_UNIT);
-    compo_textbox_t *textbox = compo_getobj_byid(COMPO_ID_TXT_VALUE);
-    compo_button_t *btn = compo_getobj_byid(COMPO_ID_AGAIN_BTN);
-    compo_chartbox_t* chart = compo_getobj_byid(COMPO_ID_CHART_VALUE);
-    compo_textbox_t *max_value = compo_getobj_byid(COMPO_ID_MAX_VLA);
-    compo_textbox_t *min_value = compo_getobj_byid(COMPO_ID_MIN_VLA);
-    //compo_shape_t *shape = compo_getobj_byid(COMPO_ID_SHAPE_BG);
-
-    u8 state = f_bo->blood_oxygen_state;
-    switch (state)
+    compo_picturebox_t * picbox_gif = compo_getobj_byid(COMPO_ID_PIC_GIF);
+    uint8_t state = f_bo->blood_oxygen_state;
+    static uint8_t index_pic = 0;
+    switch(state)
     {
-        case BO_STA_IDLE:
-
-            break;
         case BO_STA_TESTING:
-            printf("czh line %d\n",__LINE__);
-            //compo_shape_set_visible(shape,true);
+            if(tick_check_expire(f_bo->tick_start, 100))
+            {
+                f_bo->tick_start = tick_get();
+                index_pic++;
+                index_pic > 11 ? (index_pic = 0) : index_pic;
+                compo_picturebox_cut(picbox_gif, index_pic, 12);
+            }
             break;
         case BO_STA_SUCCSEE:
             break;
+        default:
+            break;
+    }
+}
+
+static void func_blood_oxygen_date_refresh(void)
+{
+    compo_textbox_t *text_value = compo_getobj_byid(COMPO_ID_TXT_VALUE);
+    compo_textbox_t *max_value = compo_getobj_byid(COMPO_ID_MAX_VLA);
+    compo_textbox_t *min_value = compo_getobj_byid(COMPO_ID_MIN_VLA);
+    compo_textbox_t *txt_nodate = compo_getobj_byid(COMPO_ID_TXT_NODATE);
+    compo_chartbox_t* chart = compo_getobj_byid(COMPO_ID_CHART_VALUE);
+    compo_textbox_t *text_tip = compo_getobj_byid(COMPO_ID_TXT_TMEE_TIP);
+    compo_textbox_t *text_time = compo_getobj_byid(COMPO_ID_TXT_TMEE);
+
+    char txt_buf[20];
+    uint8_t oxygen_max;
+    uint8_t oxygen_min;
+    uint8_t oxygen_val = uteModuleBloodoxygenGetValue();
+    ute_module_bloodoxygen_test_time_t *time = NULL;
+    uteModuleBloodoxygenGetMinMaxValue(&oxygen_min,&oxygen_max);
+
+    if(oxygen_val)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d",oxygen_val);
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"--");
+    }
+    compo_textbox_set(text_value,txt_buf);
+
+    compo_textbox_set_visible(text_tip,oxygen_val ? true : false);
+
+    uteModuleBloodoxygenGetLastTestTime(&time);
+    snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time->hour,time->min);
+    compo_textbox_set(text_time,txt_buf);
+    compo_textbox_set_visible(text_time,oxygen_val ? true : false);
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    if(oxygen_max > 0 && oxygen_max != 255)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d%",oxygen_max);
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"--");
+    }
+    compo_textbox_set(max_value,txt_buf);
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    if(oxygen_min > 0 && oxygen_min != 255)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d%",oxygen_min);
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"--");
+    }
+    compo_textbox_set(min_value,txt_buf);
+
+    uint8_t oxygen_date[24];
+    uteModuleBloodoxygenGetTodayHistoryData(oxygen_date,24);///获取一天的血氧
+#if DATE_DEBUG
+    for (int i=0; i<24; i++)
+    {
+        oxygen_date[i] = get_random(101);
+    }
+    oxygen_date[1] = 0;
+    oxygen_date[23] = 100;
+#endif
+    int crc = 0;
+    for (int i=0; i<24; i++)
+    {
+        crc = crc + oxygen_date[i];
+    }
+    compo_textbox_set_visible(txt_nodate,crc ? false : true);
+
+    chart_t chart_info;
+    chart_info.y = 0;
+    chart_info.width = 6;   ///像素点
+    for (int i=0; i<24; i++)
+    {
+        chart_info.x = i*chart_info.width + i*7;
+        chart_info.height = oxygen_date[i]*1.25;///心率数据转换为柱形条显示数据
+        compo_chartbox_set_value(chart, i, chart_info, COLOR_RED);
+    }
+
+}
+
+
+static void func_blood_oxygen_layout_init(u8 state)
+{
+    f_blood_oxygen_t *f_bo = (f_blood_oxygen_t *)func_cb.f_cb;
+    compo_picturebox_t * picbox = compo_getobj_byid(COMPO_ID_PIC_BG);
+    compo_textbox_t *text_tip = compo_getobj_byid(COMPO_ID_TXT_TMEE_TIP);
+    compo_textbox_t *text_time = compo_getobj_byid(COMPO_ID_TXT_TMEE);
+    compo_picturebox_t * pic_uint = compo_getobj_byid(COMPO_ID_PIC_UNIT);
+    compo_textbox_t *text_value = compo_getobj_byid(COMPO_ID_TXT_VALUE);
+    compo_textbox_t *text_start = compo_getobj_byid(COMPO_ID_TXT_START);
+
+    compo_button_t *btn_start = compo_getobj_byid(COMPO_ID_BTN_START);
+
+    compo_picturebox_t * picbox_about = compo_getobj_byid(COMPO_ID_ABOUT_PIC);
+    compo_button_t *btn_about = compo_getobj_byid(COMPO_ID_ABOUT_BTN);
+
+    compo_textbox_t *max_value = compo_getobj_byid(COMPO_ID_MAX_VLA);
+    compo_textbox_t *min_value = compo_getobj_byid(COMPO_ID_MIN_VLA);
+    compo_picturebox_t * picbox_max = compo_getobj_byid(COMPO_ID_PIC_MAX);
+    compo_picturebox_t * picbox_min = compo_getobj_byid(COMPO_ID_PIC_MIN);
+    compo_picturebox_t * picbox_chart = compo_getobj_byid(COMPO_ID_PIC_CHART);
+    compo_textbox_t *txt_nodate = compo_getobj_byid(COMPO_ID_TXT_NODATE);
+    compo_chartbox_t* chart = compo_getobj_byid(COMPO_ID_CHART_VALUE);
+
+    compo_picturebox_t * picbox_gif = compo_getobj_byid(COMPO_ID_PIC_GIF);
+    compo_textbox_t *txt_test = compo_getobj_byid(COMPO_ID_TXT_TEST);
+    compo_textbox_t *txt_tip = compo_getobj_byid(COMPO_ID_TXT_TIP);
+
+    compo_textbox_t *txt_fail = compo_getobj_byid(COMPO_ID_TXT_MES_FAIL);
+    compo_textbox_t *txt_w_fail = compo_getobj_byid(COMPO_ID_TXT_WEAR_FAIL);
+    compo_button_t *btn_rstart = compo_getobj_byid(COMPO_ID_BTN_RSTART);
+
+    switch (state)
+    {
+        case BO_STA_IDLE:
+            compo_picturebox_set_visible(picbox,true);
+            compo_textbox_set_visible(text_tip,true);
+            compo_textbox_set_visible(text_time,true);
+            compo_textbox_set_visible(text_value,true);
+            compo_textbox_set_visible(pic_uint,true);
+            compo_textbox_set_visible(text_start,true);
+            compo_textbox_set_visible(text_start,true);
+            compo_textbox_set_visible(text_start,true);
+            compo_button_set_visible(btn_start, true);
+            compo_picturebox_set_visible(picbox_about,true);
+            compo_button_set_visible(btn_about, true);
+            compo_textbox_set_visible(max_value,true);
+            compo_textbox_set_visible(min_value,true);
+            compo_picturebox_set_visible(picbox_max,true);
+            compo_picturebox_set_visible(picbox_min,true);
+            compo_picturebox_set_visible(picbox_chart,true);
+            compo_textbox_set_visible(txt_nodate,true);
+            widget_set_visible(chart->chart, true);
+
+            compo_picturebox_set_visible(picbox_gif,false);
+            compo_textbox_set_visible(txt_test,false);
+            compo_textbox_set_visible(txt_tip,false);
+
+            compo_textbox_set_visible(txt_fail,false);
+            compo_textbox_set_visible(txt_w_fail,false);
+            func_blood_oxygen_date_refresh();
+            break;
+        case BO_STA_TESTING:
+            compo_picturebox_set_visible(picbox,false);
+            compo_textbox_set_visible(text_tip,false);
+            compo_textbox_set_visible(text_time,false);
+            compo_textbox_set_visible(text_value,false);
+            compo_textbox_set_visible(pic_uint,false);
+            compo_textbox_set_visible(text_start,false);
+            compo_textbox_set_visible(text_start,false);
+            compo_textbox_set_visible(text_start,false);
+            compo_button_set_visible(btn_start, false);
+            compo_picturebox_set_visible(picbox_about,false);
+            compo_button_set_visible(btn_about, false);
+            compo_textbox_set_visible(max_value,false);
+            compo_textbox_set_visible(min_value,false);
+            compo_picturebox_set_visible(picbox_max,false);
+            compo_picturebox_set_visible(picbox_min,false);
+            compo_picturebox_set_visible(picbox_chart,false);
+            compo_textbox_set_visible(txt_nodate,false);
+            widget_set_visible(chart->chart, false);
+
+            compo_textbox_set_visible(txt_fail,false);
+            compo_textbox_set_visible(txt_w_fail,false);
+            compo_button_set_visible(btn_rstart, false);
+
+            compo_picturebox_set_visible(picbox_gif,true);
+            compo_textbox_set_visible(txt_test,true);
+            compo_textbox_set_visible(txt_tip,true);
+            break;
+        case BO_STA_SUCCSEE:
+            compo_picturebox_set_visible(picbox,true);
+            compo_textbox_set_visible(text_tip,true);
+            compo_textbox_set_visible(text_time,true);
+            compo_textbox_set_visible(text_value,true);
+            compo_textbox_set_visible(pic_uint,true);
+            compo_textbox_set_visible(text_start,true);
+            compo_textbox_set_visible(text_start,true);
+            compo_textbox_set_visible(text_start,true);
+            compo_button_set_visible(btn_start, true);
+            compo_picturebox_set_visible(picbox_about,true);
+            compo_button_set_visible(btn_about, true);
+            compo_textbox_set_visible(max_value,true);
+            compo_textbox_set_visible(min_value,true);
+            compo_picturebox_set_visible(picbox_max,true);
+            compo_picturebox_set_visible(picbox_min,true);
+            compo_picturebox_set_visible(picbox_chart,true);
+            compo_textbox_set_visible(txt_nodate,true);
+            widget_set_visible(chart->chart, true);
+
+            compo_textbox_set_visible(txt_fail,false);
+            compo_textbox_set_visible(txt_w_fail,false);
+            compo_button_set_visible(btn_rstart, false);
+
+            compo_picturebox_set_visible(picbox_gif,false);
+            compo_textbox_set_visible(txt_test,false);
+            compo_textbox_set_visible(txt_tip,false);
+            func_blood_oxygen_date_refresh();
+            break;
         case BO_STA_FAIL:
+            compo_picturebox_set_visible(picbox,false);
+            compo_textbox_set_visible(text_tip,false);
+            compo_textbox_set_visible(text_time,false);
+            compo_textbox_set_visible(text_value,false);
+            compo_textbox_set_visible(pic_uint,false);
+            compo_textbox_set_visible(text_start,false);
+            compo_textbox_set_visible(text_start,false);
+            compo_textbox_set_visible(text_start,false);
+            compo_button_set_visible(btn_start, false);
+            compo_picturebox_set_visible(picbox_about,false);
+            compo_button_set_visible(btn_about, false);
+            compo_textbox_set_visible(max_value,false);
+            compo_textbox_set_visible(min_value,false);
+            compo_picturebox_set_visible(picbox_max,false);
+            compo_picturebox_set_visible(picbox_min,false);
+            compo_picturebox_set_visible(picbox_chart,false);
+            compo_textbox_set_visible(txt_nodate,false);
+            widget_set_visible(chart->chart, false);
+
+            compo_textbox_set_visible(txt_fail,true);
+            compo_textbox_set_visible(txt_w_fail,false);
+            compo_button_set_visible(btn_rstart, true);
+
+            compo_picturebox_set_visible(picbox_gif,false);
+            compo_textbox_set_visible(txt_test,false);
+            compo_textbox_set_visible(txt_tip,false);
             break;
         case BO_STA_UNWEAR:
+            compo_picturebox_set_visible(picbox,false);
+            compo_textbox_set_visible(text_tip,false);
+            compo_textbox_set_visible(text_time,false);
+            compo_textbox_set_visible(text_value,false);
+            compo_textbox_set_visible(pic_uint,false);
+            compo_textbox_set_visible(text_start,false);
+            compo_textbox_set_visible(text_start,false);
+            compo_textbox_set_visible(text_start,false);
+            compo_button_set_visible(btn_start, false);
+            compo_picturebox_set_visible(picbox_about,false);
+            compo_button_set_visible(btn_about, false);
+            compo_textbox_set_visible(max_value,false);
+            compo_textbox_set_visible(min_value,false);
+            compo_picturebox_set_visible(picbox_max,false);
+            compo_picturebox_set_visible(picbox_min,false);
+            compo_picturebox_set_visible(picbox_chart,false);
+            compo_textbox_set_visible(txt_nodate,false);
+            widget_set_visible(chart->chart, false);
+
+            compo_textbox_set_visible(txt_fail,false);
+            compo_textbox_set_visible(txt_w_fail,true);
+            compo_button_set_visible(btn_rstart, true);
+
+            compo_picturebox_set_visible(picbox_gif,false);
+            compo_textbox_set_visible(txt_test,false);
+            compo_textbox_set_visible(txt_tip,false);
             break;
         default :
             break;
@@ -568,20 +865,15 @@ static void func_blood_oxygen_button_click(void)
             {
                 uteModuleBloodoxygenStartSingleTesting(); /// 开启测试
                 f_bo->blood_oxygen_state = BO_STA_TESTING;
+                func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
             }
         }
-        case COMPO_ID_AGAIN_BTN:
+        break;
+        case COMPO_ID_BTN_RSTART:
         {
-            if(f_bo->blood_oxygen_state == BO_STA_TESTING)
-            {
-                uteModuleBloodoxygenStopSingleTesting();
-                f_bo->blood_oxygen_state = BO_STA_IDLE;
-            }
-            else
-            {
-                uteModuleBloodoxygenStartSingleTesting(); /// 开启测试
-                f_bo->blood_oxygen_state = BO_STA_TESTING;
-            }
+            uteModuleBloodoxygenStartSingleTesting(); /// 开启测试
+            f_bo->blood_oxygen_state = BO_STA_TESTING;
+            func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
 
         }
         break;
@@ -1989,12 +2281,66 @@ static void func_blood_oxygen_disp_handle(void)
 static void func_blood_oxygen_button_click(void)
 {}
 #endif // GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
+#define TIME_OUT (60)
 //血氧界面刷新、事件处理
 static void func_blood_oxygen_process(void)
 {
     f_blood_oxygen_t *f_bo = (f_blood_oxygen_t *)func_cb.f_cb;
-    printf("CZH line %d\n",__LINE__);
+    static int time_count = 0;
+    if(f_bo == NULL)
+    {
+        return;
+    }
+    if(tick_check_expire(f_bo->tick, 100))
+    {
+        time_count++;
+        f_bo->tick = tick_get();
+        if(uteModuleBloodoxygenIsWear() && uteModuleBloodoxygenIsTesting())
+        {
+            reset_guioff_delay();
+        }
+        if(f_bo->blood_oxygen_state == BO_STA_TESTING)
+        {
+            if (!uteModuleBloodoxygenIsWear() && !uteModuleBloodoxygenIsTesting() &&(time_count / 10 > TIME_OUT / 10))
+            {
+                time_count = 0;
+                f_bo->blood_oxygen_state = BO_STA_UNWEAR;
+                uteModuleBloodoxygenStopSingleTesting();
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+                func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
+            }
+            else if (uteModuleBloodoxygenIsWear() && (time_count / 10 > (TIME_OUT / 2)) && (!bsp_sensor_spo2_data_get()))
+            {
+                time_count = 0;
+                f_bo->blood_oxygen_state = BO_STA_FAIL;
+                uteModuleBloodoxygenStopSingleTesting();
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+                func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
+            }
+            else if(uteModuleBloodoxygenIsTesting() && uteModuleBloodoxygenIsWear() && bsp_sensor_spo2_data_get() && time_count / 10 >= TIME_OUT)
+            {
+                time_count = 0;
+                f_bo->blood_oxygen_state = BO_STA_SUCCSEE;
+                uteModuleBloodoxygenStopSingleTesting();
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+                func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
+            }
+        }
+    }
+    if(f_bo->ptm)
+    {
+        compo_page_move_process(f_bo->ptm);
+    }
+    func_blood_oxygen_disp_handle();
+    func_process();
+}
+#else
+//血氧界面刷新、事件处理
+static void func_blood_oxygen_process(void)
+{
+    f_blood_oxygen_t *f_bo = (f_blood_oxygen_t *)func_cb.f_cb;
     if(f_bo == NULL)
     {
         return;
@@ -2026,11 +2372,10 @@ static void func_blood_oxygen_process(void)
     {
         compo_page_move_process(f_bo->ptm);
     }
-    printf("CZH line %d\n",__LINE__);
     func_blood_oxygen_disp_handle();
     func_process();
 }
-
+#endif
 //血氧功能消息处理
 static void func_blood_oxygen_message(size_msg_t msg)
 {
@@ -2065,7 +2410,6 @@ static void func_blood_oxygen_enter(void)
     func_cb.frm_main = func_blood_oxygen_form_create();
     f_bo->tick_start = tick_get();
     tft_set_temode(0);
-    printf("CZH line %d\n",__LINE__);
 #if GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT
 
 #if GUI_SCREEN_SIZE_360X360RGB_I338002_SUPPORT
@@ -2109,7 +2453,6 @@ void func_blood_oxygen(void)
     while (func_cb.sta == FUNC_BLOOD_OXYGEN)
     {
         func_blood_oxygen_process();
-        printf("CZH line %d\n",__LINE__);
         func_blood_oxygen_message(msg_dequeue());
     }
     func_blood_oxygen_exit();
