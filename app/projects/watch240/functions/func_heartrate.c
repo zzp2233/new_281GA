@@ -38,11 +38,9 @@ enum
     COMPO_ID_MAX_VLA,
     COMPO_ID_MIN_VLA,
     COMPO_ID_PIC_ABOUT,
-    COMPO_ID_ABOUT_BTN,
     COMPO_ID_TXT_TEST,
     COMPO_ID_CHART_VALUE,
 
-    COMPO_ID_ABOUT_PIC,
     COMPO_ID_TXT_TMEE_TIP,
     COMPO_ID_TXT_TMEE,
     COMPO_ID_TXT_START,
@@ -60,6 +58,13 @@ enum
     COMPO_ID_TXT_WEAR_FAIL,
 
     COMPO_ID_BTN_RSTART,
+
+    COMPO_ID_TXT_REST,
+    COMPO_ID_TXT_WEEK,
+    COMPO_ID_TXT_DATE,
+    COMPO_ID_TXT_UINT,
+    COMPO_ID_TXT_CHART,
+    COMPO_ID_PIC_STAC_BG,
 };
 
 typedef struct f_heartrate_t_
@@ -472,7 +477,7 @@ enum
     HEART_STA_FAIL,            //测量失败
     HEART_STA_UNWEAR,          //未佩戴
 };
-#define DATE_DEBUG 1
+#define DATE_DEBUG 0
 //创建心率窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
 compo_form_t *func_heartrate_form_create(void)
 {
@@ -480,7 +485,7 @@ compo_form_t *func_heartrate_form_create(void)
     //新建窗体
     compo_form_t *frm = compo_form_create(true);
     int heart_value = uteModuleHeartGetHeartValue();
-    ute_module_heart_test_time_t *time = NULL;
+    ute_module_heart_test_time_t time;
 
     // //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
@@ -504,7 +509,7 @@ compo_form_t *func_heartrate_form_create(void)
     textbox = compo_textbox_create(frm, 20);
     uteModuleHeartGetLastTestTime(&time);
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time->hour,time->min);
+    snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
     compo_textbox_set_visible(textbox,heart_value ? true :false);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,165,146,133,46);
@@ -546,17 +551,6 @@ compo_form_t *func_heartrate_form_create(void)
     compo_button_t *btn = compo_button_create(frm);///重新/测量按钮
     compo_button_set_location(btn,GUI_SCREEN_CENTER_X,390 + 40 / 2, 150, 80);
     compo_setid(btn,COMPO_ID_BTN_START);
-
-    picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_ABOUT_BIN);//////关于
-    compo_picturebox_set_pos(picbox,212 + 30 / 2,75 + 30 / 2);
-    compo_setid(picbox,COMPO_ID_ABOUT_PIC);
-
-    btn = compo_button_create(frm);
-    compo_button_set_location(btn,212 + 30 / 2,75 + 30 / 2,80,80);///关于
-    compo_setid(btn,COMPO_ID_ABOUT_BTN);
-////////////////////////////////////////////////////////////////////
-
-    //uteModuleBloodoxygenGetMinMaxValue(&oxygen_min,&oxygen_max);
 
     memset(txt_buf,0,sizeof(txt_buf));
     if(uteModuleHeartGetMaxHeartValue() > 0 && uteModuleHeartGetMaxHeartValue() != 255)
@@ -637,7 +631,7 @@ compo_form_t *func_heartrate_form_create(void)
     {
         chart_info.x = i*chart_info.width + i*7;
         chart_info.height = heart_date[i]*1.52;///心率数据转换为柱形条显示数据
-        compo_chartbox_set_value(chart, i, chart_info, COLOR_RED);
+        compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x74,0x00));
     }
 
     //测量中界面
@@ -688,6 +682,7 @@ compo_form_t *func_heartrate_form_create(void)
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_forecolor(textbox,make_color(0xff,0x74,0x00));
     compo_textbox_set(textbox,i18n[STR_RESTING_HEART]);
+    compo_setid(textbox,COMPO_ID_TXT_REST);
 
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleHeartrGetCurrDayStaticHeartData());
@@ -707,11 +702,13 @@ compo_form_t *func_heartrate_form_create(void)
 //////////////////////////////////////////////////////////////////////////////////
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_RESTING_HEART_RATE_BG_BIN);
     compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X,550 + 170 / 2);
+    compo_setid(picbox,COMPO_ID_PIC_STAC_BG);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_WEEK7_HEART]) );///7天平均静态心率
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,747 + 46 / 2,300, widget_text_get_max_height());
     compo_textbox_set(textbox,i18n[STR_WEEK7_HEART]);
     compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    compo_setid(textbox,COMPO_ID_TXT_WEEK);
 
     memset(txt_buf,0,sizeof(txt_buf));
     if( uteModuleHeartrGetLast7DayAvgStaticHeartData() > 0 && uteModuleHeartrGetLast7DayAvgStaticHeartData() != 255)
@@ -724,16 +721,17 @@ compo_form_t *func_heartrate_form_create(void)
     }
     textbox = compo_textbox_create(frm, 3 );///7天平均静态心率 数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_38_BIN);
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X-106,784,100,50);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X-106,784 + 11,100,50);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set(textbox,txt_buf);
     compo_textbox_set_right_align(textbox,true);
+    compo_setid(textbox,COMPO_ID_TXT_DATE);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]) );///次/分
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,784+11,107, widget_text_get_max_height());
     compo_textbox_set(textbox,i18n[STR_PER_MINUTE]);
-    // compo_setid(textbox,COMPO_ID_HEART_STATIC_BPM_TXT);
+    compo_setid(textbox,COMPO_ID_TXT_UINT);
 
     uint8_t heart_week_date[7];
     uteModuleHeartrGetWeekDayStaticHeartData(heart_week_date);///获取心率
@@ -741,6 +739,7 @@ compo_form_t *func_heartrate_form_create(void)
     chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC_U, 7);///图表内的柱形图
     compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X,570 + 126 / 2,318,126);
     compo_chartbox_set_pixel(chart, 1);
+    compo_setid(chart,COMPO_ID_TXT_CHART);
 #if DATE_DEBUG
     for (int i=0; i<7; i++)
     {
@@ -753,7 +752,7 @@ compo_form_t *func_heartrate_form_create(void)
     chart_info.width = 18;   ///像素点
     for (int i=0; i<7; i++)
     {
-        chart_info.x = i*chart_info.width + i*49+18;
+        chart_info.x = i*chart_info.width + i*31+5;
         chart_info.height = heart_week_date[i]*1.26;///心率数据转换为柱形条显示数据
         compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x74,0x00));
     }
@@ -771,11 +770,13 @@ static void func_blood_heart_date_refresh(void)
     compo_textbox_t *text_tip = compo_getobj_byid(COMPO_ID_TXT_TMEE_TIP);
     compo_textbox_t *text_time = compo_getobj_byid(COMPO_ID_TXT_TMEE);
 
+    compo_textbox_t *text_sta_value = compo_getobj_byid(COMPO_ID_HEART_STATIC_VALUE_TXT);
+    compo_textbox_t *text_static_value = compo_getobj_byid(COMPO_ID_TXT_DATE);
     char txt_buf[20];
     uint8_t heart_max;
     uint8_t heart_min;
     int heart_val = uteModuleHeartGetHeartValue();
-    ute_module_heart_test_time_t *time = NULL;
+    ute_module_heart_test_time_t time;
 
     if(heart_val)
     {
@@ -787,12 +788,11 @@ static void func_blood_heart_date_refresh(void)
     }
     compo_textbox_set(text_value,txt_buf);
     compo_textbox_set_visible(text_tip,heart_val ? true : false);
-
+    memset(txt_buf,0,sizeof(txt_buf));
     uteModuleHeartGetLastTestTime(&time);
-    snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time->hour,time->min);
+    snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
     compo_textbox_set(text_time,txt_buf);
     compo_textbox_set_visible(text_time,heart_val ? true : false);
-
     memset(txt_buf,0,sizeof(txt_buf));
     if(uteModuleHeartGetMaxHeartValue() > 0 && uteModuleHeartGetMaxHeartValue() != 255)
     {
@@ -839,13 +839,28 @@ static void func_blood_heart_date_refresh(void)
     {
         chart_info.x = i*chart_info.width + i*7;
         chart_info.height = heart_date[i]*1.25;///心率数据转换为柱形条显示数据
-        compo_chartbox_set_value(chart, i, chart_info, COLOR_RED);
+        compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x74,0x00));
     }
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleHeartrGetCurrDayStaticHeartData());
+    compo_textbox_set_visible(text_sta_value, true);
+    compo_textbox_set(text_sta_value,txt_buf);
+    memset(txt_buf,0,sizeof(txt_buf));
+    if( uteModuleHeartrGetLast7DayAvgStaticHeartData() > 0 && uteModuleHeartrGetLast7DayAvgStaticHeartData() != 255)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleHeartrGetLast7DayAvgStaticHeartData());
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"--");
+    }
+    compo_textbox_set(text_static_value,txt_buf);
+    compo_textbox_set_visible(text_static_value, true);
 
 }
 
 
-static void func_blood_oxygen_layout_init(u8 state)
+static void func_heart_layout_init(u8 state)
 {
     f_heartrate_t *f_heartrate = (f_heartrate_t *)func_cb.f_cb;
     compo_picturebox_t * picbox = compo_getobj_byid(COMPO_ID_PIC_BG);
@@ -855,9 +870,6 @@ static void func_blood_oxygen_layout_init(u8 state)
     compo_textbox_t *text_start = compo_getobj_byid(COMPO_ID_TXT_START);
 
     compo_button_t *btn_start = compo_getobj_byid(COMPO_ID_BTN_START);
-
-    compo_picturebox_t * picbox_about = compo_getobj_byid(COMPO_ID_ABOUT_PIC);
-    compo_button_t *btn_about = compo_getobj_byid(COMPO_ID_ABOUT_BTN);
 
     compo_textbox_t *max_value = compo_getobj_byid(COMPO_ID_MAX_VLA);
     compo_textbox_t *min_value = compo_getobj_byid(COMPO_ID_MIN_VLA);
@@ -875,6 +887,15 @@ static void func_blood_oxygen_layout_init(u8 state)
     compo_textbox_t *txt_w_fail = compo_getobj_byid(COMPO_ID_TXT_WEAR_FAIL);
     compo_button_t *btn_rstart = compo_getobj_byid(COMPO_ID_BTN_RSTART);
 
+    compo_textbox_t *text_sta_value = compo_getobj_byid(COMPO_ID_HEART_STATIC_VALUE_TXT);
+    compo_picturebox_t *picbox_sta_bg = compo_getobj_byid(COMPO_ID_PIC_STAC_BG);
+    compo_textbox_t *txt_uint = compo_getobj_byid(COMPO_ID_HEART_STATIC_BPM_TXT);
+    compo_textbox_t *txt_rest = compo_getobj_byid(COMPO_ID_TXT_REST);
+    compo_textbox_t *txt_week = compo_getobj_byid(COMPO_ID_TXT_WEEK);
+    compo_textbox_t *text_static_value = compo_getobj_byid(COMPO_ID_TXT_DATE);
+    compo_textbox_t *txt_uint1 = compo_getobj_byid(COMPO_ID_TXT_UINT);
+    compo_chartbox_t* chart_sta  = compo_getobj_byid(COMPO_ID_TXT_CHART);
+
     switch (state)
     {
         case HEART_STA_IDLE:
@@ -885,8 +906,6 @@ static void func_blood_oxygen_layout_init(u8 state)
             compo_textbox_set(text_start,"开始测量");
             compo_textbox_set_visible(text_start,true);
             compo_button_set_visible(btn_start, true);
-            compo_picturebox_set_visible(picbox_about,true);
-            compo_button_set_visible(btn_about, true);
             compo_textbox_set_visible(max_value,true);
             compo_textbox_set_visible(min_value,true);
             compo_picturebox_set_visible(picbox_max,true);
@@ -894,6 +913,15 @@ static void func_blood_oxygen_layout_init(u8 state)
             compo_picturebox_set_visible(picbox_chart,true);
             compo_textbox_set_visible(txt_nodate,true);
             widget_set_visible(chart->chart, true);
+
+            compo_textbox_set_visible(text_sta_value,true);
+            compo_picturebox_set_visible(picbox_sta_bg,true);
+            compo_textbox_set_visible(txt_uint,true);
+            compo_textbox_set_visible(txt_rest,true);
+            compo_textbox_set_visible(txt_week,true);
+            compo_textbox_set_visible(text_static_value,true);
+            compo_textbox_set_visible(txt_uint1,true);
+            widget_set_visible(chart_sta->chart,true);
 
             compo_picturebox_set_visible(picbox_gif,false);
             compo_textbox_set_visible(txt_test,false);
@@ -910,8 +938,6 @@ static void func_blood_oxygen_layout_init(u8 state)
             compo_textbox_set_visible(text_value,false);
             compo_textbox_set_visible(text_start,false);
             compo_button_set_visible(btn_start, false);
-            compo_picturebox_set_visible(picbox_about,false);
-            compo_button_set_visible(btn_about, false);
             compo_textbox_set_visible(max_value,false);
             compo_textbox_set_visible(min_value,false);
             compo_picturebox_set_visible(picbox_max,false);
@@ -919,6 +945,15 @@ static void func_blood_oxygen_layout_init(u8 state)
             compo_picturebox_set_visible(picbox_chart,false);
             compo_textbox_set_visible(txt_nodate,false);
             widget_set_visible(chart->chart, false);
+
+            compo_textbox_set_visible(text_sta_value,false);
+            compo_picturebox_set_visible(picbox_sta_bg,false);
+            compo_textbox_set_visible(txt_uint,false);
+            compo_textbox_set_visible(txt_rest,false);
+            compo_textbox_set_visible(txt_week,false);
+            compo_textbox_set_visible(text_static_value,false);
+            compo_textbox_set_visible(txt_uint1,false);
+            widget_set_visible(chart_sta->chart,false);
 
             compo_textbox_set_visible(txt_fail,false);
             compo_textbox_set_visible(txt_w_fail,false);
@@ -936,8 +971,6 @@ static void func_blood_oxygen_layout_init(u8 state)
             compo_textbox_set(text_start,"重新测量");
             compo_textbox_set_visible(text_start,true);
             compo_button_set_visible(btn_start, true);
-            compo_picturebox_set_visible(picbox_about,true);
-            compo_button_set_visible(btn_about, true);
             compo_textbox_set_visible(max_value,true);
             compo_textbox_set_visible(min_value,true);
             compo_picturebox_set_visible(picbox_max,true);
@@ -945,6 +978,15 @@ static void func_blood_oxygen_layout_init(u8 state)
             compo_picturebox_set_visible(picbox_chart,true);
             compo_textbox_set_visible(txt_nodate,true);
             widget_set_visible(chart->chart, true);
+
+            compo_textbox_set_visible(text_sta_value,true);
+            compo_picturebox_set_visible(picbox_sta_bg,true);
+            compo_textbox_set_visible(txt_uint,true);
+            compo_textbox_set_visible(txt_rest,true);
+            compo_textbox_set_visible(txt_week,true);
+            compo_textbox_set_visible(text_static_value,true);
+            compo_textbox_set_visible(txt_uint1,true);
+            widget_set_visible(chart_sta->chart,true);
 
             compo_textbox_set_visible(txt_fail,false);
             compo_textbox_set_visible(txt_w_fail,false);
@@ -962,8 +1004,6 @@ static void func_blood_oxygen_layout_init(u8 state)
             compo_textbox_set_visible(text_value,false);
             compo_textbox_set_visible(text_start,false);
             compo_button_set_visible(btn_start, false);
-            compo_picturebox_set_visible(picbox_about,false);
-            compo_button_set_visible(btn_about, false);
             compo_textbox_set_visible(max_value,false);
             compo_textbox_set_visible(min_value,false);
             compo_picturebox_set_visible(picbox_max,false);
@@ -971,6 +1011,15 @@ static void func_blood_oxygen_layout_init(u8 state)
             compo_picturebox_set_visible(picbox_chart,false);
             compo_textbox_set_visible(txt_nodate,false);
             widget_set_visible(chart->chart, false);
+
+            compo_textbox_set_visible(text_sta_value,false);
+            compo_picturebox_set_visible(picbox_sta_bg,false);
+            compo_textbox_set_visible(txt_uint,false);
+            compo_textbox_set_visible(txt_rest,false);
+            compo_textbox_set_visible(txt_week,false);
+            compo_textbox_set_visible(text_static_value,false);
+            compo_textbox_set_visible(txt_uint1,false);
+            widget_set_visible(chart_sta->chart,false);
 
             compo_textbox_set_visible(txt_fail,true);
             compo_textbox_set_visible(txt_w_fail,false);
@@ -987,8 +1036,6 @@ static void func_blood_oxygen_layout_init(u8 state)
             compo_textbox_set_visible(text_value,false);
             compo_textbox_set_visible(text_start,false);
             compo_button_set_visible(btn_start, false);
-            compo_picturebox_set_visible(picbox_about,false);
-            compo_button_set_visible(btn_about, false);
             compo_textbox_set_visible(max_value,false);
             compo_textbox_set_visible(min_value,false);
             compo_picturebox_set_visible(picbox_max,false);
@@ -996,6 +1043,15 @@ static void func_blood_oxygen_layout_init(u8 state)
             compo_picturebox_set_visible(picbox_chart,false);
             compo_textbox_set_visible(txt_nodate,false);
             widget_set_visible(chart->chart, false);
+
+            compo_textbox_set_visible(text_sta_value,false);
+            compo_picturebox_set_visible(picbox_sta_bg,false);
+            compo_textbox_set_visible(txt_uint,false);
+            compo_textbox_set_visible(txt_rest,false);
+            compo_textbox_set_visible(txt_week,false);
+            compo_textbox_set_visible(text_static_value,false);
+            compo_textbox_set_visible(txt_uint1,false);
+            widget_set_visible(chart_sta->chart,false);
 
             compo_textbox_set_visible(txt_fail,false);
             compo_textbox_set_visible(txt_w_fail,true);
@@ -1028,31 +1084,36 @@ static void func_heartrate_refresh(void)
                 index_pic++;
                 index_pic > 19 ? (index_pic = 0) : index_pic;
                 compo_picturebox_cut(picbox_gif, index_pic, 20);
-
-
-                if (!uteModuleHeartIsWear() &&(time_count / 10 > TIME_OUT / 10))
+                time_count++;
+                if (!uteModuleHeartIsWear())
                 {
                     time_count = 0;
-                    f_heartrate->heart_state = HEART_STA_UNWEAR;
-                    uteModuleBloodoxygenStopSingleTesting();
+                    f_heartrate->heart_state = HEART_STA_IDLE;
+                    func_heart_layout_init(f_heartrate->heart_state);
+                    uteModuleHeartStopSingleTesting(TYPE_HEART);
+                    uteModuleGuiCommonDisplayOffAllowGoBack(true);
                     uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
-                    func_blood_oxygen_layout_init(f_heartrate->heart_state);
+                    msgbox("请佩戴测量手表", NULL, NULL, MSGBOX_MODE_BTN_OK, MSGBOX_MSG_TYPE_NONE);
                 }
-                else if (uteModuleHeartIsWear() && (time_count / 10 > (TIME_OUT / 2)) && (!bsp_sensor_hrs_data_get()))
+                else if (uteModuleHeartIsWear() && (time_count / 10 > (TIME_OUT / 2)) && (!bsp_sensor_hrs_data_get() || bsp_sensor_hrs_data_get() == 255))
                 {
                     time_count = 0;
-                    f_heartrate->heart_state = HEART_STA_FAIL;
-                    uteModuleBloodoxygenStopSingleTesting();
+                    f_heartrate->heart_state = HEART_STA_IDLE;
+                    func_heart_layout_init(f_heartrate->heart_state);
+                    uteModuleHeartStopSingleTesting(TYPE_HEART);
+                    uteModuleGuiCommonDisplayOffAllowGoBack(true);
                     uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
-                    func_blood_oxygen_layout_init(f_heartrate->heart_state);
+                    msgbox(i18n[STR_WEAR_CHECK], NULL, NULL, MSGBOX_MODE_BTN_OK, MSGBOX_MSG_TYPE_NONE);
+
                 }
                 else if(uteModuleHeartIsWear() == true && bsp_sensor_hrs_data_get() > 0 && bsp_sensor_hrs_data_get() != 255&& time_count / 10 >= TIME_OUT)  ///佩戴处理
                 {
                     time_count = 0;
                     f_heartrate->heart_state = HEART_STA_SUCCSEE;
-                    uteModuleBloodoxygenStopSingleTesting();
+                    uteModuleHeartStopSingleTesting(TYPE_HEART);
+                    uteModuleGuiCommonDisplayOffAllowGoBack(true);
                     uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
-                    func_blood_oxygen_layout_init(f_heartrate->heart_state);
+                    func_heart_layout_init(f_heartrate->heart_state);
                 }
             }
             break;
@@ -1073,23 +1134,22 @@ static void func_heartrate_click_handler(void)
         {
             if(f_heartrate->heart_state == HEART_STA_IDLE)
             {
-                uteModuleBloodoxygenStartSingleTesting(); /// 开启测试
+                uteModuleHeartStartSingleTesting(TYPE_HEART);
+                uteModuleGuiCommonDisplayOffAllowGoBack(false);
                 f_heartrate->heart_state = HEART_STA_TESTING;
-                func_blood_oxygen_layout_init(f_heartrate->heart_state);
+                func_heart_layout_init(f_heartrate->heart_state);
             }
         }
         break;
         case COMPO_ID_BTN_RSTART:
         {
-            uteModuleBloodoxygenStartSingleTesting(); /// 开启测试
+            uteModuleHeartStartSingleTesting(TYPE_HEART);
+            uteModuleGuiCommonDisplayOffAllowGoBack(false);
             f_heartrate->heart_state = HEART_STA_TESTING;
-            func_blood_oxygen_layout_init(f_heartrate->heart_state);
+            func_heart_layout_init(f_heartrate->heart_state);
 
         }
         break;
-        case COMPO_ID_ABOUT_BTN:
-            uteTaskGuiStartScreen(FUNC_HEAR_ABOUT, 0, __func__);
-            break;
     }
 }
 
@@ -3151,12 +3211,17 @@ static void func_heartrate_process(void)
     {
         compo_page_move_process(f_heartrate->ptm);
     }
-
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    if(f_heartrate->heart_state == HEART_STA_TESTING)
+    {
+        reset_guioff_delay();
+    }
+#else
     if(bsp_sensor_hr_work_status() && uteModuleHeartGetWorkMode() == HR_WORK_MODE_HR && uteModuleHeartGetHeartValue() == 0 && uteModuleHeartIsWear())//解决未佩戴时心率界面不灭屏问题
     {
         reset_guioff_delay();
     }
-
+#endif
     func_heartrate_refresh();
     func_process();
 }
@@ -3169,15 +3234,25 @@ static void func_heartrate_message(size_msg_t msg)
     switch (msg)
     {
         case MSG_CTP_TOUCH:
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+            if(f_heartrate->heart_state == HEART_STA_IDLE || f_heartrate->heart_state == HEART_STA_SUCCSEE)
+            {
+                if(f_heartrate->ptm)
+                {
+                    compo_page_move_touch_handler(f_heartrate->ptm);
+                }
+            }
+#else
             if(f_heartrate->ptm)
             {
                 compo_page_move_touch_handler(f_heartrate->ptm);
             }
+#endif
             break;
         case MSG_CTP_CLICK:
 //            func_cb.sta = FUNC_HEART_WARNING;
 #if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT \
-    || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
+    || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             func_heartrate_click_handler();
 #endif
             break;
@@ -3215,8 +3290,20 @@ static void func_heartrate_enter(void)
     };
     compo_page_move_init(f_heartrate->ptm, func_cb.frm_main->page_body, &info);
     func_cb.flag_animation = false;
-
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    f_heartrate_t *f_heartrate = (f_heartrate_t *)func_cb.f_cb;
+    f_heartrate->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
+    page_move_info_t info =
+    {
+        .title_used = true,
+        .page_size = 858,
+        .page_count = 1,
+        .quick_jump_perc = 80,
+    };
+    compo_page_move_init(f_heartrate->ptm, func_cb.frm_main->page_body, &info);
+    func_cb.flag_animation = false;
+    f_heartrate->heart_state = HEART_STA_IDLE;
+#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     f_heartrate_t *f_heartrate = (f_heartrate_t *)func_cb.f_cb;
     f_heartrate->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
     page_move_info_t info =
@@ -3294,8 +3381,10 @@ static void func_heartrate_enter(void)
 
     f_heartrate->heart_pic_size = 100;
 #endif
+#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     uteModuleHeartStartSingleTesting(TYPE_HEART);
     uteModuleGuiCommonDisplayOffAllowGoBack(false);
+#endif
 }
 
 //退出心率功能

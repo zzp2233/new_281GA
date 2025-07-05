@@ -356,7 +356,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
     uint8_t oxygen_max;
     uint8_t oxygen_min;
     uint8_t oxygen_val = uteModuleBloodoxygenGetValue();
-    ute_module_bloodoxygen_test_time_t *time = NULL;
+    ute_module_bloodoxygen_test_time_t time;
 
     // //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
@@ -381,7 +381,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
     textbox = compo_textbox_create(frm, 20);
     uteModuleBloodoxygenGetLastTestTime(&time);
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time->hour,time->min);
+    snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
     compo_textbox_set_visible(textbox,oxygen_val ? true :false);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,165,146,133,46);
@@ -516,7 +516,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
     {
         chart_info.x = i*chart_info.width + i*7;
         chart_info.height = oxygen_date[i]*1.25;///心率数据转换为柱形条显示数据
-        compo_chartbox_set_value(chart, i, chart_info, COLOR_RED);
+        compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x88,0x24));
     }
 
     //测量中界面
@@ -602,7 +602,7 @@ static void func_blood_oxygen_date_refresh(void)
     uint8_t oxygen_max;
     uint8_t oxygen_min;
     uint8_t oxygen_val = uteModuleBloodoxygenGetValue();
-    ute_module_bloodoxygen_test_time_t *time = NULL;
+    ute_module_bloodoxygen_test_time_t time;
     uteModuleBloodoxygenGetMinMaxValue(&oxygen_min,&oxygen_max);
 
     if(oxygen_val)
@@ -618,7 +618,7 @@ static void func_blood_oxygen_date_refresh(void)
     compo_textbox_set_visible(text_tip,oxygen_val ? true : false);
 
     uteModuleBloodoxygenGetLastTestTime(&time);
-    snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time->hour,time->min);
+    snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
     compo_textbox_set(text_time,txt_buf);
     compo_textbox_set_visible(text_time,oxygen_val ? true : false);
 
