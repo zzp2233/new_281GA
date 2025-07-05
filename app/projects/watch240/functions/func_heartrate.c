@@ -495,7 +495,6 @@ compo_form_t *func_heartrate_form_create(void)
     compo_picturebox_t * picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_00_BIN);
     compo_picturebox_set_pos(picbox, 25 + 60 / 2, 79 + 60 / 2);
     compo_setid(picbox,COMPO_ID_PIC_BG);
-
     compo_textbox_t *textbox;
 
     textbox = compo_textbox_create(frm, 20);
@@ -516,7 +515,6 @@ compo_form_t *func_heartrate_form_create(void)
     compo_textbox_set_alpha(textbox,180);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_TXT_TMEE);
-
     textbox = compo_textbox_create(frm, 3);/// 数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_64_BIN);
     compo_textbox_set_pos(textbox,92,64);
@@ -531,7 +529,6 @@ compo_form_t *func_heartrate_form_create(void)
     }
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_TXT_VALUE);
-
     area_t txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, 2);
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
@@ -584,7 +581,6 @@ compo_form_t *func_heartrate_form_create(void)
     compo_textbox_set_location(textbox,240,350,100,56);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_MIN_VLA);
-
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_ICON_MAX_1_BIN);
     compo_picturebox_set_pos(picbox, 46 + 26 / 2,358+21/2);
     compo_setid(picbox,COMPO_ID_PIC_MAX);
@@ -618,7 +614,6 @@ compo_form_t *func_heartrate_form_create(void)
     compo_textbox_set_alpha(textbox,180);
     compo_textbox_set(textbox,"暂无数据");
     compo_setid(textbox,COMPO_ID_TXT_NODATE);
-
     compo_chartbox_t* chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 24);///图表内的柱形图
     compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X,193 + 125 / 2,312,125);
     compo_chartbox_set_pixel(chart, 1);
@@ -653,7 +648,6 @@ compo_form_t *func_heartrate_form_create(void)
     compo_textbox_set(textbox,"请保持手腕静止");
     compo_setid(textbox,COMPO_ID_TXT_TIP);
 
-
     //测量失败
     textbox = compo_textbox_create(frm, 100);
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,300,150);
@@ -666,7 +660,6 @@ compo_form_t *func_heartrate_form_create(void)
     compo_button_set_pos(btn,GUI_SCREEN_CENTER_X,346 + 80 / 2);
     compo_button_set_visible(btn, false);
     compo_setid(btn,COMPO_ID_BTN_RSTART);
-
     //佩戴检测失败
     textbox = compo_textbox_create(frm, 30);
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,300,100);
@@ -692,7 +685,6 @@ compo_form_t *func_heartrate_form_create(void)
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_HEART_STATIC_VALUE_TXT);
-
     txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]) );///次/分
     compo_textbox_set_align_center(textbox, false);
@@ -735,7 +727,6 @@ compo_form_t *func_heartrate_form_create(void)
 
     uint8_t heart_week_date[7];
     uteModuleHeartrGetWeekDayStaticHeartData(heart_week_date);///获取心率
-
     chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC_U, 7);///图表内的柱形图
     compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X,570 + 126 / 2,318,126);
     compo_chartbox_set_pixel(chart, 1);
@@ -1134,6 +1125,9 @@ static void func_heartrate_click_handler(void)
         {
             if(f_heartrate->heart_state == HEART_STA_IDLE)
             {
+                f_heartrate->ptm->move_offset = - (GUI_SCREEN_HEIGHT / 8); //系统标题栏高度
+                //compo_page_move_process(f_heartrate->ptm);
+                widget_page_set_client(f_heartrate->ptm->page, 0, f_heartrate->ptm->move_offset);
                 uteModuleHeartStartSingleTesting(TYPE_HEART);
                 uteModuleGuiCommonDisplayOffAllowGoBack(false);
                 f_heartrate->heart_state = HEART_STA_TESTING;
