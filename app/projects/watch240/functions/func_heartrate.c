@@ -805,9 +805,9 @@ static void func_blood_heart_date_refresh(void)
     compo_textbox_set(max_value,txt_buf);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    if(uteModuleHeartGetMinHeartValue > 0 && uteModuleHeartGetMinHeartValue != 255)
+    if(uteModuleHeartGetMinHeartValue() > 0 && uteModuleHeartGetMinHeartValue() != 255)
     {
-        snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleHeartGetMinHeartValue);
+        snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleHeartGetMinHeartValue());
     }
     else
     {
