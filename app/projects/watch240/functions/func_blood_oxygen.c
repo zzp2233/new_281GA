@@ -2276,7 +2276,7 @@ static void func_blood_oxygen_button_click(void)
 #endif // GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
-#define TIME_OUT (60)
+#define TIME_OUT (30)
 //血氧界面刷新、事件处理
 static void func_blood_oxygen_process(void)
 {
