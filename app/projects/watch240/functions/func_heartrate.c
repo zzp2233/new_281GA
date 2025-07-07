@@ -656,7 +656,7 @@ compo_form_t *func_heartrate_form_create(void)
     compo_textbox_set(textbox,"请系紧佩戴，确保手表背面紧贴手腕，并保持静止。");
     compo_setid(textbox,COMPO_ID_TXT_MES_FAIL);
 
-    btn = compo_button_create_by_image(frm,UI_BUF_I341001_6_HEART_ABOUT_BIN);
+    btn = compo_button_create_by_image(frm,UI_BUF_I341001_6_HEART_AGAIN01_BIN);
     compo_button_set_pos(btn,GUI_SCREEN_CENTER_X,346 + 80 / 2);
     compo_button_set_visible(btn, false);
     compo_setid(btn,COMPO_ID_BTN_RSTART);
@@ -1013,7 +1013,7 @@ static void func_heart_layout_init(u8 state)
             widget_set_visible(chart_sta->chart,false);
 
             compo_textbox_set_visible(txt_fail,true);
-            compo_textbox_set_visible(txt_w_fail,false);
+            compo_textbox_set_visible(txt_w_fail,true);
             compo_button_set_visible(btn_rstart, true);
 
             compo_picturebox_set_visible(picbox_gif,false);
@@ -1044,7 +1044,7 @@ static void func_heart_layout_init(u8 state)
             compo_textbox_set_visible(txt_uint1,false);
             widget_set_visible(chart_sta->chart,false);
 
-            compo_textbox_set_visible(txt_fail,false);
+            compo_textbox_set_visible(txt_fail,true);
             compo_textbox_set_visible(txt_w_fail,true);
             compo_button_set_visible(btn_rstart, true);
 
@@ -1079,22 +1079,20 @@ static void func_heartrate_refresh(void)
                 if (!uteModuleHeartIsWear())
                 {
                     time_count = 0;
-                    f_heartrate->heart_state = HEART_STA_IDLE;
+                    f_heartrate->heart_state = HEART_STA_UNWEAR;
                     func_heart_layout_init(f_heartrate->heart_state);
                     uteModuleHeartStopSingleTesting(TYPE_HEART);
                     uteModuleGuiCommonDisplayOffAllowGoBack(true);
                     uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
-                    msgbox("请佩戴测量手表", NULL, NULL, MSGBOX_MODE_BTN_OK, MSGBOX_MSG_TYPE_NONE);
                 }
                 else if (uteModuleHeartIsWear() && (time_count / 10 > (TIME_OUT / 2)) && (!bsp_sensor_hrs_data_get() || bsp_sensor_hrs_data_get() == 255))
                 {
                     time_count = 0;
-                    f_heartrate->heart_state = HEART_STA_IDLE;
+                    f_heartrate->heart_state = HEART_STA_FAIL;
                     func_heart_layout_init(f_heartrate->heart_state);
                     uteModuleHeartStopSingleTesting(TYPE_HEART);
                     uteModuleGuiCommonDisplayOffAllowGoBack(true);
                     uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
-                    msgbox(i18n[STR_WEAR_CHECK], NULL, NULL, MSGBOX_MODE_BTN_OK, MSGBOX_MSG_TYPE_NONE);
 
                 }
                 else if(uteModuleHeartIsWear() == true && bsp_sensor_hrs_data_get() > 0 && bsp_sensor_hrs_data_get() != 255&& time_count / 10 >= TIME_OUT)  ///佩戴处理

@@ -368,7 +368,7 @@ enum
     PRESS_STA_FAIL,            //测量失败
     PRESS_STA_UNWEAR,          //未佩戴
 };
-#define DATE_DEBUG 1
+#define DATE_DEBUG 0
 //创建压力窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
 compo_form_t *func_pressure_form_create(void)
 {
@@ -850,8 +850,11 @@ static void func_pressure_button_click(void)
         case COMPO_ID_ABOUT_BTN:
             uteTaskGuiStartScreen(FUNC_PRESSURE_EXPLAIN, 0, __func__);
             break;
+        case COMPO_ID_BTN_RSTART:
         case COMPO_ID_BTN_START:
             uteModuleEmotionPressureStartSingleTesting(false);
+            f_pressure->press_state = PRESS_STA_TESTING;
+            func_press_layout_init(f_pressure->press_state);
             break;
     }
 
@@ -866,13 +869,9 @@ static void func_pressure_refresh(void)
     {
         time_count++;
         f_pressure->tick = tick_get();
-        if(uteModuleEmotionPressureIsWear() && uteModuleEmotionPressureIsTesting())
-        {
-            reset_guioff_delay();
-        }
         if(f_pressure->press_state == PRESS_STA_TESTING)
         {
-            if (!uteModuleEmotionPressureIsWear() && !uteModuleEmotionPressureIsTesting() &&(time_count / 10 > TIME_OUT / 10))
+            if (!uteModuleEmotionPressureIsWear())
             {
                 time_count = 0;
                 f_pressure->press_state = PRESS_STA_UNWEAR;
@@ -2190,11 +2189,8 @@ static void func_pressure_refresh(void)
 static void func_pressure_process(void)
 {
     f_pressure_t *f_pressure = (f_pressure_t *)func_cb.f_cb;
-    if(f_pressure->ptm)
-    {
-        compo_page_move_process(f_pressure->ptm);
-    }
-    if(uteModuleEmotionPressureIsTesting())
+
+    if(f_pressure->press_state == PRESS_STA_TESTING)
     {
         reset_guioff_delay();
     }
@@ -2209,10 +2205,6 @@ static void func_pressure_message(size_msg_t msg)
     switch (msg)
     {
         case MSG_CTP_TOUCH:
-            if(f_pressure->ptm)
-            {
-                compo_page_move_touch_handler(f_pressure->ptm);
-            }
             break;
         case MSG_CTP_CLICK:
             func_pressure_button_click();
@@ -2269,6 +2261,9 @@ static void func_pressure_enter(void)
     func_cb.frm_main = func_pressure_form_create();
 
     f_pressure_t *f_pressure = (f_pressure_t *)func_cb.f_cb;
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    f_pressure->press_state = PRESS_STA_IDLE;
+#endif
 #if GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT
 
 #if GUI_SCREEN_SIZE_360X360RGB_I338002_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT
