@@ -1278,6 +1278,525 @@ static void func_clock_sub_dropdown_click_handler(void)
     }
 }
 
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+
+#define PAGE_HEIGHT     GUI_SCREEN_HEIGHT - GUI_SCREEN_HEIGHT/3.7
+#define  BT_ON_PIC_BIN       UI_BUF_I341001_PRIMARY_FUNCTION_CALL_BIN           ///BT 连接状态图片
+#define  BT_OFF_PIC_BIN      UI_BUF_I341001_PRIMARY_FUNCTION_GRAY_CALL_BIN      ///BT 断开状态图片
+#define  BLE_ON_PIC_BIN      UI_BUF_I341001_PRIMARY_FUNCTION_BLUETOOTH_BIN      ///BLE 连接状态图片
+#define  BLE_OFF_PIC_BIN     UI_BUF_I341001_PRIMARY_FUNCTION_GRAY_BLUETOOTH_BIN ///BLE 断开状态图片
+#define  PAGE_HEIGHT_ADJUST    -3   ///page 页面y轴调节
+
+static uint8_t dropdown_disturb_sw;     //功能未做，加个开关先放着
+
+enum
+{
+    COMPO_ID_BTN_START = FUNC_MAX_NUM, //从任务最大枚举开始，避免和表盘跳转et的d冲突
+    //按键
+    COMPO_ID_BTN_CONNECT,       //蓝牙连接开关
+    COMPO_ID_BTN_FLASHLIGHT,    //手电筒
+    COMPO_ID_BTN_LIGHT,         //亮度调节
+    COMPO_ID_BTN_DISCURD,       //勿扰模式开关
+    COMPO_ID_BTN_WIRST,         //抬婉亮屏
+    COMPO_ID_BTN_POWER_SAVE,    //省电模式
+    COMPO_ID_BTN_MUTE,          //静音模式开关
+    COMPO_ID_BTN_VOICE,         //音量调节
+    COMPO_ID_BTN_SETTING,       //设置
+
+    //电池百分比文本
+    COMPO_ID_TXT_BATTERY_PERCENT,
+    //电池百分比图片
+    COMPO_ID_TXT_BATTERY_PIC,
+    //蓝牙状态图片
+    COMPO_ID_TXT_BLUETOOTH_STA_PIC,
+    COMPO_ID_TXT_BTETOOTH_STA_PIC,
+};
+
+typedef struct dropdown_disp_btn_item_t_
+{
+    u32 res_addr;
+    u16 btn_id;
+    s16 x;
+    s16 y;
+    u8 sel_idx;
+} dropdown_disp_btn_item_t;
+
+#define DROPDOWN_DISP_BTN_ITEM_CNT    ((int)(sizeof(tbl_dropdown_disp_btn_item) / sizeof(tbl_dropdown_disp_btn_item[0])))
+//类型有显示信息，控制开关，点击跳转任务
+//按钮item，创建时遍历一下
+#define ICON_W (90 / 2)
+#define ICON_H (90 / 2)
+static const  dropdown_disp_btn_item_t tbl_dropdown_disp_btn_item[] =
+{
+    ///*第一页*/
+    {UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_CALL_BIN,                COMPO_ID_BTN_CONNECT,    29  + ICON_W,109 + ICON_H},///蓝牙连接开关
+    {UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_FLASHLIGHT_BIN,          COMPO_ID_BTN_FLASHLIGHT, 139 + ICON_W,109 + ICON_H},//手电筒
+    {UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_BRIGHTNESS_BIN,          COMPO_ID_BTN_LIGHT,      249 + ICON_W,109 + ICON_H},//亮度调节
+    {UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_DO_NOT_DISTURB_BIN,      COMPO_ID_BTN_DISCURD,    29  + ICON_W,217 + ICON_H},///勿扰模式开关
+    {UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_PHONE_VIBRATION_BIN,     COMPO_ID_BTN_WIRST,      139 + ICON_W,217 + ICON_H},//翻腕开关
+    {UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_POWER_SAVING_BIN,        COMPO_ID_BTN_POWER_SAVE, 249 + ICON_W,217 + ICON_H},///省电模式
+    {UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_SOUND_OFF_BIN,           COMPO_ID_BTN_MUTE,       29  + ICON_W,325 + ICON_H},///勿扰模式
+    {UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_SOUND_BIN,               COMPO_ID_BTN_VOICE,      139 + ICON_W,325 + ICON_H},///音量调节
+    {UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_SETTING_BIN,             COMPO_ID_BTN_SETTING,    249 + ICON_W,325 + ICON_H},///设置
+};
+
+//下拉电量图标更新
+static void func_clock_sub_dropdown_battery_pic_update(void)
+{
+    compo_picturebox_t *battery_pic = compo_getobj_byid(COMPO_ID_TXT_BATTERY_PIC);
+    compo_picturebox_cut(battery_pic,uteDrvBatteryCommonGetBatteryIndex(6),6);
+}
+////下拉蓝牙连接标志更新
+static void func_clock_sub_dropdown_bluetooth_pic_update(void)
+{
+    compo_picturebox_t *bluetooth_pic = compo_getobj_byid(COMPO_ID_TXT_BLUETOOTH_STA_PIC);
+    compo_picturebox_t *btooth_pic = compo_getobj_byid(COMPO_ID_TXT_BTETOOTH_STA_PIC);
+    if (ble_is_connect())
+    {
+        compo_picturebox_set(bluetooth_pic, BLE_ON_PIC_BIN);
+    }
+    else
+    {
+        compo_picturebox_set(bluetooth_pic, BLE_OFF_PIC_BIN);
+    }
+
+    if(uteModuleCallBtIsConnected())
+    {
+        compo_picturebox_set(btooth_pic, BT_ON_PIC_BIN);
+    }
+    else
+    {
+        compo_picturebox_set(btooth_pic, BT_OFF_PIC_BIN);
+    }
+
+}
+//下拉静音图标更新
+static void func_clock_sub_dropdown_mute_pic_update(void)
+{
+    compo_button_t *mute_pic = compo_getobj_byid(COMPO_ID_BTN_MUTE);
+    compo_button_t *voic_pic = compo_getobj_byid(COMPO_ID_BTN_VOICE);
+    // if(sys_cb.mute)
+    if(uteModuleLocalRingtoneGetMuteStatus())
+    {
+        compo_button_set_bgimg(mute_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_SOUND_OFF_BIN);
+        compo_button_set_bgimg(voic_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_SOUND_BIN);
+    }
+    else
+    {
+        compo_button_set_bgimg(mute_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_BLUE_SOUND_OFF_BIN);
+        compo_button_set_bgimg(voic_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_SOUND_BIN);
+    }
+}
+
+// 下拉床头钟图标更新
+static void func_clock_sub_dropdown_bedside_mode_pic_update(void)
+{
+#if UTE_MODULE_BEDSIDE_MODE_SUPPORT
+    compo_button_t *mute_pic = compo_getobj_byid(COMPO_ID_BTN_BEDSIDE_MODE);
+    // if(sys_cb.mute)
+    if(uteModuleBedsideModeIsOpen())
+    {
+        compo_button_set_bgimg(mute_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_SOUND_OFF_BIN);
+    }
+    else
+    {
+        compo_button_set_bgimg(mute_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_SOUND_OFF_BIN);
+    }
+#endif
+}
+
+////下拉蓝牙按钮更新
+static void func_clock_sub_dropdown_bluetooth_btn_pic_update(void)
+{
+    compo_button_t *bluetooth_pic = compo_getobj_byid(COMPO_ID_BTN_CONNECT);
+    compo_picturebox_t *bluetooth = compo_getobj_byid(COMPO_ID_TXT_BTETOOTH_STA_PIC);
+    printf("bt_get_scan: 0x%x,bt_get_status:%d\n", bt_get_scan(),bt_get_status());
+    if(uteModuleCallBtIsPowerOn())
+    {
+        compo_button_set_bgimg(bluetooth_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_BLUE_CALL_BIN);
+        // compo_picturebox_set_visible(bluetooth, true);
+    }
+    else
+    {
+        compo_button_set_bgimg(bluetooth_pic,UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_CALL_BIN );
+        // compo_picturebox_set_visible(bluetooth, false);
+
+    }
+}
+//下拉抬婉亮屏按钮状态切换
+static void switch_set_sub_wrist(void)
+{
+    ute_quick_switch_t quick;
+    uteApplicationCommonGetQuickSwitchStatus(&quick);
+    quick.isTurnTheWrist = !quick.isTurnTheWrist;
+    bool isHandOpen = quick.isTurnTheWrist;
+    uteModuleSportSaveHandScreenOnStepsTargetCnt(isHandOpen,uteModuleSportGetStepsTargetCnt());
+    uteApplicationCommonSetQuickSwitchStatus(&quick);
+    uteApplicationCommonSendQuickSwitchStatus();
+}
+//下拉抬婉亮屏按钮更新
+static void func_clock_sub_dropdown_wrist_pic_update(void)
+{
+    compo_button_t *wrist_pic = compo_getobj_byid(COMPO_ID_BTN_WIRST);
+
+    ute_quick_switch_t quick;
+    uteApplicationCommonGetQuickSwitchStatus(&quick);
+
+    if(quick.isTurnTheWrist == true)
+    {
+        compo_button_set_bgimg(wrist_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_BLUE_PHONE_VIBRATION_BIN);
+    }
+    else
+    {
+        compo_button_set_bgimg(wrist_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_PHONE_VIBRATION_BIN);
+    }
+
+}
+//下拉勿扰按钮更新
+static void func_clock_sub_dropdown_disturb_pic_update(void)
+{
+    compo_button_t *disturb_pic = compo_getobj_byid(COMPO_ID_BTN_DISCURD);
+
+    if(dropdown_disturb_sw)
+    {
+        sys_cb.disturd_adl = true;
+        compo_button_set_bgimg(disturb_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_BLUE_DO_NOT_DISTURB_BIN);
+        uteModuleNotDisturbSetOpenStatus(sys_cb.disturd_adl);
+    }
+    else
+    {
+        sys_cb.disturd_adl = false;
+        compo_button_set_bgimg(disturb_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_DO_NOT_DISTURB_BIN);
+        uteModuleNotDisturbSetOpenStatus(sys_cb.disturd_adl);
+    }
+
+}
+//菜单id更新
+static void get_menu_idx_update(void)
+{
+
+}
+//菜单样式图标更新
+static void func_clock_sub_dropdown_menu_pic_update(void)
+{
+
+}
+
+///               /                 *更新*                    /                 ///
+
+widget_page_t *widget;///创建按键父局器页面
+
+//创建下拉菜单
+static void func_clock_sub_dropdown_form_create(void)
+{
+    ute_quick_switch_t quick;
+    uteApplicationCommonGetQuickSwitchStatus(&quick);
+    if(quick.isNotDisturb)
+    {
+        dropdown_disturb_sw = 1;
+    }
+    else
+    {
+        dropdown_disturb_sw = 0;
+    }
+#if UTE_MODULE_LOCAL_SET_NOT_DISTURB_SUPPORT
+    if(uteModuleNotDisturbIsOpenScheduled())
+    {
+        if(uteModuleNotDisturbIsTimeBucket())
+        {
+            dropdown_disturb_sw = 1;
+        }
+        else
+        {
+            dropdown_disturb_sw = 0;
+        }
+    }
+#endif
+
+    compo_form_t *frm = compo_form_create(true);
+
+    ///创建遮罩层
+    compo_shape_t *masklayer = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    compo_shape_set_color(masklayer, COLOR_BLACK);
+    compo_shape_set_location(masklayer, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT);
+    compo_shape_set_alpha(masklayer, 255);
+
+
+    ///创建按钮
+    compo_button_t *btn;
+    for (u8 idx_btn = 0; idx_btn < DROPDOWN_DISP_BTN_ITEM_CNT; idx_btn++)
+    {
+        btn =compo_button_create_by_image(frm,tbl_dropdown_disp_btn_item[idx_btn].res_addr);
+        compo_setid(btn,  tbl_dropdown_disp_btn_item[idx_btn].btn_id);
+        compo_button_set_pos(btn, tbl_dropdown_disp_btn_item[idx_btn].x, tbl_dropdown_disp_btn_item[idx_btn].y);
+    }
+    //电池
+    compo_picturebox_t *battery_pic = compo_picturebox_create(frm, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_BATT_BIN);
+    compo_setid(battery_pic, COMPO_ID_TXT_BATTERY_PIC);
+    compo_picturebox_set_pos(battery_pic, 287+26, 17+14);
+    compo_picturebox_cut(battery_pic,uteDrvBatteryCommonGetBatteryIndex(6),6);
+
+    //蓝牙状态 Bt
+    compo_picturebox_t *bluetooth_pic = compo_picturebox_create(frm, BT_OFF_PIC_BIN);
+    compo_setid(bluetooth_pic, COMPO_ID_TXT_BTETOOTH_STA_PIC);
+    compo_picturebox_set_pos(bluetooth_pic, 82+21, 23+9);
+
+    //蓝牙状态 Ble
+    bluetooth_pic = compo_picturebox_create(frm, BLE_OFF_PIC_BIN);
+    compo_setid(bluetooth_pic, COMPO_ID_TXT_BLUETOOTH_STA_PIC);
+    compo_picturebox_set_pos(bluetooth_pic, 28+20, 23+9);
+
+    char txt_buf[50];
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);//获取系统时间
+
+    snprintf(txt_buf,sizeof(txt_buf),"%02d/%02d %s",time.month,time.day,i18n[STR_SUNDAY+time.week]);
+    compo_textbox_t *textbox = compo_textbox_create(frm,strlen(txt_buf));
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT/5.5,GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT/10.5);
+    compo_textbox_set(textbox,txt_buf );
+
+#define BAT_PERCENT_VALUE       uteDrvBatteryCommonGetLvl()  //电量百分比数值
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d%%",BAT_PERCENT_VALUE);
+    textbox = compo_textbox_create(frm,4);
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_28_BIN);
+    compo_textbox_set_align_center(textbox,false);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X, 16,97,32);
+    compo_textbox_set_right_align(textbox,true);
+    compo_textbox_set(textbox,txt_buf );
+
+    func_clock_sub_dropdown_battery_pic_update();//下拉电量图标更新
+    func_clock_sub_dropdown_bluetooth_pic_update();     //蓝牙更新
+    func_clock_sub_dropdown_bluetooth_btn_pic_update();////下拉蓝牙按钮更新
+    func_clock_sub_dropdown_mute_pic_update();          //静音更新
+    func_clock_sub_dropdown_disturb_pic_update();       //勿扰
+    func_clock_sub_dropdown_wrist_pic_update();//下拉抬婉亮屏按钮更新
+    //func_clock_sub_dropdown_menu_pic_update();//下拉菜单->菜单切换按钮更新
+    func_clock_sub_dropdown_bedside_mode_pic_update(); // 下拉床头钟图标更新
+
+    f_clock_t *f_clk = (f_clock_t *)func_cb.f_cb;
+    f_clk->sub_frm = frm;
+    f_clk->masklayer = masklayer;
+}
+
+static bool disp_flag=false;
+static u8 touch_state=false;
+static s32 old_dx = 0;
+static s16 touch_last_dx = 0;
+uint32_t tick = 0;
+#define MOVE_DISP_PIXEL   GUI_SCREEN_WIDTH/22
+//下滑菜单左右滑动处理
+static void func_clock_sub_dropdown_slide_handle(void)
+{
+    s32 dy=0,dx=0;
+    bool touch_flag = 0;
+
+    touch_flag = ctp_get_dxy(&dx, &dy);
+    if(touch_flag == true)
+    {
+        old_dx = dx;
+        touch_last_dx = ctp_get_last_dxy().x;
+        if(disp_flag == true)
+        {
+            old_dx=old_dx-GUI_SCREEN_WIDTH;
+            if(old_dx < -GUI_SCREEN_WIDTH)
+            {
+                old_dx = -GUI_SCREEN_WIDTH;
+            }
+        }
+        else
+        {
+            if(old_dx>0)old_dx=0;
+        }
+        widget_page_set_client(widget, old_dx, 0);
+        widget_page_update();
+        touch_state = 1;
+    }
+    else if(touch_state)
+    {
+        if(touch_state == 1)
+        {
+            if(disp_flag == false)
+            {
+                if(old_dx < -GUI_SCREEN_CENTER_X || touch_last_dx <=(-7))
+                {
+                    touch_state = 2;
+                    disp_flag = true;
+                }
+                else
+                {
+                    touch_state = 3;
+                }
+            }
+            else
+            {
+                if(old_dx > -GUI_SCREEN_CENTER_X ||  touch_last_dx >=7)
+                {
+                    touch_state = 4;
+                    disp_flag = false;
+                }
+                else
+                {
+                    touch_state = 5;
+                }
+            }
+        }
+        if(old_dx == 0 || old_dx == -GUI_SCREEN_WIDTH) touch_state = 0;
+
+        if(tick_check_expire(tick, 3))
+        {
+            tick = tick_get();
+            switch(touch_state)
+            {
+                case 2:
+                    old_dx -=MOVE_DISP_PIXEL;
+                    if(old_dx<=-GUI_SCREEN_WIDTH)
+                    {
+                        touch_state = 0;
+                        old_dx=-GUI_SCREEN_WIDTH;
+                    }
+                    break;
+                case 3:
+                    old_dx+=MOVE_DISP_PIXEL;
+                    if(old_dx >= 0)
+                    {
+                        touch_state = 0;
+                        old_dx = 0;
+                    }
+                    break;
+                case 4:
+                    old_dx+=MOVE_DISP_PIXEL;
+                    if(old_dx >= 0)
+                    {
+                        touch_state = 0;
+                        old_dx = 0;
+                    }
+                    break;
+                case 5:
+                    old_dx -=MOVE_DISP_PIXEL;
+                    if(old_dx <= -GUI_SCREEN_WIDTH)
+                    {
+                        touch_state = 0;
+                        old_dx = -GUI_SCREEN_WIDTH;
+                    }
+                    break;
+            }
+            widget_page_set_client(widget, old_dx, 0);
+            widget_page_update();
+        }
+    }
+}
+static void func_clock_sub_dropdown_click_handler(void)
+{
+    dropdown_disp_btn_item_t *dropdown_disp_btn_item = (dropdown_disp_btn_item_t *)func_cb.f_cb;
+    int id = compo_get_button_id();
+
+    switch(id)
+    {
+        case COMPO_ID_BTN_CONNECT:
+            if(uteModuleCallBtIsPowerOn())
+            {
+                uteModuleCallBtPowerOff(UTE_BT_POWER_OFF_BUTTON);
+            }
+            else
+            {
+                uteModuleCallBtPowerOn(UTE_BT_POWER_ON_NORMAL);
+            }
+            func_clock_sub_dropdown_bluetooth_btn_pic_update();
+            break;
+        case COMPO_ID_BTN_DISCURD:
+        {
+#if UTE_MODULE_LOCAL_SET_NOT_DISTURB_SUPPORT
+            ute_quick_switch_t quick;
+            uteApplicationCommonGetQuickSwitchStatus(&quick);
+            quick.isNotDisturb = !quick.isNotDisturb;
+            if(quick.isNotDisturb)
+            {
+                uteModuleNotDisturbSetOpenStatus(NOT_DISTURB_ALLDAY_OPEN);
+                uteModuleLiftWristRecordOpenStatus();
+                if(uteModuleLiftWristGetOldOpenStatus())
+                {
+                    uteModuleLiftWristSetOpenStatus(false);
+                }
+                else if(uteModuleLiftWristGetOldScheduledOpenStatus())
+                {
+                    uteModuleLiftWristSetScheduled(false);
+                }
+                if(uteModuleNotDisturbIsOpenScheduled())
+                {
+                    uteModuleNotDisturbSetScheduled(false);
+                }
+            }
+            else
+            {
+                uteModuleNotDisturbSetOpenStatus(NOT_DISTURB_CLOSE);
+                if(uteModuleLiftWristGetOldOpenStatus())
+                {
+                    uteModuleLiftWristSetOpenStatus(true);
+                }
+                else if(uteModuleLiftWristGetOldScheduledOpenStatus())
+                {
+                    uteModuleLiftWristSetScheduled(true);
+                }
+            }
+            uteApplicationCommonSetQuickSwitchStatus(&quick);
+#else
+            ute_module_not_disturb_data_t param;
+            uteModuleNotDisturbGetParam(&param);
+            param.isOpen = !param.isOpen;
+            uteModuleNotDisturbSaveParam(param);
+
+            ute_quick_switch_t quick;
+            uteApplicationCommonGetQuickSwitchStatus(&quick);
+            quick.isNotDisturb = !quick.isNotDisturb;
+            uteApplicationCommonSetQuickSwitchStatus(&quick);
+#endif
+            uteApplicationCommonSendQuickSwitchStatus();
+            dropdown_disturb_sw = quick.isNotDisturb;
+            func_clock_sub_dropdown_disturb_pic_update();
+        }
+        break;
+        case COMPO_ID_BTN_MUTE:
+            if(uteModuleLocalRingtoneGetMuteStatus())
+            {
+                uteModuleLocalRingtoneSetMuteStatus(false,true);
+            }
+            else
+            {
+                uteModuleLocalRingtoneSetMuteStatus(true,true);
+            }
+            func_clock_sub_dropdown_mute_pic_update();          //静音更新
+            break;
+        //点击任务跳转
+        case COMPO_ID_BTN_FLASHLIGHT:
+#if UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT
+            func_cb.sta = FUNC_FLASHLIGHT;
+#endif // UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT
+            break;
+        case COMPO_ID_BTN_LIGHT:
+#if UTE_MODULE_SCREENS_LIGHT_SUPPORT
+            func_cb.sta = FUNC_LIGHT;
+#endif // UTE_MODULE_SCREENS_LIGHT_SUPPORT
+            break;
+        case COMPO_ID_BTN_SETTING:
+#if UTE_MODULE_SCREENS_SETTING_SUPPORT
+            func_cb.sta = FUNC_SETTING;
+#endif // UTE_MODULE_SCREENS_SETTING_SUPPORT
+            break;
+        case COMPO_ID_BTN_WIRST:
+            switch_set_sub_wrist();
+            func_clock_sub_dropdown_wrist_pic_update();
+            break;
+#if UTE_MODULE_BEDSIDE_MODE_SUPPORT
+        case COMPO_ID_BTN_BEDSIDE_MODE:
+            uteModuleBedsideModeSwitch();
+            func_clock_sub_dropdown_bedside_mode_pic_update();
+            break;
+#endif
+        default:
+            break;
+    }
+}
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
 
 #define PAGE_HEIGHT     GUI_SCREEN_HEIGHT - GUI_SCREEN_HEIGHT/3.7
@@ -4840,7 +5359,7 @@ static void func_clock_sub_dropdown_form_create(void)
 static void func_clock_sub_dropdown_process(void)
 {
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT || GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT \
-    || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
+    || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     func_clock_sub_dropdown_slide_handle();
 #elif GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT
     func_clock_sub_dropdown_slide_handle();
@@ -4865,7 +5384,7 @@ static void func_clock_sub_dropdown_message(size_msg_t msg)
             break;
         case MSG_CTP_CLICK:
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT || GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT \
-    || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
+    || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             func_clock_sub_dropdown_click_handler();
 #elif GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT
             func_clock_sub_dropdown_click_handler();
@@ -4901,7 +5420,7 @@ static void func_clock_sub_dropdown_message(size_msg_t msg)
             break;
         case MSG_SYS_1S:
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT || GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT \
-            || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
+            || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             func_clock_sub_dropdown_battery_pic_update();//下拉电量图标更新
             func_clock_sub_dropdown_bluetooth_pic_update();     //蓝牙更新
             func_clock_sub_dropdown_bluetooth_btn_pic_update();////下拉蓝牙按钮更新
@@ -4950,7 +5469,8 @@ static bool clcok_dwon=false;
 static void func_clock_sub_dropdown_enter(void)
 {
 #if (GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT \
-     || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT)
+     || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT\
+     || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT)
     if(uteModuleNotDisturbGetOpenStatus() == true)
     {
         dropdown_disturb_sw = 1;
