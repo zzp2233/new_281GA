@@ -171,7 +171,52 @@ compo_form_t *func_pressure_explain_form_create(void)
 
     return frm;
 }
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+compo_form_t *func_pressure_explain_form_create(void)
+{
 
+    u16 str_id[] =
+    {
+        STR_RELAXED, // 放松
+        STR_NORMAL,  // 普通
+        STR_MEDIUM,  // 中
+        STR_HIGH,    // 高
+    };
+    u8 str_data[4][10] =
+    {
+        "1-29", // 放松
+        "30-59",  // 普通
+        "60-79",  // 中
+        "80-100",    // 高
+    };
+
+
+    compo_form_t *frm = compo_form_create(true);
+    u16 page_size=0;
+    // //设置标题栏
+    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
+    compo_form_set_title(frm, i18n[STR_STRESS]);
+    compo_textbox_t *textbox = NULL;
+
+    u32 res_addre = UI_BUF_I341001_16_PRESSURE_EXPALIN_BIN;
+    //if(uteModuleSystemtimeReadLanguage() == CHINESE_LANGUAGE_ID)
+
+    compo_picturebox_t *picbox = compo_picturebox_create(frm, res_addre);
+    compo_picturebox_set_pos(picbox,19 + 16 / 2, 105 + 186 / 2);
+    for(uint8_t i = 0; i < 4; i++)
+    {
+        textbox = compo_textbox_create(frm, strlen(i18n[str_id[i]]));
+        compo_textbox_set_align_center(textbox,false);
+        compo_textbox_set_location(textbox,58, 100 + i * 57, 100, 46);
+        compo_textbox_set(textbox,i18n[str_id[i]]);
+
+        compo_textbox_t *textnum = compo_textbox_create(frm, strlen(str_data[i]));
+        compo_textbox_set_align_center(textnum,false);
+        compo_textbox_set_location(textnum,58 + widget_text_get_area(textbox->txt).wid + 5, 100 + i * 57, 100, 46);
+        compo_textbox_set(textnum,str_data[i]);
+    }
+    return frm;
+}
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
 compo_form_t *func_pressure_explain_form_create(void)
