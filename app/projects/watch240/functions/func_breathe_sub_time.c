@@ -1038,7 +1038,7 @@ static void func_breathe_sub_time_button_touch_handle(void)
 
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 enum
 {
@@ -1120,6 +1120,20 @@ compo_form_t *func_breathe_sub_time_form_create(void)
     compo_button_set_pos(btn_ok,GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT-gui_image_get_size(UI_BUF_I341001_28_SET_CONFIRM_BIN).hei/2-20);
     compo_setid(btn_ok,COMPO_ID_BTN_SURE);
 
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    compo_textbox_t* textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set_align_center(textbox,false);
+    compo_textbox_set_pos(textbox,211,160);
+    compo_textbox_set(textbox,"分钟");
+
+    compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, 131, 320, 1);
+    compo_shape_set_color(shape,make_color(47,47,47));
+
+    shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, 222, 320, 1);
+    compo_shape_set_color(shape,make_color(47,47,47));
+#endif
 
     if(func_cb.sta == FUNC_BREATHE_SUB_TIME)
     {
