@@ -908,7 +908,7 @@ static void func_bt_call_click(void)
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
 
 #define TXT_X_MIN 20
-#define SPACING_COUNT (-(GUI_SCREEN_HEIGHT/8))
+#define SPACING_COUNT (-(GUI_SCREEN_HEIGHT/12))
 
 enum
 {
@@ -941,10 +941,10 @@ static void func_bt_call_volume_handle(void)
         if(f_bt_call_volume->touch_flag && dy != 0)//触摸状态
         {
             s8 level_data= (dy/SPACING_COUNT)+level_old;
-            if(level_data<1)
-                level_data=1;
-            else if(level_data>15)
-                level_data=15;
+            if(level_data < 1)
+                level_data = 1;
+            else if(level_data > 15)
+                level_data = 15;
 
             if(level_data != f_bt_call_volume->level_value)
             {
@@ -952,19 +952,20 @@ static void func_bt_call_volume_handle(void)
                 {
                     bt_volume_down();
                     f_bt_call_volume->level_value = level_data;
-                    compo_picturebox_cut(volume_pic,(uint8_t)level_data-1,15);
+                    compo_picturebox_cut(volume_pic, (uint8_t)level_data-1, 15);
                 }
                 else if(level_data > f_bt_call_volume->level_value)
                 {
                     bt_volume_up();
                     f_bt_call_volume->level_value = level_data;
-                    compo_picturebox_cut(volume_pic,(uint8_t)level_data-1,15);
+                    compo_picturebox_cut(volume_pic, (uint8_t)level_data-1, 15);
                 }
             }
         }
         else
         {
-            printf("%s\n",__func__);
+            printf("%s\n", __func__);
+            printf("%d\n", sys_cb.hfp_vol);
             // f_bt_call_volume->level_old = f_bt_call_volume->level_value;
         }
     }
@@ -972,17 +973,20 @@ static void func_bt_call_volume_handle(void)
 static void func_bt_call_volume_pic_update(void)
 {
     compo_picturebox_t *volume_pic = compo_getobj_byid(COMPO_ID_PIC_VOLUME);
-    compo_picturebox_cut(volume_pic,sys_cb.hfp_vol-1,15);
+    if (sys_cb.hfp_vol > 15)
+        compo_picturebox_cut(volume_pic, 14, 15);
+    else
+        compo_picturebox_cut(volume_pic, sys_cb.hfp_vol-1, 15);
     compo_shape_t *shape = compo_getobj_byid(COMPO_ID_COLOR_BLACK);
     if(call_volume_flag)
     {
-        compo_listbox_set_visible(volume_pic,true);
-        compo_listbox_set_visible(shape,true);
+        compo_picturebox_set_visible(volume_pic, true);
+        compo_shape_set_visible(shape, true);
     }
     else
     {
-        compo_listbox_set_visible(volume_pic,false);
-        compo_listbox_set_visible(shape,false);
+        compo_picturebox_set_visible(volume_pic, false);
+        compo_shape_set_visible(shape, false);
     }
 }
 static void func_bt_call_back_to(void)
@@ -1084,7 +1088,7 @@ compo_form_t *func_bt_call_form_create(void)
     compo_setid(shape, COMPO_ID_COLOR_BLACK);
     compo_shape_set_color(shape, COLOR_BLACK);
     //音量
-    compo_picturebox_t *volume_pic = compo_picturebox_create(frm, UI_BUF_I341001_11_CALL_ICON_VOLUME_BIN);
+    compo_picturebox_t *volume_pic = compo_picturebox_create(frm, UI_BUF_I341001_28_SET_SOUND_SOUND_BIN);
     compo_setid(volume_pic, COMPO_ID_PIC_VOLUME);
     compo_picturebox_set_pos(volume_pic, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
     compo_picturebox_cut(volume_pic,sys_cb.hfp_vol-1,15);
@@ -3516,7 +3520,7 @@ static void func_bt_call_message(size_msg_t msg)
                 f_bt_call->touch_flag = true;
             }
 #elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT \
-      || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
+      || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
             f_bt_call->touch_flag = true;
 #endif
             break;
