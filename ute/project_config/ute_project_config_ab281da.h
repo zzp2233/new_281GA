@@ -10,7 +10,7 @@
 #define _UTE_PROJECT_CONFIG_AB281DA_H_
 
 #define DEFAULT_BLE_DEV_NAME "Huafit S6"
-#define UTE_SW_VERSION "AB281DAV000132"
+#define UTE_SW_VERSION "AB281DAV000142"
 
 /*! 指定资源路径,如果不定义则使用对应项目号的路径,wang.luo 2025-01-07 */
 #define UTE_UI_CONFIG_PATCH "AB281D"
@@ -55,6 +55,9 @@
 //二维码链接内容
 #define UTE_BINDING_QRENCODE_LINK "https://app.help-document.com/gloryfit/download/index.html"
 
+
+/*! 表盘预览样式选择: 1 横向列表 2 堆叠 3 立体转盘,wang.luo 2025-05-29 */
+#define UTE_MODULE_WATCH_PREVIEW_STYLE 1
 /*! 多个在线表盘功能，最大表盘个数,默认值为1，在具体项目里面修改此值 zn.zeng, 2022-06-28  */
 #define UTE_MODULE_WATCHONLINE_MULTIPLE_MAX_CNT 2
 /*! 多个在线表盘功能，每个表盘的起始地址组 zn.zeng, 2022-06-28  */
@@ -262,7 +265,7 @@
 #define UTE_MODULE_SCREENS_SYNC_WATCH_ONLINE_SUPPORT  1 //在线表盘同步界面
 #define UTE_MODULE_SCREENS_LOW_BATTERY_NOTIFY_SUPPORT 1 //低电提醒
 #define UTE_MODULE_SCREENS_WEATHER_SUPPORT            1 //天气
-#define UTE_MODULE_SCREENS_GAME_SUPPORT               1 //游戏
+#define UTE_MODULE_SCREENS_GAME_SUPPORT               0 //游戏
 #define UTE_MODULE_SCREENS_FIND_PHNOE_SUPPORT         1 //找手机
 #define UTE_MODULE_SCREENS_RESFY_SUPPORT              1 //恢复出厂
 #define UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT       (1&UTE_MODULE_BLOODOXYGEN_SUPPORT) //血氧
@@ -339,7 +342,7 @@
 #define SCREEN_TITLE_MULTIPLE_PUNJABI_LANGUAGE_SUPPORT              0 //旁遮普语  14   Punjabi
 #define SCREEN_TITLE_MULTIPLE_THAI_LANGUAGE_SUPPORT                 1 //泰文  15   Thai
 #define SCREEN_TITLE_MULTIPLE_CZECH_LANGUAGE_SUPPORT                0 //捷克语  16  Czech
-#define SCREEN_TITLE_MULTIPLE_TRADITIONAL_CHINESE_LANGUAGE_SUPPORT  1 //繁体中文
+#define SCREEN_TITLE_MULTIPLE_TRADITIONAL_CHINESE_LANGUAGE_SUPPORT  0 //繁体中文
 #define SCREEN_TITLE_MULTIPLE_ROMANIAN_LANGUAGE_SUPPORT             0 //罗马尼亚语 limba 0x1B
 #define SCREEN_TITLE_MULTIPLE_VIETNAMESE_LANGUAGE_SUPPORT           1 //越南语 0x63
 #define SCREEN_TITLE_MULTIPLE_MALAYSIA_LANGUAGE_SUPPORT             1 //马来西亚语 0x40
