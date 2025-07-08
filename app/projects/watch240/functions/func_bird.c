@@ -20,6 +20,7 @@ typedef struct f_bird_t_
     uint8_t  pipe_cut;
     uint8_t  status;          //游戏状态
     uint8_t  bird_anim_cnt;
+    int score;
 } f_bird_t;
 
 enum
@@ -32,6 +33,7 @@ enum
     COMPO_ID_BIRD_FINISH_PIC,
     COMPO_ID_BIRD_STOP_BTN,
     COMPO_ID_BIRD_START_BTN,
+    COMPO_ID_TXT_SCORE,
 };
 
 enum
@@ -316,6 +318,327 @@ static void func_bird_fail(void)
     {
         compo_picturebox_set_visible(compo, true);
     }
+
+    compo = compo_getobj_byid(COMPO_ID_BIRD_BIRD_PIC);
+    if(compo)
+    {
+        compo_picturebox_set_visible(compo, false);
+        compo_picturebox_set_pos((compo_picturebox_t *)compo, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y - 130);
+    }
+
+    for(i = 0; i < 4; i++)
+    {
+        compo = compo_getobj_byid(COMPO_ID_BIRD_PIPE_PIC_START + i);
+        if(compo)
+        {
+            compo_picturebox_set_visible(compo, false);
+        }
+    }
+}
+#elif  GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+#define BIRD_DOWN_ACC_V                         1                           //向下加速度
+#define BIRD_UP_ACC_V                           5                           //向上加速度
+#define BIRD_X_POS                              (GUI_SCREEN_CENTER_X / 2)   //小鸟图X坐标
+#define BIRD_WIDTH                              72
+#define BIRD_HEIGHT                             (144 / 3)
+#define PIPE_SPEED                              3                           //管道移动速度
+#define PIPE_X_GAP                              (GUI_SCREEN_CENTER_X + 80)  //管道水平间隔
+#define PIPE_Y_GAP                              100                         //管道纵向间隔
+#define PIPE_PIC_WIDTH                          50                          //管道图片宽度
+#define PIPE_PIC_HEIGHT                         168                         //管道图片高度
+#define BIRD_VALID_HEIGHT                       412                         //有效界面高度
+
+//计算上管道y坐标(中心参考点)
+#define CAL_PIPE_UP_Y_POS(pipe_down_y_pos, pipe_down_cut)    ((pipe_down_y_pos) - (PIPE_PIC_HEIGHT / (pipe_down_cut) / 2) - (PIPE_PIC_HEIGHT / 2) - PIPE_Y_GAP)
+//计算下管道y坐标(中心参考点)
+#define CAL_PIPE_DOWM_Y_POS(pipe_down_cut)                   (BIRD_VALID_HEIGHT - (PIPE_PIC_HEIGHT / (pipe_down_cut)) / 2)
+
+//创建游戏界面
+compo_form_t *func_bird_form_create(void)
+{
+    compo_form_t *frm;
+    component_t *compo;
+    uint8_t i;
+    uint32_t pipe_bin_addr[] = {UI_BUF_I341001_17_GAME_BIRD_ZHUZI1_BIN, UI_BUF_I341001_17_GAME_BIRD_ZHUZI2_BIN};
+
+    //新建窗体和背景
+    frm = compo_form_create(true);
+
+    //背景图
+    compo = (component_t *)compo_picturebox_create(frm, UI_BUF_I341001_17_GAME_BIRD_BG00_BIN);
+    compo_picturebox_set_pos((compo_picturebox_t *)compo, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
+
+    //stop pic
+    compo = (component_t *)compo_picturebox_create(frm, UI_BUF_I341001_17_GAME_BIRD_PLAY_BIN);
+    compo_setid(compo, COMPO_ID_BIRD_STOP_PIC);
+    compo_picturebox_set_pos((compo_picturebox_t *)compo, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
+
+    //bird pic
+    compo = (component_t *)compo_picturebox_create(frm, UI_BUF_I341001_17_GAME_BIRD_BIRD01_BIN);
+    compo_setid(compo, COMPO_ID_BIRD_BIRD_PIC);
+    compo_picturebox_cut((compo_picturebox_t *)compo, 0, 3);
+    compo_picturebox_set_pos((compo_picturebox_t *)compo, BIRD_X_POS, GUI_SCREEN_CENTER_Y);
+    compo_picturebox_set_visible((compo_picturebox_t *)compo, false);
+
+    //pipe pic
+    for(i = 0; i < 4; i++)
+    {
+        compo = (component_t *)compo_picturebox_create(frm, pipe_bin_addr[i % 2]);
+        compo_setid(compo, COMPO_ID_BIRD_PIPE_PIC_START + i);
+        compo_picturebox_set_visible((compo_picturebox_t *)compo, false);
+    }
+
+    //fail pic
+    compo = (component_t *)compo_picturebox_create(frm, UI_BUF_I341001_17_GAME_BIRD_BG01_BIN);
+    compo_setid(compo, COMPO_ID_BIRD_FAIL_PIC);
+    compo_picturebox_set_pos((compo_picturebox_t *)compo, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
+    compo_picturebox_set_visible((compo_picturebox_t *)compo, false);
+
+    char txt_buf[30]= {};
+    compo_textbox_t* textbox = compo_textbox_create(frm, 20);
+    compo_textbox_set_location(textbox,80,210,200,46);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_visible(textbox,false);
+    uteModuleCharencodeReplaceSubString("得分：##分",txt_buf,"##",0);
+    compo_textbox_set_forecolor(textbox,make_color(0xff,0x00,0x00));
+    compo_textbox_set(textbox,txt_buf);
+    compo_setid(textbox,COMPO_ID_TXT_SCORE);
+
+    //stop btn
+    compo = (component_t *)compo_button_create_by_image(frm,UI_BUF_I341001_17_GAME_BIRD_PLAY01_BIN);
+    compo_setid(compo, COMPO_ID_BIRD_STOP_BTN);
+    compo_button_set_location((compo_button_t *)compo, 69 + 90 / 2, 271 + 90 / 2, 90, 90);
+    compo_button_set_visible((compo_button_t *)compo, false);
+
+    //start btn
+    compo = (component_t *)compo_button_create_by_image(frm,UI_BUF_I341001_17_GAME_BIRD_QUIT_BIN);
+    compo_setid(compo, COMPO_ID_BIRD_START_BTN);
+    compo_button_set_location((compo_button_t *)compo, 209 + 90 / 2, 271 + 90 / 2, 90, 90);
+    compo_button_set_visible((compo_button_t *)compo, false);
+
+    return frm;
+}
+
+
+//游戏初始化
+static void func_bird_init(void)
+{
+    f_bird_t *bird = (f_bird_t *)func_cb.f_cb;
+    compo_picturebox_t *compo;
+    uint8_t i;
+
+    compo = compo_getobj_byid(COMPO_ID_BIRD_FAIL_PIC);
+    if(compo)
+    {
+        compo_picturebox_set_visible(compo, false);
+    }
+    char txt_buf[30] = {};
+    char txt_num_buf[30] = {};
+    compo_textbox_t* textbox = compo_getobj_byid(COMPO_ID_TXT_SCORE);
+    compo_textbox_set_visible(textbox,false);
+    snprintf(txt_num_buf,sizeof(txt_num_buf),"%d",bird->score);
+    uteModuleCharencodeReplaceSubString("得分：##分",txt_buf,"##",txt_num_buf);
+    compo_textbox_set(textbox,txt_buf);
+    compo = compo_getobj_byid(COMPO_ID_BIRD_STOP_PIC);
+    if(compo)
+    {
+        compo_picturebox_set_visible(compo, true);
+    }
+
+    compo = compo_getobj_byid(COMPO_ID_BIRD_BIRD_PIC);
+    if(compo)
+    {
+        compo_picturebox_set_visible(compo, false);
+        compo_picturebox_set_pos((compo_picturebox_t *)compo, GUI_SCREEN_CENTER_X / 2, GUI_SCREEN_CENTER_Y);
+    }
+
+    compo = compo_getobj_byid(COMPO_ID_BIRD_STOP_BTN);
+    compo_button_set_visible((compo_button_t *)compo, false);
+
+    compo = compo_getobj_byid(COMPO_ID_BIRD_START_BTN);
+    compo_button_set_visible((compo_button_t *)compo, false);
+
+    bird->pipe_cut = 1;
+    for(i = 0; i < 4; i++)
+    {
+        if(!(i % 2))
+        {
+            compo = compo_getobj_byid(COMPO_ID_BIRD_PIPE_PIC_START + i);
+            if(compo)
+            {
+                compo_picturebox_cut((compo_picturebox_t *)compo, 0, bird->pipe_cut + i/2);
+            }
+        }
+    }
+    bird->bird_anim_cnt = 0;
+    bird->speed = 0;
+    bird->tick = tick_get();
+    bird->bird_y_pos = GUI_SCREEN_CENTER_Y;
+    bird->pipe_index = 0;
+    bird->pipe_x_pos = GUI_SCREEN_WIDTH + GUI_SCREEN_CENTER_X;
+    bird->pipe_y_pos = CAL_PIPE_DOWM_Y_POS(bird->pipe_cut);
+    bird->status = BIRD_STATUS_WAIT_RUN;
+}
+
+
+//游戏中
+static void func_bird_runing(void)
+{
+    f_bird_t *bird = (f_bird_t *)func_cb.f_cb;
+    compo_picturebox_t *compo;
+    uint8_t i;
+    uint16_t id;
+    s16  x_pos, y_pos;
+    uint8_t pipe_cut;
+    s16 diff;
+
+    if (tick_check_expire(bird->tick, 1000 / 24)) //24hz
+    {
+        //bird pic refresh
+        bird->tick = tick_get();
+        bird->bird_y_pos += bird->speed;
+        bird->speed += BIRD_DOWN_ACC_V;
+        if(bird->bird_y_pos >= GUI_SCREEN_HEIGHT)
+        {
+            bird->status = BIRD_STATUS_BIRDOVER;
+        }
+        compo = compo_getobj_byid(COMPO_ID_BIRD_BIRD_PIC);
+        if(compo)
+        {
+            compo_picturebox_set_pos((compo_picturebox_t *)compo, GUI_SCREEN_CENTER_X / 2, bird->bird_y_pos);
+            compo_picturebox_cut((compo_picturebox_t *)compo, bird->bird_anim_cnt, 3);
+            bird->bird_anim_cnt ++;
+            bird->bird_anim_cnt %= 3;
+        }
+
+        //pipe pic refresh
+        x_pos = bird->pipe_x_pos;
+        y_pos = bird->pipe_y_pos;
+        pipe_cut = bird->pipe_cut;
+
+        for (i = 0; i < 4; i++)
+        {
+            id = COMPO_ID_BIRD_PIPE_PIC_START + (bird->pipe_index + i) % 4;
+            compo = compo_getobj_byid(id);
+            if(compo)
+            {
+                if(i % 2)
+                {
+                    y_pos = CAL_PIPE_UP_Y_POS(y_pos, pipe_cut) > PIPE_PIC_HEIGHT / 2 ? PIPE_PIC_HEIGHT / 2 : CAL_PIPE_UP_Y_POS(y_pos, pipe_cut);
+                }
+                if(i == 2)
+                {
+                    x_pos += PIPE_X_GAP;
+                    pipe_cut = 1 + (pipe_cut + 1) % 3;
+                    y_pos = CAL_PIPE_DOWM_Y_POS(pipe_cut) < BIRD_VALID_HEIGHT ? BIRD_VALID_HEIGHT : CAL_PIPE_DOWM_Y_POS(pipe_cut);
+                }
+                compo_picturebox_set_pos((compo_picturebox_t *)compo, x_pos, y_pos);
+            }
+        }
+        if(bird->pipe_x_pos > (-PIPE_PIC_WIDTH / 2))
+        {
+
+            //碰撞检测
+            if ((bird->pipe_x_pos + PIPE_PIC_WIDTH / 2) >= (BIRD_X_POS - BIRD_WIDTH / 2))
+            {
+                diff = (bird->pipe_x_pos - PIPE_PIC_WIDTH / 2) - (BIRD_X_POS + BIRD_WIDTH / 2);
+                if(diff <= 0)
+                {
+                    y_pos = CAL_PIPE_DOWM_Y_POS(bird->pipe_cut);
+                    if((y_pos - PIPE_PIC_HEIGHT / bird->pipe_cut / 2) <= (bird->bird_y_pos + BIRD_HEIGHT / 2))
+                    {
+                        bird->status = BIRD_STATUS_BIRDOVER;
+                    }
+                    y_pos = CAL_PIPE_UP_Y_POS(y_pos, bird->pipe_cut);
+                    if((y_pos + PIPE_PIC_HEIGHT / 2) >= (bird->bird_y_pos - BIRD_HEIGHT / 2))
+                    {
+                        bird->status = BIRD_STATUS_BIRDOVER;
+                    }
+                }
+            }
+            else    //下一管道
+            {
+                diff = ((bird->pipe_x_pos + PIPE_X_GAP) - PIPE_PIC_WIDTH / 2) - (BIRD_X_POS + BIRD_WIDTH / 2);
+                if (diff <= 0)
+                {
+                    y_pos = CAL_PIPE_DOWM_Y_POS(pipe_cut);
+                    if((y_pos - PIPE_PIC_HEIGHT / pipe_cut / 2) <= (bird->bird_y_pos + BIRD_HEIGHT / 2))
+                    {
+                        bird->status = BIRD_STATUS_BIRDOVER;
+                    }
+                    y_pos = CAL_PIPE_UP_Y_POS(y_pos, pipe_cut);
+                    if((y_pos + PIPE_PIC_HEIGHT / 2) >= (bird->bird_y_pos - BIRD_HEIGHT / 2))
+                    {
+                        bird->status = BIRD_STATUS_BIRDOVER;
+                    }
+                }
+            }
+
+            if(diff > 0 && diff < PIPE_SPEED)
+            {
+                bird->pipe_x_pos -= diff;
+            }
+            else
+            {
+                bird->pipe_x_pos -= PIPE_SPEED;
+            }
+
+        }
+        else
+        {
+            bird->score++;
+            //前管道视野消失，位置切换至下一个管道
+            bird->pipe_x_pos = x_pos;
+            bird->pipe_y_pos = CAL_PIPE_DOWM_Y_POS(pipe_cut);
+            bird->pipe_cut = pipe_cut;
+
+            if (bird->pipe_index)
+            {
+                bird->pipe_index = 0;
+            }
+            else
+            {
+                bird->pipe_index = 2;
+            }
+
+            id = COMPO_ID_BIRD_PIPE_PIC_START + (bird->pipe_index + 2) % 4;
+            compo = compo_getobj_byid(id);
+            if(compo)
+            {
+                compo_picturebox_cut((compo_picturebox_t *)compo, 0, 1 + (pipe_cut + 1) % 3);
+            }
+        }
+    }
+}
+
+
+//游戏失败
+static void func_bird_fail(void)
+{
+    f_bird_t *bird = (f_bird_t *)func_cb.f_cb;
+    compo_picturebox_t *compo;
+    uint8_t i;
+
+    compo = compo_getobj_byid(COMPO_ID_BIRD_FAIL_PIC);
+    if(compo)
+    {
+        compo_picturebox_set_visible(compo, true);
+    }
+
+    char txt_buf[30] = {};
+    char txt_num_buf[30] = {};
+    compo_textbox_t* textbox = compo_getobj_byid(COMPO_ID_TXT_SCORE);
+    compo_textbox_set_visible(textbox,true);
+    snprintf(txt_num_buf,sizeof(txt_num_buf),"%d",bird->score);
+    uteModuleCharencodeReplaceSubString("得分：##分",txt_buf,"##",txt_num_buf);
+    compo_textbox_set(textbox,txt_buf);
+    bird->score = 0;
+
+    compo = compo_getobj_byid(COMPO_ID_BIRD_STOP_BTN);
+    compo_button_set_visible((compo_button_t *)compo, true);
+
+    compo = compo_getobj_byid(COMPO_ID_BIRD_START_BTN);
+    compo_button_set_visible((compo_button_t *)compo, true);
 
     compo = compo_getobj_byid(COMPO_ID_BIRD_BIRD_PIC);
     if(compo)

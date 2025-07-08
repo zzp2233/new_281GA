@@ -188,6 +188,12 @@ enum
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_INFO_SUPPORT
     FUNC_OXYGEN_ABOUT,
 #endif
+#if UTE_MODULE_SCREENS_SCAN_ABOUT_SUPPORT
+    FUNC_SCAN_ABOUT,
+#endif
+#if UTE_MODULE_SCREENS_SCAN_EXPAND_SUPPORT
+    FUNC_SCAN_EXPAND,
+#endif
     FUNC_BREATHE_RUN,                           //呼吸训练运行
     FUNC_EMPTY,                         //空白界面
 #if FUNC_MUSIC_EN

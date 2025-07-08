@@ -26,6 +26,8 @@ typedef struct f_game_t_
     int                 line_height;
     uint32_t            tick;
     int                 line_center_y;
+
+    compo_listbox_t *listbox;
 } f_game_t;
 
 typedef struct
@@ -39,6 +41,7 @@ enum
 {
     GAME_ID_BTN_ICON_1 = 1,
     GAME_ID_BTN_ICON_2,
+    COMPO_ID_LISTBOX,
 };
 
 
@@ -85,7 +88,43 @@ compo_form_t *func_game_form_create(void)
     printf("%s\n", __func__);
     return frm;
 }
+#elif  GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
+#define GAME_LIST_CNT                       ((int)(sizeof(tbl_game_list) / sizeof(tbl_game_list[0])))
+
+static const compo_listbox_item_t tbl_game_list[] =
+{
+#if UTE_MODULE_SCREENS_BIRD_SUPPORT
+    {STR_FLY_BIRD,    UI_BUF_I341001_17_GAME_BIRD_GAME_BIN,      .func_sta = FUNC_BIRD}, //小鸟
+#endif
+#if 0//UTE_MODULE_SCREENS_TETRIS_SUPPORT
+    {STR_FLY_BIRD,    UI_BUF_I341001_17_GAME_TETRIS_BIN,         .func_sta = FUNC_TETRIS},  //俄罗斯方块
+#endif
+};
+//创建海拔窗体
+compo_form_t *func_game_form_create(void)
+{
+    //新建窗体和背景
+    compo_form_t *frm = compo_form_create(true);
+
+    //设置标题栏
+    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
+    compo_form_set_title(frm, i18n[STR_GAME]);
+    compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_TITLE_NORMAL);
+    compo_listbox_set(listbox, tbl_game_list, GAME_LIST_CNT);
+    compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
+    compo_setid(listbox, COMPO_ID_LISTBOX);
+
+    u8 set_idx = sys_cb.set_idx;
+    if (set_idx < 1)
+    {
+        set_idx = 1;
+    }
+
+    compo_listbox_set_focus_byidx(listbox, set_idx);
+    compo_listbox_update(listbox);
+    return frm;
+}
 #elif  GUI_SCREEN_SIZE_240X284RGB_I335003_SUPPORT
 static Style game[GAME_NUM] =
 {
@@ -227,6 +266,72 @@ compo_form_t *func_game_form_create(void)
     return frm;
 }
 #endif // GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
+
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+//事件处理
+static void func_game_process(void)
+{
+    f_game_t *f_game = (f_game_t *)func_cb.f_cb;
+    if(f_game->listbox)
+    {
+        compo_listbox_move(f_game->listbox);
+    }
+    func_process();
+}
+
+static void func_game_click(void)
+{
+    int icon_idx;
+    f_game_t *f_game = (f_game_t *)func_cb.f_cb;
+    compo_listbox_t *listbox = f_game->listbox;
+    u8 func_sta;
+
+    icon_idx = compo_listbox_select(listbox, ctp_get_sxy());
+    if (icon_idx < 0 || icon_idx >= GAME_LIST_CNT)
+    {
+        return;
+    }
+
+    //根据图标索引获取应用ID
+    func_sta = tbl_game_list[icon_idx].func_sta;
+    //切入应用
+    if (func_sta > 0)
+    {
+        {
+            func_cb.sta = func_sta;
+            sys_cb.set_idx = listbox->focus_icon_idx;
+        }
+    }
+
+}
+
+//海拔功能消息处理
+static void func_game_message(size_msg_t msg)
+{
+    f_game_t *f_game = (f_game_t *)func_cb.f_cb;
+    switch (msg)
+    {
+        case MSG_CTP_TOUCH:
+            break;
+        case MSG_CTP_CLICK:
+            func_game_click();
+            break;
+
+        case MSG_CTP_SHORT_UP:
+            break;
+
+        case MSG_CTP_SHORT_DOWN:
+            break;
+
+        case MSG_CTP_LONG:
+            break;
+
+        default:
+            func_message(msg);
+            break;
+    }
+}
+#else
 //事件处理
 static void func_game_process(void)
 {
@@ -372,12 +477,22 @@ static void func_game_message(size_msg_t msg)
             break;
     }
 }
-
+#endif
 //进入海拔功能
 static void func_game_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_game_t));
     func_cb.frm_main = func_game_form_create();
+
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    f_game_t *f_game = (f_game_t *)func_cb.f_cb;
+    f_game->listbox = compo_getobj_byid(COMPO_ID_LISTBOX);
+    compo_listbox_t *listbox = f_game->listbox;
+    if (listbox->type != COMPO_TYPE_LISTBOX)
+    {
+        halt(HALT_GUI_COMPO_LISTBOX_TYPE);
+    }
+#endif
 }
 
 //退出海拔功能

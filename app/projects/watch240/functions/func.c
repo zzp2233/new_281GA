@@ -49,6 +49,12 @@ extern void func_disturd_sub_set(void);
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
 extern void func_blood_oxygen(void);
 #endif // UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
+#if UTE_MODULE_SCREENS_SCAN_EXPAND_SUPPORT
+extern void func_scan_expand(void);
+#endif
+#if UTE_MODULE_SCREENS_SCAN_ABOUT_SUPPORT
+extern void func_scan_about(void);
+#endif
 #if UTE_MODULE_SCREENS_BREATHE_SUPPORT
 extern void func_breathe(void);
 #endif // UTE_MODULE_SCREENS_BREATHE_SUPPORT
@@ -258,6 +264,12 @@ compo_form_t *func_mood_form_create(void);
 compo_form_t *func_breathe_run_form_create(void);
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_INFO_SUPPORT
 compo_form_t *func_oxygen_about_form_create(void);
+#endif
+#if UTE_MODULE_SCREENS_SCAN_ABOUT_SUPPORT
+compo_form_t *func_scan_about_form_create(void);
+#endif
+#if UTE_MODULE_SCREENS_SCAN_EXPAND_SUPPORT
+compo_form_t *func_scan_expand_form_create(void);
 #endif
 compo_form_t *func_heart_warning_form_create(void);
 compo_form_t *func_menu_football_list_form_create(void);
@@ -556,6 +568,12 @@ const func_t tbl_func_create[] =
     {FUNC_HEART_WARNING,                func_heart_warning_form_create},
 #endif
     {FUNC_HEAR_ABOUT,                   func_heart_about_form_create},
+#if UTE_MODULE_SCREENS_SCAN_ABOUT_SUPPORT
+    {FUNC_SCAN_ABOUT,                   func_scan_about_form_create},
+#endif
+#if UTE_MODULE_SCREENS_SCAN_EXPAND_SUPPORT
+    {FUNC_SCAN_EXPAND,                  func_scan_expand_form_create},
+#endif
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_INFO_SUPPORT
     {FUNC_OXYGEN_ABOUT,                 func_oxygen_about_form_create},
 #endif
@@ -735,6 +753,12 @@ const func_t tbl_func_entry[] =
     {FUNC_SPORT_SORT,                   func_sport_sort},               //运动变菜单
     {FUNC_SPORT_FINISH,                 func_sport_finish},             //运动变菜单
     {FUNC_HEAR_ABOUT,                   func_heart_about},               //
+#if UTE_MODULE_SCREENS_SCAN_ABOUT_SUPPORT
+    {FUNC_SCAN_ABOUT,                   func_scan_about},               //
+#endif
+#if UTE_MODULE_SCREENS_SCAN_EXPAND_SUPPORT
+    {FUNC_SCAN_EXPAND,                  func_scan_expand},
+#endif
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_INFO_SUPPORT
     {FUNC_OXYGEN_ABOUT,                 func_oxygen_about},
 #endif

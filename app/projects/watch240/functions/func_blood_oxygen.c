@@ -12,6 +12,17 @@
 
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
 
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+//血氧检测状态
+enum
+{
+    BO_STA_IDLE,            //空闲
+    BO_STA_TESTING,         //测量中
+    BO_STA_SUCCSEE,         //测量成功
+    BO_STA_FAIL,            //测量失败
+    BO_STA_UNWEAR,          //未佩戴
+};
+#else
 //血氧检测状态
 enum
 {
@@ -19,7 +30,7 @@ enum
     BO_STA_TESTING,         //测量中
     BO_STA_UNWEAR,          //未佩戴
 };
-
+#endif
 //组件ID
 enum
 {
@@ -36,6 +47,25 @@ enum
     COMPO_ID_ABOUT_BTN,
     COMPO_ID_TXT_TEST,
     COMPO_ID_CHART_VALUE,
+
+    COMPO_ID_ABOUT_PIC,
+    COMPO_ID_TXT_TMEE_TIP,
+    COMPO_ID_TXT_TMEE,
+    COMPO_ID_TXT_START,
+    COMPO_ID_BTN_START,
+    COMPO_ID_PIC_MAX,
+    COMPO_ID_PIC_MIN,
+    COMPO_ID_PIC_CHART,
+    COMPO_ID_TXT_NODATE,
+
+    COMPO_ID_PIC_GIF,
+    COMPO_ID_TXT_TIP,
+
+    COMPO_ID_TXT_MES_FAIL,
+
+    COMPO_ID_TXT_WEAR_FAIL,
+
+    COMPO_ID_BTN_RSTART,
 };
 
 typedef struct f_blood_oxygen_t_
@@ -306,6 +336,537 @@ static void func_blood_oxygen_button_click(void)
                 uteModuleBloodoxygenStartSingleTesting(); /// 开启测试
                 f_bo->blood_oxygen_state = BO_STA_TESTING;
             }
+
+        }
+        break;
+        case COMPO_ID_ABOUT_BTN:
+            uteTaskGuiStartScreen(FUNC_OXYGEN_ABOUT, 0, __func__);
+            break;
+    }
+}
+
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+#define DATE_DEBUG 0
+//创建血氧窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
+compo_form_t *func_blood_oxygen_form_create(void)
+{
+    char txt_buf[20];
+    //新建窗体
+    compo_form_t *frm = compo_form_create(true);
+    uint8_t oxygen_max;
+    uint8_t oxygen_min;
+    uint8_t oxygen_val = uteModuleBloodoxygenGetValue();
+    ute_module_bloodoxygen_test_time_t time;
+
+    // //设置标题栏
+    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
+    compo_form_set_title(frm, i18n[STR_BLOOD_OXYGEN]);
+
+
+    ///设置图片
+    compo_picturebox_t * picbox = compo_picturebox_create(frm, UI_BUF_I341001_7_SPO2_SPO2_BIN);
+    compo_picturebox_set_pos(picbox, 25 + 60 / 2, 79 + 60 / 2);
+    compo_setid(picbox,COMPO_ID_PIC_BG);
+
+    compo_textbox_t *textbox;
+
+    textbox = compo_textbox_create(frm, 20);///
+    compo_textbox_set_location(textbox,28,146,133,46);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_visible(textbox,oxygen_val ? true :false);
+    compo_textbox_set_alpha(textbox,180);
+    compo_textbox_set(textbox,"更新时间：");
+    compo_setid(textbox,COMPO_ID_TXT_TMEE_TIP);
+
+    textbox = compo_textbox_create(frm, 20);
+    uteModuleBloodoxygenGetLastTestTime(&time);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
+    compo_textbox_set_visible(textbox,oxygen_val ? true :false);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,165,146,133,46);
+    compo_textbox_set_alpha(textbox,180);
+    compo_textbox_set(textbox,txt_buf);
+    compo_setid(textbox,COMPO_ID_TXT_TMEE);
+
+    textbox = compo_textbox_create(frm, 3);/// 数据
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_64_BIN);
+    compo_textbox_set_pos(textbox,92,64);
+    compo_textbox_set_align_center(textbox, false);
+    if(oxygen_val)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d",oxygen_val);
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"--");
+    }
+    compo_textbox_set(textbox,txt_buf);
+    compo_setid(textbox,COMPO_ID_TXT_VALUE);
+
+    area_t txt_leng = widget_text_get_area(textbox->txt);
+    textbox = compo_textbox_create(frm, 2);
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,92+txt_leng.wid,94,100, widget_text_get_max_height());
+    compo_textbox_set(textbox,"%");
+    compo_textbox_set_visible(textbox,oxygen_val ? true :false);
+    compo_setid(textbox,COMPO_ID_PIC_UNIT);
+
+
+    textbox = compo_textbox_create(frm, 20);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,390 + 40 / 2,150,46);
+    compo_textbox_set(textbox,"开始测量");
+    compo_textbox_set_forecolor(textbox,make_color(0xff,0x45,0x1f));
+    compo_setid(textbox,COMPO_ID_TXT_START);
+
+    compo_button_t *btn = compo_button_create(frm);///重新/测量按钮
+    compo_button_set_location(btn,GUI_SCREEN_CENTER_X,390 + 40 / 2, 150, 80);
+    compo_setid(btn,COMPO_ID_BTN_START);
+
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_ABOUT_BIN);//////关于
+    compo_picturebox_set_pos(picbox,212 + 30 / 2,75 + 30 / 2);
+    compo_setid(picbox,COMPO_ID_ABOUT_PIC);
+
+    btn = compo_button_create(frm);
+    compo_button_set_location(btn,212 + 30 / 2,75 + 30 / 2,80,80);///关于
+    compo_setid(btn,COMPO_ID_ABOUT_BTN);
+////////////////////////////////////////////////////////////////////
+
+    uteModuleBloodoxygenGetMinMaxValue(&oxygen_min,&oxygen_max);
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    if(oxygen_max > 0 && oxygen_max != 255)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d%",oxygen_max);
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"--");
+    }
+    txt_leng = widget_text_get_area(textbox->txt);
+    textbox = compo_textbox_create(frm, 10);///最高数据
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,75,350,100,56);
+    compo_textbox_set(textbox,txt_buf);
+    compo_setid(textbox,COMPO_ID_MAX_VLA);
+
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    if(oxygen_min > 0 && oxygen_min != 255)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d%",oxygen_min);
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"--");
+    }
+    txt_leng = widget_text_get_area(textbox->txt);
+    textbox = compo_textbox_create(frm, 10);///最低数据
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,240,350,100,56);
+    compo_textbox_set(textbox,txt_buf);
+    compo_setid(textbox,COMPO_ID_MIN_VLA);
+
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_7_SPO2_ICON_MAX_1_BIN);
+    compo_picturebox_set_pos(picbox, 46 + 26 / 2,358+21/2);
+    compo_setid(picbox,COMPO_ID_PIC_MAX);
+
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_7_SPO2_ICON_MINI_1_BIN);
+    compo_picturebox_set_pos(picbox, 209 + 26 / 2,358+21/2);
+    compo_setid(picbox,COMPO_ID_PIC_MIN);
+
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_7_SPO2_DATE_BG_BIN);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X,171 + 170/2);
+    compo_setid(picbox,COMPO_ID_PIC_CHART);
+
+    uint8_t oxygen_date[24];
+    uteModuleBloodoxygenGetTodayHistoryData(oxygen_date,24);///获取一天的血氧
+#if DATE_DEBUG
+    for (int i=0; i<24; i++)
+    {
+        oxygen_date[i] = get_random(101);
+    }
+    oxygen_date[1] = 0;
+    oxygen_date[23] = 100;
+#endif
+    int crc = 0;
+    for (int i=0; i<24; i++)
+    {
+        crc = crc + oxygen_date[i];
+    }
+    textbox = compo_textbox_create(frm, 20);///
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,210 + 40 / 2,300,46);
+    compo_textbox_set_visible(textbox,crc ? false :true);
+    compo_textbox_set_alpha(textbox,180);
+    compo_textbox_set(textbox,"暂无数据");
+    compo_setid(textbox,COMPO_ID_TXT_NODATE);
+
+    compo_chartbox_t* chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 24);///图表内的柱形图
+    compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X,193 + 125 / 2,312,125);
+    compo_chartbox_set_pixel(chart, 1);
+    compo_setid(chart,COMPO_ID_CHART_VALUE);
+
+    chart_t chart_info;
+    chart_info.y = 0;
+    chart_info.width = 6;   ///像素点
+    for (int i=0; i<24; i++)
+    {
+        chart_info.x = i*chart_info.width + i*7;
+        chart_info.height = oxygen_date[i]*1.25;///心率数据转换为柱形条显示数据
+        compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x88,0x24));
+    }
+
+    //测量中界面
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_7_SPO2_ICON_GIF_BIN);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 137 + 124 / 2);
+    compo_picturebox_cut(picbox, 0, 12);
+    compo_picturebox_set_visible(picbox,false);
+    compo_setid(picbox,COMPO_ID_PIC_GIF);
+
+    textbox = compo_textbox_create(frm, 12);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,300 + 46 / 2,300,46);
+    compo_textbox_set_visible(textbox,false);
+    compo_textbox_set(textbox,"测量中...");
+    compo_setid(textbox,COMPO_ID_TXT_TEST);
+
+    textbox = compo_textbox_create(frm, 30);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,358 + 46 / 2,300,46);
+    compo_textbox_set_visible(textbox,false);
+    compo_textbox_set(textbox,"请保持手腕静止");
+    compo_setid(textbox,COMPO_ID_TXT_TIP);
+
+
+    //测量失败
+    textbox = compo_textbox_create(frm, 100);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,300,150);
+    compo_textbox_set_visible(textbox,false);
+    compo_textbox_set_multiline(textbox,true);
+    compo_textbox_set(textbox,"请系紧佩戴，确保手表背面紧贴手腕，并保持静止。");
+    compo_setid(textbox,COMPO_ID_TXT_MES_FAIL);
+
+    btn = compo_button_create_by_image(frm,UI_BUF_I341001_7_SPO2_AGAIN01_BIN);
+    compo_button_set_pos(btn,GUI_SCREEN_CENTER_X,346 + 80 / 2);
+    compo_button_set_visible(btn, false);
+    compo_setid(btn,COMPO_ID_BTN_RSTART);
+
+    //佩戴检测失败
+    textbox = compo_textbox_create(frm, 30);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,300,100);
+    compo_textbox_set_visible(textbox,false);
+    compo_textbox_set_multiline(textbox,true);
+    compo_textbox_set(textbox,"请佩戴手表测量");
+    compo_setid(textbox,COMPO_ID_TXT_WEAR_FAIL);
+
+    return frm;
+}
+// 界面刷新
+static void func_blood_oxygen_disp_handle(void)
+{
+    f_blood_oxygen_t *f_bo = (f_blood_oxygen_t *)func_cb.f_cb;
+    compo_picturebox_t * picbox_gif = compo_getobj_byid(COMPO_ID_PIC_GIF);
+    uint8_t state = f_bo->blood_oxygen_state;
+    static uint8_t index_pic = 0;
+    switch(state)
+    {
+        case BO_STA_TESTING:
+            if(tick_check_expire(f_bo->tick_start, 100))
+            {
+                f_bo->tick_start = tick_get();
+                index_pic++;
+                index_pic > 11 ? (index_pic = 0) : index_pic;
+                compo_picturebox_cut(picbox_gif, index_pic, 12);
+            }
+            break;
+        case BO_STA_SUCCSEE:
+            break;
+        default:
+            break;
+    }
+}
+
+static void func_blood_oxygen_date_refresh(void)
+{
+    compo_textbox_t *text_value = compo_getobj_byid(COMPO_ID_TXT_VALUE);
+    compo_textbox_t *text_uint = compo_getobj_byid(COMPO_ID_PIC_UNIT);
+    compo_textbox_t *max_value = compo_getobj_byid(COMPO_ID_MAX_VLA);
+    compo_textbox_t *min_value = compo_getobj_byid(COMPO_ID_MIN_VLA);
+    compo_textbox_t *txt_nodate = compo_getobj_byid(COMPO_ID_TXT_NODATE);
+    compo_chartbox_t* chart = compo_getobj_byid(COMPO_ID_CHART_VALUE);
+    compo_textbox_t *text_tip = compo_getobj_byid(COMPO_ID_TXT_TMEE_TIP);
+    compo_textbox_t *text_time = compo_getobj_byid(COMPO_ID_TXT_TMEE);
+
+    char txt_buf[20];
+    uint8_t oxygen_max;
+    uint8_t oxygen_min;
+    uint8_t oxygen_val = uteModuleBloodoxygenGetValue();
+    ute_module_bloodoxygen_test_time_t time;
+    uteModuleBloodoxygenGetMinMaxValue(&oxygen_min,&oxygen_max);
+
+    if(oxygen_val)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d",oxygen_val);
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"--");
+    }
+    compo_textbox_set(text_value,txt_buf);
+    compo_textbox_set_visible(text_uint,oxygen_val ? true : false);
+    compo_textbox_set_visible(text_tip,oxygen_val ? true : false);
+
+    uteModuleBloodoxygenGetLastTestTime(&time);
+    snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
+    compo_textbox_set(text_time,txt_buf);
+    compo_textbox_set_visible(text_time,oxygen_val ? true : false);
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    if(oxygen_max > 0 && oxygen_max != 255)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d%",oxygen_max);
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"--");
+    }
+    compo_textbox_set(max_value,txt_buf);
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    if(oxygen_min > 0 && oxygen_min != 255)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d%",oxygen_min);
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"--");
+    }
+    compo_textbox_set(min_value,txt_buf);
+
+    uint8_t oxygen_date[24];
+    uteModuleBloodoxygenGetTodayHistoryData(oxygen_date,24);///获取一天的血氧
+#if DATE_DEBUG
+    for (int i=0; i<24; i++)
+    {
+        oxygen_date[i] = get_random(101);
+    }
+    oxygen_date[1] = 0;
+    oxygen_date[23] = 100;
+#endif
+    int crc = 0;
+    for (int i=0; i<24; i++)
+    {
+        crc = crc + oxygen_date[i];
+    }
+    compo_textbox_set_visible(txt_nodate,crc ? false : true);
+
+    chart_t chart_info;
+    chart_info.y = 0;
+    chart_info.width = 6;   ///像素点
+    for (int i=0; i<24; i++)
+    {
+        chart_info.x = i*chart_info.width + i*7;
+        chart_info.height = oxygen_date[i]*1.25;///心率数据转换为柱形条显示数据
+        compo_chartbox_set_value(chart, i, chart_info, COLOR_RED);
+    }
+
+}
+
+
+static void func_blood_oxygen_layout_init(u8 state)
+{
+    f_blood_oxygen_t *f_bo = (f_blood_oxygen_t *)func_cb.f_cb;
+    compo_picturebox_t * picbox = compo_getobj_byid(COMPO_ID_PIC_BG);
+    compo_textbox_t *text_tip = compo_getobj_byid(COMPO_ID_TXT_TMEE_TIP);
+    compo_textbox_t *text_time = compo_getobj_byid(COMPO_ID_TXT_TMEE);
+    compo_picturebox_t * pic_uint = compo_getobj_byid(COMPO_ID_PIC_UNIT);
+    compo_textbox_t *text_value = compo_getobj_byid(COMPO_ID_TXT_VALUE);
+    compo_textbox_t *text_start = compo_getobj_byid(COMPO_ID_TXT_START);
+
+    compo_button_t *btn_start = compo_getobj_byid(COMPO_ID_BTN_START);
+
+    compo_picturebox_t * picbox_about = compo_getobj_byid(COMPO_ID_ABOUT_PIC);
+    compo_button_t *btn_about = compo_getobj_byid(COMPO_ID_ABOUT_BTN);
+
+    compo_textbox_t *max_value = compo_getobj_byid(COMPO_ID_MAX_VLA);
+    compo_textbox_t *min_value = compo_getobj_byid(COMPO_ID_MIN_VLA);
+    compo_picturebox_t * picbox_max = compo_getobj_byid(COMPO_ID_PIC_MAX);
+    compo_picturebox_t * picbox_min = compo_getobj_byid(COMPO_ID_PIC_MIN);
+    compo_picturebox_t * picbox_chart = compo_getobj_byid(COMPO_ID_PIC_CHART);
+    compo_textbox_t *txt_nodate = compo_getobj_byid(COMPO_ID_TXT_NODATE);
+    compo_chartbox_t* chart = compo_getobj_byid(COMPO_ID_CHART_VALUE);
+
+    compo_picturebox_t * picbox_gif = compo_getobj_byid(COMPO_ID_PIC_GIF);
+    compo_textbox_t *txt_test = compo_getobj_byid(COMPO_ID_TXT_TEST);
+    compo_textbox_t *txt_tip = compo_getobj_byid(COMPO_ID_TXT_TIP);
+
+    compo_textbox_t *txt_fail = compo_getobj_byid(COMPO_ID_TXT_MES_FAIL);
+    compo_textbox_t *txt_w_fail = compo_getobj_byid(COMPO_ID_TXT_WEAR_FAIL);
+    compo_button_t *btn_rstart = compo_getobj_byid(COMPO_ID_BTN_RSTART);
+
+    switch (state)
+    {
+        case BO_STA_IDLE:
+            compo_picturebox_set_visible(picbox,true);
+            compo_textbox_set_visible(text_tip,true);
+            compo_textbox_set_visible(text_time,true);
+            compo_textbox_set_visible(text_value,true);
+            compo_textbox_set_visible(pic_uint,true);
+            compo_textbox_set(text_start,"开始测量");
+            compo_textbox_set_visible(text_start,true);
+            compo_button_set_visible(btn_start, true);
+            compo_picturebox_set_visible(picbox_about,true);
+            compo_button_set_visible(btn_about, true);
+            compo_textbox_set_visible(max_value,true);
+            compo_textbox_set_visible(min_value,true);
+            compo_picturebox_set_visible(picbox_max,true);
+            compo_picturebox_set_visible(picbox_min,true);
+            compo_picturebox_set_visible(picbox_chart,true);
+            compo_textbox_set_visible(txt_nodate,true);
+            widget_set_visible(chart->chart, true);
+
+            compo_picturebox_set_visible(picbox_gif,false);
+            compo_textbox_set_visible(txt_test,false);
+            compo_textbox_set_visible(txt_tip,false);
+
+            compo_textbox_set_visible(txt_fail,false);
+            compo_textbox_set_visible(txt_w_fail,false);
+            func_blood_oxygen_date_refresh();
+            break;
+        case BO_STA_TESTING:
+            compo_picturebox_set_visible(picbox,false);
+            compo_textbox_set_visible(text_tip,false);
+            compo_textbox_set_visible(text_time,false);
+            compo_textbox_set_visible(text_value,false);
+            compo_textbox_set_visible(pic_uint,false);
+            compo_textbox_set_visible(text_start,false);
+            compo_button_set_visible(btn_start, false);
+            compo_picturebox_set_visible(picbox_about,false);
+            compo_button_set_visible(btn_about, false);
+            compo_textbox_set_visible(max_value,false);
+            compo_textbox_set_visible(min_value,false);
+            compo_picturebox_set_visible(picbox_max,false);
+            compo_picturebox_set_visible(picbox_min,false);
+            compo_picturebox_set_visible(picbox_chart,false);
+            compo_textbox_set_visible(txt_nodate,false);
+            widget_set_visible(chart->chart, false);
+
+            compo_textbox_set_visible(txt_fail,false);
+            compo_textbox_set_visible(txt_w_fail,false);
+            compo_button_set_visible(btn_rstart, false);
+
+            compo_picturebox_set_visible(picbox_gif,true);
+            compo_textbox_set_visible(txt_test,true);
+            compo_textbox_set_visible(txt_tip,true);
+            break;
+        case BO_STA_SUCCSEE:
+            compo_picturebox_set_visible(picbox,true);
+            compo_textbox_set_visible(text_tip,true);
+            compo_textbox_set_visible(text_time,true);
+            compo_textbox_set_visible(text_value,true);
+            compo_textbox_set_visible(pic_uint,true);
+            compo_textbox_set(text_start,"重新测量");
+            compo_textbox_set_visible(text_start,true);
+            compo_button_set_visible(btn_start, true);
+            compo_picturebox_set_visible(picbox_about,true);
+            compo_button_set_visible(btn_about, true);
+            compo_textbox_set_visible(max_value,true);
+            compo_textbox_set_visible(min_value,true);
+            compo_picturebox_set_visible(picbox_max,true);
+            compo_picturebox_set_visible(picbox_min,true);
+            compo_picturebox_set_visible(picbox_chart,true);
+            compo_textbox_set_visible(txt_nodate,true);
+            widget_set_visible(chart->chart, true);
+
+            compo_textbox_set_visible(txt_fail,false);
+            compo_textbox_set_visible(txt_w_fail,false);
+            compo_button_set_visible(btn_rstart, false);
+
+            compo_picturebox_set_visible(picbox_gif,false);
+            compo_textbox_set_visible(txt_test,false);
+            compo_textbox_set_visible(txt_tip,false);
+            func_blood_oxygen_date_refresh();
+            break;
+        case BO_STA_FAIL:
+            compo_picturebox_set_visible(picbox,false);
+            compo_textbox_set_visible(text_tip,false);
+            compo_textbox_set_visible(text_time,false);
+            compo_textbox_set_visible(text_value,false);
+            compo_textbox_set_visible(pic_uint,false);
+            compo_textbox_set_visible(text_start,false);
+            compo_button_set_visible(btn_start, false);
+            compo_picturebox_set_visible(picbox_about,false);
+            compo_button_set_visible(btn_about, false);
+            compo_textbox_set_visible(max_value,false);
+            compo_textbox_set_visible(min_value,false);
+            compo_picturebox_set_visible(picbox_max,false);
+            compo_picturebox_set_visible(picbox_min,false);
+            compo_picturebox_set_visible(picbox_chart,false);
+            compo_textbox_set_visible(txt_nodate,false);
+            widget_set_visible(chart->chart, false);
+
+            compo_textbox_set_visible(txt_fail,true);
+            compo_textbox_set_visible(txt_w_fail,false);
+            compo_button_set_visible(btn_rstart, true);
+
+            compo_picturebox_set_visible(picbox_gif,false);
+            compo_textbox_set_visible(txt_test,false);
+            compo_textbox_set_visible(txt_tip,false);
+            break;
+        case BO_STA_UNWEAR:
+            compo_picturebox_set_visible(picbox,false);
+            compo_textbox_set_visible(text_tip,false);
+            compo_textbox_set_visible(text_time,false);
+            compo_textbox_set_visible(text_value,false);
+            compo_textbox_set_visible(pic_uint,false);
+            compo_textbox_set_visible(text_start,false);
+            compo_button_set_visible(btn_start, false);
+            compo_picturebox_set_visible(picbox_about,false);
+            compo_button_set_visible(btn_about, false);
+            compo_textbox_set_visible(max_value,false);
+            compo_textbox_set_visible(min_value,false);
+            compo_picturebox_set_visible(picbox_max,false);
+            compo_picturebox_set_visible(picbox_min,false);
+            compo_picturebox_set_visible(picbox_chart,false);
+            compo_textbox_set_visible(txt_nodate,false);
+            widget_set_visible(chart->chart, false);
+
+            compo_textbox_set_visible(txt_fail,false);
+            compo_textbox_set_visible(txt_w_fail,true);
+            compo_button_set_visible(btn_rstart, true);
+
+            compo_picturebox_set_visible(picbox_gif,false);
+            compo_textbox_set_visible(txt_test,false);
+            compo_textbox_set_visible(txt_tip,false);
+            break;
+        default :
+            break;
+    }
+}
+//单击按钮
+static void func_blood_oxygen_button_click(void)
+{
+    f_blood_oxygen_t *f_bo = (f_blood_oxygen_t *)func_cb.f_cb;
+    int id = compo_get_button_id();
+
+    switch (id)
+    {
+        case COMPO_ID_BTN_START:
+        {
+            if(f_bo->blood_oxygen_state == BO_STA_IDLE)
+            {
+                uteModuleBloodoxygenStartSingleTesting(); /// 开启测试
+                f_bo->blood_oxygen_state = BO_STA_TESTING;
+                func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
+            }
+        }
+        break;
+        case COMPO_ID_BTN_RSTART:
+        {
+            uteModuleBloodoxygenStartSingleTesting(); /// 开启测试
+            f_bo->blood_oxygen_state = BO_STA_TESTING;
+            func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
 
         }
         break;
@@ -1713,7 +2274,62 @@ static void func_blood_oxygen_disp_handle(void)
 static void func_blood_oxygen_button_click(void)
 {}
 #endif // GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
+#define TIME_OUT (30)
+//血氧界面刷新、事件处理
+static void func_blood_oxygen_process(void)
+{
+    f_blood_oxygen_t *f_bo = (f_blood_oxygen_t *)func_cb.f_cb;
+    static int time_count = 0;
+    if(f_bo == NULL)
+    {
+        return;
+    }
+    if(tick_check_expire(f_bo->tick, 100))
+    {
+        time_count++;
+        f_bo->tick = tick_get();
+        if(uteModuleBloodoxygenIsWear() && uteModuleBloodoxygenIsTesting())
+        {
+            reset_guioff_delay();
+        }
+        if(f_bo->blood_oxygen_state == BO_STA_TESTING)
+        {
+            if (!uteModuleBloodoxygenIsWear() && !uteModuleBloodoxygenIsTesting() &&(time_count / 10 > TIME_OUT / 10))
+            {
+                time_count = 0;
+                f_bo->blood_oxygen_state = BO_STA_UNWEAR;
+                uteModuleBloodoxygenStopSingleTesting();
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+                func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
+            }
+            else if (uteModuleBloodoxygenIsWear() && (time_count / 10 > (TIME_OUT / 2)) && (!bsp_sensor_spo2_data_get()))
+            {
+                time_count = 0;
+                f_bo->blood_oxygen_state = BO_STA_FAIL;
+                uteModuleBloodoxygenStopSingleTesting();
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+                func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
+            }
+            else if(uteModuleBloodoxygenIsTesting() && uteModuleBloodoxygenIsWear() && bsp_sensor_spo2_data_get() && time_count / 10 >= TIME_OUT)
+            {
+                time_count = 0;
+                f_bo->blood_oxygen_state = BO_STA_SUCCSEE;
+                uteModuleBloodoxygenStopSingleTesting();
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+                func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
+            }
+        }
+    }
+    if(f_bo->ptm)
+    {
+        compo_page_move_process(f_bo->ptm);
+    }
+    func_blood_oxygen_disp_handle();
+    func_process();
+}
+#else
 //血氧界面刷新、事件处理
 static void func_blood_oxygen_process(void)
 {
@@ -1752,7 +2368,7 @@ static void func_blood_oxygen_process(void)
     func_blood_oxygen_disp_handle();
     func_process();
 }
-
+#endif
 //血氧功能消息处理
 static void func_blood_oxygen_message(size_msg_t msg)
 {
@@ -1787,7 +2403,6 @@ static void func_blood_oxygen_enter(void)
     func_cb.frm_main = func_blood_oxygen_form_create();
     f_bo->tick_start = tick_get();
     tft_set_temode(0);
-
 #if GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT
 
 #if GUI_SCREEN_SIZE_360X360RGB_I338002_SUPPORT

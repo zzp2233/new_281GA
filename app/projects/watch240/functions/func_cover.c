@@ -1703,7 +1703,51 @@ void gui_set_cover_index(uint8_t index)
         char txt[50] = {'\0'};
         if ((sys_cb.cover_index >= REMIND_COVER_ALARM) && (sys_cb.cover_index <= REMIND_COVER_HEALTH_DRINK))
         {
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+            if (sys_cb.cover_index == REMIND_COVER_ALARM)                   //用户闹钟
+            {
+                //获取用户闹钟
+                if (uteModuleSystemtimeGetAlarmRingIndex() != 0xff)
+                {
+                    uteModuleSystemtimeGetAlarm(alarm_p, uteModuleSystemtimeGetAlarmRingIndex());
+                }
+                u8 hour_num=alarm_p->repeatRemindHour;
 
+                if(uteModuleSystemtime12HOn())
+                {
+                    if(hour_num <12)
+                    {
+                        snprintf(txt, sizeof(txt), "%s", i18n[STR_AM]);
+                    }
+                    else
+                    {
+                        snprintf(txt, sizeof(txt), "%s", i18n[STR_PM]);
+                    }
+
+                    hour_num%=12;
+                    if(hour_num == 0)
+                    {
+                        hour_num=12;
+                    }
+                }
+                snprintf(title, sizeof(title), "%02d:%02d", hour_num, alarm_p->repeatRemindMin);
+                if (bt_is_connected())//暂停音乐
+                {
+                    bt_music_pause();
+                }
+                else if (ble_ams_is_connected())
+                {
+                    ble_ams_remote_ctrl(AMS_REMOTE_CMD_PAUSE);
+                }
+                music_timer_sec = 0;
+                // start_music();
+                func_bt_mp3_res_play(RES_BUF_RING_REDIAL_MP3, RES_LEN_RING_REDIAL_MP3);
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,0xff);
+                //开启马达 喇叭
+                co_timer_set(&alarm_clock_timer, 1000, TIMER_REPEAT, LEVEL_LOW_PRI, start_music, NULL);
+                mode = MSGBOX_MODE_BTN_REMIND_LATER_CLOSE;
+            }
+#else
             if (sys_cb.cover_index == REMIND_COVER_ALARM)                   //用户闹钟
             {
                 //获取用户闹钟
@@ -1753,6 +1797,7 @@ void gui_set_cover_index(uint8_t index)
                 co_timer_set(&alarm_clock_timer, 1000, TIMER_REPEAT, LEVEL_LOW_PRI, start_music, NULL);
                 mode = MSGBOX_MODE_BTN_REMIND_LATER_CLOSE;
             }
+#endif
             else if (sys_cb.cover_index == REMIND_COVER_HEALTH_SEDENTARY)           //久坐提醒
             {
 //                tm_t tm = time_to_tm(RTCCNT);

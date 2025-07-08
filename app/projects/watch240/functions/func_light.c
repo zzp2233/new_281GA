@@ -409,16 +409,9 @@ typedef struct f_light_t_
     s32  move_offset_old;
     s8   level_old;
     s8   level_value;
+    u32  tick;
 } f_light_t;
 
-const static u32 light_arr[5] =
-{
-    UI_BUF_I341001_28_SET_BRIGHTNESS_00_BIN,
-    UI_BUF_I341001_28_SET_BRIGHTNESS_01_BIN,
-    UI_BUF_I341001_28_SET_BRIGHTNESS_02_BIN,
-    UI_BUF_I341001_28_SET_BRIGHTNESS_03_BIN,
-    UI_BUF_I341001_28_SET_BRIGHTNESS_04_BIN,
-};
 //创建亮度调节窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
 compo_form_t *func_light_form_create(void)
 {
@@ -429,10 +422,10 @@ compo_form_t *func_light_form_create(void)
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_SETTING_LIGHT]);
     //亮度
-    compo_picturebox_t *light_pic = compo_picturebox_create(frm, light_arr[sys_cb.light_level-1]);
+    compo_picturebox_t *light_pic = compo_picturebox_create(frm, UI_BUF_I341001_28_SET_BRIGHTNESS_BIN);
     compo_setid(light_pic, COMPO_ID_LIGHT_PIC);
-    compo_picturebox_set_pos(light_pic, GUI_SCREEN_CENTER_X, 97+306/2);
-    //compo_picturebox_cut(light_pic,sys_cb.light_level-1,5);
+    compo_picturebox_set_pos(light_pic, GUI_SCREEN_CENTER_X, 93+300/2);
+    compo_picturebox_cut(light_pic, sys_cb.light_level-1, 5);
 
     compo_button_t *btn = compo_button_create(frm);
     compo_button_set_location(btn,GUI_SCREEN_CENTER_X, 97+306/2,106,306);
@@ -466,10 +459,14 @@ static void func_light_disp_move_handle(void)
 
             if(level_data != f_light->level_value)
             {
-                // printf("level_data:%d\n",level_data);
-                f_light->level_value = level_data;
-                compo_picturebox_set(light_pic, light_arr[level_data-1]);
-                tft_bglight_set_level((uint8_t)level_data,false);
+                if(tick_check_expire(f_light->tick, 70))//自动滑动
+                {
+                    f_light->tick = tick_get();
+                    // printf("level_data:%d\n",level_data);
+                    f_light->level_value = level_data;
+                    compo_picturebox_cut(light_pic, (uint8_t)level_data-1, 5);
+                    tft_bglight_set_level((uint8_t)level_data,false);
+                }
             }
         }
         else

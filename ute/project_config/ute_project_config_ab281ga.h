@@ -164,7 +164,7 @@
 // #define UTE_DRV_TP_SWAP_XY_AXIS_EXCHANGE 1 // 交换X轴Y轴坐标
 
 /*! 血氧功能zn.zeng, 2021-07-23  */
-#define UTE_MODULE_BLOODOXYGEN_SUPPORT 0
+#define UTE_MODULE_BLOODOXYGEN_SUPPORT 1
 
 /*! 一级界面默认排序,wang.luo 2024-11-16 */
 #define UTE_CUI_SCREEN_TBL_SORT_CNT_DEFAULT 6
@@ -265,6 +265,8 @@
 #define UTE_MODULE_SCREENS_RESTART_SUPPORT            1 //重启
 #define UTE_MODULE_SCREENS_CALENDAER_SUPPORT          0 //日历
 #define UTE_MODULE_SCREENS_SCAN_SUPPORT               1 //二维码
+#define UTE_MODULE_SCREENS_SCAN_ABOUT_SUPPORT         1 //开机二维码说明
+#define UTE_MODULE_SCREENS_SCAN_EXPAND_SUPPORT        1 //开机二维码点击放大
 #define UTE_MODULE_SCREENS_HEART_WARNING_SUPPORT      1 //心率预警
 #define UTE_MODULE_SCREENS_SYSTEM_SUPPORT             1 //系统设置列表界面
 #define UTE_MODULE_SCREENS_DIAL_AND_THEME_SUPPORT     1 //主题&表盘列表界面
@@ -281,8 +283,10 @@
 #define UTE_MODULE_SCREENS_PRESSURE_ABOUT_SUPPORT     1 //压力说明界面
 #endif
 #define UTE_MODULE_SCREENS_WOMEN_HEALTH_SUPPORT       1 //女性健康
-#define UTE_MODULE_SCREENS_BIRD_SUPPORT               1 //飞扬小鸟
-
+#if UTE_MODULE_SCREENS_GAME_SUPPORT
+#define UTE_MODULE_SCREENS_BIRD_SUPPORT               (1) //飞扬小鸟
+#define UTE_MODULE_SCREENS_TETRIS_SUPPORT             (1) //俄罗斯方块
+#endif
 //未完善
 #define UTE_MODULE_SCREENS_APP_BINDING_SUPPORT        0 /*绑定界面*/
 #define UTE_MODULE_SCREENS_POWER_ON_LANGUAGE_SELECT_SUPPORT 0 /*开机选择语言界面*/
