@@ -55,6 +55,9 @@ extern void func_scan_expand(void);
 #if UTE_MODULE_SCREENS_SCAN_ABOUT_SUPPORT
 extern void func_scan_about(void);
 #endif
+#if UTE_MODULE_SCREENS_CALL_ABOUT_SUPPORT
+extern void func_call_about(void);
+#endif
 #if UTE_MODULE_SCREENS_BREATHE_SUPPORT
 extern void func_breathe(void);
 #endif // UTE_MODULE_SCREENS_BREATHE_SUPPORT
@@ -140,7 +143,7 @@ extern void func_set_sub_rstfy(void);
 extern void func_set_sub_off(void);
 //extern void func_set_sub_4g(void);
 extern void func_switching_to_menu(void);
-//extern void func_volume(void);
+extern void func_volume(void);
 #if UTE_MODULE_SCREENS_ACTIVITY_SUPPORT
 extern void func_activity(void);
 #endif // UTE_MODULE_SCREENS_ACTIVITY_SUPPORT
@@ -269,6 +272,9 @@ compo_form_t *func_breathe_run_form_create(void);
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_INFO_SUPPORT
 compo_form_t *func_oxygen_about_form_create(void);
 #endif
+#if UTE_MODULE_SCREENS_CALL_ABOUT_SUPPORT
+compo_form_t *func_call_about_form_create(void);
+#endif
 #if UTE_MODULE_SCREENS_SCAN_ABOUT_SUPPORT
 compo_form_t *func_scan_about_form_create(void);
 #endif
@@ -374,7 +380,7 @@ compo_form_t *func_set_sub_restart_form_create(void);
 compo_form_t *func_set_sub_rstfy_form_create(void);
 compo_form_t *func_set_sub_off_form_create(void);
 compo_form_t *func_calender_form_create(void);
-//compo_form_t *func_volume_form_create(void);
+compo_form_t *func_volume_form_create(void);
 compo_form_t *func_activity_form_create(void);
 //compo_form_t *func_bloodsugar_form_create(void);
 //compo_form_t *func_bloodpressure_form_create(void);
@@ -554,7 +560,7 @@ const func_t tbl_func_create[] =
 #if UTE_MODULE_SCREENS_CALENDAER_SUPPORT
     {FUNC_CALENDAER,                    func_calender_form_create},
 #endif // UTE_MODULE_SCREENS_CALENDAER_SUPPORT
-////    {FUNC_SET_SUB_SAV,                       func_volume_form_create},
+    {FUNC_VOLUME,                  func_volume_form_create},
 #if UTE_MODULE_SCREENS_ACTIVITY_SUPPORT
     {FUNC_ACTIVITY,                     func_activity_form_create},
 #endif // UTE_MODULE_SCREENS_ACTIVITY_SUPPORT
@@ -577,6 +583,9 @@ const func_t tbl_func_create[] =
     {FUNC_HEAR_ABOUT,                   func_heart_about_form_create},
 #if UTE_MODULE_SCREENS_SCAN_ABOUT_SUPPORT
     {FUNC_SCAN_ABOUT,                   func_scan_about_form_create},
+#endif
+#if UTE_MODULE_SCREENS_CALL_ABOUT_SUPPORT
+    {FUNC_CALL_ABOUT,                   func_call_about_form_create},
 #endif
 #if UTE_MODULE_SCREENS_SCAN_EXPAND_SUPPORT
     {FUNC_SCAN_EXPAND,                  func_scan_expand_form_create},
@@ -766,6 +775,9 @@ const func_t tbl_func_entry[] =
 #if UTE_MODULE_SCREENS_SCAN_ABOUT_SUPPORT
     {FUNC_SCAN_ABOUT,                   func_scan_about},               //
 #endif
+#if UTE_MODULE_SCREENS_CALL_ABOUT_SUPPORT
+    {FUNC_CALL_ABOUT,                   func_call_about},
+#endif
 #if UTE_MODULE_SCREENS_SCAN_EXPAND_SUPPORT
     {FUNC_SCAN_EXPAND,                  func_scan_expand},
 #endif
@@ -883,6 +895,7 @@ const func_t tbl_func_entry[] =
 #if UTE_MODULE_SCREENS_BIRD_SUPPORT
     {FUNC_BIRD,                         func_bird},
 #endif
+    {FUNC_VOLUME,                       func_volume},
 //    {FUNC_TETRIS,                       func_tetris},
 //    {FUNC_TETRIS_START,                 func_tetris_start},
     {FUNC_OTA_MODE,                     func_ota_update},
