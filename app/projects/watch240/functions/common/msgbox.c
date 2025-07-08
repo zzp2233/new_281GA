@@ -1463,8 +1463,11 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 //compo_animation_set_pos(animation,GUI_SCREEN_CENTER_X,func_cover_get_pic_y(msg_type));  //需要更替为弹窗图标
                 //compo_animation_set_radix(animation,3);
                 //compo_animation_set_interval(animation,30);
-                compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_RING_BIN);
-                compo_picturebox_set_pos(picbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y-15);
+                compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_GIF_BIN);
+                compo_picturebox_set_location(picbox,GUI_SCREEN_CENTER_X, 132+154/2,240,240);
+                compo_picturebox_cut(picbox,0,12);
+
+
 
                 //msg1
                 compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
