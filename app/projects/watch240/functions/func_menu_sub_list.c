@@ -169,6 +169,9 @@ static const compo_listbox_item_t tbl_menu_list[] =
 // #if UTE_MODULE_SCREENS_HEARTRATE_SUPPORT
     {.func_sta=FUNC_WOMEN_HEALTH,             .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PERIOD_BIN,                .str_idx=STR_WOMEN_HEALTH},          //女性健康
 // #endif // UTE_MODULE_SCREENS_HEARTRATE_SUPPORT
+#if UTE_MODULE_SCREENS_WORLD_CLOCK_SUPPORT
+    {.func_sta = FUNC_WORLD_CLOCK,             .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_WORLD_TIME_BIN,                          .str_idx = STR_CUSTOM_TIME},          //游戏
+#endif //UTE_MODULE_SCREENS_GAME_SUPPORT
 #if UTE_MODULE_SCREENS_GAME_SUPPORT
     {.func_sta = FUNC_GAME,             .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_GAME_BIN,                          .str_idx = STR_GAME},          //游戏
 #endif //UTE_MODULE_SCREENS_GAME_SUPPORT

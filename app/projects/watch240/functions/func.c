@@ -229,6 +229,10 @@ extern void func_breathe_run(void);
 #if UTE_MODULE_SCREENS_BRIGHT_SET_SUPPORT
 extern void func_bright_set(void);
 #endif
+#if UTE_MODULE_SCREENS_WORLD_CLOCK_SUPPORT
+extern void func_world_clock(void);
+#endif
+
 #if UTE_MODULE_SCREENS_TOOLBOX_SUPPORT
 extern void func_toolbox_list(void);
 #endif
@@ -267,6 +271,9 @@ compo_form_t *func_oxygen_about_form_create(void);
 #endif
 #if UTE_MODULE_SCREENS_SCAN_ABOUT_SUPPORT
 compo_form_t *func_scan_about_form_create(void);
+#endif
+#if UTE_MODULE_SCREENS_WORLD_CLOCK_SUPPORT
+compo_form_t *func_world_clock_form_create(void);
 #endif
 #if UTE_MODULE_SCREENS_SCAN_EXPAND_SUPPORT
 compo_form_t *func_scan_expand_form_create(void);
@@ -584,6 +591,9 @@ const func_t tbl_func_create[] =
 //    {FUNC_SET_SUB_TIME,                 func_set_sub_time_form_create},
 //    {FUNC_TIME_SUB_CUSTOM,              func_time_sub_custom_form_create},
 //    {FUNC_SET_SUB_PASSWORD,             func_set_sub_password_form_create},
+#if UTE_MODULE_SCREENS_WORLD_CLOCK_SUPPORT
+    {FUNC_WORLD_CLOCK,                 func_world_clock_form_create},
+#endif
     {FUNC_PASSWORD_SUB_DISP,            func_password_sub_disp_form_create},
     {FUNC_PASSWORD_SUB_SELECT,          func_password_sub_select_form_create},
     {FUNC_SET_SUB_SAV,                  func_set_sub_sav_form_create},
@@ -763,6 +773,9 @@ const func_t tbl_func_entry[] =
     {FUNC_OXYGEN_ABOUT,                 func_oxygen_about},
 #endif
     {FUNC_BREATHE_RUN,                  func_breathe_run},
+#if UTE_MODULE_SCREENS_WORLD_CLOCK_SUPPORT
+    {FUNC_WORLD_CLOCK,                  func_world_clock},
+#endif
 #if UTE_MODULE_SCREENS_GAME_SUPPORT
     {FUNC_GAME,                         func_game},                     //游戏
 #endif // UTE_MODULE_SCREENS_GAME_SUPPORT

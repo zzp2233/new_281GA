@@ -1509,6 +1509,9 @@
 		<Unit filename="functions/func_women_health.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_world_clock.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/test_mode/func_factory_testing_mode.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1573,6 +1576,10 @@
 		<Unit filename="ui.h" />
 		<Unit filename="ui_external.h" />
 		<Unit filename="xcfg.h" />
-		<Extensions />
+		<Extensions>
+			<code_completion />
+			<envvars />
+			<debugger />
+		</Extensions>
 	</Project>
 </CodeBlocks_project_file>
