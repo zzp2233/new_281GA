@@ -1,5 +1,6 @@
 #include "include.h"
 #include "func.h"
+#include "ute_module_call.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -95,14 +96,23 @@ void func_call_icon_click(void)
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
 #define CALL_LIST_CNT                       ((int)(sizeof(tbl_call_list) / sizeof(tbl_call_list[0])))
+#define CALL_LIST_CNT1                       ((int)(sizeof(tbl_call_list1) / sizeof(tbl_call_list1[0])))
 
 static const compo_listbox_item_t tbl_call_list[] =
 {
-    {STR_CALL_LINK,        UI_BUF_I341001_11_CALL_ICON_CONTACT_BIN,          .func_sta = FUNC_ADDRESS_BOOK},  //联系人
-    {STR_CALL_RECENT,      UI_BUF_I341001_11_CALL_ICON_CALL_BIN,             .func_sta = FUNC_CALL_SUB_RECORD},    //通话记录
+    {STR_PHONE,            UI_BUF_I341001_11_CALL_ICON_CALL_SWITCH_BIN,      .func_sta = FUNC_NULL},  //开关
+    {STR_CALL_LINK,        UI_BUF_I341001_11_CALL_ICON_CONTACT_PERSON_BIN,   .func_sta = FUNC_ADDRESS_BOOK},  //联系人
+    {STR_CALL_LINK,        UI_BUF_I341001_11_CALL_ICON_SOS_BIN,              .func_sta = FUNC_ADDRESS_BOOK},    //SOS联系人
+    {STR_CALL_RECENT,      UI_BUF_I341001_11_CALL_ICON_RECORD_BIN,           .func_sta = FUNC_CALL_SUB_RECORD},    //通话记录
     {STR_CALL_DIAL,        UI_BUF_I341001_11_CALL_ICON_DIAL_BIN,             .func_sta = FUNC_CALL_SUB_DIAL},     //拨号盘
+    {STR_SETTING_ABOUT,    UI_BUF_I341001_11_CALL_ICON_ABOUT_BIN,            .func_sta = FUNC_CALL_ABOUT},    //关于
 };
 
+static const compo_listbox_item_t tbl_call_list1[] =
+{
+    {STR_PHONE,            UI_BUF_I341001_11_CALL_ICON_CALL_SWITCH_BIN,      .func_sta = FUNC_NULL},  //开关
+    {STR_SETTING_ABOUT,    UI_BUF_I341001_11_CALL_ICON_ABOUT_BIN,            .func_sta = FUNC_CALL_ABOUT},    //关于
+};
 
 
 //电话页面
@@ -111,21 +121,30 @@ compo_form_t *func_call_form_create(void)
     //新建窗体
     compo_form_t *frm = compo_form_create(true);
 
+    u8 menu_idx = func_cb.menu_idx;
     //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_PHONE]);
     //新建列表
     compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_TITLE_NORMAL);
-    //compo_listbox_set_location(compo_listbox_t * listbox, s16 x, s16 y, s16 width, s16 height)
-    compo_listbox_set(listbox, tbl_call_list, CALL_LIST_CNT);
-    compo_listbox_set_bgimg(listbox, UI_BUF_I341001_19_BREATHING_TRAINING_BG_BIN);
+    compo_listbox_set(listbox, uteModuleCallBtIsPowerOn() ? tbl_call_list : tbl_call_list1, uteModuleCallBtIsPowerOn() ? CALL_LIST_CNT : CALL_LIST_CNT1);
+    compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
+    compo_listbox_set_item_width(listbox, 348);
     compo_setid(listbox, COMPO_ID_LISTBOX);
-    for(int i=0; i<CALL_LIST_CNT; i++)
+
+    compo_picturebox_t *pic = compo_picturebox_create_for_page(frm, listbox->page, uteModuleCallBtIsPowerOn() ? UI_BUF_I341001_28_SET_SWITCH_OPEN_BUTTON_BIN : UI_BUF_I341001_28_SET_SWITCH_CLOSE_BUTTON_BIN);
+    compo_picturebox_set_pos(pic, 324, 104/2);
+    for(int i = 1; i < (uteModuleCallBtIsPowerOn() ? CALL_LIST_CNT : CALL_LIST_CNT1); i++)
     {
-        compo_picturebox_t *pic = compo_picturebox_create_for_page(frm,listbox->page,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
+        pic = compo_picturebox_create_for_page(frm, listbox->page, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
         compo_picturebox_set_pos(pic, 330, 104/2 + i*118);
     }
-    compo_listbox_set_focus(listbox, 152);
+
+    if (menu_idx < 1)
+    {
+        menu_idx = 1;
+    }
+    compo_listbox_set_focus(listbox, 138);
     compo_listbox_update(listbox);
 
     return frm;
@@ -138,23 +157,44 @@ void func_call_icon_click(void)
     f_call_list_t *f_call = (f_call_list_t *)func_cb.f_cb;
     compo_listbox_t *listbox = f_call->listbox;
     u8 func_sta;
-    int id = compo_get_button_id();
+    //int id = compo_get_button_id();
+    //compo_picturebox_t *pic = compo_getobj_byid(COMPO_ID_BTN_CONNECT);
 
     icon_idx = compo_listbox_select(listbox, ctp_get_sxy());
-    if (icon_idx < 0 || icon_idx >= CALL_LIST_CNT)
+
+    if (icon_idx < 0 || icon_idx >= (uteModuleCallBtIsPowerOn() ? CALL_LIST_CNT : CALL_LIST_CNT1))
     {
         return;
     }
 
+    if (icon_idx == 0)
     {
-        //根据图标索引获取应用ID
-        func_sta = tbl_call_list[icon_idx].func_sta;
-        //切入应用
-        if (func_sta > 0)
+        if(uteModuleCallBtIsPowerOn())
         {
-            func_cb.sta = func_sta;
+            uteModuleCallBtPowerOff(UTE_BT_POWER_OFF_BUTTON);
+        }
+        else
+        {
+            uteModuleCallBtPowerOn(UTE_BT_POWER_ON_NORMAL);
+        }
+
+        compo_form_destroy(func_cb.frm_main);
+        func_cb.frm_main = func_call_form_create();
+        if (uteModuleCallBtIsPowerOn())
+        {
+            listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
+            compo_listbox_move_init(listbox);
         }
     }
+
+    //根据图标索引获取应用ID
+    func_sta = uteModuleCallBtIsPowerOn() ? tbl_call_list[icon_idx].func_sta : tbl_call_list1[icon_idx].func_sta;
+    //切入应用
+    if (func_sta > 0)
+    {
+        func_cb.sta = func_sta;
+    }
+    func_cb.menu_idx = icon_idx;
 }
 
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
@@ -517,7 +557,7 @@ static void func_call_list_message(size_msg_t msg)
     f_call_list_t *f_call = (f_call_list_t *)func_cb.f_cb;
     compo_listbox_t *listbox = f_call->listbox;
 
-#if GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT
+#if GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     if(f_call->listbox != NULL)
     {
         if (compo_listbox_message(listbox, msg))
@@ -569,8 +609,12 @@ static void func_call_enter(void)
     {
         halt(HALT_GUI_COMPO_LISTBOX_TYPE);
     }
-    listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
-    compo_listbox_move_init(listbox);
+
+    if (uteModuleCallBtIsPowerOn())
+    {
+        listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
+        compo_listbox_move_init(listbox);
+    }
     func_cb.flag_animation = false;
     // func_cb.enter_tick = tick_get();
 

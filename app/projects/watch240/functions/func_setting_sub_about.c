@@ -323,33 +323,47 @@ compo_form_t *func_set_sub_about_form_create(void)
     compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1 -GUI_SCREEN_CENTER_Y/1.8);
     compo_textbox_set_forecolor(txt, make_color(0x80,0x80,0x80));
 
+    //蓝牙名称
+    memset(davName,'\0',sizeof(davName));
+    uteModulePlatformGetDevCompleteName((uint8_t*)davName,&davNameLength);//获取蓝牙名称
+    txt = compo_textbox_create(frm, strlen(i18n[STR_DEV_NEME]));
+    compo_textbox_set(txt, i18n[STR_DEV_NEME]);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1 - SHAPE_HEIGTH/2.2);
+
+    txt = compo_textbox_create(frm,strlen(davName));
+    compo_textbox_set(txt, davName);
+    compo_textbox_set_align_center(txt,false);
+    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1);
+    compo_textbox_set_forecolor(txt, make_color(0x80,0x80,0x80));
+
     //系统版本
     txt = compo_textbox_create(frm,strlen(i18n[STR_SYS_VERSION]));
     compo_textbox_set(txt, i18n[STR_SYS_VERSION]);
     compo_textbox_set_align_center(txt,false);
-    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1  - SHAPE_HEIGTH/2.2);
+    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1  - SHAPE_HEIGTH/2.2 + GUI_SCREEN_CENTER_Y/1.8);
 
     txt = compo_textbox_create(frm,strlen(UTE_SW_VERSION));
     compo_textbox_set(txt, UTE_SW_VERSION);
     compo_textbox_set_align_center(txt,false);
-    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1 );
+    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1 + GUI_SCREEN_CENTER_Y/1.8);
     compo_textbox_set_forecolor(txt, make_color(0x80,0x80,0x80));
 
     //蓝牙地址
     txt = compo_textbox_create(frm,strlen(i18n[STR_BLE_MAC]));
     compo_textbox_set(txt, i18n[STR_BLE_MAC]);
     compo_textbox_set_align_center(txt,false);
-    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1 - SHAPE_HEIGTH/2.2+GUI_SCREEN_CENTER_Y/1.8);
+    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1 - SHAPE_HEIGTH/2.2 + GUI_SCREEN_CENTER_Y/1.8*2);
 
     txt = compo_textbox_create(frm,strlen(Ble_Address_str_buf));
     compo_textbox_set(txt, (char*)Ble_Address_str_buf);
     compo_textbox_set_align_center(txt,false);
-    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1 +GUI_SCREEN_CENTER_Y/1.8);
+    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1 + GUI_SCREEN_CENTER_Y/1.8*2);
     compo_textbox_set_forecolor(txt, make_color(0x80,0x80,0x80));
 
     ///创建页码点
     compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_POINT_BIN);
-    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 419+6);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 425 + GUI_SCREEN_CENTER_Y/1.8);
     compo_picturebox_cut(picbox, 1, 2);
     compo_picturebox_set_visible(picbox, sys_cb.power_on_state ? false : true);
 
