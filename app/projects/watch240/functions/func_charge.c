@@ -992,26 +992,72 @@ enum
     COMPO_ID_TTXT,
     COMPO_ID_GIF_PIC,
     COMPO_ID_BAT_PIC,
+    COMPO_ID_TEXT_TIME,
 };
+
+
+static uint8_t func_convert_to_12hour(uint8_t time)
+{
+    uint8_t hour12;
+
+    if (time == 0)
+    {
+        hour12 = 12;
+    }
+    else if (time > 12)
+    {
+        hour12 = time - 12;
+    }
+    else
+    {
+        hour12 = time;
+    }
+
+    return hour12;
+}
 
 //电量更新
 void func_charge_update(void)
 {
-    compo_textbox_t *txt_val   = compo_getobj_byid(COMPO_ID_NUM_BAT_VALUE);
+//    compo_textbox_t *txt_val   = compo_getobj_byid(COMPO_ID_NUM_BAT_VALUE);
     compo_textbox_t *txt_title = compo_getobj_byid(COMPO_ID_TTXT);
-    compo_picturebox_t *pic    = compo_getobj_byid(COMPO_ID_BAT_PIC);
     compo_animation_t *animation = compo_getobj_byid(COMPO_ID_GIF_PIC);
+    compo_textbox_t *txt_time    = compo_getobj_byid(COMPO_ID_TEXT_TIME);
+
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
 
     char txt_buf[30];
-    memset(txt_buf,0,sizeof(txt_buf));
-    snprintf(txt_buf,sizeof(txt_buf),"%d%%",BAT_PERCENT_VALUE);
-    compo_textbox_set_location(txt_val,GUI_SCREEN_CENTER_X,BAT_PERCENT_VALUE<=20 ? GUI_SCREEN_CENTER_Y-40 : GUI_SCREEN_CENTER_Y-15,150,50);
-    compo_textbox_set(txt_val,txt_buf);
-    compo_textbox_set_visible(txt_title,BAT_PERCENT_VALUE<=20);
-    compo_picturebox_set_visible(pic,bsp_charge_sta_get()==1);
+    memset(txt_buf, 0, sizeof(txt_buf));
+    if (uteModuleSystemtime12HOn())
+    {
+        if (time.hour >= 12)
+        {
+            snprintf(txt_buf, sizeof(txt_buf), "PM   %02d:%02d", func_convert_to_12hour(time.hour), time.min);
+        }
+        else
+        {
+            snprintf(txt_buf, sizeof(txt_buf), "AM   %02d:%02d", func_convert_to_12hour(time.hour), time.min);
+        }
+    }
+    else
+    {
+        snprintf(txt_buf, sizeof(txt_buf), "%02d:%02d", time.hour, time.min);
+    }
+    compo_textbox_set(txt_time, txt_buf);
+//    memset(txt_buf,0,sizeof(txt_buf));
+//    snprintf(txt_buf,sizeof(txt_buf),"%d%%",BAT_PERCENT_VALUE);
+//    compo_textbox_set_location(txt_val, GUI_SCREEN_CENTER_X, BAT_PERCENT_VALUE<=20 ? GUI_SCREEN_CENTER_Y-40 : GUI_SCREEN_CENTER_Y-15,150,50);
+//    compo_textbox_set(txt_val, txt_buf);
+//    compo_picturebox_set_visible(pic, bsp_charge_sta_get()==1);
     if (bsp_charge_sta_get() == 2)
     {
+        compo_animation_set_index(animation, 23);
         compo_animation_set_interval(animation, 0);
+        if (uteModuleSystemtimeReadLanguage() != CHINESE_LANGUAGE_ID)
+            compo_textbox_set(txt_title, (char *)"Charging completed");
+        else
+            compo_textbox_set(txt_title, (char *)"充电完成");
     }
 }
 
@@ -1022,37 +1068,55 @@ compo_form_t *func_charge_form_create(void)
     //新建窗体和背景
     compo_form_t *frm = compo_form_create(true);
 
-    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, i18n[STR_NULL]);
-
     // ///设置动图
-    compo_animation_t *animation = compo_animation_create(frm, UI_BUF_I341001_CHARGE_00_BIN);
-    compo_animation_set_pos(animation, GUI_SCREEN_CENTER_X, 365/2+75);
-    compo_animation_set_radix(animation, 15);
+    compo_animation_t *animation = compo_animation_create(frm, UI_BUF_I341001_CHARGE_000_BIN);
+    compo_animation_set_pos(animation, GUI_SCREEN_CENTER_X, 208);
+    compo_animation_set_radix(animation, 24);
     compo_animation_set_interval(animation, 15);
-    compo_setid(animation,COMPO_ID_GIF_PIC);
+    compo_setid(animation, COMPO_ID_GIF_PIC);
     /*compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_CHARGE_LOW_BIN);
     compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 365/2+75);*/
 
-    memset(txt_buf,0,sizeof(txt_buf));
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
+
+    memset(txt_buf, 0, sizeof(txt_buf));
+    if (uteModuleSystemtime12HOn())
+    {
+        if (time.hour >= 12)
+        {
+            snprintf(txt_buf, sizeof(txt_buf), "PM   %02d:%02d", func_convert_to_12hour(time.hour), time.min);
+        }
+        else
+        {
+            snprintf(txt_buf, sizeof(txt_buf), "AM   %02d:%02d", func_convert_to_12hour(time.hour), time.min);
+        }
+    }
+    else
+    {
+        snprintf(txt_buf, sizeof(txt_buf), "%02d:%02d", time.hour, time.min);
+    }
+    compo_textbox_t *textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_pos(textbox, GUI_SCREEN_CENTER_X, 50);
+    compo_textbox_set(textbox, txt_buf);
+    compo_setid(textbox, COMPO_ID_TEXT_TIME);
+
+    /*memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%d%%",BAT_PERCENT_VALUE);
     compo_textbox_t *textbox = compo_textbox_create(frm, 5);
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y-15,150,50);
     compo_textbox_set(textbox,txt_buf);
-    compo_setid(textbox,COMPO_ID_NUM_BAT_VALUE);
+    compo_setid(textbox,COMPO_ID_NUM_BAT_VALUE);*/
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_LOW_BATTERY]));
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y+6,150,50);
-    compo_textbox_set_forecolor(textbox,COLOR_RED);
-    compo_textbox_set(textbox,i18n[STR_LOW_BATTERY]);
-    compo_setid(textbox,COMPO_ID_TTXT);
-    compo_textbox_set_visible(textbox,false);
-
-    compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_CHARGE_BATT_BIN);
-    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y+52);
-    compo_setid(picbox,COMPO_ID_BAT_PIC);
-    compo_picturebox_set_visible(picbox,false);
+    textbox = compo_textbox_create(frm, 20);
+    compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT - 70, 320, 50);
+    compo_textbox_set_forecolor(textbox, COLOR_GREEN);
+    if (uteModuleSystemtimeReadLanguage() != CHINESE_LANGUAGE_ID)
+        compo_textbox_set(textbox, (char *)"Charging in progress");
+    else
+        compo_textbox_set(textbox, (char *)"充电中");
+    compo_setid(textbox, COMPO_ID_TTXT);
 
     return frm;
 }

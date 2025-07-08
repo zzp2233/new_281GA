@@ -510,7 +510,8 @@ compo_form_t *func_sleep_form_create(void)
     else
     {
         txt = compo_textbox_create(frm,strlen(i18n[STR_NO_DATA]));///* 无数据*/
-        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 311, 300, 80);
+        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 324, 300, 80);
+        compo_textbox_set_forecolor(txt, COLOR_GRAY);
         compo_textbox_set_multiline(txt, true);
         widget_text_set_ellipsis(txt->txt, false);      //避免既有滚动又有省略号的情况
         compo_textbox_set(txt, i18n[STR_NO_DATA]);

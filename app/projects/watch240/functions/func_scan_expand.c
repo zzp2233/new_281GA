@@ -37,7 +37,8 @@ void func_scan_expand_click_handler(void)
     switch (id)
     {
         case COMPO_ID_BTN_SKIP:
-            func_switch_to(FUNC_POWER_ON_SCAN, FUNC_SWITCH_LR_RIGHT | FUNC_SWITCH_AUTO);
+            uteTaskGuiStartScreen(FUNC_POWER_ON_SCAN, FUNC_SWITCH_LR_RIGHT | FUNC_SWITCH_AUTO, __func__);
+            //func_switch_to(FUNC_POWER_ON_SCAN, FUNC_SWITCH_LR_RIGHT | FUNC_SWITCH_AUTO);
             break;
 
         default:
@@ -55,7 +56,8 @@ static void func_scan_expand_message(size_msg_t msg)
 
         case KU_BACK:
         case MSG_CTP_SHORT_RIGHT:
-            uteTaskGuiStartScreen(FUNC_POWER_ON_SCAN, FUNC_SWITCH_LR_RIGHT | FUNC_SWITCH_AUTO, __func__);
+            //uteTaskGuiStartScreen(FUNC_POWER_ON_SCAN, FUNC_SWITCH_LR_RIGHT | FUNC_SWITCH_AUTO, __func__);
+            func_switch_to(FUNC_POWER_ON_SCAN, FUNC_SWITCH_LR_RIGHT | FUNC_SWITCH_AUTO);
             break;
     }
 }

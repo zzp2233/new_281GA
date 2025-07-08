@@ -102,7 +102,7 @@ static const compo_listbox_item_t tbl_call_list[] =
 {
     {STR_PHONE,            UI_BUF_I341001_11_CALL_ICON_CALL_SWITCH_BIN,      .func_sta = FUNC_NULL},  //开关
     {STR_CALL_LINK,        UI_BUF_I341001_11_CALL_ICON_CONTACT_PERSON_BIN,   .func_sta = FUNC_ADDRESS_BOOK},  //联系人
-    {STR_CALL_LINK,        UI_BUF_I341001_11_CALL_ICON_SOS_BIN,              .func_sta = FUNC_ADDRESS_BOOK},    //SOS联系人
+    {STR_SOS,              UI_BUF_I341001_11_CALL_ICON_SOS_BIN,              .func_sta = FUNC_SUB_SOS},    //SOS联系人
     {STR_CALL_RECENT,      UI_BUF_I341001_11_CALL_ICON_RECORD_BIN,           .func_sta = FUNC_CALL_SUB_RECORD},    //通话记录
     {STR_CALL_DIAL,        UI_BUF_I341001_11_CALL_ICON_DIAL_BIN,             .func_sta = FUNC_CALL_SUB_DIAL},     //拨号盘
     {STR_SETTING_ABOUT,    UI_BUF_I341001_11_CALL_ICON_ABOUT_BIN,            .func_sta = FUNC_CALL_ABOUT},    //关于
@@ -144,7 +144,7 @@ compo_form_t *func_call_form_create(void)
     {
         menu_idx = 1;
     }
-    compo_listbox_set_focus(listbox, 138);
+    compo_listbox_set_focus(listbox, 170);
     compo_listbox_update(listbox);
 
     return frm;
@@ -183,7 +183,7 @@ void func_call_icon_click(void)
         if (uteModuleCallBtIsPowerOn())
         {
             listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
-            compo_listbox_move_init(listbox);
+            compo_listbox_move_init_modify(listbox, 170, compo_listbox_gety_byidx(listbox, CALL_LIST_CNT - 2));
         }
     }
 
@@ -610,11 +610,17 @@ static void func_call_enter(void)
         halt(HALT_GUI_COMPO_LISTBOX_TYPE);
     }
 
+#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+
     if (uteModuleCallBtIsPowerOn())
     {
         listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
-        compo_listbox_move_init(listbox);
+        compo_listbox_move_init_modify(listbox, 170, compo_listbox_gety_byidx(listbox, CALL_LIST_CNT - 2));
     }
+#else
+    listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
+    compo_listbox_move_init(listbox);
+#endif
     func_cb.flag_animation = false;
     // func_cb.enter_tick = tick_get();
 

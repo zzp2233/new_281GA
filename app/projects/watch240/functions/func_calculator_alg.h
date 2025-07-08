@@ -26,8 +26,8 @@ enum
     BTN_DEL,
     BTN_DIV,
     BTN_MUL,
-    BTN_SUB,
     BTN_ADD,
+    BTN_SUB,
     BTN_EQUAL,
 };
 

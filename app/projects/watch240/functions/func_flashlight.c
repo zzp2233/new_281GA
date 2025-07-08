@@ -208,15 +208,15 @@ compo_form_t *func_flashlight_form_create(void)
 //    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
 //    compo_form_set_title(frm, i18n[STR_FLASHLIGHT]);
 
+    compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_FLASHLIGHT_CLOSE_BIN);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 172+104/2);
+    compo_setid(picbox,COMPO_ID_PIC);
+
     compo_shape_t * shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
     compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT);
     compo_shape_set_color(shape, COLOR_WHITE);
     compo_setid(shape,COMPO_ID_BG_SHAPE);
     compo_shape_set_visible(shape, false);
-
-    compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_FLASHLIGHT_CLOSE_BIN);
-    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 172+104/2);
-    compo_setid(picbox,COMPO_ID_PIC);
 
     return frm;
 }
