@@ -1,6 +1,6 @@
 #include "include.h"
 #include "func.h"
-
+#if UTE_MODULE_SCREENS_TETRIS_SUPPORT
 #define BULLET_NUM  10
 #define ENEMY_NUM  5
 
@@ -1414,3 +1414,4 @@ void func_tetris(void)
     func_tetris_exit();
 }
 
+#endif //UTE_MODULE_SCREENS_TETRIS_SUPPORT
