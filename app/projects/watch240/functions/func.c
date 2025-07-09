@@ -172,8 +172,10 @@ extern void func_modem_call(void);
 extern void func_modem_ring(void);
 extern void func_message_reply_info(void);
 // extern void func_mic_test(void);
-//extern void func_tetris(void);
+#if UTE_MODULE_SCREENS_TETRIS_SUPPORT
+extern void func_tetris(void);
 //extern void func_tetris_start(void);
+#endif
 #if UTE_MODULE_SCREENS_BIRD_SUPPORT
 extern void func_bird(void);
 #endif
@@ -396,8 +398,10 @@ compo_form_t *func_usbdev_form_create(void);
 compo_form_t *func_recorder_form_create(void);
 compo_form_t *func_message_reply_form_create(void);
 // compo_form_t *func_mic_test_form_create(void);
-//compo_form_t *func_tetris_form_create(void);
+#if UTE_MODULE_SCREENS_TETRIS_SUPPORT
+compo_form_t *func_tetris_form_create(void);
 //compo_form_t *func_tetris_start_form_create(void);
+#endif
 #if UTE_MODULE_SCREENS_BIRD_SUPPORT
 compo_form_t *func_bird_form_create(void);
 #endif
@@ -636,8 +640,10 @@ const func_t tbl_func_create[] =
 #if UTE_MODULE_SCREENS_BIRD_SUPPORT
     {FUNC_BIRD,                         func_bird_form_create},
 #endif
-//    {FUNC_TETRIS,                       func_tetris_form_create},
+#if UTE_MODULE_SCREENS_TETRIS_SUPPORT
+    {FUNC_TETRIS,                       func_tetris_form_create},
 //    {FUNC_TETRIS_START,                 func_tetris_start_form_create},
+#endif
     {FUNC_OTA_MODE,                     func_ota_update_form_create},
     {FUNC_OTA_ERROR,                    func_ota_err_form_create},
     {FUNC_OTA_SUCC,                     func_ota_succ_form_create},
@@ -896,8 +902,10 @@ const func_t tbl_func_entry[] =
     {FUNC_BIRD,                         func_bird},
 #endif
     {FUNC_VOLUME,                       func_volume},
-//    {FUNC_TETRIS,                       func_tetris},
+#if UTE_MODULE_SCREENS_TETRIS_SUPPORT
+    {FUNC_TETRIS,                       func_tetris},
 //    {FUNC_TETRIS_START,                 func_tetris_start},
+#endif
     {FUNC_OTA_MODE,                     func_ota_update},
     {FUNC_OTA_ERROR,                    func_ota_err},
     {FUNC_OTA_SUCC,                     func_ota_succ},
