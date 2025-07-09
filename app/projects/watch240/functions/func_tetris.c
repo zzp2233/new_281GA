@@ -984,10 +984,10 @@ static void func_tetris_click(void)
             compo_cardbox_text_set(compo_total_score, 0, str_buff);
 
         }
-        else if (abs_s(pt.x - RETURN_X) * 2 <= RETURN_WID && abs_s(pt.y - RETURN_Y) * 2 <= RETURN_HEI)
-        {
-            func_switch_to(FUNC_TETRIS_START, FUNC_SWITCH_DIRECT);
-        }
+        //else if (abs_s(pt.x - RETURN_X) * 2 <= RETURN_WID && abs_s(pt.y - RETURN_Y) * 2 <= RETURN_HEI)
+        //{
+        //    func_switch_to(FUNC_TETRIS_START, FUNC_SWITCH_DIRECT);
+        //}
 
     }
     else if(GAME_STATUS_RUNING == f_tetris->status)
