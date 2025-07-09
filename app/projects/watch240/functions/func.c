@@ -90,6 +90,9 @@ extern void func_sport(void);
 #endif // UTE_MODULE_SCREENS_SPORT_SUPPORT
 //extern void func_sport_config(void);
 extern void func_sport_sub_run(void);
+#if UTE_MODULE_SCREENS_SPORT_PAUSE_SUPPORT
+extern void func_sport_sub_pause(void);
+#endif
 extern void func_sport_sort(void);
 extern void func_calendar(void);
 #if UTE_MODULE_SCREENS_CALL_SUPPORT
@@ -173,8 +176,10 @@ extern void func_modem_call(void);
 extern void func_modem_ring(void);
 extern void func_message_reply_info(void);
 // extern void func_mic_test(void);
-//extern void func_tetris(void);
+#if UTE_MODULE_SCREENS_TETRIS_SUPPORT
+extern void func_tetris(void);
 //extern void func_tetris_start(void);
+#endif
 #if UTE_MODULE_SCREENS_BIRD_SUPPORT
 extern void func_bird(void);
 #endif
@@ -345,6 +350,9 @@ compo_form_t *func_weather_form_create(void);
 compo_form_t *func_sport_form_create(void);
 //compo_form_t *func_sport_config_form_create(void);
 compo_form_t *func_sport_sub_run_form_create(void);
+#if UTE_MODULE_SCREENS_SPORT_PAUSE_SUPPORT
+compo_form_t *func_sport_sub_pause_form_create(void);
+#endif
 compo_form_t *func_sport_switching_form_create(void);
 compo_form_t *func_sport_sort_form_create(void);
 compo_form_t *func_set_sub_disturd_form_create(void);
@@ -398,8 +406,10 @@ compo_form_t *func_usbdev_form_create(void);
 compo_form_t *func_recorder_form_create(void);
 compo_form_t *func_message_reply_form_create(void);
 // compo_form_t *func_mic_test_form_create(void);
-//compo_form_t *func_tetris_form_create(void);
+#if UTE_MODULE_SCREENS_TETRIS_SUPPORT
+compo_form_t *func_tetris_form_create(void);
 //compo_form_t *func_tetris_start_form_create(void);
+#endif
 #if UTE_MODULE_SCREENS_BIRD_SUPPORT
 compo_form_t *func_bird_form_create(void);
 #endif
@@ -525,6 +535,9 @@ const func_t tbl_func_create[] =
 #if UTE_MODULE_SCREENS_SPORT_SUPPORT
     {FUNC_SPORT_SORT,                   func_sport_sort_form_create},
     {FUNC_SPORT_FINISH,                 func_sport_finish_form_create},
+#if UTE_MODULE_SCREENS_SPORT_PAUSE_SUPPORT
+    {FUNC_SPORT_SUB_PAUSE,              func_sport_sub_pause_form_create},
+#endif
 #endif // UTE_MODULE_SCREENS_SPORT_SUPPORT
 #if UTE_MODULE_SCREENS_GAME_SUPPORT
     {FUNC_GAME,                         func_game_form_create},
@@ -639,8 +652,10 @@ const func_t tbl_func_create[] =
 #if UTE_MODULE_SCREENS_BIRD_SUPPORT
     {FUNC_BIRD,                         func_bird_form_create},
 #endif
-//    {FUNC_TETRIS,                       func_tetris_form_create},
+#if UTE_MODULE_SCREENS_TETRIS_SUPPORT
+    {FUNC_TETRIS,                       func_tetris_form_create},
 //    {FUNC_TETRIS_START,                 func_tetris_start_form_create},
+#endif
     {FUNC_OTA_MODE,                     func_ota_update_form_create},
     {FUNC_OTA_ERROR,                    func_ota_err_form_create},
     {FUNC_OTA_SUCC,                     func_ota_succ_form_create},
@@ -774,6 +789,9 @@ const func_t tbl_func_entry[] =
     {FUNC_SPORT_SWITCH,                 func_sport_switching},          //运动开启动画
     {FUNC_SPORT_SORT,                   func_sport_sort},               //运动变菜单
     {FUNC_SPORT_FINISH,                 func_sport_finish},             //运动变菜单
+#if UTE_MODULE_SCREENS_SPORT_PAUSE_SUPPORT
+    {FUNC_SPORT_SUB_PAUSE,              func_sport_sub_pause},            //运动--暂停
+#endif
     {FUNC_HEAR_ABOUT,                   func_heart_about},               //
 #if UTE_MODULE_SCREENS_SCAN_ABOUT_SUPPORT
     {FUNC_SCAN_ABOUT,                   func_scan_about},               //
@@ -900,8 +918,10 @@ const func_t tbl_func_entry[] =
     {FUNC_BIRD,                         func_bird},
 #endif
     {FUNC_VOLUME,                       func_volume},
-//    {FUNC_TETRIS,                       func_tetris},
+#if UTE_MODULE_SCREENS_TETRIS_SUPPORT
+    {FUNC_TETRIS,                       func_tetris},
 //    {FUNC_TETRIS_START,                 func_tetris_start},
+#endif
     {FUNC_OTA_MODE,                     func_ota_update},
     {FUNC_OTA_ERROR,                    func_ota_err},
     {FUNC_OTA_SUCC,                     func_ota_succ},
@@ -1803,6 +1823,12 @@ void func_message(size_msg_t msg)
 #if UTE_MODULE_KEY_SET_FUNCTION_SUPPORT
         {
             uint8_t func_sta = uteModuleKeySetFuncGetMenu();
+#if UTE_DRV_PWRKEY_KEY1_BACK
+            if (func_sta != FUNC_NULL && func_cb.sta == func_sta)
+            {
+                func_sta = func_directly_back_to();
+            }
+#endif
             if (func_sta == 0)
             {
                 if (uteModuleGuiCommonGetCurrentScreenId() != FUNC_KEY_SET_FUNCTION)
