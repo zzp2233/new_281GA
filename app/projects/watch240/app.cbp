@@ -1282,6 +1282,12 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_menu.h" />
+		<Unit filename="functions/func_menu_sub_cum_ring1.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="functions/func_menu_sub_cum_ring2.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_menu_sub_cum_sudoku.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1321,11 +1327,18 @@
 		<Unit filename="functions/func_menu_sub_waterfall.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_menu_ui_data.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="functions/func_menu_ui_data.h" />
 		<Unit filename="functions/func_menustyle.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_menustyle.h" />
 		<Unit filename="functions/func_message.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="functions/func_message_detail.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_modem_call.c">
@@ -1454,6 +1467,9 @@
 		<Unit filename="functions/func_sport_sort.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_sport_sub_pause.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_sport_sub_run.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1579,10 +1595,6 @@
 		<Unit filename="ui.h" />
 		<Unit filename="ui_external.h" />
 		<Unit filename="xcfg.h" />
-		<Extensions>
-			<code_completion />
-			<envvars />
-			<debugger />
-		</Extensions>
+		<Extensions />
 	</Project>
 </CodeBlocks_project_file>

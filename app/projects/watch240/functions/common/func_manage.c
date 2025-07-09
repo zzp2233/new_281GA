@@ -1,4 +1,5 @@
 #include "include.h"
+#include "func_menu_ui_data.h"
 
 #define TRACE_EN                0
 
@@ -18,6 +19,7 @@ typedef struct
     u32 res_addr;
     u32 str_idx;
 } func_item_info_t;
+
 
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
 #define FUNC_ITEM_CNT   (sizeof(func_item_tbl) / sizeof(func_item_tbl[0]))
@@ -961,6 +963,7 @@ typedef struct
 
 static latest_list_t latest_list;
 
+#if !UTE_MODULE_SCREENS_MENU_DATA_BIND
 //最近任务允许记录的id
 #define LATEST_ALLOWED_CNT  (sizeof(latest_allowed_id) / sizeof(latest_allowed_id[0]))
 const static u8 latest_allowed_id[] =
@@ -1054,7 +1057,7 @@ const static u8 latest_allowed_id[] =
     FUNC_MOOD,
 #endif
 };
-
+#endif
 /**
  * @brief 最近任务列表初始化
  **/
@@ -1096,6 +1099,16 @@ void latest_task_add(u8 func_sta)
             return;
         }
     }
+#if UTE_MODULE_SCREENS_MENU_DATA_BIND
+    for (i = 0; i < MENU_APP_MAX_CNT; i++)     //过滤
+    {
+        if (func_sta == f_menu_ui_data_all[i].func_sta)
+        {
+            id = func_sta;
+            break;
+        }
+    }
+#else
     for (i = 0; i < LATEST_ALLOWED_CNT; i++)     //过滤
     {
         if (func_sta == latest_allowed_id[i])
@@ -1104,6 +1117,7 @@ void latest_task_add(u8 func_sta)
             break;
         }
     }
+#endif
     if (id != FUNC_NULL && func_get_icon_addr(func_sta))
     {
         if (latest_list.num >= LATEST_TASK_MAX)    //添加
