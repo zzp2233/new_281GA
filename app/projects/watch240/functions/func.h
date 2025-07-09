@@ -99,6 +99,7 @@ enum
 #endif
 #if UTE_MODULE_SCREENS_MESSAGE_SUPPORT
     FUNC_MESSAGE,                       //消息
+    FUNC_MESSAGE_DETAIL,
 #endif // UTE_MODULE_SCREENS_MESSAGE_SUPPORT
 #if UTE_MODULE_SCREENS_SCAN_SUPPORT
     FUNC_SCAN,                          //扫一扫

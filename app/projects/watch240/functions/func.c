@@ -108,6 +108,7 @@ extern void func_findphone(void);
 extern void func_altitude(void);
 //extern void func_map(void);
 extern void func_message_info(void);
+extern void func_message_detail_info(void);
 #if UTE_MODULE_SCREENS_SCAN_SUPPORT
 extern void func_scan(void);
 #endif // UTE_MODULE_SCREENS_SCAN_SUPPORT
@@ -358,6 +359,7 @@ compo_form_t *func_findphone_form_create(void);
 compo_form_t *func_altitude_form_create(void);
 //compo_form_t *func_map_form_create(void);
 compo_form_t *func_message_form_create(void);
+compo_form_t *func_message_detail_form_create(void);
 compo_form_t *func_scan_form_create(void);
 compo_form_t *func_voice_form_create(void);
 #if UTE_MODULE_SCREENS_COMPASS_SUPPORT
@@ -535,6 +537,7 @@ const func_t tbl_func_create[] =
 //    {FUNC_MAP,                          func_map_form_create},
 #if UTE_MODULE_SCREENS_MESSAGE_SUPPORT
     {FUNC_MESSAGE,                      func_message_form_create},
+    {FUNC_MESSAGE_DETAIL,               func_message_detail_form_create},
 #endif // UTE_MODULE_SCREENS_MESSAGE_SUPPORT
 #if UTE_MODULE_SCREENS_SCAN_SUPPORT
     {FUNC_SCAN,                         func_scan_form_create},
@@ -799,6 +802,7 @@ const func_t tbl_func_entry[] =
 //    {FUNC_MAP,                          func_map},                      //地图
 #if UTE_MODULE_SCREENS_MESSAGE_SUPPORT
     {FUNC_MESSAGE,                      func_message_info},             //消息
+    {FUNC_MESSAGE_DETAIL,               func_message_detail_info},             //消息
 #endif // UTE_MODULE_SCREENS_MESSAGE_SUPPORT
 #if UTE_MODULE_SCREENS_SCAN_SUPPORT
     {FUNC_SCAN,                         func_scan},                     //扫一扫
