@@ -1379,7 +1379,7 @@ static void func_clock_sub_dropdown_mute_pic_update(void)
     if(uteModuleLocalRingtoneGetMuteStatus())
     {
         compo_button_set_bgimg(mute_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_SOUND_OFF_BIN);
-        compo_button_set_bgimg(voic_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_SOUND_BIN);
+        compo_button_set_bgimg(voic_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_BLUE_SOUND_BIN);
     }
     else
     {
@@ -1782,6 +1782,11 @@ static void func_clock_sub_dropdown_click_handler(void)
 #if UTE_MODULE_SCREENS_SETTING_SUPPORT
             func_cb.sta = FUNC_SETTING;
 #endif // UTE_MODULE_SCREENS_SETTING_SUPPORT
+            break;
+        case COMPO_ID_BTN_VOICE:
+#if UTE_MODULE_SCREENS_VOLUME_SUPPORT
+            func_cb.sta = FUNC_SET_SUB_VOLUME;
+#endif // UTE_MODULE_SCREENS_VOLUME_SUPPORT
             break;
         case COMPO_ID_BTN_WIRST:
             switch_set_sub_wrist();

@@ -72,6 +72,9 @@ extern void func_camera(void);
 #if UTE_MODULE_SCREENS_LIGHT_SUPPORT
 extern void func_light(void);
 #endif // UTE_MODULE_SCREENS_LIGHT_SUPPORT
+#if UTE_MODULE_SCREENS_VOLUME_SUPPORT
+extern void func_set_sub_volume(void);
+#endif //UTE_MODULE_SCREENS_VOLUME_SUPPORT
 #if UTE_MODULE_SCREENS_TIMER_SUPPORT
 extern void func_timer(void);
 #endif // UTE_MODULE_SCREENS_TIMER_SUPPORT
@@ -342,6 +345,9 @@ compo_form_t *func_calculator_form_create(void);
 compo_form_t *func_camera_form_create(void);
 #endif // UTE_MODULE_SCREENS_TIMER_SUPPORT
 compo_form_t *func_light_form_create(void);
+#if UTE_MODULE_SCREENS_VOLUME_SUPPORT
+compo_form_t* func_set_sub_volume_form_create();
+#endif //UTE_MODULE_SCREENS_VOLUME_SUPPORT
 compo_form_t *func_timer_form_create(void);
 compo_form_t *func_sleep_form_create(void);
 compo_form_t *func_stopwatch_form_create(void);
@@ -586,6 +592,9 @@ const func_t tbl_func_create[] =
 #if UTE_MODULE_SCREENS_LIGHT_SUPPORT
     {FUNC_LIGHT,                        func_light_form_create},
 #endif // UTE_MODULE_SCREENS_LIGHT_SUPPORT
+#if UTE_MODULE_SCREENS_VOLUME_SUPPORT
+    {FUNC_SET_SUB_VOLUME,               func_set_sub_volume_form_create},
+#endif //UTE_MODULE_SCREENS_VOLUME_SUPPORT
 #if UTE_MODULE_SCREENS_EMOTION_ABOUT_SUPPORT
     {FUNC_MOOD_ABOUT,                   func_mood_about_form_create},
 #endif
@@ -765,6 +774,9 @@ const func_t tbl_func_entry[] =
 #if UTE_MODULE_SCREENS_LIGHT_SUPPORT
     {FUNC_LIGHT,                        func_light},                    //亮度调节
 #endif // UTE_MODULE_SCREENS_LIGHT_SUPPORT
+#if UTE_MODULE_SCREENS_VOLUME_SUPPORT
+    {FUNC_SET_SUB_VOLUME,                        func_set_sub_volume},                    //音量调节
+#endif //UTE_MODULE_SCREENS_VOLUME_SUPPORT
 #if UTE_MODULE_SCREENS_TIMER_SUPPORT
     {FUNC_TIMER,                        func_timer},                    //定时器
 #endif // UTE_MODULE_SCREENS_TIMER_SUPPORT
