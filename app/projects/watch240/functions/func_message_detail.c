@@ -66,7 +66,7 @@ void companyDuplicates(uint8_t srcNum, uint8_t *srcArray, uint8_t srcSize, uint8
     {
         if (srcNum == srcArray[i])
         {
-            dstArray[*dstSize++] = i;
+            dstArray[(*dstSize)++] = i;
         }
     }
 }
@@ -93,7 +93,6 @@ compo_form_t *func_message_detail_form_create(void)
     compo_textbox_set_location(title, 24, 20, 210, FORM_TITLE_HEIGHT);
     compo_textbox_set(title,i18n[STR_MESSAGE]);
 
-    u8 msgtype_same[UTE_MODULE_NOTIFY_SAVE_CNT] = {0};
     u8 msgtype_num[UTE_MODULE_NOTIFY_SAVE_CNT] = {0};
     u8 msgtype_show[UTE_MODULE_NOTIFY_SAVE_CNT] = {0};
     char time_buf[30];
@@ -127,7 +126,7 @@ compo_form_t *func_message_detail_form_create(void)
         msgtype_num[i] = ute_msg->historyNotify[i].type;
     }
 
-    u8 count_rev = 0;
+    uint8_t count_rev = 0;
     sametype_count = 0;         //用于计算界面长度
 
     companyDuplicates(comArray_val, &msgtype_num[0], msg_num, msgtype_show, &count_rev);
@@ -136,7 +135,6 @@ compo_form_t *func_message_detail_form_create(void)
 
     for (u8 u = 0; u < count_rev; u++)
     {
-        printf("msgtype_show[%d] = %d\n", u, msgtype_show[u]);
         uint8_t hour=ute_msg->historyNotify[msgtype_show[u]].hour;/*!系统时间，24小时格式的小时格式，数值为0~23 */
         uint8_t min =ute_msg->historyNotify[msgtype_show[u]].min ;/*!系统时间，分钟，数值为0~59 */
         uint8_t str_am[30];
@@ -145,11 +143,11 @@ compo_form_t *func_message_detail_form_create(void)
         {
             if(hour<=12 && hour!=0)
             {
-                memcpy(str_am,i18n[STR_AM],strlen(i18n[STR_AM])+1);
+                memcpy(str_am, i18n[STR_AM], strlen(i18n[STR_AM])+1);
             }
             else
             {
-                memcpy(str_am,i18n[STR_PM],strlen(i18n[STR_AM])+1);
+                memcpy(str_am, i18n[STR_PM], strlen(i18n[STR_AM])+1);
             }
             hour %= 12;
             if(hour==0)
@@ -179,9 +177,9 @@ compo_form_t *func_message_detail_form_create(void)
         }
 
         char* msg = (char*)ute_msg->historyNotify[msgtype_show[u]].content;
-        compo_cardbox_t *cardbox = compo_cardbox_create(frm,0,2,2,342,166);
-        compo_setid(cardbox, COMPO_ID_CARD_FIRST+u);
-        compo_cardbox_set_pos(cardbox, GUI_SCREEN_CENTER_X, 72+83+180*u);
+        compo_cardbox_t *cardbox = compo_cardbox_create(frm, 0, 2, 2, 342, 166);
+        compo_setid(cardbox, COMPO_ID_CARD_FIRST + msgtype_show[u]);
+        compo_cardbox_set_pos(cardbox, GUI_SCREEN_CENTER_X, 72 + 83 + 180*u);
 
         compo_cardbox_icon_set_pos(cardbox, 0, 0, 0);
         compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_14_INFORMATION_BG_BIN);
@@ -192,7 +190,7 @@ compo_form_t *func_message_detail_form_create(void)
         compo_cardbox_text_set_location(cardbox, 0, message_card[0].time_x, message_card[0].time_y, message_card[0].time_w, message_card[0].time_h);
         // compo_cardbox_text_set_location(cardbox,0,0,0,100,100);
         widget_set_align_center(cardbox->text[0], false);
-        widget_text_set_color(cardbox->text[0], make_color(0x94,0x94,0x94));
+        widget_text_set_color(cardbox->text[0], make_color(0x94, 0x94, 0x94));
         compo_cardbox_text_set(cardbox, 0, time_buf);
         widget_text_set_right_align(cardbox->text[0], true);
 
@@ -233,7 +231,7 @@ static void func_message_detail_card_init()
     u8 msg_num = uteModuleNotifyGetTotalNotifyCnt();
     f_message_detail->msg_num = msg_num;
 
-    uint16_t page_height = (msg_num - sametype_count)*179 + 72 + 80;
+    uint16_t page_height = sametype_count*179 + 72 + 80;
     if(page_height < GUI_SCREEN_HEIGHT)
     {
         page_height = GUI_SCREEN_HEIGHT;
@@ -395,34 +393,6 @@ static void func_message_detail_process(void)
     func_process();
 }
 
-//下拉返回表盘
-static void func_message_detail_pullup_to_clock(bool auto_switch)
-{
-    printf("%s\n", __func__);
-    f_message_detail_t *f_message_detail = (f_message_detail_t *)func_cb.f_cb;
-    u16 switch_mode = FUNC_SWITCH_MENU_PULLUP_DOWN | (auto_switch ? FUNC_SWITCH_AUTO : 0);
-    compo_form_destroy(func_cb.frm_main);
-    if(f_message_detail->ptm != NULL)
-    {
-        func_free(f_message_detail->ptm);
-    }
-    compo_form_t *frm_clock = func_create_form(FUNC_CLOCK);
-    compo_form_t *frm = func_message_detail_form_create();
-    func_cb.frm_main = frm;
-
-    if (func_switching(switch_mode, NULL))
-    {
-        func_cb.sta = FUNC_CLOCK;
-    }
-    else
-    {
-        f_message_detail->flag_init = true;
-        f_message_detail->flag_drag = false;
-    }
-    compo_form_destroy(frm_clock);
-    func_message_detail_card_init();
-}
-
 //消息功能消息处理
 static void func_message_detail_message(size_msg_t msg)
 {
@@ -450,24 +420,10 @@ static void func_message_detail_message(size_msg_t msg)
         case MSG_CTP_LONG:
             break;
 
-//        case MSG_CTP_SHORT_UP:
-//        case MSG_CTP_SHORT_DOWN:
-//            if (func_cb.pullup_sta == FUNC_MESSAGE_DETAIL)
-//            {
-//                if (msg == MSG_CTP_SHORT_DOWN && f_message_detail->ptm->move_offset >= 0)     //下滑返回到时钟主界面
-//                {
-//                    f_message_detail->flag_drag = true;
-//                    func_message_detail_pullup_to_clock(false);
-//                }
-//                break;
-//            }
-
-//        case MSG_CTP_SHORT_RIGHT:
-//        case MSG_CTP_SHORT_LEFT:
-//            if (func_cb.pullup_sta == FUNC_MESSAGE_DETAIL)
-//            {
-//                break;
-//            }
+        case KU_BACK:
+        case MSG_CTP_SHORT_RIGHT:
+            func_switch_to(FUNC_MESSAGE, FUNC_SWITCH_LR_RIGHT | FUNC_SWITCH_AUTO);
+            break;
 
         default:
             func_message(msg);
@@ -494,17 +450,9 @@ static void func_message_detail_exit(void)
         }
         return;
     }
-    if (func_cb.left_sta == FUNC_MESSAGE_DETAIL)
-    {
-        task_stack_remove(FUNC_MESSAGE_DETAIL);
-        func_cb.left_sta = FUNC_NULL;
-    }
-    else if (func_cb.pullup_sta == FUNC_MESSAGE_DETAIL)
-    {
-        task_stack_remove(FUNC_MESSAGE_DETAIL);
-        func_cb.pullup_sta = FUNC_NULL;
-    }
-    func_cb.last = FUNC_MESSAGE_DETAIL;
+
+    //func_cb.last = FUNC_MESSAGE_DETAIL;
+    task_stack_remove(FUNC_MESSAGE_DETAIL);
 
     if(f_msg->ptm != NULL)
     {

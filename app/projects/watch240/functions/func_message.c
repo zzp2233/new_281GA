@@ -284,14 +284,11 @@ void removeDuplicates(uint8_t *srcArray, uint8_t srcSize, uint8_t *dstArray, uin
         {
             comArray[*dstSize] = srcArray[i];
             dstArray[*dstSize] = i;//srcArray[i];
-            printf("srcArray = %d\n", srcArray[i]);
-            printf("dstArray = %d\n", dstArray[*dstSize]);
             (*dstSize)++;
         }
     }
 }
 
-//u8 msgtype_same[UTE_MODULE_NOTIFY_SAVE_CNT] = {0};
 uint8_t repArray[UTE_MODULE_NOTIFY_SAVE_CNT] = {0};
 uint8_t comArray[UTE_MODULE_NOTIFY_SAVE_CNT] = {0};
 uint8_t comArray_val;
@@ -347,48 +344,6 @@ compo_form_t *func_message_form_create(void)
 
     for(int i=0; i<msg_num; i++)
     {
-//        uint8_t hour=ute_msg->historyNotify[i].hour;/*!系统时间，24小时格式的小时格式，数值为0~23 */
-//        uint8_t min =ute_msg->historyNotify[i].min ;/*!系统时间，分钟，数值为0~59 */
-//        uint8_t str_am[30];
-//        memset(str_am,0,sizeof(str_am));
-//        if(uteModuleSystemtime12HOn())
-//        {
-//            if(hour<=12 && hour!=0)
-//            {
-//                memcpy(str_am,i18n[STR_AM],strlen(i18n[STR_AM])+1);
-//            }
-//            else
-//            {
-//                memcpy(str_am,i18n[STR_PM],strlen(i18n[STR_AM])+1);
-//            }
-//            hour %= 12;
-//            if(hour==0)
-//            {
-//                hour = 12;
-//            }
-//        }
-//
-//        memset(time_buf,0,sizeof(time_buf));
-//        if(time_data.year != ute_msg->historyNotify[i].year || time_data.month != ute_msg->historyNotify[i].month)
-//        {
-//            snprintf(time_buf,sizeof(time_buf), "%04d/%02d/%02d", //record_tbl[index].callTime.year,
-//                     ute_msg->historyNotify[i].year,
-//                     ute_msg->historyNotify[i].month,
-//                     ute_msg->historyNotify[i].day);
-//        }
-//        else if(time_data.day > ute_msg->historyNotify[i].day && time_data.month == ute_msg->historyNotify[i].month)
-//        {
-//            snprintf(time_buf,sizeof(time_buf), "%02d/%02d", //record_tbl[index].callTime.year,
-//                     ute_msg->historyNotify[i].month,
-//                     ute_msg->historyNotify[i].day);
-//        }
-//        else
-//        {
-//            snprintf(time_buf,sizeof(time_buf), "%02d:%02d %s", //record_tbl[index].callTime.year,
-//                     hour,min,str_am);
-//        }
-//
-//      char* msg = (char*)ute_msg->historyNotify[i].content;
         for (u8 k = 0; k < i; k++)
         {
             if (ute_msg->historyNotify[k].type == ute_msg->historyNotify[i].type)
@@ -399,41 +354,17 @@ compo_form_t *func_message_form_create(void)
         }
 
         msgtype_num[i] = ute_msg->historyNotify[i].type;
-
-//        compo_cardbox_t *cardbox = compo_cardbox_create(frm,0,2,2,342,166);
-//        compo_setid(cardbox, COMPO_ID_CARD_FIRST+i);
-//        compo_cardbox_set_pos(cardbox, GUI_SCREEN_CENTER_X, 72+83+180*i);
-//
-//        compo_cardbox_icon_set_pos(cardbox, 0, 0, 0);
-//        compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_14_INFORMATION_BG_BIN);
-//
-//        compo_cardbox_icon_set_location(cardbox, 1, message_card[0].pic_x, message_card[0].pic_y, message_card[0].pic_w, message_card[0].pic_h);
-//        compo_cardbox_icon_set(cardbox, 1, func_message_card_get_icon(ute_msg->historyNotify[i].type));
-//
-//        compo_cardbox_text_set_location(cardbox, 0, message_card[0].time_x, message_card[0].time_y, message_card[0].time_w, message_card[0].time_h);
-//        // compo_cardbox_text_set_location(cardbox,0,0,0,100,100);
-//        widget_set_align_center(cardbox->text[0], false);
-//        widget_text_set_font(cardbox->text[0], UI_BUF_0FONT_FONT_NUM_28_BIN);
-//        widget_text_set_color(cardbox->text[0], make_color(0x94,0x94,0x94));
-//        compo_cardbox_text_set(cardbox, 0, time_buf);
-//        widget_text_set_right_align(cardbox->text[0], true);
-//
-//        compo_cardbox_text_set_location(cardbox, 1, message_card[0].msg_x, message_card[0].msg_y, message_card[0].msg_w, message_card[0].msg_h);
-//        widget_set_align_center(cardbox->text[1], false);
-//        compo_cardbox_text_set(cardbox, 1, msg);
-//        widget_text_set_wordwrap(cardbox->text[1], true);
-//        widget_text_set_ellipsis(cardbox->text[1], true);
     }
 
     u8 count = 0;
     u8 count_rev = 0;
+    memset(repArray, 0, sizeof(repArray));
 
     removeDuplicates(&msgtype_num[0], msg_num, msgtype_show, &count_rev, comArray, repArray);
 
 
     for (u8 u = 0; u < count_rev; u++)
     {
-        printf("msgtype_show[%d] = %d\n", u, msgtype_show[u]);
         uint8_t hour=ute_msg->historyNotify[msgtype_show[u]].hour;/*!系统时间，24小时格式的小时格式，数值为0~23 */
         uint8_t min =ute_msg->historyNotify[msgtype_show[u]].min ;/*!系统时间，分钟，数值为0~59 */
         uint8_t str_am[30];
@@ -442,11 +373,11 @@ compo_form_t *func_message_form_create(void)
         {
             if(hour<=12 && hour!=0)
             {
-                memcpy(str_am,i18n[STR_AM],strlen(i18n[STR_AM])+1);
+                memcpy(str_am, i18n[STR_AM], strlen(i18n[STR_AM])+1);
             }
             else
             {
-                memcpy(str_am,i18n[STR_PM],strlen(i18n[STR_AM])+1);
+                memcpy(str_am, i18n[STR_PM], strlen(i18n[STR_AM])+1);
             }
             hour %= 12;
             if(hour==0)
@@ -481,9 +412,9 @@ compo_form_t *func_message_form_create(void)
         if (repArray[u] > 0)
         {
             count++;
-            cardbox = compo_cardbox_create(frm,0,2,2,342,186);
-            compo_setid(cardbox, COMPO_ID_CARD_FIRST+u);
-            compo_cardbox_set_pos(cardbox, GUI_SCREEN_CENTER_X, 72+83+180*u + count*10);
+            cardbox = compo_cardbox_create(frm, 0, 2, 2, 342, 186);
+            compo_setid(cardbox, COMPO_ID_CARD_FIRST + msgtype_show[u]);
+            compo_cardbox_set_pos(cardbox, GUI_SCREEN_CENTER_X, 72 + 83 + 180*u + count*10);
 
             compo_cardbox_icon_set_pos(cardbox, 0, 0, 0);
             compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_14_INFORMATION_BG1_BIN);
@@ -491,9 +422,9 @@ compo_form_t *func_message_form_create(void)
         }
         else
         {
-            cardbox = compo_cardbox_create(frm,0,2,2,342,166);
-            compo_setid(cardbox, COMPO_ID_CARD_FIRST+u);
-            compo_cardbox_set_pos(cardbox, GUI_SCREEN_CENTER_X, 72+83+180*u + count*10);
+            cardbox = compo_cardbox_create(frm, 0, 2, 2, 342, 166);
+            compo_setid(cardbox, COMPO_ID_CARD_FIRST + msgtype_show[u]);
+            compo_cardbox_set_pos(cardbox, GUI_SCREEN_CENTER_X, 72 + 83 + 180*u + count*10);
 
             compo_cardbox_icon_set_pos(cardbox, 0, 0, 0);
             compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_14_INFORMATION_BG_BIN);
@@ -503,9 +434,8 @@ compo_form_t *func_message_form_create(void)
         compo_cardbox_icon_set(cardbox, 1, func_message_card_get_icon(ute_msg->historyNotify[msgtype_show[u]].type));
 
         compo_cardbox_text_set_location(cardbox, 0, message_card[0].time_x, message_card[0].time_y + y_offer, message_card[0].time_w, message_card[0].time_h);
-        // compo_cardbox_text_set_location(cardbox,0,0,0,100,100);
         widget_set_align_center(cardbox->text[0], false);
-        widget_text_set_color(cardbox->text[0], make_color(0x94,0x94,0x94));
+        widget_text_set_color(cardbox->text[0], make_color(0x94, 0x94, 0x94));
         compo_cardbox_text_set(cardbox, 0, time_buf);
         widget_text_set_right_align(cardbox->text[0], true);
 
