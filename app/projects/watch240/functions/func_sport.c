@@ -16,6 +16,7 @@
 enum
 {
     COMPO_ID_LISTBOX = 1,
+    COMPO_ID_BTN_ADD,
 };
 
 typedef struct f_sport_list_t_
@@ -836,18 +837,23 @@ compo_form_t *func_sport_form_create(void)
 #else
     compo_listbox_set(listbox, tbl_sport_list_sort, UTE_MODULE_SPORT_MAX_SPORT_NUM);
 #endif
-    printf("czh line %d\n",__LINE__);
     compo_listbox_set_bgimg_by_shape(listbox,GUI_SCREEN_CENTER_X,212 / 2, 344, 212,25,0XFF,\
                                      make_color(0x25,0x25,0x25));
     comp_lisbox_set_icon_addr(listbox,1,UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_ICON_MORE_BIN,0,0);
-    printf("czh line %d\n",__LINE__);
     compo_setid(listbox, COMPO_ID_LISTBOX);
 
-    compo_listbox_set_focus_byidx(listbox, 1);
+    compo_listbox_set_focus_byidx(listbox, 0);
 
     compo_listbox_update(listbox);
-    printf("czh line %d,\n",__LINE__);
+    int move_y = compo_listbox_gety_byidx(listbox, 1);
 
+    compo_button_t *btn = compo_button_create_by_image(frm,UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_ICON_BTN_CUSTOM_BIN);
+    compo_button_set_pos(btn, GUI_SCREEN_CENTER_X,move_y);
+    if(compo_listbox_gety_byidx(listbox,uteModuleSportGetHundredSportValidNumber() - 1) > GUI_SCREEN_HEIGHT)
+    {
+        compo_button_set_visible(btn,false);
+    }
+    compo_setid(btn,COMPO_ID_BTN_ADD);
     return frm;
 }
 
@@ -876,6 +882,18 @@ static void func_sport_list_icon_click(void)
     uteTaskGuiStartScreen(FUNC_SPORT_SWITCH, 0, __func__);
     uteModuleSportStartMoreSports(tbl_sport_list_sort[icon_idx].vidx, 1, 0);
     sys_cb.sport_idx = tbl_sport_list_sort[icon_idx].vidx;
+
+    int id = compo_get_button_id();
+    switch (id)
+    {
+        case COMPO_ID_BTN_ADD:
+
+            break;
+
+        default:
+            break;
+    }
+
 }
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
@@ -2210,6 +2228,78 @@ bool func_sport_get_by_order(uint8_t sport_order, uint16_t *str_idx, uint32_t *i
 
 #endif
 
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+//运动功能事件处理
+static void func_sport_process(void)
+{
+    f_sport_list_t *f_sport = (f_sport_list_t *)func_cb.f_cb;
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+    if(uteModuleSportGetAppUpdateTrainingListFlag() || !func_sport_list_init_flag)
+    {
+        func_sport_list_reorder(tbl_sport_list_sort);
+        msg_enqueue(MSG_CHECK_LANGUAGE);
+    }
+#endif
+    compo_listbox_move(f_sport->listbox);
+    compo_button_t *btn = compo_getobj_byid(COMPO_ID_BTN_ADD);
+    if(compo_listbox_gety_byidx(f_sport->listbox,uteModuleSportGetHundredSportValidNumber() - 1) - 100  < f_sport->listbox->ofs_y)
+    {
+        int move_y = compo_listbox_gety_byidx(f_sport->listbox, uteModuleSportGetHundredSportValidNumber() - 1);
+        move_y = move_y - f_sport->listbox->ofs_y - 50;
+        compo_button_set_pos(btn, GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT + move_y);
+        compo_button_set_visible(btn,true);
+    }
+    else
+    {
+        compo_button_set_visible(btn,false);
+    }
+    func_process();
+}
+
+//运动功能消息处理
+static void func_sport_message(size_msg_t msg)
+{
+    f_sport_list_t *f_sport = (f_sport_list_t *)func_cb.f_cb;
+    compo_listbox_t *listbox = f_sport->listbox;
+
+    if (compo_listbox_message(listbox, msg))
+    {
+        return;                                         //处理列表框信息
+    }
+    switch (msg)
+    {
+        case MSG_CTP_CLICK:
+            func_sport_list_icon_click();                //单击图标
+            break;
+
+        case MSG_CTP_LONG:
+            break;
+        case MSG_CTP_SHORT_LEFT:
+            break;
+        case MSG_CTP_SHORT_RIGHT:
+            if (func_cb.flag_sort)
+            {
+                func_backing_to();
+            }
+            else
+            {
+                func_message(msg);
+            }
+            sys_cb.sport_idx = 0;
+            break;
+
+        case KU_DELAY_BACK:
+//        if (tick_check_expire(func_cb.enter_tick, TICK_IGNORE_KEY)) {
+//            func_menu_sub_list_switch_to_clock();       //返回时钟表盘界面
+//        }
+            break;
+
+        default:
+            func_message(msg);
+            break;
+    }
+}
+#else
 //运动功能事件处理
 static void func_sport_process(void)
 {
@@ -2268,7 +2358,7 @@ static void func_sport_message(size_msg_t msg)
             break;
     }
 }
-
+#endif
 //进入运动功能
 static void func_sport_enter(void)
 {
@@ -2277,7 +2367,6 @@ static void func_sport_enter(void)
 #endif
     func_cb.f_cb = func_zalloc(sizeof(f_sport_list_t));
     func_cb.frm_main = func_sport_form_create();
-    printf("czh line %d,\n",__LINE__);
 
     f_sport_list_t *f_sport = (f_sport_list_t *)func_cb.f_cb;
     f_sport->listbox = compo_getobj_byid(COMPO_ID_LISTBOX);
@@ -2286,16 +2375,15 @@ static void func_sport_enter(void)
     {
         halt(HALT_GUI_COMPO_LISTBOX_TYPE);
     }
-    printf("czh line %d,\n",__LINE__);
     listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
     compo_listbox_move_init(listbox);
-    printf("czh line %d,\n",__LINE__);
-#if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, uteModuleSportGetHundredSportValidNumber()-1) + 100);
+#elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     compo_listbox_move_init_modify(listbox, 100, compo_listbox_gety_byidx(listbox, uteModuleSportGetHundredSportValidNumber()-2));
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
     compo_listbox_move_init_modify(listbox, 120, compo_listbox_gety_byidx(listbox, uteModuleSportGetHundredSportValidNumber()-2));
 #endif
-    printf("czh line %d,\n",__LINE__);
     // compo_listbox_move_init_modify(listbox, 100, compo_listbox_gety_byidx(listbox, MENU_LIST_CNT - 1));
     func_cb.enter_tick = tick_get();
 }
