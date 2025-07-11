@@ -316,81 +316,64 @@ compo_form_t *func_sub_sos_form_create(void)
 {
     ///新建窗体
     compo_form_t *frm = compo_form_create(true);
-
-    //创建蓝牙未连接界面
-    compo_picturebox_t* pic = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_BLUETOOTH_BIN);
-    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 120+116/2);
-    compo_picturebox_set_visible(pic, false);
-    compo_setid(pic, COMPO_ID_BLE_NO_CON_PIC);
-
-    compo_textbox_t* txt = compo_textbox_create(frm, strlen(i18n[STR_CONNECT_BLUETOOTH]));
-    compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 282+24, GUI_SCREEN_WIDTH / 1.2, widget_text_get_max_height());
-    compo_textbox_set_visible(txt, false);
-    compo_textbox_set(txt, i18n[STR_CONNECT_BLUETOOTH]);
-    compo_setid(txt, COMPO_ID_BLE_NO_CON_TXT);
-
-    //创建没有数据界面
-    pic = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_PHONE_BIN);
-    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 109+142/2);
-    compo_picturebox_set_visible(pic, false);
-    compo_setid(pic, COMPO_ID_SOS_NOT_DATA_PIC);
-
-    txt = compo_textbox_create(frm, strlen(i18n[STR_ADDRESS_BOOK_SYNC]));
-    compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 291+34, GUI_SCREEN_WIDTH / 1.2, 118);
-    compo_textbox_set_multiline(txt, true);
-    widget_text_set_ellipsis(txt->txt, false);
-    compo_textbox_set_visible(txt, false);
-    compo_textbox_set(txt, i18n[STR_ADDRESS_BOOK_SYNC]);
-    compo_setid(txt, COMPO_ID_SOS_NOT_DATA_TXT);
-
-    //创建是否拨打界面
-    pic = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_BG_BIN);
-    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
-    compo_picturebox_set_size(pic, 358, 438);
-    compo_picturebox_set_visible(pic, false);
-    compo_setid(pic, COMPO_ID_TXT_SHAPE_BG);
-
-    pic = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_SOS_BG_BIN);
-    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 305+47);
-    compo_picturebox_set_visible(pic, false);
-    compo_setid(pic, SHAPE_ID_KEYBOARD_BG);
-
-    /*创建一个椭圆用于滑动时覆盖字体*/
-    compo_shape_t *rect_cover = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
-    compo_setid(rect_cover, COMPO_ID_INPUT_BOX);
-    compo_shape_set_color(rect_cover,make_color(0xff, 0x39, 0x10));
-    compo_shape_set_radius(rect_cover, GUI_SCREEN_HEIGHT/4/2);
-
-    //滑动按钮
-    compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_23_SOS_SOS_CALL_BIN);
-    compo_button_set_pos(btn, 38 + 76/2, 315 + 76/2);
-    widget_set_size(btn->widget, 76, 76);
-    compo_setid(btn, SHAPE_ID_KEYBOARD_BOX);
-    compo_button_set_visible(btn, false);
+    compo_picturebox_t* pic = NULL;
+    compo_textbox_t* txt = NULL;
 
     if(!uteModuleCallBtIsConnected())
     {
-        pic = compo_getobj_byid(COMPO_ID_BLE_NO_CON_PIC);
-        compo_picturebox_set_visible(pic, true);
-        txt = compo_getobj_byid(COMPO_ID_BLE_NO_CON_TXT);
-        compo_textbox_set_visible(txt, true);
+        //创建蓝牙未连接界面
+        pic = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_BLUETOOTH_BIN);
+        compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 120+116/2);
+        compo_setid(pic, COMPO_ID_BLE_NO_CON_PIC);
+
+        txt = compo_textbox_create(frm, strlen(i18n[STR_CONNECT_BLUETOOTH]));
+        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 282+24, GUI_SCREEN_WIDTH / 1.2, widget_text_get_max_height());
+        compo_textbox_set(txt, i18n[STR_CONNECT_BLUETOOTH]);
+        compo_setid(txt, COMPO_ID_BLE_NO_CON_TXT);
+
     }
     else if(uteModuleCallGetSosContactSize() <= 0)
     {
-        pic = compo_getobj_byid(COMPO_ID_SOS_NOT_DATA_PIC);
-        compo_picturebox_set_visible(pic, true);
-        txt = compo_getobj_byid(COMPO_ID_SOS_NOT_DATA_TXT);
-        compo_textbox_set_visible(txt, true);
+        //创建没有数据界面
+        pic = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_PHONE_BIN);
+        compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 109+142/2);
+        compo_setid(pic, COMPO_ID_SOS_NOT_DATA_PIC);
+
+        txt = compo_textbox_create(frm, strlen(i18n[STR_ADDRESS_BOOK_SYNC]));
+        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 291+34, GUI_SCREEN_WIDTH / 1.2, 118);
+        compo_textbox_set_multiline(txt, true);
+        widget_text_set_ellipsis(txt->txt, false);
+        compo_textbox_set(txt, i18n[STR_ADDRESS_BOOK_SYNC]);
+        compo_setid(txt, COMPO_ID_SOS_NOT_DATA_TXT);
+
     }
     else if(uteModuleCallGetSosContactSize() > 0)
     {
-        pic = compo_getobj_byid(COMPO_ID_TXT_SHAPE_BG);
-        compo_picturebox_set_visible(pic, true);
-        pic = compo_getobj_byid(SHAPE_ID_KEYBOARD_BG);
-        compo_picturebox_set_visible(pic, true);
-        btn = compo_getobj_byid(SHAPE_ID_KEYBOARD_BOX);
-        compo_textbox_set_visible(btn, true);
+        //创建是否拨打界面
+        pic = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_BG_BIN);
+        compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
+        compo_picturebox_set_size(pic, 358, 438);
+        compo_setid(pic, COMPO_ID_TXT_SHAPE_BG);
 
+        pic = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_SOS_BG_BIN);
+        compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 305 + 47);
+        compo_setid(pic, SHAPE_ID_KEYBOARD_BG);
+
+        txt = compo_textbox_create(frm,strlen(i18n[STR_SLIDE_CALL]));
+        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X + 30, 305 + 47, 200, 40);
+        compo_textbox_set(txt,i18n[STR_SLIDE_CALL]);
+
+        /*创建一个椭圆用于滑动时覆盖字体*/
+        compo_shape_t *rect_cover = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+        compo_setid(rect_cover, COMPO_ID_INPUT_BOX);
+        compo_shape_set_color(rect_cover, make_color(0xff, 0x39, 0x10));
+        compo_shape_set_radius(rect_cover, GUI_SCREEN_HEIGHT/4/2);
+
+        //滑动按钮
+        compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_23_SOS_SOS_CALL_BIN);
+        compo_button_set_pos(btn, 38 + 76/2, 315 + 76/2);
+        widget_set_size(btn->widget, 76, 76);
+        compo_setid(btn, SHAPE_ID_KEYBOARD_BOX);
 
         ute_module_call_addressbook_t sosData;
         memset(&sosData, 0, sizeof(ute_module_call_addressbook_t));

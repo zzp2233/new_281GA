@@ -200,6 +200,7 @@ extern void func_ota_succ(void);
 extern void func_ble_call(void);
 #if UTE_MODULE_SCREENS_SUB_SOS_SUPPORT
 extern void func_sub_sos(void);
+extern void func_sos_book(void);
 #endif
 #if UTE_MODULE_SCREENS_POWERON_SUPPORT
 extern void func_power_on(void);//开机
@@ -421,6 +422,7 @@ compo_form_t *func_bird_form_create(void);
 #endif
 #if UTE_MODULE_SCREENS_SUB_SOS_SUPPORT
 compo_form_t *func_sub_sos_form_create(void);
+compo_form_t *func_sos_book_form_create(void);
 #endif
 compo_form_t *func_empty_form_create(void);
 compo_form_t *func_test_mode_form_create(void);///*出厂测试模式选择*/
@@ -691,6 +693,7 @@ const func_t tbl_func_create[] =
 #endif
 #if UTE_MODULE_SCREENS_SUB_SOS_SUPPORT
     {FUNC_SUB_SOS,                  func_sub_sos_form_create},//SOS
+    {FUNC_SOS_BOOK,                 func_sos_book_form_create},//SOS联系人
 #endif
 #if UTE_MODULE_SCREENS_BRIGHT_SET_SUPPORT
     {FUNC_BRIGHT_SET,                   func_bright_set_form_create},//亮度设置列表
@@ -940,6 +943,7 @@ const func_t tbl_func_entry[] =
     {FUNC_BLE_CALL,                     func_ble_call},
 #if UTE_MODULE_SCREENS_SUB_SOS_SUPPORT
     {FUNC_SUB_SOS,                      func_sub_sos},
+    {FUNC_SOS_BOOK,                     func_sos_book},
 #endif
 #if UTE_MODULE_SCREENS_POWERON_SUPPORT
     {FUNC_POWER_ON,                     func_power_on},

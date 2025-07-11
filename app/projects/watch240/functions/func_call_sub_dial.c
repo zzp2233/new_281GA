@@ -606,7 +606,6 @@ compo_form_t *func_call_sub_dial_form_create(void)
         compo_setid(btn, tbl_call_disp_btn_item[idx_btn].btn_id);
         compo_button_set_pos(btn, tbl_call_disp_btn_item[idx_btn].x, tbl_call_disp_btn_item[idx_btn].y);
     }
-//    printf("W:%d H:%d\n",gui_image_get_size(UI_BUF_COMMON_1_CLICK_BIN).wid,gui_image_get_size(UI_BUF_COMMON_1_CLICK_BIN).hei);
 
     //创建点击按钮变色图片
     for (u8 i=0; i<CALL_DISP_BTN_ITEM_CNT; i++)
@@ -617,23 +616,13 @@ compo_form_t *func_call_sub_dial_form_create(void)
         compo_picturebox_set_visible(pic, false);
     }
 
-    //创建文本
-//    compo_textbox_t *txt_title = compo_textbox_create(frm, strlen(i18n[STR_ENTER_NUMBER]));
-//    compo_setid(txt_title, COMPO_ID_PIC_NUM);
-//    //compo_textbox_set_align_center(txt_title, false);
-//    compo_textbox_set_pos(txt_title, 10, 18);
-//    compo_textbox_set_location(txt_title, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y/6, GUI_SCREEN_WIDTH, widget_text_get_height());
-//    //compo_textbox_set_autoroll_mode(txt_title,1);
-//    compo_textbox_set(txt_title, i18n[STR_ENTER_NUMBER]);
-
     //创建数字
     compo_textbox_t *txt_num;
     txt_num = compo_textbox_create(frm, 16);
-    compo_textbox_set_font(txt_num, UI_BUF_0FONT_FONT_NUM_28_BIN);
+    //compo_textbox_set_font(txt_num, UI_BUF_0FONT_FONT_NUM_28_BIN);
     compo_setid(txt_num, COMPO_ID_NUM_DISP_ZERO);
     compo_textbox_set_align_center(txt_num, true);
     compo_textbox_set_location(txt_num, GUI_SCREEN_CENTER_X, 30+14, GUI_SCREEN_WIDTH/1.2, 40);
-//    compo_textbox_set_pos(txt_num, , 30);
     compo_textbox_set(txt_num, "");
 
     return frm;
