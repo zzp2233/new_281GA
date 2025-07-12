@@ -651,7 +651,7 @@ static void func_set_sub_about_message(size_msg_t msg)
                     task_stack_init();  //任务堆栈
                     latest_task_init(); //最近任务
                     func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
-                    sys_cb.power_on_state = true;
+                    //sys_cb.power_on_state = true;
                 }
                 break;
             case MSG_CTP_SHORT_RIGHT:
@@ -713,7 +713,7 @@ static void func_set_sub_about_process(void)
 #if UTE_MODULE_SETTING_SUB_ABOUT_LONG_PAGE_SUPPORT
     f_about_t *f_about = (f_about_t *)func_cb.f_cb;
 
-    if (!sys_cb.power_on_state && tick_check_expire(f_about->tick, 5000))
+    if ((func_cb.last == FUNC_POWER_ON_SCAN) && tick_check_expire(f_about->tick, 5000))
     {
         f_about->click_cnt = 0;
     }
@@ -743,7 +743,7 @@ static void func_set_sub_about_enter(void)
     compo_page_move_init(f_about->ptm, func_cb.frm_main->page_body, &info);
     f_about->click_cnt = 0;
 #endif
-    if (!sys_cb.power_on_state)
+    if((func_cb.last == FUNC_POWER_ON_SCAN))
     {
         uteModuleGuiCommonDisplayOffAllowGoBack(false);
     }
