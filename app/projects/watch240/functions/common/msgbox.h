@@ -39,6 +39,21 @@ enum
     MSGBOX_MSG_TYPE_REMIND_COVER,    //提醒弹窗消息
 };
 
+typedef struct msg_cb_t_
+{
+    compo_form_t *frm;
+    int res;
+    u32 tick;
+    s32 animation_dx;
+    bool show;
+    bool flag_animation;
+    bool flag_entering;
+    u32 exit_tick;
+    u32 hand_exit_flag;
+    char msg_type;
+    u8 enter_msg_sta;
+} msg_cb_t;
+
 int msgbox(char *msg, char *title, char* time, int mode, char msg_type);
 
 

@@ -1765,16 +1765,8 @@ static void func_long_press_message(size_msg_t msg)
 #endif
             break;
         case KU_BACK:
-            if(sys_cb.power_on_state==true)
-            {
-                func_directly_back_to();
-            }
+            func_directly_back_to();
             break;
-        case K_BACK:
-            if(sys_cb.power_on_state==false)
-            {
-                func_switch_to(FUNC_POWER_ON_SCAN, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO);
-            }
             break;
         default:
             evt_message(msg);

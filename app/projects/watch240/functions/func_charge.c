@@ -1933,7 +1933,6 @@ static void func_charge_message(size_msg_t msg)
 //进入充电功能
 static void func_charge_enter(void)
 {
-    uteModuleGuiCommonDisplayOffAllowGoBack(false);
     func_cb.f_cb = func_zalloc(sizeof(f_charge_t));
     func_cb.frm_main = func_charge_form_create();
 
@@ -1966,7 +1965,6 @@ static void func_charge_exit(void)
 {
     printf("%s\n", __func__);
     f_charge_t *f_charge = (f_charge_t*)func_cb.f_cb;
-    uteModuleGuiCommonDisplayOffAllowGoBack(true);
     func_cb.last = FUNC_CHARGE;
 
 #if UTE_MODULE_BEDSIDE_MODE_LIGHT_LOW_SUPPORT
@@ -1976,27 +1974,6 @@ static void func_charge_exit(void)
         uteModuleGuiCommonSetBackLightPercent(tft_cb.tft_bglight_duty);
     }
 #endif
-
-    if(sys_cb.power_on_flag == false)
-    {
-        sys_cb.power_on_state=true;
-        if(!uteApplicationCommonIsHasConnectOurApp())
-        {
-            sys_cb.power_on_state=false;
-            ute_module_systemtime_time_t time;
-            uteModuleSystemtimeGetTime(&time);
-
-            if(time.isWatchSetLangage == false)
-            {
-                func_cb.sta = FUNC_POWER_ON_LANGUAGE;
-            }
-            else
-            {
-                func_cb.sta = FUNC_POWER_ON_SCAN;
-            }
-        }
-        sys_cb.power_on_flag = true;
-    }
 }
 
 //充电功能

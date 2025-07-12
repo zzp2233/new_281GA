@@ -1,6 +1,7 @@
 #include "include.h"
 #include "func.h"
 #include "ute_application_common.h"
+#include "ute_module_appbinding.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -167,6 +168,53 @@ static void func_power_on_click_handler(void)
 }
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+// 获取传音二维码链接（含随机码）
+bool oraimoWatchAppBindingGetQRcodeData(char *getQRcodeLink, uint8_t *maxSizeQrCodeLink)
+{
+    if (maxSizeQrCodeLink == NULL || getQRcodeLink == NULL || *maxSizeQrCodeLink == 0)
+    {
+        return false;
+    }
+    uint8_t qrCodeLinkSize = *maxSizeQrCodeLink;
+
+    uint8_t macTmpChar[17];
+    uint8_t macTmp[6];
+    uteModulePlatformGetBleMacAddress(macTmp);
+    memset(macTmpChar, 0, sizeof(macTmpChar));
+
+    for (int i = 0; i < 6; ++i)
+    {
+        macTmpChar[i * 3] = (macTmp[i] / 16) + ((macTmp[i] / 16) > 9 ? ('A' - 10) : '0');
+        macTmpChar[i * 3 + 1] = (macTmp[i] % 16) + ((macTmp[i] % 16) > 9 ? ('A' - 10) : '0');
+        if (i < 5)
+        {
+            macTmpChar[i * 3 + 2] = ':';
+        }
+    }
+
+    // 生成随机码
+    uint32_t random = uteModuleAppBindingGetQRcodeRandom();
+    if (random < 10000000)
+    {
+        random = 10000000 + get_random(0xffff); // 确保至少是 8 位数字
+        uteModuleAppBindingSetQRcodeRandom(random);
+    }
+
+    int written = snprintf(getQRcodeLink, qrCodeLinkSize, "%s?%s&%s&%u",
+                           UTE_BINDING_QRENCODE_LINK, macTmpChar,
+                           UTE_CUSTOM_DEVICE_MODEL, random);
+    *maxSizeQrCodeLink = written;
+
+    // 检查是否写入成功且未被截断
+    if (written < 0 || written >= qrCodeLinkSize)
+    {
+        getQRcodeLink[0] = '\0'; // 清空无效内容
+        return false;
+    }
+
+    return true;
+}
+
 //创建扫一扫窗体
 compo_form_t *func_power_on_scan_form_create(void)
 {
@@ -199,19 +247,22 @@ compo_form_t *func_power_on_scan_form_create(void)
     compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 419+6);
     compo_picturebox_cut(picbox, 0, 2);
 
-    btn = compo_button_create_by_image(frm, UI_BUF_I341001_1_START_QR_CODE_BIN);
-    compo_button_set_pos(btn,GUI_SCREEN_CENTER_X, 184);
-    compo_setid(btn, COMPO_ID_BTN_EXPAND);
+    // btn = compo_button_create_by_image(frm, UI_BUF_I341001_1_START_QR_CODE_BIN);
+    // compo_button_set_pos(btn,GUI_SCREEN_CENTER_X, 184);
+    // compo_setid(btn, COMPO_ID_BTN_EXPAND);
 
-    /*static const uint8_t maxSizeQrCodeLink = 140;
+    uint8_t maxSizeQrCodeLink = 140;
     char *qr_str = (char *)uteModulePlatformMemoryAlloc(maxSizeQrCodeLink);
-    uteApplicationCommonGetDeviceQrCodeLink(qr_str,maxSizeQrCodeLink);
+    oraimoWatchAppBindingGetQRcodeData(qr_str,&maxSizeQrCodeLink);
     compo_qrcodebox_t *qrbox = compo_qrcodebox_create(frm, QRCODE_TYPE_2D, maxSizeQrCodeLink);
     compo_qrcodebox_set(qrbox, qr_str);
-    compo_qrcodebox_set_bitwid_by_qrwid(qrbox, 160);
-    compo_qrcodebox_set_bitwid(qrbox, 120);
+    compo_qrcodebox_set_bitwid_by_qrwid(qrbox, 140);
     uteModulePlatformMemoryFree(qr_str);
-    compo_qrcodebox_set_pos(qrbox, GUI_SCREEN_CENTER_X, 184);*/
+    compo_qrcodebox_set_pos(qrbox, GUI_SCREEN_CENTER_X, 184);
+
+    btn = compo_button_create(frm);
+    compo_button_set_location(btn,GUI_SCREEN_CENTER_X, 184, 140, 140);
+    compo_setid(btn, COMPO_ID_BTN_EXPAND);
 
     return frm;
 }
@@ -363,56 +414,51 @@ static void func_power_on_scan_process(void)
 //扫一扫功能消息处理
 static void func_power_on_scan_message(size_msg_t msg)
 {
-
-    if(sys_cb.power_on_state==false)
+    switch (msg)
     {
-        switch (msg)
-        {
-            case MSG_CTP_CLICK:
-#if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT \
-    || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
-                func_power_on_click_handler();
+        case MSG_CTP_CLICK:
+#if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
+            func_power_on_click_handler();
 #endif
-                break;
+            break;
 
 #if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
-            case MSG_CTP_SHORT_RIGHT:
-                func_switch_to(FUNC_POWER_ON_LANGUAGE, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);
-                break;
-            case MSG_CTP_SHORT_UP:
-                func_switch_to(FUNC_SET_SUB_ABOUT, FUNC_SWITCH_UD_ZOOM_UP | FUNC_SWITCH_AUTO);
+        case MSG_CTP_SHORT_RIGHT:
+            func_switch_to(FUNC_POWER_ON_LANGUAGE, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);
+            break;
+        case MSG_CTP_SHORT_UP:
+            func_switch_to(FUNC_SET_SUB_ABOUT, FUNC_SWITCH_UD_ZOOM_UP | FUNC_SWITCH_AUTO);
 #else
-            case MSG_CTP_SHORT_LEFT:
-                func_switch_to(FUNC_SET_SUB_ABOUT, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
+        case MSG_CTP_SHORT_LEFT:
+            func_switch_to(FUNC_SET_SUB_ABOUT, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
+            // uteTaskGuiStartScreen(FUNC_SET_SUB_ABOUT, FUNC_SWITCH_LR_LEFT | FUNC_SWITCH_AUTO, __func__);
 #endif
-                break;
-            case MSG_CTP_LONG:
-                task_stack_init();  //任务堆栈
-                latest_task_init(); //最近任务
-                func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
-                sys_cb.power_on_state=true;
-                break;
-            case KU_BACK:
+            break;
+        case MSG_CTP_LONG:
+            task_stack_init();  // 任务堆栈
+            latest_task_init(); // 最近任务
+            func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
+            // sys_cb.power_on_state = true;
+            break;
+        case KU_BACK:
 #if UTE_DRV_PWRKEY_KEY0_KU_BACK_IN_CLOCK
-                task_stack_init();  //任务堆栈
-                latest_task_init(); //最近任务
-                func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
+            task_stack_init();  // 任务堆栈
+            latest_task_init(); // 最近任务
+            func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
 #endif
-                break;
-            case KL_BACK:
-                func_switch_to(FUNC_LONG_PRESS, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO);
-                break;
-            case MSG_SYS_500MS:
-                if(uteApplicationCommonIsHasConnectOurApp())
-                {
-                    task_stack_init();  //任务堆栈
-                    latest_task_init(); //最近任务
-                    func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
-                    sys_cb.power_on_state=true;
-                }
-                break;
-
-        }
+            break;
+        case KL_BACK:
+            func_switch_to(FUNC_LONG_PRESS, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO);
+            break;
+        case MSG_SYS_500MS:
+            if (uteApplicationCommonIsHasConnectOurApp())
+            {
+                task_stack_init();  // 任务堆栈
+                latest_task_init(); // 最近任务
+                func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
+                // sys_cb.power_on_state = true;
+            }
+            break;
     }
 }
 
@@ -421,12 +467,14 @@ static void func_power_on_scan_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_power_on_scan_t));
     func_cb.frm_main = func_power_on_scan_form_create();
+    uteModuleGuiCommonDisplayOffAllowGoBack(false);
 }
 
 //退出扫一扫功能
 static void func_power_on_scan_exit(void)
 {
     func_cb.last = FUNC_POWER_ON_SCAN;
+    uteModuleGuiCommonDisplayOffAllowGoBack(true);
 }
 
 //扫一扫功能

@@ -33,21 +33,6 @@ enum
 //    MSG_TYPE_COVER,        //弹窗消息
 //};
 
-typedef struct msg_cb_t_
-{
-    compo_form_t *frm;
-    int res;
-    u32 tick;
-    s32 animation_dx;
-    bool show;
-    bool flag_animation;
-    bool flag_entering;
-    u32 exit_tick;
-    u32 hand_exit_flag;
-    char msg_type;
-    u8 enter_msg_sta;
-} msg_cb_t;
-
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
 //创建对话框窗体
 static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int mode, char msg_type)
@@ -4099,11 +4084,26 @@ static void msgbox_process(void)
 
             if (msg_cb->flag_entering)
             {
-                msg_cb->animation_dx += ANIMATION_STEP;
+                if(sys_cb.cover_animat_dis)
+                {
+                    msg_cb->animation_dx = GUI_SCREEN_WIDTH;
+                }
+                else
+                {
+                    msg_cb->animation_dx += ANIMATION_STEP;
+                }
+
             }
             else
             {
-                msg_cb->animation_dx -= ANIMATION_STEP;
+                if(sys_cb.cover_animat_dis)
+                {
+                    msg_cb->animation_dx = 0;
+                }
+                else
+                {
+                    msg_cb->animation_dx -= ANIMATION_STEP;
+                }
             }
             if (msg_cb->animation_dx <= 0)
             {
@@ -4251,6 +4251,7 @@ int msgbox(char *msg, char *title, char* time, int mode, char msg_type)
     int res = msg_cb->res;
     msgbox_exit();                      //这里释放到msg_cb结构体
     func_cb.msgbox_enter_sta = 0;
+    sys_cb.cover_animat_dis = false;
     return res;
 }
 

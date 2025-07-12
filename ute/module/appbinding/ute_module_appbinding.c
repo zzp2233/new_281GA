@@ -14,6 +14,9 @@
 #include "ute_application_common.h"
 #include "ute_drv_motor.h"
 #include "ute_drv_battery_common.h"
+#include "ute_module_bloodoxygen.h"
+#include "ute_module_sleep.h"
+#include "ute_module_sport.h"
 
 ute_appbinding_data_t uteModuleAppBindingData;
 
@@ -30,7 +33,7 @@ void uteModuleAppBindingInit(void)
     uteModuleAppBindingData.isOurAppApkConnection = false;
     uteModuleAppBindingData.isBindingStart = false;
     uteModuleAppBindingData.ourAppApkConnectionSecCnt = 0;
-    uteModuleAppBindingData.userQRcodeRandom = 0xffffff;
+    uteModuleAppBindingData.userQRcodeRandom = 1 + get_random(0xffff);
     uteModuleAppBindingData.isHasDisplayedBindingScreen = false;
     uteModuleAppBindingReadConfig();
 }
@@ -45,15 +48,18 @@ void uteModuleAppBindingReadConfig(void)
 {
     /*! 保存到文件dengli.lu, 2022-02-28*/
     void *file;
-    uint8_t readbuff[1];
-    memset(readbuff, 0, 1);
+    uint8_t readbuff[2];
+    memset(readbuff, 0, 2);
     if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_APP_BINDING_INFO, &file, FS_O_RDONLY))
     {
         uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
-        uteModuleFilesystemReadData(file, &readbuff[0], 1);
+        uteModuleFilesystemReadData(file, &readbuff[0], 2);
         uteModuleFilesystemCloseFile(file);
     }
     uteModuleAppBindingData.hasBeenConnectedBefore = readbuff[0];
+#if UTE_APP_BINDING_ONLY_ONCENOTIFY_SUPPORT
+    uteModuleAppBindingData.isHasBindingNotify = readbuff[1];
+#endif
 }
 
 /**
@@ -66,12 +72,16 @@ void uteModuleSaveAppBindingData(void)
 {
     /*! 保存到文件，dengli.lu, 2022-02-28*/
     void *file;
-    uint8_t writebuff[1];
+    uint8_t writebuff[2];
+    memset(writebuff, 0, 2);
     writebuff[0] = uteModuleAppBindingData.hasBeenConnectedBefore;
+#if UTE_APP_BINDING_ONLY_ONCENOTIFY_SUPPORT
+    writebuff[1] = uteModuleAppBindingData.isHasBindingNotify;
+#endif
     if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_APP_BINDING_INFO, &file, FS_O_WRONLY | FS_O_CREAT | FS_O_TRUNC))
     {
         uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
-        uteModuleFilesystemWriteData(file, &writebuff[0], 1);
+        uteModuleFilesystemWriteData(file, &writebuff[0], 2);
         uteModuleFilesystemCloseFile(file);
     }
 }
@@ -117,7 +127,7 @@ void uteModuleAppBindingStrat(void)
         uteModulePlatformDelayUs(200000);
         uteModuleProfileBleSendToPhone(&response[0], 3);
         uteModuleAppBindingData.isBindingStart = false;
-        uteModuleAppBindingData.isHasBindingNotify = false;
+        uteModuleAppBindingSetBindingNotify(false);
     }
     else
     {
@@ -132,7 +142,7 @@ void uteModuleAppBindingStrat(void)
         uteModulePlatformDelayUs(200000);
         uteModuleProfileBleSendToPhone(&response[0], 3);
         uteModuleAppBindingData.isBindingStart = false;
-        uteModuleAppBindingData.isHasBindingNotify = false;
+        uteModuleAppBindingSetBindingNotify(false);
 #else
         uteModuleAppBindingData.isBindingStart = false;
         uteModulePlatformWdgFeed(); // 多加一次喂狗
@@ -149,6 +159,16 @@ void uteModuleAppBindingStrat(void)
         uteModulePlatformSystemReboot();
 #endif
     }
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+    ute_module_systemtime_measure_time_t setTime;
+    memset(&setTime,0,sizeof(ute_module_systemtime_measure_time_t));
+    uteModuleHeartSetSyncTime(setTime);
+    uteModuleBloodoxygenSetSyncTime(setTime);
+    uteModuleSleepSetSyncTime(setTime);
+    uteModuleSportSetStepSyncTime(setTime);
+    uteModuleSportSetExerciseTimeSyncTime(setTime);
+    uteModuleSportSetMoreSportsSyncTime(setTime);
+#endif
 }
 
 /**
@@ -250,6 +270,9 @@ bool uteModuleAppBindingGetBindingStart(void)
 void uteModuleAppBindingSetBindingNotify(bool isHasBindingNotify)
 {
     uteModuleAppBindingData.isHasBindingNotify = isHasBindingNotify;
+#if UTE_APP_BINDING_ONLY_ONCENOTIFY_SUPPORT
+    uteModuleSaveAppBindingData();
+#endif
 }
 
 /**

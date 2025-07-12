@@ -365,12 +365,12 @@ compo_form_t *func_set_sub_about_form_create(void)
     compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_POINT_BIN);
     compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 425 + GUI_SCREEN_CENTER_Y/1.8);
     compo_picturebox_cut(picbox, 1, 2);
-    compo_picturebox_set_visible(picbox, sys_cb.power_on_state ? false : true);
+    compo_picturebox_set_visible(picbox, (func_cb.last == FUNC_POWER_ON_SCAN) ? true : false);
 
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_QR_CODE_BIN);
     compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 554+170);
     compo_picturebox_set_size(picbox, 310, 310);
-    compo_picturebox_set_visible(picbox, sys_cb.power_on_state ? true : false);
+    compo_picturebox_set_visible(picbox, (func_cb.last == FUNC_POWER_ON_SCAN) ? false : true);
 
     return frm;
 }
@@ -611,7 +611,7 @@ static void func_set_sub_about_message(size_msg_t msg)
 {
     f_about_t *f_about = (f_about_t *)func_cb.f_cb;
 
-    if(sys_cb.power_on_state==false)
+    if((func_cb.last == FUNC_POWER_ON_SCAN))
     {
         switch (msg)
         {
@@ -622,7 +622,7 @@ static void func_set_sub_about_message(size_msg_t msg)
                     compo_page_move_touch_handler(f_about->ptm);
                 }
                 break;
-#endif  // UTE_MODULE_SETTING_SUB_ABOUT_LONG_PAGE_SUPPORT
+#endif
 
 #if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
             case MSG_CTP_SHORT_RIGHT:
@@ -642,6 +642,15 @@ static void func_set_sub_about_message(size_msg_t msg)
                     uteTaskGuiStartScreen(FUNC_TEST_MODE, 0, __func__);
                 }
                 break;
+            case MSG_SYS_500MS:
+                if (uteApplicationCommonIsHasConnectOurApp())
+                {
+                    task_stack_init();  // 任务堆栈
+                    latest_task_init(); // 最近任务
+                    func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
+                    // sys_cb.power_on_state = true;
+                }
+                break;
         }
     }
     else
@@ -655,7 +664,7 @@ static void func_set_sub_about_message(size_msg_t msg)
                     compo_page_move_touch_handler(f_about->ptm);
                 }
                 break;
-#endif  // UTE_MODULE_SETTING_SUB_ABOUT_LONG_PAGE_SUPPORT
+#endif
             case MSG_CTP_LONG:
                 if (!uteApplicationCommonIsHasConnectOurApp())
                 {
@@ -693,7 +702,7 @@ static void func_set_sub_about_enter(void)
     page_move_info_t info =
     {
         .title_used = true,
-        .page_size =  sys_cb.power_on_state ? 902 : 578,
+        .page_size =  (func_cb.last == FUNC_POWER_ON_SCAN) ? 578 : 902,
         .page_count = 1,
         .quick_jump_perc =10,
     };

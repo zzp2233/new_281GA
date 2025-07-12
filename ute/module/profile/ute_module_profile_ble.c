@@ -2,6 +2,7 @@
 #include "ute_module_log.h"
 #include "ute_application_common.h"
 #include "ute_module_protocol.h"
+#include "ute_module_appbinding.h"
 
 #if (USE_APP_TYPE == USE_UTE_APP)
 
@@ -84,7 +85,7 @@ u32 ble_get_adv_data(u8 *adv_buf, u32 buf_size)
 */
 
 #define MAX_NOTIFY_NUM          8
-#define MAX_NOTIFY_LEN          256     //max=247
+#define MAX_NOTIFY_LEN          UTE_BLE_MTU_MAX_SIZE     //max=247
 #define NOTIFY_POOL_SIZE       (MAX_NOTIFY_LEN + sizeof(struct txbuf_tag)) * MAX_NOTIFY_NUM
 
 AT(.ble_cache.att)
@@ -99,9 +100,9 @@ void ble_txpkt_init(void)
 /***
 *   ble rx buf set
 */
-#define BLE_CMD_BUF_LEN     8
+#define BLE_CMD_BUF_LEN     10
 #define BLE_CMD_BUF_MASK    (BLE_CMD_BUF_LEN - 1)
-#define BLE_RX_BUF_LEN      256
+#define BLE_RX_BUF_LEN      UTE_BLE_MTU_MAX_SIZE
 
 struct ble_cmd_t
 {
@@ -495,7 +496,11 @@ bool uteModuleProfileBleSendToPhone(uint8_t *data,uint8_t size)
 #if UTE_USER_ID_FOR_BINDING_SUPPORT
     if(!uteModuleAppBindingGetOurAppConnection())
     {
-        if((data[0] == CMD_USER_ID_FOR_BINDING)||(data[0] == PUBLIC_CMD_USER_ID_FOR_BINDING))
+        if ((data[0] == CMD_USER_ID_FOR_BINDING) || (data[0] == PUBLIC_CMD_USER_ID_FOR_BINDING)
+#if APP_MODULE_ORAIMO_BINDING_SUPPORT
+            || (data[0] == CMD_SET_ANCS_PARAM)
+#endif
+           )
         {
             // binding
             UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,send data binding", __func__);

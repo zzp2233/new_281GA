@@ -2,6 +2,7 @@
 #include "func.h"
 #include "ute_module_systemtime.h"
 #include "ute_language_common.h"
+#include "ute_application_common.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -379,17 +380,25 @@ static void func_power_on_language_list_message(size_msg_t msg)
         }
     }
 
-
     switch (msg)
     {
         case MSG_CTP_CLICK:
-            func_power_on_language_list_icon_click();                //单击图标
+            func_power_on_language_list_icon_click(); // 单击图标
             break;
         case KL_BACK:
             func_switch_to(FUNC_LONG_PRESS, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO);
             break;
+        case MSG_SYS_500MS:
+        {
+            if (uteApplicationCommonIsHasConnectOurApp())
+            {
+                task_stack_init();
+                latest_task_init();
+                uteTaskGuiStartScreen(FUNC_CLOCK, 0, __func__);
+            }
+        }
+        break;
     }
-
 }
 
 //进入语言设置功能
@@ -397,7 +406,7 @@ static void func_power_on_language_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_power_on_language_list_t));
     func_cb.frm_main = func_power_on_language_form_create();
-
+    uteModuleGuiCommonDisplayOffAllowGoBack(false);
     f_power_on_language_list_t *f_set = (f_power_on_language_list_t *)func_cb.f_cb;
     f_set->listbox = compo_getobj_byid(COMPO_ID_LISTBOX);
     compo_listbox_t *listbox = f_set->listbox;
@@ -436,6 +445,7 @@ static void func_power_on_language_exit(void)
         func_free(listbox->mcb);                                            //释放移动控制块
     }
     func_cb.last = FUNC_POWER_ON_LANGUAGE;
+    uteModuleGuiCommonDisplayOffAllowGoBack(true);
 }
 
 //语言设置功能

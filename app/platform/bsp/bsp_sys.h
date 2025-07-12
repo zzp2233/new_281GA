@@ -178,6 +178,8 @@ typedef struct
     u8 sport_record_btn_idx;
     //弹窗序号
     u8 cover_index;
+    //关闭弹窗动画
+    bool cover_animat_dis;
     //SCO状态
     bool sco_state;
     //通话
@@ -212,8 +214,7 @@ typedef struct
 
     char sos_call_number[11];
     bool sos_open_flag;
-    bool power_on_state;
-    bool power_on_flag;
+    // bool power_on_state;
 
     bool ancs_missed_call;
 
