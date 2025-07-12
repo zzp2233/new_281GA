@@ -20,6 +20,7 @@ enum COMPO_LISTBOX_STYLE
     COMPO_LISTBOX_STYLE_CUM_SPORT_LIST,         //客户自己运动界面列表
     COMPO_LISTBOX_STYLE_MENU_CIRCLE_SELECT,     //园屏弧形选择模式
     COMPO_LISTBOX_STYLE_TITLE_TWO_TEXT_CIRCLE,
+    COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN,  //传音定制运动界面
 };
 
 enum COMPO_LISTBOX_ITEM_MODE
@@ -64,6 +65,7 @@ typedef struct compo_listbox_item_t_
         u8 menu_style;                          //菜单选择
         u16 vidx;                               //选择开关Switch绑定的系统位变量vidx
     };
+    u32 str_idx1;                               //文字
 } compo_listbox_item_t;
 
 //菜单自定义项定义，列表中内容需要动态更新的在這里创建
@@ -133,6 +135,7 @@ typedef struct compo_listbox_t_
     bool txt_roll_need_rst;         //文本滚动重置标志
     bool txt2_roll_need_rst;         //文本滚动重置标志
     widget_page_t *item_page[LISTBOX_ITEM_CNT];
+    widget_rect_t *shape_bgimg[LISTBOX_ITEM_CNT];
     widget_icon_t *item_bgimg[LISTBOX_ITEM_CNT];
     widget_icon_t *item_icon[LISTBOX_ITEM_CNT];
     widget_text_t *item_text[LISTBOX_ITEM_CNT];
@@ -184,6 +187,20 @@ void compo_listbox_set(compo_listbox_t *listbox, compo_listbox_item_t const *ite
  **/
 void compo_listbox_set_bgimg(compo_listbox_t *listbox, u32 res_addr);
 
+/**
+ * @brief 设置列表框背景(形状绘图)
+ * @param[in] listbox : 列表指针
+ * @param[in] x : 形状x坐标（中心点）
+ * @param[in] y : 形状y坐标（中心点）
+ * @param[in] width : 形状宽度
+ * @param[in] height : 形状高度
+ * @param[in] r : 形状导角（最大为宽/高的一半，即圆形）
+ * @param[in] alpha : 形状透明度
+ * @param[in] color : 形状颜色
+ **/
+void compo_listbox_set_bgimg_by_shape(compo_listbox_t *listbox,s16 x, s16 y, s16 width, s16 height,u16 r,u8 alpha,u16 color);
+//设置图标
+void comp_lisbox_set_icon_addr(compo_listbox_t *listbox,u8 index,u32 res_addr,s16 x,s16 y);
 /**
  * @brief 设置列表框中心焦点背景（高亮效果）
           注意需要在设置背景后调用

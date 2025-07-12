@@ -325,7 +325,9 @@ compo_form_t *func_set_sub_about_form_create(void)
 
     //蓝牙名称
     memset(davName,'\0',sizeof(davName));
+    davNameLength = sizeof(davName);
     uteModulePlatformGetDevCompleteName((uint8_t*)davName,&davNameLength);//获取蓝牙名称
+    printf("%s\n", davName);
     txt = compo_textbox_create(frm, strlen(i18n[STR_DEV_NEME]));
     compo_textbox_set(txt, i18n[STR_DEV_NEME]);
     compo_textbox_set_align_center(txt, false);
@@ -337,38 +339,53 @@ compo_form_t *func_set_sub_about_form_create(void)
     compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1);
     compo_textbox_set_forecolor(txt, make_color(0x80,0x80,0x80));
 
+    //设备型号
+    txt = compo_textbox_create(frm, 20);
+    if (uteModuleSystemtimeReadLanguage() != CHINESE_LANGUAGE_ID)
+        compo_textbox_set(txt, (char *)"Equipment model");
+    else
+        compo_textbox_set(txt, (char *)"设备型号");
+    compo_textbox_set_align_center(txt,false);
+    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1  - SHAPE_HEIGTH/2.2 + GUI_SCREEN_CENTER_Y/1.8);
+
+    txt = compo_textbox_create(frm,strlen(UTE_CUSTOM_DEVICE_MODEL));
+    compo_textbox_set(txt, UTE_CUSTOM_DEVICE_MODEL);
+    compo_textbox_set_align_center(txt,false);
+    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1 + GUI_SCREEN_CENTER_Y/1.8);
+    compo_textbox_set_forecolor(txt, make_color(0x80,0x80,0x80));
+
     //系统版本
     txt = compo_textbox_create(frm,strlen(i18n[STR_SYS_VERSION]));
     compo_textbox_set(txt, i18n[STR_SYS_VERSION]);
     compo_textbox_set_align_center(txt,false);
-    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1  - SHAPE_HEIGTH/2.2 + GUI_SCREEN_CENTER_Y/1.8);
+    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1  - SHAPE_HEIGTH/2.2 + GUI_SCREEN_CENTER_Y/1.8*2);
 
-    txt = compo_textbox_create(frm,strlen(UTE_SW_VERSION));
-    compo_textbox_set(txt, UTE_SW_VERSION);
+    txt = compo_textbox_create(frm,strlen(UTE_SW_CUSTOM_VERSION));
+    compo_textbox_set(txt, UTE_SW_CUSTOM_VERSION);
     compo_textbox_set_align_center(txt,false);
-    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1 + GUI_SCREEN_CENTER_Y/1.8);
+    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1 + GUI_SCREEN_CENTER_Y/1.8*2);
     compo_textbox_set_forecolor(txt, make_color(0x80,0x80,0x80));
 
     //蓝牙地址
     txt = compo_textbox_create(frm,strlen(i18n[STR_BLE_MAC]));
     compo_textbox_set(txt, i18n[STR_BLE_MAC]);
     compo_textbox_set_align_center(txt,false);
-    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1 - SHAPE_HEIGTH/2.2 + GUI_SCREEN_CENTER_Y/1.8*2);
+    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1 - SHAPE_HEIGTH/2.2 + GUI_SCREEN_CENTER_Y/1.8*3);
 
     txt = compo_textbox_create(frm,strlen(Ble_Address_str_buf));
     compo_textbox_set(txt, (char*)Ble_Address_str_buf);
     compo_textbox_set_align_center(txt,false);
-    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1 + GUI_SCREEN_CENTER_Y/1.8*2);
+    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X/8,GUI_SCREEN_CENTER_Y*1.1 + GUI_SCREEN_CENTER_Y/1.8*3);
     compo_textbox_set_forecolor(txt, make_color(0x80,0x80,0x80));
 
     ///创建页码点
     compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_POINT_BIN);
-    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 425 + GUI_SCREEN_CENTER_Y/1.8);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 425 + GUI_SCREEN_CENTER_Y/1.8*2);
     compo_picturebox_cut(picbox, 1, 2);
     compo_picturebox_set_visible(picbox, (func_cb.last == FUNC_POWER_ON_SCAN) ? true : false);
 
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_QR_CODE_BIN);
-    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 554+170);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 554 + 170 + GUI_SCREEN_CENTER_Y/1.8);
     compo_picturebox_set_size(picbox, 310, 310);
     compo_picturebox_set_visible(picbox, (func_cb.last == FUNC_POWER_ON_SCAN) ? false : true);
 
@@ -702,7 +719,7 @@ static void func_set_sub_about_enter(void)
     page_move_info_t info =
     {
         .title_used = true,
-        .page_size =  (func_cb.last == FUNC_POWER_ON_SCAN) ? 578 : 902,
+        .page_size =  (func_cb.last == FUNC_POWER_ON_SCAN) ? 638 : 962,
         .page_count = 1,
         .quick_jump_perc =10,
     };

@@ -73,6 +73,9 @@ enum
 #if UTE_MODULE_SCREENS_LIGHT_SUPPORT
     FUNC_LIGHT,                         //亮度调节
 #endif // UTE_MODULE_SCREENS_LIGHT_SUPPORT
+#if  UTE_MODULE_SCREENS_VOLUME_SUPPORT
+    FUNC_SET_SUB_VOLUME,
+#endif //UTE_MODULE_SCREENS_VOLUME_SUPPORT
 #if UTE_MODULE_SCREENS_TIMER_SUPPORT
     FUNC_TIMER,                         //定时器
 #endif // UTE_MODULE_SCREENS_TIMER_SUPPORT
@@ -99,6 +102,7 @@ enum
 #endif
 #if UTE_MODULE_SCREENS_MESSAGE_SUPPORT
     FUNC_MESSAGE,                       //消息
+    FUNC_MESSAGE_DETAIL,
 #endif // UTE_MODULE_SCREENS_MESSAGE_SUPPORT
 #if UTE_MODULE_SCREENS_SCAN_SUPPORT
     FUNC_SCAN,                          //扫一扫
@@ -167,6 +171,7 @@ enum
     FUNC_PASSWORD_SUB_SELECT,           //确认密码锁
     FUNC_SET_SUB_ABOUT,                 //设置--关于
     FUNC_SUB_SOS,                       //SOS
+    FUNC_SOS_BOOK,                      //SOS联系人
 #if UTE_MODULE_SCREENS_RESTART_SUPPORT
     FUNC_SET_SUB_RESTART,               //设置--重启
     FUNC_RESTART = FUNC_SET_SUB_RESTART,//重启

@@ -829,12 +829,12 @@ compo_form_t *func_camera_form_create(void)
     else if (!open_camera_sta) //相机未打开
     {
         // icon
-        compo_picturebox_t *icon = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_PHONE_BIN);
+        compo_picturebox_t *icon = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_PHONE_BIN);
         compo_picturebox_set_pos(icon, GUI_SCREEN_CENTER_X, 109+142/2);
 
         // 创建提示文本
         compo_textbox_t *txt = compo_textbox_create(frm, strlen(i18n[STR_PLEASE_APP_DATA]));
-        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 291+24, GUI_SCREEN_WIDTH / 1.2, widget_text_get_max_height());
+        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 350, GUI_SCREEN_WIDTH / 1.2, widget_text_get_max_height()*2);
         compo_textbox_set_align_center(txt, true);
         compo_textbox_set(txt, i18n[STR_PLEASE_APP_DATA]);
     }
@@ -851,8 +851,14 @@ compo_form_t *func_camera_form_create(void)
         //图片
         compo_picturebox_t *pic = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_PHOTO_BIN);
         compo_picturebox_cut(pic, 0, 7);
-        compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 140+192/2);
+        compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 117+132/2);
         compo_setid(pic, START_PIC_ID);
+
+        //创建提示文本
+        compo_textbox_t *txt_start = compo_textbox_create(frm, strlen(i18n[STR_CLICK_START_PIC]));
+        compo_textbox_set_location(txt_start, GUI_SCREEN_CENTER_X, 350, 180, 88);
+        compo_textbox_set_align_center(txt_start, true);
+        compo_textbox_set(txt_start, i18n[STR_CLICK_START_PIC]);
     }
 
     return frm;

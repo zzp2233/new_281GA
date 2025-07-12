@@ -296,6 +296,8 @@
 #define UTE_MODULE_SCREENS_TETRIS_SUPPORT             (1) //俄罗斯方块
 #endif
 
+#define UTE_MODULE_SCREENS_VOLUME_SUPPORT              1//媒体音频音量设置界面
+
 #define UTE_MODULE_SCREENS_WORLD_CLOCK_SUPPORT         1   //世界时钟
 /*! 世界时钟时区设置模块,wang.luo 2025-07-07 */
 #define UTE_MODULE_TIME_ZONE_SETTING_SUPPORT  UTE_MODULE_SCREENS_WORLD_CLOCK_SUPPORT

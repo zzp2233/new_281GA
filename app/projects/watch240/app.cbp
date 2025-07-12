@@ -1338,6 +1338,9 @@
 		<Unit filename="functions/func_message.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_message_detail.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_modem_call.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1441,6 +1444,9 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_setting_sub_time.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="functions/func_setting_sub_volume.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_setting_sub_wrist.c">

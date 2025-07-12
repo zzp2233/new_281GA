@@ -24,6 +24,28 @@ compo_shape_t *compo_shape_create(compo_form_t *frm, u8 shape_type)
 }
 
 /**
+ * @brief 设置形状的参数
+          注意：该设置默认的坐标是以中心点作为参考点
+ * @param[in] shape : 矩形指针
+ * @param[in] x : x轴坐标
+ * @param[in] y : y轴坐标
+ * @param[in] width : 矩形宽度
+ * @param[in] height : 矩形高度
+ * @param[in] r : 导角（最大为宽/高的一半，即圆形）
+ * @param[in] alpha : 矩形透明度
+ * @param[in] color : 矩形颜色
+ **/
+void ute_compo_shape_set(compo_shape_t *shape, s16 x, s16 y, s16 width, s16 height, s16 r,u8 alpha, u16 color)
+{
+    widget_set_location(shape->rect, x, y, width, height);
+    if (shape->shape_type == COMPO_SHAPE_TYPE_RECTANGLE)
+    {
+        widget_rect_set_radius(shape->rect, r);
+    }
+    widget_set_alpha(shape->rect, alpha);
+    widget_rect_set_color(shape->rect, color);
+}
+/**
  * @brief 设置形状的坐标及大小
           注意：该设置默认的坐标是以中心点作为参考点
  * @param[in] shape : 矩形指针

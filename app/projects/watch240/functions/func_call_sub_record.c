@@ -1015,13 +1015,15 @@ static u32 call_record_set_text1_callback(u32 index)
     return COLOR_WHITE;
 }
 
+#define CALL_TYPE_ICON_AREA                 (gui_image_get_size(UI_BUF_I341001_11_CALL_ICON_MIN_00_BIN))                  //通话记录类型图标显示区域, 如果图片输入0表示图标所占区域为0
+
 //单个图标设置回调函数
 static u32 call_record_set_icon_callback(u32 index)
 {
     switch (record_tbl[index].callType)
     {
         case CALL_MISSED:                   //未接电话时要显示的图标
-            return  UI_BUF_I341001_11_CALL_ICON_MIN_02_BIN;//UI_BUF_I330001_THEME_1_CALL_BIN;
+            return  UI_BUF_I341001_11_CALL_ICON_MIN_02_BIN;
 
         case CALL_RECEIVED:                 //接听电话时要显示的图标
             return  UI_BUF_I341001_11_CALL_ICON_MIN_00_BIN;
@@ -1216,8 +1218,10 @@ compo_form_t *func_call_sub_record_form_create(void)
     {
         compo_listbox_set(listbox, tbl_record_list, (record_cnt < 2) ? 2 : record_cnt);
     }
-    compo_listbox_set_alike_icon(listbox, UI_BUF_I341001_11_CALL_CONTACTS_BIN);
+    //compo_listbox_set_alike_icon(listbox, UI_BUF_I341001_11_CALL_CONTACTS_BIN);
+    compo_listbox_set_icon_area(listbox, CALL_TYPE_ICON_AREA);
     compo_listbox_set_text_modify_by_idx_callback2(listbox, call_record_update_callback);
+    compo_listbox_set_icon_callback(listbox, call_record_set_icon_callback);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
     compo_listbox_set_focus_byidx(listbox, 1);
     compo_listbox_update_with_text_scroll_rst(listbox);
@@ -3274,7 +3278,7 @@ static void func_set_sub_record_list_process(void)
                 compo_listbox_set_visible(f_call->listbox, true);
                 compo_listbox_set(f_call->listbox, tbl_record_list, (record_cnt < 2) ? 2 : record_cnt);
 //                compo_listbox_set_icon_area(f_call->listbox, CALL_TYPE_ICON_AREA);
-                compo_listbox_move_init_modify(f_call->listbox, 127-30, compo_listbox_gety_byidx(f_call->listbox, (record_cnt - 2 > 0) ? record_cnt - 2 : 1));
+                compo_listbox_move_init_modify(f_call->listbox, 160, compo_listbox_gety_byidx(f_call->listbox, (record_cnt - 2 > 0) ? record_cnt - 2 : 1));
                 compo_listbox_update_with_text_scroll_rst(f_call->listbox);
 //                compo_listbox_set_bgimg(f_call->listbox, UI_BUF_I330001_FIRSTORDER_CARD_BIN);
                 compo_listbox_set_focus_byidx(f_call->listbox, 1);
@@ -3378,7 +3382,7 @@ static void func_call_sub_record_enter(void)
     compo_listbox_move_init_modify(f_call->listbox, 127-50, compo_listbox_gety_byidx(f_call->listbox, (record_cnt - 2 > 0) ? record_cnt - 2 : 1)+40);
 
 #else
-    compo_listbox_move_init_modify(f_call->listbox, 127-30, compo_listbox_gety_byidx(f_call->listbox, (record_cnt - 2 > 0) ? record_cnt - 2 : 1)+40+((record_cnt > 2)?20:0));
+    compo_listbox_move_init_modify(f_call->listbox, 160, compo_listbox_gety_byidx(f_call->listbox, (record_cnt - 2 > 0) ? record_cnt - 2 : 1)+40+((record_cnt > 2)?20:0));
 #endif // GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT
     func_cb.enter_tick = tick_get();
 
