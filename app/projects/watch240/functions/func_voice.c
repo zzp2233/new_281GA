@@ -11,6 +11,15 @@
 #define TRACE(...)
 #endif
 
+typedef struct f_voice_t_
+{
+    bool siri_en;
+    u8 siri_status;
+    u32 voice_over_tick;
+    u32 voice_count_tick;
+    u8 siri_Countdown;
+} f_voice_t;
+
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
 //组件ID
 enum
@@ -21,13 +30,6 @@ enum
     //TEXT
     COMPO_ID_TXT_VOICE,
 };
-
-typedef struct f_voice_t_
-{
-    bool siri_en;
-    u8 siri_status;
-    u32 voice_over_tick;
-} f_voice_t;
 
 enum
 {
@@ -159,13 +161,6 @@ enum
     COMPO_ID_TXT_VOICE,
 };
 
-typedef struct f_voice_t_
-{
-    bool siri_en;
-    u8 siri_status;
-    u32 voice_over_tick;
-} f_voice_t;
-
 enum
 {
     FUNC_SIRI_STATUS_NONE = 0,
@@ -296,13 +291,6 @@ enum
     COMPO_ID_TXT_VOICE,
 };
 
-typedef struct f_voice_t_
-{
-    bool siri_en;
-    u8 siri_status;
-    u32 voice_over_tick;
-} f_voice_t;
-
 enum
 {
     FUNC_SIRI_STATUS_NONE = 0,
@@ -427,13 +415,6 @@ enum
     //TEXT
     COMPO_ID_TXT_VOICE,
 };
-
-typedef struct f_voice_t_
-{
-    bool siri_en;
-    u8 siri_status;
-    u32 voice_over_tick;
-} f_voice_t;
 
 enum
 {
@@ -561,13 +542,6 @@ enum
     COMPO_ID_TXT_VOICE,
 };
 
-typedef struct f_voice_t_
-{
-    bool siri_en;
-    u8 siri_status;
-    u32 voice_over_tick;
-} f_voice_t;
-
 enum
 {
     FUNC_SIRI_STATUS_NONE = 0,
@@ -613,7 +587,7 @@ static const ui_handle_t ui_handle =
     .text = {
         .id = COMPO_ID_TXT_VOICE,
         .x  = 24+320/2,
-        .y  = 380,
+        .y  = 350,
         .w  = 320,
         .h  = 40,
         .res= UI_BUF_0FONT_FONT_BIN,
@@ -652,8 +626,28 @@ compo_form_t *func_voice_form_create(void)
 //动画播放(开启语音助手)
 static void func_voice_animation_playing(bool en)
 {
+    u8 buf[3]= {0};
+    compo_textbox_t* txt = compo_getobj_byid(ui_handle.text.id);
     compo_animation_t *animation = compo_getobj_byid(ui_handle.animation.id);
-    compo_animation_set_interval(animation, en*ui_handle.animation.interval);
+    if (en)
+    {
+        f_voice_t *f_voice = (f_voice_t*)func_cb.f_cb;
+        if (tick_check_expire(f_voice->voice_count_tick, 1000))
+        {
+            f_voice->voice_count_tick = tick_get();
+            if (f_voice->siri_Countdown)
+            {
+                snprintf(buf, sizeof(buf), "%d", f_voice->siri_Countdown);
+                compo_textbox_set(txt, (char *)buf);
+                f_voice->siri_Countdown--;
+            }
+        }
+        compo_animation_set_interval(animation, ui_handle.animation.interval);
+    }
+    else
+    {
+        compo_animation_set_interval(animation, 0);
+    }
 }
 
 static void func_voice_frist_check(void)
@@ -674,6 +668,7 @@ static void func_voice_start_siri(void)
     {
         bt_hfp_siri_switch();
         f_voice->siri_en = true;
+        f_voice->siri_Countdown = 6;
         f_voice->voice_over_tick = tick_get();
     }
     else
@@ -694,13 +689,6 @@ enum
     //TEXT
     COMPO_ID_TXT_VOICE,
 };
-
-typedef struct f_voice_t_
-{
-    bool siri_en;
-    u8 siri_status;
-    u32 voice_over_tick;
-} f_voice_t;
 
 enum
 {
@@ -828,13 +816,6 @@ enum
     COMPO_ID_TXT_VOICE,
 };
 
-typedef struct f_voice_t_
-{
-    bool siri_en;
-    u8 siri_status;
-    u32 voice_over_tick;
-} f_voice_t;
-
 enum
 {
     FUNC_SIRI_STATUS_NONE = 0,
@@ -961,13 +942,6 @@ enum
     //TEXT
     COMPO_ID_TXT_VOICE,
 };
-
-typedef struct f_voice_t_
-{
-    bool siri_en;
-    u8 siri_status;
-    u32 voice_over_tick;
-} f_voice_t;
 
 enum
 {
@@ -1128,12 +1102,7 @@ typedef struct ui_handle_t_
 static const ui_handle_t ui_handle =
 {
 };
-typedef struct f_voice_t_
-{
-    bool siri_en;
-    u8 siri_status;
-    u32 voice_over_tick;
-} f_voice_t;
+
 //创建语音助手窗体
 compo_form_t *func_voice_form_create(void)
 {
@@ -1162,6 +1131,7 @@ static void func_voice_process(void)
      || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT)
     f_voice_t *f_voice = (f_voice_t*)func_cb.f_cb;
     static u8 siri_cnt = 0;
+    u8 buf[3] = {0};
     static bool bt_connect_status = false;
     compo_textbox_t* txt = compo_getobj_byid(ui_handle.text.id);
 
@@ -1176,17 +1146,17 @@ static void func_voice_process(void)
             if (f_voice->siri_en)
             {
                 siri_cnt++;
-                if (siri_cnt > 50)
+                if (siri_cnt > 50 && f_voice->siri_Countdown == 0)
                 {
                     f_voice->siri_en = false;
                 }
             }
         }
-        else      //部分安卓设备无法获取得到siri的状态,先这样处理(5s后界面显示自动关闭)
+        else      //部分安卓设备无法获取得到siri的状态,先这样处理(6s后界面显示自动关闭)
         {
             if (f_voice->siri_en)
             {
-                if (tick_check_expire(f_voice->voice_over_tick, 5000))
+                if (tick_check_expire(f_voice->voice_over_tick, 6000))
                 {
                     f_voice->siri_en = false;
                 }
@@ -1196,6 +1166,7 @@ static void func_voice_process(void)
     else
     {
         f_voice->siri_en = true;
+        f_voice->siri_Countdown = 6;
         siri_cnt = 0;
     }
 
@@ -1226,7 +1197,7 @@ static void func_voice_process(void)
         if (f_voice->siri_status != FUNC_SIRI_STATUS_SPEAKER)
         {
             f_voice->siri_status = FUNC_SIRI_STATUS_SPEAKER;
-            compo_textbox_set(txt, i18n[ui_handle.text.str_id2]);
+            //compo_textbox_set(txt, i18n[ui_handle.text.str_id2]);
         }
     }
     else
@@ -1286,12 +1257,10 @@ static void func_voice_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_voice_t));
     func_cb.frm_main = func_voice_form_create();
-#if  GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
     f_voice_t *f_voice = (f_voice_t*)func_cb.f_cb;
     f_voice->siri_en = false;
+    f_voice->siri_Countdown = 6;
     func_voice_frist_check();
-#endif // GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
-
 }
 
 //退出语音助手功能
