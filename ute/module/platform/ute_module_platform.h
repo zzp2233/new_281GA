@@ -445,10 +445,11 @@ void uteModulePlatformGetBleMacAddress(uint8_t *mac);
 * @date         2022-09-30
 */
 bool uteModulePlatformSetBleMacAddress(uint8_t *mac);
-
 uint8_t uteModulePlatformGetAdvData(uint8_t *advData, uint8_t advDataLen);
-
 uint8_t uteModulePlatformGetScanRspData(uint8_t *scanRsp, uint8_t scanRspLen);
+void uteModulePlatformBleAdvStart(void);
+void uteModulePlatformBleAdvStop(void);
+void uteModulePlatformBleDisconnect(uint8_t conId);
 
 void uteModulePlatformAdvDataInit(void);
 bool uteModulePlatformIsAllowBleSend(void);

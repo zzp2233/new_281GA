@@ -19,6 +19,7 @@
 #include "ute_module_watchonline.h"
 #include "ute_drv_battery_common.h"
 #include "ute_module_emotionPressure.h"
+#include "ute_module_appbinding.h"
 
 /*! gui的数据结构 zn.zeng, 2021-09-03  */
 ute_module_gui_common_t uteModuleGuiCommonData AT(.com_text.ute_gui_comdata);
@@ -434,6 +435,14 @@ void uteModuleGuiCommonDisplayDepthClearTop(bool isAllClear)
             func_cb.sta = FUNC_CHARGE;
             task_stack_push(FUNC_CHARGE);
         }
+#if UTE_USER_ID_FOR_BINDING_SUPPORT
+        else if (uteModuleAppBindingGetHasBindingBefore() != HAS_BEEN_CONNECTED)
+        {
+            UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,return FUNC_POWER_ON_SCAN, HasBindingBefore=0x%x", __func__, uteModuleAppBindingGetHasBindingBefore());
+            task_stack_push(FUNC_POWER_ON_SCAN);
+            func_cb.sta = FUNC_POWER_ON_SCAN;
+        }
+#endif
         else
         {
             task_stack_push(FUNC_CLOCK);
@@ -898,6 +907,52 @@ bool uteModuleGuiCommonIsSwitchToMenu(void)
 void uteModuleGuiCommonSetSwitchToMenu(bool isSwitchToMenu)
 {
     uteModuleGuiCommonData.isSwitchToMenu = isSwitchToMenu;
+}
+
+/**
+ * @brief        开始显示弹窗
+ * @details      可填参数查看msgbox.h
+ * @param[in]    msg 弹窗消息文本
+ * @param[in]    title 弹窗标题文本
+ * @param[in]    time 弹窗时间文本
+ * @param[in]    type 弹窗类型
+ * @param[in]    index 弹窗索引
+ * @param[in]    animat 是否需要动画 true:需要动画 false:不需要动画
+ * @return       result 弹窗结果
+ * @author       Wang.Luo
+ * @date         2025-07-11
+ */
+int uteModuleGuiCommonStartMsgbox(char *msg, char *title, char *time, int mode, char type, uint8_t index, bool animat)
+{
+
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s", __func__);
+
+    if (sys_cb.gui_sleep_sta)
+    {
+        sys_cb.gui_need_wakeup = true;
+    }
+    reset_sleep_delay_all();
+
+    if (func_cb.msg_cb)
+    {
+        msg_cb_t *msg_cb = func_cb.msg_cb;
+        if (msg_cb->frm)
+        {
+            compo_form_destroy(msg_cb->frm);
+            func_free(msg_cb);
+            func_cb.msg_cb = NULL;
+            msg_cb->frm = NULL;
+        }
+    }
+
+    if (index)
+    {
+        sys_cb.cover_index = index;
+    }
+
+    sys_cb.cover_animat_dis = !animat;
+
+    return msgbox(msg, title, time, mode, type);
 }
 
 /**

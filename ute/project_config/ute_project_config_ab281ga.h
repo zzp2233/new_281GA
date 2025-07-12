@@ -14,6 +14,8 @@
 /*! 指定资源路径,如果不定义则使用对应项目号的路径,wang.luo 2025-01-07 */
 #define UTE_UI_CONFIG_PATCH "AB281GA"
 
+#define UTE_MODULE_BLE_NAME_FORMET1_SUPPORT 1
+
 // 客制化关于界面
 #define UTE_SW_CUSTOM_VERSION "V0.0.1" // 客制化版本号
 #define UTE_CUSTOM_VERSION_LENTH 6     // 客制化版本号的长度
@@ -64,8 +66,6 @@
 #define DEFAULT_SCREEN_BACKLIGHT_PERCENT    (BACK_LIGHT_PERCENT_INCREASE_OR_INCREASE*3)
 /*! 中科平台广播UUID,wang.luo 2025-02-13 */
 #define UTE_SERVICE_APP_GLORY_ME_SUPPORT 0
-//二维码链接内容
-#define UTE_BINDING_QRENCODE_LINK "https://app.help-document.com/gloryfit/download/index.html"
 
 //Gsensor
 #define UTE_DRV_GSENSOR_SC7A20H_SUPPORT 1
@@ -306,12 +306,22 @@
 #define UTE_MODULE_WORLD_CLOCK_TOTAL_CNT 6
 
 //未完善
-#define UTE_MODULE_SCREENS_APP_BINDING_SUPPORT        0 /*绑定界面*/
-#define UTE_MODULE_SCREENS_POWER_ON_LANGUAGE_SELECT_SUPPORT 0 /*开机选择语言界面*/
+#define UTE_MODULE_SCREENS_APP_BINDING_SUPPORT        1 /*绑定界面*/
+#define UTE_MODULE_SCREENS_POWER_ON_LANGUAGE_SELECT_SUPPORT 1 /*开机选择语言界面*/
 /*! 绑定功能宏 pcm, 2025-05-09  */
-#define UTE_USER_ID_FOR_BINDING_SUPPORT 0
+#define UTE_USER_ID_FOR_BINDING_SUPPORT 1
 #define HAS_BEEN_CONNECTED 0x66
 #define UTE_VERIFY_OUR_APP_APK_DEFUALT_TIMEOUT 60
+
+#define UTE_QRCODE_BINDING_NO_CONFIRM_SUPPORT 1//扫码绑定不需要确认,此时二维码需要添加8位的随机码
+
+/*! 传音绑定流程,wuhuowang 2022-11-18*/
+#define APP_MODULE_ORAIMO_BINDING_SUPPORT   1
+#define APP_RANDCODE_USERID_SUPPORT 1 //绑定同时下发user ID和随机码
+
+#define UTE_MODULE_SCREENS_APP_BINDING_NOTIFY_SUPPORT 0
+
+#define UTE_BINDING_QRENCODE_LINK "https://static-ie.oraimo.com/oh.htm"
 
 /*! 默认语言 zn.zeng, 2021-08-23  */
 #ifndef DEFAULT_LANGUAGE

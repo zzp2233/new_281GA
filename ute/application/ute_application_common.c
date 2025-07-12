@@ -380,7 +380,30 @@ void uteApplicationCommonStartupSecond(void)
 #if UTE_HARDFAULT_SILENT_RESTART_SUPPORT
             if (uteApplicationCommonIsHardfaultReboot())
             {
-                uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_WATCHMAIN_ID, 0, __func__);
+#if UTE_MODULE_POWERON_LANGUAGE_SELECT_SUPPORT
+                ute_module_systemtime_time_t time;
+                uteModuleSystemtimeGetTime(&time);
+#endif
+                if (0)
+                {
+                    // pass
+                }
+#if UTE_MODULE_POWERON_LANGUAGE_SELECT_SUPPORT
+                else if ((uteModuleAppBindingGetHasBindingBefore() != HAS_BEEN_CONNECTED) && time.isWatchSetLangage == false)
+                {
+                    uteTaskGuiStartScreen(FUNC_POWER_ON_LANGUAGE, 0, __func__);
+                }
+#endif
+#if (UTE_MODULE_SCREENS_APP_BINDING_SUPPORT) // 如果没有开机界面，在这里跳转至绑定界面 dengli.lu 2022-02-28
+                else if (uteModuleAppBindingGetHasBindingBefore() != HAS_BEEN_CONNECTED)
+                {
+                    uteTaskGuiStartScreen(FUNC_POWER_ON_SCAN, 0, __func__);
+                }
+#endif
+                else
+                {
+                    uteTaskGuiStartScreen(FUNC_CLOCK, 0, __func__);
+                }
             }
             else
             {

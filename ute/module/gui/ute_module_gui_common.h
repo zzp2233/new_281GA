@@ -101,6 +101,7 @@ void uteTaskGuiStartScreen(uint8_t screenId, uint16_t switchMode, const char *fo
 void uteTaskGuiStackRemoveScreenId(uint8_t screenId);
 bool uteModuleGuiCommonIsSwitchToMenu(void);
 void uteModuleGuiCommonSetSwitchToMenu(bool isSwitchToMenu);
+int uteModuleGuiCommonStartMsgbox(char *msg, char *title, char *time, int mode, char type, uint8_t index, bool animat);
 #if UTE_MODULE_ENCODER_SWITCH_WATCHMAIN_LOCK_SUPPORT
 void uteModuleGuiCommonSwitchEncoderKeysSwitchoverWatchMainLock(void);
 bool uteModuleGuiCommonGetEncoderKeysSwitchoverWatchMainLock(void);

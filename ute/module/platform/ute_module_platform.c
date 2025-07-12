@@ -1453,6 +1453,40 @@ void uteModulePlatformGetDevCompleteName(uint8_t *name,uint8_t *size)
     memcpy(&name[0],devName,*size);
 }
 
+/**
+*@brief   开始BLE广播
+*@details
+*@return  void
+*@author        zn.zeng
+*@date        Jul 05, 2021
+*/
+void uteModulePlatformBleAdvStart(void)
+{
+    ble_adv_en();
+}
+/**
+*@brief   停止BLE广播
+*@details
+*@return  void
+*@author        zn.zeng
+*@date        2021-11-06
+*/
+void uteModulePlatformBleAdvStop(void)
+{
+    ble_adv_dis();
+}
+/**
+*@brief    断开连接
+*@details
+*@return  void
+*@author        zn.zeng
+*@date        2021-11-06
+*/
+void uteModulePlatformBleDisconnect(uint8_t conId)
+{
+    ble_disconnect();
+}
+
 uint8_t uteModulePlatformGetAdvData(uint8_t *advData, uint8_t advDataLen)
 {
     if(advData && advDataLen)
@@ -1479,9 +1513,9 @@ void uteModulePlatformAdvDataInit(void)
 {
     memset(&uteModulePlatformAdvData, 0, sizeof(uteModulePlatformAdvData));
 
-    uteModulePlatformAdvDataModifySub(false, 0x01, (const uint8_t *)"\x06", 1, ADV_APPEND);
-    uteModulePlatformAdvDataModifySub(false, 0x03, (const uint8_t *)UTE_ADVERTISE_DATA, strlen(UTE_ADVERTISE_DATA), ADV_APPEND);
-    uteModulePlatformAdvDataModifySub(false, 0x03, (const uint8_t *)UTE_APP_DISPLAY_BT_NAME_ADVERTISE_DATA, strlen(UTE_APP_DISPLAY_BT_NAME_ADVERTISE_DATA), ADV_APPEND);
+    uteModulePlatformAdvDataModifySub(true, 0x01, (const uint8_t *)"\x06", 1, ADV_APPEND);
+    uteModulePlatformAdvDataModifySub(true, 0x03, (const uint8_t *)UTE_ADVERTISE_DATA, strlen(UTE_ADVERTISE_DATA), ADV_APPEND);
+    uteModulePlatformAdvDataModifySub(true, 0x03, (const uint8_t *)UTE_APP_DISPLAY_BT_NAME_ADVERTISE_DATA, strlen(UTE_APP_DISPLAY_BT_NAME_ADVERTISE_DATA), ADV_APPEND);
 
     /*! scan rsp data  zn.zeng  modify Jul 05, 2021 */
     uint8_t mac[6];

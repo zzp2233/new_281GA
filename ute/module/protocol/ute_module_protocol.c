@@ -2575,9 +2575,82 @@ void uteModuleProtocolAppBindingCtrl(uint8_t *receive, uint8_t length)
     }
     else if (receive[1] == 0x02)
     {
+#if APP_RANDCODE_USERID_SUPPORT
+        uint32_t randCode = 0;
+        newBindingUserId = (receive[2] << 24) | (receive[3] << 16) | (receive[4] << 8) | receive[5];
+        if (length >= 10)
+            randCode = (receive[6] << 24) | (receive[7] << 16) | (receive[8] << 8) | receive[9];
+        uteModuleAppBindingSetNewUserId(newBindingUserId);
+        uteModulePlatformFlashNorRead((uint8_t *)&snData, UTE_USER_PARAM_ADDRESS, size);
+        UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,newBindingUserId=%d,userId=0x%08x randCode=%d QR=%d", __func__, newBindingUserId, snData.userId, randCode, uteModuleAppBindingGetQRcodeRandom());
+#if UTE_QRCODE_BINDING_NO_CONFIRM_SUPPORT // 扫码绑定不需要确认
+        if ((newBindingUserId == snData.userId) || (randCode == uteModuleAppBindingGetQRcodeRandom() && randCode > 0 && uteModuleAppBindingGetQRcodeRandom() > 0))
+#else
+        if (newBindingUserId == snData.userId)
+#endif
+        {
+#if UTE_QRCODE_BINDING_NO_CONFIRM_SUPPORT
+            if (randCode == uteModuleAppBindingGetQRcodeRandom() && randCode > 0 && uteModuleAppBindingGetQRcodeRandom() > 0)
+            {
+                uteModulePlatformFlashNorRead((uint8_t *)&snData, UTE_USER_PARAM_ADDRESS, size);
+                uteModulePlatformFlashNorErase(UTE_USER_PARAM_ADDRESS);
+                snData.userId = newBindingUserId;
+                uteModulePlatformFlashNorWrite((uint8_t *)&snData, UTE_USER_PARAM_ADDRESS, size);
+            }
+#endif
+            uteModuleAppBindingSetOurAppConnection(true);
+            response[0] = receive[0];
+            response[1] = 0x04;
+            response[2] = 0x01;
+            uteModuleProfileBleSendToPhone(&response[0], 3);
+        }
+        else
+        {
+            response[0] = receive[0];
+            response[1] = 0x04;
+            if (snData.userId != 0xffffffff)
+            {
+                response[2] = 0x03;
+            }
+            else
+            {
+                response[2] = 0x04;
+            }
+            uteModuleProfileBleSendToPhone(&response[0], 3);
+#if APP_MODULE_ORAIMO_BINDING_SUPPORT // 一台手机绑定以后，回复出厂设置才可以绑定其他手机（传音逻辑）receive[10]：00表示绑定，01代表回连
+            if ((snData.userId == 0xffffffff) && (receive[10] == 0x00))
+#endif
+            {
+                uteModuleAppBindingSetBindingStart(true);
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 1);
+#if UTE_MODULE_SCREENS_APP_BINDING_SUPPORT
+                // uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_WHETHER_BINDING_ID);
+                uint8_t ret = uteModuleGuiCommonStartMsgbox("是否绑定？", NULL, NULL, MSGBOX_MODE_BTN_OKCANCEL, MSGBOX_MSG_TYPE_NONE, 0, false);
+                if (ret == MSGBOX_RES_OK)
+                {
+                    uteModuleAppBindingStrat();
+                }
+                else
+                {
+                    uteModuleAppBindingSetBindingStart(false);
+                    uteModuleAppBindingSetOurAppConnection(false);
+                    response[1] = 0x04;
+                    response[2] = 0x05;
+                    uteModuleProfileBleSendToPhone(&response[0],3);
+                    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+                    ute_ble_connect_state_t connectStatus;
+                    uteApplicationCommonGetBleConnectionState(&connectStatus);
+                    delay_5ms(100);
+                    uteModulePlatformBleDisconnect(connectStatus.connId);
+                    uteModuleGuiCommonStartMsgbox("绑定失败", NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_NONE, 0, false);
+                }
+#endif
+            }
+        }
+#else
         newBindingUserId = receive[2] << 24 | receive[3] << 16 | receive[4] << 8 | receive[5];
         uteModuleAppBindingSetNewUserId(newBindingUserId);
-        uteModulePlatformFlashNorRead((uint8_t *)&snData, UTE_BLE_SN1_ADDRESS, size);
+        uteModulePlatformFlashNorRead((uint8_t *)&snData, UTE_USER_PARAM_ADDRESS, size);
         UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,newBindingUserId=%d,userId=0x%08x", __func__, newBindingUserId, snData.userId);
 #if UTE_QRCODE_BINDING_NO_CONFIRM_SUPPORT // 扫码绑定不需要确认
         if ((newBindingUserId == snData.userId) || (newBindingUserId == uteModuleAppBindingGetQRcodeRandom()))
@@ -2588,10 +2661,10 @@ void uteModuleProtocolAppBindingCtrl(uint8_t *receive, uint8_t length)
 #if UTE_QRCODE_BINDING_NO_CONFIRM_SUPPORT
             if (newBindingUserId == uteModuleAppBindingGetQRcodeRandom())
             {
-                uteModulePlatformFlashNorRead((uint8_t *)&snData, UTE_BLE_SN1_ADDRESS, size);
-                uteModulePlatformFlashNorErase(UTE_BLE_SN1_ADDRESS);
+                uteModulePlatformFlashNorRead((uint8_t *)&snData, UTE_USER_PARAM_ADDRESS, size);
+                uteModulePlatformFlashNorErase(UTE_USER_PARAM_ADDRESS);
                 snData.userId = newBindingUserId;
-                uteModulePlatformFlashNorWrite((uint8_t *)&snData, UTE_BLE_SN1_ADDRESS, size);
+                uteModulePlatformFlashNorWrite((uint8_t *)&snData, UTE_USER_PARAM_ADDRESS, size);
             }
 #endif
             uteModuleAppBindingSetOurAppConnection(true);
@@ -2619,10 +2692,11 @@ void uteModuleProtocolAppBindingCtrl(uint8_t *receive, uint8_t length)
             uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_WHETHER_BINDING_ID);
 #endif
         }
+#endif
     }
     else if (receive[1] == 0x03)
     {
-        uteModulePlatformFlashNorRead((uint8_t *)&snData, UTE_BLE_SN1_ADDRESS, size);
+        uteModulePlatformFlashNorRead((uint8_t *)&snData, UTE_USER_PARAM_ADDRESS, size);
         response[0] = receive[0];
         response[1] = 0x03;
         response[2] = snData.userId >> 24 & 0xff;
@@ -3273,6 +3347,9 @@ void uteModuleProtocolReadFunctionSupport(uint8_t *data,uint8_t size)
     data[17]|= 0x10;
 #endif
     data[17]|=0x40; //来电拒接
+#if APP_RANDCODE_USERID_SUPPORT
+    data[17] |= 0x80;
+#endif
 #if (!UTE_MODULE_CYWEE_MOTION_SUPPORT) //使用赛维算法就屏蔽计步和跑步区分
     data[18]|= 0x01;
 #endif
