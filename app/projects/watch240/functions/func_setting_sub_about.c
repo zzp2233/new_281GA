@@ -15,6 +15,8 @@
 typedef struct f_about_t_
 {
     page_tp_move_t *ptm;
+    u32 tick;
+    u8 click_cnt;
 } f_about_t;
 
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
@@ -628,7 +630,7 @@ static void func_set_sub_about_message(size_msg_t msg)
 {
     f_about_t *f_about = (f_about_t *)func_cb.f_cb;
 
-    if(sys_cb.power_on_state==false)
+    if(sys_cb.power_on_state == false)
     {
         switch (msg)
         {
@@ -642,6 +644,16 @@ static void func_set_sub_about_message(size_msg_t msg)
 #endif  // UTE_MODULE_SETTING_SUB_ABOUT_LONG_PAGE_SUPPORT
 
 #if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+            case MSG_CTP_CLICK:
+                f_about->tick = tick_get();
+                if (++f_about->click_cnt == 5)
+                {
+                    task_stack_init();  //任务堆栈
+                    latest_task_init(); //最近任务
+                    func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
+                    sys_cb.power_on_state = true;
+                }
+                break;
             case MSG_CTP_SHORT_RIGHT:
                 func_switch_to(FUNC_POWER_ON_SCAN, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);
                 break;
@@ -692,6 +704,11 @@ static void func_set_sub_about_process(void)
 #if UTE_MODULE_SETTING_SUB_ABOUT_LONG_PAGE_SUPPORT
     f_about_t *f_about = (f_about_t *)func_cb.f_cb;
 
+    if (!sys_cb.power_on_state && tick_check_expire(f_about->tick, 5000))
+    {
+        f_about->click_cnt = 0;
+    }
+
     if (f_about->ptm)
     {
         compo_page_move_process(f_about->ptm);
@@ -715,7 +732,12 @@ static void func_set_sub_about_enter(void)
         .quick_jump_perc =10,
     };
     compo_page_move_init(f_about->ptm, func_cb.frm_main->page_body, &info);
-#endif  // UTE_MODULE_SETTING_SUB_ABOUT_LONG_PAGE_SUPPORT
+    f_about->click_cnt = 0;
+#endif
+    if (!sys_cb.power_on_state)
+    {
+        uteModuleGuiCommonDisplayOffAllowGoBack(false);
+    }
 }
 
 //退出关于功能
@@ -728,7 +750,8 @@ static void func_set_sub_about_exit(void)
     {
         func_free(f_about->ptm);
     }
-#endif  // UTE_MODULE_SETTING_SUB_ABOUT_LONG_PAGE_SUPPORT
+#endif
+    uteModuleGuiCommonDisplayOffAllowGoBack(true);
 }
 
 //关于功能

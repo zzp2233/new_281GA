@@ -1491,6 +1491,9 @@
 		<Unit filename="functions/func_sub_sos.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_sub_sos_contact.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_system.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1598,10 +1601,6 @@
 		<Unit filename="ui.h" />
 		<Unit filename="ui_external.h" />
 		<Unit filename="xcfg.h" />
-		<Extensions>
-			<code_completion />
-			<envvars />
-			<debugger />
-		</Extensions>
+		<Extensions />
 	</Project>
 </CodeBlocks_project_file>

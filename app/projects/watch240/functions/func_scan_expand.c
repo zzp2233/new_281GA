@@ -73,11 +73,13 @@ static void func_scan_expand_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_scan_expand_t));
     func_cb.frm_main = func_scan_expand_form_create();
+    uteModuleGuiCommonDisplayOffAllowGoBack(false);
 }
 //退出任务
 static void func_scan_expand_exit(void)
 {
     func_cb.last = FUNC_SCAN_EXPAND;
+    uteModuleGuiCommonDisplayOffAllowGoBack(true);
 }
 
 //说明功能
