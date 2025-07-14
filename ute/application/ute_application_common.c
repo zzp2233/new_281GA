@@ -202,10 +202,10 @@ void uteApplicationCommonStartupSecond(void)
 #if UTE_MODULE_NEW_FACTORY_TEST_SUPPORT
         uteModuleNewFactoryTestInit();
 #endif
-
+#if (!UTE_MODULE_LOCAL_ALARM_REMIND_USER_HANDLE_SUPPORT)
         extern void app_ute_remind_init(void);
         app_ute_remind_init();
-
+#endif
 #if UTE_MODULE_HEART_SUPPORT
         uteModuleHeartInit();
 #endif

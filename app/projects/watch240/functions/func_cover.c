@@ -1711,7 +1711,7 @@ void gui_set_cover_index(uint8_t index)
                 {
                     uteModuleSystemtimeGetAlarm(alarm_p, uteModuleSystemtimeGetAlarmRingIndex());
                 }
-                u8 hour_num=alarm_p->repeatRemindHour;
+                u8 hour_num = alarm_p->alarmRepeat.repeatRemindHour;
 
                 if(uteModuleSystemtime12HOn())
                 {
@@ -1730,7 +1730,7 @@ void gui_set_cover_index(uint8_t index)
                         hour_num=12;
                     }
                 }
-                snprintf(title, sizeof(title), "%02d:%02d", hour_num, alarm_p->repeatRemindMin);
+                snprintf(title, sizeof(title), "%02d:%02d", hour_num, alarm_p->alarmRepeat.repeatRemindMin);
                 if (bt_is_connected())//暂停音乐
                 {
                     bt_music_pause();
@@ -1913,10 +1913,10 @@ void gui_set_cover_index(uint8_t index)
             {
 #if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
                 //关闭闹钟，关闭重复提醒，清除重复提醒信息
-                alarm_p->isRepeatRemindOpen = false;
-                alarm_p->repeatRemindHour = 0;
-                alarm_p->repeatRemindMin = 0;
-                alarm_p->repeatRemindTimes = ALARM_REPEAT_REMIND_DEFAULT_TIMES;//所有闹钟在响铃时关闭闹钟，重复提醒次数恢复默认次数
+                alarm_p->alarmRepeat.isRepeatRemindOpen = false;
+                alarm_p->alarmRepeat.repeatRemindHour = 0;
+                alarm_p->alarmRepeat.repeatRemindMin = 0;
+                alarm_p->alarmRepeat.repeatRemindTimes = ALARM_REPEAT_REMIND_DEFAULT_TIMES;//所有闹钟在响铃时关闭闹钟，重复提醒次数恢复默认次数
 #endif
                 uteModuleSystemtimeSetAlarm(*alarm_p, uteModuleSystemtimeGetAlarmRingIndex());
 #if GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT || GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT

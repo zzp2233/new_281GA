@@ -13,6 +13,7 @@ void app_ab_data_storage_process(void);
 void app_ab_data_storage_init(void);
 #elif (USE_APP_TYPE == USE_UTE_APP)
 
+#if (!UTE_MODULE_LOCAL_ALARM_REMIND_USER_HANDLE_SUPPORT)
 ///---------闹钟提醒,健康提醒---------
 co_timer_t ute_remind_timer;
 
@@ -57,10 +58,10 @@ static bool ute_alarm_check(tm_t *now_time)
             alarm_p->durationTimeSec = UTE_LOCAL_ALARM_DEFAULT_RING_TIMES;
         }
 #if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
-        if ((alarm_p->repeatRemindHour == 0) || (alarm_p->repeatRemindMin == 0))
+        if ((alarm_p->alarmRepeat.repeatRemindHour == 0) || (alarm_p->alarmRepeat.repeatRemindMin == 0))
         {
-            alarm_p->repeatRemindHour = alarm_p->hour;
-            alarm_p->repeatRemindMin = alarm_p->min;
+            alarm_p->alarmRepeat.repeatRemindHour = alarm_p->hour;
+            alarm_p->alarmRepeat.repeatRemindMin = alarm_p->min;
         }
 #endif
         TRACE("i[%d] num[%d] cycle[0x%02x] mask[0x%02x] alarm[%02d:%02d] now[%02d:%02d] repeat[%02d,%02d,%d] \n", \
@@ -72,9 +73,9 @@ static bool ute_alarm_check(tm_t *now_time)
             if(0)
             {}
 #if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
-            else if (alarm_p->isRepeatRemindOpen && alarm_p->repeatRemindTimes > 0) //贪睡时钟 ，闹钟贪睡功能打开，但是提醒次数为0时不响铃
+            else if (alarm_p->alarmRepeat.isRepeatRemindOpen && alarm_p->alarmRepeat.repeatRemindTimes > 0) //贪睡时钟 ，闹钟贪睡功能打开，但是提醒次数为0时不响铃
             {
-                if ((alarm_p->repeatRemindHour == now_time->hour) && (alarm_p->repeatRemindMin == now_time->min))  //到时间
+                if ((alarm_p->alarmRepeat.repeatRemindHour == now_time->hour) && (alarm_p->alarmRepeat.repeatRemindMin == now_time->min))  //到时间
                 {
                     TRACE("repeat alarm[%d] ring, [%02d:%02d]\n", i, alarm_p->repeatRemindHour, alarm_p->repeatRemindMin);
                     uteModuleSystemtimeSetAlarmRingIndex(i);
@@ -174,6 +175,8 @@ void app_ute_remind_init(void)
     // co_timer_set_sleep(&ute_remind_timer, true);
     uteModuleSystemtimeRegisterSecond(ute_remind_check_1s_pro);
 }
+#endif
+
 #endif
 
 void app_platform_process(void)

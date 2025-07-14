@@ -120,6 +120,7 @@
 #define CMD_SYNC_CYWEE_SWIM_DATA            0x4A
 
 #define CMD_SPORTS_TARGET_SELECT            0x50
+#define CMD_ALARM_DATA                      0x51
 #define CMD_QUICK_REPLY_CTRL                0x52
 #define CMD_SET_BP_DN02_TEST                0x55
 #define CMD_SET_BLOODSUGAR_TEST             0x5B

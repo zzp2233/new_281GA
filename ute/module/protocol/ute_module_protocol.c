@@ -2957,6 +2957,22 @@ void uteModuleProtocolTimeZoneCtrl(uint8_t*receive,uint8_t length)
 #endif
 }
 
+/**
+*@brief       闹钟数据同步
+*@details
+*@param[in] uint8_t*receive
+*@param[in] uint8_t length
+*@author       huanghe
+*@date       2022-03-24
+*/
+void uteModuleProtocolAlarmCtrl(uint8_t *receive, uint8_t length)
+{
+#if UTE_MODULE_LOCAL_ALARM_SUPPORT
+    uteModuleSystemtimeAlarmCmd(receive, length);
+#endif
+}
+
+
 /*!指令转化列表 zn.zeng, 2021-08-17  */
 const ute_module_protocol_cmd_list_t uteModuleProtocolCmdList[]=
 {
@@ -3024,6 +3040,7 @@ const ute_module_protocol_cmd_list_t uteModuleProtocolCmdList[]=
     {.privateCmd = CMD_SPORTS_TARGET_SELECT,.publicCmd=CMD_SPORTS_TARGET_SELECT,.function=uteModuleProtocolSportsTargetSelect},
     {.privateCmd = CMD_CUST_DEFINE_CMD,.publicCmd=CMD_CUST_DEFINE_CMD,.function=uteModuleProtocolCustomF6CmdHandle},
     // {.privateCmd = CMD_GOTO_SCREEN,.publicCmd=CMD_GOTO_SCREEN,.function=uteModuleProtocolGotoScreenCmdHandle},
+    {.privateCmd = CMD_ALARM_DATA,.publicCmd=CMD_ALARM_DATA,.function=uteModuleProtocolAlarmCtrl},
     {.privateCmd = CMD_SET_TIME_ZONE,.publicCmd=CMD_SET_TIME_ZONE,.function=uteModuleProtocolTimeZoneCtrl},
 #if UTE_MODULE_BT_ONCE_PAIR_CONNECT_SUPPORT
     {.privateCmd = CMD_BT30_CTRL,.publicCmd=CMD_BT30_CTRL,.function=uteModuleProtocolCtrlBT},
@@ -3161,6 +3178,9 @@ void uteModuleProtocolReadFunctionSupport(uint8_t *data,uint8_t size)
 #endif
 #if UTE_MODULE_SEDENTARY_NOTIFY_SET_NOONSLEEP_TIME
     data[2]|= 0x01;
+#endif
+#if UTE_MODULE_SCREENS_LOCAL_ALARM_LABEL_SUPPORT
+    data[2] |= 0x02;
 #endif
 #if UTE_BT30_CALL_SUPPORT
     data[2]|= 0x04;
@@ -3399,6 +3419,12 @@ void uteModuleProtocolReadExpandFunctionSupport(uint8_t *data,uint8_t size)
 #endif
 #if UTE_MODULE_ECG_SUPPORT && UTE_DRV_VITA_ECG_SUPPORT
     data[18] |= 0x10;
+#endif
+#if APP_MODULE_ALARM_LABEL_SET_SUPPORT
+    data[18] |= 0x20;
+#endif
+#if APP_MODULE_WEATHER_TYPE_EXTEND_SUPPORT
+    data[18] |= 0x40;
 #endif
 #if UTE_MODULE_BLOODSUGAR_SUPPORT
     data[17] |= 0x02;
