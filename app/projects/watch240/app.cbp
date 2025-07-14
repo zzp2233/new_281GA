@@ -1111,6 +1111,9 @@
 		<Unit filename="functions/func_altitude.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_app_binding_notify.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_bird.c">
 			<Option compilerVar="CC" />
 		</Unit>
