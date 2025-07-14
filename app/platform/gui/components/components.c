@@ -258,6 +258,16 @@ void compo_setid(void *compo, u16 id)
     ((component_t *)compo)->id = id;
 }
 
+//设置组件ID(可点击)
+void ute_compo_setid_for_btn(void *compo, u16 id)
+{
+    if (compo == NULL)
+    {
+        halt(HALT_GUI_COMPO_POOL_SETID);
+    }
+    ((component_t *)compo)->id = id | (1 << 15);
+}
+
 //新建一个组件池
 void *compo_pool_create(bool flag_top)
 {
