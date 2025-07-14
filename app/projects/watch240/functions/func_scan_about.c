@@ -92,7 +92,6 @@ static void func_scan_about_enter(void)
     };
 #endif
     compo_page_move_init(f_scan_about->ptm, func_cb.frm_main->page_body, &info);
-    uteModuleGuiCommonDisplayOffAllowGoBack(false);
 }
 //退出任务
 static void func_scan_about_exit(void)
@@ -103,7 +102,6 @@ static void func_scan_about_exit(void)
         func_free(f_scan_about->ptm);
     }
     func_cb.last = FUNC_SCAN_ABOUT;
-    uteModuleGuiCommonDisplayOffAllowGoBack(true);
 }
 
 //说明功能

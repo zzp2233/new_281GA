@@ -699,7 +699,7 @@ void uteApplicationCommonEverySecond(void)
                 {
                     uteModuleAppBindingSetBindingStart(false);
 #if UTE_MODULE_SCREENS_APP_BINDING_NOTIFY_SUPPORT
-                    uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_APP_BINDING_NOTIFY_ID);
+                    uteTaskGuiStartScreen(FUNC_BINDING_NOTIFY, 0, __func__);
 #elif UTE_MODULE_SCREENS_APP_BINDING_SUPPORT
                     uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_APP_BINDING_ID, 0, __func__);
 #endif

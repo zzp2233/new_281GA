@@ -161,6 +161,9 @@ extern void func_bloodsugar(void);
 extern void func_flashlight(void);
 #endif // UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT
 extern void func_charge(void);
+#if UTE_MODULE_SCREENS_APP_BINDING_NOTIFY_SUPPORT
+extern void func_binding_notify(void);
+#endif
 extern void func_debug_info(void);
 extern void func_heart_warning(void);
 extern void func_music(void);
@@ -399,6 +402,9 @@ compo_form_t *func_set_sub_off_form_create(void);
 compo_form_t *func_calender_form_create(void);
 compo_form_t *func_volume_form_create(void);
 compo_form_t *func_activity_form_create(void);
+#if UTE_MODULE_SCREENS_APP_BINDING_NOTIFY_SUPPORT
+compo_form_t *func_binding_notify_form_create(void);
+#endif
 //compo_form_t *func_bloodsugar_form_create(void);
 //compo_form_t *func_bloodpressure_form_create(void);
 compo_form_t *func_flashlight_form_create(void);
@@ -638,6 +644,9 @@ const func_t tbl_func_create[] =
 #if UTE_MODULE_SCREENS_RESTART_SUPPORT
     {FUNC_SET_SUB_RESTART,              func_set_sub_restart_form_create},
 #endif // UTE_MODULE_SCREENS_RESTART_SUPPORT
+#if UTE_MODULE_SCREENS_APP_BINDING_NOTIFY_SUPPORT
+    {FUNC_BINDING_NOTIFY,              func_binding_notify_form_create},
+#endif
 #if UTE_MODULE_SCREENS_RESFY_SUPPORT
     {FUNC_SET_SUB_RSTFY,                func_set_sub_rstfy_form_create},
 #endif // UTE_MODULE_SCREENS_RESFY_SUPPORT
@@ -881,6 +890,9 @@ const func_t tbl_func_entry[] =
     {FUNC_PASSWORD_SUB_DISP,            func_password_sub_disp},        //设置--新密码锁设置
     {FUNC_PASSWORD_SUB_SELECT,          func_password_sub_select},      //设置--密码锁确认
     {FUNC_SET_SUB_ABOUT,                func_set_sub_about},            //设置--关于
+#if UTE_MODULE_SCREENS_APP_BINDING_NOTIFY_SUPPORT
+    {FUNC_BINDING_NOTIFY,              func_binding_notify},
+#endif
 //    {FUNC_SET_SUB_4G,                   func_set_sub_4g},               //设置--4G
 #if UTE_MODULE_SCREENS_RESTART_SUPPORT
     {FUNC_SET_SUB_RESTART,              func_set_sub_restart},          //设置--重启

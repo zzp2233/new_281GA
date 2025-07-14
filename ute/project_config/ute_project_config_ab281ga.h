@@ -9,7 +9,7 @@
 #ifndef _UTE_PROJECT_CONFIG_AB281GA_H_
 #define _UTE_PROJECT_CONFIG_AB281GA_H_
 
-#define DEFAULT_BLE_DEV_NAME "oraimo Watch Nova 2N"
+#define DEFAULT_BLE_DEV_NAME "oraimo Watch 4 Plus"
 #define UTE_SW_VERSION "AB281GAV000145"
 /*! 指定资源路径,如果不定义则使用对应项目号的路径,wang.luo 2025-01-07 */
 #define UTE_UI_CONFIG_PATCH "AB281GA"
@@ -319,7 +319,7 @@
 #define APP_MODULE_ORAIMO_BINDING_SUPPORT   1
 #define APP_RANDCODE_USERID_SUPPORT 1 //绑定同时下发user ID和随机码
 
-#define UTE_MODULE_SCREENS_APP_BINDING_NOTIFY_SUPPORT 0
+#define UTE_MODULE_SCREENS_APP_BINDING_NOTIFY_SUPPORT 1
 
 #define UTE_BINDING_QRENCODE_LINK "https://static-ie.oraimo.com/oh.htm"
 

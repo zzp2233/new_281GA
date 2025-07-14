@@ -425,7 +425,6 @@ static void func_power_on_language_enter(void)
     compo_listbox_move_init_modify(listbox, 100, compo_listbox_gety_byidx(listbox, LANGUAGE_LIST_CNT - 2));
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     compo_listbox_move_init_modify(listbox, 147, compo_listbox_gety_byidx(listbox, LANGUAGE_LIST_CNT - 2));
-    uteModuleGuiCommonDisplayOffAllowGoBack(false);
 #elif GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT
     compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, LANGUAGE_LIST_CNT - 2)+40);
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
@@ -446,7 +445,6 @@ static void func_power_on_language_exit(void)
         func_free(listbox->mcb);                                            //释放移动控制块
     }
     func_cb.last = FUNC_POWER_ON_LANGUAGE;
-    uteModuleGuiCommonDisplayOffAllowGoBack(true);
 }
 
 //语言设置功能
