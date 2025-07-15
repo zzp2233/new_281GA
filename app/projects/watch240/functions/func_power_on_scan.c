@@ -251,6 +251,10 @@ compo_form_t *func_power_on_scan_form_create(void)
     // compo_button_set_pos(btn,GUI_SCREEN_CENTER_X, 184);
     // compo_setid(btn, COMPO_ID_BTN_EXPAND);
 
+    btn = compo_button_create(frm);
+    compo_button_set_location(btn,GUI_SCREEN_CENTER_X, 184, 140, 140);
+    compo_setid(btn, COMPO_ID_BTN_EXPAND);
+
     uint8_t maxSizeQrCodeLink = 140;
     char *qr_str = (char *)uteModulePlatformMemoryAlloc(maxSizeQrCodeLink);
     oraimoWatchAppBindingGetQRcodeData(qr_str,&maxSizeQrCodeLink);
@@ -259,10 +263,6 @@ compo_form_t *func_power_on_scan_form_create(void)
     compo_qrcodebox_set_bitwid_by_qrwid(qrbox, 140);
     uteModulePlatformMemoryFree(qr_str);
     compo_qrcodebox_set_pos(qrbox, GUI_SCREEN_CENTER_X, 184);
-
-    btn = compo_button_create(frm);
-    compo_button_set_location(btn,GUI_SCREEN_CENTER_X, 184, 140, 140);
-    compo_setid(btn, COMPO_ID_BTN_EXPAND);
 
     return frm;
 }
