@@ -133,6 +133,8 @@ void compo_pool_set_top(compo_form_t *frm);
 void *compo_create(compo_form_t *parent, u8 type);
 void compo_bonddata(void *compo, u8 bond_data);         //设置组件绑定数据
 void compo_setid(void *compo, u16 id);                  //设置组件ID
+//设置组件ID(可点击)
+void ute_compo_setid_for_btn(void *compo, u16 id);
 void *compo_get_head(void);
 component_t *compo_get_next(component_t *compo);
 void bsp_uitool_create(compo_form_t *frm, u32 base_addr, u16 compo_num);

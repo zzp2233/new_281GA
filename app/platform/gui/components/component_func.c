@@ -49,6 +49,29 @@ void *compo_getobj_byid(u16 id)
 }
 
 /**
+ * @brief 根据ID获取可点击组件对象
+ * @param[in] id : 组件的ID
+ * @return 返回组件的指针
+ **/
+void *ute_compo_getobj_byid_for_btn(u16 id)
+{
+    if (id == 0)
+    {
+        return NULL;
+    }
+    component_t *compo = compo_get_head();
+    while (compo != NULL)
+    {
+        if (compo->id == (id | 0x8000))
+        {
+            return compo;
+        }
+        compo = compo_get_next(compo);          //遍历组件
+    }
+    return NULL;
+}
+
+/**
  * @brief 更新组件时间到TE时间
  **/
 ALIGNED(256)
@@ -1010,6 +1033,18 @@ int compo_get_button_id(void)
             if ((widget_get_visble(btn->widget)) && abs_s(pt.x - rect.x) * 2 <= rect.wid && abs_s(pt.y - rect.y) * 2 <= rect.hei)
             {
                 id = btn->id;
+            }
+        }
+        if (compo->type == COMPO_TYPE_SHAPE)
+        {
+            compo_shape_t * shape = (compo_button_t *)compo;
+            if(((shape->id & 0x8000) >> 15) == 1)
+            {
+                rect_t rect = widget_get_absolute(shape->rect);
+                if ((widget_get_visble(shape->rect)) && abs_s(pt.x - rect.x) * 2 <= rect.wid && abs_s(pt.y - rect.y) * 2 <= rect.hei)
+                {
+                    id = (shape->id & 0x7fff);
+                }
             }
         }
         compo = compo_get_next(compo);          //遍历组件

@@ -338,6 +338,7 @@ compo_form_t *func_set_sub_about_form_create(void)
     txt = compo_textbox_create(frm, strlen(davName));
     compo_textbox_set(txt, davName);
     compo_textbox_set_align_center(txt,false);
+    compo_textbox_set_autoroll_mode(txt, TEXT_AUTOROLL_MODE_SROLL_CIRC);
     compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X/8, GUI_SCREEN_CENTER_Y*1.1, 320, 40);
     compo_textbox_set_forecolor(txt, make_color(0x80,0x80,0x80));
 

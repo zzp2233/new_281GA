@@ -3,14 +3,16 @@
 
 #define ID_NULL             0
 
-enum {
+enum
+{
     COMPO_ROLL_STA_IDLE,
     COMPO_ROLL_STA_ROLL,
     COMPO_ROLL_STA_STOP,
 };
 
 //滚动控制结构体
-typedef struct compo_roll_cb_t_ {
+typedef struct compo_roll_cb_t_
+{
     u32 tick;
     s16 offset;
     u8 sta;
@@ -25,6 +27,13 @@ typedef struct compo_roll_cb_t_ {
  * @return 返回组件的指针
  **/
 void *compo_getobj_byid(u16 id);
+
+/**
+ * @brief 根据ID获取可点击组件对象
+ * @param[in] id : 组件的ID
+ * @return 返回组件的指针
+ **/
+void *ute_compo_getobj_byid_for_btn(u16 id);
 
 /**
  * @brief 更新组件时间等信息
