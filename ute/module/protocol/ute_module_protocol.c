@@ -88,6 +88,7 @@ void uteAppCmdVerificationBindingNotify()
         uteModuleAppBindingSetBindingNotify(true);
 #if !UTR_APP_BINDING_NOT_NOTIFY_SUPPORT
         uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 1);
+        uteTaskGuiStartScreen(FUNC_BINDING_NOTIFY, 0, __func__);
         // uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_APP_BINDING_NOTIFY_ID);
 #endif
     }
