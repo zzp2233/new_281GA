@@ -118,6 +118,9 @@ enum
 #if UTE_MODULE_SCREENS_SPORT_SUPPORT
     FUNC_SPORT,                         //运动
 #endif // UTE_MODULE_SCREENS_SPORT_SUPPORT
+#if UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
+    FUNC_SPORT_SUB_SET,                 //运动设置
+#endif //UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
     FUNC_SPORT_CONFIG,                  //运动配置
     FUNC_SPORT_SUB_RUN,                 //运动--室内跑步
     FUNC_SPORT_SWITCH,                  //运动开启

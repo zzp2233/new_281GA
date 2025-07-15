@@ -311,6 +311,8 @@
 #define UTE_MODULE_WORLD_CLOCK_QUARTER_TIME_SUPPORT (1 & UTE_MODULE_TIME_ZONE_SETTING_SUPPORT)
 #define UTE_MODULE_WORLD_CLOCK_TOTAL_CNT 6
 
+#define  UTE_MODULE_SCREENS_SPORT_SET_SUPPORT     (1 & UTE_MODULE_SCREENS_SPORT_SUPPORT)   //传音定制界面
+
 //未完善
 #define UTE_MODULE_SCREENS_APP_BINDING_SUPPORT        1 /*绑定界面*/
 #define UTE_MODULE_SCREENS_POWER_ON_LANGUAGE_SELECT_SUPPORT 1 /*开机选择语言界面*/
@@ -602,12 +604,12 @@
 
 /*! 默认显示的运动的顺序,不要重复,不显示的置0, xjc 2222-03-29*/
 #define UTE_MODULE_SPORT_RUNNING_ORDER                  1 //跑步
-#define UTE_MODULE_SPORT_BIKE_ORDER                     6 //户外骑行
+#define UTE_MODULE_SPORT_BIKE_ORDER                     2 //户外骑行
 #define UTE_MODULE_SPORT_BIKE_OUT_ORDER                 7 //室内骑行
 #define UTE_MODULE_SPORT_JUMP_ROPE_ORDER                3 //跳绳
 #define UTE_MODULE_SPORT_BADMINTION_ORDER               35 //羽毛球
 #define UTE_MODULE_SPORT_TABLE_TENNIS_ORDER             115 //乒乓球
-#define UTE_MODULE_SPORT_TENNIS_ORDER                   2 //网球
+#define UTE_MODULE_SPORT_TENNIS_ORDER                   6 //网球
 #define UTE_MODULE_SPORT_CLIMBING_ORDER                 5 //登山
 #define UTE_MODULE_SPORT_WALKING_ORDER                  24 //徒步
 #define UTE_MODULE_SPORT_BASKETBALL_ORDER               9 //篮球

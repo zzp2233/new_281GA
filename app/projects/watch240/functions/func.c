@@ -91,6 +91,9 @@ extern void func_weather(void);
 #if UTE_MODULE_SCREENS_SPORT_SUPPORT
 extern void func_sport(void);
 #endif // UTE_MODULE_SCREENS_SPORT_SUPPORT
+#if UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
+extern void func_sport_sub_set(void);
+#endif //UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
 //extern void func_sport_config(void);
 extern void func_sport_sub_run(void);
 #if UTE_MODULE_SCREENS_SPORT_PAUSE_SUPPORT
@@ -358,6 +361,7 @@ compo_form_t *func_stopwatch_form_create(void);
 compo_form_t *func_stopwatch_sub_record_form_create(void);
 compo_form_t *func_weather_form_create(void);
 compo_form_t *func_sport_form_create(void);
+compo_form_t *func_sport_sub_set_form_create(void);
 //compo_form_t *func_sport_config_form_create(void);
 compo_form_t *func_sport_sub_run_form_create(void);
 #if UTE_MODULE_SCREENS_SPORT_PAUSE_SUPPORT
@@ -543,6 +547,9 @@ const func_t tbl_func_create[] =
 #if UTE_MODULE_SCREENS_SPORT_SUPPORT
     {FUNC_SPORT,                        func_sport_form_create},
 #endif // UTE_MODULE_SCREENS_SPORT_SUPPORT
+#if UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
+    {FUNC_SPORT_SUB_SET,                func_sport_sub_set_form_create},
+#endif //UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
 //    {FUNC_SPORT_CONFIG,                 func_sport_config_form_create},
     {FUNC_SPORT_SUB_RUN,                func_sport_sub_run_form_create},
     {FUNC_SPORT_SWITCH,                 func_sport_switching_form_create},
@@ -808,6 +815,9 @@ const func_t tbl_func_entry[] =
 #if UTE_MODULE_SCREENS_SPORT_SUPPORT
     {FUNC_SPORT,                        func_sport},                    //运动
 #endif // UTE_MODULE_SCREENS_SPORT_SUPPORT
+#if UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
+    {FUNC_SPORT_SUB_SET,                        func_sport_sub_set},    //运动设置
+#endif //UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
 //    {FUNC_SPORT_CONFIG,                 func_sport_config},             //运动配置
     {FUNC_SPORT_SUB_RUN,                func_sport_sub_run},            //运动--室内跑步
     {FUNC_SPORT_SWITCH,                 func_sport_switching},          //运动开启动画
