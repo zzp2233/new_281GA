@@ -14,15 +14,22 @@
 // #include "ute_drv_keys_common.h"
 #include "ute_module_message.h"
 #include "ute_project_config.h"
+#include "ute_module_gui_common.h"
 #include "ute_module_sleep.h"
 #include "ute_module_sport.h"
 #include "ute_module_heart.h"
 #include "ute_drv_motor.h"
 #include "ute_language_common.h"
+#include "ute_module_protocol.h"
 // #include "ute_module_localRingtone.h"
-// #include "bt_hfp.h"
 #include "ute_module_filesystem.h"
-//#include "time.h"
+#include "ute_module_music.h"
+#include "ute_module_profile_ble.h"
+#include "ute_module_call.h"
+#if UTE_MODULE_LOCAL_SET_MENSTRUAL_CYCLE_SUPPORT && UTE_MODULE_SCREENS_MENSTRUAL_NOTIFY_SUPPORT
+#include "ute_module_menstrualcycle.h"
+#endif
+#include "func_cover.h"
 
 /*! 系统时间参数 */
 ute_module_systemtime_time_t systemTime;
@@ -54,9 +61,144 @@ void uteModuleSystemtimeInit(void)
     uteModulePlatformRtcInit();
     uteModulePlatformRtcStart();
     uteModuleFilesystemCreateDirectory(UTE_MODULE_FILESYSTEM_ALARMINFO_DIR);
+#if APP_MODULE_RECEIVE_SAVE_TO_FILESYS_SUPPORT
+    uteModuleFilesystemCreateDirectory(UTE_MODULE_FILESYSTEM_PROTOCAL_RECEIVE_DIR);
+#endif
     uteModuleSystemtimeReadConfig();
     memset(&systemTimeRegisterData,0,sizeof(ute_module_systemtime_register_t));
     uteLanguageCommonSelect(systemTime.languageId);
+}
+
+/**
+*@brief  读取闹钟重复参数
+*@details
+*@author        dengli.lu
+*@date        2022-12-13
+*/
+#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
+void uteModuleSystemtimeReadRepeatAlarmConfig(void)
+{
+    void *file=NULL;
+    uint8_t readbuff[4];
+    memset(&readbuff[0], 0, 4);
+    uint8_t path[40];
+    memset(&path[0], 0, 40);
+    for (uint8_t i = 0; i < systemAlarms.alarmTotalCnt; i++)
+    {
+        sprintf((char *)&path[0], "%s/%02d", UTE_MODULE_FILESYSTEM_ALARM_REPEAT_DIR, i);
+        memset(&systemAlarms.alarmParam[i].alarmRepeat, 0, sizeof(ute_module_systemtime_one_alarm_repeat_t));
+        readbuff[0] = ALARM_REPEAT_REMIND_DEFAULT_OPEN;
+        readbuff[1] = 0xff;
+        readbuff[2] = 0xff;
+        readbuff[3] = ALARM_REPEAT_REMIND_DEFAULT_TIMES;
+        if(uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_RDONLY))
+        {
+            uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+            uteModuleFilesystemReadData(file, &readbuff[0], 4);
+            uteModuleFilesystemCloseFile(file);
+        }
+        systemAlarms.alarmParam[i].alarmRepeat.isRepeatRemindOpen = readbuff[0];
+        systemAlarms.alarmParam[i].alarmRepeat.repeatRemindHour = readbuff[1];
+        systemAlarms.alarmParam[i].alarmRepeat.repeatRemindMin = readbuff[2];
+        systemAlarms.alarmParam[i].alarmRepeat.repeatRemindTimes = readbuff[3];
+    }
+}
+/**
+*@brief  写入闹钟重复参数
+*@details
+*@author        dengli.lu
+*@date        2022-12-13
+*/
+void uteModuleSystemtimeSaveRepeatAlarmConfig(ute_module_systemtime_one_alarm_repeat_t value,uint8_t index)
+{
+    /*! 保存到文件zn.zeng, 2021-08-21*/
+    void *file;
+    uint8_t writebuff[4];
+    memset(&writebuff[0], 0, 4);
+    if (index > (SYSTEM_TIME_ALARMS_MAX_CNT - 1))
+    {
+        UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,index is too max", __func__);
+        return;
+    }
+    memcpy(&systemAlarms.alarmParam[index].alarmRepeat,&value,sizeof(ute_module_systemtime_one_alarm_repeat_t));
+    writebuff[0] = systemAlarms.alarmParam[index].alarmRepeat.isRepeatRemindOpen;
+    writebuff[1] = systemAlarms.alarmParam[index].alarmRepeat.repeatRemindHour;
+    writebuff[2] = systemAlarms.alarmParam[index].alarmRepeat.repeatRemindMin;
+    writebuff[3] = systemAlarms.alarmParam[index].alarmRepeat.repeatRemindTimes;
+    uint8_t path[40];
+    memset(&path[0], 0, 40);
+    sprintf((char *)&path[0], "%s/%02d", UTE_MODULE_FILESYSTEM_ALARM_REPEAT_DIR, index);
+    if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_WRONLY | FS_O_CREAT | FS_O_TRUNC))
+    {
+        uteModuleFilesystemWriteData(file, &writebuff[0], 4);
+        uteModuleFilesystemCloseFile(file);
+    }
+    ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
+    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_ALARM_REPEAT_DIR, dirInfo, NULL);
+    uteModulePlatformMemoryFree(dirInfo);
+}
+#endif
+
+/**
+*@brief  读取闹钟参数
+*@details
+*@author        黄鹤
+*@date        2022-04-03
+*/
+void uteModuleSystemtimeReadAlarmConfig(void)
+{
+    void *file=NULL;
+    uint8_t readbuff[UTE_MODULE_SYSTEMTIME_ALARM_SIZE];
+    memset(&readbuff[0], 0, UTE_MODULE_SYSTEMTIME_ALARM_SIZE);
+    uint8_t path[20];
+
+    memset(&path[0], 0, 20);
+    /*! 闹钟参数读取zn.zeng, 2021-08-21  */
+    systemAlarms.alarmTotalCnt = 0;
+    for (uint8_t i = 0; i < SYSTEM_TIME_ALARMS_MAX_CNT; i ++)
+    {
+        sprintf((char *)&path[0], "%s/%02d", UTE_MODULE_FILESYSTEM_ALARMINFO_DIR, i);
+        memset(&systemAlarms.alarmParam[i], 0, sizeof(ute_module_systemtime_one_alarm_t));
+#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
+        systemAlarms.alarmParam[i].alarmRepeat.repeatRemindHour = 0xff;
+        systemAlarms.alarmParam[i].alarmRepeat.repeatRemindMin = 0xff;
+#endif
+        if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_RDONLY))
+        {
+            uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+            uteModuleFilesystemReadData(file, &readbuff[0], UTE_MODULE_SYSTEMTIME_ALARM_SIZE);
+            uteModuleFilesystemCloseFile(file);
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].year = (readbuff[0] << 8) | readbuff[1];
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].month = readbuff[2];
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].day = readbuff[3];
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].weekDay = readbuff[4];
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].hour = readbuff[5];
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].min = readbuff[6];
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].sec = readbuff[7];
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].isSingle = readbuff[8];
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].durationTimeSec = readbuff[9];
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].isOpen = readbuff[10];
+            UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,i=%d.weekDay = 0x%02x,.hour = %d,.min = %d,.isOpen=%d", __func__,i,systemAlarms.alarmParam[i].weekDay,systemAlarms.alarmParam[i].hour,systemAlarms.alarmParam[i].min,systemAlarms.alarmParam[i].isOpen);
+#if UTE_MODULE_SCREENS_LOCAL_ALARM_LABEL_SUPPORT
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].setYear = (readbuff[11] << 8) | readbuff[12];
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].setMonth = readbuff[13];
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].setDay = readbuff[14];
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].setHour = readbuff[15];
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].setMin = readbuff[16];
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].setSec = readbuff[17];
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].index = readbuff[18];
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].isFinish = true;
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].labelLenth = readbuff[19];
+            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].alarmLabel = (readbuff[20] << 8) | readbuff[21];
+            memcpy(&systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].label[0], &readbuff[22], systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].labelLenth);
+            UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,i=%d,.alarmLabel=%d", __func__,i,systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].alarmLabel);
+#endif
+            systemAlarms.alarmTotalCnt ++;
+        }
+    }
+#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
+    uteModuleSystemtimeReadRepeatAlarmConfig();
+#endif
 }
 
 /**
@@ -70,55 +212,16 @@ void uteModuleSystemtimeReadConfig(void)
     /*! 闹钟参数读取zn.zeng, 2021-08-21  */
     void *file=NULL;
     uint8_t readbuff[15];
-    memset(&readbuff[0],0,15);
-    char path[20];
-    memset(&path[0],0,20);
-    systemAlarms.alarmTotalCnt = 0;
-#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
-    readbuff[11] = ALARM_REPEAT_REMIND_DEFAULT_OPEN;
-    readbuff[12] = 0;
-    readbuff[13] = 0;
-    readbuff[14] = ALARM_REPEAT_REMIND_DEFAULT_TIMES;
-#endif
-    for(uint8_t i=0; i<SYSTEM_TIME_ALARMS_MAX_CNT; i++)
-    {
-        sprintf((char *)&path[0],"%s/%02d",UTE_MODULE_FILESYSTEM_ALARMINFO_DIR,i);
-        memset(&systemAlarms.alarmParam[i],0,sizeof(ute_module_systemtime_one_alarm_t));
-        if(uteModuleFilesystemOpenFile((char *)&path[0],&file,FS_O_RDONLY))
-        {
-            uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
-            uteModuleFilesystemReadData(file,&readbuff[0],15);
-            uteModuleFilesystemCloseFile(file);
-            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].year = readbuff[0]<<8|readbuff[1];
-            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].month = readbuff[2];
-            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].day = readbuff[3];
-            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].weekDay = readbuff[4];
-            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].hour = readbuff[5];
-            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].min = readbuff[6];
-            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].sec = readbuff[7];
-            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].isSingle = readbuff[8];
-            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].durationTimeSec = readbuff[9];
-            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].isOpen = readbuff[10];
-#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
-            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].isRepeatRemindOpen = readbuff[11];
-            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].repeatRemindHour = readbuff[12];
-            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].repeatRemindMin = readbuff[13];
-            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].repeatRemindTimes = readbuff[14];
-#endif
-            systemAlarms.alarmParam[systemAlarms.alarmTotalCnt].isFinish = true;
-            UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,i=%d.weekDay = 0x%02x,.hour = %d,.min = %d,.isOpen=%d", __func__,i,systemAlarms.alarmParam[i].weekDay,systemAlarms.alarmParam[i].hour,systemAlarms.alarmParam[i].min,systemAlarms.alarmParam[i].isOpen);
-            systemAlarms.alarmTotalCnt++;
-        }
-    }
-    UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,readAlarmTotalCnt = %d", __func__,systemAlarms.alarmTotalCnt);
 
+    memset(&readbuff[0], 0, 15);
+    uteModuleSystemtimeReadAlarmConfig();
+    UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,readAlarmTotalCnt = %d", __func__,systemAlarms.alarmTotalCnt);
     /*! 时间格式，当设置语言 zn.zeng, 2021-08-18  */
     readbuff[0] = DEFAULT_SYSTEM_TIME_FORMAT_MI;
     readbuff[1] = DEFAULT_SYSTEM_TIME_FORMAT_12HOUR;
     readbuff[2] = DEFAULT_SYSTEM_TIME_ZONE;
     readbuff[3] = DEFAULT_LANGUAGE>>8&0xff;
     readbuff[4] = DEFAULT_LANGUAGE&0xff;
-
     readbuff[5] = (DEFAULT_SYSTEM_TIME_YEAR>>8)&0xff;
     readbuff[6] = DEFAULT_SYSTEM_TIME_YEAR&0xff;
     readbuff[7] = DEFAULT_SYSTEM_TIME_MONTH;
@@ -212,6 +315,211 @@ void uteModuleSystemtimeSetTime(ute_module_systemtime_time_t set)
 #endif
     uteModuleHeartSystemtimeChange(oldTime,set);
 }
+/**
+*@brief  设置闹钟
+*@details
+*@param[in] ute_module_systemtime_one_alarm_t set  传入要设置闹钟参数的指针
+*@param[in] uint8_t index 所需要设置的闹钟序号，从0开始
+*@author        zn.zeng
+*@date        Jun 29, 2021
+*/
+
+void uteModuleSystemtimeSetAlarm(ute_module_systemtime_one_alarm_t set, uint8_t index)
+{
+    if (index > (SYSTEM_TIME_ALARMS_MAX_CNT - 1))
+    {
+        UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,index is too max", __func__);
+        return;
+    }
+    uteModulePlatformTakeMutex(uteModuleSystemtimeMute);
+#if UTE_MODULE_LOCAL_ALARM_SUPPORT
+    set.setYear=systemTime.year;
+    set.setMonth=systemTime.month;
+    set.setDay=systemTime.day;
+    set.setHour=systemTime.hour;
+    set.setMin=systemTime.min;
+    set.setSec=systemTime.sec;
+#endif
+    memcpy(&systemAlarms.alarmParam[index], &set, sizeof(ute_module_systemtime_one_alarm_t));
+    uteModuleSystemtimeSaveAlarmInfo(systemAlarms.alarmParam[index],index);
+    uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
+}
+/**
+*@brief  获取闹钟
+*@details
+*@param[in] ute_module_systemtime_one_alarm_t *set  传入要设置闹钟参数的指针
+*@param[in] uint8_t index 所需要设置的闹钟序号，从0开始
+*@author        zn.zeng
+*@date        2021-08-21
+*/
+void uteModuleSystemtimeGetAlarm(ute_module_systemtime_one_alarm_t *set, uint8_t index)
+{
+    if (index > (SYSTEM_TIME_ALARMS_MAX_CNT - 1))
+    {
+        UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,index is too max", __func__);
+        return;
+    }
+    uteModulePlatformTakeMutex(uteModuleSystemtimeMute);
+    memcpy(set,&systemAlarms.alarmParam[index], sizeof(ute_module_systemtime_one_alarm_t));
+    uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
+}
+/**
+*@brief  获取所有闹钟
+*@details
+*@param[in] ute_module_systemtime_alarm_t *data  传入要获取闹钟参数的指针
+*@author        wuhuowang
+*@date        2023-01-17
+*/
+void uteModuleSystemtimeGetAllAlarm(ute_module_systemtime_alarm_t *data)
+{
+    uteModulePlatformTakeMutex(uteModuleSystemtimeMute);
+    memcpy(data, &systemAlarms, sizeof(ute_module_systemtime_alarm_t));
+    uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
+}
+/**
+*@brief  删除闹钟
+*@details
+*@param[in] uint8_t index 所需要删除的闹钟序号，从0开始
+*@author       dengli.lu
+*@date        2021-11-29
+*/
+void uteModuleSystemtimeDeleteAlarm(uint8_t index)
+{
+    if (index > (SYSTEM_TIME_ALARMS_MAX_CNT - 1))
+    {
+        UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,index is too max", __func__);
+        return;
+    }
+    uint8_t beforeTotalCnt = systemAlarms.alarmTotalCnt;
+    uint8_t path[20];
+    memset(&path[0],0,20);
+    sprintf((char *)&path[0],"%s/%02d",UTE_MODULE_FILESYSTEM_ALARMINFO_DIR,index);
+    UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,index = %d,beforeTotalCnt=%d", __func__,index,beforeTotalCnt);
+    memset(&systemAlarms.alarmParam[index],0,sizeof(ute_module_systemtime_one_alarm_t));
+#if UTE_MODULE_LOCAL_ALARM_SUPPORT
+    systemAlarms.alarmParam[index].isFinish = false;
+#endif
+    uteModuleFilesystemDelFile((char *)&path[0]);
+    ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
+    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_ALARMINFO_DIR, dirInfo, NULL);
+    if((index+1)<beforeTotalCnt)//删除最后一个，不需要重新命名
+    {
+        uteModulePlatformTakeMutex(uteModuleSystemtimeMute);
+        for(uint8_t i = index+1; i <beforeTotalCnt ; i++)
+        {
+            uint8_t oldPath[20],newPath[20];
+            memset(&oldPath[0],0,20);
+            memset(&newPath[0],0,20);
+            sprintf((char *)&oldPath[0],"%s/%02d",UTE_MODULE_FILESYSTEM_ALARMINFO_DIR,i);
+            sprintf((char *)&newPath[0],"%s/%02d",UTE_MODULE_FILESYSTEM_ALARMINFO_DIR,i-1);
+            UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,oldPath=%s,newPath=%s", __func__,oldPath,newPath);
+            uteModuleFilesystemRenameFile((char *)oldPath,(char *)newPath);
+            memcpy(&systemAlarms.alarmParam[i-1],&systemAlarms.alarmParam[i],sizeof(ute_module_systemtime_one_alarm_t));
+        }
+        systemAlarms.alarmParam[beforeTotalCnt-1].weekDay = 0;
+        uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
+    }
+    systemAlarms.alarmTotalCnt = dirInfo->filesCnt;
+    UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,alarmTotalCnt = %d", __func__,systemAlarms.alarmTotalCnt);
+#if (UTE_LOG_TIME_LVL&&UTE_MODULE_LOG_SUPPORT)
+    for(uint8_t i = 0; i <systemAlarms.alarmTotalCnt ; i++)
+    {
+        UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,hour=%d,min = %d", __func__,systemAlarms.alarmParam[i].hour,systemAlarms.alarmParam[i].min);
+    }
+    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_ALARMINFO_DIR, dirInfo, NULL);
+#endif
+    uteModulePlatformMemoryFree(dirInfo);
+#if UTE_MODULE_LOCAL_ALARM_SUPPORT
+    if (systemAlarms.alarmTotalCnt == 0)
+    {
+        uteModuleSystemtimeSaveAlarmDelTime();
+    }
+#endif
+}/**
+*@brief  删除所有闹钟
+*@details
+*@param[in]
+*@author       wuhuowang
+*@date        2023-03-29
+*/
+void uteModuleSystemtimeDeleteAllAlarm(void)
+{
+    uint8_t i = 0;
+    uint8_t path[40];
+    ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
+    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_ALARMINFO_DIR, dirInfo, NULL);
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,filesCnt=%d", __func__, dirInfo->filesCnt);
+    uteModulePlatformTakeMutex(uteModuleSystemtimeMute);
+    for (i = 0; i < dirInfo->filesCnt; i ++)
+    {
+        memset(&path[0], 0, 40);
+        sprintf((char *)&path[0],"%s/%02d", UTE_MODULE_FILESYSTEM_ALARMINFO_DIR, i);
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "del file=%s", &path[i]);
+        uteModuleFilesystemDelFile((char *)&path[0]);
+    }
+    uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
+    uteModulePlatformMemoryFree(dirInfo);
+    for (i = 0; i < SYSTEM_TIME_ALARMS_MAX_CNT; i ++)
+    {
+        memset(&systemAlarms.alarmParam[i], 0, sizeof(ute_module_systemtime_one_alarm_t));
+#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
+        systemAlarms.alarmParam[i].alarmRepeat.repeatRemindHour = 0xff;
+        systemAlarms.alarmParam[i].alarmRepeat.repeatRemindMin = 0xff;
+#endif
+#if UTE_MODULE_LOCAL_ALARM_SUPPORT
+        systemAlarms.alarmParam[i].isFinish = false;
+#endif
+    }
+    systemAlarms.alarmTotalCnt = 0;
+#if UTE_MODULE_LOCAL_ALARM_SUPPORT
+    uteModuleSystemtimeSaveAlarmDelTime();
+#endif
+}
+/**
+*@brief  设置闹钟显示索引
+*@details
+*@param[in] uint8_t index 所需要设置的闹钟索引1~8
+*@author       dengli.lu
+*@date        2021-11-29
+*/
+void uteModuleSystemtimeSetAlarmDisplayIndex(uint8_t alarmDisplayIndex)
+{
+    systemAlarms.alarmDisplayIndex = alarmDisplayIndex;
+}
+/**
+*@brief  获取闹钟显示索引
+*@details
+*@return  闹钟索引1~8
+*@author       dengli.lu
+*@date        2021-11-29
+*/
+uint8_t uteModuleSystemtimeGetAlarmDisplayIndex(void)
+{
+    return systemAlarms.alarmDisplayIndex;
+}
+/**
+*@brief  设置当前闹钟数量
+*@details
+*@param[in] uint8_t index 所需要设置的闹钟数量1~8
+*@author       dengli.lu
+*@date        2021-11-29
+*/
+void uteModuleSystemtimeSetAlarmTotalCnt(uint8_t alarmTotalCnt)
+{
+    systemAlarms.alarmTotalCnt = alarmTotalCnt;
+}
+/**
+*@brief  获取闹钟数量
+*@details
+*@return  闹钟索引1~8
+*@author       dengli.lu
+*@date        2021-11-29
+*/
+uint8_t uteModuleSystemtimeGetAlarmTotalCnt(void)
+{
+    return systemAlarms.alarmTotalCnt;
+}
+
 /**
 *@brief  判断是否是闰年
 *@details
@@ -313,6 +621,659 @@ static void uteModuleSystemtimeChange(ute_module_systemtime_time_t *time)
     time->sec = rtc_tm.sec;
 #endif
 }
+
+/**
+*@brief
+*@details  闹钟回调函数
+*@param[in] 响应的闹钟持续时长
+*@author        zn.zeng
+*@date        Jun 29, 2021
+*/
+#if UTE_MODULE_LOCAL_ALARM_REMIND_USER_HANDLE_SUPPORT
+void uteModuleSystemtimeAlarmCb(uint8_t duration,uint8_t index)
+{
+    if(!uteApplicationCommonIsPowerOn())
+    {
+        return;
+    }
+    if(uteModuleGuiCommonGetCurrentScreenId()==UTE_MOUDLE_SCREENS_OTA_ID)
+    {
+        return;
+    }
+#if UTE_BT30_CALL_SUPPORT
+    uint callStatus = bsp_bt_disp_status();
+    if (uteModuleGuiCommonGetCurrentScreenId() == FUNC_BT_CALL || callStatus > BT_STA_PLAYING)
+    {
+        return;
+    }
+#endif
+    systemAlarms.isRemindingIndex = index;
+    // uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_ALARM_CLOCK_ID);
+    sys_cb.cover_index = REMIND_COVER_ALARM;
+    sys_cb.remind_tag = true;
+
+#if UTE_CUSTOM_ALARM_MOTOR_DURATION_TIME//客户定制通闹钟规则
+    uteDrvMotorStart(UTE_CUSTOM_ALARM_MOTOR_DURATION_TIME,UTE_CUSTOM_ALARM_MOTOR_INTERVAL_TIME,UTE_CUSTOM_ALARM_MOTOR_DURATION_TIMES);
+#else
+    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,duration);
+#endif
+    UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,duration=%02d", __func__, duration);
+#if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
+    if(!uteModuleLocalRingtoneGetMuteStatus())
+    {
+        uteModuleLocalRingtonePlayRing(RINGTON_TYPE_ALARM);
+    }
+#endif
+}
+#endif
+
+#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
+/**
+*@brief  添加闹钟下次提醒时间信息
+*@param[in] uint8_t i
+*@param[in] bool isCurrAlarm 如果是当前闹钟，就设置三次重复提醒。如果是重复的闹钟就减少一次提醒次数，提醒次数为0时清除信息
+*@author    Casen
+*@date      2022-01-22
+*/
+void uteModuleSystemtimeAlarmAddRepeatRemindInfo(uint8_t i,bool isCurrAlarm)
+{
+    uint8_t hour = (isCurrAlarm)?systemAlarms.alarmParam[i].hour:systemAlarms.alarmParam[i].alarmRepeat.repeatRemindHour;
+    uint8_t min = (isCurrAlarm)?systemAlarms.alarmParam[i].min:systemAlarms.alarmParam[i].alarmRepeat.repeatRemindMin;
+    if(min+ALARM_REPEAT_REMIND_DEFAULT_TIME_MIN>=60)
+    {
+        min = min+ALARM_REPEAT_REMIND_DEFAULT_TIME_MIN-60;
+        if(hour == 23)
+        {
+            hour = 0;
+        }
+        else
+        {
+            hour = hour + 1;
+        }
+    }
+    else
+    {
+        min = min + ALARM_REPEAT_REMIND_DEFAULT_TIME_MIN;
+    }
+    if(isCurrAlarm == true)
+    {
+        systemAlarms.cancelCurrAlarmIndex = i+1; //表示第几个闹钟,使用uteAppAlarmRepeatReminderClear 时它会减一
+        systemAlarms.alarmParam[i].alarmRepeat.repeatRemindTimes = ALARM_REPEAT_REMIND_DEFAULT_TIMES;
+    }
+    else
+    {
+        systemAlarms.cancelRepeatAlarmIndex = i+1; //表示第几个闹钟,使用uteAppAlarmRepeatReminderClear 时它会减一
+        if(systemAlarms.alarmParam[i].alarmRepeat.repeatRemindTimes>0)
+        {
+            systemAlarms.alarmParam[i].alarmRepeat.repeatRemindTimes --;
+        }
+    }
+    systemAlarms.alarmParam[i].alarmRepeat.repeatRemindHour = hour;
+    systemAlarms.alarmParam[i].alarmRepeat.repeatRemindMin = min;
+    uteModuleSystemtimeSaveRepeatAlarmConfig(systemAlarms.alarmParam[i].alarmRepeat,i);
+}
+/**
+*@brief  清除闹钟重复提醒的信息
+*@param[in] uint8_t currIndex
+*@param[in] uint8_t repeatIndex
+*@author    Casen
+*@date      2022-01-22
+*/
+void uteModuleSystemtimeAlarmClearRepeatRemindInfo(uint8_t currIndex,uint8_t repeatIndex)
+{
+    if(currIndex > 0 && currIndex <= SYSTEM_TIME_ALARMS_MAX_CNT)
+    {
+        systemAlarms.alarmParam[currIndex - 1].alarmRepeat.repeatRemindTimes = 0;
+        systemAlarms.alarmParam[currIndex - 1].alarmRepeat.repeatRemindHour = 0xff;
+        systemAlarms.alarmParam[currIndex - 1].alarmRepeat.repeatRemindMin = 0xff;
+        systemAlarms.cancelCurrAlarmIndex = 0;
+    }
+    if(repeatIndex>0 && repeatIndex<=SYSTEM_TIME_ALARMS_MAX_CNT)
+    {
+        systemAlarms.alarmParam[repeatIndex - 1].alarmRepeat.repeatRemindTimes = 0;
+        systemAlarms.alarmParam[repeatIndex - 1].alarmRepeat.repeatRemindHour = 0xff;
+        systemAlarms.alarmParam[repeatIndex - 1].alarmRepeat.repeatRemindMin = 0xff;
+        systemAlarms.cancelRepeatAlarmIndex = 0;
+    }
+    if (systemAlarms.alarmParam[currIndex - 1].isSingle)
+    {
+        systemAlarms.alarmParam[currIndex - 1].isOpen = false;
+    }
+    uteModuleSystemtimeSetAlarm(systemAlarms.alarmParam[currIndex - 1],currIndex - 1);
+    uteModuleSystemtimeSaveRepeatAlarmConfig(systemAlarms.alarmParam[currIndex - 1].alarmRepeat,currIndex - 1);
+    uteModuleSystemtimeStartSendAllAlarmData();
+}
+
+/**
+*@brief
+*@details  获取取消当前闹钟重复提醒
+*@author        dengli.lu
+*@date        2022.04.24
+*/
+uint8_t uteModuleSystemtimeAlarmGetCancelCurrAlarmIndex(void)
+{
+    return systemAlarms.cancelCurrAlarmIndex;
+}
+
+/**
+*@brief
+*@details  设置取消当前闹钟重复提醒
+*@author        dengli.lu
+*@date        2022.04.24
+*/
+void uteModuleSystemtimeAlarmSetCancelCurrAlarmIndex(uint8_t cancelCurrAlarmIndex)
+{
+    systemAlarms.cancelCurrAlarmIndex = cancelCurrAlarmIndex;
+}
+/**
+*@brief
+*@details  获取取消重复闹钟信息提醒
+*@author        dengli.lu
+*@date        2022.04.24
+*/
+uint8_t uteModuleSystemtimeAlarmGetCancelRepeatAlarmIndex(void)
+{
+    return systemAlarms.cancelRepeatAlarmIndex;
+}
+
+/**
+*@brief
+*@details  设置取消重复闹钟信息提醒
+*@author        dengli.lu
+*@date        2022.04.24
+*/
+void uteModuleSystemtimeAlarmSetCancelRepeatAlarmIndex(uint8_t cancelRepeatAlarmIndex)
+{
+    systemAlarms.cancelRepeatAlarmIndex = cancelRepeatAlarmIndex;
+}
+#endif
+#if UTE_MODULE_LOCAL_ALARM_SUPPORT
+/*! 有效闹钟数,除去正在设置的闹钟 */
+static uint8_t validAlarmCnt = 0;
+/*! 已发送闹钟数,对数据进行分包处理*/
+static uint8_t hasSendAlarmCnt = 0;
+/**
+*@brief       闹钟数据同步
+*@details
+*@param[in] uint8_t*receive
+*@param[in] uint8_t length
+*@author       huanghe
+*@date       2022-03-24
+*/
+void uteModuleSystemtimeAlarmCmd(uint8_t *receive, uint8_t length)
+{
+    if (receive[1] == 0x00)
+    {
+#if APP_MODULE_RECEIVE_SAVE_TO_FILESYS_SUPPORT
+        uteModuleSystemTimeSaveReceiveData(&receive[2], length - 2, 0x01, true);
+#else
+        memset(systemAlarms.receiveDataBuff, 0, SYSTEM_TIME_ALARMS_MAX_CNT * UTE_MODULE_SYSTEMTIME_ALARM_MAX_NUMBER);
+        memcpy(&systemAlarms.receiveDataBuff[0], &receive[2], length - 2);
+#endif
+        systemAlarms.receiveDataOffset = length - 2;
+        systemAlarms.receiveCrc = 0;
+        for (uint8_t i = 0; i < length-1; i ++)
+        {
+            systemAlarms.receiveCrc ^= receive[i + 1];
+        }
+        uint8_t response[3];
+        memset(response, 0, 3);
+        response[0] = receive[0];
+        response[1] = 0xFB;
+        response[2] = 0x00;
+        uteModuleProfileBleSendToPhone((uint8_t *)&response[0], 3);
+    }
+    else
+    {
+        if (receive[1] == 0xFD)
+        {
+            uint8_t response[3];
+            memset(response, 0, 3);
+            response[0] = receive[0];
+            if ((systemAlarms.receiveCrc == receive[2]) && (systemAlarms.receiveDataOffset >= 15))
+            {
+                response[1] = receive[1];
+                response[2] = systemAlarms.receiveCrc;
+                UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,Crc success = %02x", __func__,systemAlarms.receiveCrc);
+#if APP_MODULE_RECEIVE_SAVE_TO_FILESYS_SUPPORT
+                {
+                    uint8_t path[30];
+                    uint8_t *readBuff = uteModulePlatformMemoryAlloc(SYSTEM_TIME_ALARMS_MAX_CNT * UTE_MODULE_SYSTEMTIME_ALARM_MAX_NUMBER);
+                    void *file;
+                    int32_t fileSize = 0;
+
+                    memset(&path[0], 0, 30);
+                    sprintf((char *)&path[0], "%s/%02d", UTE_MODULE_FILESYSTEM_PROTOCAL_RECEIVE_DIR, 0x01);
+                    if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_RDONLY))
+                    {
+                        uteModuleFilesystemSeek(file, 0, FS_SEEK_END);
+                        fileSize = (uint32_t)uteModuleFilesystemGetFileSize(file);
+                        UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,fileSize=%d %d", __func__, fileSize, systemAlarms.receiveDataOffset);
+                        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+                        uteModuleFilesystemReadData(file, &readBuff[0], fileSize);
+                        uteModuleFilesystemCloseFile(file);
+                        if (systemAlarms.receiveDataOffset == fileSize)
+                            uteModuleSystemtimeSaveAllAlarmInfo(readBuff, systemAlarms.receiveDataOffset);
+                    }
+                    uteModulePlatformMemoryFree(readBuff);
+                }
+#else
+                uteModuleSystemtimeSaveAllAlarmInfo(systemAlarms.receiveDataBuff, systemAlarms.receiveDataOffset);
+#endif
+                uteModuleProfileBleSendToPhone((uint8_t *)&response[0], 3);
+            }
+            else
+            {
+                response[1] = 0xFF;
+                UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,Crc fail = %02x", __func__,systemAlarms.receiveCrc);
+                uteModuleProfileBleSendToPhone((uint8_t *)&response[0], 2);
+            }
+        }
+        else if (receive[1] == 0xAA)
+        {
+            if (uteModuleSystemtimeGetAlarmTotalCnt() == 0)
+            {
+                if (uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_FINAL_ALARM_DELETE_TIME, NULL, NULL))
+                {
+                    uteModuleSystemtimeReadAlarmDelTime();
+                }
+                else
+                {
+                    uint8_t response[10];
+                    memset(response, 0, 10);
+                    response[0] = receive[0];
+                    response[1] = receive[1];
+                    response[2] = 0xff;
+                    response[3] = 0x07;//1970/01/01/00:00:00
+                    response[4] = 0xb2;
+                    response[5] = 0x01;
+                    response[6] = 0x01;
+                    response[7] = 0x00;
+                    response[8] = 0x00;
+                    response[9] = 0x00;
+                    uteModuleProfileBleSendToPhone((uint8_t *)&response[0], 10);
+                }
+            }
+            else
+            {
+                uteModuleSystemtimeStartSendAllAlarmData();
+            }
+        }
+        else if (receive[1] == 0xFC)
+        {
+            uint8_t response[2];
+            memset(response, 0, 2);
+            response[0] = receive[0];
+            response[1] = receive[1];
+            //删除所有闹钟
+            uteModuleSystemtimeDeleteAllAlarm();
+            uteModuleProfileBleSendToPhone((uint8_t *)&response[0], 2);
+        }
+        else
+        {
+            UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,receiveIndex = %d", __func__,receive[1]);
+#if APP_MODULE_RECEIVE_SAVE_TO_FILESYS_SUPPORT
+            uteModuleSystemTimeSaveReceiveData(&receive[2], length - 2, 0x01, false);
+#else
+            memcpy(&systemAlarms.receiveDataBuff[systemAlarms.receiveDataOffset], &receive[2], length - 2);
+#endif
+            systemAlarms.receiveDataOffset += (length - 2);
+            for(uint8_t i = 0; i < length - 1; i ++)
+            {
+                systemAlarms.receiveCrc ^= receive[i + 1];
+                UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,receiveCrc = %02x,receive[%d]=%02x", __func__,systemAlarms.receiveCrc,i+1,receive[i+1]);
+            }
+            uint8_t response[3];
+            memset(response, 0, 3);
+            response[0] = receive[0];
+            response[1] = 0xFB;
+            response[2] = receive[1];
+            uteModuleProfileBleSendToPhone((uint8_t *)&response[0], 3);
+        }
+    }
+}
+
+/**
+*@brief  开始发送闹钟数据
+*@details
+*@param
+*@author        黄鹤
+*@date        2022-04-07
+*/
+void uteModuleSystemtimeStartSendOneAlarmData(void)
+{
+    ute_application_sync_data_param_t *sendParam;
+    uteApplicationCommonGetSyncDataParam(&sendParam);
+    uint8_t sendSize = 0;
+    uint16_t sendMaxLenth = sendParam->currSendMtuSize - 3;   //每个包发送多少字节
+    uint16_t responseBufferSize = 3 + sendMaxLenth;           //每个包发送的运动数据需要开多大的buffer
+    uint8_t *response = uteModulePlatformMemoryAlloc(responseBufferSize);
+    memset(response, 0, responseBufferSize);
+    response[0] = CMD_ALARM_DATA;
+    response[1] = 0xAA;//查询指令
+    response[2] = sendParam->currSendMinIndex;//第几个包
+    sendSize = 3;
+    if (validAlarmCnt == 0)
+    {
+        // end
+        response[2] = 0xFD;
+        response[3] = sendParam->crc;
+        sendSize = 4;
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s, has send alarm cnt = %d", __func__,hasSendAlarmCnt);
+    }
+    else
+    {
+        uint8_t sendOffset = 0;
+        for (uint8_t i = hasSendAlarmCnt; i < systemAlarms.alarmTotalCnt; i ++)
+        {
+            if (systemAlarms.alarmParam[i].isFinish)
+            {
+#if APP_MODULE_ALARM_LABEL_SET_SUPPORT
+                if ((sendSize + systemAlarms.alarmParam[i].labelLenth + 16) <= sendMaxLenth)
+                {
+                    response[3 + sendOffset] = (systemAlarms.alarmParam[i].setYear >> 8) & 0xff;
+                    response[4 + sendOffset] = systemAlarms.alarmParam[i].setYear & 0xff;
+                    response[5 + sendOffset] = systemAlarms.alarmParam[i].setMonth;
+                    response[6 + sendOffset] = systemAlarms.alarmParam[i].setDay;
+                    response[7 + sendOffset] = systemAlarms.alarmParam[i].setHour;
+                    response[8 + sendOffset] = systemAlarms.alarmParam[i].setMin;
+                    response[9 + sendOffset] = systemAlarms.alarmParam[i].setSec;
+                    response[10 + sendOffset] = i + 1;
+                    response[11 + sendOffset] = systemAlarms.alarmParam[i].isOpen;
+                    response[12 + sendOffset] = systemAlarms.alarmParam[i].hour;
+                    response[13 + sendOffset] = systemAlarms.alarmParam[i].min;
+                    response[14 + sendOffset] = systemAlarms.alarmParam[i].weekDay;
+                    response[15 + sendOffset] = systemAlarms.alarmParam[i].durationTimeSec;
+                    response[16 + sendOffset] = systemAlarms.alarmParam[i].jarLevel;
+                    response[17 + sendOffset] = systemAlarms.alarmParam[i].alarmLabel & 0xff;
+                    response[18 + sendOffset] = systemAlarms.alarmParam[i].labelLenth;
+                    memcpy(&response[19 + sendOffset], &systemAlarms.alarmParam[i].label[0], systemAlarms.alarmParam[i].labelLenth);
+                    sendOffset += (systemAlarms.alarmParam[i].labelLenth + 16);
+                    sendSize += (systemAlarms.alarmParam[i].labelLenth + 16);
+                    validAlarmCnt --;
+                    hasSendAlarmCnt ++;
+                }
+#else
+                if ((sendSize + systemAlarms.alarmParam[i].labelLenth + 15) <= sendMaxLenth)
+                {
+                    response[3 + sendOffset] = (systemAlarms.alarmParam[i].setYear >> 8) & 0xff;
+                    response[4 + sendOffset] = systemAlarms.alarmParam[i].setYear & 0xff;
+                    response[5 + sendOffset] = systemAlarms.alarmParam[i].setMonth;
+                    response[6 + sendOffset] = systemAlarms.alarmParam[i].setDay;
+                    response[7 + sendOffset] = systemAlarms.alarmParam[i].setHour;
+                    response[8 + sendOffset] = systemAlarms.alarmParam[i].setMin;
+                    response[9 + sendOffset] = systemAlarms.alarmParam[i].setSec;
+                    response[10 + sendOffset] = i + 1;
+                    response[11 + sendOffset] = systemAlarms.alarmParam[i].isOpen;
+                    response[12 + sendOffset] = systemAlarms.alarmParam[i].hour;
+                    response[13 + sendOffset] = systemAlarms.alarmParam[i].min;
+                    response[14 + sendOffset] = systemAlarms.alarmParam[i].weekDay;
+                    response[15 + sendOffset] = systemAlarms.alarmParam[i].durationTimeSec;
+                    response[16 + sendOffset] = systemAlarms.alarmParam[i].jarLevel;
+                    response[17 + sendOffset] = systemAlarms.alarmParam[i].labelLenth;
+                    memcpy(&response[18 + sendOffset], &systemAlarms.alarmParam[i].label[0], systemAlarms.alarmParam[i].labelLenth);
+                    sendOffset += (systemAlarms.alarmParam[i].labelLenth + 15);
+                    sendSize += (systemAlarms.alarmParam[i].labelLenth + 15);
+                    validAlarmCnt --;
+                    hasSendAlarmCnt ++;
+                }
+#endif
+            }
+        }
+    }
+    if (response[2] == 0xFD)
+    {
+        uteApplicationCommonSyncDataTimerStop();
+    }
+    else
+    {
+        sendParam->currSendMinIndex ++;
+        uteModuleCrc8Bit(&sendParam->crc, &response[2],sendSize - 2);
+    }
+    uteModuleProfileBle50SendToPhone(&response[0], sendSize);
+    uteModulePlatformMemoryFree(response);
+}
+
+/**
+*@brief  开始发送所有闹钟数据
+*@details
+*@author        黄鹤
+*@date        2022-04-02
+*/
+void uteModuleSystemtimeStartSendAllAlarmData(void)
+{
+    ute_application_sync_data_param_t *param;
+    uteApplicationCommonGetSyncDataParam(&param);
+    param->crc = 0;
+    param->currSendMinIndex = 0; //用作发送的包数量
+    param->currSendFileIndex = 0; //已发送的闹钟数据的长度
+    param-> currSendMtuSize = uteApplicationCommonGetMtuSize();
+    validAlarmCnt = 0;
+    for (uint8_t i = 0; i < systemAlarms.alarmTotalCnt; i ++)//计算有效闹钟个数
+    {
+        if (systemAlarms.alarmParam[i].isFinish)
+        {
+            validAlarmCnt ++;
+        }
+    }
+    param->currSendFileSize = validAlarmCnt; //有效闹钟个数
+    hasSendAlarmCnt = 0;
+    uteApplicationCommonRegisterSyncDataTimerFunction(uteModuleSystemtimeStartSendOneAlarmData);
+    uteApplicationCommonSyncDataTimerStart();
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,validAlarmCnt = %d", __func__,validAlarmCnt);
+}
+
+/**
+*@brief  保存所有闹钟参数
+*@details
+*@param[in] uint8_t *AlarmData 闹钟数据
+*@param[in] uint16_t length 数据长度
+*@author        黄鹤
+*@date        2022-04-02
+*/
+void uteModuleSystemtimeSaveAllAlarmInfo(uint8_t *AlarmData,uint16_t length)
+{
+    uint8_t index = 0;//闹钟个数
+    uint8_t i = 0;
+    uint16_t oneAlarmDataLen = 0;//闹钟总长度
+    uint16_t numAlarmDataLen = 0;
+    UTE_MODULE_LOG_BUFF(UTE_LOG_PROTOCOL_LVL, AlarmData, length);
+    if (length > (SYSTEM_TIME_ALARMS_MAX_CNT * UTE_MODULE_SYSTEMTIME_ALARM_MAX_NUMBER))
+    {
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,alarm clock too many", __func__);
+        return;
+    }
+    //删除所有闹钟
+    uteModuleSystemtimeDeleteAllAlarm();
+#if APP_MODULE_ALARM_LABEL_SET_SUPPORT
+    uint8_t alarmClockIndex = 0;
+    //得到接收到的闹钟个数
+    for (i = 0; i < SYSTEM_TIME_ALARMS_MAX_CNT; i ++)
+    {
+        oneAlarmDataLen += (16 + AlarmData[oneAlarmDataLen + 15]);
+        if (oneAlarmDataLen >= length)
+        {
+            index = i + 1;
+            break;
+        }
+    }
+    UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,index = %d", __func__,index);
+    for (i = 0; i < index; i ++)
+    {
+        ute_module_systemtime_alarm_t oneAlarmInfo;
+        //alarmClockIndex = AlarmData[numAlarmDataLen + 7] - 1;
+        alarmClockIndex = i;
+        memset(&oneAlarmInfo.alarmParam[alarmClockIndex], 0, sizeof(ute_module_systemtime_one_alarm_t));
+        oneAlarmInfo.alarmParam[alarmClockIndex].setYear = (AlarmData[numAlarmDataLen + 0] << 8) | AlarmData[numAlarmDataLen + 1];
+        oneAlarmInfo.alarmParam[alarmClockIndex].setMonth = AlarmData[numAlarmDataLen + 2];
+        oneAlarmInfo.alarmParam[alarmClockIndex].setDay = AlarmData[numAlarmDataLen + 3];
+        oneAlarmInfo.alarmParam[alarmClockIndex].setHour = AlarmData[numAlarmDataLen + 4];
+        oneAlarmInfo.alarmParam[alarmClockIndex].setMin = AlarmData[numAlarmDataLen + 5];
+        oneAlarmInfo.alarmParam[alarmClockIndex].setSec = AlarmData[numAlarmDataLen + 6];
+        oneAlarmInfo.alarmParam[alarmClockIndex].index = alarmClockIndex;
+        oneAlarmInfo.alarmParam[alarmClockIndex].isOpen = AlarmData[numAlarmDataLen + 8];
+        oneAlarmInfo.alarmParam[alarmClockIndex].hour = AlarmData[numAlarmDataLen + 9];
+        oneAlarmInfo.alarmParam[alarmClockIndex].min = AlarmData[numAlarmDataLen + 10];
+        oneAlarmInfo.alarmParam[alarmClockIndex].weekDay = AlarmData[numAlarmDataLen + 11];
+        oneAlarmInfo.alarmParam[alarmClockIndex].durationTimeSec = AlarmData[numAlarmDataLen + 12];
+        oneAlarmInfo.alarmParam[alarmClockIndex].jarLevel = AlarmData[numAlarmDataLen + 13];
+        if (AlarmData[numAlarmDataLen + 14] > 0x04)
+            AlarmData[numAlarmDataLen + 14] = 0x00;
+        oneAlarmInfo.alarmParam[alarmClockIndex].alarmLabel = AlarmData[numAlarmDataLen + 14];
+        oneAlarmInfo.alarmParam[alarmClockIndex].labelLenth = AlarmData[numAlarmDataLen + 15];
+        memcpy(&oneAlarmInfo.alarmParam[alarmClockIndex].label[0], &AlarmData[numAlarmDataLen + 16], AlarmData[numAlarmDataLen + 15]);
+        if (AlarmData[numAlarmDataLen + 11] == 0)
+        {
+            oneAlarmInfo.alarmParam[alarmClockIndex].isSingle = true;
+        }
+        else
+        {
+            oneAlarmInfo.alarmParam[alarmClockIndex].isSingle = false;
+        }
+        oneAlarmInfo.alarmParam[alarmClockIndex].isFinish = true;
+        memcpy(&systemAlarms.alarmParam[alarmClockIndex], &oneAlarmInfo.alarmParam[alarmClockIndex], sizeof(ute_module_systemtime_one_alarm_t));
+        uteModuleSystemtimeSaveAlarmInfo(systemAlarms.alarmParam[alarmClockIndex], alarmClockIndex);
+        numAlarmDataLen += (16 + AlarmData[numAlarmDataLen + 15]);
+    }
+#else
+    //得到接收到的闹钟个数
+    for (i = 0; i < SYSTEM_TIME_ALARMS_MAX_CNT; i ++)
+    {
+        oneAlarmDataLen += (15 + AlarmData[oneAlarmDataLen + 14]);
+        if (oneAlarmDataLen >= length)
+        {
+            index = i + 1;
+            break;
+        }
+
+    }
+    for (i = 0; i < index; i ++)
+    {
+        ute_module_systemtime_alarm_t oneAlarmInfo;
+        uint8_t alarmClockIndex = AlarmData[numAlarmDataLen + 7] - 1;
+        memset(&oneAlarmInfo.alarmParam[alarmClockIndex], 0, sizeof(ute_module_systemtime_one_alarm_t));
+        oneAlarmInfo.alarmParam[alarmClockIndex].setYear = (AlarmData[numAlarmDataLen + 0] << 8) | AlarmData[numAlarmDataLen + 1];
+        oneAlarmInfo.alarmParam[alarmClockIndex].setMonth = AlarmData[numAlarmDataLen + 2];
+        oneAlarmInfo.alarmParam[alarmClockIndex].setDay = AlarmData[numAlarmDataLen + 3];
+        oneAlarmInfo.alarmParam[alarmClockIndex].setHour = AlarmData[numAlarmDataLen + 4];
+        oneAlarmInfo.alarmParam[alarmClockIndex].setMin = AlarmData[numAlarmDataLen + 5];
+        oneAlarmInfo.alarmParam[alarmClockIndex].setSec = AlarmData[numAlarmDataLen + 6];
+        oneAlarmInfo.alarmParam[alarmClockIndex].index = alarmClockIndex;
+        oneAlarmInfo.alarmParam[alarmClockIndex].isOpen = AlarmData[numAlarmDataLen + 8];
+        oneAlarmInfo.alarmParam[alarmClockIndex].hour = AlarmData[numAlarmDataLen + 9];
+        oneAlarmInfo.alarmParam[alarmClockIndex].min = AlarmData[numAlarmDataLen + 10];
+        oneAlarmInfo.alarmParam[alarmClockIndex].weekDay = AlarmData[numAlarmDataLen + 11];
+        oneAlarmInfo.alarmParam[alarmClockIndex].durationTimeSec = AlarmData[numAlarmDataLen + 12];
+        oneAlarmInfo.alarmParam[alarmClockIndex].jarLevel = AlarmData[numAlarmDataLen + 13];
+        oneAlarmInfo.alarmParam[alarmClockIndex].labelLenth = AlarmData[numAlarmDataLen + 14];
+        memcpy(&oneAlarmInfo.alarmParam[alarmClockIndex].label[0], &AlarmData[numAlarmDataLen + 15], AlarmData[numAlarmDataLen + 14]);
+        oneAlarmInfo.alarmParam[alarmClockIndex].alarmLabel = 0;
+        if (AlarmData[numAlarmDataLen + 11] == 0)
+        {
+            oneAlarmInfo.alarmParam[alarmClockIndex].isSingle = true;
+        }
+        else
+        {
+            oneAlarmInfo.alarmParam[alarmClockIndex].isSingle = false;
+        }
+        oneAlarmInfo.alarmParam[alarmClockIndex].isFinish = true;
+        memcpy(&systemAlarms.alarmParam[alarmClockIndex], &oneAlarmInfo.alarmParam[alarmClockIndex], sizeof(ute_module_systemtime_one_alarm_t));
+        uteModuleSystemtimeSaveAlarmInfo(systemAlarms.alarmParam[alarmClockIndex], alarmClockIndex);
+        numAlarmDataLen += (15 + AlarmData[numAlarmDataLen + 14]);
+    }
+#endif
+    uteModuleSystemtimeSetAlarmTotalCnt(index);
+}
+
+/**
+*@brief    保存最后一个闹钟被删除的时间戳
+*@details
+*@author        黄鹤
+*@date        2022-04-25
+*/
+void uteModuleSystemtimeSaveAlarmDelTime(void)
+{
+    /*! 保存到文件zn.zeng, 2021-08-18  */
+    void *file;
+    uint8_t writebuff[7];
+    writebuff[0] = (systemTime.year >> 8) & 0xff;
+    writebuff[1] = systemTime.year & 0xff;
+    writebuff[2] = systemTime.month;
+    writebuff[3] = systemTime.day;
+    writebuff[4] = systemTime.hour;
+    writebuff[5] = systemTime.min;
+    writebuff[6] = systemTime.sec;
+    UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,isDistanceMi=%d,is12HourTime=%d,time.zone=%d,languageId=%d", __func__,systemTime.isDistanceMi,systemTime.is12HourTime,systemTime.zone,systemTime.languageId);
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_FINAL_ALARM_DELETE_TIME, &file, FS_O_WRONLY | FS_O_CREAT))//0 0 8 2 0
+    {
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemWriteData(file, &writebuff[0], 7);
+        uteModuleFilesystemCloseFile(file);
+    }
+}
+/**
+*@brief    发送最后一个闹钟被删除的时间戳
+*@details
+*@author        黄鹤
+*@date        2022-04-25
+*/
+void uteModuleSystemtimeReadAlarmDelTime(void)
+{
+    /*! 保存到文件zn.zeng, 2021-08-18  */
+    void *file;
+    uint8_t readbuff[7];
+    memset(&readbuff[0], 0, 7);
+    uint8_t *response = uteModulePlatformMemoryAlloc(10);
+    memset(response, 0, 10);
+    response[0] = CMD_ALARM_DATA;
+    response[1] = 0xAA;//查询指令
+    response[2] = 0xFF;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_FINAL_ALARM_DELETE_TIME, &file, FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemReadData(file, &readbuff[0], 7);
+        uteModuleFilesystemCloseFile(file);
+    }
+    response[3] =  readbuff[0];
+    response[4] =  readbuff[1];
+    response[5] =  readbuff[2];
+    response[6] =  readbuff[3];
+    response[7] =  readbuff[4];
+    response[8] =  readbuff[5];
+    response[9] =  readbuff[6];
+    uteModuleProfileBleSendToPhone((uint8_t *)&response[0], 10);
+    uteModulePlatformMemoryFree(response);
+}
+
+/**
+*@brief  更新闹钟时间戳，删除一个闹钟，其他闹钟时间戳全部变为最新
+*@details
+*@return  闹钟个数1~8
+*@author       dengli.lu
+*@date        2022-05-09
+*/
+void uteModuleSystemtimeUpdataAllAlarm(void)
+{
+    for(uint8_t i = 0; i < systemAlarms.alarmTotalCnt; i++)
+    {
+        ute_module_systemtime_one_alarm_t setAlarm;
+        uteModuleSystemtimeGetAlarm(&setAlarm,i);
+        uteModuleSystemtimeSetAlarm(setAlarm,i);
+    }
+}
+#endif
+
+/**
+*@brief
+*@details  获取闹钟正在提醒的索引函数
+*@author        dengli.lu
+*@date        2022.04.24
+*/
+uint8_t uteModuleSystemtimeAlarmGetRemindingIndex(void)
+{
+    return systemAlarms.isRemindingIndex;
+}
+
 /**
 *@brief  系统时间每秒处理函数
 *@details  系统时间每秒处理总入口
@@ -328,8 +1289,10 @@ void uteModuleSystemtimeSecondCb(void)
     }
     if (uteApplicationCommonIsStartupFinish())
     {
+        uteModulePlatformTakeMutex(uteModuleSystemtimeMute);
         uteModuleSystemtimeChange(&systemTime);
         systemTime.week = uteModuleSystemtimeGetWeek(systemTime.year,systemTime.month,systemTime.day);
+        uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
         if(systemTime.isSettingTime)
         {
             systemTime.isSettingTime = false;
@@ -344,6 +1307,74 @@ void uteModuleSystemtimeSecondCb(void)
 #endif
         if (systemTime.sec == 0)
         {
+#if UTE_MODULE_LOCAL_ALARM_REMIND_USER_HANDLE_SUPPORT
+            for (uint8_t i = 0; i < systemAlarms.alarmTotalCnt; i++)
+            {
+                if (systemAlarms.alarmParam[i].isSingle)
+                {
+                    //单次闹钟只判断时分，最新一次到达该时间后闹钟响，之后关闭该闹钟 xjc modify 20220104
+                    if (
+                        (systemTime.hour == systemAlarms.alarmParam[i].hour) &&
+                        (systemTime.min == systemAlarms.alarmParam[i].min) &&
+                        (systemAlarms.alarmParam[i].durationTimeSec) &&
+                        (systemAlarms.alarmParam[i].isOpen)
+#if UTE_MODULE_LOCAL_ALARM_SUPPORT
+                        && (systemAlarms.alarmParam[i].isFinish)
+#endif
+                    )
+                    {
+                        uteModuleSystemtimeAlarmCb(systemAlarms.alarmParam[i].durationTimeSec,i);
+#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
+                        uteModuleSystemtimeAlarmAddRepeatRemindInfo(i,true);
+                        if((!systemAlarms.alarmParam[i].alarmRepeat.isRepeatRemindOpen)||(systemAlarms.alarmParam[i].alarmRepeat.repeatRemindTimes == 0))
+#endif
+                        {
+                            systemAlarms.alarmParam[i].isOpen = false;
+#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
+                            systemAlarms.alarmParam[i].alarmRepeat.repeatRemindHour = 0xff;
+                            systemAlarms.alarmParam[i].alarmRepeat.repeatRemindMin = 0xff;
+                            systemAlarms.alarmParam[i].alarmRepeat.repeatRemindTimes = 0;
+                            uteModuleSystemtimeSaveRepeatAlarmConfig(systemAlarms.alarmParam[i].alarmRepeat,i);
+#endif
+                            uteModuleSystemtimeSetAlarm(systemAlarms.alarmParam[i],i);
+                            uteModuleSystemtimeStartSendAllAlarmData();
+                        }
+                    }
+                }
+                else
+                {
+                    uint8_t week = uteModuleSystemtimeGetWeek(systemTime.year, systemTime.month, systemTime.day);
+                    if (((1 << week)&systemAlarms.alarmParam[i].weekDay)
+                        && (systemTime.hour == systemAlarms.alarmParam[i].hour)
+                        && (systemTime.min == systemAlarms.alarmParam[i].min)
+                        && (systemAlarms.alarmParam[i].durationTimeSec)
+                        && (systemAlarms.alarmParam[i].isOpen)
+#if UTE_MODULE_LOCAL_ALARM_SUPPORT
+                        && (systemAlarms.alarmParam[i].isFinish)
+#endif
+                       )
+                    {
+#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
+                        uteModuleSystemtimeAlarmAddRepeatRemindInfo(i,true);
+#endif
+                        uteModuleSystemtimeAlarmCb(systemAlarms.alarmParam[i].durationTimeSec,i);
+                    }
+                }
+#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
+                if((systemAlarms.alarmParam[i].alarmRepeat.isRepeatRemindOpen)
+                   && (systemAlarms.alarmParam[i].alarmRepeat.repeatRemindTimes > 0)
+                   && (systemAlarms.alarmParam[i].alarmRepeat.repeatRemindHour == systemTime.hour)
+                   && (systemAlarms.alarmParam[i].alarmRepeat.repeatRemindMin == systemTime.min))
+                {
+                    uteModuleSystemtimeAlarmAddRepeatRemindInfo(i,false);
+                    uteModuleSystemtimeAlarmCb(systemAlarms.alarmParam[i].durationTimeSec,i);
+                }
+#endif
+            }
+#endif
+#if UTE_MODULE_LOCAL_SET_MENSTRUAL_CYCLE_SUPPORT && UTE_MODULE_SCREENS_MENSTRUAL_NOTIFY_SUPPORT
+            uteModuleMenstrualCycleRemindCb();
+#endif
             uteModuleSystemtimeSaveTimeInfo();
         }
         for (uint8_t i = 0; i < systemTimeRegisterData.regCnt; i++)
@@ -577,6 +1608,67 @@ bool uteModuleSystemtimeIsSleepTime(void)
     }
 }
 /**
+*@brief  保存闹钟参数
+*@details
+*@param[in](ute_module_systemtime_one_alarm_t value,uint8_t index)
+*@author        zn.zeng
+*@date        2021-08-21
+*/
+void uteModuleSystemtimeSaveAlarmInfo(ute_module_systemtime_one_alarm_t value,uint8_t index)
+{
+    /*! 保存到文件zn.zeng, 2021-08-21*/
+    void *file;
+    uint8_t writebuff[UTE_MODULE_SYSTEMTIME_ALARM_SIZE];
+    memset(&writebuff[0], 0, UTE_MODULE_SYSTEMTIME_ALARM_SIZE);
+    if (index > (SYSTEM_TIME_ALARMS_MAX_CNT - 1))
+    {
+        UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,index is too max", __func__);
+        return;
+    }
+    memcpy(&systemAlarms.alarmParam[index],&value,sizeof(ute_module_systemtime_one_alarm_t));
+    writebuff[0] = systemAlarms.alarmParam[index].year >> 8 & 0xff;
+    writebuff[1] = systemAlarms.alarmParam[index].year & 0xff;
+    writebuff[2] = systemAlarms.alarmParam[index].month;
+    writebuff[3] = systemAlarms.alarmParam[index].day;
+    writebuff[4] = systemAlarms.alarmParam[index].weekDay;
+    writebuff[5] = systemAlarms.alarmParam[index].hour;
+    writebuff[6] = systemAlarms.alarmParam[index].min;
+    writebuff[7] = systemAlarms.alarmParam[index].sec;
+    writebuff[8] = systemAlarms.alarmParam[index].isSingle;
+    writebuff[9] = systemAlarms.alarmParam[index].durationTimeSec;
+    writebuff[10] = systemAlarms.alarmParam[index].isOpen;
+#if UTE_MODULE_SCREENS_LOCAL_ALARM_LABEL_SUPPORT
+    writebuff[11] = systemAlarms.alarmParam[index].setYear >>8 & 0xff;
+    writebuff[12] = systemAlarms.alarmParam[index].setYear & 0xff;
+    writebuff[13] = systemAlarms.alarmParam[index].setMonth;
+    writebuff[14] = systemAlarms.alarmParam[index].setDay;
+    writebuff[15] = systemAlarms.alarmParam[index].setHour;
+    writebuff[16] = systemAlarms.alarmParam[index].setMin;
+    writebuff[17] = systemAlarms.alarmParam[index].setSec;
+    writebuff[18] = systemAlarms.alarmParam[index].index;
+    writebuff[19] = systemAlarms.alarmParam[index].labelLenth;
+    writebuff[20] = systemAlarms.alarmParam[index].alarmLabel >> 8 & 0xff;
+    writebuff[21] = systemAlarms.alarmParam[index].alarmLabel & 0xff;
+    memcpy(&writebuff[22], &systemAlarms.alarmParam[index].label[0], systemAlarms.alarmParam[index].labelLenth);
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,alarmLabel=%d", __func__, systemAlarms.alarmParam[index].alarmLabel);
+#endif
+    uint8_t path[20];
+    memset(&path[0], 0, 20);
+    sprintf((char *)&path[0], "%s/%02d", UTE_MODULE_FILESYSTEM_ALARMINFO_DIR, index);
+    if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_WRONLY | FS_O_CREAT | FS_O_TRUNC))
+    {
+        uteModuleFilesystemWriteData(file, &writebuff[0], UTE_MODULE_SYSTEMTIME_ALARM_SIZE);
+        uteModuleFilesystemCloseFile(file);
+        UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,isSingle=%d,hour=%d,min=%d", __func__,value.isSingle,value.hour,value.min);
+        UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,index=%d,weekDay=0x%x,durationTimeSec=%d.isOpen=%d", __func__,index,value.weekDay,value.durationTimeSec,value.isOpen);
+    }
+    ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
+    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_ALARMINFO_DIR, dirInfo, NULL);
+    systemAlarms.alarmTotalCnt = dirInfo->filesCnt;
+    uteModulePlatformMemoryFree(dirInfo);
+    UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,alarmTotalCnt = %d", __func__,systemAlarms.alarmTotalCnt);
+}
+/**
 *@brief    保存时间信息
 *@details
 *@author        zn.zeng
@@ -651,6 +1743,12 @@ void uteModuleSystemtimeSetTimeZone(int8_t zone)
 
 void uteModuleSystemtimeSetLanguage(uint16_t id)
 {
+#if (!SCREEN_TITLE_MULTIPLE_CHINESE_LANGUAGE_SUPPORT)
+    if(id == 0x01)
+    {
+        id = 0x02;
+    }
+#endif
     systemTime.languageId=id;
     systemTime.isWatchSetLangage = true;
     UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,languageId=%d", __func__,systemTime.languageId);
@@ -826,200 +1924,66 @@ void uteModuleSystemTimeLocalSetHourMin(uint8_t hour,uint8_t min)
     uteModuleSystemtimeSetTime(set);
 }
 
+
+#if APP_MODULE_RECEIVE_SAVE_TO_FILESYS_SUPPORT
 /**
-*@brief  设置闹钟
+*@brief             保存从APP接收到的数据
 *@details
-*@param[in] ute_module_systemtime_one_alarm_t set  传入要设置闹钟参数的指针
-*@param[in] uint8_t index 所需要设置的闹钟序号，从0开始
-*@author        zn.zeng
-*@date        Jun 29, 2021
+*@return
+*@author      wuhuowang
+*@date        2022-12-16
 */
-
-void uteModuleSystemtimeSetAlarm(ute_module_systemtime_one_alarm_t set, uint8_t index)
+void uteModuleSystemTimeSaveReceiveData(uint8_t *data, uint8_t length, uint8_t index, bool isfirstFlag)
 {
-    if (index > (SYSTEM_TIME_ALARMS_MAX_CNT - 1))
-    {
-        UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,index is too max", __func__);
-        return;
-    }
-    uteModulePlatformTakeMutex(uteModuleSystemtimeMute);
-    memcpy(&systemAlarms.alarmParam[index], &set, sizeof(ute_module_systemtime_one_alarm_t));
-    uteModuleSystemtimeSaveAlarmInfo(systemAlarms.alarmParam[index],index);
-    uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
-}
-
-/**
-*@brief  获取闹钟
-*@details
-*@param[in] ute_module_systemtime_one_alarm_t *set  传入要设置闹钟参数的指针
-*@param[in] uint8_t index 所需要设置的闹钟序号，从0开始
-*@author        zn.zeng
-*@date        2021-08-21
-*/
-void uteModuleSystemtimeGetAlarm(ute_module_systemtime_one_alarm_t *set, uint8_t index)
-{
-    if (index > (SYSTEM_TIME_ALARMS_MAX_CNT - 1))
-    {
-        UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,index is too max", __func__);
-        return;
-    }
-    uteModulePlatformTakeMutex(uteModuleSystemtimeMute);
-    memcpy(set,&systemAlarms.alarmParam[index], sizeof(ute_module_systemtime_one_alarm_t));
-    uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
-}
-
-
-/**
-*@brief  删除闹钟
-*@details
-*@param[in] uint8_t index 所需要删除的闹钟序号，从0开始
-*@author       dengli.lu
-*@date        2021-11-29
-*/
-void uteModuleSystemtimeDeleteAlarm(uint8_t index)
-{
-    if (index > (SYSTEM_TIME_ALARMS_MAX_CNT - 1))
-    {
-        UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,index is too max", __func__);
-        return;
-    }
-    uint8_t beforeTotalCnt = systemAlarms.alarmTotalCnt;
-    uint8_t path[20];
-    memset(&path[0],0,20);
-    sprintf((char *)&path[0],"%s/%02d",UTE_MODULE_FILESYSTEM_ALARMINFO_DIR,index);
-    UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,index = %d,beforeTotalCnt=%d", __func__,index,beforeTotalCnt);
-    memset(&systemAlarms.alarmParam[index],0,sizeof(ute_module_systemtime_one_alarm_t));
-    systemAlarms.alarmParam[index].isFinish = false;
-    uteModuleFilesystemDelFile((char *)&path[0]);
-    ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
-    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_ALARMINFO_DIR, dirInfo, NULL);
-    if((index+1)<beforeTotalCnt)//删除最后一个，不需要重新命名
-    {
-        uteModulePlatformTakeMutex(uteModuleSystemtimeMute);
-        for(uint8_t i = index+1; i <beforeTotalCnt ; i++)
-        {
-            uint8_t oldPath[20],newPath[20];
-            memset(&oldPath[0],0,20);
-            memset(&newPath[0],0,20);
-            sprintf((char *)&oldPath[0],"%s/%02d",UTE_MODULE_FILESYSTEM_ALARMINFO_DIR,i);
-            sprintf((char *)&newPath[0],"%s/%02d",UTE_MODULE_FILESYSTEM_ALARMINFO_DIR,i-1);
-            UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,oldPath=%s,newPath=%s", __func__,oldPath,newPath);
-            uteModuleFilesystemRenameFile((char *)oldPath,(char *)newPath);
-            memcpy(&systemAlarms.alarmParam[i-1],&systemAlarms.alarmParam[i],sizeof(ute_module_systemtime_one_alarm_t));
-        }
-        systemAlarms.alarmParam[beforeTotalCnt-1].weekDay = 0;
-        uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
-    }
-    systemAlarms.alarmTotalCnt = dirInfo->filesCnt;
-    UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,alarmTotalCnt = %d", __func__,systemAlarms.alarmTotalCnt);
-#if (UTE_LOG_TIME_LVL&&UTE_MODULE_LOG_SUPPORT)
-    for(uint8_t i = 0; i <systemAlarms.alarmTotalCnt ; i++)
-    {
-        UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,hour=%d,min = %d", __func__,systemAlarms.alarmParam[i].hour,systemAlarms.alarmParam[i].min);
-    }
-    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_ALARMINFO_DIR, dirInfo, NULL);
-#endif
-    uteModulePlatformMemoryFree(dirInfo);
-
-}
-
-/**
-*@brief  保存闹钟参数
-*@details
-*@param[in](ute_module_systemtime_one_alarm_t value,uint8_t index)
-*@author        zn.zeng
-*@date        2021-08-21
-*/
-void uteModuleSystemtimeSaveAlarmInfo(ute_module_systemtime_one_alarm_t value,uint8_t index)
-{
-    /*! 保存到文件zn.zeng, 2021-08-21*/
+    uint8_t path[40];
     void *file;
-    uint8_t writebuff[15];
-    memset(&writebuff[0],0,15);
-    if (index > (SYSTEM_TIME_ALARMS_MAX_CNT - 1))
+    int32_t fileSize = 0;
+
+    if (isfirstFlag == true)
     {
-        UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,index is too max", __func__);
-        return;
+        uteModuleSystemTimeDeleteReceiveData();
     }
-    memcpy(&systemAlarms.alarmParam[index],&value,sizeof(ute_module_systemtime_one_alarm_t));
-    writebuff[0] = systemAlarms.alarmParam[index].year>>8&0xff;
-    writebuff[1] = systemAlarms.alarmParam[index].year&0xff;
-    writebuff[2] = systemAlarms.alarmParam[index].month;
-    writebuff[3] = systemAlarms.alarmParam[index].day;
-    writebuff[4] = systemAlarms.alarmParam[index].weekDay;
-    writebuff[5] = systemAlarms.alarmParam[index].hour;
-    writebuff[6] = systemAlarms.alarmParam[index].min;
-    writebuff[7] = systemAlarms.alarmParam[index].sec;
-    writebuff[8] = systemAlarms.alarmParam[index].isSingle;
-    writebuff[9] = systemAlarms.alarmParam[index].durationTimeSec;
-    writebuff[10] = systemAlarms.alarmParam[index].isOpen;
-#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
-    writebuff[11] = systemAlarms.alarmParam[index].isRepeatRemindOpen;
-    writebuff[12] = systemAlarms.alarmParam[index].repeatRemindHour;
-    writebuff[13] = systemAlarms.alarmParam[index].repeatRemindMin;
-    writebuff[14] = systemAlarms.alarmParam[index].repeatRemindTimes;
-#endif
-    uint8_t path[20];
-    memset(&path[0],0,20);
-    sprintf((char *)&path[0],"%s/%02d",UTE_MODULE_FILESYSTEM_ALARMINFO_DIR,index);
-    if(uteModuleFilesystemOpenFile((char *)&path[0],&file,FS_O_WRONLY|FS_O_CREAT|FS_O_TRUNC))
+    memset(&path[0], 0, 40);
+    sprintf((char *)&path[0], "%s/%02d", UTE_MODULE_FILESYSTEM_PROTOCAL_RECEIVE_DIR, index);
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,save file=%s", __func__, &path[0]);
+    if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_WRONLY | FS_O_CREAT))
     {
-        uteModuleFilesystemWriteData(file,&writebuff[0],15);
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_END);
+        fileSize = uteModuleFilesystemGetFileSize(file);
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,fileSize=%d", __func__, fileSize);
+        uteModuleFilesystemWriteData(file, data, length);
         uteModuleFilesystemCloseFile(file);
-        UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,isSingle=%d,hour=%d,min=%d", __func__,value.isSingle,value.hour,value.min);
-        UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,index=%d,weekDay=0x%x,durationTimeSec=%d.isOpen=%d", __func__,index,value.weekDay,value.durationTimeSec,value.isOpen);
     }
-    ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
-    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_ALARMINFO_DIR, dirInfo, NULL);
-    systemAlarms.alarmTotalCnt = dirInfo->filesCnt;
-    uteModulePlatformMemoryFree(dirInfo);
-    UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,alarmTotalCnt = %d", __func__,systemAlarms.alarmTotalCnt);
 }
 
 /**
-*@brief  设置闹钟显示索引
+*@brief             删除从APP接收到的数据
 *@details
-*@param[in] uint8_t index 所需要设置的闹钟索引1~8
-*@author       dengli.lu
-*@date        2021-11-29
+*@return
+*@author      wuhuowang
+*@date        2022-12-16
 */
-void uteModuleSystemtimeSetAlarmDisplayIndex(uint8_t alarmDisplayIndex)
+void uteModuleSystemTimeDeleteReceiveData(void)
 {
-    systemAlarms.alarmDisplayIndex = alarmDisplayIndex;
+    uint8_t path[40];
+    uint8_t i = 0;
+    ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
+
+    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_PROTOCAL_RECEIVE_DIR, dirInfo, NULL);
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,dirInfo->filesCnt=%d", __func__, dirInfo->filesCnt);
+    if (dirInfo->filesCnt > 0)
+    {
+        for (i = 0; i < dirInfo->filesCnt; i ++)
+        {
+            memset(&path[0], 0, 40);
+            sprintf((char *)&path[0],"%s/%s", UTE_MODULE_FILESYSTEM_PROTOCAL_RECEIVE_DIR, &dirInfo->filesName[i][0]);
+            UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,del file=%s", __func__, &path[i]);
+            uteModuleFilesystemDelFile((char *)&path[0]);
+        }
+    }
+    uteModulePlatformMemoryFree(dirInfo);
 }
-/**
-*@brief  获取闹钟显示索引
-*@details
-*@return  闹钟索引1~8
-*@author       dengli.lu
-*@date        2021-11-29
-*/
-uint8_t uteModuleSystemtimeGetAlarmDisplayIndex(void)
-{
-    return systemAlarms.alarmDisplayIndex;
-}
-/**
-*@brief  设置当前闹钟数量
-*@details
-*@param[in] uint8_t index 所需要设置的闹钟数量1~8
-*@author       dengli.lu
-*@date        2021-11-29
-*/
-void uteModuleSystemtimeSetAlarmTotalCnt(uint8_t alarmTotalCnt)
-{
-    systemAlarms.alarmTotalCnt = alarmTotalCnt;
-}
-/**
-*@brief  获取闹钟数量
-*@details
-*@return  闹钟索引1~8
-*@author       dengli.lu
-*@date        2021-11-29
-*/
-uint8_t uteModuleSystemtimeGetAlarmTotalCnt(void)
-{
-    return systemAlarms.alarmTotalCnt;
-}
+#endif
 
 
 ///适配中科平台接口（闹钟）
@@ -1229,7 +2193,7 @@ uint8_t uteModuleSystemtimeAlarmEdit(uint8_t index, bool enable, uint8_t cycle, 
     set->min = alarm_minute;
     set->sec = 0;
 #if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT    //编辑闹钟默认添加贪睡提醒次数
-    set->repeatRemindTimes = ALARM_REPEAT_REMIND_DEFAULT_TIMES;
+    set->alarmRepeat.repeatRemindTimes = ALARM_REPEAT_REMIND_DEFAULT_TIMES;
 #endif
 //    uteModuleSystemtimeSetAlarmTotalCnt(uteModuleSystemtimeGetAlarmTotalCnt()+1);
     uteModuleSystemtimeSetAlarm(*set, index);
@@ -1247,6 +2211,12 @@ void uteModuleSystemtimeSetAlarmRingIndex(uint8_t index)
     systemAlarms.isRemindingIndex = index;
 }
 #if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
+
+// 贪睡时显示对应闹钟为打开状态
+#ifndef UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_DISPLAY_ALARM_OPEN
+#define UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_DISPLAY_ALARM_OPEN 0
+#endif
+
 /**
  * @brief 处理闹钟的重复提醒功能
  *
@@ -1267,15 +2237,15 @@ void ute_moduleSystemtimeAlarmRepeatRemindHandle(ute_module_systemtime_one_alarm
 
     UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,alarm->repeatRemindTimes = %d", __func__, alarm->repeatRemindTimes);
     // 开启重复提醒功能并减少剩余提醒次数
-    alarm->isRepeatRemindOpen = true;
-    if(alarm->repeatRemindTimes > 0)
+    alarm->alarmRepeat.isRepeatRemindOpen = true;
+    if(alarm->alarmRepeat.repeatRemindTimes > 0)
     {
-        alarm->repeatRemindTimes--;
+        alarm->alarmRepeat.repeatRemindTimes--;
     }
 
     // 计算下一次提醒时间（当前时间 + 默认贪睡时间）
-    uint8_t hour_later = alarm->repeatRemindHour;
-    uint8_t min_later = alarm->repeatRemindMin + ALARM_REPEAT_REMIND_DEFAULT_TIME_MIN;
+    uint8_t hour_later = alarm->alarmRepeat.repeatRemindHour;
+    uint8_t min_later = alarm->alarmRepeat.repeatRemindMin + ALARM_REPEAT_REMIND_DEFAULT_TIME_MIN;
 
     // 处理分钟进位和小时溢出
     if(min_later > 59)
@@ -1289,11 +2259,11 @@ void ute_moduleSystemtimeAlarmRepeatRemindHandle(ute_module_systemtime_one_alarm
     }
 
     // 更新闹钟的下次提醒时间并设置闹钟
-    alarm->repeatRemindHour = hour_later;
-    alarm->repeatRemindMin = min_later;
+    alarm->alarmRepeat.repeatRemindHour = hour_later;
+    alarm->alarmRepeat.repeatRemindMin = min_later;
     uteModuleSystemtimeSetAlarm(*alarm,index);
 
-#if GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT || GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
+#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_DISPLAY_ALARM_OPEN || (GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT || GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT)
     // 对于单次闹钟的特殊处理：根据剩余重复次数决定是否保持闹钟使能状态
     UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,alarm->repeatRemindTimes = %d", __func__, alarm->repeatRemindTimes);
     if (uteModuleSystemtimeGetAlarmCycle(index) & BIT(7))
@@ -1309,4 +2279,34 @@ void ute_moduleSystemtimeAlarmRepeatRemindHandle(ute_module_systemtime_one_alarm
     }
 #endif
 }
+
+#if UTE_MODULE_SCREENS_LOCAL_ALARM_LABEL_SUPPORT
+/**
+ * @brief        对某个闹钟设置标签
+ * @details      有效标签，NULL_LABEL、ALARM_BUTTON_CLICK、WAKING_BUTTON_CLICK、MEETING_BUTTON_CLICK、APPOINTMENT_BUTTON_CLICK、DINNER_BUTTON_CLICK，分别对应：空 闹钟，起床，会议，约会，聚餐
+ * @param[in]    index 闹钟索引
+ * @param[int]   label 闹钟标签
+ * @return       void*
+ * @author       Wang.Luo
+ * @date         2025-07-14
+ */
+void ute_moduleSystemtimeAlarmSetLabel(uint8_t index, uint16_t label)
+{
+    if (index > (SYSTEM_TIME_ALARMS_MAX_CNT - 1))
+    {
+        UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,index is too max", __func__);
+        return;
+    }
+    UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,index:%d label:%d", __func__,index,label);
+    uteModulePlatformTakeMutex(uteModuleSystemtimeMute);
+#if APP_MODULE_ALARM_LABEL_SET_SUPPORT
+    systemAlarms.alarmParam[index].alarmLabel = label & 0xff;
+#else
+    systemAlarms.alarmParam[index].alarmLabel = label;
+#endif
+    uteModuleSystemtimeSaveAlarmInfo(systemAlarms.alarmParam[index],index);
+    uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
+}
+#endif
+
 #endif

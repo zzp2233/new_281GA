@@ -1584,6 +1584,16 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
         }
         break;
 
+        case MSGBOX_MSG_TYPE_BINDING:
+        {
+            //msg
+            compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
+            compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y,
+                                       GUI_SCREEN_WIDTH, 80);
+            compo_textbox_set_multiline(txt_msg, true);
+            compo_textbox_set(txt_msg, msg);
+        }
+        break;
 
         case MSGBOX_MSG_TYPE_NONE:
         {
@@ -1684,10 +1694,10 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             compo_button_set_pos(btn, GUI_SCREEN_WIDTH/4+5,
                                  GUI_SCREEN_HEIGHT - gui_image_get_size(UI_BUF_I341001_20_ALARM_CLOCK_CENCEL_BIN).hei/2 - 20);
 
-            btn = compo_button_create_by_image(frm, UI_BUF_I341001_20_ALARM_CLOCK_CONFRIM2_BIN);
+            btn = compo_button_create_by_image(frm, UI_BUF_I341001_28_SET_CONFIRM_2_BIN);
             compo_setid(btn, COMPO_ID_BTN_OK);
             compo_button_set_pos(btn, GUI_SCREEN_WIDTH*3/4-5,
-                                 GUI_SCREEN_HEIGHT - gui_image_get_size(UI_BUF_I341001_20_ALARM_CLOCK_CONFRIM2_BIN).hei/2 - 20);
+                                 GUI_SCREEN_HEIGHT - gui_image_get_size(UI_BUF_I341001_28_SET_CONFIRM_2_BIN).hei/2 - 20);
             break;
 
         case MSGBOX_MODE_BTN_DELETE:        //删除按钮
@@ -4133,6 +4143,18 @@ static void msgbox_process(void)
         if (msg_cb->msg_type == MSGBOX_MSG_TYPE_REMIND_COVER && sys_cb.cover_index == REMIND_COVER_ALARM)          //闹钟覆盖界面
         {
             msgbox_exit_time = UTE_LOCAL_ALARM_DEFAULT_RING_TIMES * 1000;
+        }
+        else if (msg_cb->msg_type == MSGBOX_MSG_TYPE_BINDING)
+        {
+            reset_sleep_delay_all();
+            if (tick_check_expire(msg_cb->exit_tick, 30*1000))
+            {
+                msg_cb->exit_tick = tick_get();
+                msg_cb->flag_animation = true;
+                msg_cb->flag_entering = false;
+                msg_cb->res = MSGBOX_RES_TIMEOUT_EXIT;
+            }
+            goto __exit;
         }
         else if (msg_cb->msg_type == MSGBOX_MSG_TYPE_REMIND_COVER && sys_cb.cover_index == REMIND_GCOVER_BT_NOT_CONNECT)  //蓝牙未连接弹窗
         {

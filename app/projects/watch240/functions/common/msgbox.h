@@ -37,6 +37,7 @@ enum
     MSGBOX_MSG_TYPE_DETAIL,   //详细消息显示弹窗
     MSGBOX_MSG_TYPE_BRIEF,    //简略消息显示弹窗
     MSGBOX_MSG_TYPE_REMIND_COVER,    //提醒弹窗消息
+    MSGBOX_MSG_TYPE_BINDING,    //APP绑定弹窗显示
 };
 
 typedef struct msg_cb_t_
