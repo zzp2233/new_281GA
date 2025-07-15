@@ -224,6 +224,10 @@ void uteModuleSystemTimeLocalTimeSetStatus(uint8_t status);
 uint8_t uteModuleSystemTimeLocalTimeGetStatus(void);
 void uteModuleSystemTimeLocalSetDate(uint16_t year,uint8_t month,uint8_t day);
 void uteModuleSystemTimeLocalSetHourMin(uint8_t hour,uint8_t min);
+#if APP_MODULE_RECEIVE_SAVE_TO_FILESYS_SUPPORT
+void uteModuleSystemTimeSaveReceiveData(uint8_t *data, uint8_t length, uint8_t index, bool isfirstFlag);
+void uteModuleSystemTimeDeleteReceiveData(void);
+#endif
 
 ///适配中科平台接口（闹钟）
 void uteModuleSystemtimeEnableAlarm(uint8_t index, bool en);

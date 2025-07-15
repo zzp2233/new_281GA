@@ -844,7 +844,7 @@ void uteModuleSystemtimeAlarmCmd(uint8_t *receive, uint8_t length)
 
                     memset(&path[0], 0, 30);
                     sprintf((char *)&path[0], "%s/%02d", UTE_MODULE_FILESYSTEM_PROTOCAL_RECEIVE_DIR, 0x01);
-                    if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_RDONLY))
+                    if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_RDONLY))
                     {
                         uteModuleFilesystemSeek(file, 0, FS_SEEK_END);
                         fileSize = (uint32_t)uteModuleFilesystemGetFileSize(file);
@@ -1655,7 +1655,7 @@ void uteModuleSystemtimeSaveAlarmInfo(ute_module_systemtime_one_alarm_t value,ui
     uint8_t path[20];
     memset(&path[0], 0, 20);
     sprintf((char *)&path[0], "%s/%02d", UTE_MODULE_FILESYSTEM_ALARMINFO_DIR, index);
-    if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_WRONLY | FS_O_CREAT | FS_O_TRUNC))
+    if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_WRONLY | FS_O_CREAT | FS_O_TRUNC))
     {
         uteModuleFilesystemWriteData(file, &writebuff[0], UTE_MODULE_SYSTEMTIME_ALARM_SIZE);
         uteModuleFilesystemCloseFile(file);
@@ -1946,7 +1946,7 @@ void uteModuleSystemTimeSaveReceiveData(uint8_t *data, uint8_t length, uint8_t i
     memset(&path[0], 0, 40);
     sprintf((char *)&path[0], "%s/%02d", UTE_MODULE_FILESYSTEM_PROTOCAL_RECEIVE_DIR, index);
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,save file=%s", __func__, &path[0]);
-    if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_WRONLY | FS_O_CREAT))
+    if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_WRONLY | FS_O_CREAT))
     {
         uteModuleFilesystemSeek(file, 0, FS_SEEK_END);
         fileSize = uteModuleFilesystemGetFileSize(file);
@@ -2235,7 +2235,7 @@ void ute_moduleSystemtimeAlarmRepeatRemindHandle(ute_module_systemtime_one_alarm
     // 参数有效性检查
     if(alarm == NULL)return;
 
-    UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,alarm->repeatRemindTimes = %d", __func__, alarm->repeatRemindTimes);
+    UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,alarm->repeatRemindTimes = %d", __func__, alarm->alarmRepeat.repeatRemindTimes);
     // 开启重复提醒功能并减少剩余提醒次数
     alarm->alarmRepeat.isRepeatRemindOpen = true;
     if(alarm->alarmRepeat.repeatRemindTimes > 0)

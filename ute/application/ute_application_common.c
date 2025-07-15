@@ -945,6 +945,9 @@ void uteApplicationCommonStartPowerOffMsg(void)
     uteApplicationCommonSaveQuickSwitchInfo();
     uteModuleWeatherSaveData();
     uteModuleSportSaveStepData();
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    uteModuleSportSaveExerciseTimeData();
+#endif
 #if UTE_MODULE_LOCAL_SET_NOT_DISTURB_SUPPORT&&UTE_MODULE_NOT_DISTURB_POWER_OFF_SAVE_STATUS_SUPPORT
     ute_module_not_disturb_data_t param;
     uteModuleNotDisturbGetParam(&param);

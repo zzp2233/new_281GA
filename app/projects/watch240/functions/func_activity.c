@@ -2287,6 +2287,7 @@ compo_form_t *func_activity_form_create(void)
     uteModuleSportGetCurrDayStepCnt(&totalStepCnt,NULL,NULL);
     ute_module_target_notify_data_t targetNotifyData;
     uteModuleSportGetTodayTargetNotifyData(&targetNotifyData);
+    uint16_t currDayExerciseSec = uteModuleSportGetCurrDayExerciseData();
     if(totalStepCnt > uteModuleSportGetStepsTargetCnt())
     {
         totalStepCnt_handle = uteModuleSportGetStepsTargetCnt();
@@ -2320,8 +2321,8 @@ compo_form_t *func_activity_form_create(void)
     compo_picturebox_cut(pic,pic_dis,11);
     compo_setid(pic,KCAL_ARC_ID);
 
-    pic_dis = (targetNotifyData.sportTimeTargetSetMin!=0 )? \
-              (targetNotifyData.currentDayAllSportTimeSec / 60 * 100 /targetNotifyData.sportTimeTargetSetMin /10) : 0;
+    pic_dis = (targetNotifyData.exerciseTimeTargetSetMin!=0 )? \
+              (currDayExerciseSec / 60 * 100 /targetNotifyData.exerciseTimeTargetSetMin /10) : 0;
     if(pic_dis>10)pic_dis=10;
     pic = compo_picturebox_create(frm,UI_BUF_I341001_5_ACTIVITY_DURATION_GIF_BIN);
     compo_picturebox_set_pos(pic,21 + 326 / 2,326/2+84);
@@ -2356,7 +2357,7 @@ compo_form_t *func_activity_form_create(void)
     compo_setid(textbox,STEP_TXT_VALUE_ID);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf(txt_buf,sizeof(txt_buf),"%d",targetNotifyData.currentDayAllSportTimeSec / 60);
+    snprintf(txt_buf,sizeof(txt_buf),"%d",currDayExerciseSec / 60);
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2428,7 +2429,7 @@ compo_form_t *func_activity_form_create(void)
 
     /*活动时长*/
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",targetNotifyData.currentDayAllSportTimeSec / 60);///公里数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",currDayExerciseSec / 60);
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2576,7 +2577,7 @@ compo_form_t *func_activity_form_create(void)
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_BG_DATE_BIN);
     compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 451 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y);
 
-    uint32_t kcal_date[24];
+    uint16_t kcal_date[24];
     uteModuleSportLoadTodayEveryHourKcalHistoryData(kcal_date);
     chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 24);///图表内的柱形图
     compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X + 10,446 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y,336,113);
@@ -2608,7 +2609,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set(textbox, "活动时长");
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",targetNotifyData.currentDayAllSportTimeSec / 60);///步数数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",currDayExerciseSec / 60);///步数数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2623,7 +2624,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set(textbox, i18n[STR_MIN]);
 
 
-    uint32_t tag_time = targetNotifyData.sportTimeTargetSetMin;
+    uint32_t tag_time = targetNotifyData.exerciseTimeTargetSetMin;
     if(tag_time == 0)tag_time = 30;
 
     memset(txt_buf,0,sizeof(txt_buf));
@@ -2655,8 +2656,8 @@ compo_form_t *func_activity_form_create(void)
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_BG_DATE_BIN);
     compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 451 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y*2);
 
-    uint16_t act_time[24];
-    uteModuleSportLoadTodayEveryHourSportTimeHistoryData(act_time);
+    uint8_t act_time[24];
+    uteModuleSportLoadTodayEveryHourExerciseTimeHistoryData(act_time);
     chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 24);///图表内的柱形图
     compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X + 10,446 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y*2,336,113);
     compo_chartbox_set_pixel(chart, 1);
@@ -2715,6 +2716,7 @@ static void func_activity_disp_handle(void)
 
         ute_module_target_notify_data_t targetNotifyData;
         uteModuleSportGetTodayTargetNotifyData(&targetNotifyData);
+        uint16_t currDayExerciseSec = uteModuleSportGetCurrDayExerciseData();
 
         char txt_buf[20];
         uint16_t distance = uteModuleSportGetCurrDayDistanceData();
@@ -2744,8 +2746,8 @@ static void func_activity_disp_handle(void)
         if(pic_dis>10)pic_dis=10;
         compo_picturebox_cut(arc_kcal,pic_dis,11);
 
-        pic_dis = (targetNotifyData.sportTimeTargetSetMin!=0 )? \
-                  (targetNotifyData.currentDayAllSportTimeSec / 60 * 100 /targetNotifyData.sportTimeTargetSetMin /10) : 0;
+        pic_dis = (targetNotifyData.exerciseTimeTargetSetMin!=0 )? \
+                  (currDayExerciseSec / 60 * 100 /targetNotifyData.exerciseTimeTargetSetMin /10) : 0;
         if(pic_dis>10)pic_dis=10;
         compo_picturebox_cut(arc_step,pic_dis,11);
 
@@ -2755,7 +2757,7 @@ static void func_activity_disp_handle(void)
         compo_textbox_set(textbox_step, txt_buf);
 
         memset(txt_buf,'\0',sizeof(txt_buf));
-        snprintf(txt_buf,sizeof(txt_buf),"%d",targetNotifyData.currentDayAllSportTimeSec / 60);
+        snprintf(txt_buf,sizeof(txt_buf),"%d",currDayExerciseSec / 60);
         compo_textbox_set(textbox_time, txt_buf);
 
         memset(txt_buf,'\0',sizeof(txt_buf));
@@ -2767,7 +2769,7 @@ static void func_activity_disp_handle(void)
         compo_textbox_set(textbox_step1, txt_buf);
 
         memset(txt_buf,'\0',sizeof(txt_buf));
-        snprintf(txt_buf,sizeof(txt_buf),"%d",targetNotifyData.currentDayAllSportTimeSec / 60);
+        snprintf(txt_buf,sizeof(txt_buf),"%d",currDayExerciseSec / 60);
         compo_textbox_set(textbox_time1, txt_buf);
 
         memset(txt_buf,'\0',sizeof(txt_buf));
@@ -2779,7 +2781,7 @@ static void func_activity_disp_handle(void)
         compo_textbox_set(textbox_step2, txt_buf);
 
         memset(txt_buf,'\0',sizeof(txt_buf));
-        snprintf(txt_buf,sizeof(txt_buf),"%d",targetNotifyData.currentDayAllSportTimeSec / 60);
+        snprintf(txt_buf,sizeof(txt_buf),"%d",currDayExerciseSec / 60);
         compo_textbox_set(textbox_time2, txt_buf);
 
         memset(txt_buf,'\0',sizeof(txt_buf));

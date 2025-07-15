@@ -1986,6 +1986,61 @@ void uteModuleProtocolMoreSportCtrl(uint8_t*receive,uint8_t length)
         uteModuleSportHundredSportCmd(receive,length);
     }
 #endif
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+    else if (receive[1] == 0x01)
+    {
+        if (receive[2] == 0x55)
+        {
+
+        }
+        else if (receive[2] == 0x01)
+        {
+            //gps location success
+            uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_MODULE_SPORT_GPS_LOCATION_STATE, 1);
+            uteModuleProfileBleSendToPhone(&receive[0], 3);
+        }
+        else
+        {
+            //gps location fail
+            uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_MODULE_SPORT_GPS_LOCATION_STATE, 0);
+            uteModuleProfileBleSendToPhone(&receive[0], 3);
+        }
+    }
+    else if (receive[1] == 0x02)
+    {
+        uint32_t latitude = 0;
+        uint32_t longitude = 0;
+        uint16_t speed = 0;
+        uint32_t curDistance = 0;
+        uint32_t totalDistance = 0;
+
+        latitude = (receive[2] << 24) | (receive[3] << 16) | (receive[4] << 8) | receive[5];
+        longitude = (receive[6] << 24) | (receive[7] << 16) | (receive[8] << 8) | receive[9];
+        speed = (receive[10] << 8) | receive[11];
+        curDistance = (receive[12] << 24) | (receive[13] << 16) | (receive[14] << 8) | receive[15];
+        totalDistance = (receive[16] << 24) | (receive[17] << 16) | (receive[18] << 8) | receive[19];
+        response[0] = receive[0];
+        response[1] = receive[1];
+        uteModuleSportMoreSportsGPSDataHandler(0, speed, latitude, longitude, curDistance, totalDistance);
+        uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_MODULE_SPORT_GPS_LOCATION_STATE, 2);
+        uteModuleProfileBleSendToPhone(&response[0], 2);
+    }
+    /*else if (receive[1] == 0x03)
+    {
+        uint32_t curDistance = 0;
+        uint32_t totalDistance = 0;
+        uint16_t speed = 0;
+
+        curDistance = (receive[2] << 24) | (receive[3] << 16) | (receive[4] << 8) | receive[5];
+        totalDistance = (receive[6] << 24) | (receive[7] << 16) | (receive[8] << 8) | receive[9];
+        speed = (receive[10] << 8) | receive[11];
+        response[0] = receive[0];
+        response[1] = receive[1];
+        uteModuleSportMoreSportsGPSDataHandler(1, speed, curDistance, totalDistance);
+        uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_MODULE_SPORT_GPS_LOCATION_STATE, 3);
+        uteModuleProfileBleSendToPhone(&response[0], 2);
+    }*/
+#endif
 }
 
 /**
@@ -2193,6 +2248,13 @@ void uteModuleProtocolTodayTargetCtrl(uint8_t*receive,uint8_t length)
         if(receive[2]==0x00)
         {
             targetNotifyData.isStandTimeTargetNotifyOpen = false;
+            uint16_t standTime = targetNotifyData.currStandMin;
+            if(standTime < (receive[3]<<8|receive[4]))//当天已经提醒，那么需要设置比之前大才要提醒
+            {
+                targetNotifyData.isStandTimeTargetHasNotify = false;
+                targetNotifyData.isTodayAllTargetHasNotify = false;
+            }
+            targetNotifyData.standTimeTargetSetMin = receive[3]<<8|receive[4];
             uteModuleProfileBleSendToPhone(&receive[0],length);
         }
         else if(receive[2]==0x01)
@@ -2217,90 +2279,108 @@ void uteModuleProtocolTodayTargetCtrl(uint8_t*receive,uint8_t length)
         if(receive[2]==0x00)
         {
             targetNotifyData.isSportTimeTargetNotifyOpen = false;
-            uteModuleProfileBleSendToPhone(&receive[0],length);
         }
         else if(receive[2]==0x01)
         {
             targetNotifyData.isSportTimeTargetNotifyOpen = true;
-            if((targetNotifyData.currentDayAllSportTimeSec/60) < (receive[3]<<8|receive[4]))
-            {
-                //当天已经提醒，那么需要设置比之前大才要提醒
-                targetNotifyData.isSportTimeTargetHasNotify = false;
-                targetNotifyData.isTodayAllTargetHasNotify = false;
-            }
-            targetNotifyData.sportTimeTargetSetMin = receive[3]<<8|receive[4];
-            uteModuleProfileBleSendToPhone(&receive[0],length);
         }
+        if((targetNotifyData.currentDayAllSportTimeSec/60) < (receive[3]<<8|receive[4]))
+        {
+            //当天已经提醒，那么需要设置比之前大才要提醒
+            targetNotifyData.isSportTimeTargetHasNotify = false;
+            targetNotifyData.isTodayAllTargetHasNotify = false;
+        }
+        targetNotifyData.sportTimeTargetSetMin = receive[3]<<8|receive[4];
+        uteModuleProfileBleSendToPhone(&receive[0],length);
     }
     else if(receive[1]==0x03)//kcal 目标
     {
         if(receive[2]==0x00)
         {
             targetNotifyData.isTodayKcalTargetNotifyOpen = false;
-            uteModuleProfileBleSendToPhone(&receive[0],length);
         }
         else if(receive[2]==0x01)
         {
             targetNotifyData.isTodayKcalTargetNotifyOpen = true;
-            uint16_t kcalValue = uteModuleSportGetCurrDayKcalData();
-            if(kcalValue< (receive[3]<<8|receive[4]))
-            {
-                //当天已经提醒，那么需要设置比之前大才要提醒
-                targetNotifyData.isTodayKcalTargetHasNotify = false;
-                targetNotifyData.isTodayAllTargetHasNotify = false;
-            }
-            targetNotifyData.todayKcalTarget = receive[3]<<8|receive[4];
-            uteModuleProfileBleSendToPhone(&receive[0],length);
         }
+        uint16_t kcalValue = uteModuleSportGetCurrDayKcalData();
+        if(kcalValue< (receive[3]<<8|receive[4]))
+        {
+            //当天已经提醒，那么需要设置比之前大才要提醒
+            targetNotifyData.isTodayKcalTargetHasNotify = false;
+            targetNotifyData.isTodayAllTargetHasNotify = false;
+        }
+        targetNotifyData.todayKcalTarget = receive[3]<<8|receive[4];
+        uteModuleProfileBleSendToPhone(&receive[0],length);
     }
     else if(receive[1]==0x04)//步数目标
     {
         if(receive[2]==0x00)
         {
             targetNotifyData.isTodayStepTargetNotifyOpen = false;
-            uteModuleProfileBleSendToPhone(&receive[0],length);
         }
         else if(receive[2]==0x01)
         {
             targetNotifyData.isTodayStepTargetNotifyOpen = true;
-            uint32_t setStep = receive[3]<<24|receive[4]<<16|receive[5]<<8|receive[6];
-            bool isHandOpen = uteModuleSportGetIsOpenHandScreenOn();
-            if(uteModuleSportGetStepsTargetCnt() < setStep)
-            {
-                uteModuleSportSetIsTargetCompleted(false);
-                targetNotifyData.isTodayAllTargetHasNotify = false;
-            }
-            uteModuleSportSaveHandScreenOnStepsTargetCnt(isHandOpen,setStep);
-            uteModuleProfileBleSendToPhone(&receive[0],length);
         }
+        uint32_t setStep = receive[3]<<24|receive[4]<<16|receive[5]<<8|receive[6];
+        bool isHandOpen = uteModuleSportGetIsOpenHandScreenOn();
+        if(uteModuleSportGetStepsTargetCnt() < setStep)
+        {
+            uteModuleSportSetIsTargetCompleted(false);
+            targetNotifyData.isTodayAllTargetHasNotify = false;
+        }
+        uteModuleSportSaveHandScreenOnStepsTargetCnt(isHandOpen,setStep);
+        uteModuleProfileBleSendToPhone(&receive[0],length);
     }
     else if(receive[1]==0x05)//距离目标
     {
         if(receive[2]==0x00)
         {
             targetNotifyData.isTodayDistanceTargetNotifyOpen = false;
-            uteModuleProfileBleSendToPhone(&receive[0],length);
         }
         else if(receive[2]==0x01)
         {
             targetNotifyData.isTodayDistanceTargetNotifyOpen = true;
-            uint16_t tempDistance = uteModuleSportGetCurrDayDistanceData();
-            if(uteModuleSystemtimeGetDistanceMiType())
-            {
-                tempDistance = (float)tempDistance / 0.6213712f;//先转换为KM，在转换为米
-            }
-            uint32_t totalDistance = tempDistance/100*1000 + tempDistance%100*10;
-            if(totalDistance < (receive[3]<<24|receive[4]<<16|receive[5]<<8|receive[6]))
-            {
-                //当天已经提醒，那么需要设置比之前大才要提醒
-                targetNotifyData.isTodayDistanceTargetHasNotify = false;
-                targetNotifyData.isTodayAllTargetHasNotify = false;
-            }
-            UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,distance = %d,", __func__,receive[3]<<24|receive[4]<<16|receive[5]<<8|receive[6]);
-            targetNotifyData.todayDistanceTarget = receive[3]<<24|receive[4]<<16|receive[5]<<8|receive[6];
-            uteModuleProfileBleSendToPhone(&receive[0],length);
         }
+        uint16_t tempDistance = uteModuleSportGetCurrDayDistanceData();
+        if(uteModuleSystemtimeGetDistanceMiType())
+        {
+            tempDistance = (float)tempDistance / 0.6213712f;//先转换为KM，在转换为米
+        }
+        uint32_t totalDistance = tempDistance/100*1000 + tempDistance%100*10;
+        if(totalDistance < (receive[3]<<24|receive[4]<<16|receive[5]<<8|receive[6]))
+        {
+            //当天已经提醒，那么需要设置比之前大才要提醒
+            targetNotifyData.isTodayDistanceTargetHasNotify = false;
+            targetNotifyData.isTodayAllTargetHasNotify = false;
+        }
+        UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,distance = %d,", __func__,receive[3]<<24|receive[4]<<16|receive[5]<<8|receive[6]);
+        targetNotifyData.todayDistanceTarget = receive[3]<<24|receive[4]<<16|receive[5]<<8|receive[6];
+        uteModuleProfileBleSendToPhone(&receive[0],length);
     }
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    else if (receive[1] == 0x06)//活动时长目标
+    {
+        if (receive[2] == 0x00)
+        {
+            targetNotifyData.isExerciseTimeTargetNotifyOpen = false;
+            targetNotifyData.isExerciseTimeTargetHasNotify = false;
+        }
+        else if (receive[2] == 0x01)
+        {
+            targetNotifyData.isExerciseTimeTargetNotifyOpen = true;
+        }
+        if ((uteModuleSportGetCurrDayExerciseData() / 60) < ((receive[3] << 8) | receive[4]))
+        {
+            //当天已经提醒，那么需要设置比之前大才要提醒
+            targetNotifyData.isExerciseTimeTargetHasNotify = false;
+            targetNotifyData.isTodayAllTargetHasNotify = false;
+        }
+        targetNotifyData.exerciseTimeTargetSetMin = (receive[3] << 8) | receive[4];
+        uteModuleProfileBleSendToPhone(&receive[0],length);
+    }
+#endif
     uteModuleSportSetTodayTargetNotifyData(targetNotifyData);
 #endif
 }
@@ -2973,6 +3053,32 @@ void uteModuleProtocolAlarmCtrl(uint8_t *receive, uint8_t length)
 #endif
 }
 
+/**
+*@brief       获取活动时长数据
+*@details
+*@param[in] uint8_t*receive
+*@param[in] uint8_t length
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleProtocolGetExerciseData(uint8_t *receive, uint8_t length)
+{
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    ute_module_systemtime_time_t time;
+
+    memset(&time, 0, sizeof(ute_module_systemtime_time_t));
+    if (length > 2)
+    {
+        time.year = receive[2] << 8 | receive[3];
+        time.month = receive[4];
+        time.day = receive[5];
+        time.hour = receive[6];
+        time.min = receive[7];
+    }
+    uteModuleSportStartSendExerciseTimeHistoryData(time);
+#endif
+}
+
 
 /*!指令转化列表 zn.zeng, 2021-08-17  */
 const ute_module_protocol_cmd_list_t uteModuleProtocolCmdList[]=
@@ -3177,6 +3283,9 @@ void uteModuleProtocolReadFunctionSupport(uint8_t *data,uint8_t size)
 #if UTE_DRV_BLOODPRESSURE_DN02_SUPPORT
     data[1]|= 0x10;
 #endif
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    data[1] |= 0x40;
+#endif
 #if UTE_MODULE_SEDENTARY_NOTIFY_SET_NOONSLEEP_TIME
     data[2]|= 0x01;
 #endif
@@ -3368,9 +3477,6 @@ void uteModuleProtocolReadFunctionSupport(uint8_t *data,uint8_t size)
     data[17]|= 0x10;
 #endif
     data[17]|=0x40; //来电拒接
-#if APP_RANDCODE_USERID_SUPPORT
-    data[17] |= 0x80;
-#endif
 #if (!UTE_MODULE_CYWEE_MOTION_SUPPORT) //使用赛维算法就屏蔽计步和跑步区分
     data[18]|= 0x01;
 #endif
@@ -3411,13 +3517,37 @@ void uteModuleProtocolReadExpandFunctionSupport(uint8_t *data,uint8_t size)
     data[0] = (mtuSize>>8)&0xff;
     data[1] = mtuSize&0xff;
     /*------------前两字节不允许变动----------------*/
-    data[2] |= 0x08; //中科平台标识
+#if UTE_MODULE_WORLD_CLOCK_QUARTER_TIME_SUPPORT
+    data[19] |= 0x01;
+#endif
 #if APP_MODULE_HEART_RESTING_HEARTRATE_SUPPORT
     data[19] |= 0x02;
+#endif
+#if APP_MODULE_HEART_MAX_HEARTRATE_SET_SUPPORT
+    data[19] |= 0x04;
+#endif
+#if APP_MODULE_SCREENS_DOWNKEY_SET_SUPPORT
+    data[19] |= 0x08;
+#endif
+#if APP_MODULE_DIAL_SET_WATCH_SUPPORT
+    data[19] |= 0x10;
 #endif
 #if UTE_MODULE_CYWEE_MOTION_SUPPORT
     data[19] |= 0x20;
 #endif
+#if APP_MODULE_CALL_SOS_SWITCH_SUPPORT
+    data[19] |= 0x40;
+#endif
+#if APP_MODULE_BT_DISCONNECT_SWITCH_SUPPORT
+    data[19] |= 0x80;
+#endif
+#if APP_MODULE_WEATHER_HOURS_INFO_SUPPORT
+    data[18] |= 0x01;
+#endif
+#if APP_SAVE_HR_OXYGEN_EVERY_FIVE_MINUTES_SUPPORT
+    data[18] |= 0x02;
+#endif
+    data[18] |= 0x04; //支持删除全部联系人功能
 #if UTE_MODULE_ECG_SUPPORT && UTE_DRV_VITA_ECG_SUPPORT
     data[18] |= 0x10;
 #endif
@@ -3436,18 +3566,26 @@ void uteModuleProtocolReadExpandFunctionSupport(uint8_t *data,uint8_t size)
 #if UTE_MODULE_VARIOUS_MEASURE_SUPPORT
     data[17] |= 0x08;
 #endif
+#if UTE_MODULE_VK_EMOTION_PRESSURE_SUPPORT
+    data[17] |= 0x40; //维客情绪压力
+#endif
+#if APP_RANDCODE_USERID_SUPPORT
+    data[17] |= 0x80;
+#endif
+#if UTE_APP_MUSIC_CONTROL_SWITCH_SUPPORT
+    data[16] |= 0x02;
+#endif
 #if UTE_MODULE_ALI_UPAY_V02_SUPPORT
     data[16] |= 0x08;
 #endif
-#if UTE_MODULE_BLOODPRESSURE_MORNING_TEST_SUPPORT
-    data[15] |= 0x04;
+#if APP_MODULE_FEMALE_SET_SUPPORT
+    data[15] |= 0x01;
 #endif
 #if CYWEE_USE_LIB_P850
     data[15] |= 0x02;
 #endif
-
-#if UTE_MODULE_VK_EMOTION_PRESSURE_SUPPORT
-    data[17] |= 0x40; //维客情绪压力
+#if UTE_MODULE_BLOODPRESSURE_MORNING_TEST_SUPPORT
+    data[15] |= 0x04;
 #endif
 #if UTE_MODULE_BLOODPRESSURE_DESIGNATED_TIME_TEST_SUPPORT
     data[15] |= 0x20;
@@ -3455,6 +3593,7 @@ void uteModuleProtocolReadExpandFunctionSupport(uint8_t *data,uint8_t size)
 #if UTE_MODULE_SHUTANG_METABOLISM_ALGORITHM_SUPPORT
     data[15] |= 0x80;
 #endif
+    data[2] |= 0x08; //中科平台标识
 }
 
 
