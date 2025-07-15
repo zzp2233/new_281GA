@@ -65,6 +65,9 @@ void uteModuleSportInit(void)
 #if APP_STAND_SPORT_STEP_KCAL_DISTANCE_NOTIFY_SUPPORT
     uteModuleFilesystemCreateDirectory(UTE_MODULE_FILESYSTEM_SPORT_STAND_TIME_DATA);
 #endif
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    uteModuleFilesystemCreateDirectory(UTE_MODULE_FILESYSTEM_SPORT_EXERCISE_TIME_DIR);
+#endif
 #if UTE_MODULE_LOG_SUPPORT
     uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_SPORT_STEP_DIR, NULL, NULL);
     uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_SPORT_MORE_SPORTS_DIR, NULL, NULL);
@@ -73,6 +76,9 @@ void uteModuleSportInit(void)
     UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,uteModuleSprotMute = 0x%d,", __func__,uteModuleSprotMute);
     memset(&uteModuleSprotData,0,sizeof(ute_module_sport_data_t));
     uteModuleSprotData.lastDayReadHour = -1;
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    uteModuleSprotData.lastReadHour = 0xFF;
+#endif
 #if UTE_MODULE_SPORT_HUNDRED_SUPPORT
     uteModuleSprotData.sportSort.minSportNum = UTE_MODULE_SPORT_DISPLAY_MIN_SPORT_NUM;
     uteModuleSprotData.sportSort.maxSportNum = UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM;
@@ -85,19 +91,40 @@ void uteModuleSportInit(void)
 #if UTE_GUI_SCREEN_ACTIVITY_LIST_SUPPORT
     uteModuleSportReadTodayEveryHourAllSportStepData();
     uteModuleSportReadTodayEveryHourAllSportKcalData();
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    uteModuleSportReadWeekDayData();
+#else
     uteModuleSportReadWeekDayStep();
+#endif
 #endif
 
     uteModuleSystemtimeRegisterSecond(uteModuleSportEverySecond);
     uteModuleSportStepTypeSetStep();
 #if UTE_MODULE_ALL_SPORT_STEP_ALGORITHMS_SUPPORT
     disableTakingPicturesState();
-    initHandRollverScreenParam(ROLLOVER_HAND_SCREEN_X_MIN,ROLLOVER_HAND_SCREEN_X_MAX,ROLLOVER_HAND_SCREEN_Y_MIN,ROLLOVER_HAND_SCREEN_Y_MAX,ROLLOVER_HAND_SCREEN_Z_MIN,ROLLOVER_HAND_SCREEN_Z_MAX,ROLLOVER_HAND_SCREEN_ACC_DIFF_VALUE);
+#if ROLLOVER_HAND_SCREEN_ACC_DIFF_FAST_VALUE
+    if(uteModuleLiftWristGetSensitivityLevel() == LIFT_WRIST_FAST)
+    {
+        initHandRollverScreenParam(ROLLOVER_HAND_SCREEN_FAST_X_MIN,ROLLOVER_HAND_SCREEN_FAST_X_MAX,ROLLOVER_HAND_SCREEN_FAST_Y_MIN,ROLLOVER_HAND_SCREEN_FAST_Y_MAX,ROLLOVER_HAND_SCREEN_FAST_Z_MIN,ROLLOVER_HAND_SCREEN_FAST_Z_MAX,ROLLOVER_HAND_SCREEN_ACC_DIFF_FAST_VALUE);
+    }
+    else
+#endif
+    {
+        initHandRollverScreenParam(ROLLOVER_HAND_SCREEN_X_MIN,ROLLOVER_HAND_SCREEN_X_MAX,ROLLOVER_HAND_SCREEN_Y_MIN,ROLLOVER_HAND_SCREEN_Y_MAX,ROLLOVER_HAND_SCREEN_Z_MIN,ROLLOVER_HAND_SCREEN_Z_MAX,ROLLOVER_HAND_SCREEN_ACC_DIFF_VALUE);
+    }
 #endif
     uteModuleSprotResetRovllverScreenMode();
 
 #if UTE_MODULE_SPORTS_HSTORY_RECORD_SUPPORT
     uteModuleSportReadHistoryRecordData();
+#endif
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+    uteModuleSportReadStepSyncTimeInfo();
+    uteModuleSportReadExerciseTimeSyncTimeInfo();
+    uteModuleSportReadMoreSportsSyncTimeInfo();
+#endif
+#if APP_MODULE_SPORT_TODAY_ADD_ALL_SPORT_OTHER_DATA_SUPPORT
+    uteModuleSportReadMoreSportsOtherInfo();
 #endif
 }
 
@@ -105,6 +132,354 @@ void uteModuleSportInit(void)
 #if UTE_MODULE_SPORT_HUNDRED_SUPPORT
 const ute_sports_list_param_t uteModuleSportDefaultSort[] =
 {
+#if APP_MODULE_SCREENS_MORE_SPORT_LIST_SUPPORT
+#if UTE_MODULE_SPORT_RUNNING_SUPPORT
+    {.sportMode = SPORT_TYPE_RUNNING, .sportOnOff = UTE_MODULE_SPORT_RUNNING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_RUNNING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_OUTDOOR_WALK_SUPPORT
+    {.sportMode = SPORT_TYPE_OUTDOOR_WALK, .sportOnOff = UTE_MODULE_SPORT_OUTDOOR_WALK_ON_OFF, .sportOrder = UTE_MODULE_SPORT_OUTDOOR_WALK_ORDER},
+#endif
+#if UTE_MODULE_SPORT_TREADMILL_SUPPORT
+    {.sportMode = SPORT_TYPE_TREADMILL, .sportOnOff = UTE_MODULE_SPORT_TREADMILL_ON_OFF, .sportOrder = UTE_MODULE_SPORT_TREADMILL_ORDER},
+#endif
+#if UTE_MODULE_SPORT_TRAIL_RUNNING_SUPPORT
+    {.sportMode = SPORT_TYPE_TRAIL_RUNNING, .sportOnOff = UTE_MODULE_SPORT_TRAIL_RUNNING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_TRAIL_RUNNING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_CLIMBING_SUPPORT
+    {.sportMode = SPORT_TYPE_CLIMBING, .sportOnOff = UTE_MODULE_SPORT_CLIMBING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_CLIMBING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_BIKE_SUPPORT
+    {.sportMode = SPORT_TYPE_RIDE_BIKE, .sportOnOff = UTE_MODULE_SPORT_BIKE_ON_OFF, .sportOrder = UTE_MODULE_SPORT_BIKE_ORDER},
+#endif
+#if UTE_MODULE_SPORT_SPINNING_SUPPORT
+    {.sportMode = SPORT_TYPE_SPINNING, .sportOnOff = UTE_MODULE_SPORT_SPINNING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_SPINNING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_FREE_TRAINING_SUPPORT
+    {.sportMode = SPORT_TYPE_FREE_TRAINING, .sportOnOff = UTE_MODULE_SPORT_FREE_TRAINING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_FREE_TRAINING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_JUMP_ROPE_SUPPORT
+    {.sportMode = SPORT_TYPE_JUMP_ROPE, .sportOnOff = UTE_MODULE_SPORT_JUMP_ROPE_ON_OFF, .sportOrder = UTE_MODULE_SPORT_JUMP_ROPE_ORDER},
+#endif
+#if UTE_MODULE_SPORT_SWIMMING_SUPPORT
+    {.sportMode = SPORT_TYPE_SWIMMING, .sportOnOff = UTE_MODULE_SPORT_SWIMMING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_SWIMMING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_BADMINTION_SUPPORT
+    {.sportMode = SPORT_TYPE_BADMINTON, .sportOnOff = UTE_MODULE_SPORT_BADMINTION_ON_OFF, .sportOrder = UTE_MODULE_SPORT_BADMINTION_ORDER},
+#endif
+#if UTE_MODULE_SPORT_TABLE_TENNIS_SUPPORT
+    {.sportMode = SPORT_TYPE_TABLE_TENNIS, .sportOnOff = UTE_MODULE_SPORT_TABLE_TENNIS_ON_OFF, .sportOrder = UTE_MODULE_SPORT_TABLE_TENNIS_ORDER},
+#endif
+#if UTE_MODULE_SPORT_TENNIS_SUPPORT
+    {.sportMode = SPORT_TYPE_TENNIS, .sportOnOff = UTE_MODULE_SPORT_TENNIS_ON_OFF, .sportOrder = UTE_MODULE_SPORT_TENNIS_ORDER},
+#endif
+#if UTE_MODULE_SPORT_WALKING_SUPPORT
+    {.sportMode = SPORT_TYPE_WALKING, .sportOnOff = UTE_MODULE_SPORT_WALKING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_WALKING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_BASKETBALL_SUPPORT
+    {.sportMode = SPORT_TYPE_BASKETBALL, .sportOnOff = UTE_MODULE_SPORT_BASKETBALL_ON_OFF, .sportOrder = UTE_MODULE_SPORT_BASKETBALL_ORDER},
+#endif
+#if UTE_MODULE_SPORT_FOOTBALL_SUPPORT
+    {.sportMode = SPORT_TYPE_FOOTBALL, .sportOnOff = UTE_MODULE_SPORT_FOOTBALL_ON_OFF, .sportOrder = UTE_MODULE_SPORT_FOOTBALL_ORDER},
+#endif
+#if UTE_MODULE_SPORT_BASEBALL_SUPPORT
+    {.sportMode = SPORT_TYPE_BASEBALL, .sportOnOff = UTE_MODULE_SPORT_BASEBALL_ON_OFF, .sportOrder = UTE_MODULE_SPORT_BASEBALL_ORDER},
+#endif
+#if UTE_MODULE_SPORT_VOLLEYBALL_SUPPORT
+    {.sportMode = SPORT_TYPE_VOLLEYBALL, .sportOnOff = UTE_MODULE_SPORT_VOLLEYBALL_ON_OFF, .sportOrder = UTE_MODULE_SPORT_VOLLEYBALL_ORDER},
+#endif
+#if UTE_MODULE_SPORT_CRICKET_SUPPORT
+    {.sportMode = SPORT_TYPE_CRICKET, .sportOnOff = UTE_MODULE_SPORT_CRICKET_ON_OFF, .sportOrder = UTE_MODULE_SPORT_CRICKET_ORDER},
+#endif
+#if UTE_MODULE_SPORT_RUGBY_SUPPORT
+    {.sportMode = SPORT_TYPE_RUGBY, .sportOnOff = UTE_MODULE_SPORT_RUGBY_ON_OFF, .sportOrder = UTE_MODULE_SPORT_RUGBY_ORDER},
+#endif
+#if UTE_MODULE_SPORT_HOCKEY_SUPPORT
+    {.sportMode = SPORT_TYPE_HOCKEY, .sportOnOff = UTE_MODULE_SPORT_HOCKEY_ON_OFF, .sportOrder = UTE_MODULE_SPORT_HOCKEY_ORDER},
+#endif
+#if UTE_MODULE_SPORT_DANCE_SUPPORT
+    {.sportMode = SPORT_TYPE_DANCE, .sportOnOff = UTE_MODULE_SPORT_DANCE_ON_OFF, .sportOrder = UTE_MODULE_SPORT_DANCE_ORDER},
+#endif
+#if UTE_MODULE_SPORT_YOGA_SUPPORT
+    {.sportMode = SPORT_TYPE_YOGA, .sportOnOff = UTE_MODULE_SPORT_YOGA_ON_OFF, .sportOrder = UTE_MODULE_SPORT_YOGA_ORDER},
+#endif
+#if UTE_MODULE_SPORT_SIT_UP_SUPPORT
+    {.sportMode = SPORT_TYPE_SIT_UP, .sportOnOff = UTE_MODULE_SPORT_SIT_UP_ON_OFF, .sportOrder = UTE_MODULE_SPORT_SIT_UP_ORDER},
+#endif
+#if UTE_MODULE_SPORT_GYMNASTICS_SUPPORT
+    {.sportMode = SPORT_TYPE_GYMNASTICS, .sportOnOff = UTE_MODULE_SPORT_GYMNASTICS_ON_OFF, .sportOrder = UTE_MODULE_SPORT_GYMNASTICS_ORDER},
+#endif
+#if UTE_MODULE_SPORT_BOATING_SUPPORT
+    {.sportMode = SPORT_TYPE_BOATING, .sportOnOff = UTE_MODULE_SPORT_BOATING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_BOATING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_JUMPING_JACK_SUPPORT
+    {.sportMode = SPORT_TYPE_JUMPING_JACK, .sportOnOff = UTE_MODULE_SPORT_JUMPING_JACK_ON_OFF, .sportOrder = UTE_MODULE_SPORT_JUMPING_JACK_ORDER},
+#endif
+#if UTE_MODULE_SPORT_INDOOR_WALK_SUPPORT
+    {.sportMode = SPORT_TYPE_INDOOR_WALK, .sportOnOff = UTE_MODULE_SPORT_INDOOR_WALK_ON_OFF, .sportOrder = UTE_MODULE_SPORT_INDOOR_WALK_ORDER},
+#endif
+#if UTE_MODULE_SPORT_INDOOR_RUN_SUPPORT
+    {.sportMode = SPORT_TYPE_INDOOR_RUN, .sportOnOff = UTE_MODULE_SPORT_INDOOR_RUN_ON_OFF, .sportOrder = UTE_MODULE_SPORT_INDOOR_RUN_ORDER},
+#endif
+#if UTE_MODULE_SPORT_STRENGTH_TRAINING_SUPPORT
+    {.sportMode = SPORT_TYPE_STRENGTH_TRAINING, .sportOnOff = UTE_MODULE_SPORT_STRENGTH_TRAINING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_STRENGTH_TRAINING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_STEP_TRAINING_SUPPORT
+    {.sportMode = SPORT_TYPE_STEP_TRAINING, .sportOnOff = UTE_MODULE_SPORT_STEP_TRAINING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_STEP_TRAINING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_HORSE_RIDING_SUPPORT
+    {.sportMode = SPORT_TYPE_HORSE_RIDING, .sportOnOff = UTE_MODULE_SPORT_HORSE_RIDING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_HORSE_RIDING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_ELLIPTICAL_TRAINER_SUPPORT
+    {.sportMode = SPORT_TYPE_ELLIPTICAL_TRAINER, .sportOnOff = UTE_MODULE_SPORT_ELLIPTICAL_TRAINER_ON_OFF, .sportOrder = UTE_MODULE_SPORT_ELLIPTICAL_TRAINER_ORDER},
+#endif
+#if UTE_MODULE_SPORT_TAI_CHI_SUPPORT
+    {.sportMode = SPORT_TYPE_TAI_CHI, .sportOnOff = UTE_MODULE_SPORT_TAI_CHI_ON_OFF, .sportOrder = UTE_MODULE_SPORT_TAI_CHI_ORDER},
+#endif
+#if UTE_MODULE_SPORT_SHUTTLECOCK_SUPPORT
+    {.sportMode = SPORT_TYPE_SHUTTLECOCK, .sportOnOff = UTE_MODULE_SPORT_SHUTTLECOCK_ON_OFF, .sportOrder = UTE_MODULE_SPORT_SHUTTLECOCK_ORDER},
+#endif
+#if UTE_MODULE_SPORT_BOXING_SUPPORT
+    {.sportMode = SPORT_TYPE_BOXING, .sportOnOff = UTE_MODULE_SPORT_BOXING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_BOXING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_SKIING_SUPPORT
+    {.sportMode = SPORT_TYPE_SKIING, .sportOnOff = UTE_MODULE_SPORT_SKIING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_SKIING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_ICE_HOCKEY_SUPPORT
+    {.sportMode = SPORT_TYPE_ICE_HOCKEY, .sportOnOff = UTE_MODULE_SPORT_ICE_HOCKEY_ON_OFF, .sportOrder = UTE_MODULE_SPORT_ICE_HOCKEY_ORDER},
+#endif
+#if UTE_MODULE_SPORT_TAEKWONDO_SUPPORT
+    {.sportMode = SPORT_TYPE_TAEKWONDO, .sportOnOff = UTE_MODULE_SPORT_TAEKWONDO_ON_OFF, .sportOrder = UTE_MODULE_SPORT_TAEKWONDO_ORDER},
+#endif
+#if UTE_MODULE_SPORT_VO2MAX_TEST_SUPPORT
+    {.sportMode = SPORT_TYPE_VO2MAX_TEST, .sportOnOff = UTE_MODULE_SPORT_VO2MAX_TEST_ON_OFF, .sportOrder = UTE_MODULE_SPORT_VO2MAX_TEST_ORDER},
+#endif
+#if UTE_MODULE_SPORT_ROWING_MACHING_SUPPORT
+    {.sportMode = SPORT_TYPE_ROWING_MACHING, .sportOnOff = UTE_MODULE_SPORT_ROWING_MACHING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_ROWING_MACHING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_AIR_WALKER_SUPPORT
+    {.sportMode = SPORT_TYPE_AIR_WALKER, .sportOnOff = UTE_MODULE_SPORT_AIR_WALKER_ON_OFF, .sportOrder = UTE_MODULE_SPORT_AIR_WALKER_ORDER},
+#endif
+#if UTE_MODULE_SPORT_HIKING_SUPPORT
+    {.sportMode = SPORT_TYPE_HIKING, .sportOnOff = UTE_MODULE_SPORT_HIKING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_HIKING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_ATHLETICS_SUPPORT
+    {.sportMode = SPORT_TYPE_ATHLETICS, .sportOnOff = UTE_MODULE_SPORT_ATHLETICS_ON_OFF, .sportOrder = UTE_MODULE_SPORT_ATHLETICS_ORDER},
+#endif
+#if UTE_MODULE_SPORT_WAIST_TRAINING_SUPPORT
+    {.sportMode = SPORT_TYPE_WAIST_TRAINING, .sportOnOff = UTE_MODULE_SPORT_WAIST_TRAINING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_WAIST_TRAINING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_KARATE_SUPPORT
+    {.sportMode = SPORT_TYPE_KARATE, .sportOnOff = UTE_MODULE_SPORT_KARATE_ON_OFF, .sportOrder = UTE_MODULE_SPORT_KARATE_ORDER},
+#endif
+#if UTE_MODULE_SPORT_COOLDOWN_SUPPORT
+    {.sportMode = SPORT_TYPE_COOLDOWN, .sportOnOff = UTE_MODULE_SPORT_COOLDOWN_ON_OFF, .sportOrder = UTE_MODULE_SPORT_COOLDOWN_ORDER},
+#endif
+#if UTE_MODULE_SPORT_CROSS_TRAINING_SUPPORT
+    {.sportMode = SPORT_TYPE_CROSS_TRAINING, .sportOnOff = UTE_MODULE_SPORT_CROSS_TRAINING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_CROSS_TRAINING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_PILATES_SUPPORT
+    {.sportMode = SPORT_TYPE_PILATES, .sportOnOff = UTE_MODULE_SPORT_PILATES_ON_OFF, .sportOrder = UTE_MODULE_SPORT_PILATES_ORDER},
+#endif
+#if UTE_MODULE_SPORT_CROSS_FIT_SUPPORT
+    {.sportMode = SPORT_TYPE_CROSS_FIT, .sportOnOff = UTE_MODULE_SPORT_CROSS_FIT_ON_OFF, .sportOrder = UTE_MODULE_SPORT_CROSS_FIT_ORDER},
+#endif
+#if UTE_MODULE_SPORT_FUNCTIONAL_TRAINING_SUPPORT
+    {.sportMode = SPORT_TYPE_FUNCTIONAL_TRAINING, .sportOnOff = UTE_MODULE_SPORT_FUNCTIONAL_TRAINING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_FUNCTIONAL_TRAINING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_PHYSICAL_TRAINING_SUPPORT
+    {.sportMode = SPORT_TYPE_PHYSICAL_TRAINING, .sportOnOff = UTE_MODULE_SPORT_PHYSICAL_TRAINING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_PHYSICAL_TRAINING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_ARCHERY_SUPPORT
+    {.sportMode = SPORT_TYPE_ARCHERY, .sportOnOff = UTE_MODULE_SPORT_ARCHERY_ON_OFF, .sportOrder = UTE_MODULE_SPORT_ARCHERY_ORDER},
+#endif
+#if UTE_MODULE_SPORT_FLEXIBILITY_SUPPORT
+    {.sportMode = SPORT_TYPE_FLEXIBILITY, .sportOnOff = UTE_MODULE_SPORT_FLEXIBILITY_ON_OFF, .sportOrder = UTE_MODULE_SPORT_FLEXIBILITY_ORDER},
+#endif
+#if UTE_MODULE_SPORT_MIXED_CARDIO_SUPPORT
+    {.sportMode = SPORT_TYPE_MIXED_CARDIO, .sportOnOff = UTE_MODULE_SPORT_MIXED_CARDIO_ON_OFF, .sportOrder = UTE_MODULE_SPORT_MIXED_CARDIO_ORDER},
+#endif
+#if UTE_MODULE_SPORT_LATIN_DANCE_SUPPORT
+    {.sportMode = SPORT_TYPE_LATIN_DANCE, .sportOnOff = UTE_MODULE_SPORT_LATIN_DANCE_ON_OFF, .sportOrder = UTE_MODULE_SPORT_LATIN_DANCE_ORDER},
+#endif
+#if UTE_MODULE_SPORT_STREET_DANCE_SUPPORT
+    {.sportMode = SPORT_TYPE_STREET_DANCE, .sportOnOff = UTE_MODULE_SPORT_STREET_DANCE_ON_OFF, .sportOrder = UTE_MODULE_SPORT_STREET_DANCE_ORDER},
+#endif
+#if UTE_MODULE_SPORT_KICKBOXING_SUPPORT
+    {.sportMode = SPORT_TYPE_KICKBOXING, .sportOnOff = UTE_MODULE_SPORT_KICKBOXING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_KICKBOXING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_BARRE_SUPPORT
+    {.sportMode = SPORT_TYPE_BARRE, .sportOnOff = UTE_MODULE_SPORT_BARRE_ON_OFF, .sportOrder = UTE_MODULE_SPORT_BARRE_ORDER},
+#endif
+#if UTE_MODULE_SPORT_AUSTRALIAN_FOOTBALL_SUPPORT
+    {.sportMode = SPORT_TYPE_AUSTRALIAN_FOOTBALL, .sportOnOff = UTE_MODULE_SPORT_AUSTRALIAN_FOOTBALL_ON_OFF, .sportOrder = UTE_MODULE_SPORT_AUSTRALIAN_FOOTBALL_ORDER},
+#endif
+#if UTE_MODULE_SPORT_MARTIAL_ARTS_SUPPORT
+    {.sportMode = SPORT_TYPE_MARTIAL_ARTS, .sportOnOff = UTE_MODULE_SPORT_MARTIAL_ARTS_ON_OFF, .sportOrder = UTE_MODULE_SPORT_MARTIAL_ARTS_ORDER},
+#endif
+#if UTE_MODULE_SPORT_STAIRS_SUPPORT
+    {.sportMode = SPORT_TYPE_STAIRS, .sportOnOff = UTE_MODULE_SPORT_STAIRS_ON_OFF, .sportOrder = UTE_MODULE_SPORT_STAIRS_ORDER},
+#endif
+#if UTE_MODULE_SPORT_HANDBALL_SUPPORT
+    {.sportMode = SPORT_TYPE_HANDBALL, .sportOnOff = UTE_MODULE_SPORT_HANDBALL_ON_OFF, .sportOrder = UTE_MODULE_SPORT_HANDBALL_ORDER},
+#endif
+#if UTE_MODULE_SPORT_BOWLING_SUPPORT
+    {.sportMode = SPORT_TYPE_BOWLING, .sportOnOff = UTE_MODULE_SPORT_BOWLING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_BOWLING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_RACQUETBALL_SUPPORT
+    {.sportMode = SPORT_TYPE_RACQUETBALL, .sportOnOff = UTE_MODULE_SPORT_RACQUETBALL_ON_OFF, .sportOrder = UTE_MODULE_SPORT_RACQUETBALL_ORDER},
+#endif
+#if UTE_MODULE_SPORT_CURLING_SUPPORT
+    {.sportMode = SPORT_TYPE_CURLING, .sportOnOff = UTE_MODULE_SPORT_CURLING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_CURLING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_HUNTING_SUPPORT
+    {.sportMode = SPORT_TYPE_HUNTING, .sportOnOff = UTE_MODULE_SPORT_HUNTING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_HUNTING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_SNOWBOARDING_SUPPORT
+    {.sportMode = SPORT_TYPE_SNOWBOARDING, .sportOnOff = UTE_MODULE_SPORT_SNOWBOARDING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_SNOWBOARDING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_PLAY_SUPPORT
+    {.sportMode = SPORT_TYPE_PLAY, .sportOnOff = UTE_MODULE_SPORT_PLAY_ON_OFF, .sportOrder = UTE_MODULE_SPORT_PLAY_ORDER},
+#endif
+#if UTE_MODULE_SPORT_AMERICAN_FOOTBALL_SUPPORT
+    {.sportMode = SPORT_TYPE_AMERICAN_FOOTBALL, .sportOnOff = UTE_MODULE_SPORT_AMERICAN_FOOTBALL_ON_OFF, .sportOrder = UTE_MODULE_SPORT_AMERICAN_FOOTBALL_ORDER},
+#endif
+#if UTE_MODULE_SPORT_HAND_CYCLING_SUPPORT
+    {.sportMode = SPORT_TYPE_HAND_CYCLING, .sportOnOff = UTE_MODULE_SPORT_HAND_CYCLING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_HAND_CYCLING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_FISHING_SUPPORT
+    {.sportMode = SPORT_TYPE_FISHING, .sportOnOff = UTE_MODULE_SPORT_FISHING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_FISHING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_DISC_SPORTS_SUPPORT
+    {.sportMode = SPORT_TYPE_DISC_SPORTS, .sportOnOff = UTE_MODULE_SPORT_DISC_SPORTS_ON_OFF, .sportOrder = UTE_MODULE_SPORT_DISC_SPORTS_ORDER},
+#endif
+#if UTE_MODULE_SPORT_RUGGER_SUPPORT
+    {.sportMode = SPORT_TYPE_RUGGER, .sportOnOff = UTE_MODULE_SPORT_RUGGER_ON_OFF, .sportOrder = UTE_MODULE_SPORT_RUGGER_ORDER},
+#endif
+#if UTE_MODULE_SPORT_GOLF_SUPPORT
+    {.sportMode = SPORT_TYPE_GOLF, .sportOnOff = UTE_MODULE_SPORT_GOLF_ON_OFF, .sportOrder = UTE_MODULE_SPORT_GOLF_ORDER},
+#endif
+#if UTE_MODULE_SPORT_FOLK_DANCE_SUPPORT
+    {.sportMode = SPORT_TYPE_FOLK_DANCE, .sportOnOff = UTE_MODULE_SPORT_FOLK_DANCE_ON_OFF, .sportOrder = UTE_MODULE_SPORT_FOLK_DANCE_ORDER},
+#endif
+#if UTE_MODULE_SPORT_DOWNHILL_SKIING_SUPPORT
+    {.sportMode = SPORT_TYPE_DOWNHILL_SKIING, .sportOnOff = UTE_MODULE_SPORT_DOWNHILL_SKIING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_DOWNHILL_SKIING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_SNOW_SPORTS_SUPPORT
+    {.sportMode = SPORT_TYPE_SNOW_SPORTS, .sportOnOff = UTE_MODULE_SPORT_SNOW_SPORTS_ON_OFF, .sportOrder = UTE_MODULE_SPORT_SNOW_SPORTS_ORDER},
+#endif
+#if UTE_MODULE_SPORT_MIND_BODY_SUPPORT
+    {.sportMode = SPORT_TYPE_MIND_BODY, .sportOnOff = UTE_MODULE_SPORT_MIND_BODY_ON_OFF, .sportOrder = UTE_MODULE_SPORT_MIND_BODY_ORDER},
+#endif
+#if UTE_MODULE_SPORT_CORE_TRAINING_SUPPORT
+    {.sportMode = SPORT_TYPE_CORE_TRAINING, .sportOnOff = UTE_MODULE_SPORT_CORE_TRAINING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_CORE_TRAINING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_SKATING_SUPPORT
+    {.sportMode = SPORT_TYPE_SKATING, .sportOnOff = UTE_MODULE_SPORT_SKATING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_SKATING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_FITNESS_GAMING_SUPPORT
+    {.sportMode = SPORT_TYPE_FITNESS_GAMING, .sportOnOff = UTE_MODULE_SPORT_FITNESS_GAMING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_FITNESS_GAMING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_AEROBICS_SUPPORT
+    {.sportMode = SPORT_TYPE_AEROBICS, .sportOnOff = UTE_MODULE_SPORT_AEROBICS_ON_OFF, .sportOrder = UTE_MODULE_SPORT_AEROBICS_ORDER},
+#endif
+#if UTE_MODULE_SPORT_GROUP_TRAINING_SUPPORT
+    {.sportMode = SPORT_TYPE_GROUP_TRAINING, .sportOnOff = UTE_MODULE_SPORT_GROUP_TRAINING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_GROUP_TRAINING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_KENDO_SUPPORT
+    {.sportMode = SPORT_TYPE_KENDO, .sportOnOff = UTE_MODULE_SPORT_KENDO_ON_OFF, .sportOrder = UTE_MODULE_SPORT_KENDO_ORDER},
+#endif
+#if UTE_MODULE_SPORT_LACROSSE_SUPPORT
+    {.sportMode = SPORT_TYPE_LACROSSE, .sportOnOff = UTE_MODULE_SPORT_LACROSSE_ON_OFF, .sportOrder = UTE_MODULE_SPORT_LACROSSE_ORDER},
+#endif
+#if UTE_MODULE_SPORT_ROLLING_SUPPORT
+    {.sportMode = SPORT_TYPE_ROLLING, .sportOnOff = UTE_MODULE_SPORT_ROLLING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_ROLLING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_WRESTLING_SUPPORT
+    {.sportMode = SPORT_TYPE_WRESTLING, .sportOnOff = UTE_MODULE_SPORT_WRESTLING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_WRESTLING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_FENCING_SUPPORT
+    {.sportMode = SPORT_TYPE_FENCING, .sportOnOff = UTE_MODULE_SPORT_FENCING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_FENCING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_SOFTBALL_SUPPORT
+    {.sportMode = SPORT_TYPE_SOFTBALL, .sportOnOff = UTE_MODULE_SPORT_SOFTBALL_ON_OFF, .sportOrder = UTE_MODULE_SPORT_SOFTBALL_ORDER},
+#endif
+#if UTE_MODULE_SPORT_SINGLE_BAR_SUPPORT
+    {.sportMode = SPORT_TYPE_SINGLE_BAR, .sportOnOff = UTE_MODULE_SPORT_SINGLE_BAR_ON_OFF, .sportOrder = UTE_MODULE_SPORT_SINGLE_BAR_ORDER},
+#endif
+#if UTE_MODULE_SPORT_PARALLEL_BARS_SUPPORT
+    {.sportMode = SPORT_TYPE_PARALLEL_BARS, .sportOnOff = UTE_MODULE_SPORT_PARALLEL_BARS_ON_OFF, .sportOrder = UTE_MODULE_SPORT_PARALLEL_BARS_ORDER},
+#endif
+#if UTE_MODULE_SPORT_ROLLER_SKATING_SUPPORT
+    {.sportMode = SPORT_TYPE_ROLLER_SKATING, .sportOnOff = UTE_MODULE_SPORT_ROLLER_SKATING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_ROLLER_SKATING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_HULA_HOOP_SUPPORT
+    {.sportMode = SPORT_TYPE_HULA_HOOP, .sportOnOff = UTE_MODULE_SPORT_HULA_HOOP_ON_OFF, .sportOrder = UTE_MODULE_SPORT_HULA_HOOP_ORDER},
+#endif
+#if UTE_MODULE_SPORT_DARTS_SUPPORT
+    {.sportMode = SPORT_TYPE_DARTS, .sportOnOff = UTE_MODULE_SPORT_DARTS_ON_OFF, .sportOrder = UTE_MODULE_SPORT_DARTS_ORDER},
+#endif
+#if UTE_MODULE_SPORT_PICKLEBALL_SUPPORT
+    {.sportMode = SPORT_TYPE_PICKLEBALL, .sportOnOff = UTE_MODULE_SPORT_PICKLEBALL_ON_OFF, .sportOrder = UTE_MODULE_SPORT_PICKLEBALL_ORDER},
+#endif
+#if UTE_MODULE_SPORT_HIIT_SUPPORT
+    {.sportMode = SPORT_TYPE_HIIT, .sportOnOff = UTE_MODULE_SPORT_HIIT_ON_OFF, .sportOrder = UTE_MODULE_SPORT_HIIT_ORDER},
+#endif
+#if UTE_MODULE_SPORT_SHOOTING_SUPPORT
+    {.sportMode = SPORT_TYPE_SHOOTING, .sportOnOff = UTE_MODULE_SPORT_SHOOTING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_SHOOTING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_JUDO_SUPPORT
+    {.sportMode = SPORT_TYPE_JUDO, .sportOnOff = UTE_MODULE_SPORT_JUDO_ON_OFF, .sportOrder = UTE_MODULE_SPORT_JUDO_ORDER},
+#endif
+#if UTE_MODULE_SPORT_TRAMPOLINE_SUPPORT
+    {.sportMode = SPORT_TYPE_TRAMPOLINE, .sportOnOff = UTE_MODULE_SPORT_TRAMPOLINE_ON_OFF, .sportOrder = UTE_MODULE_SPORT_TRAMPOLINE_ORDER},
+#endif
+#if UTE_MODULE_SPORT_SKATEBOARDING_SUPPORT
+    {.sportMode = SPORT_TYPE_SKATEBOARDING, .sportOnOff = UTE_MODULE_SPORT_SKATEBOARDING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_SKATEBOARDING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_HOVERBOARD_SUPPORT
+    {.sportMode = SPORT_TYPE_HOVERBOARD, .sportOnOff = UTE_MODULE_SPORT_HOVERBOARD_ON_OFF, .sportOrder = UTE_MODULE_SPORT_HOVERBOARD_ORDER},
+#endif
+#if UTE_MODULE_SPORT_BLADING_SUPPORT
+    {.sportMode = SPORT_TYPE_BLADING, .sportOnOff = UTE_MODULE_SPORT_BLADING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_BLADING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_PARKOUR_SUPPORT
+    {.sportMode = SPORT_TYPE_PARKOUR, .sportOnOff = UTE_MODULE_SPORT_PARKOUR_ON_OFF, .sportOrder = UTE_MODULE_SPORT_PARKOUR_ORDER},
+#endif
+#if UTE_MODULE_SPORT_DIVING_SUPPORT
+    {.sportMode = SPORT_TYPE_DIVING, .sportOnOff = UTE_MODULE_SPORT_DIVING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_DIVING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_SURFING_SUPPORT
+    {.sportMode = SPORT_TYPE_SURFING, .sportOnOff = UTE_MODULE_SPORT_SURFING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_SURFING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_SNORKELING_SUPPORT
+    {.sportMode = SPORT_TYPE_SNORKELING, .sportOnOff = UTE_MODULE_SPORT_SNORKELING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_SNORKELING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_PULL_UP_SUPPORT
+    {.sportMode = SPORT_TYPE_PULL_UP, .sportOnOff = UTE_MODULE_SPORT_PULL_UP_ON_OFF, .sportOrder = UTE_MODULE_SPORT_PULL_UP_ORDER},
+#endif
+#if UTE_MODULE_SPORT_PUSH_UP_SUPPORT
+    {.sportMode = SPORT_TYPE_PUSH_UP, .sportOnOff = UTE_MODULE_SPORT_PUSH_UP_ON_OFF, .sportOrder = UTE_MODULE_SPORT_PUSH_UP_ORDER},
+#endif
+#if UTE_MODULE_SPORT_PLANKING_SUPPORT
+    {.sportMode = SPORT_TYPE_PLANKING, .sportOnOff = UTE_MODULE_SPORT_PLANKING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_PLANKING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_ROCK_CLIMBING_SUPPORT
+    {.sportMode = SPORT_TYPE_ROCK_CLIMBING, .sportOnOff = UTE_MODULE_SPORT_ROCK_CLIMBING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_ROCK_CLIMBING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_HIGHTJUMP_SUPPORT
+    {.sportMode = SPORT_TYPE_HIGHTJUMP, .sportOnOff = UTE_MODULE_SPORT_HIGHTJUMP_ON_OFF, .sportOrder = UTE_MODULE_SPORT_HIGHTJUMP_ORDER},
+#endif
+#if UTE_MODULE_SPORT_BUNGEE_JUMPING_SUPPORT
+    {.sportMode = SPORT_TYPE_BUNGEE_JUMPING, .sportOnOff = UTE_MODULE_SPORT_BUNGEE_JUMPING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_BUNGEE_JUMPING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_LONGJUMP_SUPPORT
+    {.sportMode = SPORT_TYPE_LONGJUMP, .sportOnOff = UTE_MODULE_SPORT_LONGJUMP_ON_OFF, .sportOrder = UTE_MODULE_SPORT_LONGJUMP_ORDER},
+#endif
+#if UTE_MODULE_SPORT_MARATHON_SUPPORT
+    {.sportMode = SPORT_TYPE_MARATHON, .sportOnOff = UTE_MODULE_SPORT_MARATHON_ON_OFF, .sportOrder = UTE_MODULE_SPORT_MARATHON_ORDER},
+#endif
+
+#else
 #if UTE_MODULE_SPORT_RUNNING_SUPPORT
     {.sportMode = SPORT_TYPE_RUNNING, .sportOnOff = UTE_MODULE_SPORT_RUNNING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_RUNNING_ORDER},
 #endif
@@ -450,6 +825,7 @@ const ute_sports_list_param_t uteModuleSportDefaultSort[] =
 #if UTE_MODULE_SPORT_MARATHON_SUPPORT
     {.sportMode = SPORT_TYPE_MARATHON, .sportOnOff = UTE_MODULE_SPORT_MARATHON_ON_OFF, .sportOrder = UTE_MODULE_SPORT_MARATHON_ORDER},
 #endif
+#endif
 };
 
 /**
@@ -518,6 +894,9 @@ void uteModuleSportSaveHundredSportConfig(void)
         uteModuleFilesystemCloseFile(file);
     }
     uteModulePlatformMemoryFree(writeBuffSportList);
+#if APP_MODULE_SCREENS_TARGET_MORE_SUPPORT
+    uteModuleSportTargetMoreSaveData(true);
+#endif
 }
 
 /**
@@ -607,7 +986,9 @@ int uteModuleSportGetHundredSportValidNumber(void)
         {
             totalSportNumber++;
         }
+#if !APP_MODULE_RECEIVE_SAVE_TO_FILESYS_SUPPORT
         UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,receiveSportBytes[%d]= %d-%d-%d", __func__, i, uteModuleSprotData.sportSort.receiveSportBytes[(i * 3) + 0], uteModuleSprotData.sportSort.receiveSportBytes[(i * 3) + 1], uteModuleSprotData.sportSort.receiveSportBytes[(i * 3) + 2]);
+#endif
     }
     UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,totalSportNumber = %d", __func__, totalSportNumber);
     return totalSportNumber;
@@ -752,6 +1133,40 @@ void uteModuleSportSetHundredData(uint8_t*receive,uint8_t length)
             }
             /*! 处理接收到数据*/
             UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,.receiveSportBytesLen=%d", __func__, uteModuleSprotData.sportSort.receiveSportBytesLen);
+#if APP_MODULE_RECEIVE_SAVE_TO_FILESYS_SUPPORT
+            {
+                uint8_t path[30];
+                uint8_t *readBuff = uteModulePlatformMemoryAlloc(UTE_MODULE_SPORT_MAX_SPORT_NUM * 3);
+                void *file;
+                int32_t fileSize = 0;
+
+                memset(&path[0], 0, 30);
+                sprintf((char *)&path[0], "%s/%02d", UTE_MODULE_FILESYSTEM_PROTOCAL_RECEIVE_DIR, 0x02);
+                if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_RDONLY))
+                {
+                    uteModuleFilesystemSeek(file, 0, FS_SEEK_END);
+                    fileSize = (uint32_t)uteModuleFilesystemGetFileSize(file);
+                    UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,fileSize=%d %d", __func__, fileSize, uteModuleSprotData.sportSort.receiveSportBytesLen);
+                    uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+                    uteModuleFilesystemReadData(file, &readBuff[0], fileSize);
+                    uteModuleFilesystemCloseFile(file);
+                    for (uint8_t i = 0; i < (uteModuleSprotData.sportSort.receiveSportBytesLen / 3); i++)
+                    {
+                        UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "receiveSportBytes[%d]= %d-%d-%d", i,readBuff[(i * 3) + 0],readBuff[(i * 3) + 1],readBuff[(i * 3) + 2]);
+                        for (uint8_t j = 0; j < UTE_MODULE_SPORT_MAX_SPORT_NUM; j++)
+                        {
+                            if (uteModuleSprotData.sportSort.sportListData[j].sportMode == readBuff[(i * 3) + 0])
+                            {
+                                uteModuleSprotData.sportSort.sportListData[j].sportOnOff = readBuff[(i * 3) + 1];
+                                uteModuleSprotData.sportSort.sportListData[j].sportOrder = readBuff[(i * 3) + 2];
+                                break;
+                            }
+                        }
+                    }
+                }
+                uteModulePlatformMemoryFree(readBuff);
+            }
+#else
             for (uint8_t i = 0; i < (uteModuleSprotData.sportSort.receiveSportBytesLen / 3); i++)
             {
                 UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "receiveSportBytes[%d]= %d-%d-%d", i,uteModuleSprotData.sportSort.receiveSportBytes[(i * 3) + 0],uteModuleSprotData.sportSort.receiveSportBytes[(i * 3) + 1],uteModuleSprotData.sportSort.receiveSportBytes[(i * 3) + 2]);
@@ -765,6 +1180,7 @@ void uteModuleSportSetHundredData(uint8_t*receive,uint8_t length)
                     }
                 }
             }
+#endif
             /*! 数据校验通过保存最新数据*/
             uteModuleSportSaveHundredSportConfig();
             /*! 设置app更新运动列表标志，用于界面显示更新,wang.luo 2023-01-06 */
@@ -782,6 +1198,22 @@ void uteModuleSportSetHundredData(uint8_t*receive,uint8_t length)
     }
     else
     {
+#if APP_MODULE_RECEIVE_SAVE_TO_FILESYS_SUPPORT
+        /*! 第一条数据*/
+        if (receive[2] == 0)
+        {
+            uteModuleSprotData.sportSort.receiveCrcCheck = 0;
+            uteModuleSprotData.sportSort.receiveSportBytesLen = 0;
+            //memset(&uteModuleSprotData.sportSort.receiveSportBytes[0], 0, (UTE_MODULE_SPORT_MAX_SPORT_NUM * 3));
+        }
+        /*! 数据校验*/
+        uteModuleCrc8Bit(&uteModuleSprotData.sportSort.receiveCrcCheck, &receive[2], (length - 2));
+        /*! 保存接收到数据*/
+        if (receive[2] == 0)
+            uteModuleSystemTimeSaveReceiveData(&receive[3], length - 3, 0x02, true);
+        else
+            uteModuleSystemTimeSaveReceiveData(&receive[3], length - 3, 0x02, false);
+#else
         /*! 第一条数据*/
         if (receive[2] == 0)
         {
@@ -793,6 +1225,7 @@ void uteModuleSportSetHundredData(uint8_t*receive,uint8_t length)
         uteModuleCrc8Bit(&uteModuleSprotData.sportSort.receiveCrcCheck, &receive[2], (length - 2));
         /*! 保存接收到数据*/
         memcpy(&uteModuleSprotData.sportSort.receiveSportBytes[uteModuleSprotData.sportSort.receiveSportBytesLen], &receive[3], (length - 3));
+#endif
         uteModuleSprotData.sportSort.receiveSportBytesLen += (length - 3);
         UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,.receiveSportBytesLen=%d", __func__, uteModuleSprotData.sportSort.receiveSportBytesLen);
         if (uteModuleSprotData.sportSort.receiveSportBytesLen > (UTE_MODULE_SPORT_MAX_SPORT_NUM * 3))
@@ -989,6 +1422,9 @@ void uteModuleSportReadConfig(void)
 #if UTE_MODULE_CYWEE_MOTION_SUPPORT
     uteModuleCwmReadCurrHourStepDataFromFs();
 #endif
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    uteModuleSportRestoreCurrHourExerciseTimeData();
+#endif
 }
 
 /**
@@ -1059,7 +1495,11 @@ void uteModuleSportUpdateAlgoParam(ute_module_systemtime_time_t time)
 void uteModuleSportCheckTakePicture(void)
 {
 #if UTE_MODULE_ALL_SPORT_STEP_ALGORITHMS_SUPPORT
+#if DRV_HID_PHOTO
+    if (getTakingPicturesResult() && (uteModuleSprotData.isTakingPictures || ((uteApplicationCommonGetAncsConnStatus()) && (uteModuleGuiCommonGetCurrentScreenId()==UTE_MOUDLE_SCREENS_TAKE_PICTURE_ID))))
+#else
     if (getTakingPicturesResult()&&uteModuleSprotData.isTakingPictures)
+#endif
     {
         disableTakingPicturesState();
         uteDrvGsensorCommonClearFifo();
@@ -1195,6 +1635,13 @@ void uteModuleSportBeforeGotoNextHour(ute_module_systemtime_time_t time)
     if((time.min==59)&&(time.sec==59))
     {
         uteModuleSportSaveStepData();
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+        uteModuleSportSaveExerciseTimeData();
+        memset(&uteModuleSprotData.exerciseTime[0], 0, 13 * 2);
+        uteModuleSprotData.lastHourRecordKcal = uteModuleSportGetCurrDayKcalData();
+        uteModuleSprotData.lastHourRecordDistance = uteModuleSportGetCurrDayDistanceDataWithKM();
+        uteModuleSprotData.lastHourRecordStep = uteModuleSportGetCurrDayTotalStepCnt();
+#endif
         //clear
         UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s", __func__);
 #if !UTE_MODULE_SPORT_CLEAR_STEP_WHEN_HOUR_SUPPORT
@@ -1229,9 +1676,25 @@ void uteModuleSportStepTargetHandler(void)
     uint32_t second = uteApplicationCommonGetSystemPowerOnSecond();
     uint32_t totalStepCnt = 0;
     uteModuleSportGetCurrDayStepCnt(&totalStepCnt,NULL,NULL);
+    if (uteModuleSprotData.moreSportData.status != ALL_SPORT_STATUS_CLOSE)
+    {
+#if !APP_MODULE_SPORT_TODAY_ADD_ALL_SPORT_OTHER_DATA_SUPPORT
+        uint8_t sportType = 0;
+        uint32_t tempDistance = 0;
+        float distance = 0;
+        distance = (float)(uteModuleSprotData.moreSportData.saveData.sportDistanceInteger + (float)(uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals * 0.01));
+        distance = distance*1000.0f; //放大1000倍,m
+        tempDistance = (uint32_t)distance;
+        sportType = uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType());
+        if (sportType && tempDistance >= 100)
+#endif
+        {
+            totalStepCnt += uteModuleSprotData.moreSportData.saveData.sportStep;
+        }
+    }
     if ((!uteModuleSprotData.isTargetCompleted) &&
         (totalStepCnt >= uteModuleSprotData.stepsTargetCnt) &&
-        (second > 9))
+        (second > 9) && (uteDrvBatteryCommonGetChargerStatus() == BAT_STATUS_NO_CHARGE))
     {
         uteModuleSprotData.isTargetCompleted = true;
         /*! 保存到文件xjc, 2022-01-05*/
@@ -1293,7 +1756,11 @@ void uteModuleSportDayStartClearStepTarget(ute_module_systemtime_time_t time)
             uteModuleFilesystemCloseFile(file);
         }
 #if UTE_GUI_SCREEN_ACTIVITY_LIST_SUPPORT
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+        uteModuleSportReadWeekDayData();
+#else
         uteModuleSportReadWeekDayStep();
+#endif
 #endif
     }
 }
@@ -1357,6 +1824,13 @@ void uteModuleSportReadTodayAllSportDataConfig(ute_module_systemtime_time_t time
                     || (headBuff[1] == SPORT_TYPE_WALKING) /*健走 */
                     || (headBuff[1] == SPORT_TYPE_TREADMILL) /*跑步机 */
 #if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+#if APP_TRAIL_RUNNING_WITH_STEP
+                    || (headBuff[1] == SPORT_TYPE_INDOOR_WALK) /*室内走路 */
+                    || (headBuff[1] == SPORT_TYPE_TRAIL_RUNNING) /*越野跑 */
+                    || (headBuff[1] == SPORT_TYPE_OUTDOOR_WALK) /*户外健走 */
+                    || (headBuff[1] == SPORT_TYPE_HIKING) /*徒步 */
+                    || (headBuff[1] == SPORT_TYPE_MARATHON) /*马拉松 */
+#else
                     || (headBuff[1] == SPORT_TYPE_INDOOR_WALK) /*室内走路 */
                     || (headBuff[1] == SPORT_TYPE_STEP_TRAINING) /*踏步 */
                     || (headBuff[1] == SPORT_TYPE_OUTDOOR_WALK) /*户外健走 */
@@ -1365,6 +1839,7 @@ void uteModuleSportReadTodayAllSportDataConfig(ute_module_systemtime_time_t time
                     || (headBuff[1] == SPORT_TYPE_PARKOUR) /*跑酷 */
                     || (headBuff[1] == SPORT_TYPE_MARATHON) /*马拉松 */
 #endif
+#endif
                    )
                 {
                     UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,readData-sport.step=%d,caloire=%d,distance=%d.%d", __func__,headBuff[16]<<24|headBuff[17]<<16|headBuff[18]<<8|headBuff[19],headBuff[22]<<8|headBuff[23],headBuff[24],headBuff[25]);
@@ -1372,6 +1847,20 @@ void uteModuleSportReadTodayAllSportDataConfig(ute_module_systemtime_time_t time
                     stepData->caloire += headBuff[22]<<8|headBuff[23];
                     stepData->distance += (headBuff[24]*100 + headBuff[25]);//整数部分先放大100倍
                 }
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+                else if (headBuff[1] == SPORT_TYPE_RIDE_BIKE
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+                         || headBuff[1] == SPORT_TYPE_ROLLER_SKATING
+                         || headBuff[1] == SPORT_TYPE_SKATEBOARDING
+                         || headBuff[1] == SPORT_TYPE_HUNTING
+                         || headBuff[1] == SPORT_TYPE_SKATING
+#endif
+                        )
+                {
+                    stepData->caloire += headBuff[22] << 8 | headBuff[23];
+                    stepData->distance += (headBuff[24] * 100 + headBuff[25]);//整数部分先放大100倍
+                }
+#endif
 #if UTE_MODULE_SPORT_TODAY_ADD_KCAL_SPORT_DATA_SUPPORT
                 else
                 {
@@ -1455,11 +1944,22 @@ void uteModuleSportEverySecond(void)
 {
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    uteModuleSportDailyExerciseEverySecond(&time);
+#endif
 #if UTE_MODULE_SPORT_TODAY_ADD_ALL_SPORT_DATA_SUPPORT
     UTE_MODULE_LOG(UTE_LOG_STEP_LVL,"uteModuleSprotData.stepType=%d,updateTodayAllSportData=%d",uteModuleSprotData.stepType,uteModuleSprotData.updateTodayAllSportData);
     if(time.hour == 0 && time.min == 0 && (time.sec == 0 || time.sec == 1))
     {
         uteModuleSportClearTodayAllSportData();
+        uteModuleSprotData.lastHourRecordKcal = 0;
+        uteModuleSprotData.lastHourRecordDistance = 0;
+        uteModuleSprotData.lastHourRecordStep = 0;
+#if APP_MODULE_SPORT_TODAY_ADD_ALL_SPORT_OTHER_DATA_SUPPORT
+        uteModuleSprotData.todaySportOtherData.step = 0;
+        uteModuleSprotData.todaySportOtherData.distance = 0;
+        uteModuleSprotData.todaySportOtherData.caloire = 0;
+#endif
     }
     else if(uteModuleSprotData.updateTodayAllSportData == true)
     {
@@ -1513,6 +2013,13 @@ void uteModuleSportEverySecond(void)
 #endif
 
     uteModuleSportReadCurrDayStepCnt(time);
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    //uteModuleSportReadCurrDayExerciseTimeData(time);
+    if (time.hour != uteModuleSprotData.lastReadHour)
+    {
+        uteModuleSportGetCurrDayEveryHourExerciseTime();
+    }
+#endif
     if(uteModuleSprotData.stepType == STEP_TYPE_NONE)
     {
         return;
@@ -1520,8 +2027,10 @@ void uteModuleSportEverySecond(void)
     ute_ble_connect_state_t state;
     uteApplicationCommonGetBleConnectionState(&state);
     uteModuleSportUpdateAlgoParam(time);
+
+
     uteModuleSportStepTargetHandler();
-    if (uteModuleSprotData.stepType == STEP_TYPE_STEP)
+    if(uteModuleSprotData.stepType == STEP_TYPE_STEP)
     {
         /*! 发送实时计步数据给应用端zn.zeng, 2021-08-05  */
         if((uteModuleSprotData.lastHourStepCnt!=uteModuleSprotData.stepSleepData.currentHourStepCnt)&&
@@ -1546,6 +2055,12 @@ void uteModuleSportEverySecond(void)
 #endif
     uteModuleSportCheckTakePicture();
     uteModuleSportSedentaryHandler(time);
+#if UTE_MODULE_DRINK_WATER_NOTIFY_SCREEN_SUPPORT
+    uteModuleDrinkWaterHandler(time);
+#endif
+#if UTE_MODULE_HAND_WASHING_REMIND_SCREEN_SUPPORT
+    uteModuleHandWashingHandler(time);
+#endif
 }
 /**
 *@brief        gsensor 数据输入算法库
@@ -1813,6 +2328,9 @@ void uteModuleSportStepTypeSetSleep(void)
         setCurrentStepSleepState(false,true);
 #endif
         uteModuleSportSaveStepData();
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+        uteModuleSportSaveExerciseTimeData();
+#endif
     }
 
 }
@@ -1841,6 +2359,9 @@ void uteModuleSportStepTypeSetNone(void)
         uteDrvGsensorCommonSleep();
         // 保存现有数据
         uteModuleSportSaveStepData();
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+        uteModuleSportSaveExerciseTimeData();
+#endif
     }
 #endif
 }
@@ -2211,6 +2732,19 @@ void uteModuleSportSendStepHistoryData(void)
         response[1] = 0xfd;
         response[2] = sendParam->crc;
         uteApplicationCommonSyncDataTimerStop();
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+        ute_module_systemtime_time_t time;
+        uteModuleSystemtimeGetTime(&time);
+        ute_module_systemtime_measure_time_t setTime;
+        memset(&setTime,0,sizeof(ute_module_systemtime_measure_time_t));
+        setTime.year = time.year;
+        setTime.month = time.month;
+        setTime.day = time.day;
+        setTime.hour = time.hour;
+        setTime.min = time.min;
+        setTime.sec = time.sec;
+        uteModuleSportSetStepSyncTime(setTime);
+#endif
     }
     if(sendSize==18)
     {
@@ -2247,6 +2781,28 @@ void uteModuleSportStartSendStepHistoryData(ute_module_systemtime_time_t time)
 #else
     param->dataBuffSize = 12*24+4;
     uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_SPORT_STEP_DIR, &param->dirInfo, NULL);
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+    int diffday = 0;
+    ute_module_systemtime_time_t curryTime;
+    uteModuleSystemtimeGetTime(&curryTime);
+    if(uteModuleSprotData.stepSyncTime.year == 0)
+    {
+        diffday = 0;
+    }
+    else
+    {
+        diffday = uteModuleSystemtimeGetDiffDay(uteModuleSprotData.stepSyncTime.year,uteModuleSprotData.stepSyncTime.month,uteModuleSprotData.stepSyncTime.day,curryTime.year,curryTime.month,curryTime.day);
+    }
+    if((diffday >= 0)&&(diffday <= UTE_MODULE_SPORT_SAVE_STEP_DATA_MAX_DAYS))
+    {
+        if((param->dirInfo.filesCnt - diffday) > 0)
+        {
+            param->currSendFileIndex = param->dirInfo.filesCnt - diffday - 1;
+        }
+    }
+    UTE_MODULE_LOG(1, "%s,diffday = %d,syncSime=%d/%d/%d %d:%d:%d", __func__, diffday,uteModuleSprotData.stepSyncTime.year, uteModuleSprotData.stepSyncTime.month,uteModuleSprotData.stepSyncTime.day,\
+                   uteModuleSprotData.stepSyncTime.hour,uteModuleSprotData.stepSyncTime.min,uteModuleSprotData.stepSyncTime.sec);
+#endif
     uteApplicationCommonRegisterSyncDataTimerFunction(uteModuleSportSendStepHistoryData);
 #endif
     uteApplicationCommonSyncDataTimerStart();
@@ -2291,6 +2847,27 @@ void uteModuleSportTakePictureHandlerMsg(void)
     }
 #else
     enableTakingPicturesState();
+#endif
+#if DRV_HID_PHOTO
+    if (uteModuleTakePictureGetMmKeyBoardStatus()) // key down
+    {
+        if (hidPhtotoFlag == false)
+        {
+            hidPhotoMultiMediaKey[0] = 0x80;
+            hidPhtotoFlag = true;
+        }
+        else
+        {
+            hidPhotoMultiMediaKey[0] = 0x40;
+            hidPhtotoFlag = false;
+        }
+        hids_send_notify(GATT_SRV_HID_MM_KB_INPUT_INDEX, hidPhotoMultiMediaKey, sizeof(hidPhotoMultiMediaKey));
+    }
+    if (uteModuleTakePictureGetMmKeyBoardStatus()) // key up
+    {
+        hidPhotoMultiMediaKey[0] = 0x00;
+        hids_send_notify(GATT_SRV_HID_MM_KB_INPUT_INDEX, hidPhotoMultiMediaKey, sizeof(hidPhotoMultiMediaKey));
+    }
 #endif
     UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s", __func__);
 }
@@ -2548,7 +3125,11 @@ void uteModuleSportGetCurrDayStepCnt(uint32_t *total,uint32_t *walk,uint32_t *ru
     if (total != NULL)
     {
 #if UTE_MODULE_SPORT_TODAY_ADD_ALL_SPORT_DATA_SUPPORT
+#if APP_MODULE_SPORT_TODAY_ADD_ALL_SPORT_OTHER_DATA_SUPPORT
+        *total = uteModuleSprotData.currDayTotalStep + uteModuleSprotData.todaySportWithStepsData.step + uteModuleSprotData.todaySportOtherData.step;
+#else
         *total = uteModuleSprotData.currDayTotalStep + uteModuleSprotData.todaySportWithStepsData.step;
+#endif
 #else
         *total = uteModuleSprotData.currDayTotalStep;
 #endif
@@ -2693,6 +3274,9 @@ uint16_t uteModuleSportGetCurrDayDistanceData(void)
     uint16_t moreSportDistance = (uint16_t)((uteModuleSystemtimeGetDistanceMiType()) ? (uteModuleSprotData.todaySportWithStepsData.distance * 0.6213712f) : uteModuleSprotData.todaySportWithStepsData.distance);
     tempDistance = tempDistance + moreSportDistance;
 #endif
+#if APP_MODULE_SPORT_TODAY_ADD_ALL_SPORT_OTHER_DATA_SUPPORT
+    tempDistance += uteModuleSprotData.todaySportOtherData.distance;
+#endif
     uteModulePlatformGiveMutex(uteModuleSprotMute);
     if(tempDistance>9999)
     {
@@ -2742,9 +3326,18 @@ uint16_t uteModuleSportGetCurrDayKcalData(void)
 #endif
 #if UTE_MODULE_SPORT_TODAY_ADD_ALL_SPORT_DATA_SUPPORT
     float kcalAllSport;
+#if APP_MODULE_SPORT_TODAY_ADD_ALL_SPORT_OTHER_DATA_SUPPORT
+    float kcalotherSport;
+    kcalotherSport = uteModuleSprotData.todaySportOtherData.caloire;
+    kcalotherSport = ExactDecimalPoint(kcalotherSport, 1);
+#endif
     kcalAllSport = uteModuleSprotData.todaySportWithStepsData.caloire;
     kcalAllSport = ExactDecimalPoint(kcalAllSport,1);
+#if APP_MODULE_SPORT_TODAY_ADD_ALL_SPORT_OTHER_DATA_SUPPORT
+    kcli = ExactDecimalPoint((kcli_Step + kcli_Run + kcalAllSport + kcalotherSport), 2);
+#else
     kcli = ExactDecimalPoint((kcli_Step+kcli_Run+kcalAllSport),2);
+#endif
 #else
     kcli = ExactDecimalPoint((kcli_Step+kcli_Run),2);
 #endif
@@ -2788,7 +3381,6 @@ uint16_t uteModuleSportGetCurrDayKcalData(void)
 */
 void uteModuleSportStartMoreSports(uint8_t sportsType,uint8_t startInterval,bool isAppStart)
 {
-    printf("%s\n",__func__);
     uint32_t param = sportsType<<24|startInterval<<16|isAppStart<<8;
     uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_MODULE_SPORT_START_MORE_SPORTS,param);
 }
@@ -2897,6 +3489,9 @@ void uteModuleSportMoreSportsGetDataFormAlgo(ute_module_systemtime_time_t *time)
     uint16_t sportPace=0;
     uteModuleCwmGetCurrSportData(&cwmSportModeData);
 #endif
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+    uint16_t tmpDistance = 0;
+#endif
     struct prf_date_time currentTime;
     currentTime.year = time->year;
     currentTime.month = time->month;
@@ -2941,7 +3536,9 @@ void uteModuleSportMoreSportsGetDataFormAlgo(ute_module_systemtime_time_t *time)
     else
     {
 #if UTE_MODULE_HEART_SUPPORT
+#if !APP_MODULE_SPORT_NOT_WARE_DETECT_SUPPORT
         if(uteModuleHeartIsWear())
+#endif
 #endif
         {
             uteModuleSprotData.moreSportData.totalSportTime++;
@@ -2964,6 +3561,31 @@ void uteModuleSportMoreSportsGetDataFormAlgo(ute_module_systemtime_time_t *time)
 #else
         //卡路里
         uteModuleSprotData.moreSportData.saveData.sportCaloire = mUTESportDatas.sportKcal;
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+        if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x01)
+        {
+            tmpDistance = uteModuleSprotData.gpsData.gpsTotalDistance / 100;//单位由分米转换为10米
+            uteModuleSprotData.moreSportData.saveData.sportDistanceInteger = tmpDistance / 100;
+            uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals = tmpDistance % 100;
+        }
+        else if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x03 || uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x04)
+        {
+            tmpDistance = uteModuleSprotData.gpsData.gpsTotalDistance / 100;//单位由分米转换为10米
+            uteModuleSprotData.moreSportData.saveData.sportDistanceInteger = tmpDistance / 100;
+            uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals = tmpDistance % 100;
+        }
+        else
+        {
+            //距离:保留2位小数
+            sportDistanceInteger  = (uint8_t)(mUTESportDatas.sportDistance);
+            sportDistanceDecimals = (uint8_t)((mUTESportDatas.sportDistance - (float)sportDistanceInteger) * 100);
+            uteModuleSprotData.moreSportData.saveData.sportDistanceInteger = sportDistanceInteger;
+            uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals = sportDistanceDecimals;
+            //配速
+            uteModuleSprotData.moreSportData.saveData.avgTimeMinute = (mUTESportDatas.sportSpeed>>8)&0xFF;
+            uteModuleSprotData.moreSportData.saveData.avgTimeSecond = mUTESportDatas.sportSpeed&0xFF;
+        }
+#else
         //距离:保留2位小数
         sportDistanceInteger  = (uint8_t)(mUTESportDatas.sportDistance);
         sportDistanceDecimals = (uint8_t)((mUTESportDatas.sportDistance-(float)sportDistanceInteger)*100);
@@ -2972,6 +3594,7 @@ void uteModuleSportMoreSportsGetDataFormAlgo(ute_module_systemtime_time_t *time)
         //配速
         uteModuleSprotData.moreSportData.saveData.avgTimeMinute = (mUTESportDatas.sportSpeed>>8)&0xFF;
         uteModuleSprotData.moreSportData.saveData.avgTimeSecond = mUTESportDatas.sportSpeed&0xFF;
+#endif
 #endif
     }
     //UTE_LOG(UTE_LOG_SAVE_LVL,"sportDistanceInteger = %d \t sportDistanceDecimals = %d \n\r",sportDistanceInteger,sportDistanceDecimals);
@@ -3024,8 +3647,154 @@ void uteModuleSportMoreSportsHeartDataHandler(void)
     {
         uteModuleHeartStartSingleTesting(TYPE_HEART);
     }
-    uint16_t saveTimeInterval = uteModuleSprotData.moreSportData.saveData.startInterval*10;
     uint8_t heart = (uint8_t)uteModuleHeartGetHeartValue();
+#if APP_MODULE_SPORT_HEARTRATE_RANGE_SUPPORT
+    bool needSave = false;
+    if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x01
+        || uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x03)
+    {
+        //支持轨迹每隔APP_SPORT_SAVE_DATA_INTERVAL秒存一组值
+        if (uteModuleSprotData.moreSportData.totalSportTime % APP_SPORT_SAVE_DATA_INTERVAL == 0)
+            needSave = true;
+    }
+    else
+    {
+        //其他运动每隔10秒存一组值
+        if (uteModuleSprotData.moreSportData.totalSportTime % 10 == 0)
+            needSave = true;
+    }
+    //every 10 seconds will save data
+    if (needSave == true
+        && uteModuleSprotData.moreSportData.totalSportTime > 0
+        && (uteModuleSprotData.moreSportData.status != ALL_SPORT_STATUS_PAUSE))
+    {
+        uteModulePlatformTakeMutex(uteModuleSprotMute);
+        if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x01)
+        {
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = heart;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = uteModuleSprotData.moreSportData.realTimeMinute;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = uteModuleSprotData.moreSportData.realTimeSecond;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = uteModuleSprotData.moreSportData.realTimeStepfrequency;
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = (uteModuleSprotData.gpsData.latitudeSport >> 24) & 0xFF;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = (uteModuleSprotData.gpsData.latitudeSport >> 16) & 0xFF;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = (uteModuleSprotData.gpsData.latitudeSport >> 8) & 0xFF;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = uteModuleSprotData.gpsData.latitudeSport & 0xFF;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = (uteModuleSprotData.gpsData.longitudeSport >> 24) & 0xFF;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = (uteModuleSprotData.gpsData.longitudeSport >> 16) & 0xFF;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = (uteModuleSprotData.gpsData.longitudeSport >> 8) & 0xFF;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = uteModuleSprotData.gpsData.longitudeSport & 0xFF;
+#endif
+        }
+        else if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x02)
+        {
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = heart;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = uteModuleSprotData.moreSportData.realTimeMinute;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = uteModuleSprotData.moreSportData.realTimeSecond;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = uteModuleSprotData.moreSportData.realTimeStepfrequency;
+        }
+        else if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x03)
+        {
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = heart;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = uteModuleSprotData.moreSportData.realTimeSpeedInteger;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = uteModuleSprotData.moreSportData.realTimeSpeedDecimals;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = 0x00;//reserve
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = (uteModuleSprotData.gpsData.latitudeSport >> 24) & 0xFF;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = (uteModuleSprotData.gpsData.latitudeSport >> 16) & 0xFF;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = (uteModuleSprotData.gpsData.latitudeSport >> 8) & 0xFF;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = uteModuleSprotData.gpsData.latitudeSport & 0xFF;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = (uteModuleSprotData.gpsData.longitudeSport >> 24) & 0xFF;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = (uteModuleSprotData.gpsData.longitudeSport >> 16) & 0xFF;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = (uteModuleSprotData.gpsData.longitudeSport >> 8) & 0xFF;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = uteModuleSprotData.gpsData.longitudeSport & 0xFF;
+#endif
+        }
+        else if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x04)
+        {
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = heart;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = uteModuleSprotData.moreSportData.realTimeSpeedInteger;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = uteModuleSprotData.moreSportData.realTimeSpeedDecimals;
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = 0x00;//reserve
+        }
+        else
+        {
+            uteModuleSprotData.moreSportData.heartCache[uteModuleSprotData.moreSportsCalc.saveIndex ++] = heart;
+        }
+
+        if (uteModuleSprotData.moreSportsCalc.saveIndex == SPORTS_HEART_DATAS_CACHE_LENGTH)
+        {
+            /*! 保存数据 */
+            uteModuleSportMoreSportsSaveData(false);
+            uteModuleSprotData.moreSportsCalc.saveIndex = 0;
+            //判断空间是否足够
+            if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x01
+                || uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x03)
+            {
+                //空间不够自动停止运动
+                if (uteModuleSprotData.moreSportData.heartTotalCnt * 12 > (uteModuleSprotData.leftSpaceSize - 1024))//todo
+                {
+                    uteModuleSportStopMoreSportsMsgHandler();
+                    uteModuleSportSetMemoryFullType(FULL_TYPE_NOT_ENOUGH_ING);
+//                    uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORT_TIP_SCREEN_ID);
+                }
+            }
+            else if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x02
+                     || uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x04)
+            {
+                UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"heartTotalCnt =%d %d", uteModuleSprotData.moreSportData.heartTotalCnt * 4, uteModuleSprotData.leftSpaceSize - 1024);
+                if (uteModuleSprotData.moreSportData.heartTotalCnt * 4 > (uteModuleSprotData.leftSpaceSize - 1024))//todo
+                {
+                    uteModuleSportStopMoreSportsMsgHandler();
+                    uteModuleSportSetMemoryFullType(FULL_TYPE_NOT_ENOUGH_ING);
+//                    uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORT_TIP_SCREEN_ID);
+                }
+            }
+            else
+            {
+                if (uteModuleSprotData.moreSportData.heartTotalCnt > (uteModuleSprotData.leftSpaceSize - 1024))//todo
+                {
+                    uteModuleSportStopMoreSportsMsgHandler();
+                    uteModuleSportSetMemoryFullType(FULL_TYPE_NOT_ENOUGH_ING);
+//                    uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORT_TIP_SCREEN_ID);
+                }
+            }
+        }
+
+        //心率 MAX MIN AVG
+        if (heart > uteModuleSprotData.moreSportData.saveData.maxHeartRate)
+        {
+            uteModuleSprotData.moreSportData.saveData.maxHeartRate = heart;
+        }
+        if (heart < uteModuleSprotData.moreSportData.saveData.minHeartRate && heart > 0)
+        {
+            uteModuleSprotData.moreSportData.saveData.minHeartRate = heart;
+        }
+        uteModuleSprotData.moreSportData.heartTotalSum += heart;
+        uteModuleSprotData.moreSportData.heartTotalCnt ++;
+        uteModuleSprotData.moreSportData.saveData.avgHeartRate = uteModuleSprotData.moreSportData.heartTotalSum / uteModuleSprotData.moreSportData.heartTotalCnt;
+        uteModulePlatformGiveMutex(uteModuleSprotMute);
+    }
+    if (uteModuleSprotData.moreSportData.status != ALL_SPORT_STATUS_PAUSE)
+    {
+        if (heart >= uteModuleSprotData.moreSportsCalc.hrWarmup
+            && heart < uteModuleSprotData.moreSportsCalc.hrWeightReduction)
+            uteModuleSprotData.moreSportData.saveData.hrWarmupCnt ++;
+        else if (heart >= uteModuleSprotData.moreSportsCalc.hrWeightReduction
+                 && heart < uteModuleSprotData.moreSportsCalc.hrEndurance)
+            uteModuleSprotData.moreSportData.saveData.hrWeightReductionCnt ++;
+        else if (heart >= uteModuleSprotData.moreSportsCalc.hrEndurance
+                 && heart < uteModuleSprotData.moreSportsCalc.hrAnaerobic)
+            uteModuleSprotData.moreSportData.saveData.hrEnduranceCnt ++;
+        else if (heart >= uteModuleSprotData.moreSportsCalc.hrAnaerobic
+                 && heart < uteModuleSprotData.moreSportsCalc.hrExtreme)
+            uteModuleSprotData.moreSportData.saveData.hrAnaerobicCnt ++;
+        else if (heart >= uteModuleSprotData.moreSportsCalc.hrExtreme)
+            uteModuleSprotData.moreSportData.saveData.hrExtremeCnt ++;
+    }
+#else
+    uint16_t saveTimeInterval = uteModuleSprotData.moreSportData.saveData.startInterval*10;
+    //uint8_t heart = (uint8_t)uteModuleHeartGetHeartValue();
     if((uteModuleSprotData.moreSportData.totalSportTime%saveTimeInterval==0 )&&
        (uteModuleSprotData.moreSportData.status != ALL_SPORT_STATUS_PAUSE))
     {
@@ -3054,6 +3823,21 @@ void uteModuleSportMoreSportsHeartDataHandler(void)
         }
         uteModulePlatformGiveMutex(uteModuleSprotMute);
     }
+#endif
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    if (uteModuleSprotData.moreSportData.status != ALL_SPORT_STATUS_PAUSE)
+    {
+        if (uteModuleSprotData.exerciseType == 0x01 || uteModuleSprotData.exerciseType == 0x03)
+        {
+            //以步数来判断
+        }
+        else
+        {
+            if (heart > uteModuleSprotData.exerCiseHeartValue)
+                uteModuleSprotData.exerciseTime[uteModuleSprotData.exerciseType] += 1;//以秒为单位保存
+        }
+    }
+#endif
 #endif
 }
 /**
@@ -3095,7 +3879,7 @@ void uteModuleSportMoreSportsSendRealTimeData(void)
         }
         if(updateRealTimeData)
         {
-            UTE_MODULE_LOG(1,"RealTimeData heart =%d",heart);
+            UTE_MODULE_LOG(UTE_LOG_STEP_LVL,"RealTimeData heart =%d",heart);
             tmpSendData[0] = CMD_SPORT_MODE_AND_SPORT_HEART_RATE;   //指令头标志
             tmpSendData[1] = uteModuleSprotData.moreSportData.saveData.sportsType;
             tmpSendData[2] = heart;
@@ -3164,6 +3948,23 @@ void uteModuleSportMoreSportsEverySecond(ute_module_systemtime_time_t *time)
 #if UTE_MODULE_SPORT_HUNDRED_SUPPORT
             else if(uteModuleSprotData.moreSportData.saveData.sportsType>SPORT_TYPE_FREE_TRAINING)
             {
+#if APP_TRAIL_RUNNING_WITH_STEP
+                if ((uteModuleSprotData.moreSportData.saveData.sportsType == SPORT_TYPE_INDOOR_WALK) ||
+                    (uteModuleSprotData.moreSportData.saveData.sportsType == SPORT_TYPE_OUTDOOR_WALK) ||
+                    (uteModuleSprotData.moreSportData.saveData.sportsType == SPORT_TYPE_HIKING)) //室内走路/户外健走/徒步
+                {
+                    enableUTESport(SPORT_TYPE_WALKING, sportTime, info.isMan, info.weight, info.height);
+                }
+                else if ((uteModuleSprotData.moreSportData.saveData.sportsType == SPORT_TYPE_TRAIL_RUNNING) ||//越野跑
+                         (uteModuleSprotData.moreSportData.saveData.sportsType == SPORT_TYPE_MARATHON)) //马拉松
+                {
+                    enableUTESport(SPORT_TYPE_RUNNING, sportTime, info.isMan, info.weight, info.height);
+                }
+                else
+                {
+                    enableUTESport(SPORT_TYPE_FREE_TRAINING, sportTime, info.isMan, info.weight, info.height);
+                }
+#else
                 if ((uteModuleSprotData.moreSportData.saveData.sportsType == SPORT_TYPE_INDOOR_WALK) ||
                     (uteModuleSprotData.moreSportData.saveData.sportsType == SPORT_TYPE_STEP_TRAINING) ||
                     (uteModuleSprotData.moreSportData.saveData.sportsType == SPORT_TYPE_OUTDOOR_WALK) ||
@@ -3173,6 +3974,9 @@ void uteModuleSportMoreSportsEverySecond(ute_module_systemtime_time_t *time)
                 }
                 else if ((uteModuleSprotData.moreSportData.saveData.sportsType == SPORT_TYPE_INDOOR_RUN) ||
                          (uteModuleSprotData.moreSportData.saveData.sportsType == SPORT_TYPE_PARKOUR) ||
+//#if APP_TRAIL_RUNNING_WITH_STEP
+//                         (uteModuleSprotData.moreSportData.saveData.sportsType == SPORT_TYPE_TRAIL_RUNNING) ||//越野跑
+//#endif
                          (uteModuleSprotData.moreSportData.saveData.sportsType == SPORT_TYPE_MARATHON)) //室内跑步/跑酷/马拉松
                 {
                     enableUTESport(SPORT_TYPE_RUNNING,sportTime,info.isMan,info.weight,info.height);
@@ -3181,11 +3985,18 @@ void uteModuleSportMoreSportsEverySecond(ute_module_systemtime_time_t *time)
                 {
                     enableUTESport(SPORT_TYPE_FREE_TRAINING,sportTime,info.isMan,info.weight,info.height);
                 }
+#endif
             }
 #endif
             else
             {
                 enableUTESport((sport_mode_type)uteModuleSprotData.moreSportData.saveData.sportsType,sportTime,info.isMan,info.weight,info.height);
+            }
+#endif
+#if APP_SPORT_VIB_AFTER_COUNT
+            if (!uteModuleSprotData.moreSportData.isAppStart)
+            {
+//                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
             }
 #endif
             uteModuleSprotData.moreSportData.countZeroIndex = -1;
@@ -3200,12 +4011,19 @@ void uteModuleSportMoreSportsEverySecond(ute_module_systemtime_time_t *time)
                 uteModuleSportMoreSportsHeartWarningProcess();
 #endif
 #if UTE_MODULE_SCREENS_SPORT_TARGET_NOTIFY_SUPPORT
+#if APP_MODULE_SPORT_SLIDE_NOT_PAUSE_SUPPORT
+                if (uteModuleSprotData.moreSportData.status == ALL_SPORT_STATUS_OPEN || uteModuleSprotData.moreSportData.status == ALL_SPORT_STATUS_CONTINUE)
+#else
                 if(uteModuleGuiCommonGetCurrentScreenId() == UTE_MOUDLE_SCREENS_SPORTS_DETAIL_ID)
+#endif
                 {
                     uteModuleSportMoreSportsTargetsProcess();
                 }
 #endif
             }
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+            uteModuleSportMoreSportsExerciseDataHandler();
+#endif
             //心率数据
             uteModuleSportMoreSportsHeartDataHandler();
             /*运动跨越天数的时候：
@@ -3453,10 +4271,6 @@ void uteModuleSportStartMoreSportsMsgHandler(uint32_t param)
             uteModuleSportReadHistoryHeartZoneData(&time);
 #endif
         }
-        else
-        {
-            uteModuleSportMoreSportsDeleteLessData();
-        }
         uteModuleSprotData.moreSportData.status = ALL_SPORT_STATUS_CLOSE;
         uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
     }
@@ -3472,6 +4286,12 @@ void uteModuleSportStartMoreSportsMsgHandler(uint32_t param)
     uteModuleSprotData.moreSportData.saveData.maxHeartRate = 0;
     uteModuleSprotData.moreSportData.saveData.minHeartRate = 0xff;
     uteModuleSprotData.moreSportData.countZeroIndex = UTE_MODULE_SPROT_MORE_SPORT_COUNT_ZORE;
+    uteModuleSprotData.dailyActivity.sportChangeHourSteps = 0;
+    uteModuleSprotData.dailyActivity.sportChangeHourKcal = 0;
+#if UTE_SPORTS_HEART_MAX_MIN_WARNING_NOTIFY_SUPPORT
+    uteModuleHeartSetSportHeartWaringSecond(0);
+    uteModuleHeartSetSportHeartWaringIsFristHasNotify(false);
+#endif
     uteModuleHeartStartSingleTesting(TYPE_HEART);
     if(uteModuleSprotData.moreSportData.countZeroIndex > 0)
     {
@@ -3483,10 +4303,30 @@ void uteModuleSportStartMoreSportsMsgHandler(uint32_t param)
     }
     uteModuleSprotData.moreSportData.appStartSportDisconnectTimeOutCnt = 0;
     uteModuleSportSendMoreSportsStatus();
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+    uteModuleSportSendMoreSportsStatusToAPPWhenChange(ALL_SPORT_STATUS_OPEN);
+#endif
+#if APP_MODULE_SPORT_HEARTRATE_RANGE_SUPPORT
+    uteModuleSprotData.moreSportData.saveData.saveInfoType = uteModuleSportGetCurrSportDataSaveType();
+    if (uteModuleSportGetGPSStatus() != GPS_LACATION_OK && uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x01)
+        uteModuleSportSetCurrSportDataSaveType(0x02);//no need save GPS
+    uteModuleSportInitSportsHRRangeData();
+#endif
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    uteModuleSprotData.lastMinuteSportStepCnt = 0;
+#if APP_MODULE_HEART_MAX_HEARTRATE_SET_SUPPORT
+    uteModuleSprotData.exerCiseHeartValue = uteModuleHeartGetSaveMaxHeartValue() * 6 / 10;
+#else
+    uteModuleSprotData.exerCiseHeartValue = (220 - DEFAULT_PERSONALINFO_AGE) * 6 / 10;
+#endif
+    uteModuleSprotData.exerciseType = uteModuleSportGetCurrSportDataExerciseType();
+#endif
+#if !APP_SPORT_VIB_AFTER_COUNT
     if(!isAppRestart)
     {
         uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
     }
+#endif
     /*! 跳转界面zn.zeng, 2021-11-11  */
     // uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORTS_DETAIL_ID);      //运动RUNING界面
     //func_switch_to(FUNC_SPORT_SUB_RUN, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);
@@ -3527,6 +4367,35 @@ bool uteModuleSportMoreSportsIsLessData(void)
     bool ret = false;
 //  return ret;
     uteModulePlatformTakeMutex(uteModuleSprotMute);
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    uint8_t sportType = 0;
+    uint32_t tempDistance = 0;
+    float distance = 0;
+    distance = (float)(uteModuleSprotData.moreSportData.saveData.sportDistanceInteger + (float)(uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals*0.01));
+    distance = distance*1000.0f; //放大1000倍,m
+    tempDistance = (uint32_t)distance;
+    sportType = uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType());
+    if (sportType)
+    {
+        // 1 距离等于零
+        if (tempDistance == 0)
+        {
+            ret =  true;  // 不需要保存数据
+        }
+        // 2 距离小于100m
+        if ((tempDistance != 0) && (tempDistance < 100))
+        {
+            ret = true;  // 不需要保存数据
+        }
+    }
+    else
+    {
+        if (uteModuleSprotData.moreSportData.totalSportTime<UTE_MODULE_SPORT_MORE_SPORT_MIN_SAVE_TIME)
+        {
+            ret = true;
+        }
+    }
+#else
     if(uteModuleSprotData.moreSportData.totalSportTime<UTE_MODULE_SPORT_MORE_SPORT_MIN_SAVE_TIME)
     {
         ret = true;
@@ -3574,6 +4443,7 @@ bool uteModuleSportMoreSportsIsLessData(void)
         }
     }
 #endif
+#endif
     uteModulePlatformGiveMutex(uteModuleSprotMute);
 
 #if UTE_MODULE_LOG_SUPPORT&&UTE_LOG_GUI_LVL
@@ -3592,7 +4462,14 @@ void uteModuleSportFillMoreSportsSaveData(uint8_t *buff)
 {
     ute_module_systemtime_time_t globalTime;
     uteModuleSystemtimeGetTime(&globalTime);
+#if APP_MODULE_SPORT_HEARTRATE_RANGE_SUPPORT
+    if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x01 || uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x03)
+        buff[0] = 0xDC + APP_SPORT_SAVE_DATA_INTERVAL;//5秒 0xE1 - 0xDC(220) = 5
+    else
+        buff[0] = 0x01;//固定为10秒
+#else
     buff[0] = uteModuleSprotData.moreSportData.saveData.startInterval;
+#endif
     buff[1] = uteModuleSprotData.moreSportData.saveData.sportsType;
     buff[2] = uteModuleSprotData.moreSportData.saveData.startSportTime.year>>8&0xff;
     buff[3] = uteModuleSprotData.moreSportData.saveData.startSportTime.year&0xff;
@@ -3636,35 +4513,72 @@ void uteModuleSportFillMoreSportsSaveData(uint8_t *buff)
     buff[26] = uteModuleSprotData.moreSportData.saveData.avgHeartRate;
     buff[27] = uteModuleSprotData.moreSportData.saveData.maxHeartRate;
     buff[28] = uteModuleSprotData.moreSportData.saveData.minHeartRate;
-#if UTE_MODULE_SPORT_SAVE_AVE_PACE_SUPPORT
-    //num of pace
-    uint16_t tempPace = 0;
-    float totalDistance = 0;
-    totalDistance = (float)(uteModuleSprotData.moreSportData.saveData.sportDistanceInteger + (float)(uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals * 0.01));
-    totalDistance = ExactDecimalPoint(totalDistance, 2);
-    float pace = 0;
-    pace = ((float)uteModuleSprotData.moreSportData.totalSportTime)/totalDistance;
-    pace = pace + 0.5f;//4舍5入
-    pace = ExactDecimalPoint(pace, 2);
-    tempPace = (uint16_t)pace;
-    uint8_t min = tempPace/60;
-    uint8_t sec = tempPace%60;
-    if (min > 254)
+#if APP_MODULE_SPORT_HEARTRATE_RANGE_SUPPORT
+    uint16_t tmpPace = 0;
+    if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x01
+        || uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x02
+        || uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x03
+        || uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x04)
     {
-        min = 254;
+        if (((uteModuleSprotData.moreSportData.saveData.sportDistanceInteger * 1000) + (uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals * 10)) > 0)
+        {
+            tmpPace = (uint16_t)((1000 * uteModuleSprotData.moreSportData.totalSportTime) / ((uteModuleSprotData.moreSportData.saveData.sportDistanceInteger * 1000) + (uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals * 10)));
+            uteModuleSprotData.moreSportData.saveData.avgTimeMinute = tmpPace / 60;
+            uteModuleSprotData.moreSportData.saveData.avgTimeSecond = tmpPace % 60;
+        }
     }
-    if (sec > 59)
+    buff[29] = uteModuleSprotData.moreSportData.saveData.avgTimeMinute;
+    buff[30] = uteModuleSprotData.moreSportData.saveData.avgTimeSecond;
+    if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x01
+        || uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x03)
     {
-        sec = 59;
+        buff[31] = (uteModuleSprotData.moreSportData.heartTotalCnt * 12 >> 8) & 0xff;
+        buff[32] = (uteModuleSprotData.moreSportData.heartTotalCnt * 12) & 0xff;
     }
-    buff[29] = min;
-    buff[30] = sec;
+    else if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x02
+             || uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x04)
+    {
+        buff[31] = (uteModuleSprotData.moreSportData.heartTotalCnt * 4 >> 8) & 0xff;
+        buff[32] = uteModuleSprotData.moreSportData.heartTotalCnt * 4 & 0xff;
+    }
+    else
+    {
+        buff[31] = (uteModuleSprotData.moreSportData.heartTotalCnt >> 8) & 0xff;
+        buff[32] = uteModuleSprotData.moreSportData.heartTotalCnt & 0xff;
+    }
+    buff[33] = (uteModuleSprotData.moreSportData.saveData.hrWarmupCnt >> 16) & 0xFF;
+    buff[34] = (uteModuleSprotData.moreSportData.saveData.hrWarmupCnt >> 8) & 0xFF;
+    buff[35] = uteModuleSprotData.moreSportData.saveData.hrWarmupCnt & 0xFF;
+    buff[36] = (uteModuleSprotData.moreSportData.saveData.hrWeightReductionCnt >> 16) & 0xFF;
+    buff[37] = (uteModuleSprotData.moreSportData.saveData.hrWeightReductionCnt >> 8) & 0xFF;
+    buff[38] = uteModuleSprotData.moreSportData.saveData.hrWeightReductionCnt & 0xFF;
+    buff[39] = (uteModuleSprotData.moreSportData.saveData.hrEnduranceCnt >> 16) & 0xFF;
+    buff[40] = (uteModuleSprotData.moreSportData.saveData.hrEnduranceCnt >> 8) & 0xFF;
+    buff[41] = uteModuleSprotData.moreSportData.saveData.hrEnduranceCnt & 0xFF;
+    buff[42] = (uteModuleSprotData.moreSportData.saveData.hrAnaerobicCnt >> 16) & 0xFF;
+    buff[43] = (uteModuleSprotData.moreSportData.saveData.hrAnaerobicCnt >> 8) & 0xFF;
+    buff[44] = uteModuleSprotData.moreSportData.saveData.hrAnaerobicCnt & 0xFF;
+    buff[45] = (uteModuleSprotData.moreSportData.saveData.hrExtremeCnt >> 16) & 0xFF;
+    buff[46] = (uteModuleSprotData.moreSportData.saveData.hrExtremeCnt >> 8) & 0xFF;
+    buff[47] = uteModuleSprotData.moreSportData.saveData.hrExtremeCnt & 0xFF;
+    buff[48] = uteModuleSprotData.moreSportData.saveData.avgStepfrequency;
+    buff[49] = uteModuleSprotData.moreSportData.saveData.maxStepfrequency;
+    buff[50] = uteModuleSprotData.moreSportData.saveData.minStepfrequency;
+    if (uteModuleSprotData.moreSportData.saveData.avgTimeMinute > uteModuleSprotData.moreSportData.saveData.minTimeMinute && uteModuleSprotData.moreSportData.saveData.minTimeMinute < 250)
+        uteModuleSprotData.moreSportData.saveData.minTimeMinute += 5;
+    else if (uteModuleSprotData.moreSportData.saveData.avgTimeMinute > uteModuleSprotData.moreSportData.saveData.minTimeMinute && uteModuleSprotData.moreSportData.saveData.minTimeMinute >= 250)
+        uteModuleSprotData.moreSportData.saveData.minTimeMinute = 255;
+    buff[51] = uteModuleSprotData.moreSportData.saveData.maxTimeMinute;
+    buff[52] = uteModuleSprotData.moreSportData.saveData.maxTimeSecond;
+    buff[53] = uteModuleSprotData.moreSportData.saveData.minTimeMinute;
+    buff[54] = uteModuleSprotData.moreSportData.saveData.minTimeSecond;
+    buff[55] = uteModuleSprotData.moreSportData.saveData.saveInfoType;
 #else
     buff[29] = uteModuleSprotData.moreSportData.saveData.avgTimeMinute;
     buff[30] = uteModuleSprotData.moreSportData.saveData.avgTimeSecond;
-#endif
     buff[31] = uteModuleSprotData.moreSportData.heartTotalCnt>>8&0xff;
     buff[32] = uteModuleSprotData.moreSportData.heartTotalCnt&0xff;
+#endif
 }
 /**
 *@brief     保存多运动数据
@@ -3708,7 +4622,7 @@ void uteModuleSportMoreSportsSaveData(bool isStopSport)
     /*! 保存当前数据zn.zeng, 2021-11-12  */
     void *file;
     int32_t fileSize = 0;
-    uint8_t headBuff[33];
+    uint8_t headBuff[SPORTS_HEAD_DATAS_LENGTH];
     if(uteModuleFilesystemOpenFile((char *)&path[0],&file,FS_O_WRONLY|FS_O_CREAT))
     {
         uteModuleFilesystemSeek(file,0,FS_SEEK_END);
@@ -3718,11 +4632,16 @@ void uteModuleSportMoreSportsSaveData(bool isStopSport)
             // 其他数据
             uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
             uteModuleSportFillMoreSportsSaveData(&headBuff[0]);
-            uteModuleFilesystemWriteData(file,&headBuff[0],33);
+            uteModuleFilesystemWriteData(file,&headBuff[0],SPORTS_HEAD_DATAS_LENGTH);
             // 心率数据
             uteModuleFilesystemSeek(file,0,FS_SEEK_END);
+#if APP_MODULE_SPORT_HEARTRATE_RANGE_SUPPORT
+            uteModuleFilesystemWriteData(file, &uteModuleSprotData.moreSportData.heartCache[0], uteModuleSprotData.moreSportsCalc.saveIndex);
+            uteModuleSprotData.moreSportsCalc.saveIndex = 0;
+#else
             uint16_t heartCacheCnt = uteModuleSprotData.moreSportData.heartTotalCnt%SPORTS_HEART_DATAS_CACHE_LENGTH;
             uteModuleFilesystemWriteData(file,&uteModuleSprotData.moreSportData.heartCache[0],heartCacheCnt);
+#endif
         }
         else
         {
@@ -3730,10 +4649,15 @@ void uteModuleSportMoreSportsSaveData(bool isStopSport)
             {
                 // 其他数据
                 uteModuleSportFillMoreSportsSaveData(&headBuff[0]);
-                uteModuleFilesystemWriteData(file,&headBuff[0],33);
+                uteModuleFilesystemWriteData(file,&headBuff[0],SPORTS_HEAD_DATAS_LENGTH);
             }
             uteModuleFilesystemSeek(file,0,FS_SEEK_END);
+#if APP_MODULE_SPORT_HEARTRATE_RANGE_SUPPORT
+            uteModuleFilesystemWriteData(file, &uteModuleSprotData.moreSportData.heartCache[0], uteModuleSprotData.moreSportsCalc.saveIndex);
+            uteModuleSprotData.moreSportsCalc.saveIndex = 0;
+#else
             uteModuleFilesystemWriteData(file,&uteModuleSprotData.moreSportData.heartCache[0],SPORTS_HEART_DATAS_CACHE_LENGTH);
+#endif
         }
         uteModuleFilesystemCloseFile(file);
     }
@@ -3748,43 +4672,6 @@ void uteModuleSportMoreSportsSaveData(bool isStopSport)
         uteModuleSprotData.updateTodayAllSportData = true;
     }
 #endif
-}
-
-/**
-*@brief     删除缓存心率数据时保存的运动过少的数据
-*@details
-*@author     dengli.lu
-*@date       2023-11-23
-*/
-void uteModuleSportMoreSportsDeleteLessData(void)
-{
-    UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s, heartTotalCnt = %d", __func__,uteModuleSprotData.moreSportData.heartTotalCnt);
-    if(uteModuleSprotData.moreSportData.heartTotalCnt>=SPORTS_HEART_DATAS_CACHE_LENGTH)
-    {
-        uint8_t path[40];
-        memset(&path[0],0,sizeof(path));
-        ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
-        ute_module_systemtime_time_t time;
-        time.year = uteModuleSprotData.moreSportData.saveData.startSportTime.year;
-        time.month = uteModuleSprotData.moreSportData.saveData.startSportTime.month;
-        time.day = uteModuleSprotData.moreSportData.saveData.startSportTime.day;
-        time.hour = uteModuleSprotData.moreSportData.saveData.startSportTime.hour;
-        time.min = uteModuleSprotData.moreSportData.saveData.startSportTime.min;
-        sprintf((char *)&path[0],"%04d%02d%02d%02d%02d",time.year,time.month,time.day,time.hour,time.min);
-        uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_SPORT_MORE_SPORTS_DIR, dirInfo, NULL);
-        if(dirInfo->filesCnt > 0)
-        {
-            if(memcmp(&path[0],&dirInfo->filesName[dirInfo->filesCnt-1][0],12) == 0)
-            {
-                /*! 删除不要保存的数据*/
-                memset(&path[0],0,30);
-                sprintf((char *)&path[0],"%s/%s",UTE_MODULE_FILESYSTEM_SPORT_MORE_SPORTS_DIR,&dirInfo->filesName[dirInfo->filesCnt-1][0]);
-                uteModuleFilesystemDelFile((char *)&path[0]);
-                UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,del file=%s", __func__,&path[0]);
-            }
-        }
-        uteModulePlatformMemoryFree(dirInfo);
-    }
 }
 
 /**
@@ -3818,6 +4705,18 @@ void uteModuleSportStopMoreSportsMsgHandler(void)
 #if UTE_MODULE_SPORTS_HSTORY_RECORD_SUPPORT
         uteModuleSportReadHistoryRecordData();
 #endif
+#if !APP_GUI_SCREEN_SHOW_ACTIVITY_HOURS_SUPPORT
+        ute_module_systemtime_time_t systemTime;
+        uteModuleSystemtimeGetTime(&systemTime);
+        if((uteModuleSprotData.dailyActivity.everyHourAllSportStep[systemTime.hour] + uteModuleSprotData.moreSportData.saveData.sportStep) > uteModuleSprotData.dailyActivity.sportChangeHourSteps)
+        {
+            uteModuleSprotData.dailyActivity.everyHourAllSportStep[systemTime.hour] = uteModuleSprotData.dailyActivity.everyHourAllSportStep[systemTime.hour] + uteModuleSprotData.moreSportData.saveData.sportStep - uteModuleSprotData.dailyActivity.sportChangeHourSteps;
+        }
+        if((uteModuleSprotData.dailyActivity.everyHourAllSportKcal[systemTime.hour] + uteModuleSprotData.moreSportData.saveData.sportCaloire) > uteModuleSprotData.dailyActivity.sportChangeHourKcal)
+        {
+            uteModuleSprotData.dailyActivity.everyHourAllSportKcal[systemTime.hour] = uteModuleSprotData.dailyActivity.everyHourAllSportKcal[systemTime.hour] + uteModuleSprotData.moreSportData.saveData.sportCaloire - uteModuleSprotData.dailyActivity.sportChangeHourKcal;
+        }
+#endif
 #if  UTE_MODULE_SPORTS_HISTORY_HEART_ZONE_SUPPORT
         ute_module_systemtime_time_t time;
         memset(&time,0,sizeof(ute_module_systemtime_time_t));
@@ -3830,14 +4729,41 @@ void uteModuleSportStopMoreSportsMsgHandler(void)
         uteModuleSportReadHistoryHeartZoneData(&time);
 #endif
     }
+#if APP_MODULE_SPORT_HEARTRATE_RANGE_SUPPORT
     else
     {
-        uteModuleSportMoreSportsDeleteLessData();
+        ute_module_systemtime_time_t time;
+
+        time.year = uteModuleSprotData.moreSportData.saveData.startSportTime.year;
+        time.month = uteModuleSprotData.moreSportData.saveData.startSportTime.month;
+        time.day = uteModuleSprotData.moreSportData.saveData.startSportTime.day;
+        time.hour = uteModuleSprotData.moreSportData.saveData.startSportTime.hour;
+        time.min = uteModuleSprotData.moreSportData.saveData.startSportTime.min;
+        uteModuleSportMoreSportsDeleteInvalidData(time);
+#if APP_MODULE_SPORT_TODAY_ADD_ALL_SPORT_OTHER_DATA_SUPPORT
+        {
+            ute_module_systemtime_time_t systime;
+            uteModuleSystemtimeGetTime(&systime);
+            uteModuleSportReadMoreSportsOtherInfo();
+            uteModuleSprotData.todaySportOtherData.step += uteModuleSprotData.moreSportData.saveData.sportStep;
+            uteModuleSprotData.todaySportOtherData.distance += uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals;//整数肯定为0
+            uteModuleSprotData.todaySportOtherData.caloire += uteModuleSprotData.moreSportData.saveData.sportCaloire;
+            UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "SaveOtherInfo:%d:%d:%d", uteModuleSprotData.todaySportOtherData.step, uteModuleSprotData.todaySportOtherData.distance, uteModuleSprotData.todaySportOtherData.caloire);
+            uteModuleSportSaveMoreSportsOtherInfo(systime);
+        }
+#endif
     }
+#endif
     uteModuleSprotData.moreSportData.status = ALL_SPORT_STATUS_CLOSE;
     uteModuleSprotData.moreSportData.isAppStart = false;
+    uteModuleSprotData.dailyActivity.sportChangeHourSteps = 0;
+    uteModuleSprotData.dailyActivity.sportChangeHourKcal = 0;
     uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
     uteModuleSportSendMoreSportsStatus();
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+    uteModuleSportSendMoreSportsStatusToAPPWhenChange(ALL_SPORT_STATUS_CLOSE);
+    uteModuleSportSetGPSStatus(GPS_LACATION_IDLE);
+#endif
 
     if(uteModuleSprotData.moreSportData.saveData.sportsType==SPORT_TYPE_JUMP_ROPE)
     {
@@ -3861,6 +4787,15 @@ void uteModuleSportStopMoreSportsMsgHandler(void)
         uteTaskGuiStartScreen(FUNC_SPORT, 0, __func__);
 #endif // UTE_MODULE_SCREENS_SPORT_SUPPORT
     }
+    else if (!uteApplicationCommonIsHasConnectOurApp())
+    {
+#if APP_MODULE_SCREENS_MORE_SPORT_LIST_SUPPORT
+        if (uteModuleSportIsMoreSportRun(uteModuleSprotData.moreSportData.saveData.sportsType))
+            uteTaskGuiStartScreen(FUNC_SPORT, 0, __func__);
+        else
+#endif
+            uteTaskGuiStartScreen(FUNC_SPORT, 0, __func__);
+    }
     else
     {
 #if UTE_MODULE_SCREENS_SPORTS_REPORT_LIST_SUPPORT
@@ -3877,6 +4812,13 @@ void uteModuleSportStopMoreSportsMsgHandler(void)
     }
 #if UTE_MODULE_SCREENS_SPORT_TARGET_NOTIFY_SUPPORT
     uteModuleSportMoreSportsTargetInit();
+#endif
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    uteModuleSprotData.lastMinuteStepCnt = uteModuleSprotData.currDayTotalStep;
+#endif
+#if UTE_SPORTS_HEART_MAX_MIN_WARNING_NOTIFY_SUPPORT
+    uteModuleHeartSetSportHeartWaringSecond(0);
+    uteModuleHeartSetSportHeartWaringIsFristHasNotify(false);
 #endif
     uteTaskGuiStackRemoveScreenId(FUNC_SPORT_SUB_RUN);
 }
@@ -3908,6 +4850,220 @@ void uteModuleSportSyncAppMoreSportData(const uint8_t *receive)
     uteModuleSprotData.moreSportData.isAppStartSportReConnection = true;
     uteModulePlatformGiveMutex(uteModuleSprotMute);
 }
+#if APP_MODULE_SPORT_HEARTRATE_RANGE_SUPPORT
+/**
+*@brief        开始发送多运动数据
+*@details
+*@author       wuhuowang
+*@date       2022-11-19
+*/
+void uteModuleSportSendMoreSportHistoryData(void)
+{
+    ute_application_sync_data_param_t *sendParam;
+    uteApplicationCommonGetSyncDataParam(&sendParam);
+    uint8_t response[SPORTS_SEND_DATA_READ_LENGTH / 2 + 4];
+    uint8_t sendSize = 0;
+    uint8_t path[40];
+    bool isSendFinish = false;
+    memset(&path[0], 0, 40);
+    memset(&response[0], 0, sizeof(response));
+    response[0] = CMD_SPORT_MODE_AND_SPORT_HEART_RATE;
+    UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,currSendFileIndex=%d,currSendMinIndex=%d,dirInfo.filesCnt=%d", __func__,sendParam->currSendFileIndex,sendParam->currSendMinIndex,sendParam->dirInfo.filesCnt);
+    UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,sendParam->currSendFileSize=%d,currSendFileDataOffset=%d", __func__,sendParam->currSendFileSize,sendParam->currSendFileDataOffset);
+    if(((sendParam->currSendFileSize==sendParam->currSendFileDataOffset)&&(sendParam->currSendFileSize!=0))
+       ||(sendParam->dirInfo.filesCnt==0)
+       ||(sendParam->currSendFileIndex==sendParam->dirInfo.filesCnt))
+    {
+        sendSize = 3;
+        response[1] = 0xfd;
+        response[2] = sendParam->crc;
+        sendParam->crc = 0;
+        sendParam->currSendMinIndex = 0;
+        sendParam->currSendFileDataOffset = 0;
+        sendParam->currSendFileIndex++;
+        if(sendParam->currSendFileIndex>=sendParam->dirInfo.filesCnt)
+        {
+            uteApplicationCommonSyncDataTimerStop();
+        }
+        isSendFinish = true;
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+        if(uteModuleSprotData.moreSportData.status == ALL_SPORT_STATUS_CLOSE)
+        {
+            ute_module_systemtime_time_t time;
+            uteModuleSystemtimeGetTime(&time);
+            ute_module_systemtime_measure_time_t setTime;
+            memset(&setTime,0,sizeof(ute_module_systemtime_measure_time_t));
+            setTime.year = time.year;
+            setTime.month = time.month;
+            setTime.day = time.day;
+            setTime.hour = time.hour;
+            setTime.min = time.min;
+            setTime.sec = time.sec;
+            uteModuleSportSetMoreSportsSyncTime(setTime);
+        }
+#endif
+    }
+    if(!isSendFinish)
+    {
+        void *file;
+        if(sendParam->dirInfo.filesCnt>0)
+        {
+            if(sendParam->currSendMinIndex == 0)
+            {
+                snprintf((char *)&path[0],30,"%s/%s",UTE_MODULE_FILESYSTEM_SPORT_MORE_SPORTS_DIR,&sendParam->dirInfo.filesName[sendParam->currSendFileIndex][0]);
+                if(uteModuleFilesystemOpenFile((char *)&path[0],&file,FS_O_RDONLY))
+                {
+                    uteModuleFilesystemSeek(file,0,FS_SEEK_END);
+                    sendParam->currSendFileSize = (uint32_t)uteModuleFilesystemGetFileSize(file);
+                    uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
+                    memset(&uteModuleSportMoreSportSyncDataBuff[0],0,sendParam->dataBuffSize);
+                    uteModuleFilesystemReadData(file,&uteModuleSportMoreSportSyncDataBuff[0], SPORTS_HEAD_DATAS_LENGTH);
+                    uteModuleFilesystemCloseFile(file);
+                    sendParam->currSendFileDataOffset = 17;
+                    sendSize = 20;
+                    response[1] = 0;
+                    response[2] = sendParam->currSendMinIndex;
+                    response[3] = uteModuleSportMoreSportSyncDataBuff[1];
+                    response[4] = uteModuleSportMoreSportSyncDataBuff[31];
+                    response[5] = uteModuleSportMoreSportSyncDataBuff[32];
+                    response[6] = uteModuleSportMoreSportSyncDataBuff[2];
+                    response[7] = uteModuleSportMoreSportSyncDataBuff[3];
+                    response[8] = uteModuleSportMoreSportSyncDataBuff[4];
+                    response[9] = uteModuleSportMoreSportSyncDataBuff[5];
+                    response[10] = uteModuleSportMoreSportSyncDataBuff[6];
+                    response[11] = uteModuleSportMoreSportSyncDataBuff[7];
+                    response[12] = uteModuleSportMoreSportSyncDataBuff[8];
+                    response[13] = uteModuleSportMoreSportSyncDataBuff[9];
+                    response[14] = uteModuleSportMoreSportSyncDataBuff[10];
+                    response[15] = uteModuleSportMoreSportSyncDataBuff[11];
+                    response[16] = uteModuleSportMoreSportSyncDataBuff[12];
+                    response[17] = uteModuleSportMoreSportSyncDataBuff[13];
+                    response[18] = uteModuleSportMoreSportSyncDataBuff[14];
+                    response[19] = uteModuleSportMoreSportSyncDataBuff[15];
+                    uteModuleCrc8Bit(&sendParam->crc, &response[1],19);
+                    sendParam->currSendMinIndex++;
+                }
+                else
+                {
+                    sendParam->currSendFileIndex++;
+                }
+            }
+            else if(sendParam->currSendMinIndex == 1)
+            {
+                sendParam->currSendFileDataOffset = 33;
+                sendSize = 18;
+                response[1] = 0;
+                response[2] = sendParam->currSendMinIndex;
+                response[3] = uteModuleSportMoreSportSyncDataBuff[17];
+                response[4] = uteModuleSportMoreSportSyncDataBuff[18];
+                response[5] = uteModuleSportMoreSportSyncDataBuff[19];
+                response[6] = uteModuleSportMoreSportSyncDataBuff[20];
+                response[7] = uteModuleSportMoreSportSyncDataBuff[21];
+                response[8] = uteModuleSportMoreSportSyncDataBuff[22];
+                response[9] = uteModuleSportMoreSportSyncDataBuff[23];
+                response[10] = uteModuleSportMoreSportSyncDataBuff[24];
+                response[11] = uteModuleSportMoreSportSyncDataBuff[25];
+                response[12] = uteModuleSportMoreSportSyncDataBuff[26];
+                response[13] = uteModuleSportMoreSportSyncDataBuff[27];
+                response[14] = uteModuleSportMoreSportSyncDataBuff[28];
+                response[15] = uteModuleSportMoreSportSyncDataBuff[29];
+                response[16] = uteModuleSportMoreSportSyncDataBuff[30];
+                response[17] = uteModuleSportMoreSportSyncDataBuff[0];
+                uteModuleCrc8Bit(&sendParam->crc, &response[1],17);
+                sendParam->currSendMinIndex++;
+            }
+            else if (sendParam->currSendMinIndex == 2)
+            {
+                sendParam->currSendFileDataOffset = 50;
+                sendSize = 20;
+                response[1] = 0;
+                response[2] = sendParam->currSendMinIndex;
+                response[3] = uteModuleSportMoreSportSyncDataBuff[33];
+                response[4] = uteModuleSportMoreSportSyncDataBuff[34];
+                response[5] = uteModuleSportMoreSportSyncDataBuff[35];
+                response[6] = uteModuleSportMoreSportSyncDataBuff[36];
+                response[7] = uteModuleSportMoreSportSyncDataBuff[37];
+                response[8] = uteModuleSportMoreSportSyncDataBuff[38];
+                response[9] = uteModuleSportMoreSportSyncDataBuff[39];
+                response[10] = uteModuleSportMoreSportSyncDataBuff[40];
+                response[11] = uteModuleSportMoreSportSyncDataBuff[41];
+                response[12] = uteModuleSportMoreSportSyncDataBuff[42];
+                response[13] = uteModuleSportMoreSportSyncDataBuff[43];
+                response[14] = uteModuleSportMoreSportSyncDataBuff[44];
+                response[15] = uteModuleSportMoreSportSyncDataBuff[45];
+                response[16] = uteModuleSportMoreSportSyncDataBuff[46];
+                response[17] = uteModuleSportMoreSportSyncDataBuff[47];
+                response[18] = uteModuleSportMoreSportSyncDataBuff[48];
+                response[19] = uteModuleSportMoreSportSyncDataBuff[49];
+                uteModuleCrc8Bit(&sendParam->crc, &response[1], 19);
+                sendParam->currSendMinIndex ++;
+            }
+            else if (sendParam->currSendMinIndex == 3)
+            {
+                sendParam->currSendFileDataOffset = SPORTS_HEAD_DATAS_LENGTH;
+                sendSize = 9;
+                response[1] = 0;
+                response[2] = sendParam->currSendMinIndex;
+                response[3] = uteModuleSportMoreSportSyncDataBuff[50];
+                response[4] = uteModuleSportMoreSportSyncDataBuff[51];
+                response[5] = uteModuleSportMoreSportSyncDataBuff[52];
+                response[6] = uteModuleSportMoreSportSyncDataBuff[53];
+                response[7] = uteModuleSportMoreSportSyncDataBuff[54];
+                response[8] = uteModuleSportMoreSportSyncDataBuff[55];
+                uteModuleCrc8Bit(&sendParam->crc, &response[1], 8);
+                sendParam->currSendMinIndex ++;
+            }
+            else
+            {
+                uint8_t sendindexMod = ((sendParam->currSendMinIndex - 4) % 2);
+                UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,sendindexMod=%d,currSendFileSize=%d,currSendFileDataOffset=%d", __func__,sendindexMod,sendParam->currSendFileSize,sendParam->currSendFileDataOffset);
+                if (sendindexMod == 0)
+                {
+                    //read
+                    sprintf((char *)&path[0], "%s/%s", UTE_MODULE_FILESYSTEM_SPORT_MORE_SPORTS_DIR, &sendParam->dirInfo.filesName[sendParam->currSendFileIndex][0]);
+                    if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_RDONLY))
+                    {
+                        uint32_t readSize = 0;
+                        if ((sendParam->currSendFileDataOffset + sendParam->dataBuffSize) > sendParam->currSendFileSize)
+                        {
+                            readSize = sendParam->currSendFileSize - sendParam->currSendFileDataOffset;
+                        }
+                        else
+                        {
+                            readSize = sendParam->dataBuffSize;
+                        }
+                        UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,readSize=%d", __func__,readSize);
+                        uteModuleFilesystemSeek(file, sendParam->currSendFileDataOffset, FS_SEEK_SET);
+                        memset(&uteModuleSportMoreSportSyncDataBuff[0], 0, sendParam->dataBuffSize);
+                        uteModuleFilesystemReadData(file, &uteModuleSportMoreSportSyncDataBuff[0], readSize);
+                        uteModuleFilesystemCloseFile(file);
+                    }
+                }
+                response[1] = (sendParam->currSendMinIndex >> 8) & 0xff;
+                response[2] = sendParam->currSendMinIndex & 0xff;
+                if ((sendParam->currSendFileDataOffset + (SPORTS_SEND_DATA_READ_LENGTH / 2) > sendParam->currSendFileSize))
+                {
+                    sendSize = sendParam->currSendFileSize - sendParam->currSendFileDataOffset;
+                }
+                else
+                {
+                    sendSize = SPORTS_SEND_DATA_READ_LENGTH / 2;
+                }
+                sendParam->currSendFileDataOffset += sendSize;
+                memcpy(&response[3], &uteModuleSportMoreSportSyncDataBuff[sendindexMod * (SPORTS_SEND_DATA_READ_LENGTH / 2)], sendSize);
+                sendSize = sendSize + 3;
+                uteModuleCrc8Bit(&sendParam->crc, &response[1], sendSize - 1);
+                sendParam->currSendMinIndex ++;
+            }
+        }
+    }
+    UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,sendSize=%d", __func__,sendSize);
+    if (sendSize > 0)
+    {
+        uteModuleProfileBle50SendToPhone(&response[0], sendSize);
+    }
+}
+#else
 /**
 *@brief        开始发送多运动数据
 *@details
@@ -4062,7 +5218,7 @@ void uteModuleSportSendMoreSportHistoryData(void)
         uteModuleProfileBleSendToPhone(&response[0],sendSize);
     }
 }
-
+#endif
 /**
 *@brief        准备开始发送多运动数据
 *@details
@@ -4087,9 +5243,10 @@ void uteModuleSportStartSendMoreSportHistoryData(ute_module_systemtime_time_t ti
     param->currSendFileIndex = 0;
     param->currSendFileDataOffset = 0;
     param->currSendMinIndex =0;
-    param->dataBuffSize = 170;
+    param->dataBuffSize = SPORTS_SEND_DATA_READ_LENGTH;
     uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_SPORT_MORE_SPORTS_DIR, &param->dirInfo, NULL);
     uint16_t  hasFiles = 0;
+#if !APP_SYNC_RECORD_TIME_FLAG_SUPPORT
     /*Casen add start 23-02-09 新增判断,如果处于运动中并且心率保存数大于90则当条数据不发给APP*/
     uint8_t sportStatus = uteModuleSportMoreSportGetStatus();
     if(sportStatus != ALL_SPORT_STATUS_CLOSE)
@@ -4109,12 +5266,12 @@ void uteModuleSportStartSendMoreSportHistoryData(ute_module_systemtime_time_t ti
         uint8_t timeBuff[18];
         memset(timeBuff,0,18);
         sprintf((char *)&timeBuff[0],"%04d%02d%02d%02d%02d",time.year,time.month,time.day,time.hour,time.min);
-        UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,%s", __func__,timeBuff);
+        UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,%s", __func__,timeBuff);
         readTime = atoll((const char *)&timeBuff[0]);
         for(uint8_t i = 0; i<param->dirInfo.filesCnt; i++)
         {
             fileTime = atoll((const char *)&param->dirInfo.filesName[i][0]);
-            UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,fileTime=%lld,readTime=%lld", __func__,fileTime,readTime);
+            UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,fileTime=%lld,readTime=%lld", __func__,fileTime,readTime);
             if(fileTime>=readTime)
             {
                 hasFiles = param->dirInfo.filesCnt -i;
@@ -4128,8 +5285,47 @@ void uteModuleSportStartSendMoreSportHistoryData(ute_module_systemtime_time_t ti
         }
     }
     else
+#endif
     {
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+        if(uteModuleSprotData.moreSportsSyncTime.year == 0)
+        {
+            hasFiles = param->dirInfo.filesCnt;
+        }
+        else
+        {
+            uint64_t lastSyncTime,fileTime;
+            uint8_t lastSyncTimeBuff[15];
+            memset(lastSyncTimeBuff,0,15);
+            sprintf((char *)&lastSyncTimeBuff[0],"%04d%02d%02d%02d%02d",uteModuleSprotData.moreSportsSyncTime.year,uteModuleSprotData.moreSportsSyncTime.month,\
+                    uteModuleSprotData.moreSportsSyncTime.day,uteModuleSprotData.moreSportsSyncTime.hour,uteModuleSprotData.moreSportsSyncTime.min);
+            UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,%s", __func__,lastSyncTimeBuff);
+            lastSyncTime = atoll((const char *)&lastSyncTimeBuff[0]);
+            for(uint8_t i = 0; i<param->dirInfo.filesCnt; i++)
+            {
+                fileTime = atoll((const char *)&param->dirInfo.filesName[i][0]);
+                UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,fileTime=%lld,lastSyncTimeBuff=%lld", __func__,fileTime,lastSyncTime);
+                if(fileTime >= lastSyncTime)
+                {
+                    hasFiles = param->dirInfo.filesCnt -i;
+                    param->currSendFileIndex = i;
+                    break;
+                }
+            }
+            if(hasFiles==0)
+            {
+                param->currSendFileIndex = param->dirInfo.filesCnt;
+            }
+        }
+        //add by wuhuowang 2023-05-12 运动中不上传多运动数据
+        if (uteModuleSprotData.moreSportData.status != ALL_SPORT_STATUS_CLOSE)
+        {
+            if (hasFiles > 0)
+                hasFiles = 0;
+        }
+#else
         hasFiles = param->dirInfo.filesCnt;
+#endif
     }
     uint8_t response[10];
     memset(&response[0],0,10);
@@ -4150,7 +5346,7 @@ void uteModuleSportStartSendMoreSportHistoryData(ute_module_systemtime_time_t ti
         uteApplicationCommonRegisterSyncDataTimerFunction(uteModuleSportSendMoreSportHistoryData);
         uteApplicationCommonSyncDataTimerStart();
     }
-    UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,", __func__);
+    UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,", __func__);
 }
 /**
 *@brief        设置运动开始的倒计时
@@ -4184,6 +5380,19 @@ void uteModuleSportDisconnectHandler(void)
         uteTaskGuiStartScreen(FUNC_SPORT_SUB_RUN,0,__func__);
         sys_cb.sport_app_disconnect = true;
     }
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+    if ((uteModuleSprotData.moreSportData.isAppStart == false)
+        && (uteModuleSprotData.moreSportData.status != ALL_SPORT_STATUS_CLOSE)
+        && (uteModuleSportGetGPSStatus() == GPS_LACATION_OK)
+       )
+    {
+        uteModuleSportSetGPSStatus(GPS_LACATION_DISCONNECT);
+        uteModuleSprotData.moreSportsCalc.lastsportDistanceInteger = (uint8_t)(mUTESportDatas.sportDistance);
+        uteModuleSprotData.moreSportsCalc.lastsportDistanceDecimals = (uint8_t)((mUTESportDatas.sportDistance - (float)uteModuleSprotData.moreSportsCalc.lastsportDistanceInteger) * 100);
+        uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 1);
+//        uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_GPS_DISCONNECT_SCREEN_ID);
+    }
+#endif
 }
 /**
 *@brief    久坐提醒msg处理函数
@@ -4194,6 +5403,12 @@ void uteModuleSportDisconnectHandler(void)
 void uteModuleSportSedentaryMsg(void)
 {
     UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s", __func__);
+#if UTE_MODULE_GUI_CHARGERING_NOT_GOTO_NOTIFICATION_SCREEN_SUPPORT
+    if(uteDrvBatteryCommonGetChargerStatus() == BAT_STATUS_NO_CHARGE)
+    {
+        return;
+    }
+#endif
     if(!uteModuleHeartIsWear())
     {
         return;
@@ -4327,6 +5542,17 @@ uint8_t uteModuleSportMoreSportGetType(void)
 }
 
 /**
+*@brief       获取多运动的运动类型
+*@details
+*@author       wuhuowang
+*@date       2022-12-09
+*/
+void uteModuleSportMoreSportSetType(uint8_t type)
+{
+    uteModuleSprotData.moreSportData.saveData.sportsType = type;
+}
+
+/**
 *@brief       获取多运动的运动状态
 *@details
 *@author       zn.zeng
@@ -4410,6 +5636,12 @@ void uteModuleSprotCountdownTimerHandlerMsg(void)
     if(uteModuleSprotData.moreSportData.countZeroIndex > 0)
     {
         uteModuleSprotData.moreSportData.countZeroIndex--;
+#if APP_SPORT_VIB_AFTER_COUNT
+        if (!uteModuleSprotData.moreSportData.isAppStart && uteModuleSprotData.moreSportData.countZeroIndex == 1)
+        {
+            uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+        }
+#endif
         uteModuleSprotCountdownTimerStart(1000);
     }
     else
@@ -4479,6 +5711,9 @@ void uteModuleSportSystemtimeChange(ute_module_systemtime_time_t curr,ute_module
     memset(&path[0],0,sizeof(path));
     uint8_t *readBuffOneDay = uteModulePlatformMemoryAlloc(buffSize);
     uteModuleSprotData.lastDayReadHour = -1;
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    uteModuleSprotData.lastReadHour = 0xFF;
+#endif
     if(newDay<currDay)
     {
         /*! 时间往回设置,删除大于新设置日期的数据*/
@@ -4556,6 +5791,11 @@ void uteModuleSportSystemtimeChange(ute_module_systemtime_time_t curr,ute_module
         // uteModuleSportReadTodayAllSportDataConfig(newSet);
         uteModuleSprotData.updateTodayAllSportData = true;
 #endif
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+        uteModuleSportDeleteExerciseTimeDataByDay(newSet);
+        uteModuleSportDeleteExerciseTimeDataByHour(newSet);
+        uteModuleSportReadCurrDayExerciseTimeData(newSet);
+#endif
     }
     else if(newDay == currDay)
     {
@@ -4593,6 +5833,10 @@ void uteModuleSportSystemtimeChange(ute_module_systemtime_time_t curr,ute_module
             mStepSleepParam.current_hour_walk_stepCnt = uteModuleSprotData.stepSleepData.current_hour_walk_stepCnt;
             /*! 恢复当天步数信息*/
             uteModuleSportReadCurrDayStepCnt(newSet);
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+            uteModuleSportDeleteExerciseTimeDataByHour(newSet);
+            uteModuleSportReadCurrDayExerciseTimeData(newSet);
+#endif
         }
 #if (UTE_MODULE_CYWEE_MOTION_SUPPORT == false)
         else if(newSet.hour > curr.hour)
@@ -4641,6 +5885,15 @@ void uteModuleSportSystemtimeChange(ute_module_systemtime_time_t curr,ute_module
 #endif
         uteModuleSportSaveTodayTargetNotifyData();
 #endif
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+        uint8_t path1[40];
+        memset(&path1[0], 0, 40);
+        sprintf((char *)&path1[0],"%s/%04d%02d%02d", UTE_MODULE_FILESYSTEM_SPORT_EXERCISE_TIME_DIR, newSet.year, newSet.month, newSet.day);
+        uteModuleFilesystemDelFile((char *)&path1[0]);
+        UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,del file=%s", __func__,&path1[0]);
+        uteModuleSprotData.lastMinuteStepCnt = 0;
+        memset(&uteModuleSprotData.exerciseTime[0], 0, 13 * 2);
+#endif
 #if UTE_MODULE_SPORT_TODAY_ADD_ALL_SPORT_DATA_SUPPORT
         /*! 重新读取当天有步数运动的步数，距离跟卡路里 xjc, 2022-08-03*/
         // uteModuleSportReadTodayAllSportDataConfig(newSet);
@@ -4662,7 +5915,7 @@ void uteModuleSportReadTodayTargetNotifyData(void)
 {
     /*! 读取目标数据*/
     void *file;
-    uint8_t readbuff[32];
+    uint8_t readbuff[36];
     memset(&readbuff[0],0,sizeof(readbuff));
     readbuff[0] = (DEFAULT_KCAL_TARGET_CNT>>8)&0xff;
     readbuff[1] = DEFAULT_KCAL_TARGET_CNT&0xff;
@@ -4684,10 +5937,14 @@ void uteModuleSportReadTodayTargetNotifyData(void)
     readbuff[29] = (DEFAULT_SPORT_TIME_TARGET_CNT>>8)&0xff;
     readbuff[30] = DEFAULT_SPORT_TIME_TARGET_CNT&0xff;
     readbuff[31] = 0;
+    readbuff[32] = DEFAULT_EXERCISE_TIME_TARGET_OPEN;
+    readbuff[33] = 0;
+    readbuff[34] = (DEFAULT_EXERCISE_TIME_TARGET_CNT >> 8) & 0xff;
+    readbuff[35] = DEFAULT_EXERCISE_TIME_TARGET_CNT & 0xff;
     if(uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SPORT_TODAY_TARGET_NOTIFY_DATA,&file,FS_O_RDONLY))
     {
         uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
-        uteModuleFilesystemReadData(file,&readbuff[0],32);
+        uteModuleFilesystemReadData(file,&readbuff[0],36);
         uteModuleFilesystemCloseFile(file);
     }
     //kcal step distance
@@ -4713,6 +5970,10 @@ void uteModuleSportReadTodayTargetNotifyData(void)
     uteModuleSprotData.todayTargetNotify.sportTimeTargetSetMin = readbuff[29]<<8|readbuff[30];
     //all target
     uteModuleSprotData.todayTargetNotify.isTodayAllTargetHasNotify = readbuff[31];
+    //exercise time
+    uteModuleSprotData.todayTargetNotify.isExerciseTimeTargetNotifyOpen = readbuff[32];
+    uteModuleSprotData.todayTargetNotify.isExerciseTimeTargetHasNotify = readbuff[33];
+    uteModuleSprotData.todayTargetNotify.exerciseTimeTargetSetMin = readbuff[34] << 8 | readbuff[35];
 }
 
 /**
@@ -4725,7 +5986,7 @@ void uteModuleSportSaveTodayTargetNotifyData(void)
 {
     /*! 保存目标数据*/
     void *file;
-    uint8_t writeBuff[32];
+    uint8_t writeBuff[36];
     memset(&writeBuff[0],0,sizeof(writeBuff));
     if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SPORT_TODAY_TARGET_NOTIFY_DATA, &file, FS_O_RDONLY|FS_O_WRONLY|FS_O_CREAT))
     {
@@ -4765,8 +6026,13 @@ void uteModuleSportSaveTodayTargetNotifyData(void)
         writeBuff[30] = (uteModuleSprotData.todayTargetNotify.sportTimeTargetSetMin)&0xff;
         //all target
         writeBuff[31] = uteModuleSprotData.todayTargetNotify.isTodayAllTargetHasNotify;
+        //exercise time
+        writeBuff[32] = uteModuleSprotData.todayTargetNotify.isExerciseTimeTargetNotifyOpen;
+        writeBuff[33] = uteModuleSprotData.todayTargetNotify.isExerciseTimeTargetHasNotify;
+        writeBuff[34] = (uteModuleSprotData.todayTargetNotify.exerciseTimeTargetSetMin >> 8) & 0xff;
+        writeBuff[35] = (uteModuleSprotData.todayTargetNotify.exerciseTimeTargetSetMin) & 0xff;
         uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
-        uteModuleFilesystemWriteData(file,&writeBuff[0],32);
+        uteModuleFilesystemWriteData(file,&writeBuff[0],36);
         uteModuleFilesystemCloseFile(file);
     }
 }
@@ -4835,160 +6101,76 @@ void uteModuleSportTodayTargetHandler(void)
     }
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
-    uint16_t tempDistance = uteModuleSportGetCurrDayDistanceData();
-    uint16_t curryDayKcal = uteModuleSportGetCurrDayKcalData();
-    UTE_MODULE_LOG(1,"curryDayKcal=%d,tempDistance=%d,isStandTimeOpen =%d,currStandMin=%d.moreSportData.status=%d",curryDayKcal,tempDistance,
-                   (uteModuleSprotData.todayTargetNotify.isStandTimeTargetNotifyOpen),uteModuleSprotData.todayTargetNotify.currStandMin,uteModuleSprotData.moreSportData.status);
-    if(uteModuleSystemtimeGetDistanceMiType())
+    if (uteDrvBatteryCommonGetChargerStatus() == BAT_STATUS_NO_CHARGE)
     {
-        tempDistance = (float)tempDistance / 0.6213712f;//先转换为KM，在转换为米
-    }
-    uint32_t curryDayDistance = tempDistance;
-    //kcal notify
-    if((curryDayKcal >= uteModuleSprotData.todayTargetNotify.todayKcalTarget)&&\
-       (!uteModuleSprotData.todayTargetNotify.isTodayKcalTargetHasNotify)&&\
-       (uteModuleSprotData.todayTargetNotify.isTodayKcalTargetNotifyOpen))
-    {
-        memset(&uteModuleSprotData.todayTargetNotify.todayTargetNotifyType,0,sizeof(ute_module_today_target_notify_type_t));
-        uteModuleSprotData.todayTargetNotify.todayTargetNotifyType.isTodayKcalTargetNotify = true;
-        uteModuleSprotData.todayTargetNotify.isTodayKcalTargetHasNotify = true;
-#if UTE_MODULE_KCAL_TARGET_NOTIFY_SUPPORT
-#if QUICK_SWITCH_GOAL_REACH_SUPPORT
-        ute_quick_switch_t quick;
-        uteApplicationCommonGetQuickSwitchStatus(&quick);
-        if(quick.isGoalReach)
-#endif
-        {
-            uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_TARGET_COMPLETED_ID, 0, __func__);
-            uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
-        }
-#endif
-    }
-    //distance notify
-    if((curryDayDistance >= uteModuleSprotData.todayTargetNotify.todayDistanceTarget)&&\
-       (!uteModuleSprotData.todayTargetNotify.isTodayDistanceTargetHasNotify)&&\
-       (uteModuleSprotData.todayTargetNotify.isTodayDistanceTargetNotifyOpen))
-    {
-        memset(&uteModuleSprotData.todayTargetNotify.todayTargetNotifyType,0,sizeof(ute_module_today_target_notify_type_t));
-        uteModuleSprotData.todayTargetNotify.todayTargetNotifyType.isTodayDistanceTargetNotify = true;
-        uteModuleSprotData.todayTargetNotify.isTodayDistanceTargetHasNotify = true;
-#if UTE_MODULE_DISTANCE_TARGET_NOTIFY_SUPPORT
-#if QUICK_SWITCH_GOAL_REACH_SUPPORT
-        ute_quick_switch_t quick;
-        uteApplicationCommonGetQuickSwitchStatus(&quick);
-        if(quick.isGoalReach)
-#endif
-        {
-            uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_TARGET_COMPLETED_ID, 0, __func__);
-            uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
-        }
-#endif
-    }
-    //stand time
-    if(time.sec==59)
-    {
-#if UTE_GUI_SCREEN_ACTIVITY_LIST_SUPPORT&(!UTE_GUI_SCREEN_GET_SPORT_DATA_NEW_FUNC_SUPPORT)
+        uint16_t tempDistance = uteModuleSportGetCurrDayDistanceData();
+        uint16_t curryDayKcal = uteModuleSportGetCurrDayKcalData();
         uint32_t currentDayTotleStepsCnt =0;
         uteModuleSportGetCurrDayStepCnt(&currentDayTotleStepsCnt,NULL,NULL);
-        if(uteModuleSprotData.moreSportData.status == ALL_SPORT_STATUS_CLOSE)
-        {
-            uteModuleSprotData.dailyActivity.everyHourAllSportStep[time.hour] = currentDayTotleStepsCnt;
-            uteModuleSprotData.dailyActivity.everyHourAllSportKcal[time.hour] = curryDayKcal;
-        }
-        else
+#if UTE_GUI_SCREEN_ACTIVITY_LIST_SUPPORT
+        if(uteModuleSprotData.moreSportData.status != ALL_SPORT_STATUS_CLOSE)
         {
             if(!uteModuleSportMoreSportsIsLessData())
             {
-                uteModuleSprotData.dailyActivity.everyHourAllSportStep[time.hour] = currentDayTotleStepsCnt + uteModuleSprotData.moreSportData.saveData.sportStep;
-                uteModuleSprotData.dailyActivity.everyHourAllSportKcal[time.hour] = curryDayKcal + uteModuleSprotData.moreSportData.saveData.sportCaloire;
-            }
-            else
-            {
-                uteModuleSprotData.dailyActivity.everyHourAllSportStep[time.hour] = currentDayTotleStepsCnt;
-                uteModuleSprotData.dailyActivity.everyHourAllSportKcal[time.hour] = curryDayKcal;
-            }
-        }
-#endif
-#if APP_STAND_SPORT_STEP_KCAL_DISTANCE_NOTIFY_SUPPORT
-        uint32_t totalStepCnt = 0;
-        uteModuleSportGetCurrDayStepCnt(&totalStepCnt,NULL,NULL);
-        uteModuleSprotData.todayTargetNotify.allMinStepCnt = totalStepCnt;
-        if((uteModuleSprotData.moreSportData.status) && (!uteModuleSportMoreSportsIsLessData()))
-        {
-            uteModuleSprotData.todayTargetNotify.allMinStepCnt += uteModuleSprotData.moreSportData.saveData.sportStep;
-        }
-#endif
-        if(uteModuleSprotData.todayTargetNotify.isStandTimeTargetNotifyOpen)
-        {
-            uteModuleSprotData.todayTargetNotify.currStandMin++;
-            if(uteModuleSprotData.todayTargetNotify.allMinStepCnt < (uteModuleSprotData.todayTargetNotify.lastMinStepCnt + 15))
-            {
-                if(uteModuleSprotData.todayTargetNotify.currStandMin==60)
+                if((time.sec == 59) && (time.min == 59))
                 {
-                    if(uteModuleSprotData.todayTargetNotify.allMinStepCnt > (uteModuleSprotData.todayTargetNotify.lastMinStepCnt + 10))
+                    if((uteModuleSprotData.dailyActivity.everyHourAllSportStep[time.hour] + uteModuleSprotData.moreSportData.saveData.sportStep) > uteModuleSprotData.dailyActivity.sportChangeHourSteps)
                     {
-                        uteModuleSprotData.dailyActivity.sedentarinessFlag = false;
+                        uteModuleSprotData.dailyActivity.everyHourAllSportStep[time.hour] = uteModuleSprotData.dailyActivity.everyHourAllSportStep[time.hour] + uteModuleSprotData.moreSportData.saveData.sportStep - uteModuleSprotData.dailyActivity.sportChangeHourSteps;
                     }
-                }
-            }
-            else
-            {
-                uteModuleSprotData.dailyActivity.sedentarinessFlag = false;
-            }
-            if(time.min == 59)  //整小时xx:59:59
-            {
-                if(uteModuleSprotData.dailyActivity.sedentarinessFlag == false && uteModuleSprotData.todayTargetNotify.currStandMin == 60)
-                {
-                    uteModuleSprotData.todayTargetNotify.standStartHour = time.hour;
-                    uteModuleSprotData.todayTargetNotify.standStartMin = time.min;
-                    uteModuleSprotData.todayTargetNotify.currStandMin = 60;
-                    uteModuleSportSaveStandTimeData(uteModuleSprotData.todayTargetNotify.standStartHour,uteModuleSprotData.todayTargetNotify.standStartMin,uteModuleSprotData.todayTargetNotify.currStandMin);
-                    //保存一次数据
-                }
-                uteModuleSprotData.todayTargetNotify.currStandMin = 0;
-                uteModuleSprotData.todayTargetNotify.standStartHour = time.hour;
-                uteModuleSprotData.todayTargetNotify.standStartMin = time.min;
-                uteModuleSprotData.dailyActivity.sedentarinessFlag = true;
-            }
-            if(!uteModuleSprotData.todayTargetNotify.isStandTimeTargetHasNotify)
-            {
-#if UTE_GUI_SCREEN_ACTIVITY_LIST_SUPPORT  //add pcm 2022+09-23 添加宏控制，防止其他项目编译不过
-                if(uteModuleSportGetCurrDayEveryHourStandTime()>=uteModuleSprotData.todayTargetNotify.standTimeTargetSetMin)
-#endif
-                {
-                    //提醒
-#if !UTE_MODULE_RH281LX_DEBUG_SUPPORT
-                    memset(&uteModuleSprotData.todayTargetNotify.todayTargetNotifyType,0,sizeof(ute_module_today_target_notify_type_t));
-#endif
-                    uteModuleSprotData.todayTargetNotify.todayTargetNotifyType.isTodayStandTimeTargetNotify = true;
-                    uteModuleSprotData.todayTargetNotify.isStandTimeTargetHasNotify = true;
-#if UTE_MODULE_STAND_TIME_TARGET_NOTIFY_SUPPORT
-#if QUICK_SWITCH_GOAL_REACH_SUPPORT
-                    ute_quick_switch_t quick;
-                    uteApplicationCommonGetQuickSwitchStatus(&quick);
-                    if(quick.isGoalReach)
-#endif
+                    if((uteModuleSprotData.dailyActivity.everyHourAllSportKcal[time.hour] + uteModuleSprotData.moreSportData.saveData.sportCaloire) > uteModuleSprotData.dailyActivity.sportChangeHourKcal)
                     {
-                        uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_TARGET_COMPLETED_ID, 0, __func__);
-                        uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+                        uteModuleSprotData.dailyActivity.everyHourAllSportKcal[time.hour] = uteModuleSprotData.dailyActivity.everyHourAllSportKcal[time.hour] + uteModuleSprotData.moreSportData.saveData.sportCaloire - uteModuleSprotData.dailyActivity.sportChangeHourKcal;
                     }
-#endif
+                    uteModuleSprotData.dailyActivity.sportChangeHourSteps = uteModuleSprotData.moreSportData.saveData.sportStep;
+                    uteModuleSprotData.dailyActivity.sportChangeHourKcal = uteModuleSprotData.moreSportData.saveData.sportCaloire;
                 }
             }
         }
-        uteModuleSprotData.todayTargetNotify.lastMinStepCnt = uteModuleSprotData.todayTargetNotify.allMinStepCnt;
-    }
-    // sport time
-    if((uteModuleSprotData.todayTargetNotify.isSportTimeTargetNotifyOpen)&&(!uteModuleSprotData.todayTargetNotify.isSportTimeTargetHasNotify))
-    {
-        if((uteModuleSprotData.todayTargetNotify.currentDayAllSportTimeSec/60)>=uteModuleSprotData.todayTargetNotify.sportTimeTargetSetMin)
+#endif
+        UTE_MODULE_LOG(UTE_LOG_STEP_LVL,"curryDayKcal=%d,tempDistance=%d,isStandTimeOpen =%d,currStandMin=%d.moreSportData.status=%d",curryDayKcal,tempDistance,
+                       (uteModuleSprotData.todayTargetNotify.isStandTimeTargetNotifyOpen),uteModuleSprotData.todayTargetNotify.currStandMin,uteModuleSprotData.moreSportData.status);
+        if(uteModuleSystemtimeGetDistanceMiType())
         {
-#if !UTE_MODULE_RH281LX_DEBUG_SUPPORT
+            tempDistance = (float)tempDistance / 0.6213712f;//先转换为KM，在转换为米
+        }
+        //kcal notify
+#if APP_MODULE_SPORT_TODAY_ADD_ALL_SPORT_OTHER_DATA_SUPPORT
+        if (uteModuleSprotData.moreSportData.status != ALL_SPORT_STATUS_CLOSE)
+        {
+            curryDayKcal += uteModuleSprotData.moreSportData.saveData.sportCaloire;
+        }
+#endif
+        if((curryDayKcal >= uteModuleSprotData.todayTargetNotify.todayKcalTarget)&&\
+           (!uteModuleSprotData.todayTargetNotify.isTodayKcalTargetHasNotify)&&\
+           (uteModuleSprotData.todayTargetNotify.isTodayKcalTargetNotifyOpen))
+        {
             memset(&uteModuleSprotData.todayTargetNotify.todayTargetNotifyType,0,sizeof(ute_module_today_target_notify_type_t));
+            uteModuleSprotData.todayTargetNotify.todayTargetNotifyType.isTodayKcalTargetNotify = true;
+            uteModuleSprotData.todayTargetNotify.isTodayKcalTargetHasNotify = true;
+#if UTE_MODULE_KCAL_TARGET_NOTIFY_SUPPORT
+#if QUICK_SWITCH_GOAL_REACH_SUPPORT
+            ute_quick_switch_t quick;
+            uteApplicationCommonGetQuickSwitchStatus(&quick);
+            if(quick.isGoalReach)
 #endif
-            uteModuleSprotData.todayTargetNotify.todayTargetNotifyType.isTodaySportTimeTargetNotify = true;
-            uteModuleSprotData.todayTargetNotify.isSportTimeTargetHasNotify = true;
-#if UTE_MODULE_SPORT_TIME_TARGET_NOTIFY_SUPPORT
+            {
+                // uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_TARGET_COMPLETED_ID, 0, __func__); //目标达成
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+            }
+#endif
+        }
+#if !APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+        uint32_t curryDayDistance = tempDistance;
+        //distance notify
+        if((curryDayDistance >= uteModuleSprotData.todayTargetNotify.todayDistanceTarget)&&\
+           (!uteModuleSprotData.todayTargetNotify.isTodayDistanceTargetHasNotify)&&\
+           (uteModuleSprotData.todayTargetNotify.isTodayDistanceTargetNotifyOpen))
+        {
+            memset(&uteModuleSprotData.todayTargetNotify.todayTargetNotifyType,0,sizeof(ute_module_today_target_notify_type_t));
+            uteModuleSprotData.todayTargetNotify.todayTargetNotifyType.isTodayDistanceTargetNotify = true;
+            uteModuleSprotData.todayTargetNotify.isTodayDistanceTargetHasNotify = true;
+#if UTE_MODULE_DISTANCE_TARGET_NOTIFY_SUPPORT
 #if QUICK_SWITCH_GOAL_REACH_SUPPORT
             ute_quick_switch_t quick;
             uteApplicationCommonGetQuickSwitchStatus(&quick);
@@ -5000,29 +6182,165 @@ void uteModuleSportTodayTargetHandler(void)
             }
 #endif
         }
-    }
-    //all target
-    if((!uteModuleSprotData.todayTargetNotify.isTodayAllTargetHasNotify)&&\
-       uteModuleSprotData.todayTargetNotify.isTodayKcalTargetHasNotify &&\
-       uteModuleSprotData.todayTargetNotify.isTodayDistanceTargetHasNotify &&\
-       uteModuleSprotData.todayTargetNotify.isStandTimeTargetHasNotify &&\
-       uteModuleSprotData.todayTargetNotify.isSportTimeTargetHasNotify &&\
-       uteModuleSprotData.isTargetCompleted)
-    {
-#if !UTE_MODULE_RH281LX_DEBUG_SUPPORT
-        memset(&uteModuleSprotData.todayTargetNotify.todayTargetNotifyType,0,sizeof(ute_module_today_target_notify_type_t));
 #endif
-        uteModuleSprotData.todayTargetNotify.todayTargetNotifyType.isTodayAllTargetNotify = true;
-        uteModuleSprotData.todayTargetNotify.isTodayAllTargetHasNotify = true;
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+        if ((!uteModuleSprotData.todayTargetNotify.isExerciseTimeTargetHasNotify) && \
+            (uteModuleSprotData.todayTargetNotify.isExerciseTimeTargetNotifyOpen))
+        {
+            uint16_t curryDayExerciseTime = uteModuleSportGetCurrDayExerciseData() / 60;
+
+            if (curryDayExerciseTime >= uteModuleSprotData.todayTargetNotify.exerciseTimeTargetSetMin)
+            {
+                memset(&uteModuleSprotData.todayTargetNotify.todayTargetNotifyType, 0, sizeof(ute_module_today_target_notify_type_t));
+                uteModuleSprotData.todayTargetNotify.todayTargetNotifyType.isTodayExerciseTimeTargetNotify = true;
+                uteModuleSprotData.todayTargetNotify.isExerciseTimeTargetHasNotify = true;
+                // uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_TARGET_COMPLETED_ID, 0, __func__); //目标达成
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 2);
+            }
+        }
+#endif
+#if !APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+        //stand time
+        if(time.sec==59)
+        {
+#if UTE_GUI_SCREEN_ACTIVITY_LIST_SUPPORT&(!UTE_GUI_SCREEN_GET_SPORT_DATA_NEW_FUNC_SUPPORT)
+            uint32_t currentDayTotleStepsCnt =0;
+            uteModuleSportGetCurrDayStepCnt(&currentDayTotleStepsCnt,NULL,NULL);
+            if(uteModuleSprotData.moreSportData.status == ALL_SPORT_STATUS_CLOSE)
+            {
+                uteModuleSprotData.dailyActivity.everyHourAllSportStep[time.hour] = currentDayTotleStepsCnt;
+                uteModuleSprotData.dailyActivity.everyHourAllSportKcal[time.hour] = curryDayKcal;
+            }
+            else
+            {
+                if(!uteModuleSportMoreSportsIsLessData())
+                {
+                    uteModuleSprotData.dailyActivity.everyHourAllSportStep[time.hour] = currentDayTotleStepsCnt + uteModuleSprotData.moreSportData.saveData.sportStep;
+                    uteModuleSprotData.dailyActivity.everyHourAllSportKcal[time.hour] = curryDayKcal + uteModuleSprotData.moreSportData.saveData.sportCaloire;
+                }
+                else
+                {
+                    uteModuleSprotData.dailyActivity.everyHourAllSportStep[time.hour] = currentDayTotleStepsCnt;
+                    uteModuleSprotData.dailyActivity.everyHourAllSportKcal[time.hour] = curryDayKcal;
+                }
+            }
+#endif
+#if APP_STAND_SPORT_STEP_KCAL_DISTANCE_NOTIFY_SUPPORT
+            uint32_t totalStepCnt = 0;
+            uteModuleSportGetCurrDayStepCnt(&totalStepCnt,NULL,NULL);
+            uteModuleSprotData.todayTargetNotify.allMinStepCnt = totalStepCnt;
+            if((uteModuleSprotData.moreSportData.status) && (!uteModuleSportMoreSportsIsLessData()))
+            {
+                uteModuleSprotData.todayTargetNotify.allMinStepCnt += uteModuleSprotData.moreSportData.saveData.sportStep;
+            }
+#endif
+            if(uteModuleSprotData.todayTargetNotify.isStandTimeTargetNotifyOpen)
+            {
+                uteModuleSprotData.todayTargetNotify.currStandMin++;
+                if(uteModuleSprotData.todayTargetNotify.allMinStepCnt < (uteModuleSprotData.todayTargetNotify.lastMinStepCnt + 15))
+                {
+                    if(uteModuleSprotData.todayTargetNotify.currStandMin==60)
+                    {
+                        if(uteModuleSprotData.todayTargetNotify.allMinStepCnt > (uteModuleSprotData.todayTargetNotify.lastMinStepCnt + 10))
+                        {
+                            uteModuleSprotData.dailyActivity.sedentarinessFlag = false;
+                        }
+                    }
+                }
+                else
+                {
+                    uteModuleSprotData.dailyActivity.sedentarinessFlag = false;
+                }
+                if(time.min == 59)  //整小时xx:59:59
+                {
+                    if(uteModuleSprotData.dailyActivity.sedentarinessFlag == false && uteModuleSprotData.todayTargetNotify.currStandMin == 60)
+                    {
+                        uteModuleSprotData.todayTargetNotify.standStartHour = time.hour;
+                        uteModuleSprotData.todayTargetNotify.standStartMin = time.min;
+                        uteModuleSprotData.todayTargetNotify.currStandMin = 60;
+                        uteModuleSportSaveStandTimeData(uteModuleSprotData.todayTargetNotify.standStartHour,uteModuleSprotData.todayTargetNotify.standStartMin,uteModuleSprotData.todayTargetNotify.currStandMin);
+                        //保存一次数据
+                    }
+                    uteModuleSprotData.todayTargetNotify.currStandMin = 0;
+                    uteModuleSprotData.todayTargetNotify.standStartHour = time.hour;
+                    uteModuleSprotData.todayTargetNotify.standStartMin = time.min;
+                    uteModuleSprotData.dailyActivity.sedentarinessFlag = true;
+                }
+                if(!uteModuleSprotData.todayTargetNotify.isStandTimeTargetHasNotify)
+                {
+#if UTE_GUI_SCREEN_ACTIVITY_LIST_SUPPORT  //add pcm 2022+09-23 添加宏控制，防止其他项目编译不过
+                    if(uteModuleSportGetCurrDayEveryHourStandTime()>=uteModuleSprotData.todayTargetNotify.standTimeTargetSetMin)
+#endif
+                    {
+                        //提醒
+#if !UTE_MODULE_RH281LX_DEBUG_SUPPORT
+                        memset(&uteModuleSprotData.todayTargetNotify.todayTargetNotifyType,0,sizeof(ute_module_today_target_notify_type_t));
+#endif
+                        uteModuleSprotData.todayTargetNotify.todayTargetNotifyType.isTodayStandTimeTargetNotify = true;
+                        uteModuleSprotData.todayTargetNotify.isStandTimeTargetHasNotify = true;
+#if UTE_MODULE_STAND_TIME_TARGET_NOTIFY_SUPPORT
+#if QUICK_SWITCH_GOAL_REACH_SUPPORT
+                        ute_quick_switch_t quick;
+                        uteApplicationCommonGetQuickSwitchStatus(&quick);
+                        if(quick.isGoalReach)
+#endif
+                        {
+                            uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_TARGET_COMPLETED_ID, 0, __func__);
+                            uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+                        }
+#endif
+                    }
+                }
+            }
+            uteModuleSprotData.todayTargetNotify.lastMinStepCnt = uteModuleSprotData.todayTargetNotify.allMinStepCnt;
+        }
+        // sport time
+        if((uteModuleSprotData.todayTargetNotify.isSportTimeTargetNotifyOpen)&&(!uteModuleSprotData.todayTargetNotify.isSportTimeTargetHasNotify))
+        {
+            if((uteModuleSprotData.todayTargetNotify.currentDayAllSportTimeSec/60)>=uteModuleSprotData.todayTargetNotify.sportTimeTargetSetMin)
+            {
+#if !UTE_MODULE_RH281LX_DEBUG_SUPPORT
+                memset(&uteModuleSprotData.todayTargetNotify.todayTargetNotifyType,0,sizeof(ute_module_today_target_notify_type_t));
+#endif
+                uteModuleSprotData.todayTargetNotify.todayTargetNotifyType.isTodaySportTimeTargetNotify = true;
+                uteModuleSprotData.todayTargetNotify.isSportTimeTargetHasNotify = true;
+#if UTE_MODULE_STAND_TIME_TARGET_NOTIFY_SUPPORT
+#if QUICK_SWITCH_GOAL_REACH_SUPPORT
+                ute_quick_switch_t quick;
+                uteApplicationCommonGetQuickSwitchStatus(&quick);
+                if(quick.isGoalReach)
+#endif
+                {
+                    uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_TARGET_COMPLETED_ID, 0, __func__);
+                    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+                }
+#endif
+            }
+        }
+        //all target
+        if((!uteModuleSprotData.todayTargetNotify.isTodayAllTargetHasNotify)&&\
+           uteModuleSprotData.todayTargetNotify.isTodayKcalTargetHasNotify &&\
+           uteModuleSprotData.todayTargetNotify.isTodayDistanceTargetHasNotify &&\
+           uteModuleSprotData.todayTargetNotify.isStandTimeTargetHasNotify &&\
+           uteModuleSprotData.todayTargetNotify.isSportTimeTargetHasNotify &&\
+           uteModuleSprotData.isTargetCompleted)
+        {
+#if !UTE_MODULE_RH281LX_DEBUG_SUPPORT
+            memset(&uteModuleSprotData.todayTargetNotify.todayTargetNotifyType,0,sizeof(ute_module_today_target_notify_type_t));
+#endif
+            uteModuleSprotData.todayTargetNotify.todayTargetNotifyType.isTodayAllTargetNotify = true;
+            uteModuleSprotData.todayTargetNotify.isTodayAllTargetHasNotify = true;
 #if UTE_MODULE_ALL_TARGET_NOTIFY_SUPPORT
 #if QUICK_SWITCH_GOAL_REACH_SUPPORT
-        ute_quick_switch_t quick;
-        uteApplicationCommonGetQuickSwitchStatus(&quick);
-        if(quick.isGoalReach)
+            ute_quick_switch_t quick;
+            uteApplicationCommonGetQuickSwitchStatus(&quick);
+            if(quick.isGoalReach)
 #endif
-        {
-            uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_TARGET_COMPLETED_ID, 0, __func__);
-            uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+            {
+                uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_TARGET_COMPLETED_ID, 0, __func__);
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+            }
+#endif
         }
 #endif
     }
@@ -5033,12 +6351,18 @@ void uteModuleSportTodayTargetHandler(void)
         uteModuleSprotData.todayTargetNotify.isTodayAllTargetHasNotify = false;
         uteModuleSprotData.todayTargetNotify.isStandTimeTargetHasNotify = false;
         uteModuleSprotData.todayTargetNotify.isSportTimeTargetHasNotify = false;
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+        uteModuleSprotData.todayTargetNotify.isExerciseTimeTargetHasNotify = false;
+#endif
         uteModuleSprotData.todayTargetNotify.currStandMin = 0;
         uteModuleSprotData.todayTargetNotify.standStartHour = time.hour;
         uteModuleSprotData.todayTargetNotify.standStartMin = time.min;
         uteModuleSprotData.dailyActivity.sedentarinessFlag = true;
         memset(uteModuleSprotData.dailyActivity.everyHourAllSportStep,0x00,24*4);
         memset(uteModuleSprotData.dailyActivity.everyHourAllSportKcal,0x00,24*2);
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+        memset(&uteModuleSprotData.dailyActivity.everyHourExerciseTime[0], 0, 24);
+#endif
         uteModuleSprotData.todayTargetNotify.lastMinStepCnt = uteModuleSprotData.todayTargetNotify.allMinStepCnt = 0;
     }
 }
@@ -5058,9 +6382,9 @@ void uteModuleSportSaveStandTimeData(uint8_t standStartHour,uint8_t standStartMi
     }
     uint16_t buffSize = 4;
     uint8_t *writeBuff = uteModulePlatformMemoryAlloc(buffSize);
-    uint8_t path[20];
+    uint8_t path[40];
     memset(&writeBuff[0],0,buffSize);
-    memset(&path[0],0,20);
+    memset(&path[0],0,40);
     ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
@@ -5069,12 +6393,12 @@ void uteModuleSportSaveStandTimeData(uint8_t standStartHour,uint8_t standStartMi
     if((dirInfo->filesCnt>=UTE_MODULE_SPORT_STANDTIME_SAVE_DATA_MAX_DAYS)&&(memcmp(&path[0],&dirInfo->filesName[0][0],8)!=0))
     {
         /*! 删除最旧一天的数据zn.zeng, 2021-08-23  */
-        memset(&path[0],0,20);
+        memset(&path[0],0,40);
         sprintf((char *)&path[0],"%s/%s",UTE_MODULE_FILESYSTEM_SPORT_STAND_TIME_DATA,&dirInfo->filesName[0][0]);
         UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,del file=%s", __func__,&path[0]);
         uteModuleFilesystemDelFile((char *)&path[0]);
     }
-    memset(&path[0],0,20);
+    memset(&path[0],0,40);
     sprintf((char *)&path[0],"%s/%04d%02d%02d",UTE_MODULE_FILESYSTEM_SPORT_STAND_TIME_DATA,time.year,time.month,time.day);
     UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,dirInfo->filesCnt=%d", __func__,dirInfo->filesCnt);
     UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,save file=%s", __func__,&path[0]);
@@ -5117,14 +6441,14 @@ void uteModuleSportSendStandTimeHistoryData(void)
     sendBuff[2] = 0x02;
     uint16_t mtu = uteApplicationCommonGetMtuSize();
     void *file;
-    uint8_t path[20];
-    memset(&path[0],0,20);
+    uint8_t path[40];
+    memset(&path[0],0,40);
     UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,sendParam->currSendFileIndex=%d , sendParam->dirInfo.filesCnt = %d", __func__,sendParam->currSendFileIndex,sendParam->dirInfo.filesCnt);
     if(sendParam->currSendFileIndex<sendParam->dirInfo.filesCnt)
     {
         sprintf((char *)&path[0],"%s/%s",UTE_MODULE_FILESYSTEM_SPORT_STAND_TIME_DATA,&sendParam->dirInfo.filesName[sendParam->currSendFileIndex][0]);
         UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,path file=%s", __func__,&path[0]);
-        if( uteModuleFilesystemOpenFile(path,&file,FS_O_RDONLY))
+        if( uteModuleFilesystemOpenFile((char *)&path[0],&file,FS_O_RDONLY))
         {
             uteModuleFilesystemSeek(file,0,FS_SEEK_END);
             sendParam->currSendFileSize = uteModuleFilesystemGetFileSize(file);
@@ -5189,7 +6513,7 @@ void uteModuleSportStartSendStandTimeHistoryData(void)
 void uteModuleSportReadHistoryRecordData(void)
 {
     void *file=NULL;
-    uint8_t readbuff[33];
+    uint8_t readbuff[SPORTS_HEAD_DATAS_LENGTH];
     memset(&readbuff[0],0,sizeof(readbuff));
     uint8_t path[30];
     memset(&path[0],0,sizeof(path));
@@ -5198,8 +6522,11 @@ void uteModuleSportReadHistoryRecordData(void)
     uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_SPORT_MORE_SPORTS_DIR, dirInfo, NULL);
     uteModulePlatformTakeMutex(uteModuleSprotMute);
     uint8_t vailCnt = 0;
+    int diffday = 0;
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
+    uteModuleSprotData.recentTotalTime = 0;
+    uteModuleSprotData.recentTotalKcal = 0;
     UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,dirInfo->filesCnt = %d,", __func__,dirInfo->filesCnt);
     for(uint8_t i = dirInfo->filesCnt; i > 0; i--)
     {
@@ -5207,7 +6534,7 @@ void uteModuleSportReadHistoryRecordData(void)
         if(uteModuleFilesystemOpenFile((char *)&path[0],&file,FS_O_RDONLY))
         {
             uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
-            uteModuleFilesystemReadData(file,&readbuff[0],33);
+            uteModuleFilesystemReadData(file,&readbuff[0],SPORTS_HEAD_DATAS_LENGTH);
             uteModuleFilesystemCloseFile(file);
             uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].startInterval = readbuff[0];
             uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].sportsType = readbuff[1];
@@ -5230,7 +6557,30 @@ void uteModuleSportReadHistoryRecordData(void)
             uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].minHeartRate = readbuff[28];
             uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].avgTimeMinute = readbuff[29];
             uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].avgTimeSecond = readbuff[30];
-            UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,readbuff[31] =%d , readbuff[32] = %d", __func__,readbuff[31],readbuff[32]);
+#if APP_MODULE_SPORT_HEARTRATE_RANGE_SUPPORT
+            uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].hrWarmupCnt = (readbuff[33] << 16) | (readbuff[34] << 8) | readbuff[35];
+            uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].hrWeightReductionCnt = (readbuff[36] << 16) | (readbuff[37] << 8) | readbuff[38];
+            uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].hrEnduranceCnt = (readbuff[39] << 16) | (readbuff[40] << 8) | readbuff[41];
+            uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].hrAnaerobicCnt = (readbuff[42] << 16) | (readbuff[43] << 8) | readbuff[44];
+            uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].hrExtremeCnt = (readbuff[45] << 16) | (readbuff[46] << 8) | readbuff[47];
+            uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].avgStepfrequency = readbuff[48];
+            uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].maxStepfrequency = readbuff[49];
+            uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].minStepfrequency = readbuff[50];
+            uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].maxTimeMinute = readbuff[51];
+            uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].maxTimeSecond = readbuff[52];
+            uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].minTimeMinute = readbuff[53];
+            uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].minTimeSecond = readbuff[54];
+            uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].totalTime = (readbuff[13] << 16) | (readbuff[14] << 8) | readbuff[15];
+#endif
+            diffday = uteModuleSystemtimeGetDiffDay(uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].startSportTime.year,\
+                                                    uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].startSportTime.month,\
+                                                    uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].startSportTime.day,\
+                                                    time.year, time.month, time.day);
+            if (diffday >= 0 && diffday <= 6)
+            {
+                uteModuleSprotData.recentTotalTime += ((readbuff[13] << 16) | (readbuff[14] << 8) | readbuff[15]);
+                uteModuleSprotData.recentTotalKcal += uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].sportCaloire;
+            }
             vailCnt ++;
         }
     }
@@ -5298,6 +6648,28 @@ void uteModuleSportsSetHistoryRecordDisplayIndex(uint8_t displayIndex)
 {
     uteModuleSprotData.sportsHistoryRecord.displayIndex = displayIndex;
 }
+/**
+*@brief        获取存在记录的总时长
+*@details
+*@return uint8_t
+*@author      wuhuowang
+*@date       2022-12-05
+*/
+uint32_t uteModuleSportsHistoryGetRecordTotalTime(void)
+{
+    return uteModuleSprotData.recentTotalTime;
+}
+/**
+*@brief        获取存在记录的总消耗
+*@details
+*@return uint8_t
+*@author      wuhuowang
+*@date       2022-12-05
+*/
+uint32_t uteModuleSportsHistoryGetRecordTotalKcal(void)
+{
+    return uteModuleSprotData.recentTotalKcal;
+}
 #endif
 
 #if UTE_GUI_SCREEN_ACTIVITY_LIST_SUPPORT
@@ -5309,6 +6681,9 @@ void uteModuleSportsSetHistoryRecordDisplayIndex(uint8_t displayIndex)
 */
 uint32_t uteModuleSportGetCurrDayEveryHourSportTime(void)
 {
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    return 0;
+#else
     void *file=NULL;
     uint32_t totalSportMinSec = 0;
     uint8_t readbuff[33];
@@ -5376,6 +6751,7 @@ uint32_t uteModuleSportGetCurrDayEveryHourSportTime(void)
     }
     uteModulePlatformMemoryFree(dirInfo);
     return totalSportMinSec;
+#endif
 }
 
 /**
@@ -5386,6 +6762,9 @@ uint32_t uteModuleSportGetCurrDayEveryHourSportTime(void)
 */
 uint16_t uteModuleSportGetCurrDayEveryHourKcal(void)
 {
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    return 0;
+#else
     uint16_t kcal=0;
     float distance_Step,distance_Run;
     float kcli_Step,kcli_Run,kcli;
@@ -5426,6 +6805,7 @@ uint16_t uteModuleSportGetCurrDayEveryHourKcal(void)
         kcal = 9999;
     }
     return kcal;
+#endif
 }
 #if APP_STAND_SPORT_STEP_KCAL_DISTANCE_NOTIFY_SUPPORT
 /**
@@ -5438,6 +6818,9 @@ uint16_t uteModuleSportGetCurrDayEveryHourKcal(void)
 */
 uint16_t uteModuleSportGetCurrDayEveryHourStandTime(void)
 {
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    return 0;
+#else
     uint16_t totalStandTimeMin= 0;
     void *file=NULL;
     uint8_t readbuff[4*24];
@@ -5487,6 +6870,7 @@ uint16_t uteModuleSportGetCurrDayEveryHourStandTime(void)
     uteModulePlatformMemoryFree(dirInfo);
     UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,totalStandTimeMin=%d", __func__,totalStandTimeMin);
     return totalStandTimeMin;
+#endif
 }
 #endif
 /**
@@ -5497,7 +6881,7 @@ uint16_t uteModuleSportGetCurrDayEveryHourStandTime(void)
 */
 void uteModuleSportReadTodayEveryHourAllSportStepData(void)
 {
-
+#if !APP_GUI_SCREEN_SHOW_ACTIVITY_HOURS_SUPPORT
     void *file;
     if(uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SPORT_TODAY_EVERYHOUR_ALLSPORT_STEP_DATA,&file,FS_O_RDONLY))
     {
@@ -5512,6 +6896,7 @@ void uteModuleSportReadTodayEveryHourAllSportStepData(void)
                        uteModuleSprotData.dailyActivity.everyHourAllSportStep[i*4+2],uteModuleSprotData.dailyActivity.everyHourAllSportStep[i*4+3]);
     }
 #endif
+#endif
 }
 
 /**
@@ -5522,6 +6907,7 @@ void uteModuleSportReadTodayEveryHourAllSportStepData(void)
 */
 void uteModuleSportSaveTodayEveryHourAllSportStepData(void)
 {
+#if !APP_GUI_SCREEN_SHOW_ACTIVITY_HOURS_SUPPORT
     /*! 保存目标数据*/
     void *file;
     if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SPORT_TODAY_EVERYHOUR_ALLSPORT_STEP_DATA, &file, FS_O_RDONLY|FS_O_WRONLY|FS_O_CREAT))
@@ -5537,6 +6923,7 @@ void uteModuleSportSaveTodayEveryHourAllSportStepData(void)
                        uteModuleSprotData.dailyActivity.everyHourAllSportStep[i*4+2],uteModuleSprotData.dailyActivity.everyHourAllSportStep[i*4+3]);
     }
 #endif
+#endif
 }
 
 /**
@@ -5547,6 +6934,7 @@ void uteModuleSportSaveTodayEveryHourAllSportStepData(void)
 */
 void uteModuleSportReadTodayEveryHourAllSportKcalData(void)
 {
+#if !APP_GUI_SCREEN_SHOW_ACTIVITY_HOURS_SUPPORT
     void *file;
     if(uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SPORT_TODAY_EVERYHOUR_ALLSPORT_KCAL_DATA,&file,FS_O_RDONLY))
     {
@@ -5554,6 +6942,7 @@ void uteModuleSportReadTodayEveryHourAllSportKcalData(void)
         uteModuleFilesystemReadData(file,&uteModuleSprotData.dailyActivity.everyHourAllSportKcal[0],24*2);
         uteModuleFilesystemCloseFile(file);
     }
+#endif
 }
 
 /**
@@ -5600,6 +6989,7 @@ uint32_t uteModuleSportReadAllStepWithTime(ute_module_systemtime_time_t time)
 */
 void uteModuleSportReadWeekDayStep(void)
 {
+#if !APP_GUI_SCREEN_SHOW_RECENT_DAYS_SUPPORT
     ute_module_systemtime_time_t time;
     ute_module_systemtime_time_t readTime;
     uteModuleSystemtimeGetTime(&time);
@@ -5614,6 +7004,7 @@ void uteModuleSportReadWeekDayStep(void)
         UTE_MODULE_LOG(UTE_LOG_STEP_LVL,"%s,weekDayTotalStep[%d]=%d",__func__,i,uteModuleSprotData.dailyActivity.weekDayTotalStep[i]);
     }
     UTE_MODULE_LOG(UTE_LOG_STEP_LVL,"%s,finish",__func__);
+#endif
 }
 /**
 *@brief     保存每小时所有卡路里步数数据
@@ -5623,6 +7014,7 @@ void uteModuleSportReadWeekDayStep(void)
 */
 void uteModuleSportSaveTodayEveryHourAllSportKcalData(void)
 {
+#if !APP_GUI_SCREEN_SHOW_ACTIVITY_HOURS_SUPPORT
     /*! 保存目标数据*/
     void *file;
     if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SPORT_TODAY_EVERYHOUR_ALLSPORT_KCAL_DATA, &file, FS_O_RDONLY|FS_O_WRONLY|FS_O_CREAT))
@@ -5631,7 +7023,7 @@ void uteModuleSportSaveTodayEveryHourAllSportKcalData(void)
         uteModuleFilesystemWriteData(file,&uteModuleSprotData.dailyActivity.everyHourAllSportKcal[0],24 * 2);
         uteModuleFilesystemCloseFile(file);
     }
-
+#endif
 }
 /**
 *@brief     加载今日活动每个小时的步数柱状图
@@ -5827,6 +7219,9 @@ bool uteModuleSportLoadTodayEveryHourKcalHistoryData(uint16_t *everyHourKcal)
 */
 bool uteModuleSportLoadTodayEveryHourSportTimeHistoryData(uint16_t *everyHourSportTime)
 {
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    return false;
+#else
     uint16_t maxSportTime = 0;
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
@@ -5865,6 +7260,7 @@ bool uteModuleSportLoadTodayEveryHourSportTimeHistoryData(uint16_t *everyHourSpo
         everyHourSportTime[i] = sportTime;
     }
     return true;
+#endif
 }
 #if APP_STAND_SPORT_STEP_KCAL_DISTANCE_NOTIFY_SUPPORT
 /**
@@ -5877,6 +7273,9 @@ bool uteModuleSportLoadTodayEveryHourSportTimeHistoryData(uint16_t *everyHourSpo
 */
 uint16_t uteModuleSportLoadTodayEveryHourStandTimeHistoryData(uint16_t *everyHourStandTime)
 {
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    return 0;
+#else
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
     uint16_t totalStandTimeMin = uteModuleSportGetCurrDayEveryHourStandTime();
@@ -5890,6 +7289,7 @@ uint16_t uteModuleSportLoadTodayEveryHourStandTimeHistoryData(uint16_t *everyHou
         everyHourStandTime[i] = standTime;
     }
     return totalStandTimeMin;
+#endif
 }
 #endif
 /**
@@ -5965,11 +7365,39 @@ uint32_t uteModuleSportLoadWeekDayStepHistoryData(uint32_t *weekDayStep, uint32_
 */
 void uteModuleSportMoreSportsTargetInit(void)
 {
+#if UTE_MODULE_SCREENS_TARGET_SELECT_SUPPORT
+    uteModuleSportTargetInit();
+#else
     memset(&uteModuleSprotData.moreSportsTarget,0,sizeof(ute_module_sports_target_data_t));
 #if UTE_MORE_SPORTS_TARGET_SAVE_SUPPORT
     uteModuleSportMoreSportsTargetReadConfig();
 #endif
+#endif
 }
+#if UTE_MODULE_SCREENS_TARGET_SELECT_SUPPORT
+/**
+*@brief        获取上一公里配速
+*@details
+*@author      wuhuowang
+*@date       2022-12-08
+*/
+uint16_t uteModuleSportMoreSportsGetLastKMPace(void)
+{
+    return uteModuleSprotData.moreSportData.lastKMPaceMinute * 60 + uteModuleSprotData.moreSportData.lastKMPaceSecond;
+}
+
+/**
+*@brief        获取上一小时消耗
+*@details
+*@author      wuhuowang
+*@date       2022-12-08
+*/
+uint16_t uteModuleSportMoreSportsGetLastHourKcal(void)
+{
+    return uteModuleSprotData.moreSportData.increaseKcal;
+}
+#else
+#if UTE_MORE_SPORTS_TARGET_SAVE_SUPPORT
 /**
 *@brief     多运动目标提醒读取数据
 *@details
@@ -6034,6 +7462,7 @@ void uteModuleSportMoreSportsTargetSaveData(void)
         uteModuleFilesystemCloseFile(file);
     }
 }
+#endif
 /**
 *@brief  设置多运动目标
 *@details
@@ -6067,6 +7496,7 @@ void uteModuleSportGetMoreSportsTargetData(ute_module_sports_target_data_t *spor
     }
     uteModulePlatformGiveMutex(uteModuleSprotMute);
 }
+#endif
 /**
 *@brief        多运动目标处理
 *@details
@@ -6075,6 +7505,102 @@ void uteModuleSportGetMoreSportsTargetData(ute_module_sports_target_data_t *spor
 */
 void uteModuleSportMoreSportsTargetsProcess(void)
 {
+#if UTE_MODULE_SCREENS_TARGET_SELECT_SUPPORT
+    uint32_t sportDistancemi = 0;
+    uint32_t pastTime = 0;
+    float distance = 0;
+    distance = (float)(uteModuleSprotData.moreSportData.saveData.sportDistanceInteger + (float)(uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals*0.01f));
+    distance = distance * 1000.0f; //放大1000倍,m
+    sportDistancemi = (uint32_t)distance;
+    UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,status =%d", __func__,uteModuleSprotData.moreSportData.status);
+    if ((uteModuleSprotData.moreSportData.totalSportTime > 0) && (!uteModuleSportTargetGetIsNoTarget()))//启动运动目标提醒
+    {
+        if(0)
+        {}
+        else if ((uteModuleSprotData.moreSportData.totalSportTime >= uteModuleSportTargetGetTimeGoal()) && (uteModuleSportTargetGetTimeGoal() > 0) && uteModuleSportTargetGetTimeGoalHasNotify() == false)
+        {
+            //if (uteModuleSportTargetGetTimeGoalHasNotify() == false)
+            {
+                uteModuleSportTargetSetOneKmNotify(false);
+                uteModuleSportTargetSetTimeGoalNotify(true);
+                uteModuleSportTargetSetOneHourNotify(false);
+                uteModuleSportTargetSetKcalGoalNotify(false);
+                uteModuleSportTargetSetDistanceGoalNotify(false);
+                uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORT_TARGET_NOTIFY_ID);
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 3);
+                uteModuleSportTargetSetTimeGoalHasNotify(true);
+            }
+        }
+        else if ((uteModuleSprotData.moreSportData.saveData.sportCaloire >= uteModuleSportTargetGetKcalGoal()) && (uteModuleSportTargetGetKcalGoal() > 0) && uteModuleSportTargetGetKcalGoalHasNotify() == false)
+        {
+            //if (uteModuleSportTargetGetKcalGoalHasNotify() == false)
+            {
+                uteModuleSportTargetSetOneKmNotify(false);
+                uteModuleSportTargetSetTimeGoalNotify(false);
+                uteModuleSportTargetSetOneHourNotify(false);
+                uteModuleSportTargetSetKcalGoalNotify(true);
+                uteModuleSportTargetSetDistanceGoalNotify(false);
+                uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORT_TARGET_NOTIFY_ID);
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 3);
+                uteModuleSportTargetSetKcalGoalHasNotify(true);
+            }
+        }
+        else if ((sportDistancemi >= uteModuleSportTargetGetDistanceGoal()) && (uteModuleSportTargetGetDistanceGoal() > 0) && uteModuleSportTargetGetDistanceGoalHasNotify() == false)
+        {
+            //if (uteModuleSportTargetGetDistanceGoalHasNotify() == false)
+            {
+                uteModuleSportTargetSetOneKmNotify(false);
+                uteModuleSportTargetSetTimeGoalNotify(false);
+                uteModuleSportTargetSetOneHourNotify(false);
+                uteModuleSportTargetSetKcalGoalNotify(false);
+                uteModuleSportTargetSetDistanceGoalNotify(true);
+                uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORT_TARGET_NOTIFY_ID);
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 3);
+                uteModuleSportTargetSetDistanceGoalHasNotify(true);
+            }
+        }
+#if UTE_SPORTS_ONE_KM_TARGET_NOTIFY_SUPPORT
+        //else if (sportDistancemi >= 1000)
+        else if (uteModuleSprotData.moreSportData.saveData.sportDistanceInteger != uteModuleSprotData.moreSportData.lastKM)
+        {
+            pastTime = uteModuleSprotData.moreSportData.totalSportTime - uteModuleSprotData.moreSportData.lasttotalSportTime;
+            uteModuleSprotData.moreSportData.lastKMPaceMinute = pastTime / 60;
+            uteModuleSprotData.moreSportData.lastKMPaceSecond = pastTime % 60;
+            uteModuleSprotData.moreSportData.lasttotalSportTime = uteModuleSprotData.moreSportData.totalSportTime;
+            //if (uteModuleSportTargetGetOneKmHasNotify() == false)
+            {
+                uteModuleSportTargetSetOneKmNotify(true);
+                uteModuleSportTargetSetTimeGoalNotify(false);
+                uteModuleSportTargetSetOneHourNotify(false);
+                uteModuleSportTargetSetKcalGoalNotify(false);
+                uteModuleSportTargetSetDistanceGoalNotify(false);
+                uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORT_TARGET_NOTIFY_ID);
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 3);
+                //uteModuleSportTargetSetOneKmHasNotify(true);
+                uteModuleSprotData.moreSportData.lastKM = uteModuleSprotData.moreSportData.saveData.sportDistanceInteger;
+            }
+        }
+#endif
+#if UTE_SPORTS_ONE_HOUR_TARGET_NOTIFY_SUPPORT
+        else if (uteModuleSprotData.moreSportData.totalSportTime % 3600 == 0 && uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType()) == 0x00)
+        {
+            uteModuleSprotData.moreSportData.increaseKcal = uteModuleSprotData.moreSportData.saveData.sportCaloire - uteModuleSprotData.moreSportData.lastKcal;
+            uteModuleSprotData.moreSportData.lastKcal = uteModuleSprotData.moreSportData.saveData.sportCaloire;
+            //if (uteModuleSportTargetGetOneHourHasNotify() == false)
+            {
+                uteModuleSportTargetSetOneKmNotify(false);
+                uteModuleSportTargetSetTimeGoalNotify(false);
+                uteModuleSportTargetSetOneHourNotify(true);
+                uteModuleSportTargetSetKcalGoalNotify(false);
+                uteModuleSportTargetSetDistanceGoalNotify(false);
+                uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORT_TARGET_NOTIFY_ID);
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 3);
+                //uteModuleSportTargetSetOneHourHasNotify(true);
+            }
+        }
+#endif
+    }
+#else
     uint32_t sportDistancemi = 0;
     float distance = 0;
     distance = (float)(uteModuleSprotData.moreSportData.saveData.sportDistanceInteger + (float)(uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals*0.01f));
@@ -6160,6 +7686,7 @@ void uteModuleSportMoreSportsTargetsProcess(void)
             }
         }
     }
+#endif
 }
 #endif
 /**
@@ -6173,6 +7700,38 @@ void uteModuleSportMoreSportsHeartWarningProcess(void)
 {
     uint8_t heart = (uint8_t)uteModuleHeartGetHeartValue();
     uint32_t warningSecond = uteModuleHeartGetSportHeartWaringSecond();
+#if (UTE_MODULE_SPORT_HEART_MIN_MAX_WARNING_FRIST_SECOND_CNT == 0)
+    if(uteModuleHeartGetSportHeartWaringMinIsOpen() || uteModuleHeartGetSportHeartWaringMaxIsOpen())
+    {
+        if(uteModuleHeartIsWear() && (heart!=0xff) && (heart!=0))
+        {
+            if((heart < uteModuleHeartGetSportHeartWaringMinValue())||(heart > uteModuleHeartGetSportHeartWaringMaxValue()))
+            {
+                if(uteModuleHeartGetSportHeartWaringIsFristHasNotify() == false)
+                {
+                    uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_HEART_WARNING_SCREEN_ID);
+                    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+                    uteModuleHeartSetSportHeartWaringIsFristHasNotify(true);
+                    warningSecond = 0;
+                }
+                else
+                {
+                    if(warningSecond >= UTE_MODULE_SPORT_HEART_MIN_MAX_WARNING_RELOAD_SECOND_CNT)
+                    {
+                        uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_HEART_WARNING_SCREEN_ID);
+                        uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+                        warningSecond = 0;
+                    }
+                }
+            }
+        }
+        if(uteModuleHeartGetSportHeartWaringIsFristHasNotify())
+        {
+            warningSecond++;
+            uteModuleHeartSetSportHeartWaringSecond(warningSecond);
+        }
+    }
+#else
     if(uteModuleHeartIsWear() && (heart!=0xff) && (heart!=0))
     {
         if(uteModuleHeartGetSportHeartWaringMinIsOpen() || uteModuleHeartGetSportHeartWaringMaxIsOpen())
@@ -6180,11 +7739,13 @@ void uteModuleSportMoreSportsHeartWarningProcess(void)
             if((heart < uteModuleHeartGetSportHeartWaringMinValue())||(heart > uteModuleHeartGetSportHeartWaringMaxValue()))
             {
                 warningSecond++;
-                if(warningSecond >= UTE_MODULE_HEART_MIN_MAX_WARNING_FRIST_SECOND_CNT)
+                if(warningSecond >= UTE_MODULE_SPORT_HEART_MIN_MAX_WARNING_FRIST_SECOND_CNT)
                 {
-                    uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_HEART_WARNING_SCREEN_ID, 0, __func__);
-                    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
-                    warningSecond = 0;
+                    if((((warningSecond - UTE_MODULE_SPORT_HEART_MIN_MAX_WARNING_FRIST_SECOND_CNT) % UTE_MODULE_SPORT_HEART_MIN_MAX_WARNING_RELOAD_SECOND_CNT) == 0))
+                    {
+                        uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_HEART_WARNING_SCREEN_ID);
+                        uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+                    }
                 }
             }
             else
@@ -6202,6 +7763,7 @@ void uteModuleSportMoreSportsHeartWarningProcess(void)
         warningSecond = 0;
     }
     uteModuleHeartSetSportHeartWaringSecond(warningSecond);
+#endif
 }
 #endif
 
@@ -6604,6 +8166,1679 @@ bool uteModuleSportGetAppDebugGsensorDataSwitch(void)
     return uteModuleSprotData.appDebugGsensorDataSwitch;
 }
 #endif
+/**
+*@brief         根据运动类型判断显示数据内容
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+uint8_t uteModuleSportGetCurrSportShowDataType(uint8_t type)
+{
+    uint8_t retType = 0;
+    uint8_t sportType = 0;
+
+    sportType = type;//uteModuleSportMoreSportGetType();
+    if (sportType == SPORT_TYPE_RUNNING
+        || sportType == SPORT_TYPE_WALKING
+        || sportType == SPORT_TYPE_CLIMBING
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+        || sportType == SPORT_TYPE_OUTDOOR_WALK
+        || sportType == SPORT_TYPE_TRAIL_RUNNING
+        || sportType == SPORT_TYPE_MARATHON
+#endif
+       )
+    {
+        retType = 0x01;//支持实时配速、步频、心率、实时速度、步数、消耗、平均配速、时长、距离
+    }
+    else if (sportType == SPORT_TYPE_TREADMILL
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+             || sportType == SPORT_TYPE_INDOOR_WALK
+             //|| sportType == SPORT_TYPE_INDOOR_RUN
+             //|| sportType == SPORT_TYPE_STEP_TRAINING
+             //|| sportType == SPORT_TYPE_PARKOUR
+#endif
+            )
+    {
+        retType = 0x02;//支持实时配速、步频、心率、步数、消耗、平均配速、时长、距离
+    }
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+    else if (sportType == SPORT_TYPE_RIDE_BIKE
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+             || sportType == SPORT_TYPE_ROLLER_SKATING
+             || sportType == SPORT_TYPE_SKATEBOARDING
+             || sportType == SPORT_TYPE_HUNTING
+             || sportType == SPORT_TYPE_SKATING
+#endif
+            )
+    {
+        retType = 0x03;//实时速度、距离、心率、实时配速、时长
+    }
+#endif
+    else
+    {
+        retType = 0x00;//心率、消耗、时长
+    }
+    return retType;
+}
+#if APP_MODULE_SPORT_HEARTRATE_RANGE_SUPPORT
+/**
+*@brief         计算实时配速
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportCalcRealTimePace(uint16_t increaseDistance, uint32_t totalDistance, uint8_t time)
+{
+    uint16_t oneKM = 1000;
+    uint16_t totalTime = 0;
+
+    if (increaseDistance > 0)
+    {
+        totalTime = (oneKM / increaseDistance) * time;
+        uteModuleSprotData.moreSportData.realTimeMinute = totalTime / 60;
+        uteModuleSprotData.moreSportData.realTimeSecond = totalTime % 60;
+    }
+    else
+    {
+        //if (totalDistance > 0)
+        //{
+        //    totalTime = (oneKM * uteModuleSprotData.moreSportData.totalSportTime) / totalDistance;
+        //    uteModuleSprotData.moreSportData.realTimeMinute = totalTime / 60;
+        //    uteModuleSprotData.moreSportData.realTimeSecond = totalTime % 60;
+        //}
+        uteModuleSprotData.moreSportData.realTimeMinute = 0;
+        uteModuleSprotData.moreSportData.realTimeSecond = 0;
+    }
+    if (uteModuleSprotData.moreSportData.realTimeMinute > 0 || uteModuleSprotData.moreSportData.realTimeSecond > 0)
+    {
+        if (uteModuleSprotData.moreSportData.saveData.maxTimeMinute == 0 && uteModuleSprotData.moreSportData.saveData.maxTimeSecond == 0)
+        {
+            uteModuleSprotData.moreSportData.saveData.maxTimeMinute = uteModuleSprotData.moreSportData.realTimeMinute;
+            uteModuleSprotData.moreSportData.saveData.maxTimeSecond = uteModuleSprotData.moreSportData.realTimeSecond;
+        }
+        if (uteModuleSprotData.moreSportData.saveData.minTimeMinute == 0 && uteModuleSprotData.moreSportData.saveData.minTimeSecond == 0)
+        {
+            uteModuleSprotData.moreSportData.saveData.minTimeMinute = uteModuleSprotData.moreSportData.realTimeMinute;
+            uteModuleSprotData.moreSportData.saveData.minTimeSecond = uteModuleSprotData.moreSportData.realTimeSecond;
+        }
+        if ((uteModuleSprotData.moreSportData.realTimeMinute * 60 + uteModuleSprotData.moreSportData.realTimeSecond) < (uteModuleSprotData.moreSportData.saveData.maxTimeMinute * 60 + uteModuleSprotData.moreSportData.saveData.maxTimeSecond))
+        {
+            uteModuleSprotData.moreSportData.saveData.maxTimeMinute = uteModuleSprotData.moreSportData.realTimeMinute;
+            uteModuleSprotData.moreSportData.saveData.maxTimeSecond = uteModuleSprotData.moreSportData.realTimeSecond;
+        }
+        if ((uteModuleSprotData.moreSportData.realTimeMinute * 60 + uteModuleSprotData.moreSportData.realTimeSecond) > (uteModuleSprotData.moreSportData.saveData.minTimeMinute * 60 + uteModuleSprotData.moreSportData.saveData.minTimeSecond))
+        {
+            uteModuleSprotData.moreSportData.saveData.minTimeMinute = uteModuleSprotData.moreSportData.realTimeMinute;
+            uteModuleSprotData.moreSportData.saveData.minTimeSecond = uteModuleSprotData.moreSportData.realTimeSecond;
+        }
+    }
+}
+
+/**
+*@brief         根据运动类型判断存储的数据内容
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+uint8_t uteModuleSportGetCurrSportDataSaveType(void)
+{
+    uint8_t retType = 0;
+    uint8_t sportType = 0;
+
+    sportType = uteModuleSportMoreSportGetType();
+    if (sportType == SPORT_TYPE_RUNNING
+        || sportType == SPORT_TYPE_WALKING
+        || sportType == SPORT_TYPE_CLIMBING
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+        || sportType == SPORT_TYPE_OUTDOOR_WALK
+        || sportType == SPORT_TYPE_TRAIL_RUNNING
+        || sportType == SPORT_TYPE_MARATHON
+#endif
+       )
+    {
+#if APP_MODULE_SPORT_GPS_SAVE_SUPPORT
+        retType = 0x01;//支持轨迹、实时配速、步频、心率
+#else
+        retType = 0x02;//支持实时配速、步频、心率
+#endif
+    }
+    else if (sportType == SPORT_TYPE_TREADMILL
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+             || sportType == SPORT_TYPE_INDOOR_WALK
+//             || sportType == SPORT_TYPE_INDOOR_RUN
+//             || sportType == SPORT_TYPE_STEP_TRAINING
+//             || sportType == SPORT_TYPE_PARKOUR
+#endif
+            )
+    {
+        retType = 0x02;//支持实时配速、步频、心率
+    }
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+    else if (sportType == SPORT_TYPE_RIDE_BIKE
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+             || sportType == SPORT_TYPE_ROLLER_SKATING
+             || sportType == SPORT_TYPE_SKATEBOARDING
+             || sportType == SPORT_TYPE_HUNTING
+             || sportType == SPORT_TYPE_SKATING
+#endif
+            )
+    {
+#if APP_MODULE_SPORT_GPS_SAVE_SUPPORT
+        retType = 0x03;//支持轨迹、实时速度、步频、心率
+#else
+        retType = 0x04;//实时速度、步频、心率
+#endif
+    }
+#endif
+    else
+    {
+        retType = 0x00;//只有心率
+    }
+    return retType;
+}
+
+/**
+*@brief         计算实时速度
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportCalcRealTimeSpeed(void)
+{
+    uint16_t tmpSpeed = 0;
+    uint16_t tmpPace = 0;
+
+    if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x02)
+    {
+        if (uteModuleSprotData.moreSportData.realTimeMinute * 60 + uteModuleSprotData.moreSportData.realTimeSecond > 0)
+            tmpSpeed = (uint16_t)(360000 / (uteModuleSprotData.moreSportData.realTimeMinute * 60 + uteModuleSprotData.moreSportData.realTimeSecond));
+    }
+    else
+    {
+//#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+//        tmpSpeed = uteModuleSprotData.gpsData.gpsSpeed;
+//#else
+        if (uteModuleSprotData.moreSportData.realTimeMinute * 60 + uteModuleSprotData.moreSportData.realTimeSecond > 0)
+            tmpSpeed = (uint16_t)(360000 / (uteModuleSprotData.moreSportData.realTimeMinute * 60 + uteModuleSprotData.moreSportData.realTimeSecond));
+//#endif
+    }
+    uteModuleSprotData.moreSportData.realTimeSpeedInteger = tmpSpeed / 100;
+    uteModuleSprotData.moreSportData.realTimeSpeedDecimals = tmpSpeed % 100;
+    if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x01
+        || uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x03
+        || uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x04)
+    {
+        if (((uteModuleSprotData.moreSportData.saveData.sportDistanceInteger * 1000) + (uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals * 10)) > 0)
+        {
+            tmpPace = (uint16_t)((1000 * uteModuleSprotData.moreSportData.totalSportTime) / ((uteModuleSprotData.moreSportData.saveData.sportDistanceInteger * 1000) + (uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals * 10)));
+            uteModuleSprotData.moreSportData.saveData.avgTimeMinute = tmpPace / 60;
+            uteModuleSprotData.moreSportData.saveData.avgTimeSecond = tmpPace % 60;
+        }
+    }
+    if (uteModuleSprotData.moreSportData.saveData.avgTimeMinute > 0 || uteModuleSprotData.moreSportData.saveData.avgTimeSecond > 0)
+    {
+        uteModuleSprotData.moreSportData.avgSpeed = (uint16_t)(360000 / (uteModuleSprotData.moreSportData.saveData.avgTimeMinute * 60 + uteModuleSprotData.moreSportData.saveData.avgTimeSecond));
+    }
+    //uteModuleSprotData.moreSportData.speedTotalCnt ++;
+    //uteModuleSprotData.moreSportData.speedTotalSum += uteModuleSprotData.moreSportData.realTimeSpeedInteger * 100 + uteModuleSprotData.moreSportData.realTimeSpeedDecimals;
+    //uteModuleSprotData.moreSportData.avgSpeed = uteModuleSprotData.moreSportData.speedTotalSum / uteModuleSprotData.moreSportData.speedTotalCnt;
+    /*if (uteModuleSprotData.moreSportData.saveData.saveInfoType != 0x02)
+    {
+        if (uteModuleSprotData.moreSportData.realTimeSpeedInteger * 100 + uteModuleSprotData.moreSportData.realTimeSpeedDecimals > 0)
+            tmpPace = 1000 * 360 / (uteModuleSprotData.moreSportData.realTimeSpeedInteger * 100 + uteModuleSprotData.moreSportData.realTimeSpeedDecimals);
+        uteModuleSprotData.moreSportData.realTimeMinute = tmpPace / 60;
+        uteModuleSprotData.moreSportData.realTimeSecond = tmpPace % 60;
+        if (uteModuleSprotData.moreSportData.saveData.maxTimeMinute == 0 && uteModuleSprotData.moreSportData.saveData.maxTimeSecond == 0)
+        {
+            uteModuleSprotData.moreSportData.saveData.maxTimeMinute = uteModuleSprotData.moreSportData.realTimeMinute;
+            uteModuleSprotData.moreSportData.saveData.maxTimeSecond = uteModuleSprotData.moreSportData.realTimeSecond;
+        }
+        if (uteModuleSprotData.moreSportData.saveData.minTimeMinute == 0 && uteModuleSprotData.moreSportData.saveData.minTimeSecond == 0)
+        {
+            uteModuleSprotData.moreSportData.saveData.minTimeMinute = uteModuleSprotData.moreSportData.realTimeMinute;
+            uteModuleSprotData.moreSportData.saveData.minTimeSecond = uteModuleSprotData.moreSportData.realTimeSecond;
+        }
+        if ((uteModuleSprotData.moreSportData.realTimeMinute * 60 + uteModuleSprotData.moreSportData.realTimeSecond) > (uteModuleSprotData.moreSportData.saveData.maxTimeMinute * 60 + uteModuleSprotData.moreSportData.saveData.maxTimeSecond))
+        {
+            uteModuleSprotData.moreSportData.saveData.maxTimeMinute = uteModuleSprotData.moreSportData.realTimeMinute;
+            uteModuleSprotData.moreSportData.saveData.maxTimeSecond = uteModuleSprotData.moreSportData.realTimeSecond;
+        }
+        if ((uteModuleSprotData.moreSportData.realTimeMinute * 60 + uteModuleSprotData.moreSportData.realTimeSecond) < (uteModuleSprotData.moreSportData.saveData.minTimeMinute * 60 + uteModuleSprotData.moreSportData.saveData.minTimeSecond))
+        {
+            uteModuleSprotData.moreSportData.saveData.minTimeMinute = uteModuleSprotData.moreSportData.realTimeMinute;
+            uteModuleSprotData.moreSportData.saveData.minTimeSecond = uteModuleSprotData.moreSportData.realTimeSecond;
+        }
+    }*/
+}
+
+/**
+*@brief         基于距离计算配速
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportCalcRealTimeInfoBaseOnGPS(uint8_t sec)
+{
+    uint16_t increaseDistance = 0;
+    uint32_t totalDistance = 0;
+
+    if (uteModuleSprotData.gpsData.gpsTotalDistance > uteModuleSprotData.gpsData.gpsIncreaseDistance)
+        increaseDistance = uteModuleSprotData.gpsData.gpsTotalDistance - uteModuleSprotData.gpsData.gpsIncreaseDistance;
+    totalDistance = uteModuleSprotData.gpsData.gpsTotalDistance / 10;
+    uteModuleSprotData.gpsData.gpsIncreaseDistance = uteModuleSprotData.gpsData.gpsTotalDistance;
+    uteModuleSportCalcRealTimePace(increaseDistance / 10, totalDistance, sec);//单位米
+    uteModuleSportCalcRealTimeSpeed();
+}
+
+/**
+*@brief     多运动每秒处理其他数据
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportMoreSportsOtherDataHandler(void)
+{
+    uint16_t tempStep = 0;
+    uint16_t increaseDistance = 0;
+    uint32_t totalDistance = 0;
+
+    if (uteModuleSprotData.moreSportData.status != ALL_SPORT_STATUS_PAUSE)
+    {
+        if ((uteModuleSprotData.moreSportData.totalSportTime % APP_SPORT_SAVE_DATA_INTERVAL == 0 && uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x01)
+            || (uteModuleSprotData.moreSportData.totalSportTime % 10 == 0 && uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x02))
+        {
+            if (uteModuleSprotData.moreSportData.saveData.sportStep > uteModuleSprotData.moreSportsCalc.lastSportStepCnt)
+            {
+                if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x01)
+                    tempStep = (uteModuleSprotData.moreSportData.saveData.sportStep - uteModuleSprotData.moreSportsCalc.lastSportStepCnt) * (60 / APP_SPORT_SAVE_DATA_INTERVAL);
+                else
+                    tempStep = (uteModuleSprotData.moreSportData.saveData.sportStep - uteModuleSprotData.moreSportsCalc.lastSportStepCnt) * 6;
+                if (tempStep > 0xFF)
+                    tempStep = 0xFF;
+            }
+            uteModuleSprotData.moreSportData.realTimeStepfrequency = tempStep & 0xFF;
+            if (uteModuleSprotData.moreSportData.saveData.minStepfrequency == 0)
+            {
+                uteModuleSprotData.moreSportData.saveData.minStepfrequency = uteModuleSprotData.moreSportData.realTimeStepfrequency;
+            }
+            else if (uteModuleSprotData.moreSportData.realTimeStepfrequency > 0
+                     && uteModuleSprotData.moreSportData.realTimeStepfrequency < uteModuleSprotData.moreSportData.saveData.minStepfrequency)
+            {
+                uteModuleSprotData.moreSportData.saveData.minStepfrequency = uteModuleSprotData.moreSportData.realTimeStepfrequency;
+            }
+            if (uteModuleSprotData.moreSportData.realTimeStepfrequency > uteModuleSprotData.moreSportData.saveData.maxStepfrequency)
+                uteModuleSprotData.moreSportData.saveData.maxStepfrequency = uteModuleSprotData.moreSportData.realTimeStepfrequency;
+            if (uteModuleSprotData.moreSportData.realTimeStepfrequency > 0)
+            {
+                uteModuleSprotData.moreSportData.stepfrequencyTotalCnt ++;
+                uteModuleSprotData.moreSportData.stepfrequencyTotalSum += uteModuleSprotData.moreSportData.realTimeStepfrequency;
+                uteModuleSprotData.moreSportData.saveData.avgStepfrequency = uteModuleSprotData.moreSportData.stepfrequencyTotalSum / uteModuleSprotData.moreSportData.stepfrequencyTotalCnt;
+            }
+            uteModuleSprotData.moreSportsCalc.lastSportStepCnt = uteModuleSprotData.moreSportData.saveData.sportStep;
+        }
+        if (uteModuleSprotData.moreSportData.totalSportTime % 10 == 0)
+        {
+            if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x01)
+            {
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+                //原来定位成功开启运动，无GPS信号用算法计算距离
+                if (uteModuleSportGetGPSStatus() != GPS_LACATION_OK)
+                {
+                    uint8_t sportDistanceInteger, sportDistanceDecimals;
+                    sportDistanceInteger  = (uint8_t)(mUTESportDatas.sportDistance);
+                    sportDistanceDecimals = (uint8_t)((mUTESportDatas.sportDistance - (float)sportDistanceInteger) * 100);
+                    increaseDistance = (sportDistanceInteger * 100 + sportDistanceDecimals) - (uteModuleSprotData.moreSportsCalc.lastsportDistanceInteger * 100 + uteModuleSprotData.moreSportsCalc.lastsportDistanceDecimals);
+                    uteModuleSprotData.gpsData.gpsTotalDistance += (increaseDistance * 100);//单位由10米切为分米 * 100
+                    uteModuleSprotData.moreSportsCalc.lastsportDistanceInteger = sportDistanceInteger;
+                    uteModuleSprotData.moreSportsCalc.lastsportDistanceDecimals = sportDistanceDecimals;
+                    totalDistance = uteModuleSprotData.gpsData.gpsTotalDistance / 10;
+                    uteModuleSportCalcRealTimePace(increaseDistance * 10, totalDistance, 10);//单位米
+                    uteModuleSportCalcRealTimeSpeed();
+                }
+                else
+                {
+                    if (uteModuleSprotData.gpsData.gpsUsesecond >= 10)
+                    {
+                        uteModuleSportCalcRealTimeInfoBaseOnGPS(uteModuleSprotData.gpsData.gpsUsesecond);
+                        uteModuleSprotData.gpsData.gpsUsesecond = 0;
+                    }
+                }
+#endif
+            }
+            else if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x02)
+            {
+                UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s, %d %d %d %d", __func__, uteModuleSprotData.moreSportsCalc.lastsportDistanceInteger,
+                               uteModuleSprotData.moreSportsCalc.lastsportDistanceDecimals, uteModuleSprotData.moreSportData.saveData.sportDistanceInteger, uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals);
+                increaseDistance = (uteModuleSprotData.moreSportData.saveData.sportDistanceInteger * 100 + uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals) - (uteModuleSprotData.moreSportsCalc.lastsportDistanceInteger * 100 + uteModuleSprotData.moreSportsCalc.lastsportDistanceDecimals);
+                totalDistance = uteModuleSprotData.moreSportData.saveData.sportDistanceInteger * 100 + uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals;
+                uteModuleSportCalcRealTimePace(increaseDistance * 10, totalDistance * 10, 10);//单位由10米切为米 * 10
+                uteModuleSprotData.moreSportsCalc.lastsportDistanceInteger = uteModuleSprotData.moreSportData.saveData.sportDistanceInteger;
+                uteModuleSprotData.moreSportsCalc.lastsportDistanceDecimals = uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals;
+                uteModuleSportCalcRealTimeSpeed();
+            }
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+            else if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x03)
+            {
+                if (uteModuleSprotData.gpsData.gpsUsesecond >= 10)
+                {
+                    uteModuleSportCalcRealTimeInfoBaseOnGPS(uteModuleSprotData.gpsData.gpsUsesecond);
+                    uteModuleSprotData.gpsData.gpsUsesecond = 0;
+                }
+            }
+            else if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x04)
+            {
+                if (uteModuleSprotData.gpsData.gpsUsesecond >= 10)
+                {
+                    uteModuleSportCalcRealTimeInfoBaseOnGPS(uteModuleSprotData.gpsData.gpsUsesecond);
+                    uteModuleSprotData.gpsData.gpsUsesecond = 0;
+                }
+            }
+#endif
+        }
+    }
+}
+
+/**
+*@brief         初始化心率区间相关参数
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportInitSportsHRRangeData(void)
+{
+    uint8_t hrValue = 0;
+
+#if APP_MODULE_HEART_MAX_HEARTRATE_SET_SUPPORT
+    hrValue = uteModuleHeartGetSaveMaxHeartValue();
+#else
+    hrValue = 220 - DEFAULT_PERSONALINFO_AGE;
+#endif
+    uteModuleSprotData.moreSportsCalc.saveIndex = 0;
+    uteModuleSprotData.moreSportsCalc.lastsportDistanceInteger = 0;
+    uteModuleSprotData.moreSportsCalc.lastsportDistanceDecimals = 0;
+    uteModuleSprotData.moreSportsCalc.lastSportStepCnt = 0;
+    uteModuleSprotData.moreSportsCalc.hrWarmup = (hrValue * 5) / 10;
+    uteModuleSprotData.moreSportsCalc.hrWeightReduction = (hrValue * 6) / 10;
+    uteModuleSprotData.moreSportsCalc.hrEndurance = (hrValue * 7) / 10;
+    uteModuleSprotData.moreSportsCalc.hrAnaerobic = (hrValue * 8) / 10;
+    uteModuleSprotData.moreSportsCalc.hrExtreme = (hrValue * 9) / 10;
+    uteModuleSprotData.moreSportData.saveData.maxTimeMinute = 0;
+    uteModuleSprotData.moreSportData.saveData.maxTimeSecond = 0;
+    uteModuleSprotData.moreSportData.saveData.minTimeMinute = 0;//0xFF;
+    uteModuleSprotData.moreSportData.saveData.minTimeSecond = 0;//0xFF;
+    uteModuleSprotData.moreSportData.saveData.maxStepfrequency = 0;
+    uteModuleSprotData.moreSportData.saveData.minStepfrequency = 0;
+    uteModuleSprotData.moreSportData.saveData.avgStepfrequency = 0;
+    uteModuleSprotData.moreSportData.saveData.hrWarmupCnt = 0;
+    uteModuleSprotData.moreSportData.saveData.hrWeightReductionCnt = 0;
+    uteModuleSprotData.moreSportData.saveData.hrEnduranceCnt = 0;
+    uteModuleSprotData.moreSportData.saveData.hrAnaerobicCnt = 0;
+    uteModuleSprotData.moreSportData.saveData.hrExtremeCnt = 0;
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+    if (uteModuleSportGetGPSStatus() != GPS_LACATION_OK)
+        uteModuleSportGPSDataInit();
+#endif
+}
+/**
+*@brief         设置存储的数据内容
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportSetCurrSportDataSaveType(uint8_t type)
+{
+    uteModuleSprotData.moreSportData.saveData.saveInfoType = type;
+}
+/**
+*@brief 获取心率等级范围
+*@details 判断心率区间的范围，一共6个等级
+*@return 返回值  0表示静息状态
+                1表示减压状态
+                2表示燃脂状态
+                3表示心肺状态
+                4表示无氧状态
+                5表示极限状态
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+uint8_t uteModuleSportGetHeartValueRange(uint8_t heart)
+{
+    uint8_t retValue = 0;
+
+    if (heart >= uteModuleSprotData.moreSportsCalc.hrWarmup
+        && heart < uteModuleSprotData.moreSportsCalc.hrWeightReduction)
+        retValue = 1;
+    else if (heart >= uteModuleSprotData.moreSportsCalc.hrWeightReduction
+             && heart < uteModuleSprotData.moreSportsCalc.hrEndurance)
+        retValue = 2;
+    else if (heart >= uteModuleSprotData.moreSportsCalc.hrEndurance
+             && heart < uteModuleSprotData.moreSportsCalc.hrAnaerobic)
+        retValue = 3;
+    else if (heart >= uteModuleSprotData.moreSportsCalc.hrAnaerobic
+             && heart < uteModuleSprotData.moreSportsCalc.hrExtreme)
+        retValue = 4;
+    else if (heart >= uteModuleSprotData.moreSportsCalc.hrExtreme)
+        retValue = 5;
+
+    return retValue;
+}
+
+/**
+*@brief     删除不符合保存运动数据的运动
+*@details
+*@param[in] startTime
+*@author       wuhuowang
+*@date       2022-12-19
+*/
+void uteModuleSportMoreSportsDeleteInvalidData(ute_module_systemtime_time_t startTime)
+{
+    uint8_t path[30];
+
+    memset(&path[0], 0, 30);
+    ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
+    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_SPORT_MORE_SPORTS_DIR, dirInfo, NULL);
+    if(dirInfo->filesCnt> 0)
+    {
+        sprintf((char *)&path[0], "%s/%04d%02d%02d%02d%02d", UTE_MODULE_FILESYSTEM_SPORT_MORE_SPORTS_DIR, startTime.year, startTime.month, startTime.day, startTime.hour, startTime.min);
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,del file=%s", __func__, &path[0]);
+        uteModuleFilesystemDelFile(&path[0]);
+    }
+    uteModulePlatformMemoryFree(dirInfo);
+}
+#endif
+/**
+*@brief         获取当天距离，返回公里
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+uint16_t uteModuleSportGetCurrDayDistanceDataWithKM(void)
+{
+    float distance;
+    float distance_Step, distance_Run;
+    ute_personal_info_t personal;
+    uteApplicationCommonGetPersonalInfo(&personal);
+    uint16_t tempDistance = 0;
+    uteModulePlatformTakeMutex(uteModuleSprotMute);
+
+    if (personal.isMan)
+    {
+        distance_Step = (float)((float)((personal.height) * (uteModuleSprotData.currDayWalkStep)) * 0.00001f * 0.4102670f);
+        distance_Run = (float)((float)((personal.height) * (uteModuleSprotData.currDayRunStep))*0.00001f * 0.5461055f);
+    }
+    else
+    {
+        distance_Step = (float)((float)((personal.height) * (uteModuleSprotData.currDayWalkStep))*0.00001f * 0.4151582f);
+        distance_Run = (float)((float)((personal.height) * (uteModuleSprotData.currDayRunStep))*0.00001f * 0.5047813f);
+    }
+    distance_Step = ExactDecimalPoint(distance_Step, 2);
+    distance_Run = ExactDecimalPoint(distance_Run, 2);
+    distance = ExactDecimalPoint((distance_Step + distance_Run), 2);
+
+    distance = ExactDecimalPoint(distance, 2);
+    tempDistance = (uint16_t)(distance * 100.f) ; //放大浮点取小数点后两位
+#if UTE_MODULE_SPORT_TODAY_ADD_ALL_SPORT_DATA_SUPPORT
+    uint16_t moreSportDistance = uteModuleSprotData.todaySportWithStepsData.distance;
+    tempDistance = tempDistance + moreSportDistance;
+#endif
+#if APP_MODULE_SPORT_TODAY_ADD_ALL_SPORT_OTHER_DATA_SUPPORT
+    tempDistance += uteModuleSprotData.todaySportOtherData.distance;
+#endif
+    uteModulePlatformGiveMutex(uteModuleSprotMute);
+    if (tempDistance > 9999)
+    {
+        tempDistance = 9999;
+    }
+    return tempDistance;
+}
+/**
+*@brief         获取当天总步数
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+uint32_t uteModuleSportGetCurrDayTotalStepCnt(void)
+{
+    uint32_t totalStep = 0;
+#if UTE_MODULE_SPORT_TODAY_ADD_ALL_SPORT_DATA_SUPPORT
+#if APP_MODULE_SPORT_TODAY_ADD_ALL_SPORT_OTHER_DATA_SUPPORT
+    totalStep = uteModuleSprotData.currDayTotalStep + uteModuleSprotData.todaySportWithStepsData.step + uteModuleSprotData.todaySportOtherData.step;
+#else
+    totalStep = uteModuleSprotData.currDayTotalStep + uteModuleSprotData.todaySportWithStepsData.step;
+#endif
+#else
+    totalStep = uteModuleSprotData.currDayTotalStep;
+#endif
+    return totalStep;
+}
+/**
+*@brief         获取当前小时与计步相关的卡路里
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+uint16_t uteModuleSportGetCurrHourKcalDataWithStep(void)
+{
+    uint16_t kcal = 0;
+    float distance_Step, distance_Run;
+    float kcli_Step, kcli_Run, kcli;
+    ute_personal_info_t personal;
+    uteApplicationCommonGetPersonalInfo(&personal);
+    uteModulePlatformTakeMutex(uteModuleSprotMute);
+    if (personal.isMan)
+    {
+        distance_Step = (float)((float)((personal.height) * (uteModuleSprotData.stepSleepData.current_hour_walk_stepCnt)) * 0.00001f * 0.4102670f);
+        distance_Run = (float)((float)((personal.height) * (uteModuleSprotData.stepSleepData.current_hour_run_stepCnt))*0.00001f * 0.5461055f);
+
+        kcli_Step = (float)(distance_Step * personal.weight / 1000.0f * 0.5907296f);
+        kcli_Run =  (float)(distance_Run*personal.weight / 1000.0f * 0.9288487f);
+    }
+    else
+    {
+        distance_Step = (float)((float)((personal.height) * (uteModuleSprotData.stepSleepData.current_hour_walk_stepCnt)) * 0.00001f * 0.4151582f);
+        distance_Run = (float)((float)((personal.height) * (uteModuleSprotData.stepSleepData.current_hour_run_stepCnt)) * 0.00001f * 0.5047813f);
+
+        kcli_Step = (float)(distance_Step * personal.weight / 1000.0f * 0.7918928f);
+        kcli_Run = (float)(distance_Run * personal.weight / 1000.0f * 1.234930f);
+    }
+    kcli_Step = ExactDecimalPoint(kcli_Step, 1);
+    kcli_Run = ExactDecimalPoint(kcli_Run, 1);
+    kcli = ExactDecimalPoint((kcli_Step + kcli_Run), 2);
+    uteModulePlatformGiveMutex(uteModuleSprotMute);
+    kcal = (uint16_t)(kcli * 1.0f);
+    if (kcal > 9999)
+    {
+        kcal = 9999;
+    }
+    return kcal;
+}
+
+/**
+*@brief         获取当前小时距离
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+uint16_t uteModuleSportGetCurrHourDistanceData(void)
+{
+    uint16_t tempDistance = 0;
+    uint16_t totalDistance = 0;
+
+    totalDistance = uteModuleSportGetCurrDayDistanceDataWithKM();
+    if (totalDistance > uteModuleSprotData.lastHourRecordDistance)
+        tempDistance = totalDistance - uteModuleSprotData.lastHourRecordDistance;
+    return tempDistance;
+}
+
+/**
+*@brief         获取当前小时卡路里
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+uint16_t uteModuleSportGetCurrHourKcalData(void)
+{
+    uint16_t kcal = 0;
+    uint16_t totalkcal = 0;
+
+    totalkcal = uteModuleSportGetCurrDayKcalData();
+    if (totalkcal > uteModuleSprotData.lastHourRecordKcal)
+        kcal = totalkcal - uteModuleSprotData.lastHourRecordKcal;
+    return kcal;
+}
+
+/**
+*@brief         获取当前小时步数
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+uint16_t uteModuleSportGetCurrHourStepData(void)
+{
+    uint16_t step = 0;
+    uint32_t totalStep = 0;
+
+    totalStep = uteModuleSportGetCurrDayTotalStepCnt();
+    if (totalStep > uteModuleSprotData.lastHourRecordStep)
+        step = totalStep - uteModuleSprotData.lastHourRecordStep;
+    return step;
+}
+
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+/**
+*@brief     读取某一天的所有消耗、步数、活动时长
+*@details
+*@param[in] ute_module_systemtime_time_t time, 读取的时间
+*@return
+*@author        wuhuowang
+*@date        2022-11-19
+*/
+void uteModuleSportReadOneDayDataWithTime(ute_module_systemtime_time_t time, uint32_t *step, uint16_t *kcal, uint16_t *exercisetime)
+{
+    uint32_t tmpTotalStep = 0;
+    uint32_t tmpTotalTime = 0;
+    uint16_t tmpTotalKcal = 0;
+    uint8_t i = 0;
+    void *file;
+    uint8_t path[30];
+    uint16_t buffSize = 32 * 24 + 4;
+    uint8_t *readBuff = uteModulePlatformMemoryAlloc(buffSize);
+    memset(&path[0], 0, 30);
+    sprintf((char *)&path[0], "%s/%04d%02d%02d", UTE_MODULE_FILESYSTEM_SPORT_EXERCISE_TIME_DIR, time.year, time.month, time.day);
+    // read
+    if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemReadData(file, &readBuff[0], buffSize);
+        uteModuleFilesystemCloseFile(file);
+        for (i = 0; i < 24; i ++)
+        {
+            tmpTotalTime += (readBuff[4 + i * 32] << 8) | readBuff[4 + i * 32 + 1];
+            tmpTotalTime += (readBuff[4 + i * 32 + 2] << 8) | readBuff[4 + i * 32 + 3];
+            tmpTotalTime += (readBuff[4 + i * 32 + 4] << 8) | readBuff[4 + i * 32 + 5];
+            tmpTotalTime += (readBuff[4 + i * 32 + 12] << 8) | readBuff[4 + i * 32 + 13];
+            tmpTotalTime += (readBuff[4 + i * 32 + 14] << 8) | readBuff[4 + i * 32 + 15];
+            tmpTotalTime += (readBuff[4 + i * 32 + 16] << 8) | readBuff[4 + i * 32 + 17];
+            tmpTotalTime += (readBuff[4 + i * 32 + 18] << 8) | readBuff[4 + i * 32 + 19];
+            tmpTotalTime += (readBuff[4 + i * 32 + 20] << 8) | readBuff[4 + i * 32 + 21];
+            tmpTotalTime += (readBuff[4 + i * 32 + 22] << 8) | readBuff[4 + i * 32 + 23];
+            tmpTotalTime += (readBuff[4 + i * 32 + 24] << 8) | readBuff[4 + i * 32 + 25];
+            tmpTotalTime += (readBuff[4 + i * 32 + 26] << 8) | readBuff[4 + i * 32 + 27];
+            tmpTotalTime += (readBuff[4 + i * 32 + 28] << 8) | readBuff[4 + i * 32 + 29];
+            tmpTotalTime += (readBuff[4 + i * 32 + 30] << 8) | readBuff[4 + i * 32 + 31];
+            tmpTotalKcal += (readBuff[4 + i * 32 + 6] << 8) | readBuff[4 + i * 32 + 7];
+            tmpTotalStep += (readBuff[4 + i * 32 + 10] << 8) | readBuff[4 + i * 32 + 11];
+        }
+    }
+    uteModulePlatformMemoryFree(readBuff);
+    *step = tmpTotalStep;
+    *kcal = tmpTotalKcal;
+    *exercisetime = tmpTotalTime / 60;  //minute
+}
+
+/**
+*@brief     读取一周内每天的总消耗数据、步数、活动时长
+*@details
+*@author        wuhuowang
+*@date        2022-11-19
+*/
+void uteModuleSportReadWeekDayData(void)
+{
+    uint8_t i = 0;
+    ute_module_systemtime_time_t time;
+    ute_module_systemtime_time_t readTime;
+    uint32_t onedayTotalStep = 0;
+    uint16_t onedayTotalTime = 0;
+    uint16_t onedayTotalKcal = 0;
+
+    uteModuleSystemtimeGetTime(&time);
+    memset(&uteModuleSprotData.dailyActivity.weekDayTotalKcal[0], 0, 14);
+    UTE_MODULE_LOG(UTE_LOG_STEP_LVL,"%s,%04d%02d%02d,week=%d",__func__,time.year,time.month,time.day,time.week);
+    for (i = 0; i <= time.week; i ++)
+    {
+        memcpy(&readTime, &time, sizeof(ute_module_systemtime_time_t));
+        uteModuleSystemtimeInputDateIncreaseDecreaseDay(&readTime, i - time.week);
+        UTE_MODULE_LOG(UTE_LOG_STEP_LVL,"%s,readTime,%04d%02d%02d,week=%d",__func__,readTime.year,readTime.month,readTime.day,readTime.week);
+        onedayTotalKcal = 0;
+        onedayTotalTime = 0;
+        onedayTotalStep = 0;
+        uteModuleSportReadOneDayDataWithTime(readTime, &onedayTotalStep, &onedayTotalKcal, &onedayTotalTime);
+        uteModuleSprotData.dailyActivity.weekDayTotalStep[i] = onedayTotalStep;
+        uteModuleSprotData.dailyActivity.weekDayTotalKcal[i] = onedayTotalKcal;
+        uteModuleSprotData.dailyActivity.weekDayTotalExerciseTime[i] = onedayTotalTime;
+        UTE_MODULE_LOG(UTE_LOG_STEP_LVL,"%s,WeekDayData[%d]=%d %d %d",__func__,i,uteModuleSprotData.dailyActivity.weekDayTotalStep[i],uteModuleSprotData.dailyActivity.weekDayTotalKcal[i],uteModuleSprotData.dailyActivity.weekDayTotalExerciseTime[i]);
+    }
+    UTE_MODULE_LOG(UTE_LOG_STEP_LVL,"%s,finish",__func__);
+}
+/**
+*@brief  读取当天每小时的活动时长
+*@details
+*@author   wuhuowang
+*@date     2022-11-18
+*/
+void uteModuleSportGetCurrDayEveryHourExerciseTime(void)
+{
+    uint32_t tmpTotal = 0;
+    uint16_t curHourKcal = 0;
+    ute_module_systemtime_time_t time;
+
+    curHourKcal = uteModuleSportGetCurrHourKcalData();
+    uteModuleSystemtimeGetTime(&time);
+    uteModulePlatformTakeMutex(uteModuleSprotMute);
+    if (time.hour != uteModuleSprotData.lastReadHour)
+    {
+        void *file;
+        uint8_t path[30];
+        uint16_t buffSize = 32 * 24 + 4;
+        uint8_t readBuff[buffSize];
+        //uint8_t *readBuff = uteModulePlatformMemoryAlloc(buffSize);
+        memset(&path[0], 0, 30);
+        memset(&readBuff[0], 0, buffSize);
+        sprintf((char *)&path[0], "%s/%04d%02d%02d", UTE_MODULE_FILESYSTEM_SPORT_EXERCISE_TIME_DIR, time.year, time.month, time.day);
+        // read
+        if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_RDONLY))
+        {
+            uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+            uteModuleFilesystemReadData(file, &readBuff[0], buffSize);
+            uteModuleFilesystemCloseFile(file);
+            memset(uteModuleSprotData.dailyActivity.everyHourAllSportStep, 0x00, 24 * 4);
+            memset(uteModuleSprotData.dailyActivity.everyHourAllSportKcal, 0x00, 24 * 2);
+            memset(&uteModuleSprotData.dailyActivity.everyHourExerciseTime[0], 0, 24);
+            for (uint8_t i = 0; i < 24; i ++)
+            {
+                tmpTotal = 0;
+                if (time.hour == i)
+                {
+                    for (uint8_t j = 0; j < 13; j ++)
+                    {
+                        uteModuleSprotData.dailyActivity.everyHourExerciseTime[i] += (uteModuleSprotData.exerciseTime[j] / 60);
+                    }
+                    uteModuleSprotData.dailyActivity.everyHourAllSportStep[i] = uteModuleSportGetCurrHourStepData();//uteModuleSprotData.stepSleepData.currentHourStepCnt;
+                    uteModuleSprotData.dailyActivity.everyHourAllSportKcal[i] = curHourKcal;
+                    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,i=%d,everyHourExerciseTime[hour]=%d", __func__,time.hour,uteModuleSprotData.dailyActivity.everyHourExerciseTime[i]);
+                    break;
+                }
+                tmpTotal += (readBuff[4 + i * 32] << 8) | readBuff[4 + i * 32 + 1];
+                tmpTotal += (readBuff[4 + i * 32 + 2] << 8) | readBuff[4 + i * 32 + 3];
+                tmpTotal += (readBuff[4 + i * 32 + 4] << 8) | readBuff[4 + i * 32 + 5];
+                tmpTotal += (readBuff[4 + i * 32 + 12] << 8) | readBuff[4 + i * 32 + 13];
+                tmpTotal += (readBuff[4 + i * 32 + 14] << 8) | readBuff[4 + i * 32 + 15];
+                tmpTotal += (readBuff[4 + i * 32 + 16] << 8) | readBuff[4 + i * 32 + 17];
+                tmpTotal += (readBuff[4 + i * 32 + 18] << 8) | readBuff[4 + i * 32 + 19];
+                tmpTotal += (readBuff[4 + i * 32 + 20] << 8) | readBuff[4 + i * 32 + 21];
+                tmpTotal += (readBuff[4 + i * 32 + 22] << 8) | readBuff[4 + i * 32 + 23];
+                tmpTotal += (readBuff[4 + i * 32 + 24] << 8) | readBuff[4 + i * 32 + 25];
+                tmpTotal += (readBuff[4 + i * 32 + 26] << 8) | readBuff[4 + i * 32 + 27];
+                tmpTotal += (readBuff[4 + i * 32 + 28] << 8) | readBuff[4 + i * 32 + 29];
+                tmpTotal += (readBuff[4 + i * 32 + 30] << 8) | readBuff[4 + i * 32 + 31];
+                uteModuleSprotData.dailyActivity.everyHourExerciseTime[i] = tmpTotal / 60;
+                uteModuleSprotData.dailyActivity.everyHourAllSportStep[i] = (readBuff[4 + i * 32 + 10] << 8) | readBuff[4 + i * 32 + 11];
+                uteModuleSprotData.dailyActivity.everyHourAllSportKcal[i] = (readBuff[4 + i * 32 + 6] << 8) | readBuff[4 + i * 32 + 7];
+                UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,i=%d,tmpTotal=%d,everyHourExerciseTime[]=%d", __func__,i,tmpTotal,uteModuleSprotData.dailyActivity.everyHourExerciseTime[i]);
+            }
+        }
+        //uteModulePlatformMemoryFree(readBuff);
+        uteModuleSprotData.lastReadHour = time.hour;
+        //  UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,readTotal=%d,readRun=%d,readWalk=%d", __func__,readTotal,readRun,readWalk);
+    }
+    else
+    {
+        uteModuleSprotData.dailyActivity.everyHourExerciseTime[time.hour] = 0;
+        for (uint8_t j = 0; j < 13; j ++)
+        {
+            uteModuleSprotData.dailyActivity.everyHourExerciseTime[time.hour] += (uteModuleSprotData.exerciseTime[j] / 60);
+        }
+        uteModuleSprotData.dailyActivity.everyHourAllSportStep[time.hour] = uteModuleSportGetCurrHourStepData();//uteModuleSprotData.stepSleepData.currentHourStepCnt;
+        uteModuleSprotData.dailyActivity.everyHourAllSportKcal[time.hour] = curHourKcal;
+    }
+    uteModulePlatformGiveMutex(uteModuleSprotMute);
+    //UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,currentHourStepCnt=%d,current_hour_run_stepCnt=%d,current_hour_walk_stepCnt=%d", __func__,uteModuleSprotData.stepSleepData.currentHourStepCnt,uteModuleSprotData.stepSleepData.current_hour_run_stepCnt,uteModuleSprotData.stepSleepData.current_hour_walk_stepCnt);
+}
+
+/**
+*@brief       获取当天活动时长的总时间
+*@details
+*@author     wuhuowang
+*@date       2022-10-22
+*/
+uint16_t uteModuleSportGetCurrDayExerciseData(void)
+{
+    uint16_t totalTime = 0;
+    uint8_t i = 0;
+
+    uteModuleSportGetCurrDayEveryHourExerciseTime();
+    for (i = 0; i < 24; i ++)
+    {
+        totalTime += uteModuleSprotData.dailyActivity.everyHourExerciseTime[i];
+    }
+    return totalTime * 60;
+}
+
+/**
+*@brief     加载活动时长每个小时的活动时长柱状图数据
+*@details
+*@param[out] uint8_t *everyHourSportTime[24]
+*@return    当天最大活动时长
+*@author      wuhuowang
+*@date       2022-10-22
+*/
+uint8_t uteModuleSportLoadTodayEveryHourExerciseTimeHistoryData(uint8_t *everyHourSportTime)
+{
+    uint8_t maxSportTime = 0;
+    uint8_t sportTime = 0;
+    uint8_t i = 0;
+    ute_module_systemtime_time_t time;
+
+    uteModuleSystemtimeGetTime(&time);
+    uteModuleSportGetCurrDayEveryHourExerciseTime();
+    memset(everyHourSportTime, 0, 24);
+    //for (i = 0; i < 24; i ++)
+    //    uteModuleSprotData.dailyActivity.everyHourExerciseTime[i] = i * 2;
+    for (i = 0; i < 24; i ++)
+    {
+        if(i > time.hour)
+        {
+            break;
+        }
+        if (uteModuleSprotData.dailyActivity.everyHourExerciseTime[i] > sportTime)
+        {
+            sportTime = uteModuleSprotData.dailyActivity.everyHourExerciseTime[i];
+        }
+        if (sportTime > 60)
+        {
+            sportTime = 60;
+        }
+    }
+    if (sportTime % 10)
+    {
+        maxSportTime = (sportTime / 10 + 1) * 10;
+    }
+    else
+    {
+        maxSportTime = sportTime;
+        if (maxSportTime == 0)
+        {
+            maxSportTime = 10;
+        }
+    }
+    for (i = 0; i < 24; i ++)
+    {
+        if (i > time.hour)
+        {
+            break;
+        }
+        sportTime = uteModuleSprotData.dailyActivity.everyHourExerciseTime[i];
+        if(sportTime > 60)
+        {
+            sportTime = 60;
+        }
+        everyHourSportTime[i] = sportTime;
+    }
+    return maxSportTime;
+}
+
+/**
+*@brief     加载今日活动周每天的卡路里柱状图
+*@details
+*@param[out] uint16_t weekDayTotalKcal[7] 每日卡路里
+*@param[out] *totalKcal 周卡路里总数
+*@return  uint32_t  当周最大数据的整1000倍数据，如2300，返回3000，最小返回1000
+*@author      wuhuowang
+*@date       2022-10-22
+*/
+uint32_t uteModuleSportLoadWeekDayKcalHistoryData(uint16_t *weekDayTotalKcal, uint32_t *totalKcal)
+{
+    //kcal graph
+    uint8_t i = 0;
+    uint32_t maxKcal = 0;
+    uint32_t inKcal1000 = 0;
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
+    uteModuleSprotData.dailyActivity.weekDayTotalKcal[time.week] = uteModuleSportGetCurrDayKcalData();
+    memset(weekDayTotalKcal, 0, sizeof(uint16_t) * 7);
+    *totalKcal = 0;
+    //for (i = 0; i < 7; i ++)
+    //    uteModuleSprotData.dailyActivity.weekDayTotalKcal[i] = 1000 * i;
+    for (i = 0; i < 7; i ++)
+    {
+        *totalKcal = *totalKcal + uteModuleSprotData.dailyActivity.weekDayTotalKcal[i];
+        if (uteModuleSprotData.dailyActivity.weekDayTotalKcal[i] > maxKcal)
+        {
+            maxKcal = uteModuleSprotData.dailyActivity.weekDayTotalKcal[i];
+        }
+        if (maxKcal > 99999)
+        {
+            maxKcal = 99999;
+        }
+    }
+    if (maxKcal % 1000)
+    {
+        inKcal1000 = (maxKcal / 1000 + 1) * 1000;
+    }
+    else
+    {
+        inKcal1000 = maxKcal;
+        if (inKcal1000 == 0)
+        {
+            inKcal1000 = 1000;
+        }
+    }
+    if (maxKcal != 0)
+    {
+        for (i = 0; i < 7; i ++)
+        {
+            uint32_t kcal = uteModuleSprotData.dailyActivity.weekDayTotalKcal[i];
+            if (kcal > 99999)
+            {
+                kcal = 99999;
+            }
+            weekDayTotalKcal[i] = kcal;
+        }
+    }
+    return inKcal1000;
+}
+
+/**
+*@brief     加载今日活动周每天的活动时长柱状图
+*@details
+*@param[in] uint16_t weekDayTotalExerciseTime[7] 每天的活动时长
+*@param[out] *totalTime 周活动时长总数
+*@return  uint16_t  当周最大数据的整100倍数据，如230，返回300，最小返回100
+*@author      wuhuowang
+*@date       2022-10-22
+*/
+uint16_t uteModuleSportLoadWeekDayExerciseTimeHistoryData(uint16_t *weekDayTotalExerciseTime, uint16_t *totalTime)
+{
+    //exercise graph
+    uint8_t i = 0;
+    uint16_t maxTime = 0;
+    uint16_t inTime100 = 0;
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
+    uteModuleSprotData.dailyActivity.weekDayTotalExerciseTime[time.week] = uteModuleSportGetCurrDayExerciseData();
+    memset(weekDayTotalExerciseTime, 0, sizeof(uint16_t) * 7);
+    *totalTime = 0;
+    //for (i = 0; i < 7; i ++)
+    //    uteModuleSprotData.dailyActivity.weekDayTotalExerciseTime[i] = 2 * i;
+    for (i = 0; i < 7; i ++)
+    {
+        *totalTime = *totalTime + uteModuleSprotData.dailyActivity.weekDayTotalExerciseTime[i];
+        if (uteModuleSprotData.dailyActivity.weekDayTotalExerciseTime[i] > maxTime)
+        {
+            maxTime = uteModuleSprotData.dailyActivity.weekDayTotalExerciseTime[i];
+        }
+        if (maxTime > 1440)
+        {
+            maxTime = 1440;
+        }
+    }
+    if (maxTime % 100)
+    {
+        inTime100 = (maxTime / 100 + 1) * 100;
+    }
+    else
+    {
+        inTime100 = maxTime;
+        if (inTime100 == 0)
+        {
+            inTime100 = 100;
+        }
+    }
+    if (maxTime != 0)
+    {
+        for (i = 0; i < 7; i ++)
+        {
+            uint16_t exerciseTime = uteModuleSprotData.dailyActivity.weekDayTotalExerciseTime[i];
+            if (exerciseTime > 1440)
+            {
+                exerciseTime = 1440;
+            }
+            weekDayTotalExerciseTime[i] = exerciseTime;
+        }
+    }
+    return inTime100;
+}
+/**
+*@brief        保存当前活动时长数据
+*@details      每天保存一个文件，前面4个byte为年月日，后面每32个byte为一个小时的数据（参考协议的数据格式）
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportSaveExerciseTimeData(void)
+{
+    /*! 没有连接过APP不保存数据*/
+    if (!uteApplicationCommonIsHasConnectOurApp())
+    {
+        return;
+    }
+    uint16_t curHourkcal = 0;
+    uint16_t curHourdis = 0;
+    uint32_t curHourstep = 0;
+    uint16_t buffSize = 32 * 24 + 4;
+    uint8_t *readBuff = uteModulePlatformMemoryAlloc(buffSize);
+    uint8_t path[40];
+    memset(&readBuff[0], 0, buffSize);
+    memset(&path[0], 0, 40);
+    ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
+    sprintf((char *)&path[0], "%04d%02d%02d", time.year, time.month, time.day);
+    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_SPORT_EXERCISE_TIME_DIR, dirInfo, NULL);
+    if ((dirInfo->filesCnt >= UTE_MODULE_SPORT_SAVE_STEP_DATA_MAX_DAYS) && (memcmp(&path[0], &dirInfo->filesName[0][0], 8) != 0))
+    {
+        /*! 删除最旧一天的数据    */
+        memset(&path[0],0,40);
+        sprintf((char *)&path[0],"%s/%s",UTE_MODULE_FILESYSTEM_SPORT_EXERCISE_TIME_DIR, &dirInfo->filesName[0][0]);
+        UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,del file=%s", __func__, &path[0]);
+        uteModuleFilesystemDelFile((char *)&path[0]);
+    }
+    memset(&path[0], 0, 40);
+    sprintf((char *)&path[0], "%s/%04d%02d%02d", UTE_MODULE_FILESYSTEM_SPORT_EXERCISE_TIME_DIR, time.year, time.month, time.day);
+    UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,dirInfo->filesCnt=%d", __func__, dirInfo->filesCnt);
+    UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,save file=%s", __func__, &path[0]);
+    /*! 保存当前数据   */
+    void *file;
+    // read
+    if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemReadData(file, &readBuff[0], buffSize);
+        uteModuleFilesystemCloseFile(file);
+    }
+    else
+    {
+        readBuff[0] = time.year >> 8 & 0xff;
+        readBuff[1] = time.year & 0xff;
+        readBuff[2] = time.month;
+        readBuff[3] = time.day;
+    }
+    if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_WRONLY | FS_O_CREAT))
+    {
+        uint16_t cacheOffset = 0;
+        uint8_t i = 0;
+
+        curHourkcal = uteModuleSportGetCurrHourKcalData();
+        curHourdis = uteModuleSportGetCurrHourDistanceData();
+        curHourstep = uteModuleSportGetCurrHourStepData();
+        for (i = 0; i < 13; i ++)
+        {
+            uteModuleSprotData.exerciseTime[i] = (uteModuleSprotData.exerciseTime[i] / 60) * 60;
+        }
+        cacheOffset = 4 + 32 * time.hour;
+        UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,cacheOffset=%d", __func__, cacheOffset);
+        readBuff[cacheOffset] = (uteModuleSprotData.exerciseTime[0] >> 8) & 0xff;
+        readBuff[cacheOffset + 1] = uteModuleSprotData.exerciseTime[0] & 0xff;
+        readBuff[cacheOffset + 2] = (uteModuleSprotData.exerciseTime[1] >> 8) & 0xff;
+        readBuff[cacheOffset + 3] = uteModuleSprotData.exerciseTime[1] & 0xff;
+        readBuff[cacheOffset + 4] = (uteModuleSprotData.exerciseTime[2] >> 8) & 0xff;
+        readBuff[cacheOffset + 5] = uteModuleSprotData.exerciseTime[2] & 0xff;
+        readBuff[cacheOffset + 6] = (curHourkcal >> 8) & 0xff;//current hour calorie
+        readBuff[cacheOffset + 7] = curHourkcal & 0xff;//current hour calorie
+        readBuff[cacheOffset + 8] = (curHourdis / 100) & 0xff;//current hour distance inter
+        readBuff[cacheOffset + 9] = (curHourdis % 100) & 0xff;//current hour distance decm
+        readBuff[cacheOffset + 10] = (curHourstep >> 8) & 0xff;//current hour step
+        readBuff[cacheOffset + 11] = (curHourstep) & 0xff;//current hour step
+        readBuff[cacheOffset + 12] = (uteModuleSprotData.exerciseTime[3] >> 8) & 0xff;
+        readBuff[cacheOffset + 13] = uteModuleSprotData.exerciseTime[3] & 0xff;
+        readBuff[cacheOffset + 14] = (uteModuleSprotData.exerciseTime[4] >> 8) & 0xff;
+        readBuff[cacheOffset + 15] = uteModuleSprotData.exerciseTime[4] & 0xff;
+        readBuff[cacheOffset + 16] = (uteModuleSprotData.exerciseTime[5] >> 8) & 0xff;
+        readBuff[cacheOffset + 17] = uteModuleSprotData.exerciseTime[5] & 0xff;
+        readBuff[cacheOffset + 18] = (uteModuleSprotData.exerciseTime[6] >> 8) & 0xff;
+        readBuff[cacheOffset + 19] = uteModuleSprotData.exerciseTime[6] & 0xff;
+        readBuff[cacheOffset + 20] = (uteModuleSprotData.exerciseTime[7] >> 8) & 0xff;
+        readBuff[cacheOffset + 21] = uteModuleSprotData.exerciseTime[7] & 0xff;
+        readBuff[cacheOffset + 22] = (uteModuleSprotData.exerciseTime[8] >> 8) & 0xff;
+        readBuff[cacheOffset + 23] = uteModuleSprotData.exerciseTime[8] & 0xff;
+        readBuff[cacheOffset + 24] = (uteModuleSprotData.exerciseTime[9] >> 8) & 0xff;
+        readBuff[cacheOffset + 25] = uteModuleSprotData.exerciseTime[9] & 0xff;
+        readBuff[cacheOffset + 26] = (uteModuleSprotData.exerciseTime[10] >> 8) & 0xff;
+        readBuff[cacheOffset + 27] = uteModuleSprotData.exerciseTime[10] & 0xff;
+        readBuff[cacheOffset + 28] = (uteModuleSprotData.exerciseTime[11] >> 8) & 0xff;
+        readBuff[cacheOffset + 29] = uteModuleSprotData.exerciseTime[11] & 0xff;
+        readBuff[cacheOffset + 30] = (uteModuleSprotData.exerciseTime[12] >> 8) & 0xff;
+        readBuff[cacheOffset + 31] = uteModuleSprotData.exerciseTime[12] & 0xff;
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemWriteData(file, &readBuff[0], buffSize);
+        uteModuleFilesystemCloseFile(file);
+    }
+    uteModulePlatformMemoryFree(readBuff);
+    uteModulePlatformMemoryFree(dirInfo);
+//#if UTE_MODULE_CYWEE_MOTION_SUPPORT
+//    uteModuleCwmSaveStepData();     //保存当天运动数据
+//#endif
+}
+
+/**
+*@brief        恢复当前小时活动时长数据
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportRestoreCurrHourExerciseTimeData(void)
+{
+    uint16_t buffSize = 32 * 24 + 4;
+    uint8_t *readBuffOneDay = uteModulePlatformMemoryAlloc(buffSize);
+    uint8_t path[40];
+    uint8_t i = 0;
+    void *file;
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
+    memset(&path[0], 0, 40);
+    UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,%04d-%02d-%02d,%02d:%02d:%02d", __func__,time.year,time.month,time.day,time.hour,time.min,time.sec);
+    sprintf((char *)&path[0], "%s/%04d%02d%02d", UTE_MODULE_FILESYSTEM_SPORT_EXERCISE_TIME_DIR, time.year, time.month, time.day);
+    memset(&readBuffOneDay[0], 0, buffSize);
+    if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemReadData(file, &readBuffOneDay[0], buffSize);
+        uteModuleFilesystemCloseFile(file);
+    }
+    memset(&uteModuleSprotData.exerciseTime[0], 0, 13 * 2);
+    uteModuleSprotData.exerciseTime[0] = (readBuffOneDay[4 + time.hour * 32] << 8) | readBuffOneDay[4 + time.hour * 32 + 1];
+    uteModuleSprotData.exerciseTime[1] = (readBuffOneDay[4 + time.hour * 32 + 2] << 8) | readBuffOneDay[4 + time.hour * 32 + 3];
+    uteModuleSprotData.exerciseTime[2] = (readBuffOneDay[4 + time.hour * 32 + 4] << 8) | readBuffOneDay[4 + time.hour * 32 + 5];
+    uteModuleSprotData.exerciseTime[3] = (readBuffOneDay[4 + time.hour * 32 + 12] << 8) | readBuffOneDay[4 + time.hour * 32 + 13];
+    uteModuleSprotData.exerciseTime[4] = (readBuffOneDay[4 + time.hour * 32 + 14] << 8) | readBuffOneDay[4 + time.hour * 32 + 15];
+    uteModuleSprotData.exerciseTime[5] = (readBuffOneDay[4 + time.hour * 32 + 16] << 8) | readBuffOneDay[4 + time.hour * 32 + 17];
+    uteModuleSprotData.exerciseTime[6] = (readBuffOneDay[4 + time.hour * 32 + 18] << 8) | readBuffOneDay[4 + time.hour * 32 + 19];
+    uteModuleSprotData.exerciseTime[7] = (readBuffOneDay[4 + time.hour * 32 + 20] << 8) | readBuffOneDay[4 + time.hour * 32 + 21];
+    uteModuleSprotData.exerciseTime[8] = (readBuffOneDay[4 + time.hour * 32 + 22] << 8) | readBuffOneDay[4 + time.hour * 32 + 23];
+    uteModuleSprotData.exerciseTime[9] = (readBuffOneDay[4 + time.hour * 32 + 24] << 8) | readBuffOneDay[4 + time.hour * 32 + 25];
+    uteModuleSprotData.exerciseTime[10] = (readBuffOneDay[4 + time.hour * 32 + 26] << 8) | readBuffOneDay[4 + time.hour * 32 + 27];
+    uteModuleSprotData.exerciseTime[11] = (readBuffOneDay[4 + time.hour * 32 + 28] << 8) | readBuffOneDay[4 + time.hour * 32 + 29];
+    uteModuleSprotData.exerciseTime[12] = (readBuffOneDay[4 + time.hour * 32 + 30] << 8) | readBuffOneDay[4 + time.hour * 32 + 31];
+    uteModuleSprotData.lastHourRecordKcal = 0;
+    uteModuleSprotData.lastHourRecordDistance = 0;
+    uteModuleSprotData.lastHourRecordStep = 0;
+    for (i = 0; i < time.hour; i ++)
+    {
+        uteModuleSprotData.lastHourRecordKcal += ((readBuffOneDay[4 + i * 32 + 6] << 8) | readBuffOneDay[4 + i * 32 + 7]);
+        uteModuleSprotData.lastHourRecordDistance += ((readBuffOneDay[4 + i * 32 + 8] << 8) | readBuffOneDay[4 + i * 32 + 9]);
+        uteModuleSprotData.lastHourRecordStep += ((readBuffOneDay[4 + i * 32 + 10] << 8) | readBuffOneDay[4 + i * 32 + 11]);
+    }
+    uteModulePlatformMemoryFree(readBuffOneDay);
+}
+
+/**
+*@brief         从flash读取当天活动时长信息
+*@details
+*@author       wuhuowang
+*@date       2022-12-19
+*/
+void uteModuleSportReadCurrDayExerciseTimeData(ute_module_systemtime_time_t time)
+{
+    uint32_t tmpTotal = 0;
+    uteModulePlatformTakeMutex(uteModuleSprotMute);
+
+    if (time.hour != uteModuleSprotData.lastReadHour)
+    {
+        void *file;
+        uint8_t path[40];
+        uint16_t buffSize = 32 * 24 + 4;
+        uint8_t *readBuff = uteModulePlatformMemoryAlloc(buffSize);
+        memset(&path[0], 0, 40);
+        sprintf((char *)&path[0],"%s/%04d%02d%02d", UTE_MODULE_FILESYSTEM_SPORT_EXERCISE_TIME_DIR, time.year, time.month, time.day);
+        uteModuleSprotData.lastHourRecordKcal = 0;
+        uteModuleSprotData.lastHourRecordDistance = 0;
+        uteModuleSprotData.lastHourRecordStep = 0;
+        // read
+        if (uteModuleFilesystemOpenFile((char *)(char *)&path[0], &file, FS_O_RDONLY))
+        {
+            uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+            uteModuleFilesystemReadData(file, &readBuff[0], buffSize);
+            uteModuleFilesystemCloseFile(file);
+#if UTE_GUI_SCREEN_ACTIVITY_LIST_SUPPORT
+            memset(&uteModuleSprotData.dailyActivity.everyHourExerciseTime[0], 0, 24);
+#endif
+            for (uint8_t i = 0; i < time.hour; i ++)
+            {
+                tmpTotal = 0;
+                tmpTotal += (readBuff[4 + i * 32] << 8) | readBuff[4 + i * 32 + 1];
+                tmpTotal += (readBuff[4 + i * 32 + 2] << 8) | readBuff[4 + i * 32 + 3];
+                tmpTotal += (readBuff[4 + i * 32 + 4] << 8) | readBuff[4 + i * 32 + 5];
+                tmpTotal += (readBuff[4 + i * 32 + 12] << 8) | readBuff[4 + i * 32 + 13];
+                tmpTotal += (readBuff[4 + i * 32 + 14] << 8) | readBuff[4 + i * 32 + 15];
+                tmpTotal += (readBuff[4 + i * 32 + 16] << 8) | readBuff[4 + i * 32 + 17];
+                tmpTotal += (readBuff[4 + i * 32 + 18] << 8) | readBuff[4 + i * 32 + 19];
+                tmpTotal += (readBuff[4 + i * 32 + 20] << 8) | readBuff[4 + i * 32 + 21];
+                tmpTotal += (readBuff[4 + i * 32 + 22] << 8) | readBuff[4 + i * 32 + 23];
+                tmpTotal += (readBuff[4 + i * 32 + 24] << 8) | readBuff[4 + i * 32 + 25];
+                tmpTotal += (readBuff[4 + i * 32 + 26] << 8) | readBuff[4 + i * 32 + 27];
+                tmpTotal += (readBuff[4 + i * 32 + 28] << 8) | readBuff[4 + i * 32 + 29];
+                tmpTotal += (readBuff[4 + i * 32 + 30] << 8) | readBuff[4 + i * 32 + 31];
+                uteModuleSprotData.lastHourRecordKcal += ((readBuff[4 + i * 32 + 6] << 8) | readBuff[4 + i * 32 + 7]);
+                uteModuleSprotData.lastHourRecordDistance += ((readBuff[4 + i * 32 + 8] << 8) | readBuff[4 + i * 32 + 9]);
+                uteModuleSprotData.lastHourRecordStep += ((readBuff[4 + i * 32 + 10] << 8) | readBuff[4 + i * 32 + 11]);
+#if UTE_GUI_SCREEN_ACTIVITY_LIST_SUPPORT
+                uteModuleSprotData.dailyActivity.everyHourExerciseTime[i] = tmpTotal / 60;
+#endif
+                //if (time.hour == i)
+                //{
+                //    break;
+                //}
+            }
+        }
+        uteModulePlatformMemoryFree(readBuff);
+        uteModuleSprotData.lastReadHour = time.hour;
+    }
+    //UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,currentHourStepCnt=%d,current_hour_run_stepCnt=%d,current_hour_walk_stepCnt=%d", __func__,uteModuleSprotData.stepSleepData.currentHourStepCnt,uteModuleSprotData.stepSleepData.current_hour_run_stepCnt,uteModuleSprotData.stepSleepData.current_hour_walk_stepCnt);
+    uteModulePlatformGiveMutex(uteModuleSprotMute);
+}
+
+/**
+*@brief         从flash删除未来日期活动时长信息
+*@details
+*@author       wuhuowang
+*@date       2022-12-19
+*/
+void uteModuleSportDeleteExerciseTimeDataByDay(ute_module_systemtime_time_t time)
+{
+    /*! 时间往回设置,删除大于新设置日期的数据*/
+    uint32_t newSetDay = 0;
+    uint32_t fileDay = 0;
+    uint8_t path[40];
+    ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
+    UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,before del file", __func__);
+    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_SPORT_EXERCISE_TIME_DIR, dirInfo, NULL);
+    for (int i = (dirInfo->filesCnt - 1); i >= 0; i --)
+    {
+        memset(&path[0], 0, 40);
+        sprintf((char *)&path[0], "%04d%02d%02d", time.year, time.month, time.day);
+        newSetDay = atoi((const char *)&path[0]);
+        fileDay = atoi((const char *)&dirInfo->filesName[i][0]);
+        if (fileDay > newSetDay)
+        {
+            memset(&path[0], 0, 40);
+            sprintf((char *)&path[0], "%s/%s", UTE_MODULE_FILESYSTEM_SPORT_EXERCISE_TIME_DIR, &dirInfo->filesName[i][0]);
+            uteModuleFilesystemDelFile((char *)&path[0]);
+            UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,del file=%s", __func__,&path[0]);
+        }
+        else
+        {
+            break;
+        }
+    }
+    uteModulePlatformMemoryFree(dirInfo);
+}
+
+/**
+*@brief         从flash删除未来小时活动时长信息
+*@details
+*@author       wuhuowang
+*@date       2022-12-19
+*/
+void uteModuleSportDeleteExerciseTimeDataByHour(ute_module_systemtime_time_t time)
+{
+    uint8_t path[40];
+    void *file;
+    uint16_t buffSize = 32 * 24 + 4;
+    uint8_t *readBuffOneDay = uteModulePlatformMemoryAlloc(buffSize);
+    memset(&path[0], 0, 40);
+    sprintf((char *)&path[0], "%s/%04d%02d%02d", UTE_MODULE_FILESYSTEM_SPORT_EXERCISE_TIME_DIR, time.year, time.month, time.day);
+    memset(&readBuffOneDay[0], 0, buffSize);
+    if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_RDONLY | FS_O_WRONLY))
+    {
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemReadData(file, &readBuffOneDay[0], buffSize);
+        /*! 清除当前时间下一个小时之后的数据*/
+        memset(&readBuffOneDay[4 + (time.hour + 1) * 32], 0, buffSize - (4 + (time.hour + 1) * 32));
+        uteModuleFilesystemWriteData(file, &readBuffOneDay[0], buffSize);
+        uteModuleFilesystemCloseFile(file);
+    }
+    //恢复当前小时活动时长数据
+    memset(&uteModuleSprotData.exerciseTime[0], 0, 13 * 2);
+    uteModuleSprotData.exerciseTime[0] = (readBuffOneDay[4 + time.hour * 32] << 8) | readBuffOneDay[4 + time.hour * 32 + 1];
+    uteModuleSprotData.exerciseTime[1] = (readBuffOneDay[4 + time.hour * 32 + 2] << 8) | readBuffOneDay[4 + time.hour * 32 + 3];
+    uteModuleSprotData.exerciseTime[2] = (readBuffOneDay[4 + time.hour * 32 + 4] << 8) | readBuffOneDay[4 + time.hour * 32 + 5];
+    uteModuleSprotData.exerciseTime[3] = (readBuffOneDay[4 + time.hour * 32 + 12] << 8) | readBuffOneDay[4 + time.hour * 32 + 13];
+    uteModuleSprotData.exerciseTime[4] = (readBuffOneDay[4 + time.hour * 32 + 14] << 8) | readBuffOneDay[4 + time.hour * 32 + 15];
+    uteModuleSprotData.exerciseTime[5] = (readBuffOneDay[4 + time.hour * 32 + 16] << 8) | readBuffOneDay[4 + time.hour * 32 + 17];
+    uteModuleSprotData.exerciseTime[6] = (readBuffOneDay[4 + time.hour * 32 + 18] << 8) | readBuffOneDay[4 + time.hour * 32 + 19];
+    uteModuleSprotData.exerciseTime[7] = (readBuffOneDay[4 + time.hour * 32 + 20] << 8) | readBuffOneDay[4 + time.hour * 32 + 21];
+    uteModuleSprotData.exerciseTime[8] = (readBuffOneDay[4 + time.hour * 32 + 22] << 8) | readBuffOneDay[4 + time.hour * 32 + 23];
+    uteModuleSprotData.exerciseTime[9] = (readBuffOneDay[4 + time.hour * 32 + 24] << 8) | readBuffOneDay[4 + time.hour * 32 + 25];
+    uteModuleSprotData.exerciseTime[10] = (readBuffOneDay[4 + time.hour * 32 + 26] << 8) | readBuffOneDay[4 + time.hour * 32 + 27];
+    uteModuleSprotData.exerciseTime[11] = (readBuffOneDay[4 + time.hour * 32 + 28] << 8) | readBuffOneDay[4 + time.hour * 32 + 29];
+    uteModuleSprotData.exerciseTime[12] = (readBuffOneDay[4 + time.hour * 32 + 30] << 8) | readBuffOneDay[4 + time.hour * 32 + 31];
+    uteModulePlatformMemoryFree(readBuffOneDay);
+}
+
+/**
+*@brief        开始发送活动时长数据
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportSendExerciseTimeHistoryData(void)
+{
+    ute_application_sync_data_param_t *sendParam;
+    uteApplicationCommonGetSyncDataParam(&sendParam);
+    uint8_t path[40];
+    uint8_t response[40];
+    uint8_t sendSize = 0;
+    uint8_t i = 0;
+    response[0] = CMD_GET_EXERCISE_DATA;
+    response[1] = 0xFB;
+    uint8_t *dataBuff = (uint8_t *)uteModulePlatformMemoryAlloc(sendParam->dataBuffSize);
+    memset(&dataBuff[0], 0, sendParam->dataBuffSize);
+    memset(&path[0], 0, 40);
+    if (sendParam->dirInfo.filesCnt > 0)
+    {
+    SEND_NEXT_DATA:
+        sendSize = 39;
+        bool isHasData = false;
+        void *file;
+        sprintf((char *)&path[0],"%s/%s", UTE_MODULE_FILESYSTEM_SPORT_EXERCISE_TIME_DIR, &sendParam->dirInfo.filesName[sendParam->currSendFileIndex][0]);
+        UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,read file=%s", __func__,&path[0]);
+        UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,currSendFileIndex=%d,currSendHourIndex=%d %d", __func__,sendParam->currSendFileIndex,sendParam->currSendHourIndex,sendParam->dataBuffSize);
+        if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_RDONLY))
+        {
+            uteModuleFilesystemReadData(file, &dataBuff[0], sendParam->dataBuffSize);
+            uteModuleFilesystemCloseFile(file);
+        }
+        uint8_t invalidHour = 0;
+        for (i = sendParam->currSendHourIndex; i < 24; i ++)
+        {
+            if ((memcmp(&dataBuff[4 + 32 * i],"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00", 32) == 0)
+                || (memcmp(&dataBuff[4 + 32 * i],"\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff", 32) == 0))
+            {
+                invalidHour ++;
+            }
+            else
+            {
+                memcpy(&response[2], &dataBuff[0], 4);//year month day
+                response[6] = i;
+                memcpy(&response[7], &dataBuff[4 + 32 * i], 32);
+                invalidHour ++;
+                isHasData = true;
+                break;
+            }
+        }
+        UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,invalidHour=%d", __func__,invalidHour);
+        sendParam->currSendHourIndex += invalidHour;
+        if (sendParam->currSendHourIndex >= 24)
+        {
+            sendParam->currSendFileIndex ++;
+            if (sendParam->currSendFileIndex < sendParam->dirInfo.filesCnt)
+            {
+                sendParam->currSendHourIndex = 0;
+            }
+            else
+            {
+                sendParam->currSendHourIndex = 24;
+            }
+        }
+        if ((!isHasData) && (sendParam->currSendFileIndex < sendParam->dirInfo.filesCnt))
+        {
+            goto SEND_NEXT_DATA;
+        }
+    }
+    else
+    {
+        sendParam->currSendHourIndex = 24;
+    }
+    UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,currSendFileIndex=%d,currSendHourIndex=%d,dirInfo.filesCnt=%d", __func__,sendParam->currSendFileIndex,sendParam->currSendHourIndex,sendParam->dirInfo.filesCnt);
+    if ((sendParam->currSendFileIndex == sendParam->dirInfo.filesCnt)
+        && (sendParam->currSendHourIndex == 24))
+    {
+        sendSize = 3;
+        response[1] = 0xfd;
+        response[2] = sendParam->crc;
+        uteApplicationCommonSyncDataTimerStop();
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+        ute_module_systemtime_time_t time;
+        uteModuleSystemtimeGetTime(&time);
+        ute_module_systemtime_measure_time_t setTime;
+        memset(&setTime,0,sizeof(ute_module_systemtime_measure_time_t));
+        setTime.year = time.year;
+        setTime.month = time.month;
+        setTime.day = time.day;
+        setTime.hour = time.hour;
+        setTime.min = time.min;
+        setTime.sec = time.sec;
+        uteModuleSportSetExerciseTimeSyncTime(setTime);
+        UTE_MODULE_LOG(1, "%s,syncSime=%d/%d/%d %d:%d:%d", __func__, setTime.year, setTime.month,setTime.day,setTime.hour,setTime.min,setTime.sec);
+#endif
+    }
+    if (sendSize == 39)
+    {
+        uteModuleCrc8Bit(&sendParam->crc, &response[2], 37);
+    }
+    uteModuleProfileBle50SendToPhone(&response[0], sendSize);
+    uteModulePlatformMemoryFree(dataBuff);
+}
+
+/**
+*@brief        准备开始发送活动时长数据
+*@details
+*@param[in]  需要同步的数据时间戳
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportStartSendExerciseTimeHistoryData(ute_module_systemtime_time_t time)
+{
+    uteModuleSportSaveExerciseTimeData();
+    ute_application_sync_data_param_t *param;
+    uteApplicationCommonGetSyncDataParam(&param);
+    param->crc = 0;
+    param->time = time;
+    if (param->time.year == 0)
+    {
+        param->isAllData = true;
+    }
+    param->currSendFileIndex = 0;
+    param->currSendHourIndex = 0;
+    param->dataBuffSize = 32 * 24 + 4;
+    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_SPORT_EXERCISE_TIME_DIR, &param->dirInfo, NULL);
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+    int diffday = 0;
+    ute_module_systemtime_time_t curryTime;
+    uteModuleSystemtimeGetTime(&curryTime);
+    if(uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.year == 0)
+    {
+        diffday = 0;
+    }
+    else
+    {
+        diffday = uteModuleSystemtimeGetDiffDay(uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.year,uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.month,uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.day,curryTime.year,curryTime.month,curryTime.day);
+    }
+    if((diffday >= 0)&&(diffday <= UTE_MODULE_SPORT_SAVE_STEP_DATA_MAX_DAYS))
+    {
+        if((param->dirInfo.filesCnt - diffday) > 0)
+        {
+            param->currSendFileIndex = param->dirInfo.filesCnt - diffday - 1;
+        }
+    }
+#endif
+    uteApplicationCommonRegisterSyncDataTimerFunction(uteModuleSportSendExerciseTimeHistoryData);
+    uteApplicationCommonSyncDataTimerStart();
+    UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,", __func__);
+}
+/**
+*@brief         根据运动类型确认活动时长的判断依据以及活动时长类型
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+uint8_t uteModuleSportGetCurrSportDataExerciseType(void)
+{
+    uint8_t retType = 0;
+    uint8_t sportType = 0;
+
+    sportType = uteModuleSportMoreSportGetType();
+    if (sportType == SPORT_TYPE_RUNNING     //户外跑步、跑步机、室内跑步
+        || sportType == SPORT_TYPE_TREADMILL
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+        //|| sportType == SPORT_TYPE_INDOOR_RUN
+        || sportType == SPORT_TYPE_MARATHON
+#endif
+       )
+    {
+        retType = 0x01;//以步数为计算依据
+    }
+    else if (sportType == SPORT_TYPE_RIDE_BIKE
+             || sportType == SPORT_TYPE_SPINNING) //户外骑行、室内骑行、小轮车、山地自行车
+    {
+        retType = 0x02;//以最大心率的60%为依据
+    }
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+    else if (sportType == SPORT_TYPE_OUTDOOR_WALK
+             || sportType == SPORT_TYPE_INDOOR_WALK)  //户外健走
+    {
+        retType = 0x03;//以步数为计算依据
+    }
+#endif
+    else if (sportType == SPORT_TYPE_SWIMMING)  //泳池游泳、公开水域游泳
+    {
+        retType = 0x04;//以最大心率的60%为依据
+    }
+    else if (sportType == SPORT_TYPE_CLIMBING
+             || sportType == SPORT_TYPE_WALKING
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+             || sportType == SPORT_TYPE_TRAIL_RUNNING
+             || sportType == SPORT_TYPE_ROCK_CLIMBING
+             || sportType == SPORT_TYPE_SKATEBOARDING
+             || sportType == SPORT_TYPE_ROLLER_SKATING
+             || sportType == SPORT_TYPE_PARKOUR
+#endif
+            ) //户外运动：户外徒步、户外滑冰、登山、攀岩、越野、滑板、轮滑、沙滩车、滑翔伞、跑酷
+    {
+        retType = 0x05;//以最大心率的60%为依据
+    }
+    else if (sportType == SPORT_TYPE_JUMP_ROPE
+             || sportType == SPORT_TYPE_SIT_UP
+             || sportType == SPORT_TYPE_FREE_TRAINING
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+             || sportType == SPORT_TYPE_ELLIPTICAL_TRAINER
+             || sportType == SPORT_TYPE_ROWING_MACHING
+             || sportType == SPORT_TYPE_CROSS_FIT
+             || sportType == SPORT_TYPE_WAIST_TRAINING
+             || sportType == SPORT_TYPE_STAIRS
+             || sportType == SPORT_TYPE_STRENGTH_TRAINING
+             || sportType == SPORT_TYPE_FITNESS_GAMING
+             || sportType == SPORT_TYPE_AEROBICS
+             || sportType == SPORT_TYPE_STEP_TRAINING
+             || sportType == SPORT_TYPE_FLEXIBILITY
+             || sportType == SPORT_TYPE_FUNCTIONAL_TRAINING
+             || sportType == SPORT_TYPE_PHYSICAL_TRAINING
+             || sportType == SPORT_TYPE_CORE_TRAINING
+             || sportType == SPORT_TYPE_MIXED_CARDIO
+#endif
+            ) //健身运动
+    {
+        /*划船机-L、爬楼梯、室内健身、踏步机、椭圆机、爬楼机、
+        自由训练、核心训练、混合有氧、力量训练、拉伸、自由体操、
+        柔韧训练、踏步训练、 体操、高强度间歇训练、交叉训练CrossFit、
+        体能训练、哑铃训练、杠铃训练、举重、硬拉、波比跳、仰卧起坐、
+        跳绳、功能性训练、上肢训练、下肢训练、腰腹训练、背部训练 */
+        retType = 0x06;//以最大心率的60%为依据
+    }
+    else if (sportType == SPORT_TYPE_BADMINTON
+             || sportType == SPORT_TYPE_TABLE_TENNIS
+             || sportType == SPORT_TYPE_TENNIS
+             || sportType == SPORT_TYPE_BASKETBALL
+             || sportType == SPORT_TYPE_BASEBALL
+             || sportType == SPORT_TYPE_VOLLEYBALL
+             || sportType == SPORT_TYPE_CRICKET
+             || sportType == SPORT_TYPE_RUGBY
+             || sportType == SPORT_TYPE_HOCKEY
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+             || sportType == SPORT_TYPE_SHUTTLECOCK
+             || sportType == SPORT_TYPE_AUSTRALIAN_FOOTBALL
+             || sportType == SPORT_TYPE_HANDBALL
+             || sportType == SPORT_TYPE_BOWLING
+             || sportType == SPORT_TYPE_RACQUETBALL
+             || sportType == SPORT_TYPE_AMERICAN_FOOTBALL
+             || sportType == SPORT_TYPE_RUGGER
+             || sportType == SPORT_TYPE_PICKLEBALL
+             || sportType == SPORT_TYPE_LACROSSE
+#endif
+            )   //球类运动
+    {
+        retType = 0x07;//以最大心率的60%为依据
+    }
+    else if (sportType == SPORT_TYPE_YOGA
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+             || sportType == SPORT_TYPE_PILATES
+#endif
+            )   //瑜伽运动：瑜伽、普拉提
+    {
+        retType = 0x08;//以最大心率的60%为依据
+    }
+    else if (sportType == SPORT_TYPE_BOATING
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+             || sportType == SPORT_TYPE_DIVING
+             || sportType == SPORT_TYPE_SURFING
+             || sportType == SPORT_TYPE_SNORKELING
+#endif
+            )//水上运动
+    {
+        retType = 0x09;//以最大心率的60%为依据
+    }
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+    else if (sportType == SPORT_TYPE_SKIING
+             || sportType == SPORT_TYPE_ICE_HOCKEY
+             || sportType == SPORT_TYPE_SNOWBOARDING
+             || sportType == SPORT_TYPE_DOWNHILL_SKIING
+             || sportType == SPORT_TYPE_SNOW_SPORTS
+             || sportType == SPORT_TYPE_SKATING
+            )//冰雪运动
+    {
+        retType = 0x0A;//以最大心率的60%为依据
+    }
+    else if (sportType == SPORT_TYPE_ARCHERY
+             || sportType == SPORT_TYPE_PLAY
+             || sportType == SPORT_TYPE_HULA_HOOP
+             || sportType == SPORT_TYPE_DARTS
+             || sportType == SPORT_TYPE_FISHING
+             || sportType == SPORT_TYPE_DISC_SPORTS
+             || sportType == SPORT_TYPE_HUNTING)//休闲运动：剑术、射箭、飞镖、拔河、呼啦圈、放风筝、钓鱼、飞盘、打猎、卡巴迪
+    {
+        retType = 0x0B;//以最大心率的60%为依据
+    }
+#endif
+    else
+    {
+        retType = 0x0C;//以最大心率的60%为依据
+    }
+    return retType;
+}
+
+/**
+*@brief     日常每秒处理
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportDailyExerciseEverySecond(ute_module_systemtime_time_t *time)
+{
+    if (uteModuleSprotData.moreSportData.status == ALL_SPORT_STATUS_CLOSE)
+    {
+        //uteModuleSportGetCurrDayStepCnt(&uteModuleSprotData.lastMinuteStepCnt, NULL, NULL);
+        if (time->sec == 59)
+        {
+            if (uteModuleSprotData.currDayTotalStep > uteModuleSprotData.lastMinuteStepCnt)
+            {
+                if (uteModuleSprotData.currDayTotalStep - uteModuleSprotData.lastMinuteStepCnt > 100)
+                {
+                    uteModuleSprotData.exerciseTime[0] += 60;//以秒为单位保存
+                }
+            }
+            UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s, %d %d %d", __func__, uteModuleSprotData.lastMinuteStepCnt, uteModuleSprotData.currDayTotalStep, uteModuleSprotData.todaySportWithStepsData.step);
+            uteModuleSprotData.lastMinuteStepCnt = uteModuleSprotData.currDayTotalStep;
+        }
+    }
+}
+
+/**
+*@brief     多运动每秒处理活动时长
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportMoreSportsExerciseDataHandler(void)
+{
+    uint16_t tempStep = 0;
+
+    if (uteModuleSprotData.moreSportData.status != ALL_SPORT_STATUS_PAUSE)
+    {
+        if (uteModuleSprotData.moreSportData.totalSportTime % 60 == 0 && uteModuleSprotData.moreSportData.totalSportTime > 0)
+        {
+            if (uteModuleSprotData.moreSportData.saveData.sportStep > uteModuleSprotData.lastMinuteSportStepCnt)
+            {
+                tempStep = uteModuleSprotData.moreSportData.saveData.sportStep - uteModuleSprotData.lastMinuteSportStepCnt;
+                if (tempStep > 100
+                    && (uteModuleSprotData.exerciseType == 0x01 || uteModuleSprotData.exerciseType == 0x03))
+                {
+                    uteModuleSprotData.exerciseTime[uteModuleSprotData.exerciseType] += 60;//以秒为单位保存
+                }
+            }
+            uteModuleSprotData.lastMinuteSportStepCnt = uteModuleSprotData.moreSportData.saveData.sportStep;
+        }
+    }
+}
+#endif
 
 #if UTE_MODULE_WATCH_ROTATE_SUPPORT
 /**         获取旋转正在测试中
@@ -6761,3 +9996,807 @@ ute_module_more_sports_data_t uteModuleSportGetMoreData(void)
 {
     return uteModuleSprotData.moreSportData;
 }
+
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+const double R_OF_EARTH = 63710000.0;//地球半径6371KM
+
+double ToRadians(double angle)
+{
+    return angle * 3.141593 / 180;
+}
+
+uint32_t EarthDistance(double lat1,double lon1,double lat2,double lon2)
+{
+    float temp = 0.0;
+    double distance = 0.0;
+
+    if ((ToRadians(lon2) - ToRadians(lon1)) < 0.000001)
+        temp = (ToRadians(lon2) - ToRadians(lon1)) * -1;
+    else
+        temp = (ToRadians(lon2)-ToRadians(lon1));
+
+    distance = R_OF_EARTH * acos(sin(ToRadians(lat1)) *\
+                                 sin(ToRadians(lat2)) + cos(ToRadians(lat1)) *\
+                                 cos(ToRadians(lat2)) * cos(temp));
+
+    return (uint32_t)(distance);
+}
+/**
+*@brief     根据经纬度计算距离
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+uint32_t uteModuleSportCalcDistanceFromGPSInfo(uint32_t preLatitude, uint32_t preLongitude, uint32_t newLatitude, uint32_t newLongitude)
+{
+    double latitude0 = 0.0;
+    double latitude1 = 0.0;
+    double longitude0 = 0.0;
+    double longitude1 = 0.0;
+    uint32_t tempValue = 0;
+    uint32_t distanceResult = 0;
+
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "GPS 0, %x %x %x %x", preLatitude, preLongitude, newLatitude, newLongitude);
+    if (preLatitude & 0x80000000)
+    {
+        tempValue = ~(preLatitude - 1);
+        latitude0 = (double)(tempValue / 1000000.0);
+    }
+    else
+    {
+        latitude0 = (double)(preLatitude / 1000000.0);
+        //UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "GPS 1, %d", (uint32_t)latitude0);
+    }
+    if (preLongitude & 0x80000000)
+    {
+        tempValue = ~(preLongitude - 1);
+        //UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "GPS, %x", tempValue);
+        longitude0 = (double)(tempValue / 1000000.0);
+    }
+    else
+    {
+        longitude0 = (double)(preLongitude / 1000000.0);
+        //UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s, %d", __func__, longitude0);
+    }
+    if (newLatitude & 0x80000000)
+    {
+        tempValue = ~(newLatitude - 1);
+        latitude1 = (double)(tempValue / 1000000.0);
+    }
+    else
+    {
+        latitude1 = (double)(newLatitude / 1000000.0);
+    }
+    if (newLongitude & 0x80000000)
+    {
+        tempValue = ~(newLongitude - 1);
+        //UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "GPS 2, %x", tempValue);
+        longitude1 = (double)(tempValue / 1000000.0);
+    }
+    else
+    {
+        longitude1 = (double)(newLongitude / 1000000.0);
+    }
+    distanceResult = EarthDistance(latitude0, longitude0, latitude1, longitude1);
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "GPS 3, %x %x %x %x %d", (uint32_t)(latitude0 * 1000000), (uint32_t)(longitude0 * 1000000), (uint32_t)(latitude1 * 1000000), (uint32_t)(longitude1 * 1000000), distanceResult);
+    return distanceResult;
+}
+/**
+*@brief     发送运动状态给app
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportSendMoreSportsGetGPSStatus(uint8_t type)
+{
+    uint8_t resp[4];
+
+    memset(resp, 0, sizeof(resp));
+    resp[0] = CMD_SPORT_MODE_AND_SPORT_HEART_RATE;
+    resp[1] = 0x01;//GPS信息头
+    if (type == 0x01)
+    {
+        resp[2] = 0xAA;//请求APP去获取GPS信息
+        resp[3] = 0x03;//获取到GPS信息后每隔n秒下发一个经纬度数据
+        uteModuleProfileBleSendToPhone(&resp[0], 4);
+    }
+    else
+    {
+        resp[2] = 0x55;//不需要获取GPS信息
+        uteModuleProfileBleSendToPhone(&resp[0], 3);
+    }
+}
+/**
+*@brief     运动状态发生改变时主动发送运动状态给app
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportSendMoreSportsStatusToAPPWhenChange(uint8_t status)
+{
+    uint8_t resp[4];
+
+    if (uteModuleSprotData.moreSportData.isAppStart != true)
+    {
+        memset(resp, 0, sizeof(resp));
+        resp[0] = CMD_SPORT_MODE_AND_SPORT_HEART_RATE;
+        resp[1] = 0x04;//主动上报状态
+        resp[2] = uteModuleSprotData.moreSportData.saveData.sportsType;//运动类型
+        resp[3] = status;//0x00表示结束运动，0x11表示开始运动，0x22表示暂停运动，0x33表示继续运动
+        uteModuleProfileBleSendToPhone(&resp[0], 4);
+    }
+}
+
+/**
+*@brief     多运动GPS消息处理
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportGPSMsgHandler(uint32_t param)
+{
+    UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s, %d", __func__, param);
+    switch (param)
+    {
+        case 0x00:
+            if (uteModuleSportGetGPSStatus() != GPS_LACATION_ING)
+                uteModuleSportSetGPSStatus(GPS_LACATION_FAIL);//定位失败
+            break;
+
+        case 0x01:
+            if (uteModuleSportGetGPSStatus() == GPS_LACATION_ING)
+            {
+                uteModuleSportGPSDataInit();
+                uteModuleSportSetGPSStatus(GPS_LACATION_OK);//定位成功
+                uteModuleHeartStartSingleTesting(TYPE_HEART);
+                uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
+            }
+            break;
+
+        case 0x02:
+            //下发经纬度、速度、距离
+            uteModuleSprotData.gpsData.gpsInvalidCnt = 0;
+            //if (uteModuleSportGetGPSStatus() != GPS_LACATION_OK)
+            //    uteModuleSportSetGPSStatus(GPS_LACATION_OK);
+            break;
+
+        /*case 0x03:
+            //下发距离、速度
+            uteModuleSprotData.gpsData.gpsInvalidCnt = 0;
+            if (uteModuleSportGetGPSStatus() != GPS_LACATION_OK)
+                uteModuleSportSetGPSStatus(GPS_LACATION_OK);
+            break;*/
+
+        default:
+            break;
+    }
+}
+/**
+*@brief     多运动处理GPS数据
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportMoreSportsGPSDataHandler(uint8_t type, uint16_t speed, uint32_t value0, uint32_t value1, uint32_t value2, uint32_t value3)
+{
+    if ((uteModuleSprotData.moreSportData.status == ALL_SPORT_STATUS_OPEN) &&
+        (uteModuleSprotData.moreSportData.countZeroIndex == -1))
+    {
+        if (type == 0)
+        {
+            //处理经纬度和速度
+            if ((uteModuleSprotData.gpsData.latitudeSport == 0 && uteModuleSprotData.gpsData.longitudeSport == 0) || uteModuleSportGetGPSStatus() == GPS_LACATION_DISCONNECT)
+            {
+                //first time to get GPS info, no need calc distance
+                uteModuleSprotData.gpsData.gpsUsesecond = 0;
+            }
+            else
+            {
+                //calc distance
+                uint32_t gpsDistance = 0;
+                gpsDistance = uteModuleSportCalcDistanceFromGPSInfo(uteModuleSprotData.gpsData.latitudeSport, uteModuleSprotData.gpsData.longitudeSport, value0, value1);
+                uteModuleSprotData.gpsData.gpsTotalDistance += gpsDistance;
+                if (uteModuleSprotData.gpsData.gpsUsesecond >= APP_SPORT_SAVE_DATA_INTERVAL)
+                {
+                    uteModuleSportCalcRealTimeInfoBaseOnGPS(uteModuleSprotData.gpsData.gpsUsesecond);
+                    uteModuleSprotData.gpsData.gpsUsesecond = 0;
+                }
+                //uteModuleSprotData.gpsData.gpsTotalDistance += uteModuleSprotData.gpsData.gpsIncreaseDistance;
+            }
+            uteModuleSprotData.gpsData.latitudeSport = value0;
+            uteModuleSprotData.gpsData.longitudeSport = value1;
+            uteModuleSprotData.gpsData.gpsSpeed = speed;
+            if (uteModuleSportGetGPSStatus() != GPS_LACATION_OK)
+                uteModuleSportSetGPSStatus(GPS_LACATION_OK);
+        }
+        //else
+        //{
+        //    //处理距离和速度
+        //    uteModuleSprotData.gpsData.gpsSpeed = speed;
+        //}
+    }
+}
+
+/**
+*@brief     GPS每秒处理
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportGPSDataEverySecond(void)
+{
+    if (uteModuleSprotData.moreSportData.status != ALL_SPORT_STATUS_PAUSE)
+    {
+        if (uteModuleSportGetGPSStatus() == GPS_LACATION_OK)
+        {
+            uteModuleSprotData.gpsData.gpsUsesecond ++;
+            if (uteModuleSprotData.gpsData.gpsInvalidCnt < 0xFF)
+                uteModuleSprotData.gpsData.gpsInvalidCnt ++;
+            if (uteModuleSprotData.gpsData.gpsInvalidCnt >= 120) //todo超过120秒认为收不到定位
+            {
+                uteModuleSportSetGPSStatus(GPS_LACATION_DISCONNECT);
+                uteModuleSprotData.gpsData.gpsSpeed = 0;
+                //uteModuleSprotData.gpsData.latitudeSport = 0;
+                //uteModuleSprotData.gpsData.longitudeSport = 0;
+                uteModuleSprotData.moreSportsCalc.lastsportDistanceInteger = (uint8_t)(mUTESportDatas.sportDistance);
+                uteModuleSprotData.moreSportsCalc.lastsportDistanceDecimals = (uint8_t)((mUTESportDatas.sportDistance - (float)uteModuleSprotData.moreSportsCalc.lastsportDistanceInteger) * 100);
+            }
+        }
+    }
+}
+/**
+*@brief         根据运动类型判断是否需要APP下发GPS
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+uint8_t uteModuleSportGetAPPSendGPSType(void)
+{
+    uint8_t retType = 0;
+    uint8_t sportType = 0;
+
+    sportType = uteModuleSportMoreSportGetType();
+    if (sportType == SPORT_TYPE_RUNNING
+        || sportType == SPORT_TYPE_WALKING
+        || sportType == SPORT_TYPE_CLIMBING
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+        || sportType == SPORT_TYPE_OUTDOOR_WALK
+        || sportType == SPORT_TYPE_TRAIL_RUNNING
+        || sportType == SPORT_TYPE_MARATHON
+#endif
+       )
+    {
+        retType = 0x01;//可以不需要GPS
+    }
+    else if (sportType == SPORT_TYPE_RIDE_BIKE
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+             || sportType == SPORT_TYPE_ROLLER_SKATING
+             || sportType == SPORT_TYPE_SKATEBOARDING
+             || sportType == SPORT_TYPE_HUNTING
+             || sportType == SPORT_TYPE_SKATING
+#endif
+            )
+    {
+        retType = 0x02;//必须有GPS才能打开
+    }
+    else
+    {
+        retType = 0x00;//不需要GPS就能打开
+    }
+    return retType;
+}
+/**
+*@brief         获取GPS状态
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+GPS_STATUS_T uteModuleSportGetGPSStatus(void)
+{
+    return uteModuleSprotData.gpsData.gpsStatus;
+}
+/**
+*@brief         设置GPS状态
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportSetGPSStatus(GPS_STATUS_T status)
+{
+    uteModuleSprotData.gpsData.gpsStatus = status;
+}
+/**
+*@brief         初始化GPS数据
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleSportGPSDataInit(void)
+{
+    memset(&uteModuleSprotData.gpsData, 0, sizeof(ute_module_sports_gps_data_t));
+}
+#endif
+
+/**
+*@brief     判断运动量是否过少
+*@details
+*@return  为运动量过少类型
+*@author       wuhuowang
+*@date       2022-12-09
+*/
+uint8_t uteModuleSportMoreSportsIsLessDataType(void)
+{
+    uint8_t retVaule = 0;
+    uint32_t tempDistance = 0;
+    float distance = 0;
+    uint8_t sportType = 0;
+
+    uteModulePlatformTakeMutex(uteModuleSprotMute);
+    sportType = uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType());
+    if (sportType)
+    {
+        distance = (float)(uteModuleSprotData.moreSportData.saveData.sportDistanceInteger + (float)(uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals * 0.01));
+        distance = distance * 1000.0f; //放大1000倍,m
+        tempDistance = (uint32_t)distance;
+        // 1 距离等于零
+        if (tempDistance == 0)
+        {
+            retVaule = 0x02;  // distance too short 不需要保存数据
+        }
+        // 2 距离小于100m
+        if ((tempDistance != 0) && (tempDistance < 100))
+        {
+            retVaule =  0x02;  // distance too short 不需要保存数据
+        }
+    }
+    else
+    {
+        if (uteModuleSprotData.moreSportData.totalSportTime < UTE_MODULE_SPORT_MORE_SPORT_MIN_SAVE_TIME)
+        {
+            retVaule = 0x01;// time too short, no need save any data
+        }
+    }
+    uteModulePlatformGiveMutex(uteModuleSprotMute);
+
+    return retVaule;
+}
+
+/**
+*@brief     设置空间不足类型
+*@details
+*@return
+*@author       wuhuowang
+*@date       2022-12-09
+*/
+void uteModuleSportSetMemoryFullType(MEMORY_FULL_TYPE_T type)
+{
+    uteModuleSprotData.memoryFullType = type;
+}
+/**
+*@brief     获取设置空间不足类型
+*@details
+*@return  设置空间不足类型
+*@author       wuhuowang
+*@date       2022-12-09
+*/
+MEMORY_FULL_TYPE_T uteModuleSportGetMemoryFullType(void)
+{
+    return uteModuleSprotData.memoryFullType;
+}
+
+/**
+*@brief     开始运动时计算存储空间
+*@details
+*@return
+*@author       wuhuowang
+*@date       2022-12-09
+*/
+void uteModuleSportMoreSportsCalcSpaceSize(void)
+{
+    uint16_t recordCnt = 0;
+
+    ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
+    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_SPORT_MORE_SPORTS_DIR, dirInfo, NULL);
+
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s, filesCnt=%d totalSize = %d", __func__, dirInfo->filesCnt, dirInfo->totalSize);
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+    if (uteModuleSprotData.moreSportsSyncTime.year == 0)
+    {
+        recordCnt = dirInfo->filesCnt;
+    }
+    else
+    {
+        uint64_t lastSyncTime, fileTime;
+        uint8_t i = 0;
+        uint8_t lastSyncTimeBuff[15];
+        memset(lastSyncTimeBuff, 0, 15);
+        sprintf((char *)&lastSyncTimeBuff[0], "%04d%02d%02d%02d%02d", uteModuleSprotData.moreSportsSyncTime.year, uteModuleSprotData.moreSportsSyncTime.month,\
+                uteModuleSprotData.moreSportsSyncTime.day, uteModuleSprotData.moreSportsSyncTime.hour, uteModuleSprotData.moreSportsSyncTime.min);
+        UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,%s", __func__, lastSyncTimeBuff);
+        lastSyncTime = atoll((const char *)&lastSyncTimeBuff[0]);
+        for (i = 0; i < dirInfo->filesCnt; i ++)
+        {
+            fileTime = atoll((const char *)&dirInfo->filesName[i][0]);
+            UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,fileTime=%lld,lastSyncTimeBuff=%lld", __func__, fileTime, lastSyncTime);
+            if (fileTime >= lastSyncTime)
+            {
+                recordCnt ++;
+            }
+        }
+    }
+#endif
+    if (/*dirInfo->filesCnt*/recordCnt >= UTE_MODULE_SPORT_MORE_SPORTS_DATA_MAX_CNT)
+    {
+        uteModuleSportSetMemoryFullType(FULL_TYPE_MAX_NUM);
+    }
+    else if (dirInfo->totalSize >= 198 * 1024)//todo
+    {
+        uteModuleSportSetMemoryFullType(FULL_TYPE_NOT_ENOUGH);
+    }
+    else
+    {
+        uteModuleSportSetMemoryFullType(FULL_TYPE_IDLE);
+    }
+    uteModuleSprotData.leftSpaceSize = 200 * 1024 - dirInfo->totalSize;
+    uteModulePlatformMemoryFree(dirInfo);
+}
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+/**
+*@brief     读取步数同步时间
+*@details
+*@author        dengli.lu
+*@date        2023-03-15
+*/
+void uteModuleSportReadStepSyncTimeInfo(void)
+{
+    /*! 读取数据*/
+    void *file;
+    uint8_t readbuff[7];
+    memset(&readbuff[0],0,sizeof(readbuff));
+    if(uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_SPORT_STEP_SYNC_TIME_INFO,&file,FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
+        uteModuleFilesystemReadData(file,&readbuff[0],7);
+        uteModuleFilesystemCloseFile(file);
+    }
+    uteModuleSprotData.stepSyncTime.year = (readbuff[0] << 8) | readbuff[1];
+    uteModuleSprotData.stepSyncTime.month = readbuff[2];
+    uteModuleSprotData.stepSyncTime.day = readbuff[3];
+    uteModuleSprotData.stepSyncTime.hour = readbuff[4];
+    uteModuleSprotData.stepSyncTime.min = readbuff[5];
+    uteModuleSprotData.stepSyncTime.sec = readbuff[6];
+}
+/**
+*@brief  保存步数同步时间
+*@details
+*@author        dengli.lu
+*@date        2023-03-15
+*/
+void uteModuleSportSaveStepSyncTimeInfo(void)
+{
+    /*! 保存到文件zn.zeng, 2021-08-20*/
+    void *file;
+    uint8_t writeBuff[7];
+    memset(&writeBuff[0],0,sizeof(writeBuff));
+    writeBuff[0] = uteModuleSprotData.stepSyncTime.year >> 8 & 0xff;
+    writeBuff[1] = uteModuleSprotData.stepSyncTime.year & 0xff;
+    writeBuff[2] = uteModuleSprotData.stepSyncTime.month;
+    writeBuff[3] = uteModuleSprotData.stepSyncTime.day;
+    writeBuff[4] = uteModuleSprotData.stepSyncTime.hour;
+    writeBuff[5] = uteModuleSprotData.stepSyncTime.min;
+    writeBuff[6] = uteModuleSprotData.stepSyncTime.sec;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_SPORT_STEP_SYNC_TIME_INFO, &file, FS_O_RDONLY|FS_O_WRONLY|FS_O_CREAT))
+    {
+        uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
+        uteModuleFilesystemWriteData(file,&writeBuff[0],7);
+        uteModuleFilesystemCloseFile(file);
+    }
+}
+/**
+*@brief  设置步数同步时间
+*@details
+*@author        dengli.lu
+*@date        2023-03-15
+*/
+void uteModuleSportSetStepSyncTime(ute_module_systemtime_measure_time_t setTime)
+{
+    uteModuleSprotData.stepSyncTime.year = setTime.year;
+    uteModuleSprotData.stepSyncTime.month = setTime.month;
+    uteModuleSprotData.stepSyncTime.day = setTime.day;
+    uteModuleSprotData.stepSyncTime.hour = setTime.hour;
+    uteModuleSprotData.stepSyncTime.min = setTime.min;
+    uteModuleSprotData.stepSyncTime.sec = setTime.sec;
+    uteModuleSportSaveStepSyncTimeInfo();
+}
+/**
+*@brief  获取步数同步时间
+*@details
+*@param[out] ute_module_systemtime_measure_time_t *time  时间变量指针
+*@author        dengli.lu
+*@date        2022-10-24
+*/
+void uteModuleSportGetStepSyncTime(ute_module_systemtime_measure_time_t *time)
+{
+    memcpy(time, &uteModuleSprotData.stepSyncTime, sizeof(ute_module_systemtime_measure_time_t));
+}
+/**
+*@brief     读取活动时长同步时间
+*@details
+*@author        dengli.lu
+*@date        2023-03-15
+*/
+void uteModuleSportReadExerciseTimeSyncTimeInfo(void)
+{
+    /*! 读取数据*/
+    void *file;
+    uint8_t readbuff[7];
+    memset(&readbuff[0],0,sizeof(readbuff));
+    if(uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_EXERCISE_TIME_SYNC_TIME_INFO,&file,FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
+        uteModuleFilesystemReadData(file,&readbuff[0],7);
+        uteModuleFilesystemCloseFile(file);
+    }
+    uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.year = (readbuff[0] << 8) | readbuff[1];
+    uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.month = readbuff[2];
+    uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.day = readbuff[3];
+    uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.hour = readbuff[4];
+    uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.min = readbuff[5];
+    uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.sec = readbuff[6];
+}
+/**
+*@brief  保存活动时长同步时间
+*@details
+*@author        dengli.lu
+*@date        2023-03-15
+*/
+void uteModuleSportSaveExerciseTimeSyncTimeInfo(void)
+{
+    /*! 保存到文件zn.zeng, 2021-08-20*/
+    void *file;
+    uint8_t writeBuff[7];
+    memset(&writeBuff[0],0,sizeof(writeBuff));
+    writeBuff[0] = uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.year >> 8 & 0xff;
+    writeBuff[1] = uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.year & 0xff;
+    writeBuff[2] = uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.month;
+    writeBuff[3] = uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.day;
+    writeBuff[4] = uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.hour;
+    writeBuff[5] = uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.min;
+    writeBuff[6] = uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.sec;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_EXERCISE_TIME_SYNC_TIME_INFO, &file, FS_O_RDONLY|FS_O_WRONLY|FS_O_CREAT))
+    {
+        uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
+        uteModuleFilesystemWriteData(file,&writeBuff[0],7);
+        uteModuleFilesystemCloseFile(file);
+    }
+}
+/**
+*@brief  设置活动时长同步时间
+*@details
+*@author        dengli.lu
+*@date        2023-03-15
+*/
+void uteModuleSportSetExerciseTimeSyncTime(ute_module_systemtime_measure_time_t setTime)
+{
+    uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.year = setTime.year;
+    uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.month = setTime.month;
+    uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.day = setTime.day;
+    uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.hour = setTime.hour;
+    uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.min = setTime.min;
+    uteModuleSprotData.dailyActivity.exerciseTimeSyncTime.sec = setTime.sec;
+    uteModuleSportSaveExerciseTimeSyncTimeInfo();
+}
+/**
+*@brief  获取活动时长同步时间
+*@details
+*@param[out] ute_module_systemtime_measure_time_t *time  时间变量指针
+*@author        dengli.lu
+*@date        2023-03-15
+*/
+void uteModuleSportGetExerciseTimeSyncTime(ute_module_systemtime_measure_time_t *time)
+{
+    memcpy(time, &uteModuleSprotData.dailyActivity.exerciseTimeSyncTime, sizeof(ute_module_systemtime_measure_time_t));
+}
+/**
+*@brief     读取多运动同步时间
+*@details
+*@author        dengli.lu
+*@date        2023-03-15
+*/
+void uteModuleSportReadMoreSportsSyncTimeInfo(void)
+{
+    /*! 读取数据*/
+    void *file;
+    uint8_t readbuff[7];
+    memset(&readbuff[0],0,sizeof(readbuff));
+    if(uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_MORESPORTS_SYNC_TIME_INFO,&file,FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
+        uteModuleFilesystemReadData(file,&readbuff[0],7);
+        uteModuleFilesystemCloseFile(file);
+    }
+    uteModuleSprotData.moreSportsSyncTime.year = (readbuff[0] << 8) | readbuff[1];
+    uteModuleSprotData.moreSportsSyncTime.month = readbuff[2];
+    uteModuleSprotData.moreSportsSyncTime.day = readbuff[3];
+    uteModuleSprotData.moreSportsSyncTime.hour = readbuff[4];
+    uteModuleSprotData.moreSportsSyncTime.min = readbuff[5];
+    uteModuleSprotData.moreSportsSyncTime.sec = readbuff[6];
+}
+/**
+*@brief     读取多运动同步时间
+*@details
+*@author        dengli.lu
+*@date        2023-03-15
+*/
+void uteModuleSportSaveMoreSportsSyncTimeInfo(void)
+{
+    /*! 保存到文件zn.zeng, 2021-08-20*/
+    void *file;
+    uint8_t writeBuff[7];
+    memset(&writeBuff[0],0,sizeof(writeBuff));
+    writeBuff[0] = uteModuleSprotData.moreSportsSyncTime.year >> 8 & 0xff;
+    writeBuff[1] = uteModuleSprotData.moreSportsSyncTime.year & 0xff;
+    writeBuff[2] = uteModuleSprotData.moreSportsSyncTime.month;
+    writeBuff[3] = uteModuleSprotData.moreSportsSyncTime.day;
+    writeBuff[4] = uteModuleSprotData.moreSportsSyncTime.hour;
+    writeBuff[5] = uteModuleSprotData.moreSportsSyncTime.min;
+    writeBuff[6] = uteModuleSprotData.moreSportsSyncTime.sec;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_MORESPORTS_SYNC_TIME_INFO, &file, FS_O_RDONLY|FS_O_WRONLY|FS_O_CREAT))
+    {
+        uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
+        uteModuleFilesystemWriteData(file,&writeBuff[0],7);
+        uteModuleFilesystemCloseFile(file);
+    }
+}
+/**
+*@brief     设置多运动同步时间
+*@details
+*@author        dengli.lu
+*@date        2023-03-15
+*/
+void uteModuleSportSetMoreSportsSyncTime(ute_module_systemtime_measure_time_t setTime)
+{
+    uteModuleSprotData.moreSportsSyncTime.year = setTime.year;
+    uteModuleSprotData.moreSportsSyncTime.month = setTime.month;
+    uteModuleSprotData.moreSportsSyncTime.day = setTime.day;
+    uteModuleSprotData.moreSportsSyncTime.hour = setTime.hour;
+    uteModuleSprotData.moreSportsSyncTime.min = setTime.min;
+    uteModuleSprotData.moreSportsSyncTime.sec = setTime.sec;
+    uteModuleSportSaveMoreSportsSyncTimeInfo();
+}
+/**
+*@brief     获取多运动同步时间
+*@details
+*@author        dengli.lu
+*@date        2023-03-15
+*/
+void uteModuleSportGetMoreSportsSyncTime(ute_module_systemtime_measure_time_t *time)
+{
+    memcpy(time, &uteModuleSprotData.moreSportsSyncTime, sizeof(ute_module_systemtime_measure_time_t));
+}
+#endif
+#if APP_MODULE_SPORT_TODAY_ADD_ALL_SPORT_OTHER_DATA_SUPPORT
+/**
+*@brief     读取多运动其他信息
+*@details
+*@author        wuhuowang
+*@date        2023-05-12
+*/
+void uteModuleSportReadMoreSportsOtherInfo(void)
+{
+    /*! 读取数据*/
+    void *file;
+    uint8_t readbuff[12];
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
+    memset(&readbuff[0], 0, sizeof(readbuff));
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_MORESPORTS_OTHER_INFO, &file, FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemReadData(file, &readbuff[0], 12);
+        uteModuleFilesystemCloseFile(file);
+    }
+    uteModuleSprotData.todaySportOtherData.year = (readbuff[0] << 8) | readbuff[1];
+    uteModuleSprotData.todaySportOtherData.month = readbuff[2];
+    uteModuleSprotData.todaySportOtherData.day = readbuff[3];
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "SportsOtherInfo:%d-%d-%d", uteModuleSprotData.todaySportOtherData.year, uteModuleSprotData.todaySportOtherData.month, uteModuleSprotData.todaySportOtherData.day);
+    if (uteModuleSprotData.todaySportOtherData.year == time.year
+        || uteModuleSprotData.todaySportOtherData.month == time.month
+        || uteModuleSprotData.todaySportOtherData.day == time.day)
+    {
+        uteModuleSprotData.todaySportOtherData.step = (readbuff[4] << 24) | (readbuff[5] << 16) | (readbuff[6] << 8) | readbuff[7];
+        uteModuleSprotData.todaySportOtherData.distance = (readbuff[8] << 8) | readbuff[9];
+        uteModuleSprotData.todaySportOtherData.caloire = (readbuff[10] << 8) | readbuff[11];
+    }
+    else
+    {
+        uteModuleSprotData.todaySportOtherData.step = 0;
+        uteModuleSprotData.todaySportOtherData.distance = 0;
+        uteModuleSprotData.todaySportOtherData.caloire = 0;
+    }
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "SportsOtherInfo:%d:%d:%d", uteModuleSprotData.todaySportOtherData.step, uteModuleSprotData.todaySportOtherData.distance, uteModuleSprotData.todaySportOtherData.caloire);
+}
+/**
+*@brief     保存多运动其他信息
+*@details
+*@author        wuhuowang
+*@date        2023-05-12
+*/
+void uteModuleSportSaveMoreSportsOtherInfo(ute_module_systemtime_time_t time)
+{
+    /*! 保存到文件*/
+    void *file;
+    uint8_t writeBuff[12];
+    memset(&writeBuff[0], 0, sizeof(writeBuff));
+    writeBuff[0] = (time.year >> 8) & 0xff;
+    writeBuff[1] = time.year & 0xff;
+    writeBuff[2] = time.month;
+    writeBuff[3] = time.day;
+    writeBuff[4] = (uteModuleSprotData.todaySportOtherData.step >> 24) & 0xff;
+    writeBuff[5] = (uteModuleSprotData.todaySportOtherData.step >> 16) & 0xff;
+    writeBuff[6] = (uteModuleSprotData.todaySportOtherData.step >> 8) & 0xff;
+    writeBuff[7] = uteModuleSprotData.todaySportOtherData.step & 0xff;
+    writeBuff[8] = (uteModuleSprotData.todaySportOtherData.distance >> 8) & 0xff;
+    writeBuff[9] = uteModuleSprotData.todaySportOtherData.distance & 0xff;
+    writeBuff[10] = (uteModuleSprotData.todaySportOtherData.caloire >> 8) & 0xff;
+    writeBuff[11] = uteModuleSprotData.todaySportOtherData.caloire & 0xff;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_MORESPORTS_OTHER_INFO, &file, FS_O_RDONLY | FS_O_WRONLY | FS_O_CREAT))
+    {
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemWriteData(file, &writeBuff[0], 12);
+        uteModuleFilesystemCloseFile(file);
+    }
+}
+#endif
+#if DUG_GSENSOR_DATA_SUPPORT
+uint8_t sendDbgData[160];
+uint8_t sendFrameCnt = 0;
+uint32_t sendDbgDataCnt = 0;
+
+void uteModuleSportsendGsensorDataToPhone(uint8_t frame_index, int16_t tempx, int16_t tempy, int16_t tempz)
+{
+    if (uteApplicationCommonGetappDebugGsensorDataSwitch == true)
+    {
+        sendFrameCnt = 0;
+        sendDbgDataCnt = 0;
+        return;
+    }
+    ute_ble_connect_state_t connectStatus;
+    uteApplicationCommonGetBleConnectionState(&connectStatus);
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "sendFrameCnt=%d sendDbgDataCnt = %d %d", sendFrameCnt, sendDbgDataCnt, connectStatus.isConnected);
+    if (sendFrameCnt == 0)
+    {
+        sendDbgData[0] = 0x48;
+        sendDbgData[1] = 0xff;
+        sendDbgData[2] = 0xfe;
+    }
+    if (sendFrameCnt == 25)
+    {
+        sendDbgData[153] = sendDbgDataCnt >> 8 & 0xff;
+        sendDbgData[154] = sendDbgDataCnt & 0xff;
+        sendDbgData[155] = (mStepSleepParam.currentHourStepCnt >> 8 & 0xff);
+        sendDbgData[156]= (mStepSleepParam.currentHourStepCnt & 0xff);
+        sendDbgData[157] = uteModuleHeartGetHeartValue();
+        uteModuleProfileBle50SendToPhone(&sendDbgData[0], 158);
+        memset(&sendDbgData[0], 0, 158);
+        sendFrameCnt = 0;
+        sendDbgDataCnt ++;
+    }
+    else
+    {
+        sendDbgData[3 + sendFrameCnt * 6 + 0] = tempx >> 8 & 0xff;
+        sendDbgData[3 + sendFrameCnt * 6 + 1] = tempx & 0xff;
+        sendDbgData[3 + sendFrameCnt * 6 + 2] = tempy >> 8 & 0xff;
+        sendDbgData[3 + sendFrameCnt * 6 + 3] = tempy & 0xff;
+        sendDbgData[3 + sendFrameCnt * 6 + 4] = tempz >> 8 & 0xff;
+        sendDbgData[3 + sendFrameCnt * 6 + 5] = tempz & 0xff;
+        sendFrameCnt ++;
+    }
+    if (!connectStatus.isConnected)
+    {
+        memset(&sendDbgData[0], 0, sizeof(sendDbgData));
+        sendFrameCnt = 0;
+    }
+}
+#endif
+

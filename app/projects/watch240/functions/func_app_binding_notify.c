@@ -11,6 +11,7 @@
 #endif
 typedef struct f_binding_notify_t_
 {
+    u32 tick;
 } f_binding_notify_t;
 
 
@@ -53,14 +54,28 @@ static void func_binding_notify_message(size_msg_t msg)
 
         case KU_BACK:
         case MSG_CTP_SHORT_RIGHT:
-            func_switch_to(FUNC_POWER_ON_SCAN, FUNC_SWITCH_LR_RIGHT | FUNC_SWITCH_AUTO);
+            ///func_switch_to(FUNC_POWER_ON_SCAN, FUNC_SWITCH_LR_RIGHT | FUNC_SWITCH_AUTO);
             break;
     }
 }
 //下滑事件流程处理
 static void func_binding_notify_process(void)
 {
+    f_binding_notify_t *f_binding = (f_binding_notify_t *)func_cb.f_cb;
     func_process();
+    if (tick_check_expire(f_binding->tick, 4 * 1000))
+    {
+        if (uteModuleAppBindingGetBindingNotify())
+        {
+            task_stack_init();  // 任务堆栈
+            latest_task_init(); // 最近任务
+            func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_LEFT | FUNC_SWITCH_AUTO);
+        }
+        else
+        {
+            func_switch_to(FUNC_POWER_ON_SCAN, FUNC_SWITCH_LR_RIGHT | FUNC_SWITCH_AUTO);
+        }
+    }
 }
 #endif
 
@@ -69,13 +84,13 @@ static void func_binding_notify_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_binding_notify_t));
     func_cb.frm_main = func_binding_notify_form_create();
-    uteModuleGuiCommonDisplayOffAllowGoBack(false);
+    f_binding_notify_t *f_binding = (f_binding_notify_t *)func_cb.f_cb;
+    f_binding->tick = tick_get();
 }
 //退出任务
 static void func_binding_notify_exit(void)
 {
     func_cb.last = FUNC_BINDING_NOTIFY;
-    uteModuleGuiCommonDisplayOffAllowGoBack(true);
 }
 
 //说明功能

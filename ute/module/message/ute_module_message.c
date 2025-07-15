@@ -244,7 +244,13 @@ void uteModuleMessageUteApplicationTaskHandler(ute_task_application_message_t *m
         }
         break;
 #endif
-
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+        case MSG_TYPE_MODULE_SPORT_GPS_LOCATION_STATE:
+        {
+            uteModuleSportGPSMsgHandler(param);
+        }
+        break;
+#endif
         default:
             UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,unknown msg,type=%d", __func__, type);
             break;
