@@ -998,7 +998,8 @@ u32 func_sport_get_str(u8 sport_idx)
 {
     if (sport_idx < UTE_MODULE_SPORT_MAX_SPORT_NUM)
     {
-        return tbl_sport_list[sport_idx].str_idx;
+        u8 sportOrder =uteModuleSportFindHundredSportIndexByMode(sport_idx);
+        return tbl_sport_list[sportOrder - 1].str_idx;
     }
     return 0;
 }
@@ -1007,7 +1008,8 @@ u32 func_sport_get_ui(u8 sport_idx)
 {
     if (sport_idx < UTE_MODULE_SPORT_MAX_SPORT_NUM)
     {
-        return tbl_sport_list[sport_idx].res_addr;
+        u8 sportOrder =uteModuleSportFindHundredSportIndexByMode(sport_idx);
+        return tbl_sport_list[sportOrder - 1].res_addr;
     }
     return 0;
 }
@@ -1137,7 +1139,7 @@ static void func_sport_list_icon_click(void)
     }
 
     uteTaskGuiStartScreen(FUNC_SPORT_SUB_SET, 0, __func__);
-    //uteModuleSportStartMoreSports(tbl_sport_list_sort[icon_idx].vidx, 1, 0);
+    uteModuleSportStartMoreSports(tbl_sport_list_sort[icon_idx].vidx, 1, 0);
     sys_cb.sport_idx = tbl_sport_list_sort[icon_idx].vidx;
 
 }
