@@ -263,6 +263,8 @@
 
 #define UTE_FLASH_128MBIT_1280K_MAP_SUPPORT 1                //使用128M flash
 
+#define UTE_MODULE_LOCAL_SET_LIFT_WRIST_SUPPORT 1
+
 #define UTE_TITLE_BAR_HIGH   38
 
 //#define UTE_DRV_CTP_SELECT              CTP_CHSC6X

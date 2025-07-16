@@ -138,6 +138,7 @@ extern void func_set_sub_disturd(void);
 extern void func_set_sub_language(void);
 #endif // UTE_MODULE_SCREENS_LANGUAGE_SUPPORT
 extern void func_set_sub_wrist(void);
+extern void func_wrist_sub_set(void);
 //extern void func_set_sub_time(void);
 //extern void func_time_sub_custom(void);
 //extern void func_set_sub_password(void);
@@ -389,6 +390,7 @@ compo_form_t *func_compass_form_create(void);
 #endif
 compo_form_t *func_address_book_form_create(void);
 compo_form_t *func_set_sub_list_form_create(void);
+compo_form_t *func_wrist_sub_set_form_create(void);
 compo_form_t *func_set_sub_wrist_form_create(void);
 compo_form_t *func_set_sub_sav_form_create(void);
 compo_form_t *func_set_sub_dousing_form_create(void);
@@ -615,6 +617,7 @@ const func_t tbl_func_create[] =
 #endif
     {FUNC_SET_SUB_DOUSING,              func_set_sub_dousing_form_create},
     {FUNC_SET_SUB_WRIST,                func_set_sub_wrist_form_create},
+    {FUNC_WRIST_SUB_SET,                func_wrist_sub_set_form_create},
     {FUNC_SET_SUB_DISTURD,              func_set_sub_disturd_form_create},
     {FUNC_DISTURD_SUB_SET,              func_disturd_sub_set_form_create},
 #if UTE_MODULE_SCREENS_HEART_WARNING_SUPPORT
@@ -888,6 +891,7 @@ const func_t tbl_func_entry[] =
 #endif // UTE_MODULE_SCREENS_SETTING_SUPPORT
     {FUNC_SET_SUB_DOUSING,              func_set_sub_dousing},          //设置--熄屏
     {FUNC_SET_SUB_WRIST,                func_set_sub_wrist},            //设置--抬腕
+    {FUNC_WRIST_SUB_SET,                func_wrist_sub_set},            //设置--抬腕--定时
     {FUNC_SET_SUB_DISTURD,              func_set_sub_disturd},          //设置--勿扰
     {FUNC_DISTURD_SUB_SET,              func_disturd_sub_set},          //勿扰--时间设置
     {FUNC_SET_SUB_SAV,                  func_set_sub_sav},              //设置--声音与振动

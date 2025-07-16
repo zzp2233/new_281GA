@@ -158,6 +158,7 @@ enum
 #endif // UTE_MODULE_SCREENS_SETTING_SUPPORT
     FUNC_SET_SUB_DOUSING,               //设置--熄屏
     FUNC_SET_SUB_WRIST,                 //设置--抬腕
+    FUNC_WRIST_SUB_SET,                 //设置--抬腕--定时
     FUNC_SET_SUB_DISTURD,               //设置--勿扰
     FUNC_DISTURD_SUB_SET,               //勿扰--时间设置
     FUNC_SET_SUB_SAV,                   //设置--声音与振动
