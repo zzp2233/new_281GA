@@ -1486,6 +1486,9 @@
 		<Unit filename="functions/func_sport_sub_set.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_sport_sub_set_list.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_sport_switching.c">
 			<Option compilerVar="CC" />
 		</Unit>

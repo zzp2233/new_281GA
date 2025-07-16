@@ -33,6 +33,24 @@ enum
     LIST_PAGE,
 };
 
+typedef enum SET_MODE_T
+{
+    SET_TIME_MODE = 1,
+    SET_KCAL_MODE,
+    SET_DANS_MODE,
+} SET_MODE;
+
+static SET_MODE list_mode;
+static void sport_set_mode(SET_MODE mode)
+{
+    list_mode = mode;
+}
+
+SET_MODE sport_get_mode(void)
+{
+    return list_mode;
+}
+
 typedef struct f_sport_sub_set_list_t_
 {
     bool no_wear_flag;
@@ -52,7 +70,7 @@ bool sport_is_mult(int type)
 
 static compo_form_t* __this = NULL;
 static u8 page_type = 0;
-extern u32 func_sport_get_str(u8 sport_idx, u8 type);
+extern u32 func_sport_get_str(u8 sport_idx);
 compo_form_t *func_sport_sub_set_form_create(void)
 {
     //新建窗体和背景
@@ -61,8 +79,9 @@ compo_form_t *func_sport_sub_set_form_create(void)
     char txt_buf[20];
 
     ///设置标题栏
+    printf("czh line %d sys_cb.sport_idx = %d\n",__LINE__,sys_cb.sport_idx);
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, i18n[func_sport_get_str(sys_cb.sport_idx - 1,0)]);
+    compo_form_set_title(frm, i18n[func_sport_get_str(sys_cb.sport_idx)]);
 
     compo_picturebox_t *pic;
     pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_HEART_MAX_BIN);
@@ -161,7 +180,7 @@ compo_form_t *func_sport_sub_target_form_create(void)
         compo_setid(button,COMPO_ID_BTN_NOGOL);
 
         textbox = compo_textbox_create(frm, 10);/// 数据
-        compo_textbox_set_pos(textbox,198 + 150 / 2,360 + 36 / 2);
+        compo_textbox_set_pos(textbox,19 + 150 / 2,360 + 36 / 2);
         compo_textbox_set(textbox,"无目标");
     }
 
@@ -228,13 +247,16 @@ static void func_sport_set_page_click()
     switch(id)
     {
         case COMPO_ID_BTN_TIME:
-
+            sport_set_mode(SET_TIME_MODE);
+            func_cb.sta = FUNC_SPORT_SUB_SET_LIST;
             break;
         case COMPO_ID_BTN_KCAL:
-
+            sport_set_mode(SET_KCAL_MODE);
+            func_cb.sta = FUNC_SPORT_SUB_SET_LIST;
             break;
         case COMPO_ID_BTN_DANS:
-
+            sport_set_mode(SET_DANS_MODE);
+            func_cb.sta = FUNC_SPORT_SUB_SET_LIST;
             break;
         case COMPO_ID_BTN_NOGOL:
 
@@ -262,6 +284,17 @@ static void func_sport_sub_set_message(size_msg_t msg)
     {
         case MSG_CTP_CLICK:
             func_sport_set_icon_click();                //单击图标
+            break;
+        case MSG_CTP_SHORT_RIGHT:
+            if(page_type == SET_PAGE)
+            {
+                compo_form_destroy(__this);
+                func_cb.frm_main = func_sport_sub_set_form_create();
+            }
+            else
+            {
+                func_backing_to();                          //右滑缓慢退出任务
+            }
             break;
         default:
             func_message(msg);
