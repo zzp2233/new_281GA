@@ -971,6 +971,33 @@ uint8_t uteModuleSportGetSportOrder(uint8_t sportMode)
 }
 
 /**
+*@brief     根据实际运动获取数组序号
+*@details
+*@param[in]   uint8_t sportMode 传入当前运动模式
+*@return     返回在列表中的序号
+*@author        wuhuowang
+*@date       2023-05-09
+*/
+uint8_t uteModuleSportFindHundredSportIndexByMode(uint8_t sportMode)
+{
+    uint8_t i = 0;
+    uint8_t sportOrder = 0;
+
+    for (i = 0; i < UTE_MODULE_SPORT_MAX_SPORT_NUM; i ++)
+    {
+        if (uteModuleSprotData.sportSort.sportListData[i].sportMode == sportMode)
+        {
+            UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,success, sportMode = %d i =%d order=%d", __func__, sportMode, i, uteModuleSprotData.sportSort.sportListData[i].sportOrder);
+            sportOrder = uteModuleSprotData.sportSort.sportListData[i].sportOrder;
+            if (sportOrder >= UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM)
+                sportOrder = UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM ;
+            return sportOrder;
+        }
+    }
+    return UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM;
+}
+
+/**
 *@brief  获取界面显示运动数量
 *@details
 *@return     返回一共显示多少运动
