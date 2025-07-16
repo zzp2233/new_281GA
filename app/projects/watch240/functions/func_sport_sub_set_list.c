@@ -67,7 +67,7 @@ static void func_sport_taget_get_timer(uint8_t *timer, uint8_t *timer_data, s8 n
     // 2. 更新timer指向的值
     *timer = new_index;
     // 3. 生成环形排列的timer_data数组
-    for (int i = 0; i < 6; i++)
+    for (int i = 0; i < 7; i++)
     {
         int idx = (new_index - 2 + i) % 7;
         if (idx < 0)
@@ -83,8 +83,8 @@ static compo_form_t* set_time_list_creat(void)
 {
     compo_form_t *frm = compo_form_create(true);
     char txt_buf[20];
-    u8 txt_data[5];
-    u8 set_time = uteModuleSportTargetGetTimeGoal() / 60;
+    u8 txt_data[7];
+    u8 set_time = uteModuleSportTargetGetTimeGoal() / 60 / 10;
 
     ///设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
