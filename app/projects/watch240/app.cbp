@@ -335,6 +335,10 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="../../../ute/module/sleep/ute_module_sleep.h" />
+		<Unit filename="../../../ute/module/sportTarget/ute_module_sportTarget.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../ute/module/sportTarget/ute_module_sportTarget.h" />
 		<Unit filename="../../../ute/module/sport/ute_module_sport.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1480,6 +1484,9 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_sport_sub_set.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="functions/func_sport_sub_set_list.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_sport_switching.c">
