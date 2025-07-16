@@ -621,123 +621,12 @@ enum
     SPORT_MAIN_PAGE,
     SPORT_MORE_PAGE,
 };
-#define MENU_LIST_CNT                       ((int)(sizeof(tbl_sport_list_data) / sizeof(tbl_sport_list_data[0])))
-static const compo_listbox_item_t tbl_sport_list_data[] =
-{
-#if UTE_MODULE_SPORT_RUNNING_SUPPORT
-    [SPORT_TYPE_RUNNING]      = {STR_SPORT_RUN,           UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_001OUTDOOR_RUNNING_BIN},
-#endif
-#if UTE_MODULE_SPORT_BIKE_SUPPORT
-    [SPORT_TYPE_RIDE_BIKE]    = {STR_SPORT_RIDE_BIKE,     UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_002OUTDOOR_CYCLING_BIN},
-#endif
-#if UTE_MODULE_SPORT_JUMP_ROPE_SUPPORT
-    [SPORT_TYPE_JUMP_ROPE]    = {STR_SPORT_JUMP_ROPE,     UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_003SKIPPING_BIN},
-#endif
-#if UTE_MODULE_SPORT_SWIMMING_SUPPORT
-    [SPORT_TYPE_SWIMMING]     = {STR_SPORT_JUMP_ROPE,     UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_004SWIMMING_BIN},
-#endif
-#if UTE_MODULE_SPORT_BADMINTION_SUPPORT
-    [SPORT_TYPE_BADMINTON]    = {STR_SPORT_BADMINTON,     UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_005BADMINTON_BIN},
-#endif
-#if UTE_MODULE_SPORT_TABLE_TENNIS_SUPPORT
-    [SPORT_TYPE_TABLE_TENNIS] = {STR_SPORT_TABLE_TENNIS,  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_006TABLE_TENNIS_BIN},
-#endif
-#if UTE_MODULE_SPORT_TENNIS_SUPPORT
-    [SPORT_TYPE_TENNIS]       = {STR_SPORT_TENNIS,        UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_007TENNIS_BIN},
-#endif
-#if UTE_MODULE_SPORT_CLIMBING_SUPPORT
-    [SPORT_TYPE_CLIMBING]     = {STR_SPORT_CLIMBING,      UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_008CLIMBING_BIN},
-#endif
-#if UTE_MODULE_SPORT_WALKING_SUPPORT
-    [SPORT_TYPE_WALKING]      = {STR_SPORT_WALKING,       UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_009HIKING_BIN},
-#endif
-#if UTE_MODULE_SPORT_BASKETBALL_SUPPORT
-    [SPORT_TYPE_BASKETBALL]   = {STR_SPORT_BASKETBALL,    UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_010BASKETBALL_BIN},
-#endif
-#if UTE_MODULE_SPORT_FOOTBALL_SUPPORT
-    [SPORT_TYPE_FOOTBALL]     = {STR_SPORT_FOOTBALL,      UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_011SOCCER_BIN},
-#endif
-#if UTE_MODULE_SPORT_BASEBALL_SUPPORT
-    [SPORT_TYPE_BASEBALL]     = {STR_SPORT_BASEBALL,      UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_012BASEBALL_BIN},
-#endif
-#if UTE_MODULE_SPORT_VOLLEYBALL_SUPPORT
-    [SPORT_TYPE_VOLLEYBALL]   = {STR_SPORT_VOLLEYBALL,    UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_013VOLLEYBALL_BIN},
-#endif
-#if UTE_MODULE_SPORT_CRICKET_SUPPORT
-    [SPORT_TYPE_CRICKET]      = {STR_SPORT_CRICKET,       UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_014CRICKET_BIN},
-#endif
-#if UTE_MODULE_SPORT_RUGBY_SUPPORT
-    [SPORT_TYPE_RUGBY]        = {STR_SPORT_RUGBY,         UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_015RUGBY_BIN},
-#endif
-#if UTE_MODULE_SPORT_HOCKEY_SUPPORT
-    [SPORT_TYPE_HOCKEY]       = {STR_SPORT_HOCKEY,        UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_016HOCKEY_BIN},
-#endif
-#if UTE_MODULE_SPORT_DANCE_SUPPORT
-    [SPORT_TYPE_DANCE]        = {STR_SPORT_DANCE,         UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_017DANCE_BIN},
-#endif
-#if UTE_MODULE_SPORT_SPINNING_SUPPORT
-    [SPORT_TYPE_SPINNING]     = {STR_SPORT_SPINNING,      UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_018INDOOR_CYCLING_BIN},
-#endif
-#if UTE_MODULE_SPORT_YOGA_SUPPORT
-    [SPORT_TYPE_YOGA]         = {STR_SPORT_YOGA,          UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_019YOGA_BIN},
-#endif
-#if UTE_MODULE_SPORT_SIT_UP_SUPPORT
-    [SPORT_TYPE_SIT_UP]       = {STR_SPORT_SIT_UP,        UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_020SIT_UPS_BIN},
-#endif
-#if UTE_MODULE_SPORT_TREADMILL_SUPPORT
-    [SPORT_TYPE_TREADMILL]    = {STR_SPORT_TREADMILL,     UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_021TREADMILL_BIN},
-#endif
-#if UTE_MODULE_SPORT_GYMNASTICS_SUPPORT
-    [SPORT_TYPE_GYMNASTICS]   = {STR_SPORT_GYMNASTICS,    UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_022GYMNASTICS_BIN},
-#endif
-#if UTE_MODULE_SPORT_BOATING_SUPPORT
-    [SPORT_TYPE_BOATING]      = {STR_SPORT_BOATING,       UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_023ROWING_BIN},
-#endif
-#if UTE_MODULE_SPORT_JUMPING_JACK_SUPPORT
-    [SPORT_TYPE_JUMPING_JACK] = {STR_SPORT_JUMPING_JACK,  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_024JUMPING_JACK_BIN},
-#endif
-};
 enum//对应运动中显示运动数据种类->不同项目可自行添加
 {
     MULTIPLE_DATA=0,//多数据
     MID_DATA,       //中数据
     LESS_DATA,      //少数据
 };
-
-u32 func_sport_get_disp_mode(void)//对应运动中显示运动数据种类->不同项目可自行添加->用于运动中与运动结束
-{
-    switch(sys_cb.sport_idx)
-    {
-        case SPORT_TYPE_RUNNING:
-        case SPORT_TYPE_CLIMBING:
-        case SPORT_TYPE_WALKING:
-        case SPORT_TYPE_TREADMILL:
-            return MULTIPLE_DATA;
-        case SPORT_TYPE_JUMP_ROPE://跳绳
-        case SPORT_TYPE_SWIMMING://游泳
-            return MID_DATA;
-        default:
-            return LESS_DATA;
-    }
-}
-
-u32 func_sport_get_str(u8 sport_idx)
-{
-    if (sport_idx < MENU_LIST_CNT)
-    {
-        return tbl_sport_list_data[sport_idx].str_idx;
-    }
-    return 0;
-}
-
-u32 func_sport_get_ui(u8 sport_idx)
-{
-    if (sport_idx < MENU_LIST_CNT)
-    {
-        return tbl_sport_list_data[sport_idx].res_addr;
-    }
-    return 0;
-}
 
 static const compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM]  =
 {
@@ -1087,6 +976,41 @@ static const compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM]
     {.vidx = SPORT_TYPE_MARATHON,  },
 #endif
 };
+
+u32 func_sport_get_disp_mode(void)//对应运动中显示运动数据种类->不同项目可自行添加->用于运动中与运动结束
+{
+    switch(sys_cb.sport_idx)
+    {
+        case SPORT_TYPE_RUNNING:
+        case SPORT_TYPE_CLIMBING:
+        case SPORT_TYPE_WALKING:
+        case SPORT_TYPE_TREADMILL:
+            return MULTIPLE_DATA;
+        case SPORT_TYPE_JUMP_ROPE://跳绳
+        case SPORT_TYPE_SWIMMING://游泳
+            return MID_DATA;
+        default:
+            return LESS_DATA;
+    }
+}
+
+u32 func_sport_get_str(u8 sport_idx)
+{
+    if (sport_idx < UTE_MODULE_SPORT_MAX_SPORT_NUM)
+    {
+        return tbl_sport_list[sport_idx].str_idx;
+    }
+    return 0;
+}
+
+u32 func_sport_get_ui(u8 sport_idx)
+{
+    if (sport_idx < UTE_MODULE_SPORT_MAX_SPORT_NUM)
+    {
+        return tbl_sport_list[sport_idx].res_addr;
+    }
+    return 0;
+}
 #define SPORT_MAIN_NUM 8
 static compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_MAX_SPORT_NUM];
 

@@ -39,6 +39,17 @@ typedef struct f_sport_sub_set_list_t_
     u32 tick;
 } f_sport_sub_set_list_t;
 
+bool sport_is_mult(int type)
+{
+    if((type==SPORT_TYPE_RUNNING)||(type==SPORT_TYPE_CLIMBING)||\
+       (type==SPORT_TYPE_WALKING)||(type==SPORT_TYPE_TREADMILL))
+    {
+        return true;
+    }
+
+    return false;
+}
+
 static compo_form_t* __this = NULL;
 static u8 page_type = 0;
 extern u32 func_sport_get_str(u8 sport_idx, u8 type);
@@ -51,7 +62,7 @@ compo_form_t *func_sport_sub_set_form_create(void)
 
     ///设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, i18n[func_sport_get_str(sys_cb.sport_idx,0)]);
+    compo_form_set_title(frm, i18n[func_sport_get_str(sys_cb.sport_idx - 1,0)]);
 
     compo_picturebox_t *pic;
     pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_HEART_MAX_BIN);
@@ -103,6 +114,8 @@ compo_form_t *func_sport_sub_set_form_create(void)
 compo_form_t *func_sport_sub_target_form_create(void)
 {
     compo_form_t *frm = compo_form_create(true);
+    ute_module_more_sports_data_t sportsData;
+    uteModuleSportGetMoreSportsDatas(&sportsData);
     ///设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, "设置目标");
@@ -122,8 +135,8 @@ compo_form_t *func_sport_sub_target_form_create(void)
     compo_textbox_set_pos(textbox,198 + 150 / 2,194 + 36 / 2);
     compo_textbox_set(textbox,i18n[STR_CALORIE]);
 
-    printf("czh line %d,type %d\n",__LINE__,uteModuleSportMoreSportGetType());
-    if(uteModuleSportMoreSportGetType())
+    printf("czh line %d,type %d\n",__LINE__,sportsData.saveData.sportsType);
+    if(sport_is_mult(sportsData.saveData.sportsType))
     {
         button = compo_button_create_by_image(frm,UI_BUF_I341001_3_EXERCISE_2_MOTION_TARGET_SETING_DIS_BIN);
         compo_button_set_pos(button,19 + 150 / 2,264 + 90 / 2);
@@ -146,6 +159,10 @@ compo_form_t *func_sport_sub_target_form_create(void)
         button = compo_button_create_by_image(frm,UI_BUF_I341001_3_EXERCISE_2_MOTION_TARGET_NO_GOAL01_BIN);
         compo_button_set_pos(button,19 + 150 / 2,264 + 90 / 2);
         compo_setid(button,COMPO_ID_BTN_NOGOL);
+
+        textbox = compo_textbox_create(frm, 10);/// 数据
+        compo_textbox_set_pos(textbox,198 + 150 / 2,360 + 36 / 2);
+        compo_textbox_set(textbox,"无目标");
     }
 
     __this = frm;
