@@ -38,7 +38,9 @@
 #if UTE_MODULE_TIME_ZONE_SETTING_SUPPORT
 #include "ute_module_timezonesetting.h"
 #endif
-
+#if UTE_MODULE_DRINK_WATER_NOTIFY_SCREEN_SUPPORT
+#include "ute_module_drinkwater.h"
+#endif
 /**
 *@brief        设置时间12H或者24H格式，公里英里设置
 *@details      解析协议
@@ -1361,6 +1363,48 @@ void uteModuleProtocolSocialAppSelectParam(uint8_t*receive,uint8_t length)
     }
 }
 #endif
+
+/**
+*@brief       设置喝水提醒参数
+*@details
+*@param[in] uint8_t*receive
+*@param[in] uint8_t length
+*@author       黄鹤
+*@date       2022-03-30
+*/
+void uteModuleProtocolSetDrinkWater(uint8_t*receive,uint8_t length)
+{
+#if UTE_MODULE_DRINK_WATER_NOTIFY_SCREEN_SUPPORT
+    ute_module_drink_water_data_t param;
+    memset(&param,0,sizeof(ute_module_drink_water_data_t));
+    if(receive[1]==0x01)
+    {
+        param.isOpen = true;
+        param.min = receive[2];
+        if(length >7)
+        {
+            param.startPeriodHour = receive[7];
+            param.startPeriodMin= receive[8];
+            param.endPeriodHour= receive[9];
+            param.endPeriodMin= receive[10];
+            param.isOpenNoonSleep =  receive[11];
+            param.startNoonSleepHour= receive[12];
+            param.startNoonSleepMin= receive[13];
+            param.endNoonSleepHour= receive[14];
+            param.endNoonSleepMin = receive[15];
+        }
+    }
+    else
+    {
+        param.isOpen = false;
+    }
+    uint8_t response[2];
+    response[0] = receive[0];
+    response[1] = receive[1];
+    uteModuleProfileBleSendToPhone(&response[0],2);
+    uteModuleDrinkWaterSaveParam(&param);
+#endif
+}
 
 /**
 *@brief       设置久坐提醒参数
@@ -3142,7 +3186,7 @@ const ute_module_protocol_cmd_list_t uteModuleProtocolCmdList[]=
     {.privateCmd = CMD_QUICK_REPLY_GET_PHONE_NUMBER,.publicCmd=CMD_QUICK_REPLY_GET_PHONE_NUMBER,.function=uteModuleProtocolQuickReply},
     {.privateCmd = CMD_QUICK_REPLY_CONTENT,.publicCmd=CMD_QUICK_REPLY_CONTENT,.function=uteModuleProtocolQuickReply},
     {.privateCmd = CMD_QUICK_REPLY_CTRL,.publicCmd=CMD_QUICK_REPLY_CTRL,.function=uteModuleProtocolQuickReply},
-    // {.privateCmd = CMD_SET_DRINK_WATER_PARAM,.publicCmd=CMD_SET_DRINK_WATER_PARAM,.function=uteModuleProtocolSetDrinkWater},
+    {.privateCmd = CMD_SET_DRINK_WATER_PARAM,.publicCmd=CMD_SET_DRINK_WATER_PARAM,.function=uteModuleProtocolSetDrinkWater},
     {.privateCmd = CMD_TODAY_TARGET_CTRL,.publicCmd=CMD_TODAY_TARGET_CTRL,.function=uteModuleProtocolTodayTargetCtrl},
     // {.privateCmd = CMD_SYNC_CYWEE_SWIM_DATA,.publicCmd=CMD_SYNC_CYWEE_SWIM_DATA,.function=uteModuleProtocolSyncCyweeSwimData},
     {.privateCmd = CMD_SPORTS_TARGET_SELECT,.publicCmd=CMD_SPORTS_TARGET_SELECT,.function=uteModuleProtocolSportsTargetSelect},
