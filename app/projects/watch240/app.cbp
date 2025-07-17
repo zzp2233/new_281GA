@@ -104,6 +104,7 @@
 			<Add directory="../../../ute/drv/magnetic" />
 			<Add directory="../../../ute/module/timezonesetting" />
 			<Add directory="../../../ute/module/sportTarget" />
+			<Add directory="../../../ute/module/drinkwater" />
 		</Compiler>
 		<Linker>
 			<Add option="-T$(TARGET_OBJECT_DIR)ram.o" />
@@ -244,6 +245,10 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="../../../ute/module/crc/ute_module_crc.h" />
+		<Unit filename="../../../ute/module/drinkwater/ute_module_drinkwater.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../ute/module/drinkwater/ute_module_drinkwater.h" />
 		<Unit filename="../../../ute/module/emotionPressure/ute_module_emotionPressure.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1621,10 +1626,6 @@
 		<Unit filename="ui.h" />
 		<Unit filename="ui_external.h" />
 		<Unit filename="xcfg.h" />
-		<Extensions>
-			<code_completion />
-			<envvars />
-			<debugger />
-		</Extensions>
+		<Extensions />
 	</Project>
 </CodeBlocks_project_file>

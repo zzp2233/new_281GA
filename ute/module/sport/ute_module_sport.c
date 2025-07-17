@@ -2002,10 +2002,6 @@ void uteModuleSportEverySecond(void)
     {
         return;
     }
-    /*喝水提醒，定时提醒，不需要判是否佩戴*/
-#if UTE_MODULE_DRINK_WATER_NOTIFY_SCREEN_SUPPORT
-    uteModuleDrinkWaterHandler(time);
-#endif
 #if APP_STAND_SPORT_STEP_KCAL_DISTANCE_NOTIFY_SUPPORT
     uteModuleSportTodayTargetHandler();
 #endif
