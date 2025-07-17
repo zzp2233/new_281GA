@@ -18,6 +18,7 @@ enum
     COMPO_ID_BTN_TAG = 1,
     COMPO_ID_BTN_STAR,
     COMPO_ID_TXT_VAL,
+    COMPO_ID_TXT_UNT,
 
     COMPO_ID_BTN_TIME,
     COMPO_ID_BTN_KCAL,
@@ -79,13 +80,12 @@ compo_form_t *func_sport_sub_set_form_create(void)
     char txt_buf[20];
 
     ///设置标题栏
-    printf("czh line %d sys_cb.sport_idx = %d\n",__LINE__,sys_cb.sport_idx);
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[func_sport_get_str(sys_cb.sport_idx)]);
 
     compo_picturebox_t *pic;
     pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_HEART_MAX_BIN);
-    compo_picturebox_set_pos(pic, 108 + 50 / 2, 126 + 44 / 2);
+    compo_picturebox_set_pos(pic, 88 + 50 / 2, 126 + 44 / 2);
 
 
     compo_button_t *button = compo_button_create_by_image(frm,UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_GO00_BIN);
@@ -94,7 +94,7 @@ compo_form_t *func_sport_sub_set_form_create(void)
 
     compo_textbox_t *textbox = compo_textbox_create(frm, 3);/// 数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_64_BIN);
-    compo_textbox_set_pos(textbox,166,98);
+    compo_textbox_set_pos(textbox,146,98);
     compo_textbox_set_align_center(textbox, false);
     if(heart_value)
     {
@@ -110,8 +110,9 @@ compo_form_t *func_sport_sub_set_form_create(void)
 
     textbox = compo_textbox_create(frm, 6);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,176+txt_leng.wid,136,100, widget_text_get_max_height());
+    compo_textbox_set_location(textbox,156+txt_leng.wid,136,100, widget_text_get_max_height());
     compo_textbox_set(textbox,i18n[STR_PER_MINUTE]);
+    compo_setid(textbox,COMPO_ID_TXT_UNT);
 
     textbox = compo_textbox_create(frm, 20);
     compo_textbox_set_align_center(textbox, false);
@@ -196,17 +197,17 @@ static void func_sport_sub_set_process(void)
     int heart_value = uteModuleHeartGetHeartValue();
     f_sport_sub_set_list_t* f_sport_sub_set = (f_sport_sub_set_list_t *)func_cb.f_cb;
     compo_textbox_t *textbox = compo_getobj_byid(COMPO_ID_TXT_VAL);
+    compo_textbox_t *textbox_unt = compo_getobj_byid(COMPO_ID_TXT_UNT);
     switch(page_type)
     {
         case MAIN_PAGE:
-            if(f_sport_sub_set->no_wear_flag == false)
-            {
-                msgbox(i18n[STR_WEAR_CHECK], NULL, NULL, MSGBOX_MODE_BTN_OK, MSGBOX_MSG_TYPE_NONE);
-            }
-            f_sport_sub_set->no_wear_flag = true;
             if(tick_check_expire(f_sport_sub_set->tick, 500))
             {
                 f_sport_sub_set->tick = tick_get();
+                if(!uteModuleHeartIsWear())
+                {
+                    msgbox(i18n[STR_WEAR_CHECK], NULL, NULL, MSGBOX_MODE_BTN_OK, MSGBOX_MSG_TYPE_NONE);
+                }
                 if(heart_value)
                 {
                     snprintf(txt_buf,sizeof(txt_buf),"%d",heart_value);
@@ -216,6 +217,9 @@ static void func_sport_sub_set_process(void)
                     snprintf(txt_buf,sizeof(txt_buf),"--");
                 }
                 compo_textbox_set(textbox,txt_buf);
+
+                area_t txt_leng = widget_text_get_area(textbox->txt);
+                compo_textbox_set_location(textbox_unt,156+txt_leng.wid,136,100, widget_text_get_max_height());
             }
             break;
         case SET_PAGE:
