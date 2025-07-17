@@ -63,9 +63,9 @@ static void func_binding_notify_process(void)
 {
     f_binding_notify_t *f_binding = (f_binding_notify_t *)func_cb.f_cb;
     func_process();
-    if (tick_check_expire(f_binding->tick, 4 * 1000))
+    if (tick_check_expire(f_binding->tick, 5 * 1000))
     {
-        if (uteModuleAppBindingGetBindingNotify())
+        if (uteModuleAppBindingGetOurAppConnection())
         {
             task_stack_init();  // 任务堆栈
             latest_task_init(); // 最近任务

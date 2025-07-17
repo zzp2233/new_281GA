@@ -225,11 +225,11 @@ compo_form_t *func_wrist_sub_set_form_create(void)
     }
 
     compo_button_t * btn_hour = compo_button_create(frm);///小时滑动按钮 UI_BUF_I330001_PUBLIC_KUANG_BLUE_BIN
-    compo_button_set_location(btn_hour,uteModuleSystemtime12HOn() ? TXT_12_HOUR_X : TXT_24_HOUR_X,58+CENTER_TXT_Y,70,CENTER_TXT_Y*2);
+    compo_button_set_location(btn_hour,uteModuleSystemtime12HOn() ? TXT_12_HOUR_X : TXT_24_HOUR_X, 58+CENTER_TXT_Y, 80, CENTER_TXT_Y/2*5);
     compo_setid(btn_hour,COMPO_ID_BTN_HOUR_BG);
 
     compo_button_t * btn_min = compo_button_create(frm);///分钟滑动按钮 UI_BUF_I330001_PUBLIC_KUANG_BLUE_BIN
-    compo_button_set_location(btn_min,uteModuleSystemtime12HOn() ? TXT_12_MIN_X : TXT_24_MIN_X,58+CENTER_TXT_Y,70,CENTER_TXT_Y*2);
+    compo_button_set_location(btn_min,uteModuleSystemtime12HOn() ? TXT_12_MIN_X : TXT_24_MIN_X, 58+CENTER_TXT_Y, 80, CENTER_TXT_Y/2*5);
     compo_setid(btn_min,COMPO_ID_BTN_MIN_BG);
 
     compo_button_t * btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_28_SET_CONFIRM_BIN);///确定按钮
@@ -278,18 +278,8 @@ static void func_wrist_sub_set_button_click(void)
                 }
             }
             hourmin = (hour << 8) | (min & 0xff);
-            //if(uteModuleLiftWristGetTimeStatus() == LIFT_WRIST_END_TIME)
-            {
-                //sys_cb.wrist_end_time_sec = hour*3600+min*60;
-                //uteModuleLiftWristSetTimeStatus(LIFT_WRIST_END_TIME);
-                uteModuleLiftWristSetTime(hourmin);
-            }
-            // else
-            //{
-            //sys_cb.wrist_start_time_sec = hour*3600+min*60;
-            //uteModuleNotDisturbSetTimeStatus(NOT_DISTURB_START_TIME);
-            //uteModuleNotDisturbSetTime(sys_cb.wrist_start_time_sec / 60);
-            //}
+            uteModuleLiftWristSetTime(hourmin);
+
             uteTaskGuiStartScreen(FUNC_SET_SUB_WRIST, 0, __func__);
         }
         break;
@@ -328,7 +318,7 @@ static void func_wrist_sub_move(void)
 
     if(f_wrist_set->touch_flag == true)
     {
-        s8 txt_buf[20];
+        char txt_buf[20];
         s32 dx, dy;
         f_wrist_set->touch_flag = ctp_get_dxy(&dx, &dy);
         if(f_wrist_set->touch_flag == true)//触摸状态
@@ -516,21 +506,16 @@ static void func_wrist_sub_set_process(void)
 static void func_wrist_sub_set_message(size_msg_t msg)
 {
 
-    f_wrist_sub_set_t *f_wrist_set = (f_wrist_sub_set_t*) func_cb.f_cb;
+    //f_wrist_sub_set_t *f_wrist_set = (f_wrist_sub_set_t*) func_cb.f_cb;
     switch (msg)
     {
         case MSG_CTP_CLICK:
             func_wrist_sub_set_button_click();
             break;
         case MSG_CTP_TOUCH:
-#if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT|| GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT
-            func_wrist_sub_set_timer_pic_bg();
-#elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT \
-      || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
             func_wrist_sub_set_timer_mode();
-#endif
             break;
-        case MSG_SYS_500MS:
+        //case MSG_SYS_500MS:
         // printf("am_pm_flag:%d\n",f_wrist_set->am_pm_flag);
         default:
             func_message(msg);
