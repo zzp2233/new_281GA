@@ -190,23 +190,7 @@ typedef struct f_wrist_t_
     int moveto_iy;                  //设置自动移到的目标菜单iy
     point_t moveto;                 //设定自动移到的坐标
     u8 time_scale;
-    //uint16_t start_time_sec;
-    //uint16_t end_time_sec;
 } f_wrist_t;
-
-//enum
-//{
-//    //card
-//    COMPO_CARD_START = 1,
-//    COMPO_CARD_1,
-//    COMPO_CARD_END,
-//};
-
-//static const u32 tbl_wrist_switch_res[] =
-//{
-//    UI_BUF_I341001_28_SET_SWITCH_OPEN_BUTTON_BIN,   //ON
-//    UI_BUF_I341001_28_SET_SWITCH_CLOSE_BUTTON_BIN,  //OFF
-//};
 
 static void switch_set_sub_wrist(void)
 {
@@ -328,7 +312,7 @@ static const ui_handle_t ui_handle =
                 .y      = 96-57 - 106/2,
                 .w      = 150,
                 .h      = 34,
-                .str_id = STR_SETTING_UP,
+                .str_id = STR_DISTURD_ALL,
                 .res    = UI_BUF_0FONT_FONT_BIN,
                 .center = false,
                 .wordwrap = false,
@@ -375,7 +359,7 @@ static const ui_handle_t ui_handle =
                 .y      = 38 - 106/2,
                 .w      = 150,
                 .h      = 34,
-                .str_id = STR_SETTING_UP,
+                .str_id = STR_DISTURD_TIM,
                 .res    = UI_BUF_0FONT_FONT_BIN,
                 .center = false,
                 .wordwrap = false,
@@ -677,11 +661,7 @@ compo_form_t *func_set_sub_wrist_form_create(void)
         widget_text_set_color(wrist_start_time->text[ui_handle.wrist_start_time.text[i].idx], make_color(ui_handle.wrist_start_time.text[i].color.r, ui_handle.wrist_start_time.text[i].color.g, ui_handle.wrist_start_time.text[i].color.b));
         compo_cardbox_text_set_location(wrist_start_time, ui_handle.wrist_start_time.text[i].idx, ui_handle.wrist_start_time.text[i].x, ui_handle.wrist_start_time.text[i].y,
                                         ui_handle.wrist_start_time.text[i].w, ui_handle.wrist_start_time.text[i].h);
-//        if(uteModuleLiftWristIsOpenScheduled() == 0)
-//        {
-//            sys_cb.wrist_start_time_sec = 0;
-//            sys_cb.wrist_end_time_sec = 0;
-//        }
+
         u8 hour = uteModuleLiftWristGetTime(LIFT_WRIST_START_TIME) >> 8 & 0xff;
         u8 min  = uteModuleLiftWristGetTime(LIFT_WRIST_START_TIME) & 0xff;
         u8 am_pm = 0;
@@ -742,11 +722,6 @@ compo_form_t *func_set_sub_wrist_form_create(void)
         compo_cardbox_text_set_location(wrist_end_time, ui_handle.wrist_end_time.text[i].idx, ui_handle.wrist_end_time.text[i].x, ui_handle.wrist_end_time.text[i].y,
                                         ui_handle.wrist_end_time.text[i].w, ui_handle.wrist_end_time.text[i].h);
 
-//        if(uteModuleLiftWristIsOpenScheduled() == 0)
-//        {
-//            sys_cb.wrist_start_time_sec = 0;
-//            sys_cb.wrist_end_time_sec = 0;
-//        }
         u8 hour = uteModuleLiftWristGetTime(LIFT_WRIST_END_TIME) >> 8 & 0xff;
         u8 min  = uteModuleLiftWristGetTime(LIFT_WRIST_END_TIME) & 0xff;
         u8 am_pm = 0;
@@ -858,22 +833,16 @@ static void func_wrist_card_click(void)
             {
                 //if (msgbox((char *)i18n[STR_WRIST_TIM_CTT], NULL, NULL, MSGBOX_MODE_BTN_OKCANCEL, MSGBOX_MSG_TYPE_NONE) == MSGBOX_RES_OK)
                 {
-                    //if (uteModuleLiftWristIsOpen() == false)
-                    {
-                        uteModuleLiftWristSetOpenStatus(true);
-                        //uteModuleNotDisturbAllDaySwitch();
-                        uteModuleLiftWristSetScheduled(false);
-                        uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_ALLDAY_OPEN);
-                    }
+                    uteModuleLiftWristSetOpenStatus(true);
+                    uteModuleLiftWristSetScheduled(false);
+                    uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_ALLDAY_OPEN);
                 }
             }
             else
             {
                 uteModuleLiftWristSetOpenStatus(false);
                 uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_CLOSE);
-                //uteModuleNotDisturbAllDaySwitch();
             }
-            //uteModuleNotDisturbSetOpenStatus(uteModuleLiftWristIsOpen());
         }
         else if (compo_id == ui_handle.wrist_def_card.id)         //定时翻腕
         {
@@ -881,13 +850,9 @@ static void func_wrist_card_click(void)
             {
                 //if (msgbox((char *)i18n[STR_WRIST_TIM_CTT], NULL, NULL, MSGBOX_MODE_BTN_OKCANCEL, MSGBOX_MSG_TYPE_NONE) == MSGBOX_RES_OK)
                 {
-                    //if(uteModuleLiftWristIsOpenScheduled() == false)
-                    {
-                        uteModuleLiftWristSetScheduled(true);
-                        //uteModuleNotDisturbScheduledSwitch();
-                        uteModuleLiftWristSetOpenStatus(false);
-                        uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_SCHEDULED_OPEN);
-                    }
+                    uteModuleLiftWristSetScheduled(true);
+                    uteModuleLiftWristSetOpenStatus(false);
+                    uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_SCHEDULED_OPEN);
                 }
             }
             else
@@ -925,50 +890,6 @@ static void func_wrist_card_click(void)
     func_set_sub_wrist_state_update();
     func_set_sub_wrist_disp_update();
 }
-
-
-//抬腕亮屏页面
-/*compo_form_t *func_set_sub_wrist_form_create(void)
-{
-    //新建窗体
-    compo_form_t *frm = compo_form_create(true);
-
-    //设置标题栏
-    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, i18n[STR_SETTING_UP]);
-
-    //创建卡片
-    compo_cardbox_t * card = compo_cardbox_create(frm, 1, 1, 1, 320, 100);
-    compo_cardbox_set_visible(card, true);
-    compo_cardbox_set_location(card, 24 + 320/2, 60 + 100/2, 320, 100);
-    compo_setid(card, COMPO_CARD_1);
-
-    compo_cardbox_rect_set_color(card, 0, COLOR_BLACK);
-    compo_cardbox_rect_set_location(card, 0, 0, 0, 320, 100, 16);
-
-    compo_cardbox_icon_set_location(card, 0,
-                                    320/2 - 5 - gui_image_get_size(tbl_wrist_switch_res[0]).wid/2,
-                                    0, gui_image_get_size(tbl_wrist_switch_res[0]).wid, gui_image_get_size(tbl_wrist_switch_res[0]).hei);
-
-    if(uteModuleSportGetIsOpenHandScreenOn())
-    {
-        compo_cardbox_icon_set(card, 0, tbl_wrist_switch_res[0]);
-    }
-    else
-    {
-        compo_cardbox_icon_set(card, 0, tbl_wrist_switch_res[1]);
-    }
-
-    compo_cardbox_text_set_font(card, 0, UI_BUF_0FONT_FONT_BIN);
-    compo_cardbox_text_set_location(card, 0, 10-320/2, -14,
-                                    320 - gui_image_get_size(tbl_wrist_switch_res[0]).wid - 50,
-                                    30);
-    compo_cardbox_text_set_align_center(card, 0, false);
-    widget_text_set_color(card->text[0], make_color(255,255,255));
-    compo_cardbox_text_set(card, 0, i18n[STR_SETTING_UP]);
-
-    return frm;
-}*/
 
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
 

@@ -10,6 +10,7 @@
 #include "ute_module_call.h"
 #include "ute_module_localRingtone.h"
 #include "ute_module_bedside_mode.h"
+#include "ute_module_gui_common.h"
 
 #if UTE_MODULE_SCREENS_DWON_MENU_SUPPORT
 
@@ -1298,7 +1299,9 @@ enum
     COMPO_ID_BTN_LIGHT,         //亮度调节
     COMPO_ID_BTN_DISCURD,       //勿扰模式开关
     COMPO_ID_BTN_WIRST,         //抬婉亮屏
+#if UTE_MODULE_POWER_SAVING_SUPPORT
     COMPO_ID_BTN_POWER_SAVE,    //省电模式
+#endif
     COMPO_ID_BTN_MUTE,          //静音模式开关
     COMPO_ID_BTN_VOICE,         //音量调节
     COMPO_ID_BTN_SETTING,       //设置
@@ -1334,7 +1337,9 @@ static const  dropdown_disp_btn_item_t tbl_dropdown_disp_btn_item[] =
     {UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_BRIGHTNESS_BIN,          COMPO_ID_BTN_LIGHT,      249 + ICON_W,109 + ICON_H},//亮度调节
     {UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_DO_NOT_DISTURB_BIN,      COMPO_ID_BTN_DISCURD,    29  + ICON_W,217 + ICON_H},///勿扰模式开关
     {UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_PHONE_VIBRATION_BIN,     COMPO_ID_BTN_WIRST,      139 + ICON_W,217 + ICON_H},//翻腕开关
+#if UTE_MODULE_POWER_SAVING_SUPPORT
     {UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_POWER_SAVING_BIN,        COMPO_ID_BTN_POWER_SAVE, 249 + ICON_W,217 + ICON_H},///省电模式
+#endif
     {UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_SOUND_OFF_BIN,           COMPO_ID_BTN_MUTE,       29  + ICON_W,325 + ICON_H},///勿扰模式
     {UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_SOUND_BIN,               COMPO_ID_BTN_VOICE,      139 + ICON_W,325 + ICON_H},///音量调节
     {UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_SETTING_BIN,             COMPO_ID_BTN_SETTING,    249 + ICON_W,325 + ICON_H},///设置
@@ -1471,6 +1476,24 @@ static void func_clock_sub_dropdown_disturb_pic_update(void)
     }
 
 }
+
+//省电模式更新
+#if UTE_MODULE_POWER_SAVING_SUPPORT
+static void get_saving_mode_update(void)
+{
+    compo_button_t *saving_pic = compo_getobj_byid(COMPO_ID_BTN_POWER_SAVE);
+
+    if(uteModuleGuiCommonGetPowerSavingModeOpen())
+    {
+        compo_button_set_bgimg(saving_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_BLUE_POWER_SAVING_BIN);
+    }
+    else
+    {
+        compo_button_set_bgimg(saving_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_POWER_SAVING_BIN);
+    }
+}
+#endif
+
 //菜单id更新
 static void get_menu_idx_update(void)
 {
@@ -1570,6 +1593,9 @@ static void func_clock_sub_dropdown_form_create(void)
     func_clock_sub_dropdown_bluetooth_btn_pic_update();////下拉蓝牙按钮更新
     func_clock_sub_dropdown_mute_pic_update();          //静音更新
     func_clock_sub_dropdown_disturb_pic_update();       //勿扰
+#if UTE_MODULE_POWER_SAVING_SUPPORT
+    get_saving_mode_update();                           //省电
+#endif
     func_clock_sub_dropdown_wrist_pic_update();//下拉抬婉亮屏按钮更新
     //func_clock_sub_dropdown_menu_pic_update();//下拉菜单->菜单切换按钮更新
     func_clock_sub_dropdown_bedside_mode_pic_update(); // 下拉床头钟图标更新
@@ -1756,6 +1782,20 @@ static void func_clock_sub_dropdown_click_handler(void)
             func_clock_sub_dropdown_disturb_pic_update();
         }
         break;
+#if UTE_MODULE_POWER_SAVING_SUPPORT
+        case COMPO_ID_BTN_POWER_SAVE:
+            if(uteModuleGuiCommonGetPowerSavingModeOpen())
+            {
+                uteModuleGuiCommonSetPowerSavingModeOpen(false);
+            }
+            else
+            {
+                uteModuleGuiCommonSetPowerSavingModeOpen(true);
+            }
+            tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
+            get_saving_mode_update();
+            break;
+#endif
         case COMPO_ID_BTN_MUTE:
             if(uteModuleLocalRingtoneGetMuteStatus())
             {
