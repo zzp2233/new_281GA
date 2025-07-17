@@ -5,6 +5,7 @@
 #include "ute_drv_battery_common.h"
 #include "func_cover.h"
 #include "ute_drv_motor.h"
+#include "ute_module_sportTarget.h"
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
 #else
@@ -1020,9 +1021,14 @@ static void get_sport_taget_text(compo_listbox_item_t *list)
 {
     for(u8 i; i < SPORT_MAIN_NUM; i++)
     {
-        if(1)
+        uteModuleSportTargetMoreGetMoreFromIndex(tbl_sport_list_sort[i].vidx);
+        if(uteModuleSportTargetGetIsNoTarget())
         {
             list[i].str_idx1 = STR_GOAL_ACHIEVE;
+        }
+        else
+        {
+            list[i].str_idx1 = STR_NO_MSG;//无目标
         }
     }
 }
@@ -1138,8 +1144,11 @@ static void func_sport_list_icon_click(void)
         return;
     }
 
+    //uteModuleSportStartMoreSports(tbl_sport_list_sort[icon_idx].vidx, 1, 0);
+    uteModuleSportTargetSetShowIndex(uteModuleSportFindHundredSportIndexByMode(tbl_sport_list_sort[icon_idx].vidx));
+    uteModuleSportTargetMoreGetMoreFromIndex(uteModuleSportTargetGetShowIndex());
     uteTaskGuiStartScreen(FUNC_SPORT_SUB_SET, 0, __func__);
-    uteModuleSportStartMoreSports(tbl_sport_list_sort[icon_idx].vidx, 1, 0);
+    printf("line %d,id = %d\n",__LINE__,uteModuleSportTargetGetShowIndex());
     sys_cb.sport_idx = tbl_sport_list_sort[icon_idx].vidx;
 
 }

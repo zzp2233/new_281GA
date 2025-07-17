@@ -4357,9 +4357,9 @@ void uteModuleSportStartMoreSportsMsgHandler(uint32_t param)
     /*! 跳转界面zn.zeng, 2021-11-11  */
     // uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORTS_DETAIL_ID);      //运动RUNING界面
     //func_switch_to(FUNC_SPORT_SUB_RUN, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);
-#if !UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
+
     uteTaskGuiStartScreen(FUNC_SPORT_SWITCH, 0, __func__);
-#endif
+
     sys_cb.sport_app_disconnect = false;
     if(sportsType==SPORT_TYPE_JUMP_ROPE)
     {

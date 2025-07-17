@@ -6,6 +6,8 @@
 #include "func_cover.h"
 #include "ute_drv_motor.h"
 #include "ute_module_heart.h"
+#include "ute_module_sportTarget.h"
+#include "ute_application_common.h"
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
 #else
@@ -55,6 +57,7 @@ SET_MODE sport_get_mode(void)
 typedef struct f_sport_sub_set_list_t_
 {
     bool no_wear_flag;
+    bool click_is_enable;
     u32 tick;
 } f_sport_sub_set_list_t;
 
@@ -77,6 +80,8 @@ compo_form_t *func_sport_sub_set_form_create(void)
     //新建窗体和背景
     compo_form_t *frm = compo_form_create(true);
     int heart_value = uteModuleHeartGetHeartValue();
+    uint8_t sportType = uteModuleSportGetAPPSendGPSType();
+
     char txt_buf[20];
 
     ///设置标题栏
@@ -86,9 +91,14 @@ compo_form_t *func_sport_sub_set_form_create(void)
     compo_picturebox_t *pic;
     pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_HEART_MAX_BIN);
     compo_picturebox_set_pos(pic, 88 + 50 / 2, 126 + 44 / 2);
+    if(func_cb.sta == FUNC_SPORT_SUB_SET)
+    {
+        f_sport_sub_set_list_t* f_sport_sub_set = (f_sport_sub_set_list_t *)func_cb.f_cb;
+        f_sport_sub_set->click_is_enable = (sportType == 0 && uteModuleSportGetMemoryFullType() == 0) ? true :false;
 
-
-    compo_button_t *button = compo_button_create_by_image(frm,UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_GO00_BIN);
+    }
+    u32 index = (sportType == 0 && uteModuleSportGetMemoryFullType() == 0) ? UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_GO01_BIN:UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_GO00_BIN;
+    compo_button_t *button = compo_button_create_by_image(frm,index);
     compo_button_set_pos(button,GUI_SCREEN_CENTER_X,252 + 158 / 2);
     compo_setid(button,COMPO_ID_BTN_STAR);
 
@@ -198,12 +208,26 @@ static void func_sport_sub_set_process(void)
     f_sport_sub_set_list_t* f_sport_sub_set = (f_sport_sub_set_list_t *)func_cb.f_cb;
     compo_textbox_t *textbox = compo_getobj_byid(COMPO_ID_TXT_VAL);
     compo_textbox_t *textbox_unt = compo_getobj_byid(COMPO_ID_TXT_UNT);
+    compo_button_t *button = compo_getobj_byid(COMPO_ID_BTN_STAR);
     switch(page_type)
     {
         case MAIN_PAGE:
             if(tick_check_expire(f_sport_sub_set->tick, 500))
             {
                 f_sport_sub_set->tick = tick_get();
+                if(ble_is_connect() && f_sport_sub_set->click_is_enable == false)
+                {
+                    uteModuleSportSetGPSStatus(GPS_LACATION_IDLE);
+                    uteModuleSportSendMoreSportsGetGPSStatus(0x02);//ask APP no need send GPS
+                    printf("czh line %d\n",__LINE__);
+                }
+                if (uteModuleSportGetGPSStatus() == GPS_LACATION_OK)
+                {
+                    printf("czh line %d\n",__LINE__);
+                    f_sport_sub_set->click_is_enable = true;
+                }
+                u32 index = f_sport_sub_set->click_is_enable ? UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_GO01_BIN:UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_GO00_BIN;
+                compo_button_set_bgimg(button,index);
                 if(!uteModuleHeartIsWear())
                 {
                     msgbox(i18n[STR_WEAR_CHECK], NULL, NULL, MSGBOX_MODE_BTN_OK, MSGBOX_MSG_TYPE_NONE);
@@ -230,6 +254,8 @@ static void func_sport_sub_set_process(void)
 
 static void func_sport_main_page_click()
 {
+    f_sport_sub_set_list_t* f_sport_sub_set = (f_sport_sub_set_list_t *)func_cb.f_cb;
+    uint8_t sportType = 0;
     int id = compo_get_button_id();
     switch(id)
     {
@@ -239,8 +265,27 @@ static void func_sport_main_page_click()
 
             break;
         case COMPO_ID_BTN_STAR:
-            uteTaskGuiStartScreen(FUNC_SPORT_SWITCH, 0, __func__);
-            uteModuleSportStartMoreSports(sys_cb.sport_idx, 1, 0);
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+            if (uteModuleSportGetMemoryFullType() == FULL_TYPE_IDLE)
+            {
+                if (f_sport_sub_set->click_is_enable)
+                {
+                    uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
+                    uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
+                }
+                else
+                {
+                    uteModuleSportSetGPSStatus(GPS_LACATION_ING);
+                    uteModuleSportSendMoreSportsGetGPSStatus(0x01);
+                }
+            }
+            else
+            {
+                //not enough memory
+                ;//空间不足
+            }
+
+#endif
             break;
     }
 }
