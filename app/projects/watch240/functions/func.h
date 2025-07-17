@@ -120,6 +120,7 @@ enum
 #endif // UTE_MODULE_SCREENS_SPORT_SUPPORT
 #if UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
     FUNC_SPORT_SUB_SET,                 //运动设置
+    FUNC_SPORT_SUB_SET_LIST,                 //运动设置列表
 #endif //UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
     FUNC_SPORT_CONFIG,                  //运动配置
     FUNC_SPORT_SUB_RUN,                 //运动--室内跑步
@@ -158,6 +159,7 @@ enum
 #endif // UTE_MODULE_SCREENS_SETTING_SUPPORT
     FUNC_SET_SUB_DOUSING,               //设置--熄屏
     FUNC_SET_SUB_WRIST,                 //设置--抬腕
+    FUNC_WRIST_SUB_SET,                 //设置--抬腕--定时
     FUNC_SET_SUB_DISTURD,               //设置--勿扰
     FUNC_DISTURD_SUB_SET,               //勿扰--时间设置
     FUNC_SET_SUB_SAV,                   //设置--声音与振动

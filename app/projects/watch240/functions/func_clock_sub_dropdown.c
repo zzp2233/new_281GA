@@ -1791,6 +1791,29 @@ static void func_clock_sub_dropdown_click_handler(void)
         case COMPO_ID_BTN_WIRST:
             switch_set_sub_wrist();
             func_clock_sub_dropdown_wrist_pic_update();
+            ute_quick_switch_t quick;
+            uteApplicationCommonGetQuickSwitchStatus(&quick);
+            if (quick.isTurnTheWrist)
+            {
+                if(uteModuleLiftWristGetOldOpenStatus())
+                {
+                    uteModuleLiftWristSetOpenStatus(true);
+                }
+                else if(uteModuleLiftWristGetOldScheduledOpenStatus())
+                {
+                    uteModuleLiftWristSetScheduled(true);
+                }
+                else
+                {
+                    uteModuleLiftWristSetOpenStatus(true);
+                }
+            }
+            else
+            {
+                uteModuleLiftWristSetOpenStatus(false);
+                uteModuleLiftWristSetScheduled(false);
+                uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_CLOSE);
+            }
             break;
 #if UTE_MODULE_BEDSIDE_MODE_SUPPORT
         case COMPO_ID_BTN_BEDSIDE_MODE:

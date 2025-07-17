@@ -767,7 +767,7 @@ void uteApplicationCommonEverySecond(void)
         if(quick.isNotDisturb)
         {
             quick.isNotDisturb = false;
-            uteApplicationCommonSetQuickSwitchStatus(quick);
+            uteApplicationCommonSetQuickSwitchStatus(&quick);
         }
         if(uteModuleLiftWristIsOpen())
         {
