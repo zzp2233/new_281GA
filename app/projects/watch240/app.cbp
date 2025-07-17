@@ -103,6 +103,7 @@
 			<Add directory="../../../ute/module/compass" />
 			<Add directory="../../../ute/drv/magnetic" />
 			<Add directory="../../../ute/module/timezonesetting" />
+			<Add directory="../../../ute/module/sportTarget" />
 		</Compiler>
 		<Linker>
 			<Add option="-T$(TARGET_OBJECT_DIR)ram.o" />
@@ -1617,6 +1618,10 @@
 		<Unit filename="ui.h" />
 		<Unit filename="ui_external.h" />
 		<Unit filename="xcfg.h" />
-		<Extensions />
+		<Extensions>
+			<code_completion />
+			<envvars />
+			<debugger />
+		</Extensions>
 	</Project>
 </CodeBlocks_project_file>
