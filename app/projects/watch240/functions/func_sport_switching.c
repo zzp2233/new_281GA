@@ -648,7 +648,98 @@ static void func_sport_animation(void)
         }
     }
 }
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+#define SPORT_ANIM_AMP_STEP             2       //图片放大步进数
+#define SPORT_ANIM_RED_STEP             8       //图片缩小步进数
+#define SPORT_ANIM_DELAY                30      //图片等待时间
+#define SPORT_ANIM_ENTER_HEIGHT         50      //图片入场的高度
+#define SPORT_ANIM_EXIT_HEIGHT          20      //图片退出的高度
 
+
+typedef struct f_sport_switching_t_
+{
+    compo_picturebox_t *pic;
+    u8 anim_sta;
+    u8 anim_num;
+    u8 anim_delay;
+
+} f_sport_switching_t;
+
+//ID
+enum
+{
+    COMPO_ID_PIC = 1,
+};
+
+//动画状态
+enum
+{
+    SPORT_ANIM_STA_IDLE,        //空闲，获取图片信息
+    SPORT_ANIM_STA_START,       //开始入场
+    SPORT_ANIM_STA_DELAY,       //等待
+    SPORT_ANIM_STA_NEXT,        //跳转下一张图片
+    SPORT_ANIM_STA_END,         //结束
+};
+
+#define ANIM_MAX_CNT                       ((int)(sizeof(anim_addr_tbl) / sizeof(anim_addr_tbl[0])))
+
+static const u32 anim_addr_tbl[] =      //替换图片即可
+{
+    UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_03_BIN,
+    UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_02_BIN,
+    UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_01_BIN,
+};
+
+//创建运动开始界面窗体
+compo_form_t *func_sport_switching_form_create(void)
+{
+    //新建窗体和背景
+    compo_form_t *frm = compo_form_create(true);
+
+    //创建图片
+    compo_picturebox_t *pic;
+    pic = compo_picturebox_create(frm, anim_addr_tbl[0]);
+    compo_setid(pic, COMPO_ID_PIC);
+    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
+    compo_picturebox_set_visible(pic, false);
+
+    return frm;
+}
+
+#define PIC_W 276
+static void func_sport_animation(void)
+{
+    f_sport_switching_t *f_sport_switching = (f_sport_switching_t *)func_cb.f_cb;
+    compo_picturebox_t *pic = compo_getobj_byid(COMPO_ID_PIC);
+    static u32 ticks;
+    static u8 index =0;
+    static u8 rate = 50;
+    static u8 count = 0;
+    if(tick_check_expire(ticks, 50))
+    {
+        count++;
+        ticks = tick_get();
+        if(index == 0)
+        {
+            rate = (rate > 95) ? 100 : (rate + 5);
+            compo_picturebox_set_size(pic,PIC_W * rate / 100,PIC_W * rate / 100);
+            compo_picturebox_set_visible(pic, true);
+        }
+        if(index == 2 && count >= 20)
+        {
+            index = 0;
+            count = 0;
+            func_cb.sta = FUNC_SPORT_SUB_RUN;
+            task_stack_pop();
+        }
+        if(count >= 20)
+        {
+            index = index >= 2 ? 2 : index + 1;
+            count = 0;
+            compo_picturebox_set(pic,anim_addr_tbl[index]);
+        }
+    }
+}
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
 #define SPORT_ANIM_AMP_STEP             2       //图片放大步进数
