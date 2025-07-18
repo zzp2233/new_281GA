@@ -231,13 +231,12 @@ compo_form_t *func_set_sub_sav_form_create(void)
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_SOUND_AND_VIBRATION]);
 
+    //声音
     compo_cardbox_t *cardbox = compo_cardbox_create(frm, 1, 1, 1, 320, 116);
     compo_cardbox_set_location(cardbox,GUI_SCREEN_CENTER_X,60+116/2,320,116);
     compo_setid(cardbox, COMPO_ID_VOL);
-
     compo_cardbox_rect_set_location(cardbox, 0, 0, 114/2, 320, 1, 16);    //画线
     compo_cardbox_rect_set_color(cardbox,0,make_color(0x29, 0x29, 0x29));
-
     compo_cardbox_icon_set_pos(cardbox, 0, 320-20/2-160, 0);
     compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
     compo_cardbox_text_scroll_process(cardbox, true);
@@ -245,14 +244,12 @@ compo_form_t *func_set_sub_sav_form_create(void)
     compo_cardbox_text_set(cardbox, 0, i18n[STR_VOL]);
     compo_cardbox_text_set_align_center(cardbox, 0, false);
 
-
+    //震动
     cardbox = compo_cardbox_create(frm, 1, 1, 1, 320, 116);
     compo_cardbox_set_location(cardbox, GUI_SCREEN_CENTER_X, 60+116/2+116, 320, 116);
     compo_setid(cardbox, COMPO_ID_MOTOR_GRADE);
-
     compo_cardbox_rect_set_location(cardbox, 0, 0, 114/2, 320, 1, 16);    //画线
-    compo_cardbox_rect_set_color(cardbox,0,make_color(0x29,0x29,0x29));
-
+    compo_cardbox_rect_set_color(cardbox,0,make_color(0x29, 0x29, 0x29));
     compo_cardbox_icon_set_pos(cardbox, 0, 320-20/2-160, 0);
     compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
     compo_cardbox_text_scroll_process(cardbox, true);
@@ -261,12 +258,36 @@ compo_form_t *func_set_sub_sav_form_create(void)
     compo_cardbox_text_set_align_center(cardbox, 0, false);
 
 
-    cardbox = compo_cardbox_create(frm, 1, 1, 1, 320, 116);
-    compo_cardbox_set_location(cardbox,GUI_SCREEN_CENTER_X,60+116/2+116*2,320,116);
+    //静音
+    cardbox = compo_cardbox_create(frm, 0, 1, 1, 320, 116);
+    compo_cardbox_set_location(cardbox, GUI_SCREEN_CENTER_X, 60+116/2+116*2, 320, 116);
+    compo_setid(cardbox, COMPO_ID_MUTE);
+    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-27, 200, 48);
+    compo_cardbox_text_set(cardbox, 0, i18n[STR_MUTE]);
+    compo_cardbox_text_set_align_center(cardbox, 0, false);
+    compo_cardbox_icon_set_location(cardbox, 0, 320-62/2-160, 0-10, 62, 32);
+    compo_cardbox_icon_set(cardbox, 0, uteModuleLocalRingtoneGetMuteStatus()==false ? OFF_PIC : ON_PIC);
+    compo_cardbox_text_scroll_process(cardbox, true);
+
+    compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_SILENT_MODE_PROMAT]));
+    compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, 388+50, 320, 110);
+    compo_textbox_set_multiline(textbox, true);
+    widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
+    compo_textbox_set(textbox, i18n[STR_SILENT_MODE_PROMAT]);
+    compo_textbox_set_forecolor(textbox,make_color(102, 102, 102));
+
+    compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, 388+60+110/2-3, 320, 1);
+    compo_shape_set_color(shape, make_color(0x29, 0x29, 0x29));
+
+
+    //媒体音频
+    cardbox = compo_cardbox_create(frm, 0, 1, 1, 320, 116);
+    compo_cardbox_set_location(cardbox, GUI_SCREEN_CENTER_X, 388+60+110/2+116/2, 320, 116);
     compo_setid(cardbox, COMPO_ID_SAV);
 
-    compo_cardbox_rect_set_location(cardbox,0, 0, 114/2, 320, 1, 16);    //画线
-    compo_cardbox_rect_set_color(cardbox,0,make_color(0x29, 0x29, 0x29));
+//    compo_cardbox_rect_set_location(cardbox,0, 0, 114/2, 320, 1, 16);    //画线
+//    compo_cardbox_rect_set_color(cardbox,0,make_color(0x29, 0x29, 0x29));
 
     compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 200, 48);
     compo_cardbox_text_set(cardbox,0,i18n[STR_MEDIA_VOL]);
@@ -274,24 +295,6 @@ compo_form_t *func_set_sub_sav_form_create(void)
     compo_cardbox_icon_set_location(cardbox, 0, 320-62/2-160, 0, 62, 32);
     compo_cardbox_icon_set(cardbox,0,uteModuleCallIsEntertranmentVoiceOn() ? ON_PIC : OFF_PIC);
     compo_cardbox_text_scroll_process(cardbox, true);
-
-
-    cardbox = compo_cardbox_create(frm, 1, 1, 1, 320, 116);
-    compo_cardbox_set_location(cardbox, GUI_SCREEN_CENTER_X, 60+116/2+116*3, 320, 116);
-    compo_setid(cardbox, COMPO_ID_MUTE);
-    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 200, 48);
-    compo_cardbox_text_set(cardbox, 0, i18n[STR_MUTE]);
-    compo_cardbox_text_set_align_center(cardbox, 0, false);
-    compo_cardbox_icon_set_location(cardbox, 0, 320-62/2-160, 0, 62, 32);
-    compo_cardbox_icon_set(cardbox, 0, uteModuleLocalRingtoneGetMuteStatus()==false ? OFF_PIC : ON_PIC);
-    compo_cardbox_text_scroll_process(cardbox, true);
-
-    compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_SILENT_MODE_PROMAT]));
-    compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X,388+60+116,320,150);
-    compo_textbox_set_multiline(textbox, true);
-    widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
-    compo_textbox_set(textbox, i18n[STR_SILENT_MODE_PROMAT]);
-    compo_textbox_set_forecolor(textbox,make_color(102, 102, 102));
 
     return frm;
 }
