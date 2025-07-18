@@ -2908,20 +2908,7 @@ static void func_soprt_run_move(void)
         {
             s32 dx, dy;
             f_sleep->touch_flag = ctp_get_dxy(&dx, &dy);
-            if(f_sleep->direction == UP_DOWM_DIR)
-            {
-                f_sleep->move_offset   = f_sleep->page_old_y+dy;
-                if(f_sleep->move_offset > -TITLE_BAR_HIGH)
-                {
-                    f_sleep->move_offset = -TITLE_BAR_HIGH;
-                }
-                else if(f_sleep->move_offset < -PAGE_TWO_SIZE)
-                {
-                    f_sleep->move_offset = -PAGE_TWO_SIZE;
-                }
-                widget_page_set_client(func_cb.frm_main->page_body, 0, f_sleep->move_offset);
-            }
-            else if(f_sleep->direction == LEFT_RIGHT_DIR)
+            if(f_sleep->direction == LEFT_RIGHT_DIR)
             {
                 f_sleep->move_offset_x = dx;
                 if(f_sleep->move_offset_x < 0)
@@ -2978,11 +2965,6 @@ static void func_soprt_run_move(void)
                     }
                     f_sleep->page_old_x = f_sleep->move_offset_x;
                     f_sleep->page_old_y = f_sleep->move_offset;
-                }
-                if(f_sleep->direction == UP_DOWM_DIR)
-                {
-                    widget_page_set_client(func_cb.frm_main->page_body, 0, f_sleep->move_offset);
-                    f_sleep->direction = TOUCH_NULL;
                 }
                 else if(f_sleep->direction == LEFT_RIGHT_DIR)
                 {
@@ -3096,6 +3078,8 @@ static void func_sport_sub_run_click_handler(void)
                     uteModuleSportSyncAppSportStatus(ALL_SPORT_STATUS_PAUSE);
                     break;
             }
+            break;
+        case COMPO_ID_BTN_HEART_ABOUT:
             break;
         case COMPO_ID_BTN_SPORT_EXIT:
         {
@@ -7684,9 +7668,11 @@ static void func_sport_sub_run_message(size_msg_t msg)
                && func_sport_get_disp_mode() != LESS_DATA
 #endif
               )
+#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             {
                 f_sport_sub_run->direction = UP_DOWM_DIR;
             }
+#endif
             break;
 #if !UTE_MODULE_SCREENS_SPORT_PAUSE_SUPPORT
         case MSG_CTP_SHORT_LEFT:
