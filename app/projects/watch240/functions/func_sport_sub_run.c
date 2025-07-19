@@ -7777,7 +7777,13 @@ static void func_sport_sub_run_message(size_msg_t msg)
             switch(f_sport_sub_run->page_num)
             {
                 case PAGE_1:
-#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+                    f_sport_sub_run->touch_state = TOUCH_FINISH_STATE;
+                    f_sport_sub_run->touch_flag = false;
+                    f_sport_sub_run->page_num = PAGE_2;
+                    f_sport_sub_run->move_offset_x = GUI_SCREEN_WIDTH;
+                    widget_page_set_client(func_cb.frm_main->page, f_sport_sub_run->move_offset_x, 0);
+#else
                     uteModuleSportSyncAppSportStatus(ALL_SPORT_STATUS_PAUSE);
 #endif
                     break;
@@ -7786,7 +7792,15 @@ static void func_sport_sub_run_message(size_msg_t msg)
 #else
                 case PAGE_2:
 #endif
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+                    f_sport_sub_run->touch_state = TOUCH_FINISH_STATE;
+                    f_sport_sub_run->touch_flag = false;
+                    f_sport_sub_run->page_num = PAGE_1;
+                    f_sport_sub_run->move_offset_x = 0;
+                    widget_page_set_client(func_cb.frm_main->page, f_sport_sub_run->move_offset_x, 0);
+#else
                     uteModuleSportSyncAppSportStatus(ALL_SPORT_STATUS_CONTINUE);
+#endif
                     break;
             }
             uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
