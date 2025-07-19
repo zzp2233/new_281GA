@@ -2634,7 +2634,6 @@ compo_form_t *func_sport_sub_run_form_create(void)
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_location(txt,113,260 + MOVE_Y * 2 + 100 + MOVE_SCEND, 130, 40);
     memset(txt_buf,0,sizeof(txt_buf));
-    data->realTimeSecond = 10;
     if(data->realTimeSecond)
     {
         snprintf(txt_buf,sizeof(txt_buf),"%d",data->realTimeMinute);
@@ -2690,7 +2689,6 @@ compo_form_t *func_sport_sub_run_form_create(void)
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_location(txt,113,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * 2, 130, 40);
     memset(txt_buf,0,sizeof(txt_buf));
-    data->saveData.avgTimeSecond = 10;
     if(data->saveData.avgTimeSecond)
     {
         snprintf(txt_buf,sizeof(txt_buf),"%d",data->saveData.avgTimeMinute);
