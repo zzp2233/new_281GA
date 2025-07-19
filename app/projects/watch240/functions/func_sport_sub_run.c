@@ -2446,6 +2446,12 @@ enum
     SPORT_RUN_STOP=false,
     SPORT_RUN_START=true,
 };
+
+enum
+{
+    MAIN_PAGE,
+    HEART_ABOUT,
+};
 static bool sport_start_flag = false;
 extern u32 func_sport_get_disp_mode(void);//对应运动中显示运动数据种类->不同项目可自行添加->用于运动中与运动结束
 extern u32 func_sport_get_str(u8 sport_idx);
@@ -2453,6 +2459,7 @@ extern u32 func_sport_get_ui(u8 sport_idx);
 #define MOVE_Y 60
 #define MOVE_SCEND 120
 //创建室内跑步窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
+static u8 page_type = 0;
 compo_form_t *func_sport_sub_run_form_create(void)
 {
     char txt_buf[50];
@@ -2895,8 +2902,22 @@ compo_form_t *func_sport_sub_run_form_create(void)
 
 
     ab_free(data);
+    page_type = MAIN_PAGE;
     return frm;
 }
+
+compo_form_t *func_sport_sub_heart_about_form_create(void)
+{
+    page_type = HEART_ABOUT;
+    //新建窗体和背景
+    compo_form_t *frm = compo_form_create(true);
+    //设置标题栏
+    compo_form_set_title(frm,"心率区间");
+    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
+    printf("czh line %d\n",__LINE__);
+    return frm;
+}
+
 //滑动处理
 static void func_soprt_run_move(void)
 {
@@ -3064,6 +3085,10 @@ static void func_sport_sub_run_click_handler(void)
     f_sport_sub_run_t *f_sport_sub_run = (f_sport_sub_run_t*)func_cb.f_cb;
     compo_button_t * btn_play = compo_getobj_byid(COMPO_ID_BTN_SPORT_STOP);
     compo_textbox_t *textbox = compo_getobj_byid(COMPO_ID_TXT_SPORT_STOP);
+    if(page_type == HEART_ABOUT)
+    {
+        return;
+    }
     int id = compo_get_button_id();
     switch (id)
     {
@@ -3086,6 +3111,8 @@ static void func_sport_sub_run_click_handler(void)
             }
             break;
         case COMPO_ID_BTN_HEART_ABOUT:
+            compo_form_destroy(func_cb.frm_main);
+            func_cb.frm_main = func_sport_sub_heart_about_form_create();
             break;
         case COMPO_ID_BTN_SPORT_EXIT:
             break;
@@ -3096,6 +3123,10 @@ static void func_sport_sub_run_click_handler(void)
 static void func_sport_sub_run_updata(void)
 {
     f_sport_sub_run_t *f_sleep = (f_sport_sub_run_t *)func_cb.f_cb;
+    if(page_type == HEART_ABOUT)
+    {
+        return;
+    }
     if(tick_check_expire(f_sleep->updata_tick, 200))
     {
         f_sleep->updata_tick = tick_get();
@@ -7583,6 +7614,11 @@ static void func_sport_sub_run_process(void)
     func_sport_sub_run_updata();
     func_sport_sub_run_move_handle();
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    if(page_type == HEART_ABOUT)
+    {
+        func_process();
+        return;
+    }
     if (f_sport_sub_run->ptm)
     {
         compo_page_move_process(f_sport_sub_run->ptm);
@@ -7663,6 +7699,11 @@ static void func_sport_sub_run_message(size_msg_t msg)
         case MSG_CTP_TOUCH:
             f_sport_sub_run->touch_flag = true;
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+            if(page_type == HEART_ABOUT)
+            {
+                f_sport_sub_run->touch_flag = false;
+                return;
+            }
             if (f_sport_sub_run->ptm)
             {
                 compo_page_move_touch_handler(f_sport_sub_run->ptm);
@@ -7709,16 +7750,36 @@ static void func_sport_sub_run_message(size_msg_t msg)
         case MSG_CTP_LONG_LEFT:
         case MSG_CTP_SHORT_RIGHT:
         case MSG_CTP_LONG_RIGHT:
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+            if((msg == MSG_CTP_LONG_RIGHT ) &&(page_type == HEART_ABOUT))
+            {
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = func_sport_sub_run_form_create();
+                func_sport_sub_run_updata();
+                break;
+            }
+#endif
             if(f_sport_sub_run->direction==TOUCH_NULL)
             {
                 f_sport_sub_run->direction = LEFT_RIGHT_DIR;
             }
             break;
         case KU_BACK:
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+            if(page_type == HEART_ABOUT)
+            {
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = func_sport_sub_run_form_create();
+                func_sport_sub_run_updata();
+                break;
+            }
+#endif
             switch(f_sport_sub_run->page_num)
             {
                 case PAGE_1:
+#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
                     uteModuleSportSyncAppSportStatus(ALL_SPORT_STATUS_PAUSE);
+#endif
                     break;
 #if GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT
                 case PAGE_3:
