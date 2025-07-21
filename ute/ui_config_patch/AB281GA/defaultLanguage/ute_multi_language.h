@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-05-09 17:18:22
+*@date   2025-07-21 15:24:16
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -307,6 +307,32 @@ enum
     STR_HIGH_1, // 高
     STR_MIDDLE, // 中
     STR_LOW, // 低
+    STR_ACTIVITY_DURATION, // 活动时长
+    STR_MINUTE, // 分钟
+    STR_NO_CONTACTS_1, // 无联系人
+    STR_RING, // 十分钟之后再响
+    STR_CLOSED, // 已关闭
+    STR_START_MEAR, // 开始测量
+    STR_AGAIN, // 重新测量
+    STR_PWTWTM, // 请佩戴手表测量
+    STR_MESSAGE1, // 测量中...
+    STR_SOS_QBCSWJZ, // 请保持手腕静止
+    STR_DURATION, // 时长
+    STR_WORLD_CLOCK, // 世界时钟
+    STR_APP_ADD, // 请前往“oraimo health App”添加城市
+    STR_TOMMOROW, // 明天
+    STR_YESTERDAY, // 昨天
+    STR_SOS_CONT, // SOS联系人
+    STR_ABOUT_CALL, // 关于通话
+    STR_SOS_SBXH, // 设备型号
+    STR_SOS_Z_ORAIMO_HEALTH, // 在“oraimo health”扫码连接设备，或搜索“设备名”进行绑定。
+    STR_SOS_WXZYY_SMEWMTZAPP, // 未下载应用，扫描二维码跳转App Store或GooglePlay应用商城下载应用。
+    STR_TIP1, // 1.要在手表中使用通话功能，请打开通话开关并在手机中连接蓝牙注意：这样会减少手表的电池寿命2.要关闭蓝牙通话功能，请关闭通话开关
+    STR_TIP2, // 天气获取失败，请确保蓝牙正常连接并授权GPS定位权限，并保证“oraimo health App”在后台运行。
+    STR_SPORT_COUNTRY, // 越野跑
+    STR_SPORT_CYCLOUT, // 户外骑行
+    STR_SPORT_CYCLIND, // 室内骑行
+    STR_SPORT_WALKOUT, // 户外健走
 };
 
 extern const char * const *i18n;
@@ -314,17 +340,12 @@ extern const char * const i18n_zh_rcn[];
 extern const char * const i18n_en_rus[];
 extern const char * const i18n_ar_ril[];
 extern const char * const i18n_ru_rru[];
-extern const char * const i18n_tr_rtr[];
-extern const char * const i18n_ms_rmy[];
-extern const char * const i18n_ja_rjp[];
 extern const char * const i18n_de_rde[];
 extern const char * const i18n_es_res[];
 extern const char * const i18n_fr_rfr[];
-extern const char * const i18n_in_rid[];
 extern const char * const i18n_it_rit[];
 extern const char * const i18n_pt_rpt[];
 extern const char * const i18n_th_rth[];
 extern const char * const i18n_vi_rvn[];
-extern const char * const i18n_zh_rtw[];
 
 #endif // _UTE_MULTI_LANGUAGE_H_
