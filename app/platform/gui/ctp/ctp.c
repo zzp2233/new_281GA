@@ -1,4 +1,3 @@
-#include "include.h"
 #include "ute_module_message.h"
 #include "ute_module_log.h"
 
@@ -463,6 +462,13 @@ void ctp_exit(void)
     port_ctp_exit();
     port_irq_free(PORT_CTP_INT_VECTOR);
     port_wakeup_exit(PORT_CTP_INT);
+}
+
+void ctp_sleep(void)
+{
+#if (CTP_SELECT == CTP_SPT5113C)
+    spt5113c_enter_sleep();
+#endif
 }
 
 //升级写KICK

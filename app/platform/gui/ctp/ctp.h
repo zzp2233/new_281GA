@@ -3,8 +3,11 @@
 
 #include "axs5106/axs5106.h"
 #include "axs152x/axs152x.h"
+#include "spt5113c/spt5113c.h"
+
 void ctp_init(void);
 void ctp_exit(void);
+void ctp_sleep(void);
 void ctp_int_isr(void);
 bool ctp_get_cur_point(s32 *sx, s32 *sy, s32 *x, s32 *y);
 bool ctp_get_dxy(s32 *dx, s32 *dy);

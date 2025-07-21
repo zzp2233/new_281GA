@@ -53,8 +53,10 @@ void uteDrvScreenCommonSetPower(bool isPoweron);
 void uteDrvScreenCommonSetWindow(uint16_t xStart, uint16_t yStart, uint16_t xEnd, uint16_t yEnd);
 void uteDrvScreenCommonClearWindow(uint16_t xStart, uint16_t yStart, uint16_t xEnd, uint16_t yEnd,uint16_t color);
 void uteDrvScreenCommonOpenBacklight(uint8_t percent);
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
 void uteDrvScreenCommonSetBacklightInIdleMode(void);
 void uteDrvScreenCommonIdleMode(bool enable);
+#endif
 void uteDrvScreenCommonDisplayOff(void);
 uint32_t uteDrvScreenCommonReadId(void);
 #if UTE_DRV_QSPI_FOR_SCREEN_SUPPORT

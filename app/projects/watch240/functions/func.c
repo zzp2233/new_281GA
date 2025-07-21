@@ -275,6 +275,10 @@ extern void func_clock_dropdown_menu(void);
 #if UTE_MODULE_KEY_SET_FUNCTION_SUPPORT
 extern void func_key_set_function(void);//KEY_LEFT按键进入设置选择功能界面
 #endif
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+extern void func_clock_saver(void);
+extern void func_clock_saver_preview(void);
+#endif
 
 
 #if UTE_MODULE_SCREENS_NEW_DWON_MENU_SUPPORT
@@ -465,6 +469,11 @@ compo_form_t *func_toolbox_list_form_create(void);   //工具箱
 #if UTE_MODULE_KEY_SET_FUNCTION_SUPPORT
 compo_form_t *func_key_set_function_form_create(void);//KEY_LEFT按键进入设置选择功能界面
 #endif
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+compo_form_t *func_clock_saver_form_create(void);
+compo_form_t *func_clock_saver_preview_form_create(void);
+#endif
+
 bool func_music_is_play(void);
 void func_music_play(bool sta);
 
@@ -735,7 +744,10 @@ const func_t tbl_func_create[] =
 #if UTE_MODULE_KEY_SET_FUNCTION_SUPPORT
     {FUNC_KEY_SET_FUNCTION,        func_key_set_function_form_create},//KEY_LEFT按键进入设置选择功能界面
 #endif
-
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+    {FUNC_CLOCK_SAVER,                  func_clock_saver_form_create},
+    {FUNC_CLOCK_SAVER_PREVIEW,          func_clock_saver_preview_form_create},
+#endif
 };
 
 const func_t tbl_func_entry[] =
@@ -1017,6 +1029,10 @@ const func_t tbl_func_entry[] =
 #if UTE_MODULE_KEY_SET_FUNCTION_SUPPORT
     {FUNC_KEY_SET_FUNCTION,        func_key_set_function},//KEY_LEFT按键进入设置选择功能界面
 #endif
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+    {FUNC_CLOCK_SAVER,                  func_clock_saver},
+    {FUNC_CLOCK_SAVER_PREVIEW,          func_clock_saver_preview},
+#endif
 
 };
 
@@ -1094,15 +1110,15 @@ void func_process(void)
 
     tft_bglight_frist_set_check();
     // gui 没有休眠才更新 防止客户乱改我们的唤醒流程导致卡主的问题
-#if FOTA_UI_EN
-    if ((!sys_cb.gui_sleep_sta) /*&& (func_cb.sta != FUNC_OTA_UI_MODE)*/ && !sys_cb.flag_halt)
-    {
-#else
-    if (!sys_cb.gui_sleep_sta && !sys_cb.flag_halt)
-    {
+    if (((!sys_cb.gui_sleep_sta) && !sys_cb.flag_halt)
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+        || (uteModuleGuiCommonIsInScreenSaver()) //息屏表盘
 #endif
-        compo_update();                                     //更新组件
-        gui_process();                                      //刷新UI
+       )
+    {
+        compo_update(); // 更新组件
+        gui_process();  // 刷新UI
+
     }
 
 #if OPUS_ENC_EN

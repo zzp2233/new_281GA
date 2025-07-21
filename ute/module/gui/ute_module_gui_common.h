@@ -28,6 +28,8 @@
 #define UTE_MOUDLE_SCREENS_LANGUAGE_SELECT_LIST_ID FUNC_LANGUAGE
 #define UTE_MOUDLE_SCREENS_POWEROFF_ID FUNC_POWER_OFF
 #define UTE_MOUDLE_SCREENS_OTA_ID FUNC_OTA_MODE
+#define UTE_MOUDLE_SCREENS_SCREEN_SAVER_ID FUNC_CLOCK_SAVER
+#define UTE_MOUDLE_SCREENS_SPORTS_DETAIL_ID FUNC_SPORT_SUB_RUN
 
 /*! 控制显示内容相关参数zn.zeng, 2021-08-18  */
 typedef struct
@@ -56,6 +58,11 @@ typedef struct
     int themeTypeId;//主题类型,蜂窝,列表,转圈等
     bool isPowerSavingOpen;
     bool isSwitchToMenu;
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+    bool isScreenSaver;
+    bool isScreenSaverUpdate; //唤醒刷屏
+    uint16_t lastScreenId;
+#endif
 } ute_module_gui_common_t;
 
 typedef struct
@@ -69,18 +76,16 @@ void uteModuleGuiCommonGetCurrWatchIndex(uint8_t *index);
 uint8_t uteModuleGuiCommonGetCurrWatchMaxIndex(void);
 void uteModuleGuiCommonSetCurrWatchIndex(uint8_t index);
 #if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
-void uteModuleGuiCommonSetCurrSreenSaverIndex(uint8_t index);
 bool uteModuleGuiCommonIsScreenSaverSetOn(void);
-void uteModuleGuiCommonScreenSaverConfigInit(void);
-void uteModuleGuiCommonGetScreenSaverConfig(UI_WatchConfigTypeDef **config,uint8_t index);
 void uteModuleGuiCommonGetCurrScreenSaverIndex(uint8_t *index);
 void uteModuleGuiCommonSetCurrSreenSaverIndex(uint8_t index);
-void uteModuleGuiCommonGetSreenSaverPreviewsIndex(uint8_t **index0,uint8_t **index1,uint8_t **index2);
-bool uteModuleGuiCommonIsScreenSaverSetOn(void);
 void uteModuleGuiCommonScreenSaverSetSwitch(void);
-void uteModuleGuiCommonStopTimerForScreenSaver(void);
 void uteModuleGuiCommonSetInScreenSaver(bool isScreenSaver);
 bool uteModuleGuiCommonIsInScreenSaver(void);
+void uteModuleGuiCommonSetUpdateScreenSaver(bool isUpdate);
+bool uteModuleGuiCommonIsUpdateScreenSaver(void);
+uint16_t uteModuleGuiCommonGetTempScreenId(void);
+void uteModuleGuiCommonSetTempScreenId(uint16_t screenId);
 #endif
 void uteModuleGuiCommonDisplayExternalClearDepth(void);
 void uteModuleGuiCommonSetDisplayTemperatureUtil(bool isFahrenheit);

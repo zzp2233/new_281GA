@@ -280,6 +280,9 @@ enum
 #endif
     FUNC_COMPASS,                       //指南针
 
+    FUNC_CLOCK_SAVER,                   //息屏表盘
+    FUNC_CLOCK_SAVER_PREVIEW,           //息屏表盘预览
+
     FUNC_MAX_NUM,           //用于计数
 };
 
