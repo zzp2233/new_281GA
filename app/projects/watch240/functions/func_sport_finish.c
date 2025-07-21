@@ -1165,6 +1165,660 @@ static void func_sport_finish_init(void)
     f_sport_finish->uint_km = uteModuleSystemtimeGetDistanceMiType();//英里
 }
 
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+enum//对应运动中显示运动数据种类->不同项目可自行添加
+{
+    MULTIPLE_DATA=0,//多数据
+    MID_DATA,       //中数据
+    LESS_DATA,      //少数据
+};
+enum
+{
+    COMPO_SWIMING_STATE=1,
+    COMPO_WALK_STATE,
+    COMPO_OTHER_STATE,
+};
+enum
+{
+    COMPO_BTN_SURE=1,
+};
+
+typedef struct f_sport_finish_t_
+{
+    page_tp_move_t *ptm;
+    u8 sport_finish_state;
+    bool uint_km;
+
+} f_sport_finish_t;
+
+extern u32 func_sport_get_current_idx(void);
+extern u32 func_sport_get_str(u8 sport_idx);
+extern u32 func_sport_get_ui(u8 sport_idx);
+
+//创建室内跑步窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
+compo_form_t *func_sport_finish_form_create(void)
+{
+    //新建窗体和背景
+    compo_form_t *frm = compo_form_create(true);
+
+#define TXT_SPACING  133
+
+    u16 str_id = func_sport_get_str(sys_cb.sport_idx);
+    u32 icon_addr = func_sport_get_ui(sys_cb.sport_idx);
+    char txt_buf[50];
+    ute_module_more_sports_data_t sport_data;
+    uteModuleSportGetMoreSportsDatas(&sport_data);
+
+    compo_textbox_t *textbox;
+    compo_picturebox_t *picbox;
+
+    //设置标题栏
+    compo_form_set_title(frm,i18n[str_id]);
+    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
+
+    //第一页
+    //运动类型图片
+    picbox = compo_picturebox_create(frm, icon_addr);
+    compo_picturebox_set_pos(picbox, 33 + 70 / 2,71 + 70 / 2);
+
+    //时间日期
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d/%d/%d %02d:%02d",sport_data.saveData.startSportTime.year,sport_data.saveData.startSportTime.month,sport_data.saveData.startSportTime.day,sport_data.saveData.startSportTime.hour,sport_data.saveData.startSportTime.min);
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox, 20, 157);
+    compo_textbox_set(textbox, txt_buf);
+    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+///////////////////////////////////////////////////////////////////////////////////
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_TIMES_BIN);
+    compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 66 / 2);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_CUSTOM_TIME]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    compo_textbox_set_location(textbox,113,207,130,40);
+    compo_textbox_set(textbox, i18n[STR_CUSTOM_TIME]);
+
+    /*运动时长->数据*/
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%02ld:%02ld:%02ld",sport_data.totalSportTime/60/60,sport_data.totalSportTime/60%60,sport_data.totalSportTime%60);
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,113,246);
+    compo_textbox_set(textbox, txt_buf);
+
+    compo_shape_t * shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,316,320,1);
+    compo_shape_set_color(shape, make_color(0x33,0x33,0x33));
+
+
+///////////////////////////////////////////////////////////////////////////////////
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_DIS_BIN);
+    compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 66 / 2 + TXT_SPACING);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_DISTANCE]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    compo_textbox_set_location(textbox,113,207 + TXT_SPACING,130,40);
+    compo_textbox_set(textbox, i18n[STR_DISTANCE]);
+
+    u8 km_integer  = sport_data.saveData.sportDistanceInteger;                 //距离 整数
+    u8 km_decimals = sport_data.saveData.sportDistanceDecimals;               //距离 小数
+    if(uteModuleSystemtimeGetDistanceMiType())//英里
+    {
+        uint16_t distance = km_integer*1000+km_decimals*10;
+        distance = distance*0.6213712;
+        km_integer  = distance/1000;
+        km_decimals = distance%1000/10;
+    }
+
+    /*运动距离->数据*/
+    memset(txt_buf,0,sizeof(txt_buf));
+
+    snprintf(txt_buf,sizeof(txt_buf),"%d.%02d",km_integer,km_decimals);
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,113,246 + TXT_SPACING);
+    compo_textbox_set(textbox, txt_buf);
+
+    area_t txt_leng = widget_text_get_area(textbox->txt);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"/%s",uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KILOMETRE]);
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,113+8+txt_leng.wid,246+TXT_SPACING,88,40);
+    compo_textbox_set(textbox, txt_buf);
+
+
+    shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,316 + TXT_SPACING,320,1);
+    compo_shape_set_color(shape, make_color(0x33,0x33,0x33));
+
+    //热量
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_5_EXERCISING_ICON_KCAL_BIN);
+    compo_picturebox_set_location(picbox, 20 + 66 / 2, 215 + 66 / 2 + TXT_SPACING * 2,66,66);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_CALORIE]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    compo_textbox_set_location(textbox,113,207 + TXT_SPACING * 2,130,40);
+    compo_textbox_set(textbox, i18n[STR_CALORIE]);
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d",sport_data.saveData.sportCaloire);
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,113,246 + TXT_SPACING * 2);
+    compo_textbox_set(textbox, txt_buf);
+
+    txt_leng = widget_text_get_area(textbox->txt);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_KCAL]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,113+8+txt_leng.wid,246+TXT_SPACING*2,88,40);
+    compo_textbox_set(textbox, i18n[STR_KCAL]);
+
+    shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,316 + TXT_SPACING * 2,320,1);
+    compo_shape_set_color(shape, make_color(0x33,0x33,0x33));
+
+    //步数
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_STEPS_BIN);
+    compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 66 / 2 + TXT_SPACING * 3);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_CALORIE]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    compo_textbox_set_location(textbox,113,207 + TXT_SPACING * 3,130,40);
+    compo_textbox_set(textbox, i18n[STR_CALORIE]);
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d",sport_data.saveData.sportCaloire);
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,113,246 + TXT_SPACING * 3);
+    compo_textbox_set(textbox, txt_buf);
+
+    txt_leng = widget_text_get_area(textbox->txt);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_STEP]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,113+8+txt_leng.wid,246+TXT_SPACING*3,88,40);
+    compo_textbox_set(textbox, i18n[STR_STEP]);
+
+    shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,316 + TXT_SPACING * 3,320,1);
+    compo_shape_set_color(shape, make_color(0x33,0x33,0x33));
+
+    /**********************************************平均配速*******************************************************/
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_PACE_BIN);
+    compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 66 / 2 + TXT_SPACING * 4);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_PACE]));///配速文本
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    compo_textbox_set_location(textbox,113,207 + TXT_SPACING * 4,130,40);
+    compo_textbox_set(textbox, i18n[STR_PACE]);
+
+    textbox = compo_textbox_create(frm, 3);///配速数据文本
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,113,246 + TXT_SPACING * 4);
+    memset(txt_buf,0,sizeof(txt_buf));
+    if(sport_data.saveData.avgTimeSecond)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d",sport_data.saveData.avgTimeMinute);
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d",0);
+    }
+    compo_textbox_set(textbox, txt_buf);
+    txt_leng = widget_text_get_area(textbox->txt);
+
+    shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,117 + txt_leng.wid,250 + TXT_SPACING * 4, 2,8,0,0XFF,make_color(0xff,0xff,0xff));
+
+    textbox = compo_textbox_create(frm, 6);///配速数据文本
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,120 + txt_leng.wid,246 + TXT_SPACING * 4, 130, 40);
+    memset(txt_buf,0,sizeof(txt_buf));
+    if(sport_data.saveData.avgTimeSecond)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d%c",sport_data.saveData.avgTimeSecond,'"');
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d%c",0,'"');
+    }
+    compo_textbox_set(textbox, txt_buf);
+    area_t leng_size = widget_text_get_area(textbox->txt);
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KILOMETRE]);
+    textbox = compo_textbox_create(frm, strlen(txt_buf));///配速文本
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,123 + txt_leng.wid + leng_size.wid,246 + TXT_SPACING * 4, 130, 40);
+    compo_textbox_set(textbox, txt_buf);
+
+
+    /**********************************************最大配速*******************************************************/
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_PACE_MAX_BIN);
+    compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 66 / 2 + TXT_SPACING * 5);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_PACE]));///配速文本
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    compo_textbox_set_location(textbox,113,207 + TXT_SPACING * 5,130,40);
+    compo_textbox_set(textbox, i18n[STR_PACE]);
+
+    textbox = compo_textbox_create(frm, 3);///配速数据文本
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,113,246 + TXT_SPACING * 5);
+    memset(txt_buf,0,sizeof(txt_buf));
+    if(sport_data.saveData.maxTimeSecond)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d",sport_data.saveData.maxTimeMinute);
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d",0);
+    }
+    compo_textbox_set(textbox, txt_buf);
+    txt_leng = widget_text_get_area(textbox->txt);
+
+    shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,117 + txt_leng.wid,250 + TXT_SPACING * 5, 2,8,0,0XFF,make_color(0xff,0xff,0xff));
+
+    textbox = compo_textbox_create(frm, 6);///配速数据文本
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,120 + txt_leng.wid,246 + TXT_SPACING * 5, 130, 40);
+    memset(txt_buf,0,sizeof(txt_buf));
+    if(sport_data.saveData.maxTimeSecond)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d%c",sport_data.saveData.maxTimeSecond,'"');
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d%c",0,'"');
+    }
+    compo_textbox_set(textbox, txt_buf);
+    leng_size = widget_text_get_area(textbox->txt);
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KILOMETRE]);
+    textbox = compo_textbox_create(frm, strlen(txt_buf));///配速文本
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,123 + txt_leng.wid + leng_size.wid,246 + TXT_SPACING * 5, 130, 40);
+    compo_textbox_set(textbox, txt_buf);
+
+    /**********************************************最小配速*******************************************************/
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_PACE_MIN_BIN);
+    compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 66 / 2 + TXT_SPACING * 6);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_PACE]));///配速文本
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    compo_textbox_set_location(textbox,113,207 + TXT_SPACING * 6,130,40);
+    compo_textbox_set(textbox, i18n[STR_PACE]);
+
+    textbox = compo_textbox_create(frm, 3);///配速数据文本
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,113,246 + TXT_SPACING * 6);
+    memset(txt_buf,0,sizeof(txt_buf));
+    if(sport_data.saveData.minTimeSecond)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d",sport_data.saveData.minTimeMinute);
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d",0);
+    }
+    compo_textbox_set(textbox, txt_buf);
+    txt_leng = widget_text_get_area(textbox->txt);
+
+    shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,117 + txt_leng.wid,250 + TXT_SPACING * 6, 2,8,0,0XFF,make_color(0xff,0xff,0xff));
+
+    textbox = compo_textbox_create(frm, 6);///配速数据文本
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,120 + txt_leng.wid,246 + TXT_SPACING * 6, 130, 40);
+    memset(txt_buf,0,sizeof(txt_buf));
+    if(sport_data.saveData.minTimeSecond)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d%c",sport_data.saveData.minTimeSecond,'"');
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d%c",0,'"');
+    }
+    compo_textbox_set(textbox, txt_buf);
+    leng_size = widget_text_get_area(textbox->txt);
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KILOMETRE]);
+    textbox = compo_textbox_create(frm, strlen(txt_buf));///配速文本
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,123 + txt_leng.wid + leng_size.wid,246 + TXT_SPACING * 6, 130, 40);
+    compo_textbox_set(textbox, txt_buf);
+
+
+    /**********************************************平均速度*******************************************************/
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_SPEED_BIN);
+    compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 66 / 2 + TXT_SPACING * 7);
+
+    textbox = compo_textbox_create(frm, 20);//速度
+    compo_textbox_set_location(textbox,113,207 + TXT_SPACING * 7,130,40);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    compo_textbox_set(textbox, "平均速度");
+
+    textbox = compo_textbox_create(frm, 6);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,113,246 + TXT_SPACING * 7);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", sport_data.avgSpeed / 100,'.',sport_data.avgSpeed % 100);
+    compo_textbox_set(textbox, txt_buf);
+    leng_size = widget_text_get_area(textbox->txt);
+
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + TXT_SPACING * 7);
+    compo_textbox_set(textbox, "公里/小时");
+
+
+    /**********************************************最大速度*******************************************************/
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_SPEED_MAX_BIN);
+    compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 66 / 2 + TXT_SPACING * 8);
+
+    textbox = compo_textbox_create(frm, 20);//速度
+    compo_textbox_set_location(textbox,113,207 + TXT_SPACING * 8,130,40);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    compo_textbox_set(textbox, "最大速度");
+
+    textbox = compo_textbox_create(frm, 6);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,113,246 + TXT_SPACING * 8);
+    memset(txt_buf,0,sizeof(txt_buf));
+
+    uint16_t max_speed = (sport_data.saveData.minTimeMinute == 0 && sport_data.saveData.minTimeSecond == 0) \
+                         ? 0 : (uint16_t)(360000 / (sport_data.saveData.minTimeMinute * 60 + sport_data.saveData.minTimeSecond));
+
+    snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", max_speed / 100,'.',max_speed% 100);
+    compo_textbox_set(textbox, txt_buf);
+    leng_size = widget_text_get_area(textbox->txt);
+
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + TXT_SPACING * 8);
+    compo_textbox_set(textbox, "公里/小时");
+
+    /**********************************************最小速度*******************************************************/
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_SPEED_MIN_BIN);
+    compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 66 / 2 + TXT_SPACING * 9);
+
+    textbox = compo_textbox_create(frm, 20);//速度
+    compo_textbox_set_location(textbox,113,207 + TXT_SPACING * 9,130,40);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    compo_textbox_set(textbox, "最大速度");
+
+    textbox = compo_textbox_create(frm, 6);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,113,246 + TXT_SPACING * 9);
+    memset(txt_buf,0,sizeof(txt_buf));
+
+    uint16_t min_speed = (sport_data.saveData.maxTimeMinute  == 0 && sport_data.saveData.maxTimeSecond == 0) \
+                         ? 0 : (uint16_t)(360000 / (sport_data.saveData.maxTimeMinute  * 60 + sport_data.saveData.maxTimeSecond));
+
+
+    snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", min_speed / 100,'.',min_speed% 100);
+    compo_textbox_set(textbox, txt_buf);
+    leng_size = widget_text_get_area(textbox->txt);
+
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + TXT_SPACING * 9);
+    compo_textbox_set(textbox, "公里/小时");
+
+    /**********************************************平均步频*******************************************************/
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_STEPS_BIN);
+    compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 66 / 2 + TXT_SPACING * 10);
+
+    textbox = compo_textbox_create(frm, 20);//速度
+    compo_textbox_set_location(textbox,113,207 + TXT_SPACING * 10,130,40);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    compo_textbox_set(textbox, "平均步频");
+
+    textbox = compo_textbox_create(frm, 6);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,113,246 + TXT_SPACING * 10);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d", sport_data.saveData.avgStepfrequency);
+    compo_textbox_set(textbox, txt_buf);
+    leng_size = widget_text_get_area(textbox->txt);
+
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + TXT_SPACING * 10);
+    compo_textbox_set(textbox, "步/分");
+
+    /**********************************************最大步频*******************************************************/
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_SPEED_MAX_BIN);
+    compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 66 / 2 + TXT_SPACING * 11);
+
+    textbox = compo_textbox_create(frm, 20);//速度
+    compo_textbox_set_location(textbox,113,207 + TXT_SPACING * 11,130,40);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    compo_textbox_set(textbox, "最大步频");
+
+    textbox = compo_textbox_create(frm, 6);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,113,246 + TXT_SPACING * 11);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d", sport_data.saveData.maxStepfrequency);
+    compo_textbox_set(textbox, txt_buf);
+    leng_size = widget_text_get_area(textbox->txt);
+
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + TXT_SPACING * 11);
+    compo_textbox_set(textbox, "步/分");
+
+
+    /**********************************************最小步频*******************************************************/
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_SPEED_MIN_BIN);
+    compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 66 / 2 + TXT_SPACING * 12);
+
+    textbox = compo_textbox_create(frm, 20);//速度
+    compo_textbox_set_location(textbox,113,207 + TXT_SPACING * 12,130,40);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    compo_textbox_set(textbox, "最小步频");
+
+    textbox = compo_textbox_create(frm, 6);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,113,246 + TXT_SPACING * 12);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d", sport_data.saveData.maxStepfrequency);
+    compo_textbox_set(textbox, txt_buf);
+    leng_size = widget_text_get_area(textbox->txt);
+
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + TXT_SPACING * 12);
+    compo_textbox_set(textbox, "步/分");
+
+
+    /**********************************************平均心率*******************************************************/
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_HEART_BIN);
+    compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 66 / 2 + TXT_SPACING * 13);
+
+    textbox = compo_textbox_create(frm, 20);//速度
+    compo_textbox_set_location(textbox,113,207 + TXT_SPACING * 13,130,40);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    compo_textbox_set(textbox, "平均心率");
+
+    textbox = compo_textbox_create(frm, 6);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,113,246 + TXT_SPACING * 13);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d", sport_data.saveData.avgHeartRate);
+    compo_textbox_set(textbox, txt_buf);
+    leng_size = widget_text_get_area(textbox->txt);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + TXT_SPACING * 13);
+    compo_textbox_set(textbox, i18n[STR_PER_MINUTE]);
+
+    /**********************************************最大心率*******************************************************/
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_HEART_MAX_BIN);
+    compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 66 / 2 + TXT_SPACING * 14);
+
+    textbox = compo_textbox_create(frm, 20);//速度
+    compo_textbox_set_location(textbox,113,207 + TXT_SPACING * 14,130,40);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    compo_textbox_set(textbox, "最大心率");
+
+    textbox = compo_textbox_create(frm, 6);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,113,246 + TXT_SPACING * 14);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d", sport_data.saveData.maxHeartRate);
+    compo_textbox_set(textbox, txt_buf);
+    leng_size = widget_text_get_area(textbox->txt);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + TXT_SPACING * 14);
+    compo_textbox_set(textbox, i18n[STR_PER_MINUTE]);
+
+    /**********************************************最小心率*******************************************************/
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_HEART_MIN_BIN);
+    compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 66 / 2 + TXT_SPACING * 15);
+
+    textbox = compo_textbox_create(frm, 20);//速度
+    compo_textbox_set_location(textbox,113,207 + TXT_SPACING * 15,130,40);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    compo_textbox_set(textbox, "最小心率");
+
+    textbox = compo_textbox_create(frm, 6);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,113,246 + TXT_SPACING * 15);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d", sport_data.saveData.minHeartRate);
+    compo_textbox_set(textbox, txt_buf);
+    leng_size = widget_text_get_area(textbox->txt);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + TXT_SPACING * 15);
+    compo_textbox_set(textbox, i18n[STR_PER_MINUTE]);
+
+///////////////////////////////////////////////////////////////////////////////////
+
+    shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,366+TXT_SPACING * 10,320,1);
+    compo_shape_set_color(shape, make_color(0x33,0x33,0x33));
+
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * 16);
+    compo_textbox_set(textbox, "心率区间");
+
+#define HEASPACE 74
+
+    //textbox = compo_textbox_create(frm, 10);
+    //compo_textbox_set_align_center(textbox, false);
+    //compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * 16 + HEASPACE);
+    //compo_textbox_set(textbox, "极限");
+//
+    //shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
+    //ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,299 + TXT_SPACING * 16 + HEASPACE,330,14,7,0xff,make_color(0x25,0x25,0x25));
+//
+    //textbox = compo_textbox_create(frm, 10);
+    //compo_textbox_set_align_center(textbox, false);
+    //compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * 16 + HEASPACE * 2);
+    //compo_textbox_set(textbox, "无氧耐力");
+//
+    //textbox = compo_textbox_create(frm, 10);
+    //compo_textbox_set_align_center(textbox, false);
+    //compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * 16 + HEASPACE * 3);
+    //compo_textbox_set(textbox, "有氧耐力");
+//
+    //textbox = compo_textbox_create(frm, 10);
+    //compo_textbox_set_align_center(textbox, false);
+    //compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * 16 + HEASPACE * 4);
+    //compo_textbox_set(textbox, "燃脂");
+//
+    //textbox = compo_textbox_create(frm, 10);
+    //compo_textbox_set_align_center(textbox, false);
+    //compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * 16 + HEASPACE * 5);
+    //compo_textbox_set(textbox, "热身");
+//
+    return frm;
+}
+
+static void func_sport_finish_init(void)
+{
+    f_sport_finish_t *f_sport_finish = (f_sport_finish_t*)func_cb.f_cb;
+    //防止跳回运动中界面
+    if(task_stack_contains(FUNC_SPORT_SUB_RUN))
+    {
+        task_stack_remove(FUNC_SPORT_SUB_RUN);
+    }
+    int page_size=0;
+    switch(func_sport_get_disp_mode())
+    {
+        case MULTIPLE_DATA:
+            page_size = 2600;
+            break;
+        case MID_DATA:
+            page_size = 1014;
+            break;
+        case LESS_DATA:
+            page_size = 886;
+            break;
+    }
+
+    func_cb.frm_main = func_sport_finish_form_create();
+    f_sport_finish->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
+    page_move_info_t info =
+    {
+        .title_used=false,
+        .page_size = page_size-106,
+        .page_count = 1,
+    };
+    compo_page_move_init(f_sport_finish->ptm, func_cb.frm_main->page_body, &info);
+
+    f_sport_finish->uint_km = uteModuleSystemtimeGetDistanceMiType();//英里
+}
+
+
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
 enum//对应运动中显示运动数据种类->不同项目可自行添加
 {
