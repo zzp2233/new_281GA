@@ -1276,7 +1276,7 @@ static void func_timer_setting_date_init(void)
 static compo_form_t *func_timer_form_create_by_type(u8 page_type)
 {
     u8 hour, min, sec;
-    u32 res_addr,res2_addr;
+    u32 res_addr;
     char str_buff[24];
     compo_button_t *btn;
     compo_textbox_t *txt;
@@ -1318,7 +1318,7 @@ static compo_form_t *func_timer_form_create_by_type(u8 page_type)
                 compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_48_BIN);
                 compo_textbox_set(txt, tbl_timer_txt_item[idx].text);
 
-                char *substr = i18n[STR_MIN_JOINT] + 2;
+                const char *substr = i18n[STR_MIN_JOINT] + 2;
                 txt = compo_textbox_create_for_page(frm, page, strlen(substr));
                 compo_textbox_set_pos(txt, tbl_timer_txt_item[idx].x, tbl_timer_txt_item[idx].y+28);
                 compo_textbox_set(txt, substr);
@@ -1477,14 +1477,14 @@ static void func_timer_button_touch_handle(void)
 
 static u32 rtccnt_tmp=0;
 //100ms计时器秒数刷新回调函数
-static void timer_100ms_pro(co_timer_t *timer, void *param)
+void timer_100ms_pro(co_timer_t *timer, void *param)
 {
 //    bool done = false;
-    u8 *count = NULL;
-    static bool lowpwr_sta_bkp;
-    static u8 rtc_cal_cnt_bkp;
-    u16 sec_past;
-    bool lowpwr_sta = bsp_system_is_sleep() /*| sys_cb.idle_sta*/;
+//    u8 *count = NULL;
+//   static bool lowpwr_sta_bkp;
+//    static u8 rtc_cal_cnt_bkp;
+//    u16 sec_past;
+//    bool lowpwr_sta = bsp_system_is_sleep() /*| sys_cb.idle_sta*/;
 
     if (sys_cb.timer_sta == TIMER_STA_WORKING)    //休眠不计时
     {
@@ -1517,9 +1517,9 @@ static void timer_100ms_pro(co_timer_t *timer, void *param)
 }
 
 //单击按钮
+co_timer_t timer_timer;
 static void func_timer_button_click(void)
 {
-    static co_timer_t timer_timer;
     static u8 count_100ms;  //100ms定时器计数，10次为1s，减小暂停误差
     f_timer_t *f_timer = (f_timer_t*)func_cb.f_cb;
     u8 page_next = f_timer->page_disp;
@@ -4947,6 +4947,11 @@ static void func_timer_process(void)
                 snprintf(str_buff, sizeof(str_buff), "%02d:%02d:%02d", f_timer->hour, f_timer->min, f_timer->sec);
                 compo_textbox_set(txt_num, str_buff);
             }
+            if (sys_cb.timer_sta == TIMER_STA_WORKING)
+            {
+                btn = compo_getobj_byid(COMPO_ID_BTN_START);
+                compo_button_set_bgimg(btn, UI_BUF_I341001_27_MORE_TIMER_STOP_BIN);
+            }
             break;
         case TIMER_PAGE_SELECT:
             if(f_timer->touch_flag  == true)
@@ -5931,7 +5936,7 @@ static void func_timer_message(size_msg_t msg)
     }
 #elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT \
       || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
-    f_timer_t *f_timer = (f_timer_t*)func_cb.f_cb;
+    //f_timer_t *f_timer = (f_timer_t*)func_cb.f_cb;
     switch (msg)
     {
         case MSG_CTP_TOUCH:

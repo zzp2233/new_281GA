@@ -1908,6 +1908,17 @@ void gui_set_cover_index(uint8_t index)
                 }
             }
         }
+        else if(res == MSGBOX_RES_OK)
+        {
+            if (cover_index_last == REMIND_COVER_TIMER_FINISH)
+            {
+                extern void timer_100ms_pro(co_timer_t *timer, void *param);
+                extern co_timer_t timer_timer;
+                sys_cb.timer_start_rtc = compo_cb.rtc_cnt;
+                co_timer_set(&timer_timer, 100, TIMER_REPEAT, LEVEL_LOW_PRI, timer_100ms_pro, NULL);
+                sys_cb.timer_sta = 1;
+            }
+        }
         else
         {
             if (cover_index_last == REMIND_COVER_ALARM)
