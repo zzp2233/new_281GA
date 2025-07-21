@@ -7657,7 +7657,7 @@ static void func_sport_sub_run_process(void)
             if (res == MSGBOX_RES_OK)
             {
                 uteModuleSportStopMoreSports();                             //通知APP退出运动
-                if (!sport_flag)
+                //if (!sport_flag)
                 {
                     func_cb.sta = FUNC_SPORT_FINISH;
                 }
