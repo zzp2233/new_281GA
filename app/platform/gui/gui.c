@@ -69,9 +69,21 @@ void gui_sleep(void)
     if (!sys_cb.gui_sleep_sta)
     {
         os_gui_draw_w4_done();      //关tft前要等当前帧刷完
-        tft_exit();
-        ctp_exit();
-        power_gate_3v3_off();
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+        if(uteModuleGuiCommonIsInScreenSaver())
+        {
+            uteDrvScreenCommonIdleMode(true);
+            ctp_sleep();
+            extern void sleep_power_gate_keep_open(bool on);
+            sleep_power_gate_keep_open(true);
+        }
+        else
+#endif
+        {
+            tft_exit();
+            ctp_exit();
+            power_gate_3v3_off();
+        }
         sys_cb.gui_sleep_sta = 1;
         tft_cb.tft_bglight_first_set = false;
         uteModuleGuiCommonDisplayOff(true);
@@ -84,6 +96,20 @@ void gui_sleep(void)
 
 void gui_wakeup(void)
 {
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+    if(uteModuleGuiCommonIsInScreenSaver())
+    {
+        if(uteModuleGuiCommonGetTempScreenId())
+        {
+            func_cb.sta = uteModuleGuiCommonGetTempScreenId();
+            uteModuleGuiCommonSetTempScreenId(FUNC_NULL);
+        }
+        else
+        {
+            func_directly_back_to();
+        }
+    }
+#endif
     if (sys_cb.gui_sleep_sta)
     {
         power_gate_3v3_on();

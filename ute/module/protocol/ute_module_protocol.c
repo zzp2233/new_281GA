@@ -358,10 +358,10 @@ void uteModuleProtocolSetAlarmOrCtrlMotor(uint8_t*receive,uint8_t length)
 
                 if(0)
                 {}
-#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+#if 0//UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
                 else if(uteModuleGuiCommonIsInScreenSaver())
                 {
-                    uteTaskGuiStartScreen(uteModuleGuiCommonGetTempUIConfigId());
+                    uteTaskGuiStartScreen(uteModuleGuiCommonGetTempScreenId(), 0, __func__);
                 }
 #endif
                 else

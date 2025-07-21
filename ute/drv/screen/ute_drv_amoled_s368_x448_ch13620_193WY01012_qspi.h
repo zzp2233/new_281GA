@@ -7,6 +7,28 @@
 
 #if UTE_DRV_AMOLED_S368X448_CH13620_193WY01012_QSPI_SUPPORT
 
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+__STATIC_INLINE void drvScreenAmoledS368X448Ch13620193WY01012IdleMode(bool enable)
+{
+    if(enable)
+    {
+        uteDrvScreenCommonGc9c01QspiWriteCmdParams(0x39,NULL,0);
+    }
+    else
+    {
+        uteDrvScreenCommonGc9c01QspiWriteCmdParams(0x38,NULL,0);
+    }
+    UTE_MODULE_LOG(UTE_LOG_DRV_SCREEN_LVL, "%s()", __func__);
+}
+__STATIC_INLINE void drvScreenAmoledS368X448Ch13620193WY01012SetBackLightInIdleMode(uint8_t backLightPercent)
+{
+    uint16_t light = UTE_MODULE_SCREEN_SAVE_DEFAULT_LIGHT_PERCENT*0x8f/100; // 查IC datasheet获取寄存器亮度范围 0~0x3ff
+    //light = (((light>>8)&0xff)|(light<<8)); // 根据IC寄存器赋值要求，高低八位交换
+    uteDrvScreenCommonGc9c01QspiWriteCmdParams(0x4A, (uint8_t *)&light,2);
+    UTE_MODULE_LOG(UTE_LOG_DRV_SCREEN_LVL, "%s()", __func__);
+}
+#endif
+
 __STATIC_INLINE void drvScreenAmoledS368X448Ch13620193WY01012PowerOn(void)
 {
     uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0x11, NULL, 0);
@@ -100,6 +122,10 @@ const ute_drv_screen_common_config_t uteDrvScreenAmoledS368X448Ch13620193WY01012
     .powerOff = drvScreenAmoledS368X448Ch13620193WY01012PowerOff,
     .setWindow = drvScreenAmoledS368X448Ch13620193WY01012SetWindow,
     .setBackLight = drvScreenAmoledS368X448Ch13620193WY01012SetBackLight,
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+    .idleMode = drvScreenAmoledS368X448Ch13620193WY01012IdleMode,
+    .setBackLightIdleMode = drvScreenAmoledS368X448Ch13620193WY01012SetBackLightInIdleMode,
+#endif
 };
 #endif
 #endif

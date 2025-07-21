@@ -348,6 +348,41 @@ void uteDrvScreenCommonOpenBacklight(uint8_t percent)
     }
     uteDrvScreenCommonData.currBackLightPercent = percent;
 }
+
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+/**
+*@brief   amoled在idle模式下的背光设置,跟随系统背光亮度
+*@details
+*@param[in]
+*@author        cxd
+*@date        2022-05-04
+*/
+void uteDrvScreenCommonSetBacklightInIdleMode(void)
+{
+    if (uteDrvScreenCommonFunction->setBackLightIdleMode)
+    {
+        uteDrvScreenCommonFunction->setBackLightIdleMode(UTE_MODULE_SCREEN_SAVE_DEFAULT_LIGHT_PERCENT);
+    }
+}
+/**
+*@brief   进入息屏模式
+*@details
+*@author        cxd
+*@date        2021-09-24
+*/
+void uteDrvScreenCommonIdleMode(bool enable)
+{
+    if(enable &&  uteDrvScreenCommonFunction->setBackLight)
+    {
+        uteDrvScreenCommonFunction->setBackLight(UTE_MODULE_SCREEN_SAVE_DEFAULT_LIGHT_PERCENT);
+    }
+    if (uteDrvScreenCommonFunction->idleMode)
+    {
+        uteDrvScreenCommonFunction->idleMode(enable);
+    }
+}
+#endif
+
 /**
 *@brief   关闭显示
 *@details
@@ -357,9 +392,14 @@ void uteDrvScreenCommonOpenBacklight(uint8_t percent)
 
 void uteDrvScreenCommonDisplayOff(void)
 {
-    uteDrvScreenCommonOpenBacklight(0);
-    uteDrvScreenCommonFunction->powerOff();
-    uteDrvScreenCommonData.isInit = false;
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+    if (!uteModuleGuiCommonIsScreenSaverSetOn())
+#endif
+    {
+        uteDrvScreenCommonOpenBacklight(0);
+        uteDrvScreenCommonFunction->powerOff();
+        uteDrvScreenCommonData.isInit = false;
+    }
 }
 
 __SCREEN_COMMON void uteModulePlatformScreenWriteDataStart(void)

@@ -307,12 +307,6 @@ void uteModuleSystemtimeSetTime(ute_module_systemtime_time_t set)
     uteModulePlatformRtcSetTime(systemTime.year,systemTime.month,systemTime.day,systemTime.hour,systemTime.min,systemTime.sec);
     uteModuleSystemtimeSaveTimeInfo();
 //    uteModulePlaformUpdateConnectParam(12,36,30*1000);
-#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
-    if(uteModuleGuiCommonIsInScreenSaver())
-    {
-        uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_SYSTEM_TIME_MIN_REGISER,NULL);
-    }
-#endif
     uteModuleHeartSystemtimeChange(oldTime,set);
 }
 /**
@@ -1374,6 +1368,12 @@ void uteModuleSystemtimeSecondCb(void)
 #endif
 #if UTE_MODULE_LOCAL_SET_MENSTRUAL_CYCLE_SUPPORT && UTE_MODULE_SCREENS_MENSTRUAL_NOTIFY_SUPPORT
             uteModuleMenstrualCycleRemindCb();
+#endif
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+            if(uteModuleGuiCommonIsInScreenSaver())
+            {
+                uteModuleGuiCommonSetUpdateScreenSaver(true);
+            }
 #endif
             uteModuleSystemtimeSaveTimeInfo();
         }

@@ -238,6 +238,15 @@
 #define UTE_WATCHS_DIALPLATE_CUBE_INDEX 0       // 立方体表盘索引
 #define UTE_WATCHS_DIALPLATE_LIGHT_CUBE_INDEX  0// 立方体光束表盘索引
 
+/*! 熄屏显示（时钟屏保）总开关 cxd 2022-05-03 */
+#define UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT 1
+/*! 最大熄屏表盘数量  */
+#define UTE_MODULE_SCREENS_DIAL_SCREEN_SAVER_CNT_MAX 1
+/*! 默认熄屏表盘开关  */
+#define UTE_MODULE_DIAL_SCREEN_DEFAULT_STATUS 1
+/*! 熄屏表盘排序数组，写入表盘的资源地址   */
+#define UTE_MODULE_DIAL_SCREEN_SAVER_SORT_ADDRESS_ARRAYS {UI_BUF_DIALPLATE_D00000001_BIN}
+
 #define UTE_MENU_STYLE_DOUBLE_NEXT_ENABLE   1  //双击切换菜单
 #define UTE_CUI_SCREEN_MENU_STYLE { \
     MENU_STYLE_LIST,     /* 列表式菜单 */ \

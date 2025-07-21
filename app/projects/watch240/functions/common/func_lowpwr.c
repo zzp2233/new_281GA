@@ -382,11 +382,21 @@ static void sfunc_sleep(void)
 #if (UTE_CHIP_PACKAGE_SELECT == CHIP_5691G)
     GPIOFDE = 0 | BIT(2) | BIT(1);          //GSENSOR I2C
     GPIOEDE = 0 | BIT(2) | BIT(1);          //HR I2C
-    GPIOFDE = 0 | BIT(5);                   //HR POWER
+    GPIOFDE |= BIT(5);                      //HR POWER
 #elif (UTE_CHIP_PACKAGE_SELECT == CHIP_5691C_F)
     GPIOEDE = 0 | BIT(2) | BIT(1);          //SENSOR I2C
     GPIOEDE |= BIT(4) | BIT(5);             //HR I2C
     GPIOFDE = 0 | BIT(5);                   //HR POWER
+#endif
+
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+    if(uteModuleGuiCommonIsInScreenSaver())
+    {
+#if (UTE_CHIP_PACKAGE_SELECT == CHIP_5691G)
+        GPIOEDE |= BIT(3);
+#endif
+        GPIOADE |= BIT(0) | BIT(1) | BIT(2) | BIT(3) | BIT(4) | BIT(5) | BIT(7);
+    }
 #endif
 
 //#if MODEM_CAT1_EN
@@ -543,6 +553,13 @@ static void sfunc_sleep(void)
             printf("gui_need_wakeup\n");
             break;
         }
+
+        if(uteModuleGuiCommonIsUpdateScreenSaver() && uteModuleGuiCommonIsInScreenSaver())
+        {
+            printf("update screen saver\n");
+            break;
+        }
+
     }
 
     RTCCON9 = BIT(7) | BIT(5) | BIT(2);         //clr port, bt, wko wakeup pending
@@ -680,7 +697,17 @@ bool sleep_process(is_sleep_func is_sleep)
             }
             else if (sys_cb.guioff_delay == 0 && !sys_cb.gui_sleep_sta)
             {
-                gui_sleep();                //仅熄屏
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+                if (uteModuleGuiCommonIsScreenSaverSetOn() && !uteModuleGuiCommonIsInScreenSaver())
+                {
+                    uteTaskGuiStartScreen(FUNC_CLOCK_SAVER, 0, __func__);
+                    reset_sleep_delay_all();
+                }
+                else
+#endif
+                {
+                    gui_sleep(); // 仅熄屏
+                }
             }
             reset_sleep_delay();
             reset_pwroff_delay();
@@ -691,18 +718,39 @@ bool sleep_process(is_sleep_func is_sleep)
             if(sys_cb.sleep_delay > 0) //休眠时间未到时仅熄屏
             {
                 printf("sleep_delay:%d,only off screen\n", sys_cb.sleep_delay);
-                gui_sleep();
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+                if (uteModuleGuiCommonIsScreenSaverSetOn() && !uteModuleGuiCommonIsInScreenSaver())
+                {
+                    uteTaskGuiStartScreen(FUNC_CLOCK_SAVER, 0, __func__);
+                    reset_sleep_delay_all();
+                }
+                else
+#endif
+                {
+                    gui_sleep(); // 仅熄屏
+                }
                 return false;
             }
         }
         if (sys_cb.sleep_delay == 0 && !sleep_cb.sys_is_sleep)
         {
-            if(sys_cb.guioff_delay == 0) /*! 亮屏时不休眠,wang.luo 2024-10-21 */
+            if (sys_cb.guioff_delay == 0) /*! 亮屏时不休眠,wang.luo 2024-10-21 */
             {
-                sfunc_sleep();              //熄屏且进入休眠
-                reset_sleep_delay_all();
-                reset_pwroff_delay();
-                return true;
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+                if (!sys_cb.gui_sleep_sta && uteModuleGuiCommonIsScreenSaverSetOn() && !uteModuleGuiCommonIsInScreenSaver())
+                {
+                    uteTaskGuiStartScreen(FUNC_CLOCK_SAVER, 0, __func__);
+                    reset_sleep_delay_all();
+                    return false;
+                }
+                else
+#endif
+                {
+                    sfunc_sleep(); // 熄屏且进入休眠
+                    reset_sleep_delay_all();
+                    reset_pwroff_delay();
+                    return true;
+                }
             }
         }
     }
@@ -710,7 +758,17 @@ bool sleep_process(is_sleep_func is_sleep)
     {
         if (sys_cb.guioff_delay == 0 && !sys_cb.gui_sleep_sta)
         {
-            gui_sleep();                //仅熄屏
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+            if (uteModuleGuiCommonIsScreenSaverSetOn() && !uteModuleGuiCommonIsInScreenSaver())
+            {
+                uteTaskGuiStartScreen(FUNC_CLOCK_SAVER, 0, __func__);
+                reset_sleep_delay_all();
+            }
+            else
+#endif
+            {
+                gui_sleep(); // 仅熄屏
+            }
         }
         reset_sleep_delay();
         reset_pwroff_delay();

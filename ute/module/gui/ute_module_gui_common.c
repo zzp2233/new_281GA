@@ -20,6 +20,7 @@
 #include "ute_drv_battery_common.h"
 #include "ute_module_emotionPressure.h"
 #include "ute_module_appbinding.h"
+#include "ute_module_newFactoryTest.h"
 
 /*! gui的数据结构 zn.zeng, 2021-09-03  */
 ute_module_gui_common_t uteModuleGuiCommonData AT(.com_text.ute_gui_comdata);
@@ -60,55 +61,7 @@ void uteModuleGuiCommonClearDepthTimerCallback(void *pxTimer)
 }
 
 #if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
-/**
-*@brief        熄屏表盘初始化
-*@details
-*@author       cxd
-*@date       2022-05-03
-*/
-void uteModuleGuiCommonScreenSaverConfigInit(void)
-{
-    uint32_t size = strlen(UTE_MODULE_DIAL_SCREEN_SAVER_SORT_STRINGS);
-    uint8_t *string = UTE_MODULE_DIAL_SCREEN_SAVER_SORT_STRINGS;
-    uint8_t tmp[20];
-    uint32_t cpyStartIndex = 0;
-    uint8_t configIndex = 0;
-    for(uint32_t i=0; i<size; i++)
-    {
-        if(string[i]==0x2d)//'-'
-        {
-            memset(&tmp[0],0,20);
-            memcpy(&tmp[0],&string[cpyStartIndex],i-cpyStartIndex);
-            uint32_t id = atoi((const char *)&tmp[0]);
-            cpyStartIndex = i+1;
-            UI_WatchConfigTypeDef *p = uteModuleGuiCommonFindWatchWithId(id+UTE_MODULE_GUI_DIAL_SCREEN_SAVER_ID);
-            if((p!=NULL)&&(configIndex<UTE_MODULE_SCREENS_DIAL_SCREEN_SAVER_CNT_MAX))
-            {
-                uteModuleGuiCommonData.pScreenSaverConfigs[configIndex]=p;
-                configIndex++;
-            }
-        }
-    }
-    //uteModuleWatchOnlineReadConfigFromFlash();
-    uteModuleGuiCommonSetCurrSreenSaverIndex(uteModuleGuiCommonData.displayCtrl.currScreenSaverIndex);
-}
 
-/**
-*@brief        获取熄屏表盘的配置指针
-*@details
-*@param[out] UI_WatchConfigTypeDef **config
-*@param[in] uint8_t index
-*@author       cxd
-*@date       2022-05-03
-*/
-void uteModuleGuiCommonGetScreenSaverConfig(UI_WatchConfigTypeDef **config,uint8_t index)
-{
-    UTE_MODULE_LOG(UTE_LOG_GUI_LVL,"%s,index = %d",__func__,index);
-    if(index<UTE_MODULE_SCREENS_DIAL_SCREEN_SAVER_CNT_MAX)
-    {
-        *config = uteModuleGuiCommonData.pScreenSaverConfigs[index];
-    }
-}
 /**
 *@brief        获取当前表盘的配置索引
 *@details
@@ -129,47 +82,13 @@ void uteModuleGuiCommonGetCurrScreenSaverIndex(uint8_t *index)
 */
 void uteModuleGuiCommonSetCurrSreenSaverIndex(uint8_t index)
 {
-    uint8_t maxIndex = UTE_MODULE_SCREENS_DIAL_SCREEN_SAVER_CNT_MAX;
+    if(index >= UTE_MODULE_SCREENS_DIAL_SCREEN_SAVER_CNT_MAX)
+    {
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"%s,error index:%d",__func__,index);
+        return;
+    }
     uteModuleGuiCommonData.displayCtrl.currScreenSaverIndex = index;
-    uteModuleGuiCommonData.screenSaverPreview1Index = index;
-    uteModuleGuiCommonData.screenSaverPreview2Index = index+1;
-    if(uteModuleGuiCommonData.screenSaverPreview2Index>=maxIndex)
-    {
-        uteModuleGuiCommonData.screenSaverPreview2Index = 0;
-    }
-    if(uteModuleGuiCommonData.screenSaverPreview1Index>0)
-    {
-        uteModuleGuiCommonData.screenSaverPreview0Index = uteModuleGuiCommonData.screenSaverPreview1Index-1;
-    }
-    else
-    {
-        uteModuleGuiCommonData.screenSaverPreview0Index = maxIndex-1;
-    }
     uteModuleGuiCommonSaveConfig();
-}
-/**
-*@brief        获取当前表盘预览的配置索引指针
-*@details
-*@param[out] uint8_t **index0
-*@param[out] uint8_t **index1
-*@param[out] uint8_t **index2
-*@author       cxd
-*@date       2022-05-03
-*/
-void uteModuleGuiCommonGetSreenSaverPreviewsIndex(uint8_t **index0,uint8_t **index1,uint8_t **index2)
-{
-    if(index0!=NULL)
-    {
-        *index0 = &uteModuleGuiCommonData.screenSaverPreview0Index;
-    }
-    if(index1!=NULL)
-    {
-        *index1 = &uteModuleGuiCommonData.screenSaverPreview1Index;
-    }
-    if(index2!=NULL)
-    {
-        *index2 = &uteModuleGuiCommonData.screenSaverPreview2Index;
-    }
 }
 
 /**
@@ -206,19 +125,6 @@ void uteModuleGuiCommonScreenSaverSetSwitch(void)
 }
 
 /**
-*@brief        进入熄屏表盘前关闭几个定时器
-*@details
-*@author       cxd
-*@date       2022-05-03
-*/
-void uteModuleGuiCommonStopTimerForScreenSaver(void)
-{
-    uteModulePlatformStopTimer(&pageSwitchTimerPointer);
-    uteModulePlatformStopTimer(&displayOffTimerPointer);
-    uteModulePlatformStopTimer(&animationTimerPointer);
-}
-
-/**
 *@brief        设置息屏界面状态
 *@details
 *@author       cxd
@@ -239,6 +145,32 @@ bool uteModuleGuiCommonIsInScreenSaver(void)
 {
     return uteModuleGuiCommonData.isScreenSaver;
 }
+
+/**
+ * @brief        设置是否需要刷新显示
+ * @details
+ * @param[in]    isUpdate true:需要刷新显示;false:不需要刷新显示
+ * @return       void*
+ * @author       Wang.Luo
+ * @date         2025-07-16
+ */
+void uteModuleGuiCommonSetUpdateScreenSaver(bool isUpdate)
+{
+    uteModuleGuiCommonData.isScreenSaverUpdate = isUpdate;
+}
+
+/**
+ * @brief        获取是否需要刷新显示
+ * @details
+ * @return       bool
+ * @author       Wang.Luo
+ * @date         2025-07-16
+ */
+bool uteModuleGuiCommonIsUpdateScreenSaver(void)
+{
+    return uteModuleGuiCommonData.isScreenSaverUpdate;
+}
+
 #endif
 
 /**
@@ -377,9 +309,6 @@ void uteModuleGuiCommonInit(void)
     // uteModulePlatformCreateTimer(&displayOffTimerPointer, "display off",1, 5000, false, uteModuleGuiCommonDisplayOffTimerCallback);
     uteModulePlatformCreateTimer(&clearDepthAfterOffTimerPointer, "clear depth",1, 5000, false, uteModuleGuiCommonClearDepthTimerCallback);
     uteModuleGuiCommonReadConfig();
-#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
-    uteModuleGuiCommonScreenSaverConfigInit();
-#endif
     uteModuleGuiCommonData.isGoBackDisplay = true;
     func_cb.menu_style = (uint8_t)uteModuleGuiCommonGetThemeTypeId();
     uteModuleGuiCommonWatchConfigInit();
@@ -418,44 +347,59 @@ void uteModuleGuiCommonDisplayDepthClearTop(bool isAllClear)
         return;
     }
 
-    if(uteModuleSportMoreSportIsRuning() && func_cb.sta != FUNC_SPORT_SUB_RUN)
-    {
-        func_cb.sta = FUNC_SPORT_SUB_RUN;
-        return;
-    }
+    UTE_MODULE_LOG(UTE_LOG_GUI_LVL, "%s,isAllClear = %d", __func__, isAllClear);
 
-    UTE_MODULE_LOG(UTE_LOG_GUI_LVL, "%s,isAllClear = %d", __func__,isAllClear);
+    uint16_t screenId = FUNC_NULL;
+
     if (isAllClear)
     {
         task_stack_init();
-        // latest_task_init(); // 最近任务
-        if (uteDrvBatteryCommonGetChargerStatus() != BAT_STATUS_NO_CHARGE)
+
+        if (0)
         {
-            UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,return FUNC_CHARGE", __func__);
-            func_cb.sta = FUNC_CHARGE;
-            task_stack_push(FUNC_CHARGE);
+            // pass
         }
 #if UTE_USER_ID_FOR_BINDING_SUPPORT
         else if (uteModuleAppBindingGetHasBindingBefore() != HAS_BEEN_CONNECTED)
         {
             UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,return FUNC_POWER_ON_SCAN, HasBindingBefore=0x%x", __func__, uteModuleAppBindingGetHasBindingBefore());
-            task_stack_push(FUNC_POWER_ON_SCAN);
-            func_cb.sta = FUNC_POWER_ON_SCAN;
+            screenId = FUNC_POWER_ON_SCAN;
         }
 #endif
         else
         {
-            task_stack_push(FUNC_CLOCK);
-            func_cb.sta = FUNC_CLOCK;
+            screenId = FUNC_CLOCK;
         }
     }
     else
     {
-        func_cb.sta = task_stack_pop();
-        if (!func_cb.sta)
+        screenId = task_stack_pop();
+        if (!screenId)
         {
-            func_cb.sta = FUNC_CLOCK;                                 //异常返回表盘
+            screenId = FUNC_CLOCK; // 异常返回表盘
         }
+    }
+
+    if (uteModuleSportMoreSportIsRuning() && screenId != FUNC_SPORT_SUB_RUN)
+    {
+        screenId = FUNC_SPORT_SUB_RUN;
+    }
+
+    if (uteDrvBatteryCommonGetChargerStatus() != BAT_STATUS_NO_CHARGE)
+    {
+        screenId = FUNC_CHARGE;
+    }
+
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+    if (uteModuleGuiCommonIsScreenSaverSetOn())
+    {
+        uteModuleGuiCommonData.lastScreenId = screenId;
+    }
+    else
+#endif
+    {
+        func_cb.sta = screenId;
+        task_stack_push(func_cb.sta);
     }
 }
 
@@ -466,32 +410,30 @@ void uteModuleGuiCommonDisplayDepthClearTop(bool isAllClear)
 *@author       xjc
 *@date       2022-10-31
 */
-int uteModuleGuiCommonGetTempUIConfigId(void)
+uint16_t uteModuleGuiCommonGetTempScreenId(void)
 {
-    if ((uteModuleGuiCommonData.pTempUIConfig != NULL))
-    {
-        if(uteModuleGuiCommonData.pTempUIConfig->screenId != UTE_MOUDLE_SCREENS_SCREEN_SAVER_ID)
-        {
-            UTE_MODULE_LOG(UTE_LOG_GUI_LVL,"%s,pTempUIConfig->screenId=%d",__func__,uteModuleGuiCommonData.pTempUIConfig->screenId);
-            return uteModuleGuiCommonData.pTempUIConfig->screenId;
-        }
-    }
     if (uteDrvBatteryCommonGetChargerStatus() != BAT_STATUS_NO_CHARGE)
     {
-        UTE_MODULE_LOG(UTE_LOG_GUI_LVL,"%s,UTE_MOUDLE_SCREENS_CHARGER_ID",__func__);
+        UTE_MODULE_LOG(UTE_LOG_GUI_LVL, "%s,UTE_MOUDLE_SCREENS_CHARGER_ID", __func__);
         return UTE_MOUDLE_SCREENS_CHARGER_ID;
     }
-    else if(uteModuleSportMoreSportIsRuning())
+    else if (uteModuleSportMoreSportIsRuning())
     {
         UTE_MODULE_LOG(UTE_LOG_GUI_LVL, "%s,UTE_MOUDLE_SCREENS_SPORTS_DETAIL_ID", __func__);
         return UTE_MOUDLE_SCREENS_SPORTS_DETAIL_ID;
     }
-    else
+    if (uteModuleGuiCommonData.lastScreenId != UTE_MOUDLE_SCREENS_SCREEN_SAVER_ID)
     {
-        UTE_MODULE_LOG(UTE_LOG_GUI_LVL,"%s,UTE_MOUDLE_SCREENS_WATCHMAIN_ID",__func__);
-        return UTE_MOUDLE_SCREENS_WATCHMAIN_ID;
+        UTE_MODULE_LOG(UTE_LOG_GUI_LVL, "%s,pTempUIConfig->screenId=%d", __func__, uteModuleGuiCommonData.lastScreenId);
+        return uteModuleGuiCommonData.lastScreenId;
     }
 }
+
+void uteModuleGuiCommonSetTempScreenId(uint16_t screenId)
+{
+    uteModuleGuiCommonData.lastScreenId = screenId;
+}
+
 #endif
 /**
 *@brief        关闭显示
@@ -516,13 +458,6 @@ void uteModuleGuiCommonDisplayOff(bool isPowerOff)
         uteModuleGuiCommonData.isDisplayOn = false;
         // uteModulePlatformStopTimer(&displayOffTimerPointer);
         uteModuleSprotResetRovllverScreenMode();
-
-        //充电中，返回充电界面
-        if(uteDrvBatteryCommonGetChargerStatus() != BAT_STATUS_NO_CHARGE && func_cb.sta != FUNC_CHARGE)
-        {
-            func_cb.sta = FUNC_CHARGE;
-            task_stack_push(FUNC_CHARGE);
-        }
     }
     else
     {
@@ -883,6 +818,12 @@ void uteTaskGuiStartScreen(uint8_t screenId, uint16_t switchMode, const char *fo
 
     if (func_cb.sta != screenId)
     {
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+        if (screenId == FUNC_CLOCK_SAVER)
+        {
+            uteModuleGuiCommonData.lastScreenId = func_cb.sta;
+        }
+#endif
         msg_enqueue(EVT_CLOCK_DROPDOWN_EXIT);
         msg_enqueue(EVT_MSGBOX_EXIT);
         msg_enqueue(EVT_CLOCK_SUB_SIDE_EXIT);
@@ -894,7 +835,6 @@ void uteTaskGuiStartScreen(uint8_t screenId, uint16_t switchMode, const char *fo
         {
             uteModuleGuiCommonSetSwitchToMenu(true);
             func_cb.sta = screenId;
-            task_stack_push(screenId);
         }
     }
 }
