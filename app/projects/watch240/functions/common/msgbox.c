@@ -1525,7 +1525,10 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 char str_buff[24];
                 btn = compo_button_create_by_image(frm, UI_BUF_I341001_27_MORE_TIMER_CANCEL2_BIN);  //close
                 compo_setid(btn, COMPO_ID_BTN_DELETE);
-                compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, 361);
+                compo_button_set_pos(btn, GUI_SCREEN_CENTER_X/2, 361);
+                btn = compo_button_create_by_image(frm, UI_BUF_I341001_27_MORE_TIMER_AGAIN_BIN);  //again
+                compo_setid(btn, COMPO_ID_BTN_OK);
+                compo_button_set_pos(btn, GUI_SCREEN_CENTER_X + GUI_SCREEN_CENTER_X/2, 361);
                 //新建数字
                 hour = SEC_TO_HOUR(sys_cb.timer_custom_sec);
                 min = SEC_TO_MIN(sys_cb.timer_custom_sec);

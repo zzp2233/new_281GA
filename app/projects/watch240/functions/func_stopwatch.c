@@ -795,7 +795,6 @@ compo_form_t *func_stopwatch_form_create(void)
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE );
     compo_form_set_title(frm, i18n[STR_STOP_WATCH]);
 
-    u8 mode = 0;
     bool end_flag = false;
 
     u8 min, sec;
@@ -909,8 +908,7 @@ static void func_stopwatch_button_click(u32 key_flag)
                     compo_listbox_set(listbox, tbl_stopwatch_list, sys_cb.stopwatch_rec_cnt+2);
                     compo_listbox_set_text_modify_by_idx_callback2(listbox, stopwatch_set_text_callback);
                     compo_listbox_set_focus_byidx(listbox, sys_cb.stopwatch_rec_cnt+1);
-                    if (sys_cb.stopwatch_rec_cnt > 3)
-                        compo_listbox_move_init_modify(listbox, 130+56*2, compo_listbox_gety_byidx(listbox,sys_cb.stopwatch_rec_cnt+1));
+                    compo_listbox_move_init_modify(listbox, 130+56*2, compo_listbox_gety_byidx(listbox,sys_cb.stopwatch_rec_cnt+1));
                     compo_listbox_update(listbox);
                 }
                 else
@@ -931,8 +929,7 @@ static void func_stopwatch_button_click(u32 key_flag)
                 compo_listbox_set(listbox, tbl_stopwatch_list, sys_cb.stopwatch_rec_cnt+2);
                 compo_listbox_set_text_modify_by_idx_callback2(listbox, stopwatch_set_text_callback);
                 compo_listbox_set_focus_byidx(listbox, sys_cb.stopwatch_rec_cnt+1);
-                if (sys_cb.stopwatch_rec_cnt > 3)
-                    compo_listbox_move_init_modify(listbox, 130+56*2, compo_listbox_gety_byidx(listbox,sys_cb.stopwatch_rec_cnt+1));
+                compo_listbox_move_init_modify(listbox, 130+56*2, compo_listbox_gety_byidx(listbox,sys_cb.stopwatch_rec_cnt+1));
                 compo_listbox_update(listbox);
 
             }
@@ -2207,9 +2204,12 @@ static void func_stopwatch_message(size_msg_t msg)
     f_stopwatch_t *f_stopwatch = (f_stopwatch_t *)func_cb.f_cb;
 #if !GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT
     compo_listbox_t *listbox = f_stopwatch->listbox;
-    if (compo_listbox_message(listbox, msg))
+    if (sys_cb.stopwatch_rec_cnt > 3)
     {
-        return;                                         //处理列表框信息
+        if (compo_listbox_message(listbox, msg))
+        {
+            return;                                         //处理列表框信息
+        }
     }
 #endif
     switch (msg)
