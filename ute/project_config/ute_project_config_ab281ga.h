@@ -272,6 +272,10 @@
 
 #define UTE_FLASH_128MBIT_1280K_MAP_SUPPORT 1                //使用128M flash
 
+#define UTE_MODULE_LOCAL_SET_LIFT_WRIST_SUPPORT 1
+#define UTE_MODULE_POWER_SAVING_SUPPORT     1
+#define UTE_MODULE_DRINK_WATER_NOTIFY_SCREEN_SUPPORT 1
+
 #define UTE_TITLE_BAR_HIGH   38
 
 //#define UTE_DRV_CTP_SELECT              CTP_CHSC6X
@@ -355,6 +359,14 @@
 #define UTE_MODULE_WORLD_CLOCK_QUARTER_TIME_SUPPORT (1 & UTE_MODULE_TIME_ZONE_SETTING_SUPPORT)
 #define UTE_MODULE_WORLD_CLOCK_TOTAL_CNT 6
 
+#define  UTE_MODULE_SCREENS_SPORT_SET_SUPPORT     (1 & UTE_MODULE_SCREENS_SPORT_SUPPORT)   //传音定制界面
+#define APP_MODULE_SCREENS_TARGET_MORE_SUPPORT (1&UTE_MODULE_SCREENS_SPORT_SET_SUPPORT) //每个运动对应一个目标
+
+#define UTE_MORE_SPORTS_DEFAULT_DISTANCE_TARGET 3000//米
+#define UTE_MORE_SPORTS_DEFAULT_KCAL_TARGET 300
+#define UTE_MORE_SPORTS_DEFAULT_TIME_TARGET_MIN 30//min
+
+
 //未完善
 #define UTE_MODULE_SCREENS_APP_BINDING_SUPPORT        1 /*绑定界面*/
 #define UTE_MODULE_SCREENS_POWER_ON_LANGUAGE_SELECT_SUPPORT 1 /*开机选择语言界面*/
@@ -379,29 +391,29 @@
 #define SCREEN_TITLE_MULTIPLE_CHINESE_LANGUAGE_SUPPORT              1 //中文 1
 #define SCREEN_TITLE_MULTIPLE_ENGLISH_LANGUAGE_SUPPORT              1 //英文 2
 #define SCREEN_TITLE_MULTIPLE_KOREAN_LANGUAGE_SUPPORT               0 //韩文 3
-#define SCREEN_TITLE_MULTIPLE_JAPANESE_LANGUAGE_SUPPORT             1 //日文 4
+#define SCREEN_TITLE_MULTIPLE_JAPANESE_LANGUAGE_SUPPORT             0 //日文 4
 #define SCREEN_TITLE_MULTIPLE_GERMAN_LANGUAGE_SUPPORT               1 //德文 5
 #define SCREEN_TITLE_MULTIPLE_SPANISH_LANGUAGE_SUPPORT              1 //西班牙文 6
 #define SCREEN_TITLE_MULTIPLE_FRENCH_LANGUAGE_SUPPORT               1 //法文 7
 #define SCREEN_TITLE_MULTIPLE_ITALIAN_LANGUAGE_SUPPORT              1 //意大利文 8
 #define SCREEN_TITLE_MULTIPLE_PORTUGUESE_LANGUAGE_SUPPORT           1 //葡萄牙文 9
-#define SCREEN_TITLE_MULTIPLE_ARABIC_LANGUAGE_SUPPORT               0 //阿拉伯文 A
+#define SCREEN_TITLE_MULTIPLE_ARABIC_LANGUAGE_SUPPORT               1 //阿拉伯文 A
 #define SCREEN_TITLE_MULTIPLE_INDIA_LANGUAGE_SUPPORT                0 //India     B
 #define SCREEN_TITLE_MULTIPLE_HINDI_LANGUAGE_SUPPORT                0 //印地语  C
 #define SCREEN_TITLE_MULTIPLE_POLISH_LANGUAGE_SUPPORT               0 //波兰语  D
 #define SCREEN_TITLE_MULTIPLE_RUSSIAN_LANGUAGE_SUPPORT              1 //俄语  E
 #define SCREEN_TITLE_MULTIPLE_DUTCH_LANGUAGE_SUPPORT                0 //荷兰语 F
-#define SCREEN_TITLE_MULTIPLE_TURKISH_LANGUAGE_SUPPORT              1 //土耳其语  10
+#define SCREEN_TITLE_MULTIPLE_TURKISH_LANGUAGE_SUPPORT              0 //土耳其语  10
 #define SCREEN_TITLE_MULTIPLE_BENGALI_LANGUAGE_SUPPORT              0 //孟加拉语  11  Bengali
 #define SCREEN_TITLE_MULTIPLE_URDU_LANGUAGE_SUPPORT                 0 //乌尔都语   12  Urdu
-#define SCREEN_TITLE_MULTIPLE_INDONESUAN_LANGUAGE_SUPPORT           1 //印度尼西亚语（爪哇语）  13  Indonesian
+#define SCREEN_TITLE_MULTIPLE_INDONESUAN_LANGUAGE_SUPPORT           0 //印度尼西亚语（爪哇语）  13  Indonesian
 #define SCREEN_TITLE_MULTIPLE_PUNJABI_LANGUAGE_SUPPORT              0 //旁遮普语  14   Punjabi
 #define SCREEN_TITLE_MULTIPLE_THAI_LANGUAGE_SUPPORT                 1 //泰文  15   Thai
 #define SCREEN_TITLE_MULTIPLE_CZECH_LANGUAGE_SUPPORT                0 //捷克语  16  Czech
-#define SCREEN_TITLE_MULTIPLE_TRADITIONAL_CHINESE_LANGUAGE_SUPPORT  1 //繁体中文
+#define SCREEN_TITLE_MULTIPLE_TRADITIONAL_CHINESE_LANGUAGE_SUPPORT  0 //繁体中文
 #define SCREEN_TITLE_MULTIPLE_ROMANIAN_LANGUAGE_SUPPORT             0 //罗马尼亚语 limba 0x1B
 #define SCREEN_TITLE_MULTIPLE_VIETNAMESE_LANGUAGE_SUPPORT           1 //越南语 0x63
-#define SCREEN_TITLE_MULTIPLE_MALAYSIA_LANGUAGE_SUPPORT             1 //马来西亚语 0x40
+#define SCREEN_TITLE_MULTIPLE_MALAYSIA_LANGUAGE_SUPPORT             0 //马来西亚语 0x40
 #endif // DEFAULT_LANGUAGE
 
 
@@ -409,7 +421,7 @@
 #define UTE_MODULE_SPORT_HUNDRED_SUPPORT 1
 #define UTE_MODULE_SPORT_MAX_SPORT_NUM          115
 #define UTE_MODULE_SPORT_DISPLAY_MIN_SPORT_NUM  9
-#define UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM  (UTE_MODULE_SPORT_MAX_SPORT_NUM)
+#define UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM  (20)
 /*! 具体的运动类型,支持的置1,不支持置0, xjc 2222-03-29*/
 #define UTE_MODULE_SPORT_RUNNING_SUPPORT                1 //跑步
 #define UTE_MODULE_SPORT_BIKE_SUPPORT                   1 //骑行
@@ -528,239 +540,238 @@
 #define UTE_MODULE_SPORT_LONGJUMP_SUPPORT               1 //0x72,跳远
 #define UTE_MODULE_SPORT_MARATHON_SUPPORT               1 //0x73,马拉松
 /*! 运动显示开关,默认显示的置1,不显示置0, xjc 2222-03-29*/
-#define UTE_MODULE_SPORT_RUNNING_ON_OFF                 1 //跑步
-#define UTE_MODULE_SPORT_BIKE_ON_OFF                    1 //户外骑行
-#define UTE_MODULE_SPORT_JUMP_ROPE_ON_OFF               1 //跳绳
-#define UTE_MODULE_SPORT_SWIMMING_ON_OFF                1 //游泳
-#define UTE_MODULE_SPORT_BADMINTION_ON_OFF              1 //羽毛球
-#define UTE_MODULE_SPORT_TABLE_TENNIS_ON_OFF            0 //乒乓球
-#define UTE_MODULE_SPORT_TENNIS_ON_OFF                  0 //网球
-#define UTE_MODULE_SPORT_CLIMBING_ON_OFF                1 //登山
-#define UTE_MODULE_SPORT_WALKING_ON_OFF                 1 //徒步
-#define UTE_MODULE_SPORT_BASKETBALL_ON_OFF              1 //篮球
-#define UTE_MODULE_SPORT_FOOTBALL_ON_OFF                1 //足球
-#define UTE_MODULE_SPORT_BASEBALL_ON_OFF                0 //棒球（或垒球）
-#define UTE_MODULE_SPORT_VOLLEYBALL_ON_OFF              0 //排球
-#define UTE_MODULE_SPORT_CRICKET_ON_OFF                 0 //板球
-#define UTE_MODULE_SPORT_RUGBY_ON_OFF                   0 //橄榄球（或美式足球）
-#define UTE_MODULE_SPORT_HOCKEY_ON_OFF                  0 //曲棍球
-#define UTE_MODULE_SPORT_DANCE_ON_OFF                   0 //跳舞
-#define UTE_MODULE_SPORT_SPINNING_ON_OFF                0 //动感单车
-#define UTE_MODULE_SPORT_YOGA_ON_OFF                    0 //瑜伽
-#define UTE_MODULE_SPORT_SIT_UP_ON_OFF                  0 //仰卧起坐
-#define UTE_MODULE_SPORT_TREADMILL_ON_OFF               1 //跑步机
-#define UTE_MODULE_SPORT_GYMNASTICS_ON_OFF              0 //体操
-#define UTE_MODULE_SPORT_BOATING_ON_OFF                 0 //划船
-#define UTE_MODULE_SPORT_JUMPING_JACK_ON_OFF            0 //开合跳
-#define UTE_MODULE_SPORT_FREE_TRAINING_ON_OFF           1 //自由训练
-#define UTE_MODULE_SPORT_INDOOR_WALK_ON_OFF             0 //0x1A,室内走路
-#define UTE_MODULE_SPORT_INDOOR_RUN_ON_OFF              0 //0x1B,室内跑步
-#define UTE_MODULE_SPORT_STRENGTH_TRAINING_ON_OFF       0 //0x1C,力量训练
-#define UTE_MODULE_SPORT_STEP_TRAINING_ON_OFF           0 //0x1D,踏步
-#define UTE_MODULE_SPORT_HORSE_RIDING_ON_OFF            0 //0x1E,骑马
-#define UTE_MODULE_SPORT_ELLIPTICAL_TRAINER_ON_OFF      0 //0x1F,椭圆机
-#define UTE_MODULE_SPORT_TAI_CHI_ON_OFF                 0 //0x20,太极
-#define UTE_MODULE_SPORT_SHUTTLECOCK_ON_OFF             0 //0x21,毽球
-#define UTE_MODULE_SPORT_BOXING_ON_OFF                  0 //0x22,拳击
-#define UTE_MODULE_SPORT_OUTDOOR_WALK_ON_OFF            1 //0x23,户外健走
-#define UTE_MODULE_SPORT_TRAIL_RUNNING_ON_OFF           1 //0x24,越野跑
-#define UTE_MODULE_SPORT_SKIING_ON_OFF                  0 //0x25,滑雪
-#define UTE_MODULE_SPORT_ICE_HOCKEY_ON_OFF              0 //0x26,冰球
-#define UTE_MODULE_SPORT_TAEKWONDO_ON_OFF               0 //0x27,跆拳道
-#define UTE_MODULE_SPORT_VO2MAX_TEST_ON_OFF             0 //0x28,最大摄氧量测试
-#define UTE_MODULE_SPORT_ROWING_MACHING_ON_OFF          0 //0x29,划船机
-#define UTE_MODULE_SPORT_AIR_WALKER_ON_OFF              0 //0x2A,漫步机
-#define UTE_MODULE_SPORT_HIKING_ON_OFF                  0 //0x2B,徒步
-#define UTE_MODULE_SPORT_ATHLETICS_ON_OFF               0 //0x2C,田径
-#define UTE_MODULE_SPORT_WAIST_TRAINING_ON_OFF          0 //0x2D,腰腹训练
-#define UTE_MODULE_SPORT_KARATE_ON_OFF                  0 //0x2E,空手道
-#define UTE_MODULE_SPORT_COOLDOWN_ON_OFF                0 //0x2F,整理放松
-#define UTE_MODULE_SPORT_CROSS_TRAINING_ON_OFF          0 //0x30,交叉训练
-#define UTE_MODULE_SPORT_PILATES_ON_OFF                 0 //0x31,普拉提
-#define UTE_MODULE_SPORT_CROSS_FIT_ON_OFF               0 //0x32,交叉配合
-#define UTE_MODULE_SPORT_FUNCTIONAL_TRAINING_ON_OFF     0 //0x33,功能性训练
-#define UTE_MODULE_SPORT_PHYSICAL_TRAINING_ON_OFF       0 //0x34,体能训练
-#define UTE_MODULE_SPORT_ARCHERY_ON_OFF                 0 //0x35,射箭
-#define UTE_MODULE_SPORT_FLEXIBILITY_ON_OFF             0 //0x36,柔韧度
-#define UTE_MODULE_SPORT_MIXED_CARDIO_ON_OFF            0 //0x37,混合有氧
-#define UTE_MODULE_SPORT_LATIN_DANCE_ON_OFF             0 //0x38,拉丁舞
-#define UTE_MODULE_SPORT_STREET_DANCE_ON_OFF            0 //0x39,街舞
-#define UTE_MODULE_SPORT_KICKBOXING_ON_OFF              0 //0x3A,自由搏击
-#define UTE_MODULE_SPORT_BARRE_ON_OFF                   0 //0x3B,芭蕾
-#define UTE_MODULE_SPORT_AUSTRALIAN_FOOTBALL_ON_OFF     0 //0x3C,澳式足球
-#define UTE_MODULE_SPORT_MARTIAL_ARTS_ON_OFF            0 //0x3D,武术
-#define UTE_MODULE_SPORT_STAIRS_ON_OFF                  0 //0x3E,爬楼
-#define UTE_MODULE_SPORT_HANDBALL_ON_OFF                0 //0x3F,手球
-#define UTE_MODULE_SPORT_BOWLING_ON_OFF                 0 //0x40,保龄球
-#define UTE_MODULE_SPORT_RACQUETBALL_ON_OFF             0 //0x41,壁球
-#define UTE_MODULE_SPORT_CURLING_ON_OFF                 0 //0x42,冰壶
-#define UTE_MODULE_SPORT_HUNTING_ON_OFF                 0 //0x43,打猎
-#define UTE_MODULE_SPORT_SNOWBOARDING_ON_OFF            0 //0x44,单板滑雪
-#define UTE_MODULE_SPORT_PLAY_ON_OFF                    0 //0x45,休闲运动
-#define UTE_MODULE_SPORT_AMERICAN_FOOTBALL_ON_OFF       0 //0x46,美式橄榄球
-#define UTE_MODULE_SPORT_HAND_CYCLING_ON_OFF            0 //0x47,手摇车
-#define UTE_MODULE_SPORT_FISHING_ON_OFF                 0 //0x48,钓鱼
-#define UTE_MODULE_SPORT_DISC_SPORTS_ON_OFF             0 //0x49,飞盘
-#define UTE_MODULE_SPORT_RUGGER_ON_OFF                  0 //0x4A,橄榄球
-#define UTE_MODULE_SPORT_GOLF_ON_OFF                    0 //0x4B,高尔夫
-#define UTE_MODULE_SPORT_FOLK_DANCE_ON_OFF              0 //0x4C,民族舞
-#define UTE_MODULE_SPORT_DOWNHILL_SKIING_ON_OFF         0 //0x4D,高山滑雪
-#define UTE_MODULE_SPORT_SNOW_SPORTS_ON_OFF             0 //0x4E,雪上运动
-#define UTE_MODULE_SPORT_MIND_BODY_ON_OFF               0 //0x4F,舒缓冥想类运动
-#define UTE_MODULE_SPORT_CORE_TRAINING_ON_OFF           0 //0x50,核心训练
-#define UTE_MODULE_SPORT_SKATING_ON_OFF                 0 //0x51,滑冰
-#define UTE_MODULE_SPORT_FITNESS_GAMING_ON_OFF          0 //0x52,健身游戏
-#define UTE_MODULE_SPORT_AEROBICS_ON_OFF                0 //0x53,健身操
-#define UTE_MODULE_SPORT_GROUP_TRAINING_ON_OFF          0 //0x54,团体操
-#define UTE_MODULE_SPORT_KENDO_ON_OFF                   0 //0x55,搏击操
-#define UTE_MODULE_SPORT_LACROSSE_ON_OFF                0 //0x56,长曲棍球
-#define UTE_MODULE_SPORT_ROLLING_ON_OFF                 0 //0x57,泡沫轴筋膜放松
-#define UTE_MODULE_SPORT_WRESTLING_ON_OFF               0 //0x58,摔跤
-#define UTE_MODULE_SPORT_FENCING_ON_OFF                 0 //0x59,击剑
-#define UTE_MODULE_SPORT_SOFTBALL_ON_OFF                0 //0x5A,垒球
-#define UTE_MODULE_SPORT_SINGLE_BAR_ON_OFF              0 //0x5B,单杠
-#define UTE_MODULE_SPORT_PARALLEL_BARS_ON_OFF           0 //0x5C,双杠
-#define UTE_MODULE_SPORT_ROLLER_SKATING_ON_OFF          0 //0x5D,轮滑
-#define UTE_MODULE_SPORT_HULA_HOOP_ON_OFF               0 //0x5E,呼啦圈
-#define UTE_MODULE_SPORT_DARTS_ON_OFF                   0 //0x5F,飞镖
-#define UTE_MODULE_SPORT_PICKLEBALL_ON_OFF              0 //0x60,匹克球
-#define UTE_MODULE_SPORT_HIIT_ON_OFF                    0 //0x61,HIIT
-#define UTE_MODULE_SPORT_SHOOTING_ON_OFF                0 //0x62,射击
-#define UTE_MODULE_SPORT_JUDO_ON_OFF                    0 //0x63,柔道
-#define UTE_MODULE_SPORT_TRAMPOLINE_ON_OFF              0 //0x64,蹦床
-#define UTE_MODULE_SPORT_SKATEBOARDING_ON_OFF           0 //0x65,滑板
-#define UTE_MODULE_SPORT_HOVERBOARD_ON_OFF              0 //0x66,平衡车
-#define UTE_MODULE_SPORT_BLADING_ON_OFF                 0 //0x67,溜旱冰
-#define UTE_MODULE_SPORT_PARKOUR_ON_OFF                 0 //0x68,跑酷
-#define UTE_MODULE_SPORT_DIVING_ON_OFF                  0 //0x69,跳水
-#define UTE_MODULE_SPORT_SURFING_ON_OFF                 0 //0x6A,冲浪
-#define UTE_MODULE_SPORT_SNORKELING_ON_OFF              0 //0x6B,浮潜
-#define UTE_MODULE_SPORT_PULL_UP_ON_OFF                 0 //0x6C,引体向上
-#define UTE_MODULE_SPORT_PUSH_UP_ON_OFF                 0 //0x6D,俯卧撑
-#define UTE_MODULE_SPORT_PLANKING_ON_OFF                0 //0x6E,平板支撑
-#define UTE_MODULE_SPORT_ROCK_CLIMBING_ON_OFF           0 //0x6F,攀岩
-#define UTE_MODULE_SPORT_HIGHTJUMP_ON_OFF               0 //0x70,跳高
-#define UTE_MODULE_SPORT_BUNGEE_JUMPING_ON_OFF          0 //0x71,蹦极
-#define UTE_MODULE_SPORT_LONGJUMP_ON_OFF                0 //0x72,跳远
-#define UTE_MODULE_SPORT_MARATHON_ON_OFF                0 //0x73,马拉松
+#define UTE_MODULE_SPORT_RUNNING_ON_OFF                 1//跑步                
+#define UTE_MODULE_SPORT_BIKE_ON_OFF                    1//骑行                
+#define UTE_MODULE_SPORT_JUMP_ROPE_ON_OFF               0//跳绳                
+#define UTE_MODULE_SPORT_SWIMMING_ON_OFF                0//游泳                
+#define UTE_MODULE_SPORT_BADMINTION_ON_OFF              1//羽毛球              
+#define UTE_MODULE_SPORT_TABLE_TENNIS_ON_OFF            1//乒乓球              
+#define UTE_MODULE_SPORT_TENNIS_ON_OFF                  0//网球                
+#define UTE_MODULE_SPORT_CLIMBING_ON_OFF                1//登山                
+#define UTE_MODULE_SPORT_WALKING_ON_OFF                 1//徒步                
+#define UTE_MODULE_SPORT_BASKETBALL_ON_OFF              1//篮球                
+#define UTE_MODULE_SPORT_FOOTBALL_ON_OFF                1//足球                
+#define UTE_MODULE_SPORT_BASEBALL_ON_OFF                0//棒球（或垒球）      
+#define UTE_MODULE_SPORT_VOLLEYBALL_ON_OFF              0//排球                
+#define UTE_MODULE_SPORT_CRICKET_ON_OFF                 1//板球                
+#define UTE_MODULE_SPORT_RUGBY_ON_OFF                   0//橄榄球（或美式足球）
+#define UTE_MODULE_SPORT_HOCKEY_ON_OFF                  0//曲棍球              
+#define UTE_MODULE_SPORT_DANCE_ON_OFF                   0//跳舞                
+#define UTE_MODULE_SPORT_SPINNING_ON_OFF                1//动感单车            
+#define UTE_MODULE_SPORT_YOGA_ON_OFF                    1//瑜伽                
+#define UTE_MODULE_SPORT_SIT_UP_ON_OFF                  0//仰卧起坐            
+#define UTE_MODULE_SPORT_TREADMILL_ON_OFF               1//跑步机              
+#define UTE_MODULE_SPORT_GYMNASTICS_ON_OFF              0//体操                
+#define UTE_MODULE_SPORT_BOATING_ON_OFF                 0//划船                
+#define UTE_MODULE_SPORT_JUMPING_JACK_ON_OFF            0//开合跳              
+#define UTE_MODULE_SPORT_FREE_TRAINING_ON_OFF           1//自由训练            
+#define UTE_MODULE_SPORT_INDOOR_WALK_ON_OFF             0//0x1A,室内走路       
+#define UTE_MODULE_SPORT_INDOOR_RUN_ON_OFF              0//0x1B,室内跑步       
+#define UTE_MODULE_SPORT_STRENGTH_TRAINING_ON_OFF       1//0x1C,力量训练       
+#define UTE_MODULE_SPORT_STEP_TRAINING_ON_OFF           0//0x1D,踏步           
+#define UTE_MODULE_SPORT_HORSE_RIDING_ON_OFF            0//0x1E,骑马           
+#define UTE_MODULE_SPORT_ELLIPTICAL_TRAINER_ON_OFF      1//0x1F,椭圆机         
+#define UTE_MODULE_SPORT_TAI_CHI_ON_OFF                 0//0x20,太极           
+#define UTE_MODULE_SPORT_SHUTTLECOCK_ON_OFF             0//0x21,毽球           
+#define UTE_MODULE_SPORT_BOXING_ON_OFF                  0//0x22,拳击           
+#define UTE_MODULE_SPORT_OUTDOOR_WALK_ON_OFF            1//0x23,户外健走       
+#define UTE_MODULE_SPORT_TRAIL_RUNNING_ON_OFF           1//0x24,越野跑         
+#define UTE_MODULE_SPORT_SKIING_ON_OFF                  0//0x25,滑雪           
+#define UTE_MODULE_SPORT_ICE_HOCKEY_ON_OFF              0//0x26,冰球           
+#define UTE_MODULE_SPORT_TAEKWONDO_ON_OFF               0//0x27,跆拳道         
+#define UTE_MODULE_SPORT_VO2MAX_TEST_ON_OFF             0//0x28,最大摄氧量测试 
+#define UTE_MODULE_SPORT_ROWING_MACHING_ON_OFF          0//0x29,划船机         
+#define UTE_MODULE_SPORT_AIR_WALKER_ON_OFF              0//0x2A,漫步机         
+#define UTE_MODULE_SPORT_HIKING_ON_OFF                  0//0x2B,徒步           
+#define UTE_MODULE_SPORT_ATHLETICS_ON_OFF               0//0x2C,田径           
+#define UTE_MODULE_SPORT_WAIST_TRAINING_ON_OFF          0//0x2D,腰腹训练       
+#define UTE_MODULE_SPORT_KARATE_ON_OFF                  0//0x2E,空手道         
+#define UTE_MODULE_SPORT_COOLDOWN_ON_OFF                0//0x2F,整理放松       
+#define UTE_MODULE_SPORT_CROSS_TRAINING_ON_OFF          0//0x30,交叉训练       
+#define UTE_MODULE_SPORT_PILATES_ON_OFF                 1//0x31,普拉提         
+#define UTE_MODULE_SPORT_CROSS_FIT_ON_OFF               0//0x32,交叉配合       
+#define UTE_MODULE_SPORT_FUNCTIONAL_TRAINING_ON_OFF     0//0x33,功能性训练     
+#define UTE_MODULE_SPORT_PHYSICAL_TRAINING_ON_OFF       0//0x34,体能训练       
+#define UTE_MODULE_SPORT_ARCHERY_ON_OFF                 0//0x35,射箭           
+#define UTE_MODULE_SPORT_FLEXIBILITY_ON_OFF             0//0x36,柔韧度         
+#define UTE_MODULE_SPORT_MIXED_CARDIO_ON_OFF            1//0x37,混合有氧       
+#define UTE_MODULE_SPORT_LATIN_DANCE_ON_OFF             0//0x38,拉丁舞         
+#define UTE_MODULE_SPORT_STREET_DANCE_ON_OFF            0//0x39,街舞           
+#define UTE_MODULE_SPORT_KICKBOXING_ON_OFF              0//0x3A,自由搏击       
+#define UTE_MODULE_SPORT_BARRE_ON_OFF                   0//0x3B,芭蕾           
+#define UTE_MODULE_SPORT_AUSTRALIAN_FOOTBALL_ON_OFF     0//0x3C,澳式足球       
+#define UTE_MODULE_SPORT_MARTIAL_ARTS_ON_OFF            0//0x3D,武术           
+#define UTE_MODULE_SPORT_STAIRS_ON_OFF                  0//0x3E,爬楼           
+#define UTE_MODULE_SPORT_HANDBALL_ON_OFF                0//0x3F,手球           
+#define UTE_MODULE_SPORT_BOWLING_ON_OFF                 0//0x40,保龄球         
+#define UTE_MODULE_SPORT_RACQUETBALL_ON_OFF             0//0x41,壁球           
+#define UTE_MODULE_SPORT_CURLING_ON_OFF                 0//0x42,冰壶           
+#define UTE_MODULE_SPORT_HUNTING_ON_OFF                 0//0x43,打猎           
+#define UTE_MODULE_SPORT_SNOWBOARDING_ON_OFF            0//0x44,单板滑雪       
+#define UTE_MODULE_SPORT_PLAY_ON_OFF                    0//0x45,休闲运动       
+#define UTE_MODULE_SPORT_AMERICAN_FOOTBALL_ON_OFF       0//0x46,美式橄榄球     
+#define UTE_MODULE_SPORT_HAND_CYCLING_ON_OFF            0//0x47,手摇车         
+#define UTE_MODULE_SPORT_FISHING_ON_OFF                 0//0x48,钓鱼           
+#define UTE_MODULE_SPORT_DISC_SPORTS_ON_OFF             0//0x49,飞盘           
+#define UTE_MODULE_SPORT_RUGGER_ON_OFF                  0//0x4A,橄榄球         
+#define UTE_MODULE_SPORT_GOLF_ON_OFF                    0//0x4B,高尔夫         
+#define UTE_MODULE_SPORT_FOLK_DANCE_ON_OFF              0//0x4C,民族舞         
+#define UTE_MODULE_SPORT_DOWNHILL_SKIING_ON_OFF         0//0x4D,高山滑雪       
+#define UTE_MODULE_SPORT_SNOW_SPORTS_ON_OFF             0//0x4E,雪上运动       
+#define UTE_MODULE_SPORT_MIND_BODY_ON_OFF               0//0x4F,舒缓冥想类运动 
+#define UTE_MODULE_SPORT_CORE_TRAINING_ON_OFF           1//0x50,核心训练       
+#define UTE_MODULE_SPORT_SKATING_ON_OFF                 0//0x51,滑冰           
+#define UTE_MODULE_SPORT_FITNESS_GAMING_ON_OFF          0//0x52,健身游戏       
+#define UTE_MODULE_SPORT_AEROBICS_ON_OFF                0//0x53,健身操         
+#define UTE_MODULE_SPORT_GROUP_TRAINING_ON_OFF          0//0x54,团体操         
+#define UTE_MODULE_SPORT_KENDO_ON_OFF                   0//0x55,搏击操         
+#define UTE_MODULE_SPORT_LACROSSE_ON_OFF                0//0x56,长曲棍球       
+#define UTE_MODULE_SPORT_ROLLING_ON_OFF                 0//0x57,泡沫轴筋膜放松 
+#define UTE_MODULE_SPORT_WRESTLING_ON_OFF               0//0x58,摔跤           
+#define UTE_MODULE_SPORT_FENCING_ON_OFF                 0//0x59,击剑           
+#define UTE_MODULE_SPORT_SOFTBALL_ON_OFF                0//0x5A,垒球           
+#define UTE_MODULE_SPORT_SINGLE_BAR_ON_OFF              0//0x5B,单杠           
+#define UTE_MODULE_SPORT_PARALLEL_BARS_ON_OFF           0//0x5C,双杠           
+#define UTE_MODULE_SPORT_ROLLER_SKATING_ON_OFF          0//0x5D,轮滑           
+#define UTE_MODULE_SPORT_HULA_HOOP_ON_OFF               0//0x5E,呼啦圈         
+#define UTE_MODULE_SPORT_DARTS_ON_OFF                   0//0x5F,飞镖           
+#define UTE_MODULE_SPORT_PICKLEBALL_ON_OFF              0//0x60,匹克球         
+#define UTE_MODULE_SPORT_HIIT_ON_OFF                    0//0x61,HIIT           
+#define UTE_MODULE_SPORT_SHOOTING_ON_OFF                0//0x62,射击           
+#define UTE_MODULE_SPORT_JUDO_ON_OFF                    0//0x63,柔道           
+#define UTE_MODULE_SPORT_TRAMPOLINE_ON_OFF              0//0x64,蹦床           
+#define UTE_MODULE_SPORT_SKATEBOARDING_ON_OFF           0//0x65,滑板           
+#define UTE_MODULE_SPORT_HOVERBOARD_ON_OFF              0//0x66,平衡车         
+#define UTE_MODULE_SPORT_BLADING_ON_OFF                 0//0x67,溜旱冰         
+#define UTE_MODULE_SPORT_PARKOUR_ON_OFF                 0//0x68,跑酷           
+#define UTE_MODULE_SPORT_DIVING_ON_OFF                  0//0x69,跳水           
+#define UTE_MODULE_SPORT_SURFING_ON_OFF                 0//0x6A,冲浪           
+#define UTE_MODULE_SPORT_SNORKELING_ON_OFF              0//0x6B,浮潜           
+#define UTE_MODULE_SPORT_PULL_UP_ON_OFF                 0//0x6C,引体向上       
+#define UTE_MODULE_SPORT_PUSH_UP_ON_OFF                 0//0x6D,俯卧撑         
+#define UTE_MODULE_SPORT_PLANKING_ON_OFF                0//0x6E,平板支撑       
+#define UTE_MODULE_SPORT_ROCK_CLIMBING_ON_OFF           0//0x6F,攀岩           
+#define UTE_MODULE_SPORT_HIGHTJUMP_ON_OFF               0//0x70,跳高           
+#define UTE_MODULE_SPORT_BUNGEE_JUMPING_ON_OFF          0//0x71,蹦极           
+#define UTE_MODULE_SPORT_LONGJUMP_ON_OFF                0//0x72,跳远           
+#define UTE_MODULE_SPORT_MARATHON_ON_OFF                0//0x73,马拉松     
 
 /*! 默认显示的运动的顺序,不要重复,不显示的置0, xjc 2222-03-29*/
 #define UTE_MODULE_SPORT_RUNNING_ORDER                  1 //跑步
-#define UTE_MODULE_SPORT_BIKE_ORDER                     6 //户外骑行
-#define UTE_MODULE_SPORT_BIKE_OUT_ORDER                 7 //室内骑行
-#define UTE_MODULE_SPORT_JUMP_ROPE_ORDER                3 //跳绳
-#define UTE_MODULE_SPORT_BADMINTION_ORDER               35 //羽毛球
-#define UTE_MODULE_SPORT_TABLE_TENNIS_ORDER             115 //乒乓球
-#define UTE_MODULE_SPORT_TENNIS_ORDER                   2 //网球
+#define UTE_MODULE_SPORT_BIKE_ORDER                     6 //骑行
+#define UTE_MODULE_SPORT_JUMP_ROPE_ORDER                0 //跳绳
+#define UTE_MODULE_SPORT_SWIMMING_ORDER                 0 //游泳
+#define UTE_MODULE_SPORT_BADMINTION_ORDER               12 //羽毛球
+#define UTE_MODULE_SPORT_TABLE_TENNIS_ORDER             11 //乒乓球
+#define UTE_MODULE_SPORT_TENNIS_ORDER                   0 //网球
 #define UTE_MODULE_SPORT_CLIMBING_ORDER                 5 //登山
-#define UTE_MODULE_SPORT_WALKING_ORDER                  24 //徒步
+#define UTE_MODULE_SPORT_WALKING_ORDER                  13 //徒步
 #define UTE_MODULE_SPORT_BASKETBALL_ORDER               9 //篮球
 #define UTE_MODULE_SPORT_FOOTBALL_ORDER                 10 //足球
-#define UTE_MODULE_SPORT_BASEBALL_ORDER                 11 //棒球（或垒球）
-#define UTE_MODULE_SPORT_VOLLEYBALL_ORDER               12 //排球
-#define UTE_MODULE_SPORT_CRICKET_ORDER                  13 //板球
-#define UTE_MODULE_SPORT_RUGBY_ORDER                    14 //橄榄球（或美式足球）
-#define UTE_MODULE_SPORT_HOCKEY_ORDER                   15 //曲棍球
-#define UTE_MODULE_SPORT_DANCE_ORDER                    16 //跳舞
-#define UTE_MODULE_SPORT_SPINNING_ORDER                 18 //动感单车
-#define UTE_MODULE_SPORT_YOGA_ORDER                     17 //瑜伽
-#define UTE_MODULE_SPORT_SIT_UP_ORDER                   19 //仰卧起坐
-#define UTE_MODULE_SPORT_TREADMILL_ORDER                3 //跑步机//20
-#define UTE_MODULE_SPORT_GYMNASTICS_ORDER               21 //体操
-#define UTE_MODULE_SPORT_BOATING_ORDER                  22 //划船
-#define UTE_MODULE_SPORT_JUMPING_JACK_ORDER             23 //开合跳
+#define UTE_MODULE_SPORT_BASEBALL_ORDER                 0 //棒球（或垒球）
+#define UTE_MODULE_SPORT_VOLLEYBALL_ORDER               0 //排球
+#define UTE_MODULE_SPORT_CRICKET_ORDER                  20 //板球
+#define UTE_MODULE_SPORT_RUGBY_ORDER                    0 //橄榄球（或美式足球）
+#define UTE_MODULE_SPORT_HOCKEY_ORDER                   0 //曲棍球
+#define UTE_MODULE_SPORT_DANCE_ORDER                    0 //跳舞
+#define UTE_MODULE_SPORT_SPINNING_ORDER                 7 //动感单车
+#define UTE_MODULE_SPORT_YOGA_ORDER                     19 //瑜伽
+#define UTE_MODULE_SPORT_SIT_UP_ORDER                   0 //仰卧起坐
+#define UTE_MODULE_SPORT_TREADMILL_ORDER                3 //跑步机
+#define UTE_MODULE_SPORT_GYMNASTICS_ORDER               0 //体操
+#define UTE_MODULE_SPORT_BOATING_ORDER                  0 //划船
+#define UTE_MODULE_SPORT_JUMPING_JACK_ORDER             0 //开合跳
 #define UTE_MODULE_SPORT_FREE_TRAINING_ORDER            8 //自由训练
-#define UTE_MODULE_SPORT_INDOOR_WALK_ORDER              25  //0x1A,室内走路
-#define UTE_MODULE_SPORT_INDOOR_RUN_ORDER               26  //0x1B,室内跑步
-#define UTE_MODULE_SPORT_STRENGTH_TRAINING_ORDER        27 //0x1C,力量训练
-#define UTE_MODULE_SPORT_STEP_TRAINING_ORDER            28 //0x1D,踏步
-#define UTE_MODULE_SPORT_HORSE_RIDING_ORDER             29 //0x1E,骑马
-#define UTE_MODULE_SPORT_ELLIPTICAL_TRAINER_ORDER       30 //0x1F,椭圆机
-#define UTE_MODULE_SPORT_TAI_CHI_ORDER                  31 //0x20,太极
-#define UTE_MODULE_SPORT_SHUTTLECOCK_ORDER              32 //0x21,毽球
-#define UTE_MODULE_SPORT_BOXING_ORDER                   33 //0x22,拳击
-#define UTE_MODULE_SPORT_OUTDOOR_WALK_ORDER             2 //0x23,户外健走//34
-#define UTE_MODULE_SPORT_TRAIL_RUNNING_ORDER            4 //0x24,越野跑//35
-#define UTE_MODULE_SPORT_SKIING_ORDER                   36 //0x25,滑雪
-#define UTE_MODULE_SPORT_ICE_HOCKEY_ORDER               37 //0x26,冰球
-#define UTE_MODULE_SPORT_TAEKWONDO_ORDER                38 //0x27,跆拳道
-#define UTE_MODULE_SPORT_VO2MAX_TEST_ORDER              39 //0x28,最大摄氧量测试
-#define UTE_MODULE_SPORT_ROWING_MACHING_ORDER           40 //0x29,划船机
-#define UTE_MODULE_SPORT_AIR_WALKER_ORDER               41 //0x2A,漫步机
-#define UTE_MODULE_SPORT_HIKING_ORDER                   42 //0x2B,徒步
-#define UTE_MODULE_SPORT_ATHLETICS_ORDER                43 //0x2C,田径
-#define UTE_MODULE_SPORT_WAIST_TRAINING_ORDER           44 //0x2D,腰腹训练
-#define UTE_MODULE_SPORT_KARATE_ORDER                   45 //0x2E,空手道
-#define UTE_MODULE_SPORT_COOLDOWN_ORDER                 46 //0x2F,整理放松
-#define UTE_MODULE_SPORT_CROSS_TRAINING_ORDER           47 //0x30,交叉训练
-#define UTE_MODULE_SPORT_PILATES_ORDER                  48 //0x31,普拉提
-#define UTE_MODULE_SPORT_CROSS_FIT_ORDER                49 //0x32,交叉配合
-#define UTE_MODULE_SPORT_FUNCTIONAL_TRAINING_ORDER      50 //0x33,功能性训练
-#define UTE_MODULE_SPORT_PHYSICAL_TRAINING_ORDER        51 //0x34,体能训练
-#define UTE_MODULE_SPORT_ARCHERY_ORDER                  52 //0x35,射箭
-#define UTE_MODULE_SPORT_FLEXIBILITY_ORDER              53 //0x36,柔韧度
-#define UTE_MODULE_SPORT_MIXED_CARDIO_ORDER             54 //0x37,混合有氧
-#define UTE_MODULE_SPORT_LATIN_DANCE_ORDER              55 //0x38,拉丁舞
-#define UTE_MODULE_SPORT_STREET_DANCE_ORDER             56 //0x39,街舞
-#define UTE_MODULE_SPORT_KICKBOXING_ORDER               57 //0x3A,自由搏击
-#define UTE_MODULE_SPORT_BARRE_ORDER                    58 //0x3B,芭蕾
-#define UTE_MODULE_SPORT_AUSTRALIAN_FOOTBALL_ORDER      59 //0x3C,澳式足球
-#define UTE_MODULE_SPORT_MARTIAL_ARTS_ORDER             60 //0x3D,武术
-#define UTE_MODULE_SPORT_STAIRS_ORDER                   61 //0x3E,爬楼
-#define UTE_MODULE_SPORT_HANDBALL_ORDER                 62 //0x3F,手球
-#define UTE_MODULE_SPORT_BOWLING_ORDER                  63 //0x40,保龄球
-#define UTE_MODULE_SPORT_RACQUETBALL_ORDER              64 //0x41,壁球
-#define UTE_MODULE_SPORT_CURLING_ORDER                  65 //0x42,冰壶
-#define UTE_MODULE_SPORT_HUNTING_ORDER                  66//0x43,打猎
-#define UTE_MODULE_SPORT_SNOWBOARDING_ORDER             67//0x44,单板滑雪
-#define UTE_MODULE_SPORT_PLAY_ORDER                     68//0x45,休闲运动
-#define UTE_MODULE_SPORT_AMERICAN_FOOTBALL_ORDER        69//0x46,美式橄榄球
-#define UTE_MODULE_SPORT_HAND_CYCLING_ORDER             70//0x47,手摇车
-#define UTE_MODULE_SPORT_FISHING_ORDER                  71 //0x48,钓鱼
-#define UTE_MODULE_SPORT_DISC_SPORTS_ORDER              72 //0x49,飞盘
-#define UTE_MODULE_SPORT_RUGGER_ORDER                   73//0x4A,橄榄球
-#define UTE_MODULE_SPORT_GOLF_ORDER                     74 //0x4B,高尔夫
-#define UTE_MODULE_SPORT_FOLK_DANCE_ORDER               75 //0x4C,民族舞
-#define UTE_MODULE_SPORT_DOWNHILL_SKIING_ORDER          76//0x4D,高山滑雪
-#define UTE_MODULE_SPORT_SNOW_SPORTS_ORDER              77//0x4E,雪上运动
-#define UTE_MODULE_SPORT_MIND_BODY_ORDER                78//0x4F,舒缓冥想类运动
-#define UTE_MODULE_SPORT_CORE_TRAINING_ORDER            79//0x50,核心训练
-#define UTE_MODULE_SPORT_SKATING_ORDER                  80 //0x51,滑冰
-#define UTE_MODULE_SPORT_FITNESS_GAMING_ORDER           81//0x52,健身游戏
-#define UTE_MODULE_SPORT_AEROBICS_ORDER                 82 //0x53,健身操
-#define UTE_MODULE_SPORT_GROUP_TRAINING_ORDER           83//0x54,团体操
-#define UTE_MODULE_SPORT_KENDO_ORDER                    84//0x55,搏击操
-#define UTE_MODULE_SPORT_LACROSSE_ORDER                 85 //0x56,长曲棍球
-#define UTE_MODULE_SPORT_ROLLING_ORDER                  86//0x57,泡沫轴筋膜放松
-#define UTE_MODULE_SPORT_WRESTLING_ORDER                87//0x58,摔跤
-#define UTE_MODULE_SPORT_FENCING_ORDER                  88//0x59,击剑
-#define UTE_MODULE_SPORT_SOFTBALL_ORDER                 89 //0x5A,垒球
-#define UTE_MODULE_SPORT_SINGLE_BAR_ORDER               90//0x5B,单杠
-#define UTE_MODULE_SPORT_PARALLEL_BARS_ORDER            91//0x5C,双杠
-#define UTE_MODULE_SPORT_ROLLER_SKATING_ORDER           92//0x5D,轮滑
-#define UTE_MODULE_SPORT_HULA_HOOP_ORDER                93 //0x5E,呼啦圈
-#define UTE_MODULE_SPORT_DARTS_ORDER                    94 //0x5F,飞镖
-#define UTE_MODULE_SPORT_PICKLEBALL_ORDER               95 //0x60,匹克球
-#define UTE_MODULE_SPORT_HIIT_ORDER                     96//0x61,HIIT
-#define UTE_MODULE_SPORT_SHOOTING_ORDER                 97//0x62,射击
-#define UTE_MODULE_SPORT_JUDO_ORDER                     98//0x63,柔道
-#define UTE_MODULE_SPORT_TRAMPOLINE_ORDER               99 //0x64,蹦床
-#define UTE_MODULE_SPORT_SKATEBOARDING_ORDER            100 //0x65,滑板
-#define UTE_MODULE_SPORT_HOVERBOARD_ORDER               101//0x66,平衡车
-#define UTE_MODULE_SPORT_BLADING_ORDER                  102//0x67,溜旱冰
-#define UTE_MODULE_SPORT_PARKOUR_ORDER                  103 //0x68,跑酷
-#define UTE_MODULE_SPORT_DIVING_ORDER                   104//0x69,跳水
-#define UTE_MODULE_SPORT_SURFING_ORDER                  105//0x6A,冲浪
-#define UTE_MODULE_SPORT_SNORKELING_ORDER               106//0x6B,浮潜
-#define UTE_MODULE_SPORT_PULL_UP_ORDER                  107 //0x6C,引体向上
-#define UTE_MODULE_SPORT_PUSH_UP_ORDER                  108 //0x6D,俯卧撑
-#define UTE_MODULE_SPORT_PLANKING_ORDER                 109 //0x6E,平板支撑
-#define UTE_MODULE_SPORT_ROCK_CLIMBING_ORDER            110 //0x6F,攀岩
-#define UTE_MODULE_SPORT_HIGHTJUMP_ORDER                111 //0x70,跳高
-#define UTE_MODULE_SPORT_BUNGEE_JUMPING_ORDER           112//0x71,蹦极
-#define UTE_MODULE_SPORT_LONGJUMP_ORDER                 113 //0x72,跳远
-#define UTE_MODULE_SPORT_MARATHON_ORDER                 114//0x73,马拉松
-#define UTE_MODULE_SPORT_SWIMMING_ORDER                 115 //游泳
+#define UTE_MODULE_SPORT_INDOOR_WALK_ORDER              0 //0x1A,室内走路 
+#define UTE_MODULE_SPORT_INDOOR_RUN_ORDER               0 //0x1B,室内跑步
+#define UTE_MODULE_SPORT_STRENGTH_TRAINING_ORDER        16 //0x1C,力量训练
+#define UTE_MODULE_SPORT_STEP_TRAINING_ORDER            0 //0x1D,踏步
+#define UTE_MODULE_SPORT_HORSE_RIDING_ORDER             0 //0x1E,骑马
+#define UTE_MODULE_SPORT_ELLIPTICAL_TRAINER_ORDER       18 //0x1F,椭圆机
+#define UTE_MODULE_SPORT_TAI_CHI_ORDER                  0 //0x20,太极
+#define UTE_MODULE_SPORT_SHUTTLECOCK_ORDER              0 //0x21,毽球
+#define UTE_MODULE_SPORT_BOXING_ORDER                   0 //0x22,拳击
+#define UTE_MODULE_SPORT_OUTDOOR_WALK_ORDER             2 //0x23,户外健走
+#define UTE_MODULE_SPORT_TRAIL_RUNNING_ORDER            4 //0x24,越野跑
+#define UTE_MODULE_SPORT_SKIING_ORDER                   0 //0x25,滑雪
+#define UTE_MODULE_SPORT_ICE_HOCKEY_ORDER               0 //0x26,冰球
+#define UTE_MODULE_SPORT_TAEKWONDO_ORDER                0 //0x27,跆拳道
+#define UTE_MODULE_SPORT_VO2MAX_TEST_ORDER              0 //0x28,最大摄氧量测试
+#define UTE_MODULE_SPORT_ROWING_MACHING_ORDER           0 //0x29,划船机
+#define UTE_MODULE_SPORT_AIR_WALKER_ORDER               0 //0x2A,漫步机
+#define UTE_MODULE_SPORT_HIKING_ORDER                   0 //0x2B,徒步   no
+#define UTE_MODULE_SPORT_ATHLETICS_ORDER                0 //0x2C,田径
+#define UTE_MODULE_SPORT_WAIST_TRAINING_ORDER           0 //0x2D,腰腹训练
+#define UTE_MODULE_SPORT_KARATE_ORDER                   0 //0x2E,空手道
+#define UTE_MODULE_SPORT_COOLDOWN_ORDER                 0 //0x2F,整理放松
+#define UTE_MODULE_SPORT_CROSS_TRAINING_ORDER           0 //0x30,交叉训练
+#define UTE_MODULE_SPORT_PILATES_ORDER                  17 //0x31,普拉提
+#define UTE_MODULE_SPORT_CROSS_FIT_ORDER                0 //0x32,交叉配合
+#define UTE_MODULE_SPORT_FUNCTIONAL_TRAINING_ORDER      0 //0x33,功能性训练
+#define UTE_MODULE_SPORT_PHYSICAL_TRAINING_ORDER        0 //0x34,体能训练
+#define UTE_MODULE_SPORT_ARCHERY_ORDER                  0 //0x35,射箭
+#define UTE_MODULE_SPORT_FLEXIBILITY_ORDER              0 //0x36,柔韧度
+#define UTE_MODULE_SPORT_MIXED_CARDIO_ORDER             15 //0x37,混合有氧
+#define UTE_MODULE_SPORT_LATIN_DANCE_ORDER              0 //0x38,拉丁舞
+#define UTE_MODULE_SPORT_STREET_DANCE_ORDER             0 //0x39,街舞
+#define UTE_MODULE_SPORT_KICKBOXING_ORDER               0 //0x3A,自由搏击
+#define UTE_MODULE_SPORT_BARRE_ORDER                    0 //0x3B,芭蕾
+#define UTE_MODULE_SPORT_AUSTRALIAN_FOOTBALL_ORDER      0 //0x3C,澳式足球
+#define UTE_MODULE_SPORT_MARTIAL_ARTS_ORDER             0 //0x3D,武术
+#define UTE_MODULE_SPORT_STAIRS_ORDER                   0 //0x3E,爬楼
+#define UTE_MODULE_SPORT_HANDBALL_ORDER                 0 //0x3F,手球
+#define UTE_MODULE_SPORT_BOWLING_ORDER                  0 //0x40,保龄球
+#define UTE_MODULE_SPORT_RACQUETBALL_ORDER              0 //0x41,壁球
+#define UTE_MODULE_SPORT_CURLING_ORDER                  0 //0x42,冰壶
+#define UTE_MODULE_SPORT_HUNTING_ORDER                  0 //0x43,打猎
+#define UTE_MODULE_SPORT_SNOWBOARDING_ORDER             0 //0x44,单板滑雪
+#define UTE_MODULE_SPORT_PLAY_ORDER                     0//0x45,休闲运动
+#define UTE_MODULE_SPORT_AMERICAN_FOOTBALL_ORDER        0 //0x46,美式橄榄球
+#define UTE_MODULE_SPORT_HAND_CYCLING_ORDER             0 //0x47,手摇车
+#define UTE_MODULE_SPORT_FISHING_ORDER                  0 //0x48,钓鱼
+#define UTE_MODULE_SPORT_DISC_SPORTS_ORDER              0 //0x49,飞盘
+#define UTE_MODULE_SPORT_RUGGER_ORDER                   0 //0x4A,橄榄球  no
+#define UTE_MODULE_SPORT_GOLF_ORDER                     0 //0x4B,高尔夫
+#define UTE_MODULE_SPORT_FOLK_DANCE_ORDER               0 //0x4C,民族舞
+#define UTE_MODULE_SPORT_DOWNHILL_SKIING_ORDER          0 //0x4D,高山滑雪
+#define UTE_MODULE_SPORT_SNOW_SPORTS_ORDER              0 //0x4E,雪上运动
+#define UTE_MODULE_SPORT_MIND_BODY_ORDER                0 //0x4F,舒缓冥想类运动
+#define UTE_MODULE_SPORT_CORE_TRAINING_ORDER            14 //0x50,核心训练
+#define UTE_MODULE_SPORT_SKATING_ORDER                  0 //0x51,滑冰
+#define UTE_MODULE_SPORT_FITNESS_GAMING_ORDER           0 //0x52,健身游戏
+#define UTE_MODULE_SPORT_AEROBICS_ORDER                 0 //0x53,健身操
+#define UTE_MODULE_SPORT_GROUP_TRAINING_ORDER           0 //0x54,团体操
+#define UTE_MODULE_SPORT_KENDO_ORDER                    0 //0x55,搏击操
+#define UTE_MODULE_SPORT_LACROSSE_ORDER                 0 //0x56,长曲棍球
+#define UTE_MODULE_SPORT_ROLLING_ORDER                  0 //0x57,泡沫轴筋膜放松
+#define UTE_MODULE_SPORT_WRESTLING_ORDER                0 //0x58,摔跤
+#define UTE_MODULE_SPORT_FENCING_ORDER                  0 //0x59,击剑
+#define UTE_MODULE_SPORT_SOFTBALL_ORDER                 0 //0x5A,垒球
+#define UTE_MODULE_SPORT_SINGLE_BAR_ORDER               0 //0x5B,单杠
+#define UTE_MODULE_SPORT_PARALLEL_BARS_ORDER            0 //0x5C,双杠
+#define UTE_MODULE_SPORT_ROLLER_SKATING_ORDER           0 //0x5D,轮滑
+#define UTE_MODULE_SPORT_HULA_HOOP_ORDER                0 //0x5E,呼啦圈
+#define UTE_MODULE_SPORT_DARTS_ORDER                    0 //0x5F,飞镖
+#define UTE_MODULE_SPORT_PICKLEBALL_ORDER               0 //0x60,匹克球
+#define UTE_MODULE_SPORT_HIIT_ORDER                     0 //0x61,HIIT
+#define UTE_MODULE_SPORT_SHOOTING_ORDER                 0 //0x62,射击
+#define UTE_MODULE_SPORT_JUDO_ORDER                     0 //0x63,柔道
+#define UTE_MODULE_SPORT_TRAMPOLINE_ORDER               0 //0x64,蹦床
+#define UTE_MODULE_SPORT_SKATEBOARDING_ORDER            0 //0x65,滑板
+#define UTE_MODULE_SPORT_HOVERBOARD_ORDER               0 //0x66,平衡车
+#define UTE_MODULE_SPORT_BLADING_ORDER                  0 //0x67,溜旱冰
+#define UTE_MODULE_SPORT_PARKOUR_ORDER                  0 //0x68,跑酷
+#define UTE_MODULE_SPORT_DIVING_ORDER                   0 //0x69,跳水
+#define UTE_MODULE_SPORT_SURFING_ORDER                  0 //0x6A,冲浪
+#define UTE_MODULE_SPORT_SNORKELING_ORDER               0//0x6B,浮潜
+#define UTE_MODULE_SPORT_PULL_UP_ORDER                  0 //0x6C,引体向上
+#define UTE_MODULE_SPORT_PUSH_UP_ORDER                  0 //0x6D,俯卧撑
+#define UTE_MODULE_SPORT_PLANKING_ORDER                 0 //0x6E,平板支撑
+#define UTE_MODULE_SPORT_ROCK_CLIMBING_ORDER            0 //0x6F,攀岩
+#define UTE_MODULE_SPORT_HIGHTJUMP_ORDER                0 //0x70,跳高
+#define UTE_MODULE_SPORT_BUNGEE_JUMPING_ORDER           0 //0x71,蹦极
+#define UTE_MODULE_SPORT_LONGJUMP_ORDER                 0 //0x72,跳远
+#define UTE_MODULE_SPORT_MARATHON_ORDER                 0 //0x73,马拉松
 #endif
 
 #endif//_UTE_PROJECT_CONFIG_AB281_H_

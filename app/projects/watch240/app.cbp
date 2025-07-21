@@ -103,6 +103,8 @@
 			<Add directory="../../../ute/module/compass" />
 			<Add directory="../../../ute/drv/magnetic" />
 			<Add directory="../../../ute/module/timezonesetting" />
+			<Add directory="../../../ute/module/sportTarget" />
+			<Add directory="../../../ute/module/drinkwater" />
 		</Compiler>
 		<Linker>
 			<Add option="-T$(TARGET_OBJECT_DIR)ram.o" />
@@ -243,6 +245,10 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="../../../ute/module/crc/ute_module_crc.h" />
+		<Unit filename="../../../ute/module/drinkwater/ute_module_drinkwater.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../ute/module/drinkwater/ute_module_drinkwater.h" />
 		<Unit filename="../../../ute/module/emotionPressure/ute_module_emotionPressure.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -335,6 +341,10 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="../../../ute/module/sleep/ute_module_sleep.h" />
+		<Unit filename="../../../ute/module/sportTarget/ute_module_sportTarget.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../ute/module/sportTarget/ute_module_sportTarget.h" />
 		<Unit filename="../../../ute/module/sport/ute_module_sport.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1452,6 +1462,9 @@
 		<Unit filename="functions/func_setting_sub_sav.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_setting_sub_saving.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_setting_sub_time.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1483,6 +1496,12 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_sport_sub_run.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="functions/func_sport_sub_set.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="functions/func_sport_sub_set_list.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_sport_switching.c">
@@ -1544,6 +1563,9 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_world_clock.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="functions/func_wrist_config.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/test_mode/func_factory_testing_mode.c">

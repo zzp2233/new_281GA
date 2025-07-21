@@ -971,6 +971,33 @@ uint8_t uteModuleSportGetSportOrder(uint8_t sportMode)
 }
 
 /**
+*@brief     根据实际运动获取数组序号
+*@details
+*@param[in]   uint8_t sportMode 传入当前运动模式
+*@return     返回在列表中的序号
+*@author        wuhuowang
+*@date       2023-05-09
+*/
+uint8_t uteModuleSportFindHundredSportIndexByMode(uint8_t sportMode)
+{
+    uint8_t i = 0;
+    uint8_t sportOrder = 0;
+
+    for (i = 0; i < UTE_MODULE_SPORT_MAX_SPORT_NUM; i ++)
+    {
+        if (uteModuleSprotData.sportSort.sportListData[i].sportMode == sportMode)
+        {
+            UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,success, sportMode = %d i =%d order=%d", __func__, sportMode, i, uteModuleSprotData.sportSort.sportListData[i].sportOrder);
+            sportOrder = uteModuleSprotData.sportSort.sportListData[i].sportOrder;
+            if (sportOrder >= UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM)
+                sportOrder = UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM ;
+            return sportOrder;
+        }
+    }
+    return UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM;
+}
+
+/**
 *@brief  获取界面显示运动数量
 *@details
 *@return     返回一共显示多少运动
@@ -1975,10 +2002,6 @@ void uteModuleSportEverySecond(void)
     {
         return;
     }
-    /*喝水提醒，定时提醒，不需要判是否佩戴*/
-#if UTE_MODULE_DRINK_WATER_NOTIFY_SCREEN_SUPPORT
-    uteModuleDrinkWaterHandler(time);
-#endif
 #if APP_STAND_SPORT_STEP_KCAL_DISTANCE_NOTIFY_SUPPORT
     uteModuleSportTodayTargetHandler();
 #endif
@@ -4330,7 +4353,9 @@ void uteModuleSportStartMoreSportsMsgHandler(uint32_t param)
     /*! 跳转界面zn.zeng, 2021-11-11  */
     // uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORTS_DETAIL_ID);      //运动RUNING界面
     //func_switch_to(FUNC_SPORT_SUB_RUN, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);
+
     uteTaskGuiStartScreen(FUNC_SPORT_SWITCH, 0, __func__);
+
     sys_cb.sport_app_disconnect = false;
     if(sportsType==SPORT_TYPE_JUMP_ROPE)
     {

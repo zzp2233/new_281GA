@@ -2319,6 +2319,1144 @@ static void func_sport_sub_run_exit_data(void)
 
 }
 
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+
+static const heart_pic_line[] =
+{
+    UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_HEART_RATE_ZONES_00_BIN,
+    UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_HEART_RATE_ZONES_01_BIN,
+    UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_HEART_RATE_ZONES_02_BIN,
+    UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_HEART_RATE_ZONES_03_BIN,
+    UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_HEART_RATE_ZONES_04_BIN,
+    UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_HEART_RATE_ZONES_05_BIN,
+};
+
+static const heart_pic[] =
+{
+    UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_HEART_RATE_ZONES_WARM_UP_BIN,
+    UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_HEART_RATE_ZONES_FAT_BURNING_BIN,
+    UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_HEART_RATE_ZONES_AEROBIC_BIN,
+    UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_HEART_RATE_ZONES_ANAEROBIC_BIN,
+    UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_HEART_RATE_ZONES_LIMIT_BIN,
+};
+
+enum
+{
+    COMPO_ID_NUM_SPORT_TIME = 1,    //运动时间
+    COMPO_ID_NUM_SPORT_HEARTRATE,   //心率
+    COMPO_ID_NUM_SPORT_KCAL,        //卡路里
+    COMPO_ID_NUM_SPORT_STEP,        //计步
+    COMPO_ID_NUM_SPORT_KM,          //距离
+    COMPO_ID_NUM_SPORT_COUNT,       //计次
+    COMPO_ID_NUM_SPORT_SPEED,       //配速
+    COMPO_ID_NUM_SPORT_SPEED_UINT,
+    COMPO_ID_NUM_SPORT_SPEED_MIN,   //配速分钟
+    COMPO_ID_UINT_SPORT_SPEED_MIN,  //'
+
+    COMPO_ID_UINT_SPORT_TIME,        //运动时间
+    COMPO_ID_UINT_SPORT_HEARTRATE,   //心率
+    COMPO_ID_UINT_SPORT_KCAL,        //卡路里
+    COMPO_ID_UINT_SPORT_STEP,        //计步
+    COMPO_ID_UINT_SPORT_KM,          //距离
+    COMPO_ID_UINT_SPORT_COUNT,       //计次
+
+    COMPO_ID_PIC_SPORT_HEARTRATE,                        //心率图片
+    COMPO_ID_PIC_SPORT_HEARTRATE_PERCENTAGE,             //心率指针百分比
+
+
+    COMPO_ID_BTN_SPORT_STOP,         //暂停
+    COMPO_ID_BTN_SPORT_EXIT,         //退出
+
+    COMPO_ID_TXT_SPORT_STOP,         //暂停
+    COMPO_ID_TXT_BLE_OFF,           //BLE断开连接
+
+    COMPO_ID_PIC_HEART_ABOUT,
+    COMPO_ID_BTN_HEART_ABOUT,               //心率说明
+    COMPO_ID_NUM_SPORT_REAL_SPEED,          //实时配速
+    COMPO_ID_NUM_SPORT_REAL_SPEED_MIN,      //实时配速分
+    COMPO_ID_NUM_SPORT_REAL_SPEED_UNT,      // '
+    COMPO_ID_NUM_SPORT_REAL_SPEED_UNTX,
+
+    COMPO_ID_TXT_SPORT_STEP,
+
+    COMPO_ID_NUM_SPORT_REAL_AVER_SPEED,     //实时速度
+    COMPO_ID_TXT_SPORT_SPEED_UINT,
+    COMPO_ID_NUM_SPORT_SAVE_AVER_SPEED,
+    COMPO_ID_TXT_SPORT_SPEED_UINT1,
+    COMPO_ID_NUM_SPORT_REAL_STEP,
+    COMPO_ID_TXT_SPORT_REAL_STEP,
+    COMPO_ID_NUM_SPORT_REAL_AVER_STEP,
+    COMPO_ID_TXT_SPORT_REAL_AVER_STEP,
+    COMPO_ID_ARC_FINISH,
+
+};
+enum//对应运动中显示运动数据种类->不同项目可自行添加
+{
+    MULTIPLE_DATA=0,//多数据
+    MID_DATA,       //中数据
+    LESS_DATA,      //少数据
+};
+
+typedef struct f_sport_sub_run_t_
+{
+    bool        touch_flag;
+    s32         move_offset;
+    s32         page_old_y;
+    s32         move_offset_x;
+    s32         page_old_x;
+    u8          touch_state;
+    u8          page_num;
+    uint32_t    tick;
+    u32         tick1;
+    u8          switch_page_state;
+    page_tp_move_t *ptm;
+    s16         page_hei;
+    u8          direction;
+    u32         updata_tick;
+    bool        sport_run_state;
+    bool        sport_run_state_updata_flag;
+    bool        ble_state;
+    u16         count_time;
+} f_sport_sub_run_t;
+
+enum
+{
+    TOUCH_FINISH_STATE=0,
+    AUTO_STATE,
+};
+enum
+{
+    TOUCH_NULL=0,
+    UP_DOWM_DIR,
+    LEFT_RIGHT_DIR,
+};
+enum
+{
+    PAGE_1=0,
+    PAGE_2,
+};
+enum
+{
+    SWITCH_YES=0,
+    SWITCH_NO,
+    TOTCH_MOVE,
+};
+enum
+{
+    SPORT_RUN_STOP=false,
+    SPORT_RUN_START=true,
+};
+
+enum
+{
+    MAIN_PAGE,
+    HEART_ABOUT,
+};
+static bool sport_start_flag = false;
+extern u32 func_sport_get_disp_mode(void);//对应运动中显示运动数据种类->不同项目可自行添加->用于运动中与运动结束
+extern u32 func_sport_get_str(u8 sport_idx);
+extern u32 func_sport_get_ui(u8 sport_idx);
+#define MOVE_Y 60
+#define MOVE_SCEND 120
+//创建室内跑步窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
+static u8 page_type = 0;
+compo_form_t *func_sport_sub_run_form_create(void)
+{
+    char txt_buf[50];
+    ute_module_more_sports_data_t *data = ab_zalloc(sizeof(ute_module_more_sports_data_t));
+    uteModuleSportGetMoreSportsDatas(data);
+
+    ute_module_more_sports_data_t sportsData;
+    uteModuleSportGetMoreSportsDatas(&sportsData);
+    //新建窗体和背景
+    compo_form_t *frm = compo_form_create(true);
+
+    //设置标题栏
+    compo_form_set_title(frm,NULL);
+    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
+    compo_textbox_t* txt = NULL;
+    compo_picturebox_t* pic = NULL;
+    area_t txt_leng;
+    if(func_sport_get_disp_mode() == MULTIPLE_DATA || func_sport_get_disp_mode() == MID_DATA)
+    {
+        txt = compo_textbox_create(frm, 6);///公里数据文本
+        compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_64_BIN);
+        compo_textbox_set_align_center(txt, false);
+        compo_textbox_set_forecolor(txt, make_color(0x97,0xFF,0x00));
+        compo_textbox_set_location(txt,20, 82, 180, 94);
+        u8 km_integer = data->saveData.sportDistanceInteger;                 //距离 整数
+        u8 km_decimals = data->saveData.sportDistanceDecimals;               //距离 小数
+        if(uteModuleSystemtimeGetDistanceMiType())//英里
+        {
+            uint16_t distance = km_integer*1000+km_decimals*10;
+            distance = distance*0.6213712;
+            km_integer  = distance/1000;
+            km_decimals = distance%1000/10;
+        }
+        memset(txt_buf,0,sizeof(txt_buf));
+        snprintf(txt_buf,sizeof(txt_buf),"%d.%02d",km_integer,km_decimals);
+        compo_textbox_set(txt, txt_buf);
+        compo_setid(txt,COMPO_ID_NUM_SPORT_KM);
+        txt_leng = widget_text_get_area(txt->txt);
+        memset(txt_buf,0,sizeof(txt_buf));
+        snprintf(txt_buf,sizeof(txt_buf),"%s%s",uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KILOMETRE]);
+
+        txt = compo_textbox_create(frm, strlen(txt_buf));///公里文本
+        compo_textbox_set_align_center(txt, false);
+        compo_textbox_set_location(txt,30 + txt_leng.wid,82 + 80 / 2, 180, 45);
+        compo_textbox_set_forecolor(txt, make_color(0x97,0xFF,0x00));
+        compo_textbox_set(txt, uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KILOMETRE]);
+        compo_setid(txt,COMPO_ID_UINT_SPORT_KM);
+
+    }
+    else
+    {
+        txt = compo_textbox_create(frm, 4);///卡路里数据文本
+        compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_64_BIN);
+        compo_textbox_set_location(txt,20, 82, 180, 94);
+        compo_textbox_set_align_center(txt, false);
+        compo_textbox_set_forecolor(txt, make_color(0x97,0xFF,0x00));
+        memset(txt_buf, 0, sizeof(txt_buf));
+        snprintf(txt_buf, sizeof(txt_buf), "%d", data->saveData.sportCaloire);
+        compo_textbox_set(txt, txt_buf);
+        compo_setid(txt,COMPO_ID_NUM_SPORT_KCAL);
+
+        txt_leng = widget_text_get_area(txt->txt);
+        txt = compo_textbox_create(frm, strlen(i18n[STR_KCAL]));
+        compo_textbox_set_align_center(txt, false);
+        compo_textbox_set_location(txt,30 + txt_leng.wid,82 + 80 / 2, 180, 45);
+        compo_textbox_set(txt, i18n[STR_KCAL]);
+        compo_textbox_set_forecolor(txt, make_color(0x97,0xFF,0x00));
+        compo_setid(txt,COMPO_ID_UINT_SPORT_KCAL);
+    }
+    u8 heart_lever = uteModuleHeartGetHeartValueRange(uteModuleHeartGetHeartValue());
+    pic = compo_picturebox_create(frm, heart_pic_line[heart_lever]);///心率进度指针
+    compo_picturebox_set_pos(pic,GUI_SCREEN_CENTER_X,185 + 40 / 2);
+    compo_setid(pic,COMPO_ID_PIC_SPORT_HEARTRATE_PERCENTAGE);
+    if(heart_lever == 0)heart_lever=5;
+    pic = compo_picturebox_create(frm, heart_pic[heart_lever - 1]);///心率图片
+    compo_picturebox_set_pos(pic,20 + 36 / 2, 240 + 32/2);
+    compo_setid(pic,COMPO_ID_PIC_SPORT_HEARTRATE);
+
+    txt = compo_textbox_create(frm, 3);///心率数据文本
+    compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_location(txt, 77,240, 82, 46);
+    compo_textbox_set_align_center(txt, false);
+    memset(txt_buf, 0, sizeof(txt_buf));
+    snprintf(txt_buf, sizeof(txt_buf), "%d", uteModuleHeartGetHeartValue());
+    compo_textbox_set(txt, txt_buf);
+    compo_setid(txt,COMPO_ID_NUM_SPORT_HEARTRATE);
+
+    area_t leng_size = widget_text_get_area(txt->txt);
+    txt = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]));///心率文本
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt, 90 + leng_size.wid,240, 130, 40);
+    compo_textbox_set(txt, i18n[STR_PER_MINUTE]);
+    compo_setid(txt,COMPO_ID_UINT_SPORT_HEARTRATE);
+    area_t leng_size_txt = widget_text_get_area(txt->txt);
+
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ABOUT_BIN);
+    compo_picturebox_set_pos(pic,110 + leng_size.wid + leng_size_txt.wid + 30 / 2, 240 + 32/2);
+    compo_setid(pic,COMPO_ID_PIC_HEART_ABOUT);
+    compo_button_t * btn = compo_button_create(frm);
+    compo_setid(btn,COMPO_ID_BTN_HEART_ABOUT);
+    compo_button_set_location(btn,110 + leng_size.wid + leng_size_txt.wid  + 30 / 2, 240 + 32/2,100,100);
+
+    if(func_sport_get_disp_mode() == MULTIPLE_DATA || func_sport_get_disp_mode() == MID_DATA)
+    {
+        pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_KCAL_BIN);
+        compo_picturebox_set_pos(pic,20 + 36 / 2, 240 + 32/2 + MOVE_Y);
+        txt = compo_textbox_create(frm, 4);///卡路里数据文本
+        compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
+        compo_textbox_set_location(txt,77,240 + MOVE_Y, 82, 46);
+        compo_textbox_set_align_center(txt, false);
+        memset(txt_buf, 0, sizeof(txt_buf));
+        snprintf(txt_buf, sizeof(txt_buf), "%d", data->saveData.sportCaloire);
+        compo_textbox_set(txt, txt_buf);
+        compo_setid(txt,COMPO_ID_NUM_SPORT_KCAL);
+        leng_size = widget_text_get_area(txt->txt);
+
+        txt = compo_textbox_create(frm, strlen(i18n[STR_KCAL]));
+        compo_textbox_set_align_center(txt, false);
+        compo_textbox_set_location(txt,90 +leng_size.wid,240 + MOVE_Y, 130, 40);
+        compo_textbox_set(txt, i18n[STR_KCAL]);
+        compo_setid(txt,COMPO_ID_UINT_SPORT_KCAL);
+    }
+
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_TIME_BIN);
+    compo_picturebox_set_pos(pic,20 + 36 / 2, 240 + 32/2 + MOVE_Y * 2);
+
+    txt = compo_textbox_create(frm, 8);///运动时长
+    compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_64_BIN);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt, 77,210 + MOVE_Y * 2, 290, 82);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%02d:%02d:%02d",(uint16_t)data->totalSportTime / 3600,(uint16_t)((data->totalSportTime) % 3600) / 60,(uint16_t)(data->totalSportTime) % 60);
+    compo_textbox_set(txt, txt_buf);
+    compo_setid(txt,COMPO_ID_NUM_SPORT_TIME);
+
+    /**********************************************计步*******************************************************/
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_STEPS_BIN);
+    compo_picturebox_set_pos(pic,24 + 66 / 2, 240 + 32/2 + MOVE_Y * 2 + 100);
+
+    txt = compo_textbox_create(frm, strlen(i18n[STR_STEPS]));///步数文本
+    compo_textbox_set_location(txt,113,220 + MOVE_Y * 2 + 100, 130, 40);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set(txt, i18n[STR_STEPS]);
+
+    txt = compo_textbox_create(frm, 6);///步数数据文本
+    compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,113,260 + MOVE_Y * 2 + 100, 130, 40);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d", data->saveData.sportStep);
+    compo_textbox_set(txt, txt_buf);
+    compo_setid(txt,COMPO_ID_NUM_SPORT_STEP);
+    leng_size = widget_text_get_area(txt->txt);
+
+    txt = compo_textbox_create(frm, strlen( i18n[STR_STEP]));///步数文本
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,123 + leng_size.wid,260 + MOVE_Y * 2 + 100, 130, 40);
+    compo_textbox_set(txt, i18n[STR_STEP]);
+    compo_setid(txt,COMPO_ID_TXT_SPORT_STEP);
+
+    /**********************************************实时配速*******************************************************/
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_PACE_BIN);
+    compo_picturebox_set_pos(pic,24 + 66 / 2, 240 + 32/2 + MOVE_Y * 2 + 100 + MOVE_SCEND);
+
+    txt = compo_textbox_create(frm, strlen(i18n[STR_PACE]));///实时配速文本
+    compo_textbox_set_location(txt,113,220 + MOVE_Y * 2 + 100 + MOVE_SCEND, 130, 40);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set(txt, i18n[STR_PACE]);
+
+    txt = compo_textbox_create(frm, 3);///配速数据文本
+    compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,113,260 + MOVE_Y * 2 + 100 + MOVE_SCEND, 130, 40);
+    memset(txt_buf,0,sizeof(txt_buf));
+    if(data->realTimeSecond)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d",data->realTimeMinute);
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d",0);
+    }
+    compo_textbox_set(txt,txt_buf);
+    compo_setid(txt,COMPO_ID_NUM_SPORT_REAL_SPEED_MIN);
+    area_t leng_size_min = widget_text_get_area(txt->txt);
+
+    compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,117 + leng_size_min.wid,268 + MOVE_Y * 2 + 100 + MOVE_SCEND, 2,8,0,0XFF,make_color(0xff,0xff,0xff));
+    compo_setid(shape,COMPO_ID_NUM_SPORT_REAL_SPEED_UNT);
+
+    txt = compo_textbox_create(frm, 6);///配速数据文本
+    compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,120 + leng_size_min.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND, 130, 40);
+    memset(txt_buf,0,sizeof(txt_buf));
+    if(data->realTimeSecond)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d%c",data->realTimeSecond,'"');
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d%c",0,'"');
+    }
+    compo_textbox_set(txt, txt_buf);
+    compo_setid(txt,COMPO_ID_NUM_SPORT_REAL_SPEED);
+    leng_size = widget_text_get_area(txt->txt);
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KILOMETRE]);
+    txt = compo_textbox_create(frm, strlen(txt_buf));///配速文本
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,123 + leng_size.wid + leng_size_min.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND, 130, 40);
+    compo_textbox_set(txt, txt_buf);
+    compo_setid(txt,COMPO_ID_NUM_SPORT_REAL_SPEED_UNTX);
+
+    /**********************************************平均配速*******************************************************/
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_PACE_BIN);
+    compo_picturebox_set_pos(pic,24 + 66 / 2, 240 + 32/2 + MOVE_Y * 2 + 100 + MOVE_SCEND * 2);
+
+    txt = compo_textbox_create(frm, strlen(i18n[STR_PACE]));///配速文本
+    compo_textbox_set_location(txt,113,220 + MOVE_Y * 2 + 100 + MOVE_SCEND * 2, 130, 40);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set(txt, i18n[STR_PACE]);
+
+    txt = compo_textbox_create(frm, 3);///配速数据文本
+    compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,113,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * 2, 130, 40);
+    memset(txt_buf,0,sizeof(txt_buf));
+    if(data->saveData.avgTimeSecond)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d",data->saveData.avgTimeMinute);
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d",0);
+    }
+    compo_textbox_set(txt, txt_buf);
+    compo_setid(txt,COMPO_ID_NUM_SPORT_SPEED_MIN);
+    leng_size_min = widget_text_get_area(txt->txt);
+
+    shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,117 + leng_size_min.wid,268 + MOVE_Y * 2 + 100 + MOVE_SCEND * 2, 2,8,0,0XFF,make_color(0xff,0xff,0xff));
+    compo_setid(shape,COMPO_ID_UINT_SPORT_SPEED_MIN);
+
+    txt = compo_textbox_create(frm, 6);///配速数据文本
+    compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,120 + leng_size_min.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * 2, 130, 40);
+    memset(txt_buf,0,sizeof(txt_buf));
+    if(data->saveData.avgTimeSecond)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d%c",data->saveData.avgTimeSecond,'"');
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d%c",0,'"');
+    }
+    compo_textbox_set(txt, txt_buf);
+    compo_setid(txt,COMPO_ID_NUM_SPORT_SPEED);
+    leng_size = widget_text_get_area(txt->txt);
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KILOMETRE]);
+    txt = compo_textbox_create(frm, strlen(txt_buf));///配速文本
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,123 + leng_size.wid + leng_size_min.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * 2, 130, 40);
+    compo_textbox_set(txt, txt_buf);
+    compo_setid(txt,COMPO_ID_NUM_SPORT_SPEED_UINT);
+
+    /**********************************************实时速度*******************************************************/
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_SPEED_BIN);
+    compo_picturebox_set_pos(pic,24 + 66 / 2, 240 + 32/2 + MOVE_Y * 2 + 100 + MOVE_SCEND * 3);
+
+    txt = compo_textbox_create(frm, 20);//速度
+    compo_textbox_set_location(txt,113,220 + MOVE_Y * 2 + 100 + MOVE_SCEND * 3, 130, 40);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set(txt, "实时速度");
+
+    txt = compo_textbox_create(frm, 6);
+    compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,113,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * 3, 130, 40);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", data->realTimeSpeedInteger,'.',data->realTimeSpeedDecimals);
+    compo_textbox_set(txt, txt_buf);
+    compo_setid(txt,COMPO_ID_NUM_SPORT_REAL_AVER_SPEED);
+    leng_size = widget_text_get_area(txt->txt);
+
+    txt = compo_textbox_create(frm, 10);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,123 + leng_size.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * 3, 180, 40);
+    compo_textbox_set(txt, "公里/小时");
+    compo_setid(txt,COMPO_ID_TXT_SPORT_SPEED_UINT);
+    /**********************************************平均速度*******************************************************/
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_SPEED_BIN);
+    compo_picturebox_set_pos(pic,24 + 66 / 2, 240 + 32/2 + MOVE_Y * 2 + 100 + MOVE_SCEND * 4);
+
+    txt = compo_textbox_create(frm, 20);//速度
+    compo_textbox_set_location(txt,113,220 + MOVE_Y * 2 + 100 + MOVE_SCEND * 4, 130, 40);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set(txt, "平均速度");
+
+    txt = compo_textbox_create(frm, 6);
+    compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,113,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * 4, 130, 40);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", data->avgSpeed / 100,'.',data->avgSpeed % 100);
+    compo_textbox_set(txt, txt_buf);
+    compo_setid(txt,COMPO_ID_NUM_SPORT_SAVE_AVER_SPEED);
+    leng_size = widget_text_get_area(txt->txt);
+
+    txt = compo_textbox_create(frm, 10);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,123 + leng_size.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * 4, 180, 40);
+    compo_textbox_set(txt, "公里/小时");
+    compo_setid(txt,COMPO_ID_TXT_SPORT_SPEED_UINT1);
+    /**********************************************实时步频*******************************************************/
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_CADENCE_BIN);
+    compo_picturebox_set_pos(pic,24 + 66 / 2, 240 + 32/2 + MOVE_Y * 2 + 100 + MOVE_SCEND * 5);
+
+    txt = compo_textbox_create(frm, 20);
+    compo_textbox_set_location(txt,113,220 + MOVE_Y * 2 + 100 + MOVE_SCEND * 5, 130, 40);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set(txt, "实时步频");
+
+    txt = compo_textbox_create(frm, 6);
+    compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,113,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * 5, 130, 40);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d", data->realTimeStepfrequency);
+    compo_textbox_set(txt, txt_buf);
+    compo_setid(txt,COMPO_ID_NUM_SPORT_REAL_STEP);
+    leng_size = widget_text_get_area(txt->txt);
+
+    txt = compo_textbox_create(frm, 10);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,123 + leng_size.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * 5, 180, 40);
+    compo_textbox_set(txt, "步/分");
+    compo_setid(txt,COMPO_ID_TXT_SPORT_REAL_STEP);
+    /**********************************************平均步频*******************************************************/
+
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_CADENCE_BIN);
+    compo_picturebox_set_pos(pic,24 + 66 / 2, 240 + 32/2 + MOVE_Y * 2 + 100 + MOVE_SCEND * 6);
+
+    txt = compo_textbox_create(frm, 20);
+    compo_textbox_set_location(txt,113,220 + MOVE_Y * 2 + 100 + MOVE_SCEND * 6, 130, 40);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set(txt, "平均步频");
+
+    txt = compo_textbox_create(frm, 6);
+    compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,113,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * 6, 130, 40);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d", data->saveData.avgStepfrequency);
+    compo_textbox_set(txt, txt_buf);
+    compo_setid(txt,COMPO_ID_NUM_SPORT_REAL_AVER_STEP);
+    leng_size = widget_text_get_area(txt->txt);
+
+    txt = compo_textbox_create(frm, 10);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,123 + leng_size.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * 6, 180, 40);
+    compo_textbox_set(txt, "步/分");
+    compo_setid(txt,COMPO_ID_TXT_SPORT_REAL_AVER_STEP);
+
+
+    txt = compo_textbox_create_for_page(frm,frm->page, 8);///运动时长
+    compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_64_BIN);
+    compo_textbox_set_pos(txt, -(GUI_SCREEN_CENTER_X), GUI_SCREEN_CENTER_Y-30);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%02d:%02d:%02d",(u16)(data->totalSportTime / 3600),(u16)(((data->totalSportTime) % 3600) / 60),(u16)((data->totalSportTime) % 60));
+    compo_textbox_set(txt, txt_buf);
+    compo_setid(txt,COMPO_ID_UINT_SPORT_TIME);
+
+    btn = compo_button_create_page_by_image(frm,frm->page,UI_BUF_I341001_3_EXERCISE_5_EXERCISING_FINISH_BIN);
+    compo_setid(btn,COMPO_ID_BTN_SPORT_EXIT);
+    compo_button_set_pos(btn,-(GUI_SCREEN_CENTER_X+GUI_SCREEN_CENTER_X/2),110/2+294);
+
+    btn =compo_button_create_page_by_image(frm,frm->page,UI_BUF_I341001_3_EXERCISE_5_EXERCISING_CONTINUE_BIN);
+    compo_setid(btn,COMPO_ID_BTN_SPORT_STOP);
+    compo_button_set_pos(btn,-(GUI_SCREEN_CENTER_X/2),110/2+294);
+
+    compo_arc_t *arc = compo_arc_create_page(frm,frm->page);
+    compo_arc_set_alpha(arc,255,0);
+    compo_arc_set_location(arc,-(GUI_SCREEN_CENTER_X+GUI_SCREEN_CENTER_X/2),110/2+294,118,118);
+    compo_arc_set_width(arc,5);
+    compo_arc_set_rotation(arc,0);
+    compo_arc_set_angles(arc,0,3600);
+    compo_arc_set_color(arc,make_color(0xff,0xff,0xff),0);
+    compo_arc_set_value(arc,0);
+    compo_arc_set_edge_circle(arc,true,true);
+    compo_arc_set_visible(arc,false);
+    compo_setid(arc,COMPO_ID_ARC_FINISH);
+
+    txt = compo_textbox_create_for_page(frm,frm->page, strlen(i18n[STR_PAUSE]));
+    compo_textbox_set_location(txt,-GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT/4+10, 200, 40);
+    compo_textbox_set(txt, i18n[STR_PAUSE]);
+    compo_textbox_set_forecolor(txt,make_color(0x00,0xff,0xda));
+    compo_setid(txt,COMPO_ID_TXT_SPORT_STOP);
+    compo_textbox_set_visible(txt,false);
+
+///////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    //标题图标
+    shape = compo_shape_create_for_page(frm, frm->page, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,60 / 2, GUI_SCREEN_WIDTH,110,0,0XFF,make_color(0x00,0x00,0x00));
+
+    pic = compo_picturebox_create_for_page(frm,frm->page, func_sport_get_ui(sys_cb.sport_idx));
+    compo_picturebox_set_pos(pic,20 + 60 / 2,18 + 60 / 2);
+
+    shape = compo_shape_create_for_page(frm, frm->page, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,UTE_DRV_SCREEN_HEIGHT - 10, GUI_SCREEN_WIDTH,20,0,0XFF,make_color(0x00,0x00,0x00));
+
+    shape = compo_shape_create_for_page(frm, frm->page, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X - 20,430 + 12 / 2, 12,12,12 / 2,0XFF,make_color(0x66,0x66,0x66));
+
+    shape = compo_shape_create_for_page(frm, frm->page, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,430 + 12 / 2, 12,12,12 / 2,0XFF,make_color(0xff,0xff,0xff));
+
+    shape = compo_shape_create_for_page(frm, frm->page, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X + 20,430 + 12 / 2, 12,12,12 / 2,0XFF,make_color(0x66,0x66,0x66));
+
+
+    shape = compo_shape_create_for_page(frm, frm->page, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X - GUI_SCREEN_WIDTH,UTE_DRV_SCREEN_HEIGHT - 10, GUI_SCREEN_WIDTH,20,0,0XFF,make_color(0x00,0x00,0x00));
+
+    shape = compo_shape_create_for_page(frm, frm->page, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X - 20 - GUI_SCREEN_WIDTH,430 + 12 / 2, 12,12,12 / 2,0XFF,make_color(0xff,0xff,0xff));
+
+    shape = compo_shape_create_for_page(frm, frm->page, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X - GUI_SCREEN_WIDTH,430 + 12 / 2, 12,12,12 / 2,0XFF,make_color(0x66,0x66,0x66));
+
+    shape = compo_shape_create_for_page(frm, frm->page, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X + 20 - GUI_SCREEN_WIDTH,430 + 12 / 2, 12,12,12 / 2,0XFF,make_color(0x66,0x66,0x66));
+
+
+    ab_free(data);
+    page_type = MAIN_PAGE;
+    return frm;
+}
+
+compo_form_t *func_sport_sub_heart_about_form_create(void)
+{
+    page_type = HEART_ABOUT;
+    //新建窗体和背景
+    compo_form_t *frm = compo_form_create(true);
+    //设置标题栏
+    compo_form_set_title(frm,"心率区间");
+    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
+    printf("czh line %d\n",__LINE__);
+    return frm;
+}
+
+//滑动处理
+static void func_soprt_run_move(void)
+{
+    f_sport_sub_run_t *f_sleep = (f_sport_sub_run_t *)func_cb.f_cb;
+#define   PAGE_TWO_SIZE  (f_sleep->page_hei)  //最底y轴
+#define   TOYCH_LAST_DY  40   //切换页滑动y
+#define   TICK_TIME      8   //步进y像素点时间
+#define   STEP_NUM       8    //步进y像素点
+
+    if(f_sleep->page_num == PAGE_1)//第一页
+    {
+        if(f_sleep->touch_flag)//触摸状态
+        {
+            s32 dx, dy;
+            f_sleep->touch_flag = ctp_get_dxy(&dx, &dy);
+            if(f_sleep->direction == LEFT_RIGHT_DIR)
+            {
+                f_sleep->move_offset_x = dx;
+                if(f_sleep->move_offset_x < 0)
+                {
+                    f_sleep->move_offset_x = 0;
+                }
+                widget_page_set_client(func_cb.frm_main->page, f_sleep->move_offset_x, 0);
+            }
+
+            if(f_sleep->touch_flag == false)//松手触发自动移动页
+            {
+                f_sleep->touch_state = AUTO_STATE;
+                if(f_sleep->move_offset_x >= TOYCH_LAST_DY)//满足切换下一页
+                {
+                    f_sleep->switch_page_state = SWITCH_YES;
+                }
+                else
+                {
+                    f_sleep->switch_page_state = SWITCH_NO;
+                }
+            }
+        }
+        else
+        {
+            f_sleep->page_old_y = f_sleep->move_offset;
+            if(f_sleep->touch_state == AUTO_STATE)
+            {
+                if(tick_check_expire(f_sleep->tick, TICK_TIME))//自动滑动
+                {
+                    f_sleep->tick = tick_get();
+                    if(f_sleep->direction == LEFT_RIGHT_DIR)
+                    {
+                        if(f_sleep->switch_page_state == SWITCH_YES)//满足切换下一页
+                        {
+                            f_sleep->move_offset_x +=STEP_NUM;
+                            if(f_sleep->move_offset_x >= GUI_SCREEN_WIDTH)
+                            {
+                                f_sleep->move_offset_x = GUI_SCREEN_WIDTH;
+                                f_sleep->page_num = PAGE_2;//第2页
+                                f_sleep->touch_state = TOUCH_FINISH_STATE;
+                            }
+                        }
+                        else if(f_sleep->switch_page_state == SWITCH_NO)
+                        {
+                            f_sleep->move_offset_x-=STEP_NUM;
+                            if(f_sleep->move_offset_x <= 0)
+                            {
+                                f_sleep->move_offset_x = 0;
+                                f_sleep->touch_state = TOUCH_FINISH_STATE;
+                            }
+                        }
+                    }
+                    f_sleep->page_old_x = f_sleep->move_offset_x;
+                    f_sleep->page_old_y = f_sleep->move_offset;
+                }
+                else if(f_sleep->direction == LEFT_RIGHT_DIR)
+                {
+                    widget_page_set_client(func_cb.frm_main->page, f_sleep->move_offset_x, 0);
+                    if(f_sleep->touch_state == TOUCH_FINISH_STATE)
+                    {
+                        f_sleep->direction = TOUCH_NULL;
+                    }
+                }
+                f_sleep->page_old_x = f_sleep->move_offset_x;
+            }
+        }
+
+    }
+    else if(f_sleep->page_num == PAGE_2)
+    {
+        if(f_sleep->touch_flag)//触摸状态
+        {
+            s32 dx, dy;
+            f_sleep->touch_flag = ctp_get_dxy(&dx, &dy);
+            if(f_sleep->direction == LEFT_RIGHT_DIR)
+            {
+                f_sleep->move_offset_x = f_sleep->page_old_x+dx;
+            }
+
+            if(f_sleep->move_offset_x > GUI_SCREEN_WIDTH)
+            {
+                f_sleep->move_offset_x = GUI_SCREEN_WIDTH;
+            }
+
+            if(f_sleep->direction == LEFT_RIGHT_DIR)
+            {
+                widget_page_set_client(func_cb.frm_main->page, f_sleep->move_offset_x, 0);
+            }
+
+
+            if(f_sleep->touch_flag == false)//松手触发自动移动页
+            {
+                f_sleep->touch_state = AUTO_STATE;
+                if(f_sleep->move_offset_x <= GUI_SCREEN_WIDTH-TOYCH_LAST_DY)//满足切换下一页
+                {
+                    f_sleep->switch_page_state = SWITCH_YES;
+                }
+                else
+                {
+                    f_sleep->switch_page_state = SWITCH_NO;
+                }
+            }
+        }
+        else
+        {
+            if(f_sleep->touch_state == AUTO_STATE)
+            {
+                if(tick_check_expire(f_sleep->tick, TICK_TIME))//自动滑动
+                {
+                    f_sleep->tick = tick_get();
+                    if(f_sleep->switch_page_state == SWITCH_YES)//满足切换下一页
+                    {
+                        f_sleep->move_offset_x -=STEP_NUM;
+
+                        if(f_sleep->move_offset_x <= 0)
+                        {
+                            f_sleep->page_num = PAGE_1;//第1页
+                            f_sleep->move_offset_x = 0;
+                            f_sleep->touch_state = TOUCH_FINISH_STATE;
+                        }
+                    }
+                    else if(f_sleep->switch_page_state == SWITCH_NO)
+                    {
+                        f_sleep->move_offset_x+=STEP_NUM;
+
+                        if(f_sleep->move_offset_x >= GUI_SCREEN_WIDTH)
+                        {
+                            f_sleep->move_offset_x = GUI_SCREEN_WIDTH;
+                            f_sleep->touch_state = TOUCH_FINISH_STATE;
+                        }
+                    }
+                }
+
+                widget_page_set_client(func_cb.frm_main->page, f_sleep->move_offset_x, 0);
+                f_sleep->page_old_x = f_sleep->move_offset_x;
+                if(f_sleep->touch_state == TOUCH_FINISH_STATE)
+                {
+                    f_sleep->direction = TOUCH_NULL;
+                }
+            }
+        }
+    }
+    //    printf("move_offset:%d\n",f_sleep->move_offset);
+}
+
+//按键处理
+static void func_sport_sub_run_click_handler(void)
+{
+    f_sport_sub_run_t *f_sport_sub_run = (f_sport_sub_run_t*)func_cb.f_cb;
+    compo_button_t * btn_play = compo_getobj_byid(COMPO_ID_BTN_SPORT_STOP);
+    compo_textbox_t *textbox = compo_getobj_byid(COMPO_ID_TXT_SPORT_STOP);
+    if(page_type == HEART_ABOUT)
+    {
+        return;
+    }
+    int id = compo_get_button_id();
+    switch (id)
+    {
+        case COMPO_ID_BTN_SPORT_STOP:
+            switch (uteModuleSportMoreSportGetStatus())
+            {
+                case ALL_SPORT_STATUS_CLOSE:
+                case ALL_SPORT_STATUS_PAUSE:
+                    uteModuleSportSyncAppSportStatus(ALL_SPORT_STATUS_CONTINUE);
+                    compo_button_set_bgimg(btn_play,UI_BUF_I341001_3_EXERCISE_5_EXERCISING_CONTINUE_BIN);
+                    compo_textbox_set_visible(textbox,false);
+                    break;
+
+                case ALL_SPORT_STATUS_OPEN:
+                case ALL_SPORT_STATUS_CONTINUE:
+                    uteModuleSportSyncAppSportStatus(ALL_SPORT_STATUS_PAUSE);
+                    compo_button_set_bgimg(btn_play,UI_BUF_I341001_3_EXERCISE_5_EXERCISING_PAUSE_BIN);
+                    compo_textbox_set_visible(textbox,true);
+                    break;
+            }
+            break;
+        case COMPO_ID_BTN_HEART_ABOUT:
+            compo_form_destroy(func_cb.frm_main);
+            func_cb.frm_main = func_sport_sub_heart_about_form_create();
+            break;
+        case COMPO_ID_BTN_SPORT_EXIT:
+            break;
+        default:
+            break;
+    }
+}
+static void func_sport_sub_run_updata(void)
+{
+    f_sport_sub_run_t *f_sleep = (f_sport_sub_run_t *)func_cb.f_cb;
+    if(page_type == HEART_ABOUT)
+    {
+        return;
+    }
+    if(tick_check_expire(f_sleep->updata_tick, 200))
+    {
+        f_sleep->updata_tick = tick_get();
+        char txt_buf[50];
+        compo_textbox_t* txt_time       = compo_getobj_byid(COMPO_ID_NUM_SPORT_TIME);
+        compo_textbox_t* txt_heart      = compo_getobj_byid(COMPO_ID_NUM_SPORT_HEARTRATE);
+        compo_textbox_t* uint_heart     = compo_getobj_byid(COMPO_ID_UINT_SPORT_HEARTRATE);
+        compo_textbox_t* txt_kcal       = compo_getobj_byid(COMPO_ID_NUM_SPORT_KCAL);
+        compo_textbox_t* unit_kcal       = compo_getobj_byid(COMPO_ID_UINT_SPORT_KCAL);
+        compo_textbox_t* txt_step       = compo_getobj_byid(COMPO_ID_NUM_SPORT_STEP);
+        compo_textbox_t* unit_step       = compo_getobj_byid(COMPO_ID_TXT_SPORT_STEP);
+        compo_textbox_t* txt_km         = compo_getobj_byid(COMPO_ID_NUM_SPORT_KM);
+        compo_textbox_t* txt_speed      = compo_getobj_byid(COMPO_ID_NUM_SPORT_SPEED);
+        compo_textbox_t* txt_sp_uint = compo_getobj_byid(COMPO_ID_NUM_SPORT_SPEED_UINT);
+
+        compo_textbox_t* txt_min        = compo_getobj_byid(COMPO_ID_NUM_SPORT_SPEED_MIN);
+        compo_shape_t *shape_am          = compo_getobj_byid(COMPO_ID_UINT_SPORT_SPEED_MIN);
+        compo_textbox_t* uint_km        = compo_getobj_byid(COMPO_ID_UINT_SPORT_KM);
+        compo_textbox_t* txt_count      = compo_getobj_byid(COMPO_ID_NUM_SPORT_COUNT);
+        compo_button_t * btn_play       = compo_getobj_byid(COMPO_ID_BTN_SPORT_STOP);
+        compo_textbox_t* txt_time_right = compo_getobj_byid(COMPO_ID_UINT_SPORT_TIME);
+        compo_textbox_t* txt_stop       = compo_getobj_byid(COMPO_ID_TXT_SPORT_STOP);
+        compo_picturebox_t* pic_heart_lever = compo_getobj_byid(COMPO_ID_PIC_SPORT_HEARTRATE_PERCENTAGE);
+        compo_picturebox_t* pic_heart = compo_getobj_byid(COMPO_ID_PIC_SPORT_HEARTRATE);
+
+        compo_picturebox_t* pic_heart_about = compo_getobj_byid(COMPO_ID_PIC_HEART_ABOUT);
+        compo_button_t* btn_heart_about = compo_getobj_byid(COMPO_ID_BTN_HEART_ABOUT);
+
+        compo_textbox_t* txt_pac_m = compo_getobj_byid(COMPO_ID_NUM_SPORT_REAL_SPEED_MIN);
+        compo_textbox_t* txt_pac_s = compo_getobj_byid(COMPO_ID_NUM_SPORT_REAL_SPEED);
+
+        compo_shape_t *shape_m = compo_getobj_byid(COMPO_ID_NUM_SPORT_REAL_SPEED_UNT);
+        compo_textbox_t* txt_pac_uint = compo_getobj_byid(COMPO_ID_NUM_SPORT_REAL_SPEED_UNTX);
+
+        compo_textbox_t* txt_real_speed = compo_getobj_byid(COMPO_ID_NUM_SPORT_REAL_AVER_SPEED);
+        compo_textbox_t* txt_speed_uint = compo_getobj_byid(COMPO_ID_TXT_SPORT_SPEED_UINT);
+
+        compo_textbox_t* txt_arve_speed = compo_getobj_byid(COMPO_ID_NUM_SPORT_SAVE_AVER_SPEED);
+        compo_textbox_t* txt_speed_uint1 = compo_getobj_byid(COMPO_ID_TXT_SPORT_SPEED_UINT1);
+
+        compo_textbox_t* txt_real_step = compo_getobj_byid(COMPO_ID_NUM_SPORT_REAL_STEP);
+        compo_textbox_t* txt_step_uint = compo_getobj_byid(COMPO_ID_TXT_SPORT_REAL_STEP);
+
+        compo_textbox_t* txt_arve_step = compo_getobj_byid(COMPO_ID_NUM_SPORT_REAL_AVER_STEP);
+        compo_textbox_t* txt_step_uint1 = compo_getobj_byid(COMPO_ID_TXT_SPORT_REAL_AVER_STEP);
+
+        ute_module_more_sports_data_t *data = ab_zalloc(sizeof(ute_module_more_sports_data_t));
+        uteModuleSportGetMoreSportsDatas(data);
+
+
+        switch (uteModuleSportMoreSportGetStatus())
+        {
+            case ALL_SPORT_STATUS_CLOSE:
+            case ALL_SPORT_STATUS_PAUSE:
+                f_sleep->sport_run_state = SPORT_RUN_START;
+                break;
+
+            case ALL_SPORT_STATUS_OPEN:
+            case ALL_SPORT_STATUS_CONTINUE:
+                f_sleep->sport_run_state = SPORT_RUN_STOP;
+                break;
+        }
+
+        if(uteModuleSportMoreSportIsAppStart())
+        {
+            if (ble_is_connect())
+            {
+                compo_button_set_visible(btn_play,true);
+            }
+            else
+            {
+                compo_button_set_visible(btn_play,false);
+                compo_textbox_set(txt_stop, i18n[STR_CONNECT_BLUETOOTH]);
+            }
+        }
+
+        if(f_sleep->sport_run_state != f_sleep->sport_run_state_updata_flag)
+        {
+            // printf("motor_on\n");
+            uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+            f_sleep->sport_run_state_updata_flag = f_sleep->sport_run_state;
+
+            if(f_sleep->sport_run_state == SPORT_RUN_STOP)
+            {
+                f_sleep->page_old_x = 0;
+                f_sleep->move_offset_x = 0;
+                f_sleep->page_num = PAGE_1;
+            }
+            else if(f_sleep->sport_run_state == SPORT_RUN_START)
+            {
+                f_sleep->page_old_x    = GUI_SCREEN_WIDTH;
+                f_sleep->move_offset_x = GUI_SCREEN_WIDTH;
+                f_sleep->page_num = PAGE_2;
+            }
+
+            widget_page_set_client(func_cb.frm_main->page,f_sleep->move_offset_x, 0);
+        }
+
+
+
+        if(txt_time != NULL)
+        {
+            memset(txt_buf,0,sizeof(txt_buf));
+            snprintf(txt_buf,sizeof(txt_buf),"%02d:%02d:%02d",(uint16_t)data->totalSportTime / 3600,(uint16_t)((data->totalSportTime) % 3600) / 60,(uint16_t)(data->totalSportTime) % 60);
+            compo_textbox_set(txt_time, txt_buf);
+        }
+
+        if(txt_heart != NULL && uint_heart != NULL)
+        {
+            memset(txt_buf, 0, sizeof(txt_buf));
+            snprintf(txt_buf, sizeof(txt_buf), "%d", uteModuleHeartGetHeartValue());
+            compo_textbox_set(txt_heart, txt_buf);
+
+            area_t leng_size = widget_text_get_area(txt_heart->txt);
+            compo_textbox_set_pos(uint_heart, 90 + leng_size.wid,240);
+            area_t leng_size_uint = widget_text_get_area(uint_heart->txt);
+            compo_picturebox_set_pos(pic_heart_about,120 + leng_size.wid + leng_size_uint.wid + 30 / 2, 240 + 32/2);
+            compo_button_set_pos(btn_heart_about,120 + leng_size.wid + leng_size_uint.wid + 30 / 2, 240 + 32/2);
+
+        }
+        if(pic_heart_lever != NULL)
+        {
+            u8 heart_lever = uteModuleHeartGetHeartValueRange(uteModuleHeartGetHeartValue());
+            compo_picturebox_set(pic_heart_lever,heart_pic_line[heart_lever]);
+            if(heart_lever == 0)heart_lever=5;
+            compo_picturebox_set(pic_heart,heart_pic[heart_lever - 1]);
+        }
+        if(txt_kcal != NULL)
+        {
+            memset(txt_buf, 0, sizeof(txt_buf));
+            snprintf(txt_buf, sizeof(txt_buf), "%d", data->saveData.sportCaloire);
+            compo_textbox_set(txt_kcal, txt_buf);
+            area_t leng_size = widget_text_get_area(txt_kcal->txt);
+            if(func_sport_get_disp_mode() == MULTIPLE_DATA || func_sport_get_disp_mode() == MID_DATA)
+            {
+                compo_textbox_set_pos(unit_kcal,90 +leng_size.wid,240 + MOVE_Y);
+            }
+            else
+            {
+                compo_textbox_set_pos(unit_kcal,30 + leng_size.wid,82 + 80 / 2);
+            }
+
+        }
+        if(txt_step != NULL)
+        {
+            memset(txt_buf,0,sizeof(txt_buf));
+            snprintf(txt_buf,sizeof(txt_buf),"%d", data->saveData.sportStep);
+            compo_textbox_set(txt_step, txt_buf);
+            area_t leng_size = widget_text_get_area(txt_step->txt);
+            compo_textbox_set_pos(unit_step,123 + leng_size.wid,260 + MOVE_Y * 2 + 100);
+        }
+
+        if(txt_km != NULL)
+        {
+            u8 km_integer = data->saveData.sportDistanceInteger;                 //距离 整数
+            u8 km_decimals = data->saveData.sportDistanceDecimals;               //距离 小数
+            if(uteModuleSystemtimeGetDistanceMiType())//英里
+            {
+                uint16_t distance = km_integer*1000+km_decimals*10;
+                distance = distance*0.6213712;
+                km_integer  = distance/1000;
+                km_decimals = distance%1000/10;
+            }
+            memset(txt_buf,0,sizeof(txt_buf));
+            snprintf(txt_buf,sizeof(txt_buf),"%d.%02d",km_integer,km_decimals);
+            compo_textbox_set(txt_km, txt_buf);
+        }
+        if(uint_km != NULL)
+        {
+            compo_textbox_set(uint_km, uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KILOMETRE]);
+            area_t leng_size = widget_text_get_area(txt_km->txt);
+            compo_textbox_set_pos(uint_km,30 + leng_size.wid,82 + 80 / 2);
+        }
+
+        if(txt_count != NULL)
+        {
+            memset(txt_buf,0,sizeof(txt_buf));
+            snprintf(txt_buf,sizeof(txt_buf),"%d",  data->saveData.sportTimes);
+            compo_textbox_set(txt_count, txt_buf);
+        }
+
+        if(txt_time_right != NULL)
+        {
+            snprintf(txt_buf,sizeof(txt_buf),"%02d:%02d:%02d",(uint16_t)data->totalSportTime / 3600,(uint16_t)((data->totalSportTime) % 3600) / 60,(uint16_t)(data->totalSportTime) % 60);
+            compo_textbox_set(txt_time_right, txt_buf);
+        }
+
+        if(txt_speed != NULL)
+        {
+
+            memset(txt_buf,0,sizeof(txt_buf));
+            if(data->realTimeSecond)
+            {
+                snprintf(txt_buf,sizeof(txt_buf),"%d",data->saveData.avgTimeMinute);
+            }
+            else
+            {
+                snprintf(txt_buf,sizeof(txt_buf),"%d",0);
+            }
+            compo_textbox_set(txt_min,txt_buf);
+            area_t leng_size_min = widget_text_get_area(txt_min->txt);
+            compo_shape_set_pos(shape_am,117 + leng_size_min.wid,268 + MOVE_Y * 2 + 100 + MOVE_SCEND * 2);
+
+
+            memset(txt_buf,0,sizeof(txt_buf));
+            if(data->realTimeSecond)
+            {
+                snprintf(txt_buf,sizeof(txt_buf),"%d%c",data->saveData.avgTimeSecond,'"');
+            }
+            else
+            {
+                snprintf(txt_buf,sizeof(txt_buf),"%d%c",0,'"');
+            }
+            compo_textbox_set(txt_speed,txt_buf);
+            compo_textbox_set_pos(txt_speed,120 + leng_size_min.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * 2);
+            area_t leng_size = widget_text_get_area(txt_speed->txt);
+            compo_textbox_set_pos(txt_sp_uint,123 + leng_size.wid + leng_size_min.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * 2);
+
+        }
+        if(txt_pac_s != NULL)
+        {
+            memset(txt_buf,0,sizeof(txt_buf));
+            if(data->realTimeSecond)
+            {
+                snprintf(txt_buf,sizeof(txt_buf),"%d",data->realTimeMinute);
+            }
+            else
+            {
+                snprintf(txt_buf,sizeof(txt_buf),"%d",0);
+            }
+            compo_textbox_set(txt_pac_m,txt_buf);
+            area_t leng_size_min = widget_text_get_area(txt_pac_m->txt);
+            compo_shape_set_pos(shape_m,117 + leng_size_min.wid,268 + MOVE_Y * 2 + 100 + MOVE_SCEND);
+
+
+            memset(txt_buf,0,sizeof(txt_buf));
+            if(data->realTimeSecond)
+            {
+                snprintf(txt_buf,sizeof(txt_buf),"%d%c",data->realTimeSecond,'"');
+            }
+            else
+            {
+                snprintf(txt_buf,sizeof(txt_buf),"%d%c",0,'"');
+            }
+            compo_textbox_set(txt_pac_s,txt_buf);
+            compo_textbox_set_pos(txt_pac_s,120 + leng_size_min.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND);
+            area_t leng_size = widget_text_get_area(txt_pac_s->txt);
+            compo_textbox_set_pos(txt_pac_uint,123 + leng_size.wid + leng_size_min.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND);
+
+        }
+        if(txt_real_speed != NULL)
+        {
+            memset(txt_buf,0,sizeof(txt_buf));
+            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", data->realTimeSpeedInteger,'.',data->realTimeSpeedDecimals);
+            compo_textbox_set(txt_real_speed, txt_buf);
+            area_t leng_size = widget_text_get_area(txt_real_speed->txt);
+            compo_textbox_set_pos(txt_speed_uint,123 + leng_size.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * 3);
+        }
+        if(txt_arve_speed != NULL)
+        {
+            memset(txt_buf,0,sizeof(txt_buf));
+            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", data->avgSpeed / 100,'.',data->avgSpeed % 100);
+            compo_textbox_set(txt_real_speed, txt_buf);
+            area_t leng_size = widget_text_get_area(txt_arve_speed->txt);
+            compo_textbox_set_pos(txt_speed_uint1,123 + leng_size.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * 4);
+        }
+        if(txt_real_step != NULL)
+        {
+            memset(txt_buf,0,sizeof(txt_buf));
+            snprintf(txt_buf,sizeof(txt_buf),"%d", data->realTimeStepfrequency);
+            compo_textbox_set(txt_real_step, txt_buf);
+            area_t leng_size = widget_text_get_area(txt_real_step->txt);
+            compo_textbox_set_pos(txt_step_uint,123 + leng_size.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * 5);
+        }
+        if(txt_arve_step != NULL)
+        {
+            memset(txt_buf,0,sizeof(txt_buf));
+            snprintf(txt_buf,sizeof(txt_buf),"%d", data->realTimeStepfrequency);
+            compo_textbox_set(txt_arve_step, txt_buf);
+            area_t leng_size = widget_text_get_area(txt_arve_step->txt);
+            compo_textbox_set_pos(txt_step_uint1,123 + leng_size.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * 6);
+        }
+        ab_free(data);
+    }
+}
+static void func_sport_sub_run_init(void)
+{
+    f_sport_sub_run_t *f_sport_sub_run = (f_sport_sub_run_t*)func_cb.f_cb;
+    switch(func_sport_get_disp_mode())
+    {
+        case MULTIPLE_DATA:
+            f_sport_sub_run->page_hei = (GUI_SCREEN_HEIGHT * 3 + TITLE_BAR_HIGH) ;
+            break;
+        case MID_DATA:
+            f_sport_sub_run->page_hei = (GUI_SCREEN_HEIGHT * 2 + TITLE_BAR_HIGH) ;
+            break;
+        case LESS_DATA:
+            f_sport_sub_run->page_hei = (GUI_SCREEN_HEIGHT + TITLE_BAR_HIGH) ;
+            break;
+    }
+    f_sport_sub_run->direction=TOUCH_NULL;
+    f_sport_sub_run->sport_run_state = SPORT_RUN_STOP;
+    f_sport_sub_run->sport_run_state_updata_flag = SPORT_RUN_STOP;
+    func_cb.frm_main = func_sport_sub_run_form_create();
+
+    f_sport_sub_run->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
+    page_move_info_t info =
+    {
+        .title_used = true,
+        .page_size = f_sport_sub_run->page_hei,
+        .page_count = 1,
+        .quick_jump_perc = 40,
+    };
+    compo_page_move_init(f_sport_sub_run->ptm, func_cb.frm_main->page_body, &info);
+    f_sport_sub_run->touch_flag = true;
+}
+static void func_sport_sub_run_exit_data(void)
+{
+    f_sport_sub_run_t *f_sport_sub_run = (f_sport_sub_run_t*)func_cb.f_cb;
+
+    if(sys_cb.refresh_language_flag == false || sport_start_flag == true)//刷新语言时不清除数据
+    {
+        uteModuleHeartStopSingleTesting(TYPE_HEART);
+        uteModuleGuiCommonDisplayOffAllowGoBack(true);
+        if (task_stack_get_top() == FUNC_SPORT_SUB_RUN)
+        {
+            task_stack_pop();
+        }
+    }
+
+}
+
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
 enum
 {
@@ -6468,9 +7606,72 @@ static void func_sport_sub_run_exit_data(void)
 //功能事件处理
 static void func_sport_sub_run_process(void)
 {
+    f_sport_sub_run_t *f_sport_sub_run = (f_sport_sub_run_t*)func_cb.f_cb;
+    static int pecent = 0;
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
     func_sport_sub_run_updata();
     func_sport_sub_run_move_handle();
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    if(page_type == HEART_ABOUT)
+    {
+        func_process();
+        return;
+    }
+    if (f_sport_sub_run->ptm)
+    {
+        compo_page_move_process(f_sport_sub_run->ptm);
+    }
+    func_soprt_run_move();
+    if(tick_check_expire(f_sport_sub_run->tick1, 50))
+    {
+        compo_arc_t *arc = compo_getobj_byid(COMPO_ID_ARC_FINISH);
+        point_t point = ctp_get_sxy();
+        if(abs_s(48 + 110 / 2 - point.x) < 110 && abs_s(110/2+294 - point.y) < 110 && f_sport_sub_run->touch_flag &&(f_sport_sub_run->page_num == PAGE_2))
+        {
+            compo_arc_set_visible(arc,true);
+            f_sport_sub_run->tick1 = tick_get();
+            pecent = pecent >= 1000 ? 1000 : pecent + 50;
+            compo_arc_set_value(arc,pecent);
+        }
+        else
+        {
+            pecent = 0;
+            compo_arc_set_value(arc,pecent);
+            compo_arc_set_visible(arc,false);
+        }
+        if(pecent == 1000)
+        {
+            pecent = 0;
+            int res=0;
+            bool sport_flag = uteModuleSportMoreSportsIsLessData();
+            // sport_flag ^= 1;
+            if (sport_flag)
+            {
+                res = msgbox(i18n[STR_SPORT_EXIT_MSG2], NULL, NULL, MSGBOX_MODE_BTN_YESNO, MSGBOX_MSG_TYPE_SPORT);
+            }
+            else
+            {
+                res = msgbox(i18n[STR_SPORT_EXIT_MSG1], NULL, NULL, MSGBOX_MODE_BTN_YESNO, MSGBOX_MSG_TYPE_NONE);
+            }
+
+            if (res == MSGBOX_RES_OK)
+            {
+                uteModuleSportStopMoreSports();                             //通知APP退出运动
+                //if (!sport_flag)
+                {
+                    func_cb.sta = FUNC_SPORT_FINISH;
+                }
+                sport_start_flag = false;
+                if (task_stack_get_top() == FUNC_SPORT_SUB_RUN)
+                {
+                    task_stack_pop();
+                }
+            }
+            compo_arc_set_value(arc,pecent);
+            compo_arc_set_visible(arc,false);
+        }
+
+    }
 #elif GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT
     func_soprt_run_move();
 #elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT|| GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT
@@ -6495,6 +7696,17 @@ static void func_sport_sub_run_message(size_msg_t msg)
 #endif // GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
         case MSG_CTP_TOUCH:
             f_sport_sub_run->touch_flag = true;
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+            if(page_type == HEART_ABOUT)
+            {
+                f_sport_sub_run->touch_flag = false;
+                return;
+            }
+            if (f_sport_sub_run->ptm)
+            {
+                compo_page_move_touch_handler(f_sport_sub_run->ptm);
+            }
+#endif
             break;
         case MSG_SYS_500MS:
             func_sport_sub_run_updata();
@@ -6525,32 +7737,68 @@ static void func_sport_sub_run_message(size_msg_t msg)
                && func_sport_get_disp_mode() != LESS_DATA
 #endif
               )
+#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             {
                 f_sport_sub_run->direction = UP_DOWM_DIR;
             }
+#endif
             break;
 #if !UTE_MODULE_SCREENS_SPORT_PAUSE_SUPPORT
         case MSG_CTP_SHORT_LEFT:
         case MSG_CTP_LONG_LEFT:
         case MSG_CTP_SHORT_RIGHT:
         case MSG_CTP_LONG_RIGHT:
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+            if((msg == MSG_CTP_LONG_RIGHT ) &&(page_type == HEART_ABOUT))
+            {
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = func_sport_sub_run_form_create();
+                func_sport_sub_run_updata();
+                break;
+            }
+#endif
             if(f_sport_sub_run->direction==TOUCH_NULL)
             {
                 f_sport_sub_run->direction = LEFT_RIGHT_DIR;
             }
             break;
         case KU_BACK:
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+            if(page_type == HEART_ABOUT)
+            {
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = func_sport_sub_run_form_create();
+                func_sport_sub_run_updata();
+                break;
+            }
+#endif
             switch(f_sport_sub_run->page_num)
             {
                 case PAGE_1:
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+                    f_sport_sub_run->touch_state = TOUCH_FINISH_STATE;
+                    f_sport_sub_run->touch_flag = false;
+                    f_sport_sub_run->page_num = PAGE_2;
+                    f_sport_sub_run->move_offset_x = GUI_SCREEN_WIDTH;
+                    widget_page_set_client(func_cb.frm_main->page, f_sport_sub_run->move_offset_x, 0);
+#else
                     uteModuleSportSyncAppSportStatus(ALL_SPORT_STATUS_PAUSE);
+#endif
                     break;
 #if GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT
                 case PAGE_3:
 #else
                 case PAGE_2:
 #endif
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+                    f_sport_sub_run->touch_state = TOUCH_FINISH_STATE;
+                    f_sport_sub_run->touch_flag = false;
+                    f_sport_sub_run->page_num = PAGE_1;
+                    f_sport_sub_run->move_offset_x = 0;
+                    widget_page_set_client(func_cb.frm_main->page, f_sport_sub_run->move_offset_x, 0);
+#else
                     uteModuleSportSyncAppSportStatus(ALL_SPORT_STATUS_CONTINUE);
+#endif
                     break;
             }
             uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);

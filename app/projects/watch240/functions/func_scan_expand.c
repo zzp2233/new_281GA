@@ -19,13 +19,25 @@ enum
 };
 
 #if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+
+extern bool oraimoWatchAppBindingGetQRcodeData(char *getQRcodeLink, uint8_t *maxSizeQrCodeLink);
+
 compo_form_t *func_scan_expand_form_create(void)
 {
     compo_form_t *frm = compo_form_create(true);
 
-    compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_1_START_QR_CODE_BIN);
+    compo_button_t *btn = compo_button_create(frm);//compo_button_create_by_image(frm, UI_BUF_I341001_1_START_QR_CODE_BIN);
     compo_button_set_location(btn,GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, 286, 286);
     compo_setid(btn,COMPO_ID_BTN_SKIP);
+
+    uint8_t maxSizeQrCodeLink = 140;
+    char *qr_str = (char *)uteModulePlatformMemoryAlloc(maxSizeQrCodeLink);
+    oraimoWatchAppBindingGetQRcodeData(qr_str,&maxSizeQrCodeLink);
+    compo_qrcodebox_t *qrbox = compo_qrcodebox_create(frm, QRCODE_TYPE_2D, maxSizeQrCodeLink);
+    compo_qrcodebox_set(qrbox, qr_str);
+    compo_qrcodebox_set_bitwid_by_qrwid(qrbox, 240);
+    uteModulePlatformMemoryFree(qr_str);
+    compo_qrcodebox_set_pos(qrbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
 
     return frm;
 }

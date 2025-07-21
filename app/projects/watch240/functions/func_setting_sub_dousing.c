@@ -511,23 +511,31 @@ const uint16_t DOUSING_TIME_TXT_Y[5]= {CENTER_TXT_Y-TXT_SPACING*2,CENTER_TXT_Y-T
 // 函数功能：根据timer和num偏移量更新timer，并生成环形排列的timer_data数组
 static void func_set_sub_dousing_get_timer(uint8_t *timer, uint8_t *timer_data, s8 num)
 {
-    // 1. 计算偏移后的索引
-    int new_index = (*timer + num) % 5;
-    if (new_index < 0)
+    // 1. 查找当前timer在txt_num中的索引
+    unsigned char current_index = 0;
+    for (unsigned char i = 0; i < 5; i++)
     {
-        new_index += 5;
-    }
-    // 2. 更新timer指向的值
-    *timer = new_index;
-    // 3. 生成环形排列的timer_data数组
-    for (int i = 0; i < 5; i++)
-    {
-        int idx = (new_index - 2 + i) % 5;
-        if (idx < 0)
+        if (txt_num[i] == *timer)
         {
-            idx += 5;
+            current_index = i;
+            break;
         }
-        timer_data[i] = txt_num[idx];
+    }
+
+    // 2. 应用偏移量并计算新索引（处理环形逻辑）
+    int new_index = (current_index + num) % 5;
+    if (new_index < 0) new_index += 5; // 处理负数索引
+
+    // 3. 更新timer为新值
+    *timer = txt_num[new_index];
+
+    // 4. 生成环形排列的timer_data数组（以新索引为中心）
+    for (signed char i = -2; i <= 2; i++)
+    {
+        // 计算相对于新索引的环形偏移
+        unsigned char offset = (new_index + i + 5) % 5;
+        // 将结果放入以索引2为中心的位置
+        timer_data[i + 2] = txt_num[offset];
     }
 }
 //创建设置窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
@@ -635,7 +643,7 @@ static void func_set_sub_dousing_list_icon_click(void)
     switch (id)
     {
         case COMPO_ID_BTN_SURE:
-            uteModuleGuiCommonSetDisplayOffTime(txt_num[f_disturd_set->min]);
+            uteModuleGuiCommonSetDisplayOffTime(f_disturd_set->min);
             sys_cb.set_sleep_time_id = f_disturd_set->min;
             func_backing_to();
             break;
@@ -1300,8 +1308,8 @@ void func_set_sub_dousing_list_icon_click(void)
 //熄屏时长功能事件处理
 static void func_set_sub_dousing_list_process(void)
 {
-    f_dousing_list_t *f_set = (f_dousing_list_t *)func_cb.f_cb;
 #if(GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT ||GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT)
+    f_dousing_list_t *f_set = (f_dousing_list_t *)func_cb.f_cb;
     compo_listbox_move(f_set->listbox);
 #elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT \
       || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
@@ -1313,8 +1321,8 @@ static void func_set_sub_dousing_list_process(void)
 //熄屏时长功能消息处理
 static void func_set_sub_dousing_list_message(size_msg_t msg)
 {
-    f_dousing_list_t *f_set = (f_dousing_list_t *)func_cb.f_cb;
 #if(GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT||GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT)
+    f_dousing_list_t *f_set = (f_dousing_list_t *)func_cb.f_cb;
     compo_listbox_t *listbox = f_set->listbox;
     if (compo_listbox_message(listbox, msg))
     {
@@ -1344,8 +1352,8 @@ static void func_set_sub_dousing_enter(void)
     func_cb.f_cb = func_zalloc(sizeof(f_dousing_list_t));
     func_cb.frm_main = func_set_sub_dousing_form_create();
 
-    f_dousing_list_t *f_set = (f_dousing_list_t *)func_cb.f_cb;
 #if(GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT||GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT)
+    f_dousing_list_t *f_set = (f_dousing_list_t *)func_cb.f_cb;
     f_set->listbox = compo_getobj_byid(COMPO_ID_LISTBOX);
     compo_listbox_t *listbox = f_set->listbox;
     if (listbox->type != COMPO_TYPE_LISTBOX)
@@ -1369,8 +1377,8 @@ static void func_set_sub_dousing_enter(void)
 //退出设置功能
 static void func_set_sub_dousing_exit(void)
 {
-    f_dousing_list_t *f_set = (f_dousing_list_t *)func_cb.f_cb;
 #if(GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT||GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT)
+    f_dousing_list_t *f_set = (f_dousing_list_t *)func_cb.f_cb;
     compo_listbox_t *listbox = f_set->listbox;
     func_free(listbox->mcb);                                            //释放移动控制块
 #endif

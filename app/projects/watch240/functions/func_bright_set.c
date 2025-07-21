@@ -1,5 +1,7 @@
 #include "include.h"
 #include "func.h"
+#include "ute_module_gui_common.h"
+#include "ute_module_charencode.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -11,10 +13,17 @@
 enum
 {
     COMPO_ID_LISTBOX = 1,
+    COMPO_ID_LIGHT,
+    COMPO_ID_TIME_SET,
+    COMPO_ID_MAX,
 };
 typedef struct f_bright_set_list_t_
 {
+#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     compo_listbox_t *listbox;
+#else
+    page_tp_move_t *ptm;
+#endif
 
 } f_bright_set_list_t;  //
 
@@ -74,13 +83,6 @@ void func_bright_set_icon_click(void)
 }
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
-#define BRIGHT_SET_LIST_CNT                       ((int)(sizeof(tbl_bright_set_list) / sizeof(tbl_bright_set_list[0])))
-
-static const compo_listbox_item_t tbl_bright_set_list[] =
-{
-    {STR_SETTING_LIGHT,      0,        .func_sta = FUNC_LIGHT}, //亮度
-    {STR_SETTING_DOUSING,    0,        .func_sta = FUNC_SET_SUB_DOUSING}, //亮屏时长
-};
 
 //亮度设置页面
 compo_form_t *func_bright_set_form_create(void)
@@ -92,43 +94,101 @@ compo_form_t *func_bright_set_form_create(void)
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_SETTING_LIGHT]);
 
-    //新建列表
-    compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_SELECT);
-    compo_listbox_set(listbox, tbl_bright_set_list, BRIGHT_SET_LIST_CNT);
-    compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
-    compo_listbox_set_sta_icon(listbox,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
-    compo_setid(listbox, COMPO_ID_LISTBOX);
+    compo_cardbox_t *cardbox = compo_cardbox_create(frm, 1, 1, 1, 320, 116);
+    compo_cardbox_set_location(cardbox,GUI_SCREEN_CENTER_X,60+116/2,320,116);
+    compo_setid(cardbox, COMPO_ID_LIGHT);
 
-    compo_shape_t *shape = compo_shape_create_for_page(frm, listbox->page, COMPO_SHAPE_TYPE_RECTANGLE);
-    compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, 104, 320, 1);
-    compo_shape_set_color(shape,make_color(0x29,0x29,0x29));
+    compo_cardbox_rect_set_location(cardbox, 0, 0, 114/2, 320, 1, 16);    //画线
+    compo_cardbox_rect_set_color(cardbox,0,make_color(0x29, 0x29, 0x29));
 
-    compo_listbox_set_focus(listbox, 162);
-    compo_listbox_update(listbox);
+    compo_cardbox_icon_set_pos(cardbox, 0, 320-20/2-160, 0);
+    compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
+    compo_cardbox_text_scroll_process(cardbox, true);
+    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 200, 48);
+    compo_cardbox_text_set(cardbox, 0, i18n[STR_SETTING_LIGHT]);
+    compo_cardbox_text_set_align_center(cardbox, 0, false);
+
+
+    cardbox = compo_cardbox_create(frm, 1, 1, 2, 320, 116);
+    compo_cardbox_set_location(cardbox, GUI_SCREEN_CENTER_X, 60+116/2+116, 320, 116);
+    compo_setid(cardbox, COMPO_ID_TIME_SET);
+
+    //compo_cardbox_rect_set_location(cardbox, 0, 0, 114/2, 320, 1, 16);    //画线
+    //compo_cardbox_rect_set_color(cardbox,0,make_color(0x29,0x29,0x29));
+
+    compo_cardbox_icon_set_pos(cardbox, 0, 320-20/2-160, 0);
+    compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
+    compo_cardbox_text_scroll_process(cardbox, true);
+    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-39, 200, 48);
+    compo_cardbox_text_set(cardbox, 0, i18n[STR_SETTING_DOUSING]);
+    compo_cardbox_text_set_align_center(cardbox, 0, false);
+
+    char second[4] = {0};
+    char str_buf[10] = {0};
+    snprintf(second, sizeof(second), "%d", uteModuleGuiCommonGetDisplayOffTime());
+    uteModuleCharencodeReplaceSubString(i18n[STR_SECOND_JOINT], str_buf, "##", second);
+    compo_cardbox_text_scroll_process(cardbox, true);
+    compo_cardbox_text_set_location(cardbox, 1, -GUI_SCREEN_CENTER_X+24, 4, 200, 48);
+    compo_cardbox_text_set(cardbox, 1, str_buf);
+    compo_cardbox_text_set_align_center(cardbox, 1, false);
+
     return frm;
+}
+
+//更新显示界面
+static void func_set_sub_bright_disp(void)
+{
+//    compo_cardbox_t *cardbox_sleep  = compo_getobj_byid(COMPO_ID_LIGHT);
+//    compo_cardbox_icon_set(cardbox_sleep,0,uteModuleCallIsEntertranmentVoiceOn() ? ON_PIC : OFF_PIC);
+}
+
+//获取点击的卡片组件id
+static u16 func_setting_sav_card_get_btn_id(point_t pt)
+{
+    u16 i, id;
+    u16 ret = 0;
+    rect_t rect;
+    compo_cardbox_t *cardbox;
+    for(i=0; i<COMPO_ID_MAX; i++)
+    {
+        id = COMPO_ID_LIGHT + i;
+        cardbox = compo_getobj_byid(id);
+        if(cardbox == NULL)//如果没有这个组件就不需要处理
+        {
+            continue;
+        }
+        rect = compo_cardbox_get_absolute(cardbox);
+        if (abs_s(pt.x - rect.x) * 2 <= rect.wid && abs_s(pt.y - rect.y) * 2 <= rect.hei)
+        {
+            ret = id;
+            break;
+        }
+    }
+    return ret;
 }
 
 //点进图标进入应用
 void func_bright_set_icon_click(void)
 {
-    int icon_idx;
-    f_bright_set_list_t *f_bright_set = (f_bright_set_list_t *)func_cb.f_cb;
-    compo_listbox_t *listbox = f_bright_set->listbox;
-    u8 func_sta;
-
-    icon_idx = compo_listbox_select(listbox, ctp_get_sxy());
-    if (icon_idx < 0 || icon_idx >= BRIGHT_SET_LIST_CNT)
+    point_t pt = ctp_get_sxy();
+    u16 compo_id = func_setting_sav_card_get_btn_id(pt);
+    if (compo_id <= 0 || compo_id > COMPO_ID_MAX)
     {
         return;
     }
 
-    //根据图标索引获取应用ID
-    func_sta = tbl_bright_set_list[icon_idx].func_sta;
-    //切入应用
-    if (func_sta > 0)
+    switch(compo_id)
     {
-        func_cb.sta = func_sta;
+        case COMPO_ID_LIGHT:
+            uteTaskGuiStartScreen(FUNC_LIGHT, 0, __func__);
+            break;
+        case COMPO_ID_TIME_SET:
+            uteTaskGuiStartScreen(FUNC_SET_SUB_DOUSING, 0, __func__);
+            break;
+        default:
+            break;
     }
+    func_set_sub_bright_disp();
 }
 
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
@@ -323,9 +383,8 @@ void func_bright_set_icon_click(void)
 //亮度设置能消息处理
 static void func_bright_set_list_message(size_msg_t msg)
 {
-// #if (GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT)
-    f_bright_set_list_t *f_bright_set = (f_bright_set_list_t *)func_cb.f_cb;
-    compo_listbox_t *listbox = f_bright_set->listbox;
+    //f_bright_set_list_t *f_bright_set = (f_bright_set_list_t *)func_cb.f_cb;
+    //compo_listbox_t *listbox = f_bright_set->listbox;
     switch (msg)
     {
         case MSG_CTP_CLICK:
@@ -347,11 +406,17 @@ static void func_bright_set_list_message(size_msg_t msg)
 static void func_bright_set_process(void)
 {
     f_bright_set_list_t *f_bright_set = (f_bright_set_list_t *)func_cb.f_cb;
+#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     if(f_bright_set->listbox != NULL)
     {
         compo_listbox_move(f_bright_set->listbox);
     }
-
+#else
+    if(f_bright_set->ptm)
+    {
+        compo_page_move_process(f_bright_set->ptm);
+    }
+#endif
     func_process();
 }
 
@@ -360,8 +425,8 @@ static void func_bright_set_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_bright_set_list_t));
     func_cb.frm_main = func_bright_set_form_create();
-
     f_bright_set_list_t *f_bright_set = (f_bright_set_list_t *)func_cb.f_cb;
+#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     f_bright_set->listbox = compo_getobj_byid(COMPO_ID_LISTBOX);
     compo_listbox_t *listbox = f_bright_set->listbox;
     if (listbox->type != COMPO_TYPE_LISTBOX)
@@ -370,7 +435,17 @@ static void func_bright_set_enter(void)
     }
     listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
     compo_listbox_move_init(listbox);
-
+#else
+    f_bright_set->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
+    page_move_info_t info =
+    {
+        .title_used = true,
+        .page_size =  GUI_SCREEN_HEIGHT,
+        .page_count = 1,
+        //.quick_jump_perc =10,
+    };
+    compo_page_move_init(f_bright_set->ptm, func_cb.frm_main->page_body, &info);
+#endif
     func_cb.enter_tick = tick_get();
 }
 
@@ -378,8 +453,15 @@ static void func_bright_set_enter(void)
 static void func_bright_set_exit(void)
 {
     f_bright_set_list_t *f_bright_set = (f_bright_set_list_t *)func_cb.f_cb;
+#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     compo_listbox_t *listbox = f_bright_set->listbox;
     func_free(listbox->mcb);
+#else
+    if (f_bright_set->ptm)
+    {
+        func_free(f_bright_set->ptm);
+    }
+#endif
     func_cb.last = FUNC_BRIGHT_SET;
 }
 

@@ -91,6 +91,10 @@ extern void func_weather(void);
 #if UTE_MODULE_SCREENS_SPORT_SUPPORT
 extern void func_sport(void);
 #endif // UTE_MODULE_SCREENS_SPORT_SUPPORT
+#if UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
+extern void func_sport_sub_set(void);
+extern void func_sport_sub_set_list(void);
+#endif //UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
 //extern void func_sport_config(void);
 extern void func_sport_sub_run(void);
 #if UTE_MODULE_SCREENS_SPORT_PAUSE_SUPPORT
@@ -135,6 +139,10 @@ extern void func_set_sub_disturd(void);
 extern void func_set_sub_language(void);
 #endif // UTE_MODULE_SCREENS_LANGUAGE_SUPPORT
 extern void func_set_sub_wrist(void);
+extern void func_wrist_sub_set(void);
+#if UTE_MODULE_POWER_SAVING_SUPPORT
+extern void func_set_sub_saving(void);
+#endif
 //extern void func_set_sub_time(void);
 //extern void func_time_sub_custom(void);
 //extern void func_set_sub_password(void);
@@ -362,6 +370,8 @@ compo_form_t *func_stopwatch_form_create(void);
 compo_form_t *func_stopwatch_sub_record_form_create(void);
 compo_form_t *func_weather_form_create(void);
 compo_form_t *func_sport_form_create(void);
+compo_form_t *func_sport_sub_set_form_create(void);
+compo_form_t *func_sport_sub_set_list_form_create(void);
 //compo_form_t *func_sport_config_form_create(void);
 compo_form_t *func_sport_sub_run_form_create(void);
 #if UTE_MODULE_SCREENS_SPORT_PAUSE_SUPPORT
@@ -387,8 +397,12 @@ compo_form_t *func_voice_form_create(void);
 #if UTE_MODULE_SCREENS_COMPASS_SUPPORT
 compo_form_t *func_compass_form_create(void);
 #endif
+#if UTE_MODULE_POWER_SAVING_SUPPORT
+compo_form_t *func_set_sub_saving_form_create(void);
+#endif
 compo_form_t *func_address_book_form_create(void);
 compo_form_t *func_set_sub_list_form_create(void);
+compo_form_t *func_wrist_sub_set_form_create(void);
 compo_form_t *func_set_sub_wrist_form_create(void);
 compo_form_t *func_set_sub_sav_form_create(void);
 compo_form_t *func_set_sub_dousing_form_create(void);
@@ -552,6 +566,10 @@ const func_t tbl_func_create[] =
 #if UTE_MODULE_SCREENS_SPORT_SUPPORT
     {FUNC_SPORT,                        func_sport_form_create},
 #endif // UTE_MODULE_SCREENS_SPORT_SUPPORT
+#if UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
+    {FUNC_SPORT_SUB_SET,                func_sport_sub_set_form_create},
+    {FUNC_SPORT_SUB_SET_LIST,                func_sport_sub_set_list_form_create},
+#endif //UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
 //    {FUNC_SPORT_CONFIG,                 func_sport_config_form_create},
     {FUNC_SPORT_SUB_RUN,                func_sport_sub_run_form_create},
     {FUNC_SPORT_SWITCH,                 func_sport_switching_form_create},
@@ -615,8 +633,12 @@ const func_t tbl_func_create[] =
 #if UTE_MODULE_SCREENS_EMOTION_ABOUT_SUPPORT
     {FUNC_MOOD_ABOUT,                   func_mood_about_form_create},
 #endif
+#if UTE_MODULE_POWER_SAVING_SUPPORT
+    {FUNC_SET_SUB_SAVING,              func_set_sub_saving_form_create},
+#endif
     {FUNC_SET_SUB_DOUSING,              func_set_sub_dousing_form_create},
     {FUNC_SET_SUB_WRIST,                func_set_sub_wrist_form_create},
+    {FUNC_WRIST_SUB_SET,                func_wrist_sub_set_form_create},
     {FUNC_SET_SUB_DISTURD,              func_set_sub_disturd_form_create},
     {FUNC_DISTURD_SUB_SET,              func_disturd_sub_set_form_create},
 #if UTE_MODULE_SCREENS_HEART_WARNING_SUPPORT
@@ -820,6 +842,10 @@ const func_t tbl_func_entry[] =
 #if UTE_MODULE_SCREENS_SPORT_SUPPORT
     {FUNC_SPORT,                        func_sport},                    //运动
 #endif // UTE_MODULE_SCREENS_SPORT_SUPPORT
+#if UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
+    {FUNC_SPORT_SUB_SET,                        func_sport_sub_set},    //运动设置
+    {FUNC_SPORT_SUB_SET_LIST,                        func_sport_sub_set_list},    //运动设置
+#endif //UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
 //    {FUNC_SPORT_CONFIG,                 func_sport_config},             //运动配置
     {FUNC_SPORT_SUB_RUN,                func_sport_sub_run},            //运动--室内跑步
     {FUNC_SPORT_SWITCH,                 func_sport_switching},          //运动开启动画
@@ -884,12 +910,16 @@ const func_t tbl_func_entry[] =
 #endif // UTE_MODULE_SCREENS_ACTIVITY_SUPPORT
 #if UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT
     {FUNC_FLASHLIGHT,                   func_flashlight},               //手电筒
-#endif // UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT
+#endif
+#if UTE_MODULE_POWER_SAVING_SUPPORT
+    {FUNC_SET_SUB_SAVING,              func_set_sub_saving},
+#endif
 #if UTE_MODULE_SCREENS_SETTING_SUPPORT
     {FUNC_SETTING,                      func_set_sub_list},             //设置
 #endif // UTE_MODULE_SCREENS_SETTING_SUPPORT
     {FUNC_SET_SUB_DOUSING,              func_set_sub_dousing},          //设置--熄屏
     {FUNC_SET_SUB_WRIST,                func_set_sub_wrist},            //设置--抬腕
+    {FUNC_WRIST_SUB_SET,                func_wrist_sub_set},            //设置--抬腕--定时
     {FUNC_SET_SUB_DISTURD,              func_set_sub_disturd},          //设置--勿扰
     {FUNC_DISTURD_SUB_SET,              func_disturd_sub_set},          //勿扰--时间设置
     {FUNC_SET_SUB_SAV,                  func_set_sub_sav},              //设置--声音与振动
