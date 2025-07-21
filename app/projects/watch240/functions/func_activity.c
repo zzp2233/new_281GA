@@ -2421,11 +2421,11 @@ compo_form_t *func_activity_form_create(void)
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_DIS_BIN);
     compo_picturebox_set_pos(pic, 30 + 48 / 2, 25 + 48/2+GUI_SCREEN_HEIGHT+TXT_SPACING*2);
 
-    textbox = compo_textbox_create(frm, 10);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_ACTIVITY_DURATION]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,94,2 + GUI_SCREEN_HEIGHT + TXT_SPACING*2,300,50);
     compo_textbox_set_forecolor(textbox, make_color(0x48,0x72,0xff));
-    compo_textbox_set(textbox, "活动时长");
+    compo_textbox_set(textbox, i18n[STR_ACTIVITY_DURATION]);
 
     /*活动时长*/
     memset(txt_buf,0,sizeof(txt_buf));
@@ -2602,11 +2602,11 @@ compo_form_t *func_activity_form_create(void)
     }
 
     /**********************活动时长****************/
-    textbox = compo_textbox_create(frm, 10);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_ACTIVITY_DURATION]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,30,345 + GUI_SCREEN_HEIGHT + STEP_Y*2,300,50);
     compo_textbox_set_forecolor(textbox, make_color(0x48,0x72,0xff));
-    compo_textbox_set(textbox, "活动时长");
+    compo_textbox_set(textbox, i18n[STR_ACTIVITY_DURATION]);
 
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",currDayExerciseSec / 60);///步数数据

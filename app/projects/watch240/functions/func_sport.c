@@ -635,127 +635,136 @@ static const compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM]
     {.vidx = SPORT_TYPE_RUNNING,         .str_idx = STR_SPORT_RUN,            .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_001OUTDOOR_RUNNING_BIN},
 #endif
 #if UTE_MODULE_SPORT_OUTDOOR_WALK_SUPPORT
-    {.vidx = SPORT_TYPE_OUTDOOR_WALK,         .str_idx = STR_SPORT_WALKING,       .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_026OUTDOOR_WALKING_BIN},
+    {.vidx = SPORT_TYPE_OUTDOOR_WALK,         .str_idx = STR_SPORT_WALKOUT,       .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_026OUTDOOR_WALKING_BIN},
 #endif
 #if UTE_MODULE_SPORT_TREADMILL_SUPPORT
     {.vidx = SPORT_TYPE_TREADMILL,       .str_idx = STR_SPORT_TREADMILL,     .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_021TREADMILL_BIN},
 #endif
 #if UTE_MODULE_SPORT_TRAIL_RUNNING_SUPPORT
-    {.vidx = SPORT_TYPE_TRAIL_RUNNING,       .str_idx = STR_SPORT_TREADMILL,     .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_036CROSS_COUNTRY_RUNNING_BIN},
+    {.vidx = SPORT_TYPE_TRAIL_RUNNING,       .str_idx = STR_SPORT_COUNTRY,     .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_036CROSS_COUNTRY_RUNNING_BIN},
 #endif
 #if UTE_MODULE_SPORT_CLIMBING_SUPPORT
     {.vidx = SPORT_TYPE_CLIMBING,        .str_idx = STR_SPORT_CLIMBING,      .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_008CLIMBING_BIN},
 #endif
 #if UTE_MODULE_SPORT_BIKE_SUPPORT
-    {.vidx = SPORT_TYPE_RIDE_BIKE,       .str_idx = STR_SPORT_RIDE_BIKE,     .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_002OUTDOOR_CYCLING_BIN},
+    {.vidx = SPORT_TYPE_RIDE_BIKE,       .str_idx = STR_SPORT_CYCLOUT,     .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_002OUTDOOR_CYCLING_BIN},
 #endif
 #if UTE_MODULE_SPORT_SPINNING_SUPPORT
-    {.vidx = SPORT_TYPE_SPINNING,           .str_idx = STR_SPORT_SPINNING,},
+    {.vidx = SPORT_TYPE_SPINNING,           .str_idx = STR_SPORT_CYCLIND,   .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_018INDOOR_CYCLING_BIN},
 #endif
 #if UTE_MODULE_SPORT_FREE_TRAINING_SUPPORT
     {.vidx = SPORT_TYPE_FREE_TRAINING,        .str_idx = STR_SPORT_FREE_TRAINING,      .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_025FREE_TRAINING_BIN},
 #endif
 #if UTE_MODULE_SPORT_BASKETBALL_SUPPORT
-    {.vidx = SPORT_TYPE_BASKETBALL,             .str_idx = STR_SPORT_BASKETBALL,},
-#endif
-#if UTE_MODULE_SPORT_JUMP_ROPE_SUPPORT
-    {.vidx = SPORT_TYPE_JUMP_ROPE,  .str_idx = STR_SPORT_JUMP_ROPE,},
-#endif
-#if UTE_MODULE_SPORT_SWIMMING_SUPPORT
-    {.vidx = SPORT_TYPE_SWIMMING,.str_idx = STR_SPORT_SWIMMING,   },
-#endif
-#if UTE_MODULE_SPORT_BADMINTION_SUPPORT
-    {.vidx = SPORT_TYPE_BADMINTON, .str_idx = STR_SPORT_BADMINTON,},
-#endif
-#if UTE_MODULE_SPORT_TABLE_TENNIS_SUPPORT
-    {.vidx = SPORT_TYPE_TABLE_TENNIS,.str_idx = STR_SPORT_TABLE_TENNIS,},
-#endif
-#if UTE_MODULE_SPORT_TENNIS_SUPPORT
-    {.vidx = SPORT_TYPE_TENNIS, .str_idx = STR_SPORT_TENNIS,},
-#endif
-#if UTE_MODULE_SPORT_WALKING_SUPPORT
-    {.vidx = SPORT_TYPE_WALKING, },
+    {.vidx = SPORT_TYPE_BASKETBALL,             .str_idx = STR_SPORT_BASKETBALL,        .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_010BASKETBALL_BIN},
 #endif
 #if UTE_MODULE_SPORT_FOOTBALL_SUPPORT
-    {.vidx = SPORT_TYPE_FOOTBALL, },
+    {.vidx = SPORT_TYPE_FOOTBALL,               .str_idx = STR_SPORT_FOOTBALL,          .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_011SOCCER_BIN},
 #endif
-#if UTE_MODULE_SPORT_BASEBALL_SUPPORT
-    {.vidx = SPORT_TYPE_BASEBALL, },
+#if UTE_MODULE_SPORT_TABLE_TENNIS_SUPPORT
+    {.vidx = SPORT_TYPE_TABLE_TENNIS,           .str_idx = STR_SPORT_TABLE_TENNIS,       .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_006TABLE_TENNIS_BIN},
 #endif
-#if UTE_MODULE_SPORT_VOLLEYBALL_SUPPORT
-    {.vidx = SPORT_TYPE_VOLLEYBALL, },
+#if UTE_MODULE_SPORT_BADMINTION_SUPPORT
+    {.vidx = SPORT_TYPE_BADMINTON,              .str_idx = STR_SPORT_BADMINTON,           .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_007TENNIS_BIN},
 #endif
-#if UTE_MODULE_SPORT_CRICKET_SUPPORT
-    {.vidx = SPORT_TYPE_CRICKET, },
+#if UTE_MODULE_SPORT_CORE_TRAINING_SUPPORT
+    {.vidx = SPORT_TYPE_CORE_TRAINING,           .str_idx = NULL,                        .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_080FITNESS_GAMES_BIN},
 #endif
-#if UTE_MODULE_SPORT_RUGBY_SUPPORT
-    {.vidx = SPORT_TYPE_RUGBY, },
-#endif
-#if UTE_MODULE_SPORT_HOCKEY_SUPPORT
-    {.vidx = SPORT_TYPE_HOCKEY, },
-#endif
-#if UTE_MODULE_SPORT_DANCE_SUPPORT
-    {.vidx = SPORT_TYPE_DANCE, },
-#endif
-#if UTE_MODULE_SPORT_YOGA_SUPPORT
-    {.vidx = SPORT_TYPE_YOGA,},
-#endif
-#if UTE_MODULE_SPORT_SIT_UP_SUPPORT
-    {.vidx = SPORT_TYPE_SIT_UP, },
-#endif
-#if UTE_MODULE_SPORT_GYMNASTICS_SUPPORT
-    {.vidx = SPORT_TYPE_GYMNASTICS, },
-#endif
-#if UTE_MODULE_SPORT_BOATING_SUPPORT
-    {.vidx = SPORT_TYPE_BOATING, },
-#endif
-#if UTE_MODULE_SPORT_JUMPING_JACK_SUPPORT
-    {.vidx = SPORT_TYPE_JUMPING_JACK,},
-#endif
-#if UTE_MODULE_SPORT_INDOOR_WALK_SUPPORT
-    {.vidx = SPORT_TYPE_INDOOR_WALK,},
-#endif
-#if UTE_MODULE_SPORT_INDOOR_RUN_SUPPORT
-    {.vidx = SPORT_TYPE_INDOOR_RUN,},
+#if UTE_MODULE_SPORT_MIXED_CARDIO_SUPPORT
+    {.vidx = SPORT_TYPE_MIXED_CARDIO,           .str_idx = NULL,                          .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_055LATIN_DANCE_BIN},
 #endif
 #if UTE_MODULE_SPORT_STRENGTH_TRAINING_SUPPORT
-    {.vidx = SPORT_TYPE_STRENGTH_TRAINING,},
+    {.vidx = SPORT_TYPE_STRENGTH_TRAINING,      .str_idx = NULL,                          .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_028STRENGTH_TRAINING_BIN},
 #endif
-#if UTE_MODULE_SPORT_STEP_TRAINING_SUPPORT
-    {.vidx = SPORT_TYPE_STEP_TRAINING,},
-#endif
-#if UTE_MODULE_SPORT_HORSE_RIDING_SUPPORT
-    {.vidx = SPORT_TYPE_HORSE_RIDING,},
+#if UTE_MODULE_SPORT_PILATES_SUPPORT
+    {.vidx = SPORT_TYPE_PILATES,                 .str_idx = NULL,                          .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_049CROSS_FIT_BIN},
 #endif
 #if UTE_MODULE_SPORT_ELLIPTICAL_TRAINER_SUPPORT
-    {.vidx = SPORT_TYPE_ELLIPTICAL_TRAINER,},
+    {.vidx = SPORT_TYPE_ELLIPTICAL_TRAINER,     .str_idx = NULL,                            .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_031ELLIPTICAL_TRAINER_BIN},
+#endif
+#if UTE_MODULE_SPORT_YOGA_SUPPORT
+    {.vidx = SPORT_TYPE_YOGA,                   .str_idx = NULL,                           .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_019YOGA_BIN},
+#endif
+#if UTE_MODULE_SPORT_CRICKET_SUPPORT
+    {.vidx = SPORT_TYPE_CRICKET,                .str_idx = NULL,                            .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_014CRICKET_BIN},
+#endif
+#if UTE_MODULE_SPORT_JUMP_ROPE_SUPPORT
+    {.vidx = SPORT_TYPE_JUMP_ROPE,              .str_idx = STR_SPORT_JUMP_ROPE,             .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_003SKIPPING_BIN},
+#endif
+#if UTE_MODULE_SPORT_SWIMMING_SUPPORT
+    {.vidx = SPORT_TYPE_SWIMMING,               .str_idx = STR_SPORT_SWIMMING,              .res_addr =   UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_004SWIMMING_BIN },
+#endif
+#if UTE_MODULE_SPORT_TENNIS_SUPPORT
+    {.vidx = SPORT_TYPE_TENNIS,                 .str_idx = STR_SPORT_TENNIS,                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_007TENNIS_BIN},
+#endif
+#if UTE_MODULE_SPORT_WALKING_SUPPORT
+    {.vidx = SPORT_TYPE_WALKING,                .str_idx = STR_SPORT_TENNIS,                 .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_009HIKING_BIN},
+#endif
+#if UTE_MODULE_SPORT_BASEBALL_SUPPORT
+    {.vidx = SPORT_TYPE_BASEBALL,               .str_idx = NULL,                             .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_012BASEBALL_BIN},
+#endif
+#if UTE_MODULE_SPORT_VOLLEYBALL_SUPPORT
+    {.vidx = SPORT_TYPE_VOLLEYBALL,             .str_idx = NULL,                             .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_013VOLLEYBALL_BIN},
+#endif
+#if UTE_MODULE_SPORT_RUGBY_SUPPORT
+    {.vidx = SPORT_TYPE_RUGBY,                  .str_idx = NULL,                             .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_015RUGBY_BIN},
+#endif
+#if UTE_MODULE_SPORT_HOCKEY_SUPPORT
+    {.vidx = SPORT_TYPE_HOCKEY,                 .str_idx = NULL,                              .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_016HOCKEY_BIN},
+#endif
+#if UTE_MODULE_SPORT_DANCE_SUPPORT
+    {.vidx = SPORT_TYPE_DANCE,                  .str_idx = NULL,                              .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_017DANCE_BIN},
+#endif
+#if UTE_MODULE_SPORT_SIT_UP_SUPPORT
+    {.vidx = SPORT_TYPE_SIT_UP,                 .str_idx = NULL,                              .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_020SIT_UPS_BIN},
+#endif
+#if UTE_MODULE_SPORT_GYMNASTICS_SUPPORT
+    {.vidx = SPORT_TYPE_GYMNASTICS,             .str_idx = NULL,                             .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_022GYMNASTICS_BIN},
+#endif
+#if UTE_MODULE_SPORT_BOATING_SUPPORT
+    {.vidx = SPORT_TYPE_BOATING,                .str_idx = NULL,                             .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_023ROWING_BIN},
+#endif
+#if UTE_MODULE_SPORT_JUMPING_JACK_SUPPORT
+    {.vidx = SPORT_TYPE_JUMPING_JACK,           .str_idx = NULL,                             .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_024JUMPING_JACK_BIN},
+#endif
+#if UTE_MODULE_SPORT_INDOOR_WALK_SUPPORT
+    {.vidx = SPORT_TYPE_INDOOR_WALK,            .str_idx = NULL,                              .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_026OUTDOOR_WALKING_BIN},
+#endif
+#if UTE_MODULE_SPORT_INDOOR_RUN_SUPPORT
+    {.vidx = SPORT_TYPE_INDOOR_RUN,             .str_idx = NULL,                               .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_027INDOOR_RUN_BIN},
+#endif
+#if UTE_MODULE_SPORT_STEP_TRAINING_SUPPORT
+    {.vidx = SPORT_TYPE_STEP_TRAINING,          .str_idx = NULL,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_029STEPPING_BIN},
+#endif
+#if UTE_MODULE_SPORT_HORSE_RIDING_SUPPORT
+    {.vidx = SPORT_TYPE_HORSE_RIDING,           .str_idx = NULL, },
 #endif
 #if UTE_MODULE_SPORT_TAI_CHI_SUPPORT
-    {.vidx = SPORT_TYPE_TAI_CHI,},
+    {.vidx = SPORT_TYPE_TAI_CHI,                .str_idx = NULL, },
 #endif
 #if UTE_MODULE_SPORT_SHUTTLECOCK_SUPPORT
-    {.vidx = SPORT_TYPE_SHUTTLECOCK,},
+    {.vidx = SPORT_TYPE_SHUTTLECOCK,            .str_idx = NULL, },
 #endif
 #if UTE_MODULE_SPORT_BOXING_SUPPORT
-    {.vidx = SPORT_TYPE_BOXING,},
+    {.vidx = SPORT_TYPE_BOXING,                 .str_idx = NULL, },
 #endif
 #if UTE_MODULE_SPORT_SKIING_SUPPORT
-    {.vidx = SPORT_TYPE_SKIING,},
+    {.vidx = SPORT_TYPE_SKIING,                 .str_idx = NULL, },
 #endif
 #if UTE_MODULE_SPORT_ICE_HOCKEY_SUPPORT
-    {.vidx = SPORT_TYPE_ICE_HOCKEY,},
+    {.vidx = SPORT_TYPE_ICE_HOCKEY,             .str_idx = NULL, },
 #endif
 #if UTE_MODULE_SPORT_TAEKWONDO_SUPPORT
-    {.vidx = SPORT_TYPE_TAEKWONDO,},
+    {.vidx = SPORT_TYPE_TAEKWONDO,              .str_idx = NULL, },
 #endif
 #if UTE_MODULE_SPORT_VO2MAX_TEST_SUPPORT
-    {.vidx = SPORT_TYPE_VO2MAX_TEST,},
+    {.vidx = SPORT_TYPE_VO2MAX_TEST,            .str_idx = NULL, },
 #endif
 #if UTE_MODULE_SPORT_ROWING_MACHING_SUPPORT
-    {.vidx = SPORT_TYPE_ROWING_MACHING,},
+    {.vidx = SPORT_TYPE_ROWING_MACHING,         .str_idx = NULL, },
 #endif
 #if UTE_MODULE_SPORT_AIR_WALKER_SUPPORT
-    {.vidx = SPORT_TYPE_AIR_WALKER,},
+    {.vidx = SPORT_TYPE_AIR_WALKER,             .str_idx = NULL, },
 #endif
 #if UTE_MODULE_SPORT_HIKING_SUPPORT
     {.vidx = SPORT_TYPE_HIKING, },
@@ -775,9 +784,6 @@ static const compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM]
 #if UTE_MODULE_SPORT_CROSS_TRAINING_SUPPORT
     {.vidx = SPORT_TYPE_CROSS_TRAINING,},
 #endif
-#if UTE_MODULE_SPORT_PILATES_SUPPORT
-    {.vidx = SPORT_TYPE_PILATES,},
-#endif
 #if UTE_MODULE_SPORT_CROSS_FIT_SUPPORT
     {.vidx = SPORT_TYPE_CROSS_FIT,},
 #endif
@@ -792,9 +798,6 @@ static const compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM]
 #endif
 #if UTE_MODULE_SPORT_FLEXIBILITY_SUPPORT
     {.vidx = SPORT_TYPE_FLEXIBILITY,},
-#endif
-#if UTE_MODULE_SPORT_MIXED_CARDIO_SUPPORT
-    {.vidx = SPORT_TYPE_MIXED_CARDIO,},
 #endif
 #if UTE_MODULE_SPORT_LATIN_DANCE_SUPPORT
     {.vidx = SPORT_TYPE_LATIN_DANCE,},
@@ -867,9 +870,6 @@ static const compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM]
 #endif
 #if UTE_MODULE_SPORT_MIND_BODY_SUPPORT
     {.vidx = SPORT_TYPE_MIND_BODY,  },
-#endif
-#if UTE_MODULE_SPORT_CORE_TRAINING_SUPPORT
-    {.vidx = SPORT_TYPE_CORE_TRAINING, },
 #endif
 #if UTE_MODULE_SPORT_SKATING_SUPPORT
     {.vidx = SPORT_TYPE_SKATING,  },
