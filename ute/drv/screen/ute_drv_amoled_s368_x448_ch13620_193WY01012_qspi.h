@@ -104,6 +104,8 @@ __STATIC_INLINE void drvScreenAmoledS368X448Ch13620193WY01012Init(void)
     uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0xE0, tmp, 1);
     memcpy(tmp, "\x00", 1);
     uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0x51, tmp, 1);
+    memcpy(tmp, "\x00", 1);
+    uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0x60, tmp, 1);
 }
 
 __STATIC_INLINE void drvScreenAmoledS368X448Ch13620193WY01012SetBackLight(uint8_t backLightPercent)

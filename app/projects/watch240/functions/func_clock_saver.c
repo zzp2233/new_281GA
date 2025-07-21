@@ -94,7 +94,8 @@ static void func_clock_saver_message(size_msg_t msg)
 //进入时钟表盘功能
 static void func_clock_saver_enter(void)
 {
-    // uteDrvScreenCommonSetBacklightInIdleMode();
+    uteDrvScreenCommonSetBacklightInIdleMode();
+    // delay_5ms(16);
     uteModuleGuiCommonSetUpdateScreenSaver(false);
     func_cb.f_cb = func_zalloc(sizeof(f_clock_saver_t));
     func_cb.frm_main = func_clock_saver_form_create();

@@ -359,9 +359,14 @@ void uteDrvScreenCommonOpenBacklight(uint8_t percent)
 */
 void uteDrvScreenCommonSetBacklightInIdleMode(void)
 {
-    if (uteDrvScreenCommonFunction->setBackLightIdleMode)
+    // if (uteDrvScreenCommonFunction->setBackLightIdleMode)
+    // {
+    //     uteDrvScreenCommonFunction->setBackLightIdleMode(UTE_MODULE_SCREEN_SAVE_DEFAULT_LIGHT_PERCENT);
+    // }
+    if (uteDrvScreenCommonFunction->setBackLight)
     {
-        uteDrvScreenCommonFunction->setBackLightIdleMode(UTE_MODULE_SCREEN_SAVE_DEFAULT_LIGHT_PERCENT);
+        os_gui_draw_w4_done();
+        uteDrvScreenCommonFunction->setBackLight(UTE_MODULE_SCREEN_SAVE_DEFAULT_LIGHT_PERCENT);
     }
 }
 /**
@@ -372,10 +377,6 @@ void uteDrvScreenCommonSetBacklightInIdleMode(void)
 */
 void uteDrvScreenCommonIdleMode(bool enable)
 {
-    if(enable &&  uteDrvScreenCommonFunction->setBackLight)
-    {
-        uteDrvScreenCommonFunction->setBackLight(UTE_MODULE_SCREEN_SAVE_DEFAULT_LIGHT_PERCENT);
-    }
     if (uteDrvScreenCommonFunction->idleMode)
     {
         uteDrvScreenCommonFunction->idleMode(enable);
