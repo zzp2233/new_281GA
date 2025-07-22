@@ -15,6 +15,9 @@ enum
     COMPO_ID_LISTBOX = 1,
     COMPO_ID_LIGHT,
     COMPO_ID_TIME_SET,
+    COMPO_ID_CLOCK_SWITCH,
+    COMPO_ID_CLOCK_STYLE,
+    COMPO_ID_CLOCK_TIME,
     COMPO_ID_MAX,
 };
 typedef struct f_bright_set_list_t_
@@ -84,6 +87,9 @@ void func_bright_set_icon_click(void)
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
 
+#define  ON_PIC     UI_BUF_I341001_28_SET_SWITCH_OPEN_BUTTON_BIN
+#define  OFF_PIC    UI_BUF_I341001_28_SET_SWITCH_CLOSE_BUTTON_BIN
+
 //亮度设置页面
 compo_form_t *func_bright_set_form_create(void)
 {
@@ -94,6 +100,7 @@ compo_form_t *func_bright_set_form_create(void)
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_SETTING_LIGHT]);
 
+    //亮度
     compo_cardbox_t *cardbox = compo_cardbox_create(frm, 1, 1, 1, 320, 116);
     compo_cardbox_set_location(cardbox,GUI_SCREEN_CENTER_X,60+116/2,320,116);
     compo_setid(cardbox, COMPO_ID_LIGHT);
@@ -109,12 +116,13 @@ compo_form_t *func_bright_set_form_create(void)
     compo_cardbox_text_set_align_center(cardbox, 0, false);
 
 
+    //自动息屏
     cardbox = compo_cardbox_create(frm, 1, 1, 2, 320, 116);
     compo_cardbox_set_location(cardbox, GUI_SCREEN_CENTER_X, 60+116/2+116, 320, 116);
     compo_setid(cardbox, COMPO_ID_TIME_SET);
 
-    //compo_cardbox_rect_set_location(cardbox, 0, 0, 114/2, 320, 1, 16);    //画线
-    //compo_cardbox_rect_set_color(cardbox,0,make_color(0x29,0x29,0x29));
+    compo_cardbox_rect_set_location(cardbox, 0, 0, 114/2, 320, 1, 16);    //画线
+    compo_cardbox_rect_set_color(cardbox,0,make_color(0x29,0x29,0x29));
 
     compo_cardbox_icon_set_pos(cardbox, 0, 320-20/2-160, 0);
     compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
@@ -132,14 +140,70 @@ compo_form_t *func_bright_set_form_create(void)
     compo_cardbox_text_set(cardbox, 1, str_buf);
     compo_cardbox_text_set_align_center(cardbox, 1, false);
 
+
+    //息屏显示
+    cardbox = compo_cardbox_create(frm, 1, 1, 1, 320, 116);
+    compo_cardbox_set_location(cardbox, GUI_SCREEN_CENTER_X, 60+116/2+116*2, 320, 116);
+    compo_setid(cardbox, COMPO_ID_CLOCK_SWITCH);
+
+    compo_cardbox_rect_set_location(cardbox, 0, 0, 114/2, 320, 1, 16);    //画线
+    compo_cardbox_rect_set_color(cardbox,0,make_color(0x29,0x29,0x29));
+
+    compo_cardbox_icon_set_pos(cardbox, 0, 320-62/2-160, 0);
+    compo_cardbox_icon_set(cardbox, 0, OFF_PIC);
+    compo_cardbox_text_scroll_process(cardbox, true);
+    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 200, 48);
+    compo_cardbox_text_set(cardbox, 0, (char *)"息屏显示");
+    compo_cardbox_text_set_align_center(cardbox, 0, false);
+
+    compo_textbox_t *textbox = compo_textbox_create(frm, 50);//strlen(i18n[STR_SILENT_MODE_PROMAT]));
+    compo_textbox_set_location(textbox, 24, 388+50, 320, 110);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_multiline(textbox, true);
+    widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
+    compo_textbox_set(textbox, (char *)"开启时，将缩短电池寿命");//i18n[STR_SILENT_MODE_PROMAT]);
+    compo_textbox_set_forecolor(textbox,make_color(102, 102, 102));
+    compo_textbox_set_visible(textbox, false);
+
+    //息屏表盘
+    cardbox = compo_cardbox_create(frm, 1, 1, 1, 320, 116);
+    compo_cardbox_set_location(cardbox, GUI_SCREEN_CENTER_X, 60+116/2+116*3, 320, 116);
+    compo_setid(cardbox, COMPO_ID_CLOCK_STYLE);
+
+    compo_cardbox_rect_set_location(cardbox, 0, 0, 114/2, 320, 1, 16);    //画线
+    compo_cardbox_rect_set_color(cardbox,0,make_color(0x29,0x29,0x29));
+
+    compo_cardbox_icon_set_pos(cardbox, 0, 320-20/2-160, 0);
+    compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
+    compo_cardbox_text_scroll_process(cardbox, true);
+    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 200, 48);
+    compo_cardbox_text_set(cardbox, 0, (char *)"息屏表盘");
+    compo_cardbox_text_set_align_center(cardbox, 0, false);
+
+
+    //生效时段
+    cardbox = compo_cardbox_create(frm, 1, 1, 1, 320, 116);
+    compo_cardbox_set_location(cardbox, GUI_SCREEN_CENTER_X, 60+116/2+116*4, 320, 116);
+    compo_setid(cardbox, COMPO_ID_CLOCK_TIME);
+
+    //compo_cardbox_rect_set_location(cardbox, 0, 0, 114/2, 320, 1, 16);    //画线
+    //Wcompo_cardbox_rect_set_color(cardbox,0,make_color(0x29,0x29,0x29));
+
+    compo_cardbox_icon_set_pos(cardbox, 0, 320-20/2-160, 0);
+    compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
+    compo_cardbox_text_scroll_process(cardbox, true);
+    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 200, 48);
+    compo_cardbox_text_set(cardbox, 0, (char *)"生效时段");
+    compo_cardbox_text_set_align_center(cardbox, 0, false);
+
     return frm;
 }
 
 //更新显示界面
 static void func_set_sub_bright_disp(void)
 {
-//    compo_cardbox_t *cardbox_sleep  = compo_getobj_byid(COMPO_ID_LIGHT);
-//    compo_cardbox_icon_set(cardbox_sleep,0,uteModuleCallIsEntertranmentVoiceOn() ? ON_PIC : OFF_PIC);
+    //compo_cardbox_t *cardbox_switch  = compo_getobj_byid(COMPO_ID_CLOCK_SWITCH);
+    //compo_cardbox_icon_set(cardbox_switch, 0, uteModuleCallIsEntertranmentVoiceOn() ? ON_PIC : OFF_PIC);
 }
 
 //获取点击的卡片组件id
@@ -184,6 +248,11 @@ void func_bright_set_icon_click(void)
             break;
         case COMPO_ID_TIME_SET:
             uteTaskGuiStartScreen(FUNC_SET_SUB_DOUSING, 0, __func__);
+            break;
+        case COMPO_ID_CLOCK_STYLE:
+            break;
+        case COMPO_ID_CLOCK_TIME:
+            uteTaskGuiStartScreen(FUNC_DISPLAY_TIME_PERIOD, 0, __func__);
             break;
         default:
             break;
@@ -383,10 +452,16 @@ void func_bright_set_icon_click(void)
 //亮度设置能消息处理
 static void func_bright_set_list_message(size_msg_t msg)
 {
-    //f_bright_set_list_t *f_bright_set = (f_bright_set_list_t *)func_cb.f_cb;
+    f_bright_set_list_t *f_bright_set = (f_bright_set_list_t *)func_cb.f_cb;
     //compo_listbox_t *listbox = f_bright_set->listbox;
     switch (msg)
     {
+        case MSG_CTP_TOUCH:
+            if(f_bright_set->ptm)
+            {
+                compo_page_move_touch_handler(f_bright_set->ptm);
+            }
+            break;
         case MSG_CTP_CLICK:
             func_bright_set_icon_click();                //单击图标
             break;
@@ -416,6 +491,7 @@ static void func_bright_set_process(void)
     {
         compo_page_move_process(f_bright_set->ptm);
     }
+    func_set_sub_bright_disp();
 #endif
     func_process();
 }
@@ -440,9 +516,9 @@ static void func_bright_set_enter(void)
     page_move_info_t info =
     {
         .title_used = true,
-        .page_size =  GUI_SCREEN_HEIGHT,
+        .page_size =  610,
         .page_count = 1,
-        //.quick_jump_perc =10,
+        .quick_jump_perc = 10,
     };
     compo_page_move_init(f_bright_set->ptm, func_cb.frm_main->page_body, &info);
 #endif

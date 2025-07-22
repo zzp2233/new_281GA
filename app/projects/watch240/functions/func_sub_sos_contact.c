@@ -127,7 +127,7 @@ compo_form_t *func_sos_book_form_create(void)
 
     //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, i18n[STR_SOS]);
+    compo_form_set_title(frm, i18n[STR_SOS_CONT]);
 
     //创建无消息界面
     compo_picturebox_t* pic = compo_picturebox_create(frm, UI_BUF_I341001_11_CALL_NO_CONTACTS_BIN);

@@ -142,6 +142,7 @@ extern void func_set_sub_wrist(void);
 extern void func_wrist_sub_set(void);
 #if UTE_MODULE_POWER_SAVING_SUPPORT
 extern void func_set_sub_saving(void);
+extern void func_saving_sub_show(void);
 #endif
 //extern void func_set_sub_time(void);
 //extern void func_time_sub_custom(void);
@@ -252,6 +253,8 @@ extern void func_oxygen_about(void);
 extern void func_breathe_run(void);
 #if UTE_MODULE_SCREENS_BRIGHT_SET_SUPPORT
 extern void func_bright_set(void);
+extern void func_display_sub_set(void);
+extern void func_display_time_period(void);
 #endif
 #if UTE_MODULE_SCREENS_WORLD_CLOCK_SUPPORT
 extern void func_world_clock(void);
@@ -399,6 +402,7 @@ compo_form_t *func_compass_form_create(void);
 #endif
 #if UTE_MODULE_POWER_SAVING_SUPPORT
 compo_form_t *func_set_sub_saving_form_create(void);
+compo_form_t *func_saving_sub_show_form_create(void);
 #endif
 compo_form_t *func_address_book_form_create(void);
 compo_form_t *func_set_sub_list_form_create(void);
@@ -462,6 +466,8 @@ compo_form_t *func_system_sub_system_form_create(void); //系统
 compo_form_t *func_heart_about_form_create(void);
 #if UTE_MODULE_SCREENS_BRIGHT_SET_SUPPORT
 compo_form_t *func_bright_set_form_create(void);
+compo_form_t *func_display_time_period_form_create(void);
+compo_form_t *func_display_sub_set_form_create(void);
 #endif
 #if UTE_MODULE_SCREENS_TOOLBOX_SUPPORT
 compo_form_t *func_toolbox_list_form_create(void);   //工具箱
@@ -635,6 +641,7 @@ const func_t tbl_func_create[] =
 #endif
 #if UTE_MODULE_POWER_SAVING_SUPPORT
     {FUNC_SET_SUB_SAVING,              func_set_sub_saving_form_create},
+    {FUNC_SAVING_SUB_SHOW,             func_saving_sub_show_form_create},
 #endif
     {FUNC_SET_SUB_DOUSING,              func_set_sub_dousing_form_create},
     {FUNC_SET_SUB_WRIST,                func_set_sub_wrist_form_create},
@@ -737,6 +744,8 @@ const func_t tbl_func_create[] =
 #endif
 #if UTE_MODULE_SCREENS_BRIGHT_SET_SUPPORT
     {FUNC_BRIGHT_SET,                   func_bright_set_form_create},//亮度设置列表
+    {FUNC_DISPLAY_TIME_PERIOD,          func_display_time_period_form_create},
+    {FUNC_DISPLAY_SUB_SET,              func_display_sub_set_form_create},
 #endif
 #if UTE_MODULE_SCREENS_TOOLBOX_SUPPORT
     {FUNC_TOOLBOX,                      func_toolbox_list_form_create},//工具箱
@@ -913,6 +922,7 @@ const func_t tbl_func_entry[] =
 #endif
 #if UTE_MODULE_POWER_SAVING_SUPPORT
     {FUNC_SET_SUB_SAVING,              func_set_sub_saving},
+    {FUNC_SAVING_SUB_SHOW,             func_saving_sub_show},
 #endif
 #if UTE_MODULE_SCREENS_SETTING_SUPPORT
     {FUNC_SETTING,                      func_set_sub_list},             //设置
@@ -1022,6 +1032,8 @@ const func_t tbl_func_entry[] =
 #endif
 #if UTE_MODULE_SCREENS_BRIGHT_SET_SUPPORT
     {FUNC_BRIGHT_SET,                   func_bright_set},//亮度设置列表
+    {FUNC_DISPLAY_TIME_PERIOD,          func_display_time_period},
+    {FUNC_DISPLAY_SUB_SET,              func_display_sub_set},
 #endif
 #if UTE_MODULE_SCREENS_TOOLBOX_SUPPORT
     {FUNC_TOOLBOX,                      func_toolbox_list},//工具箱

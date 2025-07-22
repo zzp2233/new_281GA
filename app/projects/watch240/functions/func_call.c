@@ -102,7 +102,7 @@ static const compo_listbox_item_t tbl_call_list[] =
 {
     {STR_PHONE,            UI_BUF_I341001_11_CALL_ICON_CALL_SWITCH_BIN,      .func_sta = FUNC_NULL},  //开关
     {STR_CALL_LINK,        UI_BUF_I341001_11_CALL_ICON_CONTACT_PERSON_BIN,   .func_sta = FUNC_ADDRESS_BOOK},  //联系人
-    {STR_SOS,              UI_BUF_I341001_11_CALL_ICON_SOS_BIN,              .func_sta = FUNC_SOS_BOOK},    //SOS联系人
+    {STR_SOS_CONT,         UI_BUF_I341001_11_CALL_ICON_SOS_BIN,              .func_sta = FUNC_SOS_BOOK},    //SOS联系人
     {STR_CALL_RECENT,      UI_BUF_I341001_11_CALL_ICON_RECORD_BIN,           .func_sta = FUNC_CALL_SUB_RECORD},    //通话记录
     {STR_CALL_DIAL,        UI_BUF_I341001_11_CALL_ICON_DIAL_BIN,             .func_sta = FUNC_CALL_SUB_DIAL},     //拨号盘
     {STR_SETTING_ABOUT,    UI_BUF_I341001_11_CALL_ICON_ABOUT_BIN,            .func_sta = FUNC_CALL_ABOUT},    //关于
@@ -111,7 +111,7 @@ static const compo_listbox_item_t tbl_call_list[] =
 static const compo_listbox_item_t tbl_call_list1[] =
 {
     {STR_PHONE,            UI_BUF_I341001_11_CALL_ICON_CALL_SWITCH_BIN,      .func_sta = FUNC_NULL},  //开关
-    {STR_SETTING_ABOUT,    UI_BUF_I341001_11_CALL_ICON_ABOUT_BIN,            .func_sta = FUNC_CALL_ABOUT},    //关于
+    {STR_ABOUT_CALL,       UI_BUF_I341001_11_CALL_ICON_ABOUT_BIN,            .func_sta = FUNC_CALL_ABOUT},    //关于
 };
 
 

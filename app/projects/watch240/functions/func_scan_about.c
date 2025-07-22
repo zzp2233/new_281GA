@@ -11,7 +11,7 @@
 typedef struct f_scan_about_t_
 {
     page_tp_move_t *ptm;
-    compo_textbox_t *txt_page;
+    u16 hei_page;
 } f_scan_about_t;
 
 
@@ -24,20 +24,31 @@ compo_form_t *func_scan_about_form_create(void)
     compo_form_set_title(frm, i18n[STR_MESSAGE]);
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_textbox_t *textbox;
+    u16 hei = 0;
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_HEART_ABOUT]));
-    compo_textbox_set_align_center(textbox,false);
-    compo_textbox_set_location(textbox,20, 67, 328, 300);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_SOS_Z_ORAIMO_HEALTH]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox, 20, 67, 328, 300);
     compo_textbox_set_multiline(textbox, true);
     widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
-    compo_textbox_set(textbox,i18n[STR_HEART_ABOUT]);
-    compo_textbox_set_location(textbox,20, 67, 328, widget_text_get_area(textbox->txt).hei);
-    compo_textbox_set(textbox,i18n[STR_HEART_ABOUT]);
+    compo_textbox_set(textbox,i18n[STR_SOS_Z_ORAIMO_HEALTH]);
+    compo_textbox_set_location(textbox, 20, 67, 328, widget_text_get_area(textbox->txt).hei);
+    compo_textbox_set(textbox,i18n[STR_SOS_Z_ORAIMO_HEALTH]);
+    hei += (70 + widget_text_get_area(textbox->txt).hei);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_SOS_WXZYY_SMEWMTZAPP]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox, 20, hei, 328, 300);
+    compo_textbox_set_multiline(textbox, true);
+    widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
+    compo_textbox_set(textbox,i18n[STR_SOS_WXZYY_SMEWMTZAPP]);
+    compo_textbox_set_location(textbox, 20, hei, 328, widget_text_get_area(textbox->txt).hei);
+    compo_textbox_set(textbox,i18n[STR_SOS_WXZYY_SMEWMTZAPP]);
+    hei += (20 + widget_text_get_area(textbox->txt).hei);
 
     if(func_cb.sta == FUNC_SCAN_ABOUT)
     {
         f_scan_about_t *f_scan_about = (f_scan_about_t *)func_cb.f_cb;
-        f_scan_about->txt_page = textbox;
+        f_scan_about->hei_page = hei;
     }
 
 
@@ -86,7 +97,7 @@ static void func_scan_about_enter(void)
     page_move_info_t info =
     {
         .title_used = true,
-        .page_size = widget_text_get_area(f_scan_about->txt_page->txt).hei + 80,
+        .page_size = f_scan_about->hei_page,
         .page_count = 1,
         .quick_jump_perc =10,
     };
