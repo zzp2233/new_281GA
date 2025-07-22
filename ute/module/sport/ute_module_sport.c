@@ -6597,6 +6597,8 @@ void uteModuleSportReadHistoryRecordData(void)
             uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].minTimeSecond = readbuff[54];
             uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].totalTime = (readbuff[13] << 16) | (readbuff[14] << 8) | readbuff[15];
 #endif
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+
             diffday = uteModuleSystemtimeGetDiffDay(uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].startSportTime.year,\
                                                     uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].startSportTime.month,\
                                                     uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].startSportTime.day,\
@@ -6606,6 +6608,7 @@ void uteModuleSportReadHistoryRecordData(void)
                 uteModuleSprotData.recentTotalTime += ((readbuff[13] << 16) | (readbuff[14] << 8) | readbuff[15]);
                 uteModuleSprotData.recentTotalKcal += uteModuleSprotData.sportsHistoryRecord.oneHistoryRecordData[vailCnt].sportCaloire;
             }
+#endif
             vailCnt ++;
         }
     }
