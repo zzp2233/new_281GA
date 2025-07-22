@@ -121,6 +121,7 @@ enum
 #if UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
     FUNC_SPORT_SUB_SET,                 //运动设置
     FUNC_SPORT_SUB_SET_LIST,                 //运动设置列表
+    FUNC_SPORT_HISTORY,                 //运动历史记录
 #endif //UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
     FUNC_SPORT_CONFIG,                  //运动配置
     FUNC_SPORT_SUB_RUN,                 //运动--室内跑步
