@@ -63,13 +63,26 @@ typedef struct f_sport_sub_set_list_t_
 
 bool sport_is_mult(int type)
 {
-    if((type==SPORT_TYPE_RUNNING)||(type==SPORT_TYPE_CLIMBING)||\
-       (type==SPORT_TYPE_WALKING)||(type==SPORT_TYPE_TREADMILL))
+    switch(type)
     {
-        return true;
+        case SPORT_TYPE_RUNNING:
+        case SPORT_TYPE_CLIMBING:
+        case SPORT_TYPE_WALKING:
+        case SPORT_TYPE_TREADMILL:
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+        case SPORT_TYPE_INDOOR_WALK:
+        case SPORT_TYPE_TRAIL_RUNNING:
+        case SPORT_TYPE_OUTDOOR_WALK:
+        case SPORT_TYPE_HIKING:
+        case SPORT_TYPE_MARATHON:
+#endif
+            return true;
+        case SPORT_TYPE_JUMP_ROPE://跳绳
+        case SPORT_TYPE_SWIMMING://游泳
+            return true;
+        default:
+            return false;
     }
-
-    return false;
 }
 
 static compo_form_t* __this = NULL;
