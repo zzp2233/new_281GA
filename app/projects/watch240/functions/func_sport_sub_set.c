@@ -342,7 +342,7 @@ static void func_sport_sub_set_message(size_msg_t msg)
             }
             else
             {
-                func_backing_to();                          //右滑缓慢退出任务
+                func_cb.sta = FUNC_SPORT;                        //右滑缓慢退出任务
             }
             break;
         default:

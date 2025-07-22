@@ -19,7 +19,6 @@ enum
     COMPO_ID_LISTBOX = 1,
     COMPO_ID_SHAPE_MORE,
     COMPO_ID_PIC_MORE,
-    COMPO_ID_LISTBOX_MORE,
 };
 
 typedef struct f_sport_list_t_
@@ -1080,22 +1079,26 @@ compo_form_t *func_sport_form_create(void)
     __this = frm;
     return frm;
 }
-
+compo_listbox_item_t tbl_sport_more_list[12];
 compo_form_t *func_sport_more_form_create(void)
 {
     compo_form_t *frm = compo_form_create(true);
     ///设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_SPORTS]);
-
+    int count = (uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM) > 12 ? 12 :(uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM);
+    for(u8 i =0; i < count; i++)
+    {
+        tbl_sport_more_list[i] = tbl_sport_list_sort[i + SPORT_MAIN_NUM];
+        tbl_sport_more_list[i].res_addr = NULL;
+    }
     //新建菜单列表
     compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_TITLE_NORMAL);
-    int count = (uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM) > 12 ? 12 :(uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM);
-    compo_listbox_set(listbox, &tbl_sport_list_sort[SPORT_MAIN_NUM],count);
+    compo_listbox_set(listbox, tbl_sport_more_list,count);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_20_ALARM_CLOCK_LINE_BIN);
     compo_listbox_set_item_height(listbox,107);
     compo_listbox_set_focus_byidx(listbox, 1);
-    compo_setid(listbox, COMPO_ID_LISTBOX_MORE);
+    compo_setid(listbox, COMPO_ID_LISTBOX);
     compo_listbox_update(listbox);
     __this = frm;
     return frm;
@@ -1119,10 +1122,13 @@ static void func_sport_list_icon_click(void)
             func_sport_list_reorder(tbl_sport_list_sort);
 #endif
             func_cb.frm_main = func_sport_more_form_create();
-            f_sport->listbox = compo_getobj_byid(COMPO_ID_LISTBOX_MORE);
+            f_sport->listbox = compo_getobj_byid(COMPO_ID_LISTBOX);
+            listbox = f_sport->listbox;
             f_sport->page = SPORT_MORE_PAGE;
+            listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));
             compo_listbox_move_init(listbox);
-            compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, SPORT_MAIN_NUM-1) + 100);
+            int count = (uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM) > 12 ? 12 :(uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM);
+            compo_listbox_move_init_modify(listbox, compo_listbox_gety_byidx(listbox,1), compo_listbox_gety_byidx(listbox, count-1));
             break;
 
         default:
@@ -1142,6 +1148,10 @@ static void func_sport_list_icon_click(void)
         sys_cb.cover_index = REMIND_COVER_LOW_BATTERY;
         sys_cb.remind_tag = true;
         return;
+    }
+    if(f_sport->page == SPORT_MORE_PAGE)
+    {
+        icon_idx = icon_idx + SPORT_MAIN_NUM;
     }
 
     //uteModuleSportStartMoreSports(tbl_sport_list_sort[icon_idx].vidx, 1, 0);
@@ -2577,16 +2587,15 @@ bool func_sport_get_by_order(uint8_t sport_order, uint16_t *str_idx, uint32_t *i
 static void func_sport_process(void)
 {
     f_sport_list_t *f_sport = (f_sport_list_t *)func_cb.f_cb;
+#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
+    if(uteModuleSportGetAppUpdateTrainingListFlag() || !func_sport_list_init_flag)
+    {
+        func_sport_list_reorder(tbl_sport_list_sort);
+        msg_enqueue(MSG_CHECK_LANGUAGE);
+    }
+#endif
     if(f_sport->page == SPORT_MAIN_PAGE)
     {
-
-#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
-        if(uteModuleSportGetAppUpdateTrainingListFlag() || !func_sport_list_init_flag)
-        {
-            func_sport_list_reorder(tbl_sport_list_sort);
-            msg_enqueue(MSG_CHECK_LANGUAGE);
-        }
-#endif
         compo_listbox_move(f_sport->listbox);
         compo_shape_t* shape  = ute_compo_getobj_byid_for_btn(COMPO_ID_SHAPE_MORE);
         compo_picturebox_t* pic = compo_getobj_byid(COMPO_ID_PIC_MORE);
@@ -2647,6 +2656,7 @@ static void func_sport_message(size_msg_t msg)
                 func_cb.frm_main = func_sport_form_create();
                 f_sport->page = SPORT_MAIN_PAGE;
                 f_sport->listbox = compo_getobj_byid(COMPO_ID_LISTBOX);
+                listbox = f_sport->listbox;
                 listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
                 compo_listbox_move_init(listbox);
                 compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, 8-1) + 100);
@@ -2741,8 +2751,16 @@ static void func_sport_enter(void)
     func_sport_list_reorder(tbl_sport_list_sort);
 #endif
     func_cb.f_cb = func_zalloc(sizeof(f_sport_list_t));
-    func_cb.frm_main = func_sport_form_create();
-
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    if(uteModuleSportFindHundredSportIndexByMode(sys_cb.sport_idx) > SPORT_MAIN_NUM && func_cb.last == FUNC_SPORT_SUB_SET )
+    {
+        func_cb.frm_main = func_sport_more_form_create();
+    }
+    else
+#endif
+    {
+        func_cb.frm_main = func_sport_form_create();
+    }
     f_sport_list_t *f_sport = (f_sport_list_t *)func_cb.f_cb;
     f_sport->listbox = compo_getobj_byid(COMPO_ID_LISTBOX);
     compo_listbox_t *listbox = f_sport->listbox;
@@ -2753,8 +2771,18 @@ static void func_sport_enter(void)
     listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
     compo_listbox_move_init(listbox);
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-    f_sport->page = SPORT_MAIN_PAGE;
-    compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, 8-1) + 100);
+    if(uteModuleSportFindHundredSportIndexByMode(sys_cb.sport_idx) > SPORT_MAIN_NUM && func_cb.last == FUNC_SPORT_SUB_SET)
+    {
+        f_sport->page = SPORT_MORE_PAGE;
+        int count = (uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM) > 12 ? 12 :(uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM);
+        compo_listbox_move_init_modify(listbox, compo_listbox_gety_byidx(listbox,1), compo_listbox_gety_byidx(listbox, count-1));
+
+    }
+    else
+    {
+        f_sport->page = SPORT_MAIN_PAGE;
+        compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, 8-1) + 100);
+    }
 #elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     compo_listbox_move_init_modify(listbox, 100, compo_listbox_gety_byidx(listbox, uteModuleSportGetHundredSportValidNumber()-2));
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
