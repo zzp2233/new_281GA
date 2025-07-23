@@ -1196,6 +1196,8 @@ extern u32 func_sport_get_str(u8 sport_idx);
 extern u32 func_sport_get_ui(u8 sport_idx);
 
 //创建室内跑步窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
+static ute_module_sports_record_data_t sportsHistoryRecordData;
+
 compo_form_t *func_sport_finish_form_create(void)
 {
     //新建窗体和背景
@@ -1203,11 +1205,24 @@ compo_form_t *func_sport_finish_form_create(void)
 
 #define TXT_SPACING  133
 
-    u16 str_id = func_sport_get_str(sys_cb.sport_idx);
-    u32 icon_addr = func_sport_get_ui(sys_cb.sport_idx);
+    u16 str_id = 0;
+    u32 icon_addr = 0;
     char txt_buf[50];
     ute_module_more_sports_data_t sport_data;
     uteModuleSportGetMoreSportsDatas(&sport_data);
+    if(func_cb.last == FUNC_SPORT_HISTORY)
+    {
+        u8 index = sportsHistoryRecordData.displayIndex;
+        u8 mode = sportsHistoryRecordData.oneHistoryRecordData[index].sportsType;
+        str_id = func_sport_get_str(mode);
+        icon_addr = func_sport_get_ui(mode);
+        memcpy(&sport_data.saveData,&sportsHistoryRecordData.oneHistoryRecordData[index],sizeof(ute_sports_save_data_t));
+    }
+    else
+    {
+        str_id = func_sport_get_str(sys_cb.sport_idx);
+        icon_addr = func_sport_get_ui(sys_cb.sport_idx);
+    }
 
     compo_textbox_t *textbox;
     compo_picturebox_t *picbox;
@@ -1752,34 +1767,52 @@ compo_form_t *func_sport_finish_form_create(void)
 
 #define HEASPACE 74
 
-    //textbox = compo_textbox_create(frm, 10);
-    //compo_textbox_set_align_center(textbox, false);
-    //compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * 16 + HEASPACE);
-    //compo_textbox_set(textbox, "极限");
-//
-    //shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
-    //ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,299 + TXT_SPACING * 16 + HEASPACE,330,14,7,0xff,make_color(0x25,0x25,0x25));
-//
-    //textbox = compo_textbox_create(frm, 10);
-    //compo_textbox_set_align_center(textbox, false);
-    //compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * 16 + HEASPACE * 2);
-    //compo_textbox_set(textbox, "无氧耐力");
-//
-    //textbox = compo_textbox_create(frm, 10);
-    //compo_textbox_set_align_center(textbox, false);
-    //compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * 16 + HEASPACE * 3);
-    //compo_textbox_set(textbox, "有氧耐力");
-//
-    //textbox = compo_textbox_create(frm, 10);
-    //compo_textbox_set_align_center(textbox, false);
-    //compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * 16 + HEASPACE * 4);
-    //compo_textbox_set(textbox, "燃脂");
-//
-    //textbox = compo_textbox_create(frm, 10);
-    //compo_textbox_set_align_center(textbox, false);
-    //compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * 16 + HEASPACE * 5);
-    //compo_textbox_set(textbox, "热身");
-//
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * 16 + HEASPACE);
+    compo_textbox_set(textbox, "极限");
+
+    shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,299 + TXT_SPACING * 16 + HEASPACE,330,14,7,0xff,make_color(0x25,0x25,0x25));
+
+    shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,299 + TXT_SPACING * 16 + HEASPACE,330,14,7,0xff,make_color(0x55,0x57,0x1B));
+
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * 16 + HEASPACE * 2);
+    compo_textbox_set(textbox, "无氧耐力");
+
+    shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,299 + TXT_SPACING * 16 + HEASPACE * 2,330,14,7,0xff,make_color(0x25,0x25,0x25));
+
+
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * 16 + HEASPACE * 3);
+    compo_textbox_set(textbox, "有氧耐力");
+
+    shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,299 + TXT_SPACING * 16 + HEASPACE * 3,330,14,7,0xff,make_color(0x25,0x25,0x25));
+
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * 16 + HEASPACE * 4);
+    compo_textbox_set(textbox, "燃脂");
+
+    shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,299 + TXT_SPACING * 16 + HEASPACE * 4,330,14,7,0xff,make_color(0x25,0x25,0x25));
+
+
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * 16 + HEASPACE * 5);
+    compo_textbox_set(textbox, "热身");
+
+    shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,299 + TXT_SPACING * 16 + HEASPACE * 5,330,14,7,0xff,make_color(0x25,0x25,0x25));
+
+
     return frm;
 }
 
@@ -1795,7 +1828,7 @@ static void func_sport_finish_init(void)
     switch(func_sport_get_disp_mode())
     {
         case MULTIPLE_DATA:
-            page_size = 2600;
+            page_size = 3000;
             break;
         case MID_DATA:
             page_size = 1014;
