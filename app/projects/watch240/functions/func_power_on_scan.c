@@ -233,14 +233,14 @@ compo_form_t *func_power_on_scan_form_create(void)
     compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_ABOUT_BIN);
     compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 321);
     btn = compo_button_create(frm);
-    compo_button_set_location(btn, GUI_SCREEN_CENTER_X, 321, 50, 50);
+    compo_button_set_location(btn, GUI_SCREEN_CENTER_X, 316, 50, 50);
     compo_setid(btn, COMPO_ID_BTN_ABOUT);
 
-    compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_APP_DOWNLOAD]) );
+    compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_SOS_WXZYY_SMEWMTZAPP]) );
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,372,328,70);
     compo_textbox_set_multiline(textbox,true);
     widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
-    compo_textbox_set(textbox,i18n[STR_APP_DOWNLOAD]);
+    compo_textbox_set(textbox,i18n[STR_SOS_WXZYY_SMEWMTZAPP]);
 
     ///创建页码点
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_POINT_BIN);

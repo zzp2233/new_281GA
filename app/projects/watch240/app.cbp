@@ -1261,6 +1261,12 @@
 		<Unit filename="functions/func_dial_and_theme.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_display_sub_config.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="functions/func_display_time_period.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_disturd_config.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1423,6 +1429,9 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_recorder.h" />
+		<Unit filename="functions/func_saving_sub_show.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_scan.c">
 			<Option compilerVar="CC" />
 		</Unit>

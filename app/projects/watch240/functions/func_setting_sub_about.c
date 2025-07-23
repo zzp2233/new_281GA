@@ -319,7 +319,7 @@ compo_form_t *func_set_sub_about_form_create(void)
     compo_textbox_set_align_center(txt,false);
     compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X/8, GUI_SCREEN_CENTER_Y*1.1 - SHAPE_HEIGTH/2.2-GUI_SCREEN_CENTER_Y/1.8);
 
-    txt = compo_textbox_create(frm,strlen(davName));
+    txt = compo_textbox_create(frm, strlen(davName));
     compo_textbox_set(txt, davName);
     compo_textbox_set_align_center(txt,false);
     compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X/8, GUI_SCREEN_CENTER_Y*1.1 - GUI_SCREEN_CENTER_Y/1.8);
@@ -343,11 +343,8 @@ compo_form_t *func_set_sub_about_form_create(void)
     compo_textbox_set_forecolor(txt, make_color(0x80,0x80,0x80));
 
     //设备型号
-    txt = compo_textbox_create(frm, 20);
-    if (uteModuleSystemtimeReadLanguage() != CHINESE_LANGUAGE_ID)
-        compo_textbox_set(txt, (char *)"Equipment model");
-    else
-        compo_textbox_set(txt, (char *)"设备型号");
+    txt = compo_textbox_create(frm, strlen(i18n[STR_SOS_SBXH]));
+    compo_textbox_set(txt, i18n[STR_SOS_SBXH]);
     compo_textbox_set_align_center(txt,false);
     compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X/8, GUI_SCREEN_CENTER_Y*1.1 - SHAPE_HEIGTH/2.2 + GUI_SCREEN_CENTER_Y/1.8);
 

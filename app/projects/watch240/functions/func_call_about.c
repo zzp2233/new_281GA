@@ -21,7 +21,7 @@ compo_form_t *func_call_about_form_create(void)
     compo_form_t *frm = compo_form_create(true);
 
     //设置标题栏
-    compo_form_set_title(frm, i18n[STR_MESSAGE]);
+    compo_form_set_title(frm, i18n[STR_ABOUT_CALL]);
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_textbox_t *textbox;
 //  textbox = compo_textbox_create(frm, strlen(i18n[STR_MESSAGE]));
@@ -29,14 +29,14 @@ compo_form_t *func_call_about_form_create(void)
 //  compo_textbox_set_location(textbox, 24, 28, 230, 50);
 //  compo_textbox_set(textbox,i18n[STR_MESSAGE]);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_HEART_ABOUT]));
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_TIP1]));
     compo_textbox_set_align_center(textbox,false);
     compo_textbox_set_location(textbox,20, 67, 328, 300);
     compo_textbox_set_multiline(textbox, true);
     widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
-    compo_textbox_set(textbox,i18n[STR_HEART_ABOUT]);
+    compo_textbox_set(textbox,i18n[STR_TIP1]);
     compo_textbox_set_location(textbox,20, 67, 328, widget_text_get_area(textbox->txt).hei);
-    compo_textbox_set(textbox,i18n[STR_HEART_ABOUT]);
+    compo_textbox_set(textbox,i18n[STR_TIP1]);
 
     if(func_cb.sta == FUNC_CALL_ABOUT)
     {

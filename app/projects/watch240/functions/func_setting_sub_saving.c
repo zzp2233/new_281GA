@@ -150,6 +150,7 @@ static void func_saving_button_click(void)
             if(uteModuleGuiCommonGetPowerSavingModeOpen())
             {
                 compo_cardbox_icon_set(cardbox, 0, tbl_saving_switch_res[0]);
+                uteTaskGuiStartScreen(FUNC_SAVING_SUB_SHOW, 0, __func__);
             }
             else
             {
@@ -181,9 +182,6 @@ static void func_set_sub_saving_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_saving_t));
     func_cb.frm_main = func_set_sub_saving_form_create();
-
-    //初始化变量
-    //f_saving_t *wrs = (f_saving_t *)func_cb.f_cb;
 
 }
 

@@ -659,12 +659,12 @@ compo_form_t *func_weather_form_create(void)
         picbox = compo_picturebox_create(frm, UI_BUF_I341001_12_WEATHER_ICON_NODATE_BIN);///背景图片
         compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 117+56);
 
-        txt = compo_textbox_create(frm, strlen(i18n[STR_NO_GET_WEATHER]));
+        txt = compo_textbox_create(frm, strlen(i18n[STR_TIP2]));
         compo_textbox_set_location(txt, 24, 248, 320, 200);
         compo_textbox_set_multiline(txt, true);
         compo_textbox_set_align_center(txt, false);
         compo_textbox_set_multiline_drag(txt, false);      //避免既有滚动又有省略号的情况
-        compo_textbox_set(txt, i18n[STR_NO_GET_WEATHER]);
+        compo_textbox_set(txt, i18n[STR_TIP2]);
         return frm;
     }
 
