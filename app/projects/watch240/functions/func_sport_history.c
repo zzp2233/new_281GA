@@ -259,15 +259,6 @@ compo_form_t *func_sport_history_summary_form_create(void)
     compo_textbox_t *textbox = NULL;
     char txt_buf[20];
 
-    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_TIMES_BIN);
-    compo_picturebox_set_pos(picbox, 20 + 66 / 2, 90 + 66 / 2);
-
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_CUSTOM_TIME]));
-    compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_forecolor(textbox, COLOR_GRAY);
-    compo_textbox_set_location(textbox,113,82,130,40);
-    compo_textbox_set(textbox, i18n[STR_CUSTOM_TIME]);
-
     int total_time = 0;
     int total_kcal = 0;
     for(u8 i = 0; i < uteModuleSportsHistoryGetRecordTotalCnt(); i++)
@@ -275,6 +266,14 @@ compo_form_t *func_sport_history_summary_form_create(void)
         total_time = total_time + sportsHistoryRecordData.oneHistoryRecordData[i].totalTime;
         total_kcal = total_kcal + sportsHistoryRecordData.oneHistoryRecordData[i].sportCaloire;
     }
+#define SPACE_Y 118
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_TIMES_BIN);
+    compo_picturebox_set_pos(picbox, 20 + 66 / 2, 90 + 66 / 2);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_CUSTOM_TIME]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,113,82,130,40);
+    compo_textbox_set(textbox, i18n[STR_CUSTOM_TIME]);
 
     /*运动时长->数据*/
     memset(txt_buf,0,sizeof(txt_buf));
@@ -286,8 +285,26 @@ compo_form_t *func_sport_history_summary_form_create(void)
     compo_textbox_set(textbox, txt_buf);
 
     compo_shape_t * shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
-    compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,191,195,1);
+    compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,191,320,1);
     compo_shape_set_color(shape, make_color(0x33,0x33,0x33));
+
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_5_EXERCISING_ICON_KCAL_BIN);
+    compo_picturebox_set_location(picbox, 20 + 66 / 2, 90 + 66 / 2 + SPACE_Y,66,66);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_CALORIE]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,113,82 + SPACE_Y,130,40);
+    compo_textbox_set(textbox, i18n[STR_CALORIE]);
+
+    /*运动时长->数据*/
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d",total_kcal);
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_pos(textbox,113,121 + SPACE_Y);
+    compo_textbox_set(textbox, txt_buf);
+
     page_type = PAGE_SUMMARY;
     return frm;
 }
