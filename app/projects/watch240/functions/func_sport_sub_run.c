@@ -7659,6 +7659,8 @@ static void func_sport_sub_run_process(void)
                 uteModuleSportStopMoreSports();                             //通知APP退出运动
                 //if (!sport_flag)
                 {
+                    extern bool sport_history_page;
+                    sport_history_page = false;
                     func_cb.sta = FUNC_SPORT_FINISH;
                 }
                 sport_start_flag = false;

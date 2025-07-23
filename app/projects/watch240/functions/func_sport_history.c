@@ -17,7 +17,7 @@
 
 #if UTE_MODULE_SPORTS_HSTORY_RECORD_SUPPORT
 static ute_module_sports_record_data_t sportsHistoryRecordData;
-
+bool sport_history_page = false;
 typedef struct sport_history_t_
 {
     page_tp_move_t *ptm;
@@ -366,6 +366,7 @@ static void func_sport_history_button_click(void)
             else
             {
                 uteModuleSportsSetHistoryRecordDisplayIndex(i & 0xff);
+                sport_history_page = true;
                 func_cb.sta = FUNC_SPORT_FINISH;
             }
         }
@@ -438,7 +439,7 @@ static void func_sport_history_enter(void)
         .down_over_perc = count ? 1 : 0,
     };
     compo_page_move_init(sport_history->ptm, func_cb.frm_main->page_body, &info);
-
+    sport_history_page = false;
 }
 
 //退出运动功能
