@@ -444,6 +444,7 @@ static void func_sport_history_enter(void)
 //退出运动功能
 static void func_sport_history_exit(void)
 {
+    func_cb.last = FUNC_SPORT_HISTORY;
     uteModuleSportsHistoryRecordSetIsHistoryRecordData(false);
 }
 #else
