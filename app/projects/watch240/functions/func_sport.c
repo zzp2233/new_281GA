@@ -984,7 +984,7 @@ u32 func_sport_get_disp_mode(void)//对应运动中显示运动数据种类->不
         case SPORT_TYPE_RUNNING:
         case SPORT_TYPE_CLIMBING:
         case SPORT_TYPE_WALKING:
-        case SPORT_TYPE_TREADMILL:
+            //case SPORT_TYPE_TREADMILL:
 #if UTE_MODULE_SPORT_HUNDRED_SUPPORT
         case SPORT_TYPE_INDOOR_WALK:
         case SPORT_TYPE_TRAIL_RUNNING:
@@ -993,6 +993,7 @@ u32 func_sport_get_disp_mode(void)//对应运动中显示运动数据种类->不
         case SPORT_TYPE_MARATHON:
 #endif
             return MULTIPLE_DATA;
+        case SPORT_TYPE_TREADMILL:
         case SPORT_TYPE_JUMP_ROPE://跳绳
         case SPORT_TYPE_SWIMMING://游泳
             return MID_DATA;
