@@ -1,6 +1,8 @@
 #include "include.h"
 #include "func.h"
 #include "ute_module_call.h"
+#include "ute_drv_motor.h"
+#include "ute_module_charencode.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -393,7 +395,7 @@ compo_form_t *func_sub_sos_form_create(void)
             uteModuleCharencodeUnicodeConversionUtf8(&sosData.nameUnicode[0], (uint16_t)sosData.nameUnicodeLen, name, &name_utf8_len, 41);
             txt = compo_textbox_create(frm, strlen(name));
             compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 158, 330, widget_text_get_max_height());
-            compo_textbox_set(txt, name);
+            compo_textbox_set(txt, (char *)name);
         }
 #endif
     }
@@ -555,6 +557,7 @@ static void func_sub_sos_process(void)
 }
 
 ///按键事件处理
+#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
 static void func_sos_button_click(void)
 {
     int id = compo_get_button_id();
@@ -572,6 +575,7 @@ static void func_sos_button_click(void)
             break;
     }
 }
+#endif
 
 ///SOS功能消息处理
 static void func_sub_sos_message(size_msg_t msg)

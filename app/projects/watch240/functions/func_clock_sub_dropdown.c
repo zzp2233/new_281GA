@@ -11,6 +11,7 @@
 #include "ute_module_localRingtone.h"
 #include "ute_module_bedside_mode.h"
 #include "ute_module_gui_common.h"
+#include "ute_module_settingremind.h"
 
 #if UTE_MODULE_SCREENS_DWON_MENU_SUPPORT
 
@@ -1578,15 +1579,15 @@ static void func_clock_sub_dropdown_form_create(void)
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT/5.5,GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT/10.5);
     compo_textbox_set(textbox,txt_buf );
 
-#define BAT_PERCENT_VALUE       uteDrvBatteryCommonGetLvl()  //电量百分比数值
-    memset(txt_buf,0,sizeof(txt_buf));
-    snprintf(txt_buf,sizeof(txt_buf),"%d%%",BAT_PERCENT_VALUE);
-    textbox = compo_textbox_create(frm,4);
-    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_28_BIN);
-    compo_textbox_set_align_center(textbox,false);
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X, 16,97,32);
-    compo_textbox_set_right_align(textbox,true);
-    compo_textbox_set(textbox,txt_buf );
+//#define BAT_PERCENT_VALUE       uteDrvBatteryCommonGetLvl()  //电量百分比数值
+//    memset(txt_buf,0,sizeof(txt_buf));
+//    snprintf(txt_buf,sizeof(txt_buf),"%d%%",BAT_PERCENT_VALUE);
+//    textbox = compo_textbox_create(frm,4);
+//    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_28_BIN);
+//    compo_textbox_set_align_center(textbox,false);
+//    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X, 16,97,32);
+//    compo_textbox_set_right_align(textbox,true);
+//    compo_textbox_set(textbox,txt_buf );
 
     func_clock_sub_dropdown_battery_pic_update();//下拉电量图标更新
     func_clock_sub_dropdown_bluetooth_pic_update();     //蓝牙更新
@@ -1793,6 +1794,13 @@ static void func_clock_sub_dropdown_click_handler(void)
                 uteModuleGuiCommonSetPowerSavingModeOpen(true);
             }
             tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
+#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+            if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_SAVING))
+            {
+                uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_SAVING);
+                uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
+            }
+#endif
             get_saving_mode_update();
             break;
 #endif
@@ -1805,41 +1813,43 @@ static void func_clock_sub_dropdown_click_handler(void)
             {
                 uteModuleLocalRingtoneSetMuteStatus(true,true);
             }
+#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+            if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_MUTE))
+            {
+                uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_MUTE);
+                uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
+            }
+#endif
             func_clock_sub_dropdown_mute_pic_update();          //静音更新
             break;
         //点击任务跳转
         case COMPO_ID_BTN_FLASHLIGHT:
 #if UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT
             func_cb.sta = FUNC_FLASHLIGHT;
-#endif // UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT
+#endif
             break;
         case COMPO_ID_BTN_LIGHT:
 #if UTE_MODULE_SCREENS_LIGHT_SUPPORT
             func_cb.sta = FUNC_LIGHT;
-#endif // UTE_MODULE_SCREENS_LIGHT_SUPPORT
+#endif
             break;
         case COMPO_ID_BTN_SETTING:
 #if UTE_MODULE_SCREENS_SETTING_SUPPORT
             func_cb.sta = FUNC_SETTING;
-#endif // UTE_MODULE_SCREENS_SETTING_SUPPORT
+#endif
             break;
         case COMPO_ID_BTN_VOICE:
-#if UTE_MODULE_SCREENS_VOLUME_SUPPORT
-            func_cb.sta = FUNC_SET_SUB_VOLUME;
-#endif // UTE_MODULE_SCREENS_VOLUME_SUPPORT
+#if 1//UTE_MODULE_SCREENS_VOLUME_SUPPORT
+            func_cb.sta = FUNC_VOLUME;//FUNC_SET_SUB_VOLUME;
+#endif
             break;
         case COMPO_ID_BTN_WIRST:
             switch_set_sub_wrist();
-            func_clock_sub_dropdown_wrist_pic_update();
             ute_quick_switch_t quick;
             uteApplicationCommonGetQuickSwitchStatus(&quick);
             if (quick.isTurnTheWrist)
             {
-                if(uteModuleLiftWristGetOldOpenStatus())
-                {
-                    uteModuleLiftWristSetOpenStatus(true);
-                }
-                else if(uteModuleLiftWristGetOldScheduledOpenStatus())
+                if(uteModuleLiftWristGetOldScheduledOpenStatus())
                 {
                     uteModuleLiftWristSetScheduled(true);
                 }
@@ -1854,6 +1864,14 @@ static void func_clock_sub_dropdown_click_handler(void)
                 uteModuleLiftWristSetScheduled(false);
                 uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_CLOSE);
             }
+#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+            if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_WRIST))
+            {
+                uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_WRIST);
+                uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
+            }
+#endif
+            func_clock_sub_dropdown_wrist_pic_update();
             break;
 #if UTE_MODULE_BEDSIDE_MODE_SUPPORT
         case COMPO_ID_BTN_BEDSIDE_MODE:

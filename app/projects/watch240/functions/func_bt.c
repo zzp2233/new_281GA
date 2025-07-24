@@ -2,6 +2,7 @@
 #include "func.h"
 #include "func_bt.h"
 #include "ute_module_music.h"
+#include "ute_module_call.h"
 
 #define TRACE_EN    0
 
@@ -31,12 +32,12 @@
 //    f_bt_t *f_bt = (f_bt_t *)func_cb.f_cb;
 //    if (BT_ID3_TAG_TITLE == type)
 //    {
-//        memcpy(f_bt->title_buf, str, TITLE_BUF_LEN-1);
+//        memcpy(f_bt->title_buf, str, BT_TITLE_BUF_LEN-1);
 //        msg_enqueue(EVT_ID3_TITLE_UPDATE);
 //    }
 //    else if (BT_ID3_TAG_ARTIST == type)
 //    {
-//        memcpy(f_bt->artist_buf, str, ARTIST_BUF_LEN-1);
+//        memcpy(f_bt->artist_buf, str, BT_ARTIST_BUF_LEN-1);
 //        msg_enqueue(EVT_ID3_ARTIST_UPDATE);
 //    }
 // }
@@ -93,8 +94,8 @@ void func_bt_chk_off(void)
 
 //单击按钮
 #if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
-#define TITLE_BUF_LEN     UTE_MUSIC_TITLE_MAX_SIZE   //歌名buf长度
-#define ARTIST_BUF_LEN    UTE_MUSIC_ARTLIST_MAX_SIZE     //歌手/歌手buf长度
+#define BT_TITLE_BUF_LEN     UTE_MUSIC_TITLE_MAX_SIZE   //歌名buf长度
+#define BT_ARTIST_BUF_LEN    UTE_MUSIC_ARTLIST_MAX_SIZE     //歌手/歌手buf长度
 #define PROGRESS_BAR_LENGTH 146
 #define BTN_REST_DISP_TIME 300   //按钮释放时间 ms 级别
 
@@ -118,10 +119,10 @@ enum
 typedef struct f_bt_t_
 {
     uint32_t tick;
-    char title_buf[TITLE_BUF_LEN];
-    char artist_buf[ARTIST_BUF_LEN];
-    char title_buf_old[TITLE_BUF_LEN];
-    char artist_buf_old[ARTIST_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
+    char artist_buf[BT_ARTIST_BUF_LEN];
+    char title_buf_old[BT_TITLE_BUF_LEN];
+    char artist_buf_old[BT_ARTIST_BUF_LEN];
     bool refresh_data;
 } f_bt_t;
 /*****************************************************************************
@@ -132,7 +133,7 @@ compo_form_t *func_bt_form_create(void)
 {
     u16 str_leng = 0;
     u8  *str_txt;
-    char title_buf[TITLE_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
     uint16_t title_size_leng  = 0;
     memset(title_buf,0,sizeof(title_buf));
     uteModuleMusicGetPlayerTitle((uint8_t *)title_buf,&title_size_leng);
@@ -153,7 +154,7 @@ compo_form_t *func_bt_form_create(void)
         {
             str_txt = title_buf;
         }
-        str_leng = TITLE_BUF_LEN;
+        str_leng = BT_TITLE_BUF_LEN;
     }
 
 
@@ -264,7 +265,7 @@ static void func_bt_music_refresh_disp(void)
     compo_button_t *btn_play   = compo_getobj_byid(COMPO_ID_BTN_PLAY);
     compo_textbox_t *tilte_txt = compo_getobj_byid(COMPO_ID_TXT_MUSIC_LYRIC);
 
-    char title_buf[TITLE_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
     uint16_t title_size_leng  = 0;
     memset(title_buf,0,sizeof(title_buf));
     uteModuleMusicGetPlayerTitle((uint8_t *)title_buf,&title_size_leng);
@@ -286,7 +287,7 @@ static void func_bt_music_refresh_disp(void)
 
     if(strcmp(title_buf, f_bt->title_buf_old)!=0 || title_size_leng == 0) //歌名刷新
     {
-        memcpy(f_bt->title_buf_old, title_buf, TITLE_BUF_LEN);
+        memcpy(f_bt->title_buf_old, title_buf, BT_TITLE_BUF_LEN);
         compo_textbox_set(tilte_txt, title_buf);
         if(title_size_leng == 0)
         {
@@ -303,8 +304,8 @@ static void func_bt_button_release_handle()
 }
 
 #elif GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
-#define TITLE_BUF_LEN     UTE_MUSIC_TITLE_MAX_SIZE   //歌名buf长度
-#define ARTIST_BUF_LEN    UTE_MUSIC_ARTLIST_MAX_SIZE     //歌手/歌手buf长度
+#define BT_TITLE_BUF_LEN     UTE_MUSIC_TITLE_MAX_SIZE   //歌名buf长度
+#define BT_ARTIST_BUF_LEN    UTE_MUSIC_ARTLIST_MAX_SIZE     //歌手/歌手buf长度
 #define PROGRESS_BAR_LENGTH 146
 #define BTN_REST_DISP_TIME 300   //按钮释放时间 ms 级别
 
@@ -323,10 +324,10 @@ enum
 typedef struct f_bt_t_
 {
     uint32_t tick;
-    char title_buf[TITLE_BUF_LEN];
-    char artist_buf[ARTIST_BUF_LEN];
-    char title_buf_old[TITLE_BUF_LEN];
-    char artist_buf_old[ARTIST_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
+    char artist_buf[BT_ARTIST_BUF_LEN];
+    char title_buf_old[BT_TITLE_BUF_LEN];
+    char artist_buf_old[BT_ARTIST_BUF_LEN];
     bool refresh_data;
 } f_bt_t;
 /*****************************************************************************
@@ -335,8 +336,8 @@ typedef struct f_bt_t_
 //创建蓝牙音乐播放器窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
 compo_form_t *func_bt_form_create(void)
 {
-    char title_buf[TITLE_BUF_LEN];
-    char artist_buf[ARTIST_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
+    char artist_buf[BT_ARTIST_BUF_LEN];
     uint16_t title_size_leng  = 0;
     uint16_t artist_size_leng = 0;
     memset(title_buf,0,sizeof(title_buf));
@@ -655,8 +656,12 @@ static void func_bt_button_release_handle()
 
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
-#define TITLE_BUF_LEN     UTE_MUSIC_TITLE_MAX_SIZE   //歌名buf长度
-#define ARTIST_BUF_LEN    UTE_MUSIC_ARTLIST_MAX_SIZE     //歌手/歌手buf长度
+#ifndef BT_TITLE_BUF_LEN
+#define BT_TITLE_BUF_LEN     UTE_MUSIC_TITLE_MAX_SIZE   //歌名buf长度
+#endif
+#ifndef BT_ARTIST_BUF_LEN
+#define BT_ARTIST_BUF_LEN    UTE_MUSIC_ARTLIST_MAX_SIZE     //歌手/歌手buf长度
+#endif
 #define PROGRESS_BAR_LENGTH 146
 #define BTN_REST_DISP_TIME 300   //按钮释放时间 ms 级别
 
@@ -676,10 +681,10 @@ enum
 typedef struct f_bt_t_
 {
     uint32_t tick;
-    char title_buf[TITLE_BUF_LEN];
-    char artist_buf[ARTIST_BUF_LEN];
-    char title_buf_old[TITLE_BUF_LEN];
-    char artist_buf_old[ARTIST_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
+    char artist_buf[BT_ARTIST_BUF_LEN];
+    char title_buf_old[BT_TITLE_BUF_LEN];
+    char artist_buf_old[BT_ARTIST_BUF_LEN];
     bool refresh_data;
 } f_bt_t;
 /*****************************************************************************
@@ -688,7 +693,7 @@ typedef struct f_bt_t_
 //创建蓝牙音乐播放器窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
 compo_form_t *func_bt_form_create(void)
 {
-    char title_buf[TITLE_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
     uint16_t title_size_leng  = 0;
     memset(title_buf,0,sizeof(title_buf));
     uteModuleMusicGetPlayerTitle((uint8_t *)title_buf,&title_size_leng);
@@ -716,7 +721,7 @@ compo_form_t *func_bt_form_create(void)
     //compo_picturebox_cut(bg_pic,0,2);
 
     //歌名
-    compo_textbox_t *lyric_txt = compo_textbox_create(frm, TITLE_BUF_LEN);
+    compo_textbox_t *lyric_txt = compo_textbox_create(frm, BT_TITLE_BUF_LEN);
     compo_textbox_set_location(lyric_txt, GUI_SCREEN_CENTER_X, 87+20, 200, 30);
     compo_textbox_set_autoroll_mode(lyric_txt, TEXT_AUTOROLL_MODE_SROLL_CIRC);
     compo_setid(lyric_txt, COMPO_ID_TXT_MUSIC_LYRIC);
@@ -790,7 +795,7 @@ static void func_bt_music_refresh_disp(void)
     compo_button_t *btn_vol_down   = compo_getobj_byid(COMPO_ID_BTN_VOL_DOWN);
     compo_textbox_t *tilte_txt = compo_getobj_byid(COMPO_ID_TXT_MUSIC_LYRIC);
 
-    char title_buf[TITLE_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
     uint16_t title_size_leng  = 0;
     memset(title_buf,0,sizeof(title_buf));
     uteModuleMusicGetPlayerTitle((uint8_t *)title_buf,&title_size_leng);
@@ -802,7 +807,7 @@ static void func_bt_music_refresh_disp(void)
     }
     else if(strcmp(title_buf, f_bt->title_buf_old)!=0 || title_size_leng == 0) //歌名刷新
     {
-        memcpy(f_bt->title_buf_old, title_buf, TITLE_BUF_LEN);
+        memcpy(f_bt->title_buf_old, title_buf, BT_TITLE_BUF_LEN);
         compo_textbox_set(tilte_txt, title_buf);
         if(title_size_leng == 0)
         {
@@ -832,8 +837,8 @@ static void func_bt_button_release_handle()
 }
 
 #elif GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
-#define TITLE_BUF_LEN     UTE_MUSIC_TITLE_MAX_SIZE   //歌名buf长度
-#define ARTIST_BUF_LEN    UTE_MUSIC_ARTLIST_MAX_SIZE     //歌手/歌手buf长度
+#define BT_TITLE_BUF_LEN     UTE_MUSIC_TITLE_MAX_SIZE   //歌名buf长度
+#define BT_ARTIST_BUF_LEN    UTE_MUSIC_ARTLIST_MAX_SIZE     //歌手/歌手buf长度
 #define PROGRESS_BAR_LENGTH 146
 #define BTN_REST_DISP_TIME 300   //按钮释放时间 ms 级别
 
@@ -852,10 +857,10 @@ enum
 typedef struct f_bt_t_
 {
     uint32_t tick;
-    char title_buf[TITLE_BUF_LEN];
-    char artist_buf[ARTIST_BUF_LEN];
-    char title_buf_old[TITLE_BUF_LEN];
-    char artist_buf_old[ARTIST_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
+    char artist_buf[BT_ARTIST_BUF_LEN];
+    char title_buf_old[BT_TITLE_BUF_LEN];
+    char artist_buf_old[BT_ARTIST_BUF_LEN];
     bool refresh_data;
 } f_bt_t;
 /*****************************************************************************
@@ -864,8 +869,8 @@ typedef struct f_bt_t_
 //创建蓝牙音乐播放器窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
 compo_form_t *func_bt_form_create(void)
 {
-    char title_buf[TITLE_BUF_LEN];
-    char artist_buf[ARTIST_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
+    char artist_buf[BT_ARTIST_BUF_LEN];
     uint16_t title_size_leng  = 0;
     uint16_t artist_size_leng = 0;
     memset(title_buf,0,sizeof(title_buf));
@@ -1184,8 +1189,8 @@ static void func_bt_button_release_handle()
 
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
 
-#define TITLE_BUF_LEN     UTE_MUSIC_TITLE_MAX_SIZE   //歌名buf长度
-#define ARTIST_BUF_LEN    UTE_MUSIC_ARTLIST_MAX_SIZE     //歌手/歌手buf长度
+#define BT_TITLE_BUF_LEN     UTE_MUSIC_TITLE_MAX_SIZE   //歌名buf长度
+#define BT_ARTIST_BUF_LEN    UTE_MUSIC_ARTLIST_MAX_SIZE     //歌手/歌手buf长度
 #define PROGRESS_BAR_LENGTH 146
 #define BTN_REST_DISP_TIME 300   //按钮释放时间 ms 级别
 
@@ -1205,10 +1210,10 @@ enum
 typedef struct f_bt_t_
 {
     uint32_t tick;
-    char title_buf[TITLE_BUF_LEN];
-    char artist_buf[ARTIST_BUF_LEN];
-    char title_buf_old[TITLE_BUF_LEN];
-    char artist_buf_old[ARTIST_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
+    char artist_buf[BT_ARTIST_BUF_LEN];
+    char title_buf_old[BT_TITLE_BUF_LEN];
+    char artist_buf_old[BT_ARTIST_BUF_LEN];
     bool refresh_data;
 } f_bt_t;
 /*****************************************************************************
@@ -1217,7 +1222,7 @@ typedef struct f_bt_t_
 //创建蓝牙音乐播放器窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
 compo_form_t *func_bt_form_create(void)
 {
-    char title_buf[TITLE_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
     uint16_t title_size_leng  = 0;
     memset(title_buf,0,sizeof(title_buf));
     uteModuleMusicGetPlayerTitle((uint8_t *)title_buf,&title_size_leng);
@@ -1245,7 +1250,7 @@ compo_form_t *func_bt_form_create(void)
     //compo_picturebox_cut(bg_pic,0,2);
 
     //歌名
-    compo_textbox_t *lyric_txt = compo_textbox_create(frm, TITLE_BUF_LEN);
+    compo_textbox_t *lyric_txt = compo_textbox_create(frm, BT_TITLE_BUF_LEN);
     compo_textbox_set_location(lyric_txt, GUI_SCREEN_CENTER_X, 76+30/2, 200, 30);
     compo_textbox_set_autoroll_mode(lyric_txt, TEXT_AUTOROLL_MODE_SROLL_CIRC);
     compo_setid(lyric_txt, COMPO_ID_TXT_MUSIC_LYRIC);
@@ -1304,7 +1309,7 @@ static void func_bt_music_refresh_disp(void)
     compo_button_t *btn_play   = compo_getobj_byid(COMPO_ID_BTN_PLAY);
     compo_textbox_t *tilte_txt = compo_getobj_byid(COMPO_ID_TXT_MUSIC_LYRIC);
 
-    char title_buf[TITLE_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
     uint16_t title_size_leng  = 0;
     memset(title_buf,0,sizeof(title_buf));
     uteModuleMusicGetPlayerTitle((uint8_t *)title_buf,&title_size_leng);
@@ -1316,7 +1321,7 @@ static void func_bt_music_refresh_disp(void)
     }
     else if(strcmp(title_buf, f_bt->title_buf_old)!=0 || title_size_leng == 0) //歌名刷新
     {
-        memcpy(f_bt->title_buf_old, title_buf, TITLE_BUF_LEN);
+        memcpy(f_bt->title_buf_old, title_buf, BT_TITLE_BUF_LEN);
         compo_textbox_set(tilte_txt, title_buf);
         if(title_size_leng == 0)
         {
@@ -1344,8 +1349,8 @@ static void func_bt_button_release_handle()
 }
 
 #elif GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT
-#define TITLE_BUF_LEN     UTE_MUSIC_TITLE_MAX_SIZE   //歌名buf长度
-#define ARTIST_BUF_LEN    UTE_MUSIC_ARTLIST_MAX_SIZE     //歌手/歌手buf长度
+#define BT_TITLE_BUF_LEN     UTE_MUSIC_TITLE_MAX_SIZE   //歌名buf长度
+#define BT_ARTIST_BUF_LEN    UTE_MUSIC_ARTLIST_MAX_SIZE     //歌手/歌手buf长度
 #define PROGRESS_BAR_LENGTH 146
 #define BTN_REST_DISP_TIME 300   //按钮释放时间 ms 级别
 
@@ -1367,10 +1372,10 @@ enum
 typedef struct f_bt_t_
 {
     uint32_t tick;
-    char title_buf[TITLE_BUF_LEN];
-    char artist_buf[ARTIST_BUF_LEN];
-    char title_buf_old[TITLE_BUF_LEN];
-    char artist_buf_old[ARTIST_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
+    char artist_buf[BT_ARTIST_BUF_LEN];
+    char title_buf_old[BT_TITLE_BUF_LEN];
+    char artist_buf_old[BT_ARTIST_BUF_LEN];
     bool refresh_data;
 } f_bt_t;
 /*****************************************************************************
@@ -1379,8 +1384,8 @@ typedef struct f_bt_t_
 //创建蓝牙音乐播放器窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
 compo_form_t *func_bt_form_create(void)
 {
-    char title_buf[TITLE_BUF_LEN];
-    char artist_buf[ARTIST_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
+    char artist_buf[BT_ARTIST_BUF_LEN];
     uint16_t title_size_leng  = 0;
     uint16_t artist_size_leng = 0;
     memset(title_buf,0,sizeof(title_buf));
@@ -1687,8 +1692,8 @@ static void func_bt_button_release_handle()
 }
 
 #elif GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT
-#define TITLE_BUF_LEN     UTE_MUSIC_TITLE_MAX_SIZE   //歌名buf长度
-#define ARTIST_BUF_LEN    UTE_MUSIC_ARTLIST_MAX_SIZE     //歌手/歌手buf长度
+#define BT_TITLE_BUF_LEN     UTE_MUSIC_TITLE_MAX_SIZE   //歌名buf长度
+#define BT_ARTIST_BUF_LEN    UTE_MUSIC_ARTLIST_MAX_SIZE     //歌手/歌手buf长度
 #define PROGRESS_BAR_LENGTH 146
 #define BTN_REST_DISP_TIME 300   //按钮释放时间 ms 级别
 
@@ -1708,10 +1713,10 @@ enum
 typedef struct f_bt_t_
 {
     uint32_t tick;
-    char title_buf[TITLE_BUF_LEN];
-    char artist_buf[ARTIST_BUF_LEN];
-    char title_buf_old[TITLE_BUF_LEN];
-    char artist_buf_old[ARTIST_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
+    char artist_buf[BT_ARTIST_BUF_LEN];
+    char title_buf_old[BT_TITLE_BUF_LEN];
+    char artist_buf_old[BT_ARTIST_BUF_LEN];
     bool refresh_data;
 } f_bt_t;
 /*****************************************************************************
@@ -1722,7 +1727,7 @@ compo_form_t *func_bt_form_create(void)
 {
     u16 str_leng = 0;
     u8  *str_txt;
-    char title_buf[TITLE_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
     uint16_t title_size_leng  = 0;
     memset(title_buf,0,sizeof(title_buf));
     uteModuleMusicGetPlayerTitle((uint8_t *)title_buf,&title_size_leng);
@@ -1736,7 +1741,7 @@ compo_form_t *func_bt_form_create(void)
     else
     {
         str_txt = title_buf;
-        str_leng = TITLE_BUF_LEN;
+        str_leng = BT_TITLE_BUF_LEN;
     }
 
     //新建窗体
@@ -1804,7 +1809,7 @@ static void func_bt_music_refresh_disp(void)
     compo_button_t *btn_play   = compo_getobj_byid(COMPO_ID_BTN_PLAY);
     compo_textbox_t *tilte_txt = compo_getobj_byid(COMPO_ID_TXT_MUSIC_LYRIC);
 
-    char title_buf[TITLE_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
     uint16_t title_size_leng  = 0;
     memset(title_buf,0,sizeof(title_buf));
     uteModuleMusicGetPlayerTitle((uint8_t *)title_buf,&title_size_leng);
@@ -1825,7 +1830,7 @@ static void func_bt_music_refresh_disp(void)
 
     if(strcmp(title_buf, f_bt->title_buf_old)!=0 || title_size_leng == 0) //歌名刷新
     {
-        memcpy(f_bt->title_buf_old, title_buf, TITLE_BUF_LEN);
+        memcpy(f_bt->title_buf_old, title_buf, BT_TITLE_BUF_LEN);
         compo_textbox_set(tilte_txt, title_buf);
         if(title_size_leng == 0)
         {
@@ -1845,8 +1850,8 @@ static void func_bt_button_release_handle()
 
 }
 #elif GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT
-#define TITLE_BUF_LEN     UTE_MUSIC_TITLE_MAX_SIZE   //歌名buf长度
-#define ARTIST_BUF_LEN    UTE_MUSIC_ARTLIST_MAX_SIZE     //歌手/歌手buf长度
+#define BT_TITLE_BUF_LEN     UTE_MUSIC_TITLE_MAX_SIZE   //歌名buf长度
+#define BT_ARTIST_BUF_LEN    UTE_MUSIC_ARTLIST_MAX_SIZE     //歌手/歌手buf长度
 #define PROGRESS_BAR_LENGTH 146
 #define BTN_REST_DISP_TIME 300   //按钮释放时间 ms 级别
 
@@ -1868,10 +1873,10 @@ enum
 typedef struct f_bt_t_
 {
     uint32_t tick;
-    char title_buf[TITLE_BUF_LEN];
-    char artist_buf[ARTIST_BUF_LEN];
-    char title_buf_old[TITLE_BUF_LEN];
-    char artist_buf_old[ARTIST_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
+    char artist_buf[BT_ARTIST_BUF_LEN];
+    char title_buf_old[BT_TITLE_BUF_LEN];
+    char artist_buf_old[BT_ARTIST_BUF_LEN];
     bool refresh_data;
 } f_bt_t;
 /*****************************************************************************
@@ -1880,8 +1885,8 @@ typedef struct f_bt_t_
 //创建蓝牙音乐播放器窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
 compo_form_t *func_bt_form_create(void)
 {
-    char title_buf[TITLE_BUF_LEN];
-    char artist_buf[ARTIST_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
+    char artist_buf[BT_ARTIST_BUF_LEN];
     uint16_t title_size_leng  = 0;
     uint16_t artist_size_leng = 0;
     memset(title_buf,0,sizeof(title_buf));
@@ -2189,8 +2194,8 @@ static void func_bt_button_release_handle()
 
 #elif GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT
 
-#define TITLE_BUF_LEN     UTE_MUSIC_TITLE_MAX_SIZE   //歌名buf长度
-#define ARTIST_BUF_LEN    UTE_MUSIC_ARTLIST_MAX_SIZE     //歌手/歌手buf长度
+#define BT_TITLE_BUF_LEN     UTE_MUSIC_TITLE_MAX_SIZE   //歌名buf长度
+#define BT_ARTIST_BUF_LEN    UTE_MUSIC_ARTLIST_MAX_SIZE     //歌手/歌手buf长度
 #define PROGRESS_BAR_LENGTH 146
 #define BTN_REST_DISP_TIME 300   //按钮释放时间 ms 级别
 
@@ -2210,10 +2215,10 @@ enum
 typedef struct f_bt_t_
 {
     uint32_t tick;
-    char title_buf[TITLE_BUF_LEN];
-    char artist_buf[ARTIST_BUF_LEN];
-    char title_buf_old[TITLE_BUF_LEN];
-    char artist_buf_old[ARTIST_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
+    char artist_buf[BT_ARTIST_BUF_LEN];
+    char title_buf_old[BT_TITLE_BUF_LEN];
+    char artist_buf_old[BT_ARTIST_BUF_LEN];
     bool refresh_data;
 } f_bt_t;
 /*****************************************************************************
@@ -2222,8 +2227,8 @@ typedef struct f_bt_t_
 //创建蓝牙音乐播放器窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
 compo_form_t *func_bt_form_create(void)
 {
-    char title_buf[TITLE_BUF_LEN];
-    char artist_buf[ARTIST_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
+    char artist_buf[BT_ARTIST_BUF_LEN];
     uint16_t title_size_leng  = 0;
     uint16_t artist_size_leng = 0;
     memset(title_buf,0,sizeof(title_buf));
@@ -2366,10 +2371,10 @@ enum
 typedef struct f_bt_t_
 {
     uint32_t tick;
-    char title_buf[TITLE_BUF_LEN];
-    char artist_buf[ARTIST_BUF_LEN];
-    char title_buf_old[TITLE_BUF_LEN];
-    char artist_buf_old[ARTIST_BUF_LEN];
+    char title_buf[BT_TITLE_BUF_LEN];
+    char artist_buf[BT_ARTIST_BUF_LEN];
+    char title_buf_old[BT_TITLE_BUF_LEN];
+    char artist_buf_old[BT_ARTIST_BUF_LEN];
     bool refresh_data;
 } f_bt_t;
 compo_form_t *func_bt_form_create(void)
@@ -2435,7 +2440,7 @@ void func_bt_process(void)
 //蓝牙音乐消息处理
 static void func_bt_message_do(size_msg_t msg)
 {
-    f_bt_t *f_bt = (f_bt_t *)func_cb.f_cb;
+    //f_bt_t *f_bt = (f_bt_t *)func_cb.f_cb;
 #if (GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT      \
      || GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT   \
      || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT  \
@@ -2510,10 +2515,9 @@ void func_bt_message(u16 msg)
 
 void func_bt_enter(void)
 {
-    f_bt_t *f_bt;
+    //f_bt_t *f_bt = (f_bt_t *)func_cb.f_cb;;
     func_cb.f_cb = func_zalloc(sizeof(f_bt_t));
     func_cb.frm_main = func_bt_form_create();
-    f_bt = (f_bt_t *)func_cb.f_cb;
 
 //    func_cb.mp3_res_play = func_bt_mp3_res_play;
 //    bt_cb.bt_form_created = 1;

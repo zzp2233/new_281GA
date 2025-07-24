@@ -2,6 +2,7 @@
 #include "func.h"
 #include "ute_module_call.h"
 #include "ute_module_localRingtone.h"
+#include "ute_module_settingremind.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -673,6 +674,13 @@ static void func_sav_button_click(void)
             {
                 uteModuleLocalRingtoneSetMuteStatus(true,true);
             }
+#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+            if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_MUTE))
+            {
+                uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_MUTE);
+                uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
+            }
+#endif
             break;
 #if UTE_MODULE_SCREENS_MOTOR_GRADE_SUPPORT
         case COMPO_ID_MOTOR_GRADE:

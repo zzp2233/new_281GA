@@ -912,7 +912,6 @@ static void func_breathe_set_mode_sub_move(void)
 
     if(f_disturd_set->touch_flag == true)
     {
-        s8 txt_buf[20];
         s32 dx, dy;
         f_disturd_set->touch_flag = ctp_get_dxy(&dx, &dy);
         if(f_disturd_set->touch_flag == true)//触摸状态

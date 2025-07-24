@@ -346,8 +346,8 @@ static void func_system_sub_system_switch_to_clock(void)
 //主菜单功能事件处理
 static void func_system_sub_system_process(void)
 {
-    f_set_list_t *f_set = (f_set_list_t *)func_cb.f_cb;
 #if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+    f_set_list_t *f_set = (f_set_list_t *)func_cb.f_cb;
     compo_listbox_move(f_set->listbox);
 #endif
     func_process();
@@ -414,9 +414,9 @@ static void func_system_sub_system_message(size_msg_t msg)
 void func_system_sub_exit(void)
 {
 //    printf("func_set_sub_exit\r\n");
+#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     f_set_list_t *f_set = (f_set_list_t *)func_cb.f_cb;
     compo_listbox_t *listbox = f_set->listbox;
-#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     func_free(listbox->mcb);                                         //释放移动控制块
 #endif
     func_cb.last = FUNC_SYSTEM;
