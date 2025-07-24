@@ -145,6 +145,9 @@ extern void func_wrist_sub_set(void);
 extern void func_set_sub_saving(void);
 extern void func_saving_sub_show(void);
 #endif
+#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+extern void func_setting_remind(void);
+#endif
 //extern void func_set_sub_time(void);
 //extern void func_time_sub_custom(void);
 //extern void func_set_sub_password(void);
@@ -402,6 +405,9 @@ compo_form_t *func_voice_form_create(void);
 #if UTE_MODULE_SCREENS_COMPASS_SUPPORT
 compo_form_t *func_compass_form_create(void);
 #endif
+#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+compo_form_t *func_setting_remind_form_create(void);
+#endif
 #if UTE_MODULE_POWER_SAVING_SUPPORT
 compo_form_t *func_set_sub_saving_form_create(void);
 compo_form_t *func_saving_sub_show_form_create(void);
@@ -641,6 +647,9 @@ const func_t tbl_func_create[] =
 #endif //UTE_MODULE_SCREENS_VOLUME_SUPPORT
 #if UTE_MODULE_SCREENS_EMOTION_ABOUT_SUPPORT
     {FUNC_MOOD_ABOUT,                   func_mood_about_form_create},
+#endif
+#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+    {FUNC_SETTING_REMIND,               func_setting_remind_form_create},
 #endif
 #if UTE_MODULE_POWER_SAVING_SUPPORT
     {FUNC_SET_SUB_SAVING,              func_set_sub_saving_form_create},
@@ -923,6 +932,9 @@ const func_t tbl_func_entry[] =
 #endif // UTE_MODULE_SCREENS_ACTIVITY_SUPPORT
 #if UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT
     {FUNC_FLASHLIGHT,                   func_flashlight},               //手电筒
+#endif
+#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+    {FUNC_SETTING_REMIND,               func_setting_remind},
 #endif
 #if UTE_MODULE_POWER_SAVING_SUPPORT
     {FUNC_SET_SUB_SAVING,              func_set_sub_saving},

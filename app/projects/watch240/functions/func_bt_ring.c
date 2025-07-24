@@ -1,7 +1,7 @@
 #include "include.h"
 #include "func.h"
 #include "func_bt.h"
-
+#include "ute_drv_motor.h"
 
 #define TXT_X_MIN 20
 enum
@@ -475,9 +475,6 @@ void func_bt_ring_up_date_process(void)
 
     if(strcmp(f_bt_ring->pbap_result_Name, sys_cb.pbap_result_Name)!=0)
     {
-        s16 txt_leng;
-        s16 txt_x=0;
-
         memcpy(f_bt_ring->pbap_result_Name, sys_cb.pbap_result_Name, 50);
 
         memset(f_bt_ring->tmp_pbap_result_Name, '\0', sizeof(f_bt_ring->tmp_pbap_result_Name));

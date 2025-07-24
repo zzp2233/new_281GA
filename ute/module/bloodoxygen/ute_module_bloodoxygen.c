@@ -419,6 +419,255 @@ void uteModuleBloodoxygenSaveAutoTimeBucketParam(bool isAutoTimeBucketTesting,ui
     UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,isAutoTesting=%d,intervalMin=%d,isAutoTimeBucketTesting=%d", __func__,uteModuleBloodoxygenData.isAutoTesting,uteModuleBloodoxygenData.intervalMin,uteModuleBloodoxygenData.isAutoTimeBucketTesting);
     UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,startTimeHourMin=0x%02x,endTimeHourMin=0x%02x", __func__,uteModuleBloodoxygenData.startTimeHourMin,uteModuleBloodoxygenData.endTimeHourMin);
 }
+#if APP_SAVE_HR_OXYGEN_EVERY_FIVE_MINUTES_SUPPORT
+/**
+*@brief        保存血氧数据数据，每5分钟一条数据
+*@details      每天保存一个文件，自动保存
+*@author       wuhuowang
+*@date       2022-11-19
+*/
+void uteModuleBloodoxygenAutoSaveOxygenData(void)
+{
+    /*! 没有连接过APP不保存数据 xjc, 2022-05-06  */
+    if(!uteApplicationCommonIsHasConnectOurApp())
+    {
+        return;
+    }
+    uint16_t buffSize = 12 * 24 + 4;
+    uint8_t *readBuff = uteModulePlatformMemoryAlloc(buffSize);
+    uint8_t path[30];
+    memset(&readBuff[0], 0xff, buffSize);
+    memset(&path[0], 0, 30);
+    ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
+    sprintf((char *)&path[0], "%04d%02d%02d", time.year, time.month, time.day);
+    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_BLOODOXYGEN_AUTO_DATA_DIR, dirInfo, NULL);
+    if ((dirInfo->filesCnt >= UTE_MODULE_BLOODOXYGEN_SAVE_DATA_MAX_DAYS) && (memcmp(&path[0], &dirInfo->filesName[0][0], 8) != 0))
+    {
+        /*! 删除最旧一天的数据zn.zeng, 2021-08-25*/
+        memset(&path[0], 0, 30);
+        sprintf((char *)&path[0], "%s/%s", UTE_MODULE_FILESYSTEM_BLOODOXYGEN_AUTO_DATA_DIR, &dirInfo->filesName[0][0]);
+        UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,del file=%s", __func__,&path[0]);
+        uteModuleFilesystemDelFile(&path[0]);
+    }
+    memset(&path[0], 0, 30);
+    sprintf((char *)&path[0], "%s/%04d%02d%02d", UTE_MODULE_FILESYSTEM_BLOODOXYGEN_AUTO_DATA_DIR, time.year, time.month, time.day);
+    UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,dirInfo->filesCnt=%d", __func__,dirInfo->filesCnt);
+    UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,save file=%s", __func__,&path[0]);
+    /*! 保存当前数据zn.zeng, 2021-08-30  */
+    void *file;
+    // read
+    if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemReadData(file, &readBuff[0], buffSize);
+        uteModuleFilesystemCloseFile(file);
+    }
+    else
+    {
+        readBuff[0] = time.year >> 8 & 0xff;
+        readBuff[1] = time.year & 0xff;
+        readBuff[2] = time.month;
+        readBuff[3] = time.day;
+    }
+    if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_WRONLY | FS_O_CREAT))
+    {
+        uint16_t cacheOffset = 0;
+        cacheOffset = 4 + (time.hour * 60 + time.min) / 5;
+        UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,cacheOffset=%d", __func__,cacheOffset);
+        readBuff[cacheOffset] = uteModuleBloodoxygenData.value;
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemWriteData(file, &readBuff[0], buffSize);
+        uteModuleFilesystemCloseFile(file);
+    }
+    uteModulePlatformMemoryFree(readBuff);
+    uteModulePlatformMemoryFree(dirInfo);
+}
+/**
+*@brief        开始发送24小时血氧数据
+*@details
+*@author       wuhuowang
+*@date       2022-11-19
+*/
+void uteModuleBloodoxygenSendHistoryData(void)
+{
+    ute_application_sync_data_param_t *sendParam;
+    uteApplicationCommonGetSyncDataParam(&sendParam);
+    uint8_t path[30];
+    uint8_t response[20];
+    uint8_t sendSize = 0;
+    response[0] = CMD_SPO2_TEST;
+    response[1] = 0xfa;
+    memset(&path[0], 0, 30);
+    uint8_t *tempDataBuff = (uint8_t *)uteModulePlatformMemoryAlloc(sendParam->dataBuffSize);
+    uint8_t *dataBuff = (uint8_t *)uteModulePlatformMemoryAlloc(sendParam->dataBuffSize);
+    memset(&tempDataBuff[0], 0, sendParam->dataBuffSize);
+    memset(&dataBuff[0], 0, sendParam->dataBuffSize);
+    if (sendParam->dirInfo.filesCnt > 0)
+    {
+    SEND_NEXT_DATA:
+        sendSize = 20;
+        bool isHasData = false;
+        void *file;
+        sprintf((char *)&path[0], "%s/%s", UTE_MODULE_FILESYSTEM_BLOODOXYGEN_AUTO_DATA_DIR, &sendParam->dirInfo.filesName[sendParam->currSendFileIndex][0]);
+        UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,read file=%s", __func__,&path[0]);
+        UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,currSendFileIndex=%d,currSendMinIndex=%d", __func__,sendParam->currSendFileIndex,sendParam->currSendMinIndex);
+        if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_RDONLY))
+        {
+            uteModuleFilesystemReadData(file, &tempDataBuff[0], sendParam->dataBuffSize);
+            memcpy(&dataBuff[0], tempDataBuff, 4);      /*!获取年月日*/
+            memcpy(&dataBuff[4], &tempDataBuff[5], 287); /*!获取当天00：10~23：55的数据*/
+            uteModuleFilesystemCloseFile(file);
+        }
+        if ((sendParam->currSendFileIndex + 1) < sendParam->dirInfo.filesCnt)
+        {
+            memset(&tempDataBuff[0], 0, sendParam->dataBuffSize);
+            sprintf((char *)&path[0], "%s/%s", UTE_MODULE_FILESYSTEM_BLOODOXYGEN_AUTO_DATA_DIR, &sendParam->dirInfo.filesName[sendParam->currSendFileIndex + 1][0]);
+            if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_RDONLY))
+            {
+                uteModuleFilesystemReadData(file, &tempDataBuff[0], sendParam->dataBuffSize);
+                memcpy(&dataBuff[sendParam->dataBuffSize - 1], &tempDataBuff[4], 1); /*!获取后一天00：00的数据*/
+                uteModuleFilesystemCloseFile(file);
+            }
+        }
+        uint16_t invalidMin = 0;
+        for(uint16_t i = sendParam->currSendMinIndex; i < 288;)
+        {
+            if ((memcmp(&dataBuff[4 + i], "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00", 12) == 0) || (memcmp(&dataBuff[4 + i], "\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff", 12) == 0))
+            {
+                invalidMin = invalidMin + 12;
+                i = i + 12;
+            }
+            else
+            {
+                uint8_t sendHour = i / 12 + 1;
+                if (sendHour == 24)
+                {
+                    ute_module_systemtime_time_t timeAdd;
+                    timeAdd.year = dataBuff[0] << 8 | dataBuff[1];
+                    timeAdd.month = dataBuff[2];
+                    timeAdd.day = dataBuff[3];
+                    uteModuleSystemtimeInputDateCalDay(&timeAdd, 1);
+                    dataBuff[0] = (timeAdd.year >> 8) & 0xff;
+                    dataBuff[1] = (timeAdd.year) & 0xff;
+                    dataBuff[2] = timeAdd.month;
+                    dataBuff[3] = timeAdd.day;
+                    sendHour = 0;
+                }
+                memcpy(&response[2], &dataBuff[0], 4);//year month day
+                response[6] = sendHour;
+                response[7] = 0;
+                memcpy(&response[8], &dataBuff[4 + i], 12);
+                invalidMin = invalidMin + 12;
+                i = i + 12;
+                isHasData = true;
+                break;
+            }
+        }
+        UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,invalidMin=%d", __func__,invalidMin);
+        sendParam->currSendMinIndex += invalidMin;
+        if (sendParam->currSendMinIndex >= 288)
+        {
+            sendParam->currSendFileIndex ++;
+            if (sendParam->currSendFileIndex < sendParam->dirInfo.filesCnt)
+            {
+                sendParam->currSendMinIndex = 0;
+            }
+            else
+            {
+                sendParam->currSendMinIndex = 288;
+            }
+        }
+        if ((!isHasData) && (sendParam->currSendFileIndex < sendParam->dirInfo.filesCnt))
+        {
+            goto SEND_NEXT_DATA;
+        }
+    }
+    else
+    {
+        sendParam->currSendMinIndex = 288;
+    }
+    UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,currSendFileIndex=%d,currSendHourIndex=%d,dirInfo.filesCnt=%d", __func__,sendParam->currSendFileIndex,sendParam->currSendHourIndex,sendParam->dirInfo.filesCnt);
+    if ((sendParam->currSendFileIndex == sendParam->dirInfo.filesCnt)
+        && (sendParam->currSendMinIndex == 288))
+    {
+        sendSize = 4;
+        response[1] = 0xfa;
+        response[2] = 0xfd;
+        response[3] = sendParam->crc;
+        UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,stop", __func__);
+        uteApplicationCommonSyncDataTimerStop();
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+        ute_module_systemtime_time_t time;
+        uteModuleSystemtimeGetTime(&time);
+        ute_module_systemtime_measure_time_t setTime;
+        memset(&setTime,0,sizeof(ute_module_systemtime_measure_time_t));
+        setTime.year = time.year;
+        setTime.month = time.month;
+        setTime.day = time.day;
+        setTime.hour = time.hour;
+        setTime.min = time.min;
+        setTime.sec = time.sec;
+        uteModuleBloodoxygenSetSyncTime(setTime);
+#endif
+    }
+    if (sendSize == 20)
+    {
+        uteModuleCrc8Bit(&sendParam->crc, &response[2], 18);
+    }
+    uteModulePlatformMemoryFree(tempDataBuff);
+    uteModulePlatformMemoryFree(dataBuff);
+    uteModuleProfileBleSendToPhone(&response[0], sendSize);
+}
+/**
+*@brief        准备开始发送血氧数据
+*@details
+*@param[in]  需要同步的数据时间戳
+*@author       wuhuowang
+*@date       2022-11-19
+*/
+void uteModuleBloodoxygenStartSendAutoTestHistoryData(ute_module_systemtime_time_t time)
+{
+    ute_application_sync_data_param_t *param;
+
+    uteApplicationCommonGetSyncDataParam(&param);
+    param->crc = 0;
+    param->time = time;
+    if (param->time.year == 0)
+    {
+        param->isAllData = true;
+    }
+    param->currSendFileIndex = 0;
+    param->currSendHourIndex = 0;
+    param->currSendMinIndex = 0;
+    param->dataBuffSize = 12 * 24 + 4;
+    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_BLOODOXYGEN_AUTO_DATA_DIR, &param->dirInfo, NULL);
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+    int diffday = 0;
+    ute_module_systemtime_time_t curryTime;
+    uteModuleSystemtimeGetTime(&curryTime);
+    if(uteModuleBloodoxygenData.syncTime.year == 0)
+    {
+        diffday = 0;
+    }
+    else
+    {
+        diffday = uteModuleSystemtimeGetDiffDay(uteModuleBloodoxygenData.syncTime.year,uteModuleBloodoxygenData.syncTime.month,uteModuleBloodoxygenData.syncTime.day,curryTime.year,curryTime.month,curryTime.day);
+    }
+    if((diffday >= 0)&&(diffday <= UTE_MODULE_BLOODOXYGEN_SAVE_DATA_MAX_DAYS))
+    {
+        if((param->dirInfo.filesCnt - diffday) > 0)
+        {
+            param->currSendFileIndex = param->dirInfo.filesCnt - diffday - 1;
+        }
+    }
+#endif
+    uteApplicationCommonRegisterSyncDataTimerFunction(uteModuleBloodoxygenSendHistoryData);
+    uteApplicationCommonSyncDataTimerStart();
+    UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s", __func__);
+}
+#else
 /**
 *@brief        保存血氧数据数据，每10分钟一条数据
 *@details      每天保存一个文件，自动保存
@@ -636,6 +885,7 @@ void uteModuleBloodoxygenStartSendAutoTestHistoryData(ute_module_systemtime_time
     UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s", __func__);
 
 }
+#endif
 /**
 *@brief        删除血氧数据
 *@details

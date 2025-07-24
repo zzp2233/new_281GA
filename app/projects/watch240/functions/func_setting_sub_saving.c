@@ -3,6 +3,7 @@
 #include "ute_module_sport.h"
 #include "ute_application_common.h"
 #include "ute_module_gui_common.h"
+#include "ute_module_settingremind.h"
 
 #if UTE_MODULE_POWER_SAVING_SUPPORT
 
@@ -31,7 +32,7 @@ static const u32 tbl_saving_switch_res[] =
     UI_BUF_I341001_28_SET_SWITCH_CLOSE_BUTTON_BIN,  //OFF
 };
 
-//抬腕亮屏页面
+//省电模式页面
 compo_form_t *func_set_sub_saving_form_create(void)
 {
     //新建窗体
@@ -83,7 +84,7 @@ compo_form_t *func_set_sub_saving_form_create(void)
 }
 
 #endif
-//抬腕亮屏事件处理
+//省电模式事件处理
 static void func_set_sub_saving_process(void)
 {
     compo_cardbox_t * card = compo_getobj_byid(COMPO_CARD_1);
@@ -156,13 +157,20 @@ static void func_saving_button_click(void)
             {
                 compo_cardbox_icon_set(cardbox, 0, tbl_saving_switch_res[1]);
             }
+//#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+//            if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_SAVING))
+//            {
+//                uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_SAVING);
+//                uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
+//            }
+//#endif
             tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
         }
     }
 
 }
 
-//抬腕亮屏功能消息处理
+//省电模式功能消息处理
 static void func_set_sub_saving_message(size_msg_t msg)
 {
     //f_saving_t *f_saving = (f_saving_t *)func_cb.f_cb;
@@ -177,7 +185,7 @@ static void func_set_sub_saving_message(size_msg_t msg)
     }
 }
 
-//进入抬腕亮屏功能
+//进入省电模式功能
 static void func_set_sub_saving_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_saving_t));
@@ -185,13 +193,13 @@ static void func_set_sub_saving_enter(void)
 
 }
 
-//退出抬腕亮屏功能
+//退出省电模式功能
 static void func_set_sub_saving_exit(void)
 {
     func_cb.last = FUNC_SET_SUB_SAVING;
 }
 
-//抬腕亮屏功能
+//省电模式功能
 void func_set_sub_saving(void)
 {
     printf("%s\n", __func__);

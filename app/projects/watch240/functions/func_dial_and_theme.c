@@ -344,8 +344,8 @@ void func_dial_and_theme_icon_click(void)
 static void func_dial_and_theme_list_message(size_msg_t msg)
 {
 // #if (GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT)
-    f_dat_list_t *f_dial_and_theme = (f_dat_list_t *)func_cb.f_cb;
-    compo_listbox_t *listbox = f_dial_and_theme->listbox;
+//    f_dat_list_t *f_dial_and_theme = (f_dat_list_t *)func_cb.f_cb;
+//    compo_listbox_t *listbox = f_dial_and_theme->listbox;
     switch (msg)
     {
         case MSG_CTP_CLICK:

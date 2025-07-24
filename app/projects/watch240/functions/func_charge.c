@@ -1964,10 +1964,10 @@ static void func_charge_enter(void)
 static void func_charge_exit(void)
 {
     printf("%s\n", __func__);
-    f_charge_t *f_charge = (f_charge_t*)func_cb.f_cb;
     func_cb.last = FUNC_CHARGE;
 
 #if UTE_MODULE_BEDSIDE_MODE_LIGHT_LOW_SUPPORT
+    f_charge_t *f_charge = (f_charge_t*)func_cb.f_cb;
     if(uteModuleBedsideModeIsOpen())
     {
         tft_bglight_set_level(f_charge->light_level,false);

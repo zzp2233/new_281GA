@@ -22,6 +22,7 @@
 #include "ute_module_call.h"
 #include "ute_module_localRingtone.h"
 #include "ute_module_micrecord.h"
+#include "ute_module_quickReply.h"
 #if UTE_MODULE_EMOTION_PRESSURE_SUPPORT
 #include "ute_module_emotionPressure.h"
 #endif
@@ -248,6 +249,13 @@ void uteModuleMessageUteApplicationTaskHandler(ute_task_application_message_t *m
         case MSG_TYPE_MODULE_SPORT_GPS_LOCATION_STATE:
         {
             uteModuleSportGPSMsgHandler(param);
+        }
+        break;
+#endif
+#if UTE_MODUEL_QUICK_REPLY_SUPPORT
+        case MSG_TYPE_MODULE_QUICK_REPLY_READ_DATA:
+        {
+            uteModuleQuickReplyReadContentData();
         }
         break;
 #endif

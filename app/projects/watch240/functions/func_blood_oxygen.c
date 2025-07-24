@@ -676,7 +676,7 @@ static void func_blood_oxygen_date_refresh(void)
 
 static void func_blood_oxygen_layout_init(u8 state)
 {
-    f_blood_oxygen_t *f_bo = (f_blood_oxygen_t *)func_cb.f_cb;
+    //f_blood_oxygen_t *f_bo = (f_blood_oxygen_t *)func_cb.f_cb;
     compo_picturebox_t * picbox = compo_getobj_byid(COMPO_ID_PIC_BG);
     compo_textbox_t *text_tip = compo_getobj_byid(COMPO_ID_TXT_TMEE_TIP);
     compo_textbox_t *text_time = compo_getobj_byid(COMPO_ID_TXT_TMEE);

@@ -995,7 +995,7 @@ static u8 func_record_book_update(void)
 
 
 //设置已接、未接电话颜色
-static u32 call_record_set_text1_callback(u32 index)
+/*static u32 call_record_set_text1_callback(u32 index)
 {
     switch (record_tbl[index].callType)
     {
@@ -1013,7 +1013,7 @@ static u32 call_record_set_text1_callback(u32 index)
     }
 
     return COLOR_WHITE;
-}
+}*/
 
 #define CALL_TYPE_ICON_AREA                 (gui_image_get_size(UI_BUF_I341001_11_CALL_ICON_MIN_00_BIN))                  //通话记录类型图标显示区域, 如果图片输入0表示图标所占区域为0
 

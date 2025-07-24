@@ -37,6 +37,7 @@
 #include "ute_module_bedside_mode.h"
 #include "ute_module_emotionPressure.h"
 #include "ute_module_keysetfunc.h"
+#include "ute_module_settingremind.h"
 #include "ute_drv_led.h"
 #if UTE_MODULE_MAGNETIC_SUPPORT
 #include "ute_module_compass.h"
@@ -44,6 +45,7 @@
 #if UTE_MODULE_TIME_ZONE_SETTING_SUPPORT
 #include "ute_module_timezonesetting.h"
 #endif
+#include "ute_module_quickReply.h"
 #if 0
 #include "ute_drv_keys_common.h"
 #include "ute_module_bloodpressure.h"
@@ -62,7 +64,6 @@
 #include "ute_module_game.h"
 #include "ute_module_calculator.h"
 #include "ute_module_earphone.h"
-#include "ute_module_quickReply.h"
 #include "ute_module_gui_string.h"
 #include "ute_module_ecg.h"
 
@@ -281,6 +282,9 @@ void uteApplicationCommonStartupSecond(void)
 #endif
 #if UTE_MODULE_KEY_SET_FUNCTION_SUPPORT
         uteModuleKeySetFuncInit();
+#endif
+#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+        uteModuleSettingRemindInit();
 #endif
 #if UTE_MODULE_LOCK_SCREEN_SUPPORT
         uteModuleLockScreenInit();

@@ -506,7 +506,7 @@ static void func_display_sub_set_process(void)
 static void func_display_sub_set_message(size_msg_t msg)
 {
 
-    f_display_sub_set_t *f_display_set = (f_display_sub_set_t*) func_cb.f_cb;
+    //f_display_sub_set_t *f_display_set = (f_display_sub_set_t*) func_cb.f_cb;
     switch (msg)
     {
         case MSG_CTP_CLICK:
