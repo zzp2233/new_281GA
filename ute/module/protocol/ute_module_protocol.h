@@ -128,6 +128,7 @@
 #define CMD_SET_HRV_TEST                    0x5C
 #define CMD_SET_VARIOUS_MEASURE_TEST        0x5D
 #define CMD_ALIUPAY_CTRL                    0x60
+#define CMD_CUSTOM_REIMIND_SETTING          0x65
 #define CMD_METABOLISM_CTRL                 0x66
 #define CMD_GOTO_SCREEN                     0x9F
 

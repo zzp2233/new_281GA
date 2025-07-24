@@ -64,6 +64,11 @@ void uteModuleSystemtimeInit(void)
 #if APP_MODULE_RECEIVE_SAVE_TO_FILESYS_SUPPORT
     uteModuleFilesystemCreateDirectory(UTE_MODULE_FILESYSTEM_PROTOCAL_RECEIVE_DIR);
 #endif
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
+    uteModuleFilesystemCreateDirectory(UTE_MODULE_FILESYSTEM_CUSTOM_REMIND_DIR);
+    uteModuleSystemtimeReadReminderConfig();
+    //uteModuleSystemtimeCustomRemindInitData();
+#endif
     uteModuleSystemtimeReadConfig();
     memset(&systemTimeRegisterData,0,sizeof(ute_module_systemtime_register_t));
     uteLanguageCommonSelect(systemTime.languageId);
@@ -1369,6 +1374,9 @@ void uteModuleSystemtimeSecondCb(void)
 #if UTE_MODULE_LOCAL_SET_MENSTRUAL_CYCLE_SUPPORT && UTE_MODULE_SCREENS_MENSTRUAL_NOTIFY_SUPPORT
             uteModuleMenstrualCycleRemindCb();
 #endif
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
+            uteModuleSystemtimeCustomRemindCb();
+#endif
 #if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
             if(uteModuleGuiCommonIsInScreenSaver())
             {
@@ -2309,4 +2317,651 @@ void ute_moduleSystemtimeAlarmSetLabel(uint8_t index, uint16_t label)
 }
 #endif
 
+#endif
+
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
+static ute_module_systemtime_custom_remind_t systemRemind;
+static uint8_t systemRemindBuf[APP_CUSTOM_REMIND_SETTING_MAX_CNT * APP_CUSTOM_REMIND_SETTING_DAY_SIZE];
+
+void uteModuleSystemtimeCustomRemindInitData(void)
+{
+    uint8_t i = 0;
+    uint8_t j = 0;
+
+    systemRemind.remindTotalCnt = APP_CUSTOM_REMIND_SETTING_MAX_CNT;
+    for (i = 0; i < APP_CUSTOM_REMIND_SETTING_MAX_CNT; i ++)
+    {
+        systemRemind.remindParam[i].year = 2024;
+        systemRemind.remindParam[i].month = 1;
+        systemRemind.remindParam[i].day = 25 + i;
+        for (j = 0; j < 5; j ++)
+        {
+            systemRemind.remindParam[i].oneDayRemind[j].type = j;
+            systemRemind.remindParam[i].oneDayRemind[j].isOpen = j % 2;
+            systemRemind.remindParam[i].oneDayRemind[j].hour = j * 3 + 5;
+            systemRemind.remindParam[i].oneDayRemind[j].min = j * 3 + 10;
+        }
+    }
+}
+
+/**
+*@brief             保存提醒数据
+*@details
+*@return
+*@author      wuhuowang
+*@date        2024-01-22
+*/
+void uteModuleSystemTimeSaveRemindData(uint8_t *data, uint16_t length)
+{
+    uint8_t path[30];
+    void *file;
+//    int32_t fileSize = 0;
+
+    uteModuleSystemTimeDeleteRemindData();
+    memset(&path[0], 0, 30);
+    sprintf((char *)&path[0], "%s/%02d", UTE_MODULE_FILESYSTEM_CUSTOM_REMIND_DIR, 0);
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,save file=%s", __func__, &path[0]);
+    if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_WRONLY | FS_O_CREAT))
+    {
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_END);
+//        fileSize = uteModuleFilesystemGetFileSize(file);
+//        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,fileSize=%d", __func__, fileSize);
+        uteModuleFilesystemWriteData(file, data, length);
+        uteModuleFilesystemCloseFile(file);
+    }
+}
+
+/**
+*@brief  读取提醒数据
+*@details
+*@author        wuhuowang
+*@date        2024-01-22
+*/
+void uteModuleSystemtimeReadRemindData(void)
+{
+    uint8_t path[30];
+    uint8_t *readBuff = uteModulePlatformMemoryAlloc(APP_CUSTOM_REMIND_SETTING_MAX_CNT * sizeof(ute_module_systemtime_oneday_remind_t));
+    void *file;
+    int32_t fileSize = 0;
+
+    memset(&path[0], 0, sizeof(path));
+    sprintf((char *)&path[0], "%s/%02d", UTE_MODULE_FILESYSTEM_CUSTOM_REMIND_DIR, 0x00);
+    if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_END);
+        fileSize = (uint32_t)uteModuleFilesystemGetFileSize(file);
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,fileSize=%d", __func__, fileSize);
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemReadData(file, &readBuff[0], fileSize);
+        uteModuleFilesystemCloseFile(file);
+        uteModuleSystemtimeSaveAllRemindData(readBuff, fileSize, false);
+    }
+    uteModulePlatformMemoryFree(readBuff);
+}
+
+/**
+*@brief             删除从APP接收到的数据
+*@details
+*@return
+*@author      wuhuowang
+*@date        2024-01-22
+*/
+void uteModuleSystemTimeDeleteRemindData(void)
+{
+    uint8_t path[30];
+    uint8_t i = 0;
+    ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
+
+    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_CUSTOM_REMIND_DIR, dirInfo, NULL);
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,dirInfo->filesCnt=%d", __func__, dirInfo->filesCnt);
+    if (dirInfo->filesCnt > 0)
+    {
+        for (i = 0; i < dirInfo->filesCnt; i ++)
+        {
+            memset(&path[0], 0, 30);
+            sprintf((char *)&path[0],"%s/%s", UTE_MODULE_FILESYSTEM_CUSTOM_REMIND_DIR, &dirInfo->filesName[i][0]);
+            UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,del file=%s", __func__, &path[i]);
+            uteModuleFilesystemDelFile(&path[0]);
+        }
+    }
+    uteModulePlatformMemoryFree(dirInfo);
+}
+
+/**
+*@brief             手表端操作获取提醒数据
+*@details
+*@return
+*@author      wuhuowang
+*@date        2024-01-22
+*/
+void uteModuleSystemTimeResetRemindData(void)
+{
+    systemRemind.remindTotalCnt = 0;
+    uteModuleSystemtimeSaveReminderConfig();
+    memset(systemRemindBuf, 0, sizeof(systemRemindBuf));
+    uteModuleSystemTimeSaveRemindData(systemRemindBuf, APP_CUSTOM_REMIND_SETTING_MAX_CNT * APP_CUSTOM_REMIND_SETTING_DAY_SIZE);
+}
+/**
+*@brief             手表端操作获取提醒数据
+*@details
+*@return
+*@author      wuhuowang
+*@date        2024-01-22
+*/
+void uteModuleSystemTimeGetRemindDataFromWatch(void)
+{
+    //uint16_t totalSize = APP_CUSTOM_REMIND_SETTING_MAX_CNT * APP_CUSTOM_REMIND_SETTING_DAY_SIZE;
+    //uint8_t *readBuff = uteModulePlatformMemoryAlloc(totalSize);
+    uint8_t i = 0;
+    uint8_t j = 0;
+    uint16_t index = 0;
+
+    memset(systemRemindBuf, 0, sizeof(systemRemindBuf));
+    for (i = 0; i < APP_CUSTOM_REMIND_SETTING_MAX_CNT; i ++)
+    {
+        systemRemindBuf[index ++] = (systemRemind.remindParam[i].year) >> 8 & 0xFF;
+        systemRemindBuf[index ++] = systemRemind.remindParam[i].year & 0xFF;
+        systemRemindBuf[index ++] = systemRemind.remindParam[i].month;
+        systemRemindBuf[index ++] = systemRemind.remindParam[i].day;
+        for (j = 0; j < APP_CUSTOM_REMIND_SETTING_DAY_CNT; j ++)
+        {
+            systemRemindBuf[index ++] = systemRemind.remindParam[i].oneDayRemind[j].type;
+            systemRemindBuf[index ++] = systemRemind.remindParam[i].oneDayRemind[j].isOpen;
+            systemRemindBuf[index ++] = systemRemind.remindParam[i].oneDayRemind[j].hour;
+            systemRemindBuf[index ++] = systemRemind.remindParam[i].oneDayRemind[j].min;
+        }
+    }
+    //uteModulePlatformMemoryFree(readBuff);
+}
+/**
+*@brief             手表端操作保存提醒数据
+*@details
+*@return
+*@author      wuhuowang
+*@date        2024-01-22
+*/
+void uteModuleSystemTimeSaveRemindDataByWatch(void)
+{
+    uint16_t totalSize = APP_CUSTOM_REMIND_SETTING_MAX_CNT * APP_CUSTOM_REMIND_SETTING_DAY_SIZE;
+
+    uteModuleSystemTimeGetRemindDataFromWatch();
+    uteModuleSystemTimeSaveRemindData(systemRemindBuf, totalSize);
+}
+
+/**
+*@brief  读取祈祷提醒参数
+*@details
+*@author        wuhuowang
+*@date        2024-01-22
+*/
+void uteModuleSystemtimeReadReminderConfig(void)
+{
+    void *file=NULL;
+    uint8_t readbuff[4];
+
+    memset(&systemRemind, 0, sizeof(ute_module_systemtime_custom_remind_t));
+    memset(&readbuff[0], 0, 4);
+    uteModuleSystemtimeReadRemindData();
+    readbuff[0] = DEFAULT_APP_CUSTOM_REMIND_SUPPORT;
+    readbuff[1] = APP_CUSTOM_REMIND_SETTING_MAX_CNT;
+    readbuff[2] = APP_CUSTOM_REMIND_SETTING_DAY_CNT;
+    readbuff[3] = APP_CUSTOM_REMIND_SETTING_DAY_SIZE;
+
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_REMIND_INFO, &file, FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemReadData(file, &readbuff[0], 4);
+        uteModuleFilesystemCloseFile(file);
+    }
+    systemRemind.isSupport = readbuff[0];
+    systemRemind.remindTotalCnt = readbuff[1];
+}
+
+/**
+*@brief  保存祈祷提醒参数
+*@details
+*@author        wuhuowang
+*@date        2024-01-22
+*/
+void uteModuleSystemtimeSaveReminderConfig(void)
+{
+    /*! 保存到文件zn.zeng, 2021-08-18  */
+    void *file;
+    uint8_t writebuff[4];
+    writebuff[0] = systemRemind.isSupport;
+    writebuff[1] =  systemRemind.remindTotalCnt;
+    writebuff[2] = APP_CUSTOM_REMIND_SETTING_DAY_CNT;
+    writebuff[3] = APP_CUSTOM_REMIND_SETTING_DAY_SIZE;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_REMIND_INFO, &file, FS_O_WRONLY | FS_O_CREAT))
+    {
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemWriteData(file, &writebuff[0], 4);
+        uteModuleFilesystemCloseFile(file);
+    }
+}
+
+/**
+*@brief  发送祈祷设置
+*@details
+*@param
+*@author        wuhuowang
+*@date        2024-01-04
+*/
+void uteModuleSystemtimeStartSendCustomRemindData(void)
+{
+    ute_application_sync_data_param_t *sendParam;
+    uteApplicationCommonGetSyncDataParam(&sendParam);
+    uint8_t sendSize = 0;
+    uint16_t sendMaxLenth = sendParam->currSendMtuSize - 3;   //每个包发送多少字节
+    uint16_t responseBufferSize = 3 + sendMaxLenth;           //每个包发送的运动数据需要开多大的buffer
+    uint8_t *response = uteModulePlatformMemoryAlloc(responseBufferSize);
+    memset(response, 0, responseBufferSize);
+    response[0] = CMD_CUSTOM_REIMIND_SETTING;
+    response[1] = systemRemind.sendCmdType;//查询指令
+    response[2] = sendParam->currSendMinIndex;//第几个包
+    sendSize = 3;
+
+#if 10
+    if (systemRemind.sendDataLenth >= APP_CUSTOM_REMIND_SETTING_MAX_CNT * APP_CUSTOM_REMIND_SETTING_DAY_SIZE)
+    {
+        //end
+        response[2] = 0xFD;
+        response[3] = sendParam->crc;
+        sendSize = 4;
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s, has send cnt = %d", __func__,systemRemind.sendDataLenth);
+    }
+    else
+    {
+        uint8_t sendOffset = 0;
+        for (uint8_t i = systemRemind.remindIndex; i < APP_CUSTOM_REMIND_SETTING_MAX_CNT * APP_CUSTOM_REMIND_SETTING_DAY_SIZE; i ++)
+        {
+            if (sendSize + 1 <= sendMaxLenth)
+            {
+                response[3 + sendOffset] = systemRemindBuf[systemRemind.sendDataLenth ++];
+                sendOffset += 1;
+                sendSize += 1;
+            }
+            else
+            {
+                systemRemind.remindIndex = systemRemind.sendDataLenth;
+                UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s, systemRemind.remindIndex = %d", __func__,systemRemind.remindIndex);
+                break;
+            }
+        }
+    }
+#else
+    if (systemRemind.sendRemindingIndex == 0)
+    {
+        // end
+        response[2] = 0xFD;
+        response[3] = sendParam->crc;
+        sendSize = 4;
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s, has send alarm cnt = %d", __func__,hasSendAlarmCnt);
+    }
+    else
+    {
+        uint8_t sendOffset = 0;
+        for (uint8_t i = systemRemind.remindIndex; i < systemRemind.remindTotalCnt; i ++)
+        {
+            if (sendSize < 20)
+            {
+                response[3 + sendOffset] = (systemRemind.remindParam[i].year >> 8) & 0xff;
+                response[4 + sendOffset] = systemRemind.remindParam[i].year & 0xff;
+                response[5 + sendOffset] = systemRemind.remindParam[i].month;
+                response[6 + sendOffset] = systemRemind.remindParam[i].day;
+                response[7 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[0].type;
+                response[8 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[0].isOpen;
+                response[9 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[0].hour;
+                response[10 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[0].min;
+                response[11 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[1].type;
+                response[12 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[1].isOpen;
+                response[13 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[1].hour;
+                response[14 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[1].min;
+                response[15 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[2].type;
+                response[16 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[2].isOpen;
+                response[17 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[2].hour;
+                response[18 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[2].min;
+                response[19 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[3].type;
+                response[20 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[3].isOpen;
+                response[21 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[3].hour;
+                response[22 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[3].min;
+                response[23 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[4].type;
+                response[24 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[4].isOpen;
+                response[25 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[4].hour;
+                response[26 + sendOffset] = systemRemind.remindParam[i].oneDayRemind[4].min;
+                systemRemind.remindIndex ++;
+                systemRemind.sendRemindingIndex --;
+                sendSize += 24;
+            }
+        }
+    }
+#endif
+    if (response[2] == 0xFD)
+    {
+        uteApplicationCommonSyncDataTimerStop();
+    }
+    else
+    {
+        sendParam->currSendMinIndex ++;
+        uteModuleCrc8Bit(&sendParam->crc, &response[2], sendSize - 2);
+    }
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s, sendSize = %d", __func__, sendSize);
+    uteModuleProfileBle50SendToPhone(&response[0], sendSize);
+    uteModulePlatformMemoryFree(response);
+}
+
+/**
+*@brief  开始发送所有祈祷设置
+*@details
+*@author        wuhuowang
+*@date        2024-01-04
+*/
+void uteModuleSystemtimeSendAllCustomRemindData(void)
+{
+    ute_application_sync_data_param_t *param;
+    uteApplicationCommonGetSyncDataParam(&param);
+    param->crc = 0;
+    param->currSendMinIndex = 0; //用作发送的包数量
+    param->currSendFileIndex = 0; //已发送的闹钟数据的长度
+    param->currSendMtuSize = uteApplicationCommonGetMtuSize();
+    param->currSendFileSize = systemRemind.remindTotalCnt; //有效闹钟个数
+    systemRemind.remindIndex = 0;
+    systemRemind.sendRemindingIndex = systemRemind.remindTotalCnt;
+    systemRemind.sendDataLenth = 0;
+    uteApplicationCommonRegisterSyncDataTimerFunction(uteModuleSystemtimeStartSendCustomRemindData);
+    uteModuleSystemTimeGetRemindDataFromWatch();
+    uteApplicationCommonSyncDataTimerStart();
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,remindTotalCnt = %d", __func__,systemRemind.remindTotalCnt);
+}
+
+/**
+*@brief  设置发送所有祈祷设置类型
+*@details 查询指令或者主动上报指令
+*@author        wuhuowang
+*@date        2024-01-13
+*/
+void uteModuleSystemtimeSetSendCustomRemindType(uint8_t type)
+{
+    systemRemind.sendCmdType = type;
+}
+
+/**
+*@brief  修改设置后主动发送所有祈祷设置
+*@details
+*@author        wuhuowang
+*@date        2024-01-13
+*/
+void uteModuleSystemtimeReportAllCustomRemindData(void)
+{
+    uteModuleSystemtimeSetSendCustomRemindType(0xAB);
+    uteModuleSystemtimeSendAllCustomRemindData();
+}
+
+/**
+*@brief  设置是否支持祈祷设置功能
+*@details
+*@author        wuhuowang
+*@date        2024-01-13
+*/
+void uteModuleSystemtimeSetSupportRemindSetting(bool flag)
+{
+    systemRemind.isSupport = flag;
+    uteModuleSystemtimeSaveReminderConfig();
+}
+
+/**
+*@brief  获取是否支持祈祷设置功能
+*@details
+*@author        wuhuowang
+*@date        2024-01-13
+*/
+bool uteModuleSystemtimeGetSupportRemindSetting(void)
+{
+    return systemRemind.isSupport;
+}
+
+/**
+*@brief  获取祈祷设置提醒数量
+*@details
+*@author        wuhuowang
+*@date        2024-01-13
+*/
+uint8_t uteModuleSystemtimeGetRemindTotalCnt(void)
+{
+    return systemRemind.remindTotalCnt;
+}
+
+/**
+*@brief  获取祈祷设置提醒index
+*@details
+*@author        wuhuowang
+*@date        2024-01-13
+*/
+uint8_t uteModuleSystemtimeGetRemindIndex(void)
+{
+    if (systemRemind.isRemindingIndex < APP_CUSTOM_REMIND_SETTING_DAY_CNT)
+        return systemRemind.isRemindingIndex;
+    else
+        return 0;
+}
+
+/**
+*@brief  设置接收数据长度
+*@details
+*@author        wuhuowang
+*@date        2024-01-13
+*/
+void uteModuleSystemtimeSetCustomRemindLenth(uint16_t value)
+{
+    systemRemind.receiveDataLenth = value;
+}
+
+/**
+*@brief  获取接收数据长度
+*@details
+*@author        wuhuowang
+*@date        2024-01-13
+*/
+uint16_t uteModuleSystemtimeGetCustomRemindLenth(void)
+{
+    return systemRemind.receiveDataLenth;
+}
+
+/**
+*@brief  获取当前时间是否有祈祷设置
+*@details
+*@author        wuhuowang
+*@date        2024-01-13
+*/
+bool uteModuleSystemtimeGetRemindSettingHaveData(void)
+{
+    bool ret =false;
+    uint8_t i = 0;
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
+    for (i = 0; i < APP_CUSTOM_REMIND_SETTING_MAX_CNT; i ++)
+    {
+        if (time.year == systemRemind.remindParam[i].year
+            && time.month == systemRemind.remindParam[i].month
+            && time.day == systemRemind.remindParam[i].day)
+        {
+            ret = true;
+            break;
+        }
+    }
+    return ret;
+}
+
+/**
+*@brief  解析接收到的数据
+*@details
+*@author        wuhuowang
+*@date        2024-01-13
+*/
+void uteModuleSystemtimeProcessRemindData(void)
+{
+    uint8_t path[30];
+    uint8_t *readBuff = uteModulePlatformMemoryAlloc(APP_CUSTOM_REMIND_SETTING_MAX_CNT * sizeof(ute_module_systemtime_oneday_remind_t));
+    void *file;
+    int32_t fileSize = 0;
+
+    memset(&path[0], 0, sizeof(path));
+    sprintf((char *)&path[0], "%s/%02d", UTE_MODULE_FILESYSTEM_PROTOCAL_RECEIVE_DIR, 0x04);
+    if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_END);
+        fileSize = (uint32_t)uteModuleFilesystemGetFileSize(file);
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,fileSize=%d %d", __func__, fileSize, systemAlarms.receiveDataOffset);
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemReadData(file, &readBuff[0], fileSize);
+        uteModuleFilesystemCloseFile(file);
+        if (systemRemind.receiveDataLenth == fileSize)
+            uteModuleSystemtimeSaveAllRemindData(readBuff, systemRemind.receiveDataLenth, true);
+    }
+    uteModulePlatformMemoryFree(readBuff);
+}
+
+/**
+*@brief  保存所有祈祷设置提醒
+*@details
+*@param[in] uint8_t *receiveData 接收数据
+*@param[in] uint16_t length 数据长度
+*@author        wuhuowang
+*@date        2024-01-13
+*/
+void uteModuleSystemtimeSaveAllRemindData(uint8_t *receiveData, uint16_t length, bool saveFlag)
+{
+    uint8_t i = 0;
+    uint8_t j = 0;
+    uint8_t totalCnt = 0;//个数
+    uint16_t numRemindDataLen = 0;
+
+    totalCnt = length / APP_CUSTOM_REMIND_SETTING_DAY_SIZE;
+    for (i = 0; i < totalCnt; i ++)
+    {
+        systemRemind.remindParam[i].year = (receiveData[numRemindDataLen + 0] << 8) | receiveData[numRemindDataLen + 1];
+        systemRemind.remindParam[i].month = receiveData[numRemindDataLen + 2];
+        systemRemind.remindParam[i].day = receiveData[numRemindDataLen + 3];
+        for (j = 0; j < APP_CUSTOM_REMIND_SETTING_DAY_CNT; j ++)
+        {
+            systemRemind.remindParam[i].oneDayRemind[j].type = receiveData[j * 4 + numRemindDataLen + 4];
+            systemRemind.remindParam[i].oneDayRemind[j].isOpen = receiveData[j * 4 + numRemindDataLen + 5];
+            systemRemind.remindParam[i].oneDayRemind[j].hour = receiveData[j * 4 + numRemindDataLen + 6];
+            systemRemind.remindParam[i].oneDayRemind[j].min = receiveData[j * 4 + numRemindDataLen + 7];
+        }
+        numRemindDataLen += APP_CUSTOM_REMIND_SETTING_DAY_SIZE;
+    }
+    if (totalCnt > 0 && saveFlag == true)
+    {
+        uteModuleSystemTimeSaveRemindData(receiveData, length);
+        systemRemind.remindTotalCnt = totalCnt;
+        uteModuleSystemtimeSaveReminderConfig();
+    }
+}
+
+/**
+*@brief  获取所有祈祷设置提醒
+*@details
+*@param[in] ute_module_systemtime_custom_remind_t *data  传入要获取祈祷提醒的指针
+*@author        wuhuowang
+*@date        2024-01-13
+*/
+void uteModuleSystemtimeGetRemindData(ute_module_systemtime_custom_remind_t *data)
+{
+    uteModulePlatformTakeMutex(uteModuleSystemtimeMute);
+    memcpy(data, &systemRemind, sizeof(ute_module_systemtime_custom_remind_t));
+    uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
+}
+
+/**
+*@brief   设置祈祷设置提醒
+*@details
+*@author       wuhuowang
+*@date       2024-01-13
+*/
+void uteModuleSystemtimeSetRemindData(ute_module_systemtime_custom_remind_t *data)
+{
+    uteModulePlatformTakeMutex(uteModuleSystemtimeMute);
+    memcpy(&systemRemind, data, sizeof(ute_module_systemtime_custom_remind_t));
+    uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
+    uteModuleSystemTimeSaveRemindDataByWatch();
+}
+
+/**
+*@brief  祈祷提醒函数
+*@details
+*@author        wuhuowang
+*@date        2024-01-13
+*/
+void uteModuleSystemtimeCustomRemindShow(uint8_t index)
+{
+    if (!uteApplicationCommonIsPowerOn())
+    {
+        return;
+    }
+    if (uteModuleGuiCommonGetCurrentScreenId() == UTE_MOUDLE_SCREENS_OTA_ID)
+    {
+        return;
+    }
+#if UTE_BT30_CALL_SUPPORT
+    uint disp_status = bsp_bt_disp_status();
+    if (uteModuleGuiCommonGetCurrentScreenId() == FUNC_BT_CALL || disp_status >= BT_STA_INCOMING)
+    {
+        return;
+    }
+#endif
+    systemRemind.isRemindingIndex = index;
+    // uteTaskGuiStartScreen(UTE_MODULE_SCREENS_CUSTOM_REMIND_ID); //跳转提醒界面
+    uteDrvMotorStart(500, 500, 2);
+#if 0//UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
+    if (!uteModuleLocalRingtoneGetMuteStatus())
+    {
+        uteModuleLocalRingtonePlayRing(RINGTON_TYPE_ALARM);
+    }
+#endif
+
+}
+/**
+*@brief  祈祷提醒回调函数
+*@details
+*@author        wuhuowang
+*@date        2024-01-13
+*/
+void uteModuleSystemtimeCustomRemindCb(void)
+{
+    uint8_t i = 0;
+    uint8_t j = 0;
+    uint8_t activeDay = 0;
+    bool isValid = false;
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
+
+    if (time.sec == 0 && uteModuleSystemtimeGetSupportRemindSetting())
+    {
+        for (i = 0; i < APP_CUSTOM_REMIND_SETTING_MAX_CNT; i ++)
+        {
+            if (time.year == systemRemind.remindParam[i].year
+                && time.month == systemRemind.remindParam[i].month
+                && time.day == systemRemind.remindParam[i].day)
+            {
+                activeDay = i;
+                isValid = true;
+                break;
+            }
+        }
+        if (isValid == true)
+        {
+            for (j = 0; j < APP_CUSTOM_REMIND_SETTING_DAY_CNT; j ++)
+            {
+                if (systemRemind.remindParam[activeDay].oneDayRemind[j].isOpen
+                    && systemRemind.remindParam[activeDay].oneDayRemind[j].hour == time.hour
+                    && systemRemind.remindParam[activeDay].oneDayRemind[j].min == time.min)
+                {
+                    uteModuleSystemtimeCustomRemindShow(systemRemind.remindParam[activeDay].oneDayRemind[j].type);
+                    break;
+                }
+            }
+        }
+    }
+}
 #endif

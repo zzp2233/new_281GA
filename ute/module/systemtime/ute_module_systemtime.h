@@ -33,6 +33,11 @@
 /*!写入从APP接收内容目录 wuhuowang, 2022-12-16  */
 #define UTE_MODULE_FILESYSTEM_PROTOCAL_RECEIVE_DIR "protocolReceive"
 #endif
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
+/*!写入祈祷提醒设置 wuhuowang, 2024-01-04  */
+#define UTE_MODULE_FILESYSTEM_CUSTOM_REMIND_DIR "customRemind"
+#define UTE_MODULE_FILESYSTEM_SYSTEMPARM_REMIND_INFO  "systemparam/reminder"
+#endif
 
 /**
  * @brief       系统时间数据结构
@@ -150,6 +155,38 @@ typedef struct
     uint8_t sec;
 } ute_module_systemtime_measure_time_t;
 
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
+typedef struct
+{
+    uint8_t hour;
+    uint8_t min;
+    uint8_t type;/*提醒类型 */
+    bool isOpen;
+} ute_module_systemtime_one_remind_t;
+
+typedef struct
+{
+    uint16_t year;
+    uint8_t month;
+    uint8_t day;
+    ute_module_systemtime_one_remind_t oneDayRemind[APP_CUSTOM_REMIND_SETTING_DAY_CNT];
+} ute_module_systemtime_oneday_remind_t;
+
+typedef struct
+{
+    ute_module_systemtime_oneday_remind_t remindParam[APP_CUSTOM_REMIND_SETTING_MAX_CNT];
+    bool isSupport; //是否支持该功能
+    uint8_t remindIndex;      //显示索引
+    uint8_t remindTotalCnt;          //总个数
+    uint8_t isRemindingIndex;   /*!正在提醒中的提醒*/
+    uint8_t sendRemindingIndex;
+    uint16_t receiveDataLenth;
+    uint16_t sendDataLenth;
+    uint8_t receiveCrc;
+    uint8_t sendCmdType;
+} ute_module_systemtime_custom_remind_t;
+#endif
+
 typedef void (*ute_module_systemtime_reg_func_t)(void);
 
 /**
@@ -227,6 +264,30 @@ void uteModuleSystemTimeLocalSetHourMin(uint8_t hour,uint8_t min);
 #if APP_MODULE_RECEIVE_SAVE_TO_FILESYS_SUPPORT
 void uteModuleSystemTimeSaveReceiveData(uint8_t *data, uint8_t length, uint8_t index, bool isfirstFlag);
 void uteModuleSystemTimeDeleteReceiveData(void);
+#endif
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
+void uteModuleSystemTimeSaveRemindData(uint8_t *data, uint16_t length);
+void uteModuleSystemTimeDeleteRemindData(void);
+void uteModuleSystemtimeReadReminderConfig(void);
+void uteModuleSystemtimeSaveReminderConfig(void);
+void uteModuleSystemtimeCustomRemindInitData(void);
+void uteModuleSystemtimeStartSendCustomRemindData(void);
+void uteModuleSystemtimeSendAllCustomRemindData(void);
+void uteModuleSystemtimeSetSendCustomRemindType(uint8_t type);
+void uteModuleSystemtimeReportAllCustomRemindData(void);
+void uteModuleSystemtimeSetSupportRemindSetting(bool flag);
+bool uteModuleSystemtimeGetSupportRemindSetting(void);
+uint8_t uteModuleSystemtimeGetRemindTotalCnt(void);
+void uteModuleSystemtimeSetCustomRemindLenth(uint16_t value);
+uint16_t uteModuleSystemtimeGetCustomRemindLenth(void);
+void uteModuleSystemtimeProcessRemindData(void);
+void uteModuleSystemtimeSaveAllRemindData(uint8_t *receiveData, uint16_t length, bool saveFlag);
+void uteModuleSystemtimeGetRemindData(ute_module_systemtime_custom_remind_t *data);
+void uteModuleSystemtimeSetRemindData(ute_module_systemtime_custom_remind_t *data);
+void uteModuleSystemtimeCustomRemindCb(void);
+uint8_t uteModuleSystemtimeGetRemindIndex(void);
+void uteModuleSystemTimeResetRemindData(void);
+bool uteModuleSystemtimeGetRemindSettingHaveData(void);
 #endif
 
 ///适配中科平台接口（闹钟）
