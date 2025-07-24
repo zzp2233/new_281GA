@@ -429,10 +429,11 @@ static void func_sport_history_enter(void)
     func_cb.frm_main = func_sport_history_form_create();
     sport_history_t *sport_history = (sport_history_t *)func_cb.f_cb;
     u8 count = uteModuleSportsHistoryGetRecordTotalCnt();
+    sport_history->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
     page_move_info_t info =
     {
         .title_used = true,
-        .page_size = ((count + 1) * 118)+8,
+        .page_size = ((count + 1) * 118)+ 100,
         .page_count = 1,
         .quick_jump_perc = 40,
         .up_over_perc = count ? 1 : 0,
@@ -445,8 +446,13 @@ static void func_sport_history_enter(void)
 //退出运动功能
 static void func_sport_history_exit(void)
 {
+    sport_history_t *sport_history = (sport_history_t *)func_cb.f_cb;
     func_cb.last = FUNC_SPORT_HISTORY;
     uteModuleSportsHistoryRecordSetIsHistoryRecordData(false);
+    if (sport_history->ptm)
+    {
+        func_free(sport_history->ptm);
+    }
 }
 #else
 
