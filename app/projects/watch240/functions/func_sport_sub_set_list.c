@@ -554,7 +554,7 @@ static void func_sport_sub_set_list_message(size_msg_t msg)
             if(id == COMPO_ID_BTN_SURE)
             {
                 func_sport_set_icon_click();                //单击图标
-                uteModuleSportTargetSetIsNoTarget(false);
+                uteModuleSportTargetSetIsNoTarget(true);
             }
             break;
         default:

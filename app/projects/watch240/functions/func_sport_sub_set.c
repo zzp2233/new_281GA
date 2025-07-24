@@ -140,7 +140,7 @@ compo_form_t *func_sport_sub_set_form_create(void)
     textbox = compo_textbox_create(frm, 20);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,120,190,150, widget_text_get_max_height());
-    compo_textbox_set(textbox,uteModuleSportTargetGetIsNoTarget() ? "无目标":"设置目标");
+    compo_textbox_set(textbox,uteModuleSportTargetGetIsNoTarget() ? "设置目标":"无目标");
     txt_leng = widget_text_get_area(textbox->txt);
 
     pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_2_MOTION_TARGET_NEXT_BIN);
@@ -321,7 +321,7 @@ static void func_sport_set_page_click()
             func_cb.sta = FUNC_SPORT_SUB_SET_LIST;
             break;
         case COMPO_ID_BTN_NOGOL:
-            uteModuleSportTargetSetIsNoTarget(true);
+            uteModuleSportTargetSetIsNoTarget(false);
             compo_form_destroy(func_cb.frm_main);
             func_cb.frm_main = func_sport_sub_set_form_create();
             break;
