@@ -166,7 +166,7 @@ static void func_saving_sub_show_process(void)
         }
     }
 
-    /*compo_textbox_t *textdate = compo_getobj_byid(COMPO_ID_DATE);
+    compo_textbox_t *textdate = compo_getobj_byid(COMPO_ID_DATE);
     compo_textbox_t *textbatt = compo_getobj_byid(COMPO_ID_BATT);
     compo_picturebox_t *battpic = compo_getobj_byid(COMPO_ID_BATT_PIC);
     compo_number_t  *numHour  = compo_getobj_byid(COMPO_ID_TIME_HOUR);
@@ -206,7 +206,7 @@ static void func_saving_sub_show_process(void)
 
     memset(txt_buf, 0, sizeof(txt_buf));
     snprintf(txt_buf, sizeof(txt_buf), "%d", totalStepCnt);
-    compo_textbox_set(textstep, txt_buf);*/
+    compo_textbox_set(textstep, txt_buf);
 
     func_process();
 }
