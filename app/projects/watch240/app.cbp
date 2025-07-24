@@ -106,6 +106,7 @@
 			<Add directory="../../../ute/module/sportTarget" />
 			<Add directory="../../../ute/module/drinkwater" />
 			<Add directory="../../../ute/module/quickReply" />
+			<Add directory="../../../ute/module/settingRemind" />
 		</Compiler>
 		<Linker>
 			<Add option="-T$(TARGET_OBJECT_DIR)ram.o" />
@@ -342,6 +343,10 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="../../../ute/module/quickReply/ute_module_quickReply.h" />
+		<Unit filename="../../../ute/module/settingRemind/ute_module_settingremind.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../ute/module/settingRemind/ute_module_settingremind.h" />
 		<Unit filename="../../../ute/module/sleep/ute_module_sleep.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1214,6 +1219,9 @@
 		<Unit filename="functions/func_clock_cube.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_clock_dropdown_menu.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_clock_light_cube.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1447,6 +1455,9 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_setting.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="functions/func_setting_remind.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_setting_sub_about.c">

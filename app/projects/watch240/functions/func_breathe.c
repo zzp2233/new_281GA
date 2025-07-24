@@ -294,7 +294,7 @@ compo_form_t *func_breathe_form_create(void)
 //单击按钮
 static void func_breathe_button_click(void)
 {
-    f_breathe_t *f_breathe = (f_breathe_t *)func_cb.f_cb;
+    //f_breathe_t *f_breathe = (f_breathe_t *)func_cb.f_cb;
     int id = compo_get_button_id();
 
     switch(id)

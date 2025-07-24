@@ -37,6 +37,7 @@
 #include "ute_module_bedside_mode.h"
 #include "ute_module_emotionPressure.h"
 #include "ute_module_keysetfunc.h"
+#include "ute_module_settingremind.h"
 #include "ute_drv_led.h"
 #if UTE_MODULE_MAGNETIC_SUPPORT
 #include "ute_module_compass.h"
@@ -281,6 +282,9 @@ void uteApplicationCommonStartupSecond(void)
 #endif
 #if UTE_MODULE_KEY_SET_FUNCTION_SUPPORT
         uteModuleKeySetFuncInit();
+#endif
+#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+        uteModuleSettingRemindInit();
 #endif
 #if UTE_MODULE_LOCK_SCREEN_SUPPORT
         uteModuleLockScreenInit();

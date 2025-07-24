@@ -3,6 +3,7 @@
 #include "ute_module_sport.h"
 #include "ute_application_common.h"
 #include "ute_module_liftwrist.h"
+#include "ute_module_settingremind.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -784,7 +785,7 @@ static u16 func_set_sub_wrist_card_get_btn_id(point_t pt)
 static void func_set_sub_wrist_disp_update(void)
 {
     compo_cardbox_t* cardbox_wrist_all = compo_getobj_byid(ui_handle.wrist_all_card.id);
-    if (uteModuleLiftWristIsOpen()==0)                              //全天翻腕关闭状态
+    if (uteModuleLiftWristIsOpen() == 0)                              //全天翻腕关闭状态
     {
         compo_cardbox_icon_set(cardbox_wrist_all, ui_handle.wrist_all_card.icon[0].idx, ui_handle.wrist_all_card.icon[0].res_off);
     }
@@ -843,6 +844,13 @@ static void func_wrist_card_click(void)
                 uteModuleLiftWristSetOpenStatus(false);
                 uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_CLOSE);
             }
+#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+            if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_WRIST))
+            {
+                uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_WRIST);
+                uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
+            }
+#endif
         }
         else if (compo_id == ui_handle.wrist_def_card.id)         //定时翻腕
         {
@@ -866,6 +874,13 @@ static void func_wrist_card_click(void)
                 uteModuleLiftWristSetTime(0x1600);
                 msg_enqueue(MSG_CHECK_LANGUAGE);//使用切换语言中断，重新刷新数据
             }
+#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+            if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_WRIST))
+            {
+                uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_WRIST);
+                uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
+            }
+#endif
         }
         else if (compo_id == ui_handle.wrist_start_time.id)      //开始时间
         {

@@ -4,6 +4,7 @@
 #include "ute_drv_battery_common.h"
 #include "ute_drv_motor.h"
 #include "ute_module_message.h"
+#include "ute_module_charencode.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)

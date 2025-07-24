@@ -1739,7 +1739,7 @@ static void func_disturd_sub_move(void)
 
     if(f_disturd_set->touch_flag == true)
     {
-        s8 txt_buf[20];
+        char txt_buf[20];
         s32 dx, dy;
         f_disturd_set->touch_flag = ctp_get_dxy(&dx, &dy);
         if(f_disturd_set->touch_flag == true)//触摸状态
@@ -1790,7 +1790,7 @@ static void func_disturd_sub_move(void)
                     }
                     snprintf(txt_buf,sizeof(txt_buf),"%02d",f_disturd_set->disturd_min[idx-COMPO_ID_TXT_MIN_1]);
                     compo_textbox_set_forecolor(txt,idx==COMPO_ID_TXT_MIN_3 ? COLOR_WHITE : COLOR_GRAY);
-                    compo_textbox_set(txt,txt_buf);
+                    compo_textbox_set(txt, txt_buf);
                 }
             }
             else if(f_disturd_set->set_num_flag == SET_AM_PS)//上下午
@@ -3698,7 +3698,7 @@ static void func_disturd_sub_set_process(void)
 static void func_disturd_sub_set_message(size_msg_t msg)
 {
 
-    f_disturd_sub_set_t *f_disturd_set = (f_disturd_sub_set_t*) func_cb.f_cb;
+//    f_disturd_sub_set_t *f_disturd_set = (f_disturd_sub_set_t*) func_cb.f_cb;
     switch (msg)
     {
         case MSG_CTP_CLICK:
