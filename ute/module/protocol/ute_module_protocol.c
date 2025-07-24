@@ -2470,6 +2470,11 @@ void uteModuleProtocolSyncAddressBook(uint8_t*receive,uint8_t length)
         uteModuleCallSyncAddressBookEnd();
         uteModuleProfileBleSendToPhone(&receive[0],3);
     }
+    else if(receive[1] == 0xBA)
+    {
+        uteModuleCallDeleteAllBookData();
+        uteModuleProfileBleSendToPhone(&receive[0],2);
+    }
 #if UTE_MODUEL_CALL_SOS_CONTACT_SUPPORT
     else if(receive[1] == 0xAA)
     {
@@ -2498,6 +2503,17 @@ void uteModuleProtocolSyncAddressBook(uint8_t*receive,uint8_t length)
     {
         uteModuleCallSyncSosContactStart();
         uteModuleProfileBleSendToPhone(&receive[0],2);
+    }
+    else if (receive[1] == 0xAF)
+    {
+#if APP_MODULE_CALL_SOS_SWITCH_SUPPORT
+        ute_custom_setting_info_t cutsomSetting;
+
+        uteApplicationCommonGetCustomSettingInfo(&cutsomSetting);
+        cutsomSetting.isSOSDialEnable = receive[2];
+        uteApplicationCommonSetCustomSettingInfo(&cutsomSetting);
+        uteModuleProfileBleSendToPhone(&receive[0], 3);
+#endif
     }
 #endif
 }
