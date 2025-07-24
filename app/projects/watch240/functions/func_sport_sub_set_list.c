@@ -151,7 +151,7 @@ static compo_form_t* set_time_list_creat(void)
         {
             f_sport_sub_set_list->breathe_min[i]  = txt_data[i];
         }
-        f_sport_sub_set_list->min  = txt_data[2];
+        f_sport_sub_set_list->min = f_sport_sub_set_list->breathe_min[2] / 10;
     }
     page_type = TIME_PAGE;
     return frm;
@@ -204,7 +204,7 @@ static compo_form_t* set_kcal_list_creat(void)
         {
             f_sport_sub_set_list->breathe_min[i]  = txt_data[i];
         }
-        f_sport_sub_set_list->min  = txt_data[2];
+        f_sport_sub_set_list->min = (f_sport_sub_set_list->breathe_min[2] - 50 )/ 50;
     }
 
     page_type = KCAL_PAGE;
@@ -260,17 +260,19 @@ static void func_sport_set_time_move(void)
                 if(page_type == TIME_PAGE)
                 {
                     func_sport_taget_get_timer(&f_sport_sub_set_list->min,f_sport_sub_set_list->breathe_min,set_offset);///获取时间
+                    f_sport_sub_set_list->min = f_sport_sub_set_list->breathe_min[2] / 10;
                 }
                 else if (page_type == KCAL_PAGE)
                 {
                     func_sport_taget_get_kcal(&f_sport_sub_set_list->min,f_sport_sub_set_list->breathe_min,set_offset);///获取时间
+                    f_sport_sub_set_list->min = (f_sport_sub_set_list->breathe_min[2] - 50 )/ 50;
                 }
                 else
                 {
                     ;
                 }
                 f_sport_sub_set_list->num_offset = dy/TXT_SPACING;
-                f_sport_sub_set_list->min = f_sport_sub_set_list->breathe_min[2];
+                printf("czh line %d,f_sport_sub_set_list->num_offset = %d\n",__LINE__,f_sport_sub_set_list->num_offset);
             }
             for(int idx=COMPO_ID_TXT_1; idx<=COMPO_ID_TXT_5; idx++) ///创建滑动文本
             {
@@ -334,12 +336,12 @@ static void func_sport_set_icon_click()
     {
         case TIME_PAGE:
             printf("line %d,id = %d\n",__LINE__,uteModuleSportTargetGetShowIndex());
-            uteModuleSportTargetSetTimeGoal(f_sport_sub_set_list->min*60);
+            uteModuleSportTargetSetTimeGoal(f_sport_sub_set_list->min*60 * 10);
             printf("line %d,get = %d\n",__LINE__,uteModuleSportTargetGetTimeGoal());
             break;
         case KCAL_PAGE:
             printf("line %d,id = %d",__LINE__,uteModuleSportTargetGetShowIndex());
-            uteModuleSportTargetSetKcalGoal(f_sport_sub_set_list->min);
+            uteModuleSportTargetSetKcalGoal(f_sport_sub_set_list->min * 50 + 50);
             printf("line %d,get = %d\n",__LINE__,uteModuleSportTargetGetKcalGoal());
             break;
         case DANS_PAGE:
