@@ -44,6 +44,7 @@
 #if UTE_MODULE_TIME_ZONE_SETTING_SUPPORT
 #include "ute_module_timezonesetting.h"
 #endif
+#include "ute_module_quickReply.h"
 #if 0
 #include "ute_drv_keys_common.h"
 #include "ute_module_bloodpressure.h"
@@ -62,7 +63,6 @@
 #include "ute_module_game.h"
 #include "ute_module_calculator.h"
 #include "ute_module_earphone.h"
-#include "ute_module_quickReply.h"
 #include "ute_module_gui_string.h"
 #include "ute_module_ecg.h"
 

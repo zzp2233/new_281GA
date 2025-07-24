@@ -62,6 +62,7 @@ enum
     MSG_TYPE_SCREEN_ESD_TE_INT_ERROR_RESET, //屏幕ESD测试时TE中断错误处理
     MSG_TYPE_COMPASS_TESTING,  //指南针测试中断  add by pcm 2024-11-27
     MSG_TYPE_MODULE_SPORT_GPS_LOCATION_STATE,
+    MSG_TYPE_MODULE_QUICK_REPLY_READ_DATA,
 };
 
 void uteModuleMessageUteApplicationTaskHandler(ute_task_application_message_t *msg);
