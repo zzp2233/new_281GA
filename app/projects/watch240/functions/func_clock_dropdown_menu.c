@@ -617,14 +617,21 @@ static void func_clock_sub_dropdown_click_handler(void)
         break;
 #if UTE_MODULE_POWER_SAVING_SUPPORT
         case COMPO_ID_BTN_POWER_SAVE:
-//            if(uteModuleGuiCommonGetPowerSavingModeOpen())
-//            {
-//                uteModuleGuiCommonSetPowerSavingModeOpen(false);
-//            }
-//            else
-//            {
-//                uteModuleGuiCommonSetPowerSavingModeOpen(true);
-//            }
+            if(uteModuleGuiCommonGetPowerSavingModeOpen())
+            {
+                uteModuleGuiCommonSetPowerSavingModeOpen(false);
+//                tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
+            }
+            else
+            {
+                uteModuleGuiCommonSetPowerSavingModeOpen(true);
+//#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+//                if (!uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_SAVING))
+//#endif
+//                {
+//                    tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
+//                }
+            }
 #if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
             if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_SAVING))
             {
@@ -632,7 +639,7 @@ static void func_clock_sub_dropdown_click_handler(void)
                 uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
             }
 #endif
-            //tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
+            tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
             get_saving_mode_update();
             break;
 #endif
