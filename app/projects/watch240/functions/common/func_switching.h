@@ -3,7 +3,8 @@
 
 #define FUNC_SWITCH_AUTO                0x8000                  //自动完成切换
 
-enum FUNC_SWITCH_MODE {
+enum FUNC_SWITCH_MODE
+{
     FUNC_SWITCH_DIRECT,                                         //无切换/直接切换
     FUNC_SWITCH_CANCEL,                                         //取消切换
 
@@ -17,11 +18,15 @@ enum FUNC_SWITCH_MODE {
     FUNC_SWITCH_LR_RIGHT,
     FUNC_SWITCH_LR_ZOOM_LEFT,                                   //缩放切换
     FUNC_SWITCH_LR_ZOOM_RIGHT,
+#if EN_CUM_SWITCH_LR_UNIL_SCALE
+    FUNC_SWITCH_LR_UNIL_ZOOM_LEFT,                              //单轴缩放切换
+    FUNC_SWITCH_LR_UNIL_ZOOM_RIGHT,
+#endif
 
     FUNC_SWITCH_UD,
-    FUNC_SWITCH_UD_UP = FUNC_SWITCH_UD,                       	//平移切换
+    FUNC_SWITCH_UD_UP = FUNC_SWITCH_UD,                         //平移切换
     FUNC_SWITCH_UD_DOWN,
-    FUNC_SWITCH_UD_ZOOM_UP,                                   	//缩放切换
+    FUNC_SWITCH_UD_ZOOM_UP,                                     //缩放切换
     FUNC_SWITCH_UD_ZOOM_DOWN,
 
     //上下帘切换
