@@ -51,7 +51,7 @@ enum
 
 static u8 sport_data_type(int type)
 {
-    switch(sys_cb.sport_idx)
+    switch(type)
     {
         case SPORT_TYPE_RUNNING:
         case SPORT_TYPE_CLIMBING:

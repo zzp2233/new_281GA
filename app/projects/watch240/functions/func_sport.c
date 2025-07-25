@@ -979,7 +979,7 @@ static const compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM]
 
 u32 func_sport_get_disp_mode(void)//对应运动中显示运动数据种类->不同项目可自行添加->用于运动中与运动结束
 {
-    switch(sys_cb.sport_idx)
+    switch(uteModuleSportTargetGetShowIndex())
     {
         case SPORT_TYPE_RUNNING:
         case SPORT_TYPE_CLIMBING:
@@ -1001,27 +1001,26 @@ u32 func_sport_get_disp_mode(void)//对应运动中显示运动数据种类->不
     }
 }
 
+#define SPORT_MAIN_NUM 8
+static compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM];
+
 u32 func_sport_get_str(u8 sport_idx)
 {
-    if (sport_idx < UTE_MODULE_SPORT_MAX_SPORT_NUM)
+    if (sport_idx < UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM)
     {
-        u8 sportOrder =uteModuleSportFindHundredSportIndexByMode(sport_idx);
-        return tbl_sport_list[sportOrder - 1].str_idx;
+        return tbl_sport_list_sort[sport_idx - 1].str_idx;
     }
     return 0;
 }
 
 u32 func_sport_get_ui(u8 sport_idx)
 {
-    if (sport_idx < UTE_MODULE_SPORT_MAX_SPORT_NUM)
+    if (sport_idx < UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM)
     {
-        u8 sportOrder =uteModuleSportFindHundredSportIndexByMode(sport_idx);
-        return tbl_sport_list[sportOrder - 1].res_addr;
+        return tbl_sport_list_sort[sport_idx - 1].res_addr;
     }
     return 0;
 }
-#define SPORT_MAIN_NUM 8
-static compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_MAX_SPORT_NUM];
 
 static void get_sport_taget_text(compo_listbox_item_t *list)
 {
@@ -1167,7 +1166,7 @@ static void func_sport_list_icon_click(void)
     uteTaskGuiStartScreen(FUNC_SPORT_SUB_SET, 0, __func__);
     printf("line %d,id = %d\n",__LINE__,uteModuleSportTargetGetShowIndex());
     sys_cb.sport_idx = tbl_sport_list_sort[icon_idx].vidx;
-    uteModuleSportMoreSportSetType(sys_cb.sport_idx);
+    uteModuleSportMoreSportSetType(uteModuleSportTargetGetShowIndex());
 
 }
 
@@ -2429,15 +2428,16 @@ void func_sport_list_reorder(compo_listbox_item_t *sportList)
         UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,ERROR, sportList is NULL!", __func__);
         return;
     }
-    memset(sportList, 0, sizeof(compo_listbox_item_t) * UTE_MODULE_SPORT_MAX_SPORT_NUM);
+    memset(sportList, 0, sizeof(compo_listbox_item_t) * UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM);
 
     // 根据sportOrder重新排序
     for (uint8_t i = 0; i < UTE_MODULE_SPORT_MAX_SPORT_NUM; i++)
     {
         uint8_t sportOrder = uteModuleSportFindHundredSportIndexByMode(tbl_sport_list[i].vidx);
-        if (sportOrder > 0 && sportOrder <= UTE_MODULE_SPORT_MAX_SPORT_NUM)
+        if (sportOrder > 0 && sportOrder <= UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM)
         {
             sportList[sportOrder - 1] = tbl_sport_list[i];
+            printf("real sportList[%d] = %d\n",sportOrder - 1,sportList[sportOrder - 1].vidx);
         }
         else
         {
@@ -2760,7 +2760,7 @@ static void func_sport_enter(void)
 #endif
     func_cb.f_cb = func_zalloc(sizeof(f_sport_list_t));
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-    if(uteModuleSportFindHundredSportIndexByMode(sys_cb.sport_idx) > SPORT_MAIN_NUM && func_cb.last == FUNC_SPORT_SUB_SET )
+    if(uteModuleSportTargetGetShowIndex()> SPORT_MAIN_NUM && func_cb.last == FUNC_SPORT_SUB_SET )
     {
         func_cb.frm_main = func_sport_more_form_create();
     }

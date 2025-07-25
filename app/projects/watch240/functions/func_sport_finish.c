@@ -1224,8 +1224,8 @@ compo_form_t *func_sport_finish_form_create(void)
     }
     else
     {
-        str_id = func_sport_get_str(sys_cb.sport_idx);
-        icon_addr = func_sport_get_ui(sys_cb.sport_idx);
+        str_id = func_sport_get_str(uteModuleSportTargetGetShowIndex());
+        icon_addr = func_sport_get_ui(uteModuleSportTargetGetShowIndex());
     }
 
     compo_textbox_t *textbox;
@@ -1836,51 +1836,154 @@ compo_form_t *func_sport_finish_form_create(void)
 
 #define HEASPACE 74
 
+
+    uint16_t tempPercent[5];
+    uint16_t realPercent[5];
+    uint16_t tempValue = 0;
+    uint16_t totalHeartRange = 0;
+    totalHeartRange = sport_data.saveData.hrWarmupCnt + sport_data.saveData.hrWeightReductionCnt\
+                      + sport_data.saveData.hrEnduranceCnt + sport_data.saveData.hrAnaerobicCnt + sport_data.saveData.hrExtremeCnt;
+    if (totalHeartRange > 0)
+    {
+        tempPercent[0] = sport_data.saveData.hrWarmupCnt * 1000 / totalHeartRange;
+        tempPercent[1] = sport_data.saveData.hrWeightReductionCnt * 1000 / totalHeartRange;
+        tempPercent[2] = sport_data.saveData.hrEnduranceCnt * 1000 / totalHeartRange;
+        tempPercent[3] = sport_data.saveData.hrAnaerobicCnt * 1000 / totalHeartRange;
+        tempPercent[4] = sport_data.saveData.hrExtremeCnt * 1000 / totalHeartRange;
+        tempValue = tempPercent[0];
+
+        u8 index = 0;
+        for (u8 i = 1; i < 5; i ++)
+        {
+            if (tempPercent[i] > tempValue)
+            {
+                tempValue = tempPercent[i];
+                index = i;
+            }
+        }
+        tempValue = 0;
+        for (u8 i = 0; i < 5; i ++)
+        {
+            if (tempPercent[i] % 10 > 4)
+            {
+                realPercent[i] = tempPercent[i] / 10 + 1;
+            }
+            else
+            {
+                realPercent[i] = tempPercent[i] / 10;
+            }
+            tempValue += realPercent[i];
+        }
+        if (tempValue != 100)
+        {
+            if (tempValue < 100)
+                realPercent[index] += (100 - tempValue);
+            else
+                realPercent[index] -= (tempValue - 100);
+        }
+        tempPercent[4] = realPercent[4];
+        tempPercent[3] = realPercent[3];
+        tempPercent[2] = realPercent[2];
+        tempPercent[1] = realPercent[1];
+        tempPercent[0] = realPercent[0];
+
+    }
+
     textbox = compo_textbox_create(frm, 10);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * index_space + HEASPACE);
     compo_textbox_set(textbox, "极限");
 
+    textbox = compo_textbox_create(frm, 6);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_get_right_align(textbox,true);
+    compo_textbox_set_pos(textbox,300,260 + TXT_SPACING * index_space + HEASPACE);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d%%", tempPercent[4]);
+    compo_textbox_set(textbox, txt_buf);
+
+
     shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
     ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,299 + TXT_SPACING * index_space + HEASPACE,330,14,7,0xff,make_color(0x25,0x25,0x25));
 
     shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
-    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,299 + TXT_SPACING * index_space + HEASPACE,330,14,7,0xff,make_color(0x55,0x57,0x1B));
+    ute_compo_shape_set(shape,19 + tempPercent[4] * 330 / 100 / 2,299 + TXT_SPACING * index_space + HEASPACE,tempPercent[4] * 330 / 100,14,7,0xff,make_color(0xff,0x57,0x1B));
 
     textbox = compo_textbox_create(frm, 10);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * index_space + HEASPACE * 2);
     compo_textbox_set(textbox, "无氧耐力");
 
+    textbox = compo_textbox_create(frm, 6);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_get_right_align(textbox,true);
+    compo_textbox_set_pos(textbox,300,260 + TXT_SPACING * index_space + HEASPACE * 2);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d%%", tempPercent[3]);
+    compo_textbox_set(textbox, txt_buf);
+
     shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
     ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,299 + TXT_SPACING * index_space + HEASPACE * 2,330,14,7,0xff,make_color(0x25,0x25,0x25));
 
+    shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,19 + tempPercent[3] * 330 / 100 / 2,299 + TXT_SPACING * index_space + HEASPACE * 2,tempPercent[3] * 330 / 100,14,7,0xff,make_color(0xff,0x85,0x00));
 
     textbox = compo_textbox_create(frm, 10);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * index_space + HEASPACE * 3);
     compo_textbox_set(textbox, "有氧耐力");
 
+    textbox = compo_textbox_create(frm, 6);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_get_right_align(textbox,true);
+    compo_textbox_set_pos(textbox,300,260 + TXT_SPACING * index_space + HEASPACE * 3);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d%%", tempPercent[2]);
+    compo_textbox_set(textbox, txt_buf);
+
     shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
     ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,299 + TXT_SPACING * index_space + HEASPACE * 3,330,14,7,0xff,make_color(0x25,0x25,0x25));
+
+    shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,19 + tempPercent[2] * 330 / 100 / 2,299 + TXT_SPACING * index_space + HEASPACE * 3,tempPercent[2] * 330 / 100,14,7,0xff,make_color(0xff,0xe4,0x00));
 
     textbox = compo_textbox_create(frm, 10);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * index_space + HEASPACE * 4);
     compo_textbox_set(textbox, "燃脂");
 
+    textbox = compo_textbox_create(frm, 6);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_get_right_align(textbox,true);
+    compo_textbox_set_pos(textbox,300,260 + TXT_SPACING * index_space + HEASPACE * 4);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d%%", tempPercent[1]);
+    compo_textbox_set(textbox, txt_buf);
+
     shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
     ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,299 + TXT_SPACING * index_space + HEASPACE * 4,330,14,7,0xff,make_color(0x25,0x25,0x25));
 
+    shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,19 + tempPercent[1] * 330 / 100 / 2,299 + TXT_SPACING * index_space + HEASPACE * 4,tempPercent[1] * 330 / 100,14,7,0xff,make_color(0x00,0xf3,0xcb));
 
     textbox = compo_textbox_create(frm, 10);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * index_space + HEASPACE * 5);
     compo_textbox_set(textbox, "热身");
 
+    textbox = compo_textbox_create(frm, 6);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_get_right_align(textbox,true);
+    compo_textbox_set_pos(textbox,300,260 + TXT_SPACING * index_space + HEASPACE * 5);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d%%", tempPercent[0]);
+    compo_textbox_set(textbox, txt_buf);
+
     shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
     ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,299 + TXT_SPACING * index_space + HEASPACE * 5,330,14,7,0xff,make_color(0x25,0x25,0x25));
 
+    shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,19 + tempPercent[0] * 330 / 100 / 2,299 + TXT_SPACING * index_space + HEASPACE * 5,tempPercent[0] * 330 / 100,14,7,0xff,make_color(0x00,0xb4,0xff));
 
     return frm;
 }
