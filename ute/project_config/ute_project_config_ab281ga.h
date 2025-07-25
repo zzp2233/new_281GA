@@ -185,6 +185,11 @@
 #endif
 #define UTE_MODULE_SCREENS_MENSTRUAL_NOTIFY_SUPPORT 0 //生理周期提醒
 
+/*! 覆盖息屏,wang.luo 2025-06-19 */
+#define UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT 1
+/*! 仅主界面允许落腕息屏，其他不允许，默认开启，dengli.lu 2022-08-31 */
+#define UTE_MODULE_HAND_SCREEN_OFF_ONLY_WATCHMAIN_ID_SUPPORT 0
+
 /*! 新工厂测试,xjc 2022-02-09*/
 #define UTE_MODULE_NEW_FACTORY_TEST_SUPPORT 1
 

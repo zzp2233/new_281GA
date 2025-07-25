@@ -2234,7 +2234,7 @@ void uteModuleSportInputDataBeforeAlgo(void)
 #if UTE_MODULE_HAND_SCREEN_OFF_ONLY_WATCHMAIN_ID_SUPPORT//仅主界面允许落腕息屏，其他不允许，默认开启
                 if(uteModuleGuiCommonIsDisplayOn()&&(uteModuleGuiCommonGetCurrentScreenId() == FUNC_CLOCK))
 #else
-                if(uteModuleGuiCommonIsAllowHandGestureDisplayOff())
+                if(uteModuleGuiCommonIsDisplayOn()&&uteModuleGuiCommonIsAllowHandGestureDisplayOff())
 #endif
                 {
                     uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_HNAD_SCREEN_OFF_NOTIFY,0);
