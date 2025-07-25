@@ -389,6 +389,7 @@
 #define UTE_MODULE_SCREENS_BIRD_SUPPORT               (1) //飞扬小鸟
 #define UTE_MODULE_SCREENS_TETRIS_SUPPORT             (1) //俄罗斯方块
 #endif
+#define UTE_MODULE_SCREENS_SCREEN_LIFT_WRIST_HANDLE_SUPPORT 1 //抬手亮屏设置
 
 #define UTE_MODULE_SCREENS_VOLUME_SUPPORT              1//媒体音频音量设置界面
 
