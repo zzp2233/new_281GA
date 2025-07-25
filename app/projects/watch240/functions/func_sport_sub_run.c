@@ -2926,6 +2926,67 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
     //设置标题栏
     compo_form_set_title(frm,"心率区间");
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
+    compo_picturebox_t* pic = NULL;
+    for(u8 i = 0; i < 5; i++)
+    {
+        pic = compo_picturebox_create(frm, heart_pic[i]);///心率进度指针
+        compo_picturebox_set_pos(pic,26 + 36 / 2,97 + 32 / 2 + 66 *i);
+    }
+    compo_textbox_t *txt = compo_textbox_create(frm,10);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,80,94, 180, 46);
+    compo_textbox_set(txt, "热身");
+
+    txt = compo_textbox_create(frm,10);
+    compo_textbox_get_right_align(txt,true);
+    compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_location(txt,300,110, 180, 46);
+    compo_textbox_set(txt, "0-80");
+
+    txt = compo_textbox_create(frm,10);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,80,94 + 66, 180, 46);
+    compo_textbox_set(txt, "燃脂");
+
+    txt = compo_textbox_create(frm,10);
+    compo_textbox_get_right_align(txt,true);
+    compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_location(txt,286,110 + 66, 180, 46);
+    compo_textbox_set(txt, "84-102");
+
+    txt = compo_textbox_create(frm,10);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,80,94 + 66 * 2, 180, 46);
+    compo_textbox_set(txt, "有氧");
+
+    txt = compo_textbox_create(frm,10);
+    compo_textbox_get_right_align(txt,true);
+    compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_location(txt,280,110 + 66 * 2, 180, 46);
+    compo_textbox_set(txt, "102-120");
+
+    txt = compo_textbox_create(frm,10);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,80,94 + 66 * 3, 180, 46);
+    compo_textbox_set(txt, "无氧");
+
+    txt = compo_textbox_create(frm,10);
+    compo_textbox_get_right_align(txt,true);
+    compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_location(txt,280,110 + 66 * 3, 180, 46);
+    compo_textbox_set(txt, "120-180");
+
+    txt = compo_textbox_create(frm,10);
+    compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_location(txt,80,94 + 66 * 4, 180, 46);
+    compo_textbox_set(txt, "极限");
+
+    txt = compo_textbox_create(frm,10);
+    compo_textbox_get_right_align(txt,true);
+    compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_location(txt,280,110 + 66 * 4, 180, 46);
+    compo_textbox_set(txt, "180-220");
+
     return frm;
 }
 
