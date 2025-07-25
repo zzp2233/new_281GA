@@ -2885,7 +2885,7 @@ compo_form_t *func_sport_sub_run_form_create(void)
     compo_shape_t* shape = compo_shape_create_for_page(frm, frm->page, COMPO_SHAPE_TYPE_RECTANGLE);
     ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,60 / 2, GUI_SCREEN_WIDTH,110,0,0XFF,make_color(0x00,0x00,0x00));
 
-    pic = compo_picturebox_create_for_page(frm,frm->page, func_sport_get_ui(sys_cb.sport_idx));
+    pic = compo_picturebox_create_for_page(frm,frm->page, func_sport_get_ui(uteModuleSportTargetGetShowIndex()));
     compo_picturebox_set_pos(pic,20 + 60 / 2,18 + 60 / 2);
 
     shape = compo_shape_create_for_page(frm, frm->page, COMPO_SHAPE_TYPE_RECTANGLE);

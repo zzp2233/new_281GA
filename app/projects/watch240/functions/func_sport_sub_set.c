@@ -99,7 +99,7 @@ compo_form_t *func_sport_sub_set_form_create(void)
 
     ///设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, i18n[func_sport_get_str(sys_cb.sport_idx)]);
+    compo_form_set_title(frm, i18n[func_sport_get_str(uteModuleSportTargetGetShowIndex())]);
 
     compo_picturebox_t *pic;
     pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_HEART_MAX_BIN);

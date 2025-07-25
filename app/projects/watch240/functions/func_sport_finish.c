@@ -1224,8 +1224,8 @@ compo_form_t *func_sport_finish_form_create(void)
     }
     else
     {
-        str_id = func_sport_get_str(sys_cb.sport_idx);
-        icon_addr = func_sport_get_ui(sys_cb.sport_idx);
+        str_id = func_sport_get_str(uteModuleSportTargetGetShowIndex());
+        icon_addr = func_sport_get_ui(uteModuleSportTargetGetShowIndex());
     }
 
     compo_textbox_t *textbox;
