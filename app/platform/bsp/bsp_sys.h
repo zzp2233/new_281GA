@@ -231,6 +231,11 @@ typedef struct
     u8 vddhr_trim_cnt;
 #endif
 
+#if EN_CUM_SWITCH_LR_MODE_CHOOSE
+    u16 switch_lr_rigth_mode_choose;
+    u16 switch_lr_left_mode_choose;
+#endif
+
 } sys_cb_t;
 extern sys_cb_t sys_cb;
 extern volatile int micl2gnd_flag;

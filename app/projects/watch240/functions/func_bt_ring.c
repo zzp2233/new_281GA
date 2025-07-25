@@ -2,7 +2,8 @@
 #include "func.h"
 #include "func_bt.h"
 #include "ute_drv_motor.h"
-
+#include "ute_module_message.h"
+#include "ute_module_quickReply.h"
 #define TXT_X_MIN 20
 enum
 {
@@ -10,6 +11,12 @@ enum
     COMPO_ID_TXT_NAME,
     COMPO_ID_BTN_ANSWER,
     COMPO_ID_BTN_REJECT,
+
+    COMPO_ID_COLOR_BLACK,//刷黑
+    COMPO_ID_BTN_QUICKREPLY,
+    COMPO_ID_TEXT_QUICK_START,
+    COMPO_ID_TEXT_QUICK_END = COMPO_ID_TEXT_QUICK_START+UTE_MODUEL_QUICK_REPLY_MAX_MSG_COUNT,
+
 };
 
 typedef struct f_bt_call_t_
@@ -137,6 +144,25 @@ compo_form_t *func_bt_ring_form_create(void)
 }
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+
+static bool call_quick_msg_flag = false;
+
+static void func_bt_call_quick_click_handle(void)
+{
+    if (call_quick_msg_flag)
+    {
+        point_t pt = ctp_get_sxy();
+        for (int i=0; i<uteModuleQuickReplyGetTotalContentCnt(); i++)
+        {
+            compo_cardbox_t *quick_card = compo_getobj_byid(COMPO_ID_TEXT_QUICK_START + i);
+            if (compo_cardbox_get_visible(quick_card) && compo_cardbox_btn_is(quick_card, pt) == true)
+            {
+                uteModuleQuickReplySendContentData(i);
+            }
+        }
+    }
+}
+
 //创建窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
 compo_form_t *func_bt_ring_form_create(void)
 {
@@ -188,7 +214,77 @@ compo_form_t *func_bt_ring_form_create(void)
     compo_setid(btn, COMPO_ID_BTN_REJECT);
     compo_button_set_pos(btn, GUI_SCREEN_CENTER_X-GUI_SCREEN_CENTER_X/2, 310+48);
 
+    //快捷回复按钮
+    compo_button_t* quickbtn = compo_button_create_by_image(frm, UI_BUF_I341001_QUICK_MESSAGE_REPLY_MESSAGE_BIN);
+    compo_button_set_location(quickbtn, 146+76/2, 228+76/2, 76, 76);
+    printf("uteModuleCallIsCurrentConnectionIphone = %d\n", uteModuleCallIsCurrentConnectionIphone());
+    if (uteModuleCallIsCurrentConnectionIphone() == false)   // 是否连接的是IOS; true: Iphone; false: 安卓
+    {
+        if (uteModuleQuickReplyGetStatus())
+        {
+            compo_button_set_visible(quickbtn, true);
+        }
+    }
+    else
+    {
+        compo_button_set_visible(quickbtn, false);
+    }
+    compo_setid(quickbtn, COMPO_ID_BTN_QUICKREPLY);
+
+    //刷黑
+    compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT);
+    compo_setid(shape, COMPO_ID_COLOR_BLACK);
+    compo_shape_set_color(shape, COLOR_BLACK);
+    compo_shape_set_visible(shape, false);
+
+    ute_quickReply_receive_t quick_data[UTE_MODUEL_QUICK_REPLY_MAX_MSG_COUNT] = {0};
+    uteModuleQuickReplyGetContentData(quick_data);
+    for (int i=0; i<uteModuleQuickReplyGetTotalContentCnt(); i++)
+    {
+
+        compo_cardbox_t* quick_card = compo_cardbox_create(frm, 1, 1, 1, GUI_SCREEN_WIDTH, 80);
+        compo_cardbox_set_location(quick_card, GUI_SCREEN_CENTER_X, 20+80/2+90*i, GUI_SCREEN_WIDTH, 80);
+        compo_cardbox_rect_set_color(quick_card, 0, COLOR_GRAY);
+        compo_cardbox_rect_set_location(quick_card, 0, 0, 35, 320, 5, 0);
+        compo_cardbox_icon_set(quick_card, 0, UI_BUF_I341001_QUICK_MESSAGE_SEND_BIN);
+        compo_cardbox_icon_set_location(quick_card, 0, 140, -15, 34, 34);
+        compo_cardbox_text_set_location(quick_card, 0, -30, 0, 253, 70);
+        compo_cardbox_text_set(quick_card, 0, quick_data[i].receiveContent);
+        compo_cardbox_set_visible(quick_card, false);
+        compo_setid(quick_card, COMPO_ID_TEXT_QUICK_START + i);
+    }
+
     return frm;
+}
+
+static void func_bt_call_quick_msg_update(void)
+{
+    static bool call_quick_msg_flag_rev = false;
+    if (call_quick_msg_flag_rev == call_quick_msg_flag) return;
+    else call_quick_msg_flag_rev = call_quick_msg_flag;
+    compo_shape_t *shape = compo_getobj_byid(COMPO_ID_COLOR_BLACK);
+    compo_button_t* quickbtn = compo_getobj_byid(COMPO_ID_BTN_QUICKREPLY);
+    if(call_quick_msg_flag)
+    {
+        for (int i=0; i<uteModuleQuickReplyGetTotalContentCnt(); i++)
+        {
+            compo_cardbox_t *quick_card = compo_getobj_byid(COMPO_ID_TEXT_QUICK_START + i);
+            compo_cardbox_set_visible(quick_card, true);
+        }
+        compo_shape_set_visible(shape, true);
+        compo_button_set_visible(quickbtn, false);
+    }
+    else
+    {
+        for (int i=0; i<uteModuleQuickReplyGetTotalContentCnt(); i++)
+        {
+            compo_cardbox_t *quick_card = compo_getobj_byid(COMPO_ID_TEXT_QUICK_START + i);
+            compo_cardbox_set_visible(quick_card, false);
+        }
+        compo_shape_set_visible(shape, false);
+        compo_button_set_visible(quickbtn, true);
+    }
 }
 
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
@@ -487,6 +583,20 @@ void func_bt_ring_up_date_process(void)
 }
 void func_bt_ring_process(void)
 {
+#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+    if (call_quick_msg_flag)
+    {
+        //卡片文本滚动
+        for (int i=0; i<uteModuleQuickReplyGetTotalContentCnt(); i++)
+        {
+            compo_cardbox_t *quick_card = compo_getobj_byid(COMPO_ID_TEXT_QUICK_START + i);
+            //        if (id - COMPO_ID_TEXT_QUICK_START > uteModuleQuickReplyGetTotalContentCnt() - 1)
+            compo_cardbox_text_scroll_process(quick_card, true);
+        }
+
+    }
+#endif // GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+
     func_bt_ring_up_date_process();
     bsp_bt_ring_process();
 
@@ -517,6 +627,22 @@ static void func_bt_ring_click(void)
             bt_call_terminate();
             break;
 
+#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+        case COMPO_ID_BTN_QUICKREPLY:       //快捷回复
+            //使用弹窗显示
+            if(uteModuleCallBtIsConnected())  //连接BT后，apk不会发号码下来
+            {
+                uint8_t* number = hfp_get_last_call_number(0);
+                printf("COMPO_ID_BTN_QUICKREPLY -> number=%s\n", number);
+                uteModuleQuickReplySetNumber(number, strlen(number));
+            }
+            uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_MODULE_QUICK_REPLY_READ_DATA, 0);
+            call_quick_msg_flag = true;
+
+//            int res = msgbox("测试测试", NULL, NULL, 0, 0);
+            break;
+#endif // GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+
         default:
             break;
     }
@@ -529,7 +655,16 @@ static void func_bt_ring_message(size_msg_t msg)
     switch (msg)
     {
         case MSG_CTP_CLICK:
-            func_bt_ring_click();                         //单击按钮
+#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+            if (call_quick_msg_flag)
+            {
+                func_bt_call_quick_click_handle();
+            }
+            else
+#endif // GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+            {
+                func_bt_ring_click();                         //单击按钮
+            }
             break;
 
         case EVT_CALL_NUMBER_UPDATE:
@@ -537,12 +672,25 @@ static void func_bt_ring_message(size_msg_t msg)
             break;
 
         case MSG_SYS_500MS:
+#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+            func_bt_call_quick_msg_update();
+#endif // GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
             reset_sleep_delay_all();                           //来电不休眠
             break;
 
         case MSG_QDEC_FORWARD:
         case MSG_QDEC_BACKWARD:
+            break;
         case MSG_CTP_SHORT_RIGHT:
+#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+            if (call_quick_msg_flag)                            //退出快速消息回复页面
+            {
+                call_quick_msg_flag = false;
+//                func_bt_call_quick_msg_update();
+            }
+#endif // GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+            break;
+
         case MSG_CTP_SHORT_LEFT:
             break;
 

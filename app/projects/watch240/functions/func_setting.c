@@ -251,7 +251,7 @@ static const compo_listbox_item_t tbl_setting_list[] =
     {STR_DIAL_SWICTH,                    UI_BUF_I341001_28_SET_ICON_DIAL_BIN,                    .func_sta = FUNC_CLOCK_PREVIEW}, //表盘
 #endif
     {STR_SETTING_LIGHT,                  UI_BUF_I341001_28_SET_ICON_DISPLAY_AND_BRIGHTNESS_BIN,  .func_sta = FUNC_BRIGHT_SET},  //亮度调节
-    {STR_MESSAGE,                        UI_BUF_I341001_28_SET_ICON_POWER_SAVING_BIN,            .func_sta = FUNC_SET_SUB_SAVING},  //省电模式
+    {STR_POWER_SAVING,                   UI_BUF_I341001_28_SET_ICON_POWER_SAVING_BIN,            .func_sta = FUNC_SET_SUB_SAVING},  //省电模式
     {STR_SOUND_AND_VIBRATION,            UI_BUF_I341001_28_SET_ICON_RING_BIN,                    .func_sta = FUNC_SET_SUB_SAV},  //声音
     // {STR_SETTING_PASSWORD,               UI_BUF_I341001_28_SET_ICON_PASSWORD_BIN,         .func_sta = FUNC_SET_SUB_PASSWORD}, //密码锁
     {STR_SETTING_UP,                     UI_BUF_I341001_28_SET_ICON_RAISE_THE_WRIST_BIN,         .func_sta = FUNC_SET_SUB_WRIST},  //抬腕亮屏

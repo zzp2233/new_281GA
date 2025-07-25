@@ -31,6 +31,16 @@
 #define UTE_MOUDLE_SCREENS_SCREEN_SAVER_ID FUNC_CLOCK_SAVER
 #define UTE_MOUDLE_SCREENS_SPORTS_DETAIL_ID FUNC_SPORT_SUB_RUN
 
+//切换类型枚举
+typedef enum
+{
+    SWITCH_MODE_NORMAL = 0,      // 平移
+    SWITCH_PODE_SINGLE_SCALE,    // 单边缩放
+    SWITCH_MODE_BILATERAL_SCALE, // 双边缩放
+    SWITCH_MODE_ROTARY,          // 柱面体
+    SWITCH_MODE_MAX
+} ute_gui_switch_mode;
+
 /*! 控制显示内容相关参数zn.zeng, 2021-08-18  */
 typedef struct
 {
@@ -48,6 +58,7 @@ typedef struct
 #if UTE_MODULE_ENCODER_SWITCH_WATCHMAIN_LOCK_SUPPORT
     bool isWatchMainLock;
 #endif
+    uint8_t switchMode; //切换效果
 } ute_display_ctrl_t;
 
 typedef struct

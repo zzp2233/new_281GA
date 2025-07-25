@@ -29,6 +29,7 @@ compo_form_t *func_setting_remind_form_create(void)
 {
     compo_form_t *frm = compo_form_create(true);
 
+    char str_buff[50] = {0};
     compo_textbox_t *textbox = NULL;
 
     compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_28_SET_CONFIRM_BIN);///确定按钮
@@ -45,18 +46,19 @@ compo_form_t *func_setting_remind_form_create(void)
     textbox = compo_textbox_create(frm, 20);
     compo_textbox_set_location(textbox, 119, 300, 200, 50);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set(textbox, (char *)"不在提示");
+    compo_textbox_set(textbox, (char *)"不再提示");
 
     if (uteModuleSettingRemindGetRemindId() == SETTING_REMIND_ID_WRIST)
     {
-        textbox = compo_textbox_create(frm, 100);
+        textbox = compo_textbox_create(frm, 50);
         compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT/5*2, 328, 240);
         if (uteModuleLiftWristIsOpenScheduled() || uteModuleLiftWristIsOpen())
         {
             if(uteModuleLiftWristGetOldScheduledOpenStatus())
             {
                 compo_textbox_set_multiline(textbox, true);
-                compo_textbox_set(textbox, (char *)"抬腕亮屏已开启\n生效时间：\n12:00-07:00");
+                snprintf(str_buff, 50, "%s8:00-22:00", i18n[STR_WRIST_AVETIME]);
+                compo_textbox_set(textbox, str_buff);
             }
             else
             {
@@ -89,7 +91,7 @@ compo_form_t *func_setting_remind_form_create(void)
 
         textbox = compo_textbox_create(frm, 100);
         compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT/5*2, 328, 240);
-        if(!uteModuleGuiCommonGetPowerSavingModeOpen())
+        if(uteModuleGuiCommonGetPowerSavingModeOpen())
         {
             compo_textbox_set_multiline(textbox, true);
             compo_textbox_set(textbox, (char *)"开启省电模式，手表将不再获取通知消息且手表亮度会为最低显示");
@@ -118,25 +120,16 @@ static void func_setting_remind_click(void)
             {
                 uteModuleSettingRemindSetNotNeedShowId(uteModuleSettingRemindGetRemindId());
             }
-            if (uteModuleSettingRemindGetRemindId() == SETTING_REMIND_ID_SAVING)
-            {
-                if(!uteModuleGuiCommonGetPowerSavingModeOpen())
-                {
-                    uteModuleGuiCommonSetPowerSavingModeOpen(true);
-                    tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
-                    uteTaskGuiStartScreen(FUNC_SAVING_SUB_SHOW, 0, __func__);
-                }
-                else
-                {
-                    uteModuleGuiCommonSetPowerSavingModeOpen(false);
-                    tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
-                    func_back_to();
-                }
-            }
-            else
-            {
-                func_back_to();
-            }
+//            if (uteModuleSettingRemindGetRemindId() == SETTING_REMIND_ID_SAVING)
+//            {
+//                if(!uteModuleGuiCommonGetPowerSavingModeOpen())
+//                {
+//                    uteModuleGuiCommonSetPowerSavingModeOpen(true);
+//                    tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
+//                    //uteTaskGuiStartScreen(FUNC_SAVING_SUB_SHOW, 0, __func__);
+//                }
+//            }
+            func_back_to();
         }
         break;
         case COMPO_ID_BTN_CLICK:

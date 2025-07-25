@@ -510,6 +510,19 @@
  *****************************************************************************/
 #define MIC_TEST_EN                     1               //麦克风录音测试功能
 #define MIC_TEST_BUF_SIZE               (15 * 1024)     //18k可录音530ms左右（复用aram）
+
+/*****************************************************************************
+ * Module    : Plugin function add          ///>feat: ShadowX; 20250705 - 20XXXXXX
+ *****************************************************************************/
+#define EN_SELF_LIB_PLATFORM            0       ///>feat: 使能 用户私有库; ShadowX; 20250705; for self
+#define EN_CUM_MENU_RING1               0       ///>feat: 使能 用户环形菜单1; ShadowX; 20250705; for ute
+#define EN_CUM_MENU_RING2               0       ///>feat: 使能 用户环形菜单2; ShadowX; 20250705; for ute
+#define EN_CUM_WOMEN_HEALTH_APP         0       ///>feat: 使能 用户健康界面; ShadowX; 20250705; for ute
+#define EN_CUM_APPLE_DIAL               0       ///>feat: 使能 用户苹果表盘界面; ShadowX; 20250708; for sds
+#define EN_CUM_SWITCH_LR_MODE_CHOOSE    1       ///>feat: 使能 用户选择左右切换; ShadowX; 20250708; for ute
+#define EN_CUM_SWITCH_LR_TRANSLATION    1       ///>feat: 使能 用户左右平移切换; ShadowX; 20250715; for ute
+#define EN_CUM_SWITCH_LR_UNIL_SCALE     1       ///>feat: 使能 用户左右单边缩放; ShadowX; 20250715; for ute
+
 #include "config_extra.h"
 
 #endif // USER_CONFIG_H
