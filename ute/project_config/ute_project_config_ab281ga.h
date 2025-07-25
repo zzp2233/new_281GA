@@ -268,16 +268,16 @@
 /*! 熄屏表盘排序数组，写入表盘的资源地址   */
 #define UTE_MODULE_DIAL_SCREEN_SAVER_SORT_ADDRESS_ARRAYS {UI_BUF_DIALPLATE_D00000001_BIN}
 
+#define UTE_MENU_STYLE_CUM_RING1_FUNCTION 1    //传音定制风格
+#define UTE_MENU_STYLE_CUM_RING2_FUNCTION 1
 #define UTE_MENU_STYLE_DOUBLE_NEXT_ENABLE   1  //双击切换菜单
 #define UTE_CUI_SCREEN_MENU_STYLE { \
     MENU_STYLE_LIST,     /* 列表式菜单 */ \
     MENU_STYLE_SUDOKU,   /* 九宫格式菜单 */ \
     MENU_STYLE_HONEYCOMB,/* 蜂窝状菜单 */ \
-    MENU_STYLE_FOOTBALL, /* 球体旋转菜单 */ \
-    MENU_STYLE_GRID,     /* 棋盘式网格菜单 */ \
     MENU_STYLE_KALE,     /* 环形光晕菜单 */ \
-    MENU_STYLE_SKYRER,   /* 天圆地方布局菜单 */ \
-    MENU_STYLE_CUM_GRID, /* 累积式网格菜单 */ \
+    MENU_STYLE_CUM_RING2,/* 环形2定制菜单 */ \
+    MENU_STYLE_CUM_RING1,/* 环形1定制菜单 */ \
     MENU_STYLE_WATERFALL /* 瀑布流式菜单 */ \
 }
 
@@ -419,6 +419,12 @@
 #define UTE_MODULE_SCREENS_APP_BINDING_NOTIFY_SUPPORT 1
 
 #define UTE_BINDING_QRENCODE_LINK "https://static-ie.oraimo.com/oh.htm"
+
+#define APP_CUSTOM_REMIND_SETTING_SUPPORT 1 //支持祈祷提醒设置
+#define APP_CUSTOM_REMIND_SETTING_MAX_CNT 7
+#define APP_CUSTOM_REMIND_SETTING_DAY_CNT 5
+#define APP_CUSTOM_REMIND_SETTING_DAY_SIZE 24
+#define DEFAULT_APP_CUSTOM_REMIND_SUPPORT false
 
 /*! 默认语言 zn.zeng, 2021-08-23  */
 #ifndef DEFAULT_LANGUAGE

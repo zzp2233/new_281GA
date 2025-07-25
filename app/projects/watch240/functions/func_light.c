@@ -409,7 +409,6 @@ typedef struct f_light_t_
     s32  move_offset_old;
     s8   level_old;
     s8   level_value;
-    u32  tick;
 } f_light_t;
 
 //创建亮度调节窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
@@ -428,45 +427,39 @@ compo_form_t *func_light_form_create(void)
     compo_picturebox_cut(light_pic, sys_cb.light_level-1, 5);
 
     compo_button_t *btn = compo_button_create(frm);
-    compo_button_set_location(btn,GUI_SCREEN_CENTER_X, 97+306/2,106,306);
-    compo_setid(btn,COMPO_ID_LIGHT_BTN);
-
-    if(func_cb.sta == FUNC_LIGHT)
-    {
-        f_light_t *f_light = (f_light_t *)func_cb.f_cb;
-        f_light->level_old = (s8)sys_cb.light_level;
-    }
+    compo_button_set_location(btn, GUI_SCREEN_CENTER_X, 97+306/2,106,306);
+    compo_setid(btn, COMPO_ID_LIGHT_BTN);
 
     return frm;
 }
 static void func_light_disp_move_handle(void)
 {
+    compo_picturebox_t *light_pic = compo_getobj_byid(COMPO_ID_LIGHT_PIC);
+
     f_light_t *f_light = (f_light_t *)func_cb.f_cb;
-    if(f_light->touch_flag)//触摸状态
+    if (f_light->touch_flag)//触摸状态
     {
         s32 dx, dy;
         f_light->touch_flag = ctp_get_dxy(&dx, &dy);
 
-        compo_picturebox_t *light_pic = compo_getobj_byid(COMPO_ID_LIGHT_PIC);
-        if(f_light->touch_flag)//触摸状态
+        if (f_light->touch_flag)//触摸状态
         {
-            s8 level_data= (dy/SPACING_COUNT)+f_light->level_old;
+            s8 level_data = (dy/SPACING_COUNT) + f_light->level_old;
 
-            if(level_data<1)
-                level_data=1;
-            else if(level_data>5)
-                level_data=5;
-
-            if(level_data != f_light->level_value)
+            if (level_data < 1)
             {
-                if(tick_check_expire(f_light->tick, 70))//自动滑动
-                {
-                    f_light->tick = tick_get();
-                    // printf("level_data:%d\n",level_data);
-                    f_light->level_value = level_data;
-                    compo_picturebox_cut(light_pic, (uint8_t)level_data-1, 5);
-                    tft_bglight_set_level((uint8_t)level_data,false);
-                }
+                level_data = 1;
+            }
+            else if (level_data > 5)
+            {
+                level_data = 5;
+            }
+
+            if (level_data != f_light->level_value)
+            {
+                f_light->level_value = level_data;
+                os_gui_draw_w4_done();      //关tft前要等当前帧刷完
+                tft_bglight_set_level((uint8_t)level_data, false);
             }
         }
         else
@@ -474,6 +467,7 @@ static void func_light_disp_move_handle(void)
             f_light->level_old = f_light->level_value;
         }
     }
+    compo_picturebox_cut(light_pic, (u8)f_light->level_value - 1, 5);
 }
 
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
@@ -1010,6 +1004,10 @@ static void func_light_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_light_t));
     func_cb.frm_main = func_light_form_create();
+    f_light_t *f_light = (f_light_t *)func_cb.f_cb;
+    f_light->level_old = (s8)sys_cb.light_level;
+    f_light->level_value = (s8)sys_cb.light_level;
+
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT
     func_light_disp_Refresh();
 #endif
@@ -1018,7 +1016,7 @@ static void func_light_enter(void)
 //退出亮度调节功能
 static void func_light_exit(void)
 {
-    f_light_t *f_light = (f_light_t *)func_cb.f_cb;
+    //f_light_t *f_light = (f_light_t *)func_cb.f_cb;
     uteModuleGuiCommonSetBackLightPercent(tft_cb.tft_bglight_duty);
     func_cb.last = FUNC_LIGHT;
 }

@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-07-21 15:24:16
+*@date   2025-07-24 21:25:00
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -333,6 +333,8 @@ enum
     STR_SPORT_CYCLOUT, // 户外骑行
     STR_SPORT_CYCLIND, // 室内骑行
     STR_SPORT_WALKOUT, // 户外健走
+    STR_WRIST_AVETIME, // 抬腕亮屏已开启生效时间：
+    STR_POWER_SAVING, // 省电模式
 };
 
 extern const char * const *i18n;

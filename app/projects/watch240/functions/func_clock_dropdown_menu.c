@@ -620,10 +620,17 @@ static void func_clock_sub_dropdown_click_handler(void)
             if(uteModuleGuiCommonGetPowerSavingModeOpen())
             {
                 uteModuleGuiCommonSetPowerSavingModeOpen(false);
+//                tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
             }
             else
             {
                 uteModuleGuiCommonSetPowerSavingModeOpen(true);
+//#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+//                if (!uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_SAVING))
+//#endif
+//                {
+//                    tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
+//                }
             }
 #if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
             if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_SAVING))
@@ -632,7 +639,7 @@ static void func_clock_sub_dropdown_click_handler(void)
                 uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
             }
 #endif
-            tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
+            tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
             get_saving_mode_update();
             break;
 #endif
@@ -1072,8 +1079,8 @@ static void func_clock_sub_dropdown_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_clock_dropdwon_menu_t));
     func_cb.frm_main = func_clock_dropdown_menu_form_create();
-    f_clock_dropdwon_menu_t *f_clock_dropdwon_menu = (f_clock_dropdwon_menu_t *)func_cb.f_cb;
 #if UTE_MODULE_SCREENS_CLOCK_DWON_MENU_MOVE_MODE//是否使用滑动效果
+    f_clock_dropdwon_menu_t *f_clock_dropdwon_menu = (f_clock_dropdwon_menu_t *)func_cb.f_cb;
     f_clock_dropdwon_menu->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
     page_move_info_t info =
     {

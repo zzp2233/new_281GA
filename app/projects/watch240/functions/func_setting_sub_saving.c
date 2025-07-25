@@ -40,7 +40,7 @@ compo_form_t *func_set_sub_saving_form_create(void)
 
     //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, (char *)"省电模式");
+    compo_form_set_title(frm, i18n[STR_POWER_SAVING]);
 
     //创建卡片
     compo_cardbox_t * card = compo_cardbox_create(frm, 1, 1, 1, 320, 100);
@@ -70,7 +70,7 @@ compo_form_t *func_set_sub_saving_form_create(void)
                                     30);
     compo_cardbox_text_set_align_center(card, 0, false);
     widget_text_set_color(card->text[0], make_color(255,255,255));
-    compo_cardbox_text_set(card, 0, (char *)"省电模式");
+    compo_cardbox_text_set(card, 0, i18n[STR_POWER_SAVING]);
 
     compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_SILENT_MODE_PROMAT]));
     compo_textbox_set_location(textbox, 24, 168, 320, 300);
@@ -148,6 +148,13 @@ static void func_saving_button_click(void)
         {
             powersaving_state = !uteModuleGuiCommonGetPowerSavingModeOpen();
             uteModuleGuiCommonSetPowerSavingModeOpen(powersaving_state);
+#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+            if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_SAVING))
+            {
+                uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_SAVING);
+                uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
+            }
+#endif
             if(uteModuleGuiCommonGetPowerSavingModeOpen())
             {
                 compo_cardbox_icon_set(cardbox, 0, tbl_saving_switch_res[0]);
@@ -157,13 +164,6 @@ static void func_saving_button_click(void)
             {
                 compo_cardbox_icon_set(cardbox, 0, tbl_saving_switch_res[1]);
             }
-#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
-            if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_SAVING))
-            {
-                uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_SAVING);
-                uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
-            }
-#endif
             tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
         }
     }

@@ -1004,7 +1004,7 @@ void uteModuleHeartAutoSaveHeartData(void)
     }
     uint16_t buffSize = 12 * 24 + 4;
     uint8_t *readBuff = uteModulePlatformMemoryAlloc(buffSize);
-    uint8_t path[30];
+    char path[30];
     memset(&readBuff[0], 0xff, buffSize);
     memset(&path[0], 0, 30);
     ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
