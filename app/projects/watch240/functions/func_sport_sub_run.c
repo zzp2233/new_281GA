@@ -2913,7 +2913,6 @@ compo_form_t *func_sport_sub_run_form_create(void)
     shape = compo_shape_create_for_page(frm, frm->page, COMPO_SHAPE_TYPE_RECTANGLE);
     ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X + 20 - GUI_SCREEN_WIDTH,430 + 12 / 2, 12,12,12 / 2,0XFF,make_color(0x66,0x66,0x66));
 
-    printf("czh line %d\n",__LINE__);
     ab_free(data);
     page_type = MAIN_PAGE;
     return frm;
@@ -3397,7 +3396,6 @@ static void func_sport_sub_run_updata(void)
             }
             else if((data->totalSportTime / 3600 > 0) && (hour_temp != data->totalSportTime / 3600))
             {
-                printf("czh line %d\n",__LINE__);
 
                 hour_temp = data->totalSportTime / 3600;
                 compo_form_destroy(func_cb.frm_main);
