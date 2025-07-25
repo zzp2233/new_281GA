@@ -1844,11 +1844,11 @@ compo_form_t *func_sport_finish_form_create(void)
                       + sport_data.saveData.hrEnduranceCnt + sport_data.saveData.hrAnaerobicCnt + sport_data.saveData.hrExtremeCnt;
     if (totalHeartRange > 0)
     {
-        tempPercent[0] = sport_data.saveData.hrWarmupCnt * 1000 / totalHeartRange;
-        tempPercent[1] = sport_data.saveData.hrWeightReductionCnt * 1000 / totalHeartRange;
-        tempPercent[2] = sport_data.saveData.hrEnduranceCnt * 1000 / totalHeartRange;
-        tempPercent[3] = sport_data.saveData.hrAnaerobicCnt * 1000 / totalHeartRange;
-        tempPercent[4] = sport_data.saveData.hrExtremeCnt * 1000 / totalHeartRange;
+        tempPercent[0] = sport_data.saveData.hrWarmupCnt * 100 / totalHeartRange;
+        tempPercent[1] = sport_data.saveData.hrWeightReductionCnt * 100 / totalHeartRange;
+        tempPercent[2] = sport_data.saveData.hrEnduranceCnt * 100 / totalHeartRange;
+        tempPercent[3] = sport_data.saveData.hrAnaerobicCnt * 100 / totalHeartRange;
+        tempPercent[4] = sport_data.saveData.hrExtremeCnt * 100 / totalHeartRange;
         tempValue = tempPercent[0];
         for (u8 i = 1; i < 5; i ++)
         {
