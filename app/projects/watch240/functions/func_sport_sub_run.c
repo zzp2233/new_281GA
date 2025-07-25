@@ -2451,6 +2451,7 @@ enum
 {
     MAIN_PAGE,
     HEART_ABOUT,
+    TARGET_REMIND,
 };
 static bool sport_start_flag = false;
 extern u32 func_sport_get_disp_mode(void);//对应运动中显示运动数据种类->不同项目可自行添加->用于运动中与运动结束
@@ -2912,13 +2913,13 @@ compo_form_t *func_sport_sub_run_form_create(void)
     shape = compo_shape_create_for_page(frm, frm->page, COMPO_SHAPE_TYPE_RECTANGLE);
     ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X + 20 - GUI_SCREEN_WIDTH,430 + 12 / 2, 12,12,12 / 2,0XFF,make_color(0x66,0x66,0x66));
 
-
+    printf("czh line %d\n",__LINE__);
     ab_free(data);
     page_type = MAIN_PAGE;
     return frm;
 }
 
-compo_form_t *func_sport_sub_heart_about_form_create(void)
+static compo_form_t *func_sport_sub_heart_about_form_create(void)
 {
     page_type = HEART_ABOUT;
     //新建窗体和背景
@@ -2926,7 +2927,144 @@ compo_form_t *func_sport_sub_heart_about_form_create(void)
     //设置标题栏
     compo_form_set_title(frm,"心率区间");
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    printf("czh line %d\n",__LINE__);
+    return frm;
+}
+
+//运动中目标提醒
+enum
+{
+    LAST_SPEED_REMIND,          //上一公里配速
+    LAST_KCAL_REMID,            //上一小时消耗
+    TIME_TARGET_ACHIEVEMENT,    //时间目标达成
+    KCAL_TARGET_ACHIEVEMENT,    //卡路里目标达成
+    DANST_TARGET_ACHIEVEMENT,   //里程目标达成
+    HEART_ALARM,                //心率警报
+};
+static compo_form_t *func_sport_sub_target_remind_form_create(u8 index)
+{
+    char txt_buf[30];
+    ute_module_more_sports_data_t *data = ab_zalloc(sizeof(ute_module_more_sports_data_t));
+    uteModuleSportGetMoreSportsDatas(data);
+    int heart_value = (uteModuleHeartGetHeartValue() < 150) ? 150 : uteModuleHeartGetHeartValue();
+    //新建窗体和背景
+    compo_form_t *frm = compo_form_create(true);
+    //设置标题栏
+    compo_picturebox_t* pic = NULL;
+    compo_picturebox_t* picbox = NULL;
+    if(index == HEART_ALARM)
+    {
+        pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_HIGH_HEART_RATE_BIN);///心率进度指针
+        compo_picturebox_set_pos(pic,GUI_SCREEN_CENTER_X,22 + 260 / 2);
+
+    }
+    else
+    {
+        pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN);///心率进度指针
+        compo_picturebox_set_pos(pic,GUI_SCREEN_CENTER_X,22 + 260 / 2);
+
+        picbox = compo_picturebox_create(frm,NULL);
+        compo_picturebox_set_pos(pic,GUI_SCREEN_CENTER_X,22 + 260 / 2);
+
+    }
+    compo_textbox_t *txt_uint = compo_textbox_create(frm,10);
+    compo_textbox_set_align_center(txt_uint, false);
+    compo_textbox_t *txt_data = compo_textbox_create(frm,20);
+    compo_textbox_t *txt_mess = compo_textbox_create(frm,20);
+    memset(txt_buf,0,sizeof(txt_buf));
+    compo_textbox_set_font(txt_data, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(txt_data, false);
+    compo_textbox_set_location(txt_data,100,281 + 76 / 2, 180, 46);
+
+    compo_textbox_set_location(txt_mess,GUI_SCREEN_CENTER_X,357 + 48 / 2, 340, 48);
+    compo_textbox_set_forecolor(txt_mess,make_color(0x66,0x66,0x66));
+
+    switch(index)
+    {
+        case LAST_SPEED_REMIND:
+            compo_picturebox_set(picbox,UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_DIS_BIN);
+            snprintf(txt_buf,sizeof(txt_buf),"%d",data->saveData.avgTimeMinute);
+            compo_textbox_set(txt_data,txt_buf);
+            area_t leng_size_min = widget_text_get_area(txt_data->txt);
+
+            compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+            ute_compo_shape_set(shape,104 + leng_size_min.wid,285 + 76 / 2, 2,8,0,0XFF,make_color(0xff,0xff,0xff));
+
+            compo_textbox_t* txt = compo_textbox_create(frm, 6);///配速数据文本
+            compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
+            compo_textbox_set_align_center(txt, false);
+            compo_textbox_set_location(txt,110 + leng_size_min.wid,281 + 76 / 2, 130, 40);
+            memset(txt_buf,0,sizeof(txt_buf));
+            snprintf(txt_buf,sizeof(txt_buf),"%d%c",data->saveData.maxTimeSecond,'"');
+            compo_textbox_set(txt, txt_buf);
+            area_t leng_size = widget_text_get_area(txt->txt);
+
+            memset(txt_buf,0,sizeof(txt_buf));
+            snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KILOMETRE]);
+            compo_textbox_set_location(txt_uint,123 + leng_size.wid + leng_size_min.wid,281 + 76 / 2, 130, 40);
+            compo_textbox_set(txt_uint, txt_buf);
+
+            compo_textbox_set(txt_mess, "上一公里配速");
+            break;
+        case LAST_KCAL_REMID:
+            snprintf(txt_buf, sizeof(txt_buf), "%d", data->saveData.sportCaloire);
+            compo_textbox_set(txt_data, txt_buf);
+            leng_size = widget_text_get_area(txt_data->txt);
+
+            compo_textbox_set_location(txt_uint,123 +leng_size.wid,281 + 76 / 2, 130, 40);
+            compo_textbox_set(txt_uint, i18n[STR_KCAL]);
+
+            compo_picturebox_set(picbox,UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_KCAL_BIN);
+            compo_textbox_set(txt_mess, "上一小时消耗");
+            break;
+        case TIME_TARGET_ACHIEVEMENT:
+            snprintf(txt_buf, sizeof(txt_buf), "%d", uteModuleSportTargetGetTimeGoal() / 60);
+            compo_textbox_set(txt_data, txt_buf);
+            leng_size = widget_text_get_area(txt_data->txt);
+
+            compo_textbox_set_location(txt_uint,123 +leng_size.wid,281 + 76 / 2, 130, 40);
+            compo_textbox_set(txt_uint, i18n[STR_MINUTE]);
+            compo_picturebox_set(picbox,UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_TIMES_BIN);
+            uteModuleSportTargetSetTimeGoalHasNotify(true);
+            compo_textbox_set(txt_mess, "目标达成");
+            break;
+        case KCAL_TARGET_ACHIEVEMENT:
+            snprintf(txt_buf, sizeof(txt_buf), "%d", uteModuleSportTargetGetKcalGoal());
+            compo_textbox_set(txt_data, txt_buf);
+            leng_size = widget_text_get_area(txt_data->txt);
+
+            compo_textbox_set_location(txt_uint,123 +leng_size.wid,281 + 76 / 2, 130, 40);
+            compo_textbox_set(txt_uint, i18n[STR_KCAL]);
+            compo_picturebox_set(picbox,UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_KCAL_BIN);
+            uteModuleSportTargetSetKcalGoalNotify(true);
+            compo_textbox_set(txt_mess, "目标达成");
+            break;
+        case DANST_TARGET_ACHIEVEMENT:
+            snprintf(txt_buf, sizeof(txt_buf), "%d.%d", uteModuleSportTargetGetDistanceGoal() / 1000,uteModuleSportTargetGetDistanceGoal() % 1000 / 100);
+            compo_textbox_set(txt_data, txt_buf);
+            leng_size = widget_text_get_area(txt_data->txt);
+
+            compo_textbox_set_location(txt_uint,123 +leng_size.wid,281 + 76 / 2, 130, 40);
+            compo_textbox_set(txt_uint, i18n[STR_KM]);
+            compo_picturebox_set(picbox,UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_DIS_BIN);
+            uteModuleSportTargetSetDistanceGoalNotify(true);
+            compo_textbox_set(txt_mess, "目标达成");
+            break;
+        case HEART_ALARM:
+            snprintf(txt_buf, sizeof(txt_buf), "%d", heart_value);
+            compo_textbox_set(txt_data, txt_buf);
+            leng_size = widget_text_get_area(txt_data->txt);
+
+            compo_textbox_set_location(txt_uint,123 +leng_size.wid,281 + 76 / 2, 130, 40);
+            compo_textbox_set(txt_uint, i18n[STR_PER_MINUTE]);
+            compo_textbox_set(txt_mess, "心率过高！");
+            compo_textbox_set_forecolor(txt_mess,make_color(0xf9,0x34,0x34));
+            break;
+        default :
+            break;
+    }
+
+    page_type = TARGET_REMIND;
+    ab_free(data);
     return frm;
 }
 
@@ -3097,7 +3235,7 @@ static void func_sport_sub_run_click_handler(void)
     f_sport_sub_run_t *f_sport_sub_run = (f_sport_sub_run_t*)func_cb.f_cb;
     compo_button_t * btn_play = compo_getobj_byid(COMPO_ID_BTN_SPORT_STOP);
     compo_textbox_t *textbox = compo_getobj_byid(COMPO_ID_TXT_SPORT_STOP);
-    if(page_type == HEART_ABOUT)
+    if(page_type == HEART_ABOUT || page_type == TARGET_REMIND)
     {
         return;
     }
@@ -3125,7 +3263,7 @@ static void func_sport_sub_run_click_handler(void)
         case COMPO_ID_BTN_HEART_ABOUT:
             compo_form_destroy(func_cb.frm_main);
             func_cb.frm_main = func_sport_sub_heart_about_form_create();
-            break;
+            return;
         case COMPO_ID_BTN_SPORT_EXIT:
             break;
         default:
@@ -3135,7 +3273,9 @@ static void func_sport_sub_run_click_handler(void)
 static void func_sport_sub_run_updata(void)
 {
     f_sport_sub_run_t *f_sleep = (f_sport_sub_run_t *)func_cb.f_cb;
-    if(page_type == HEART_ABOUT)
+    static u8 herat_alarm = 0; //10秒一次
+    herat_alarm = herat_alarm > 40 ? 0 : herat_alarm + 1;
+    if(page_type == HEART_ABOUT || page_type == TARGET_REMIND)
     {
         return;
     }
@@ -3244,12 +3384,33 @@ static void func_sport_sub_run_updata(void)
             memset(txt_buf,0,sizeof(txt_buf));
             snprintf(txt_buf,sizeof(txt_buf),"%02d:%02d:%02d",(uint16_t)data->totalSportTime / 3600,(uint16_t)((data->totalSportTime) % 3600) / 60,(uint16_t)(data->totalSportTime) % 60);
             compo_textbox_set(txt_time, txt_buf);
+            static u8 hour_temp = 0;
+
+            if((((data->totalSportTime % 3600) / 60 == uteModuleSportTargetGetTimeGoal() /60) &&uteModuleSportTargetGetTimeGoal() != 0) && uteModuleSportTargetGetIsNoTarget())
+            {
+                if(!uteModuleSportTargetGetTimeGoalNotify())
+                {
+                    compo_form_destroy(func_cb.frm_main);
+                    func_cb.frm_main = func_sport_sub_target_remind_form_create(TIME_TARGET_ACHIEVEMENT);
+                    return;
+                }
+            }
+            else if((data->totalSportTime / 3600 > 0) && (hour_temp != data->totalSportTime / 3600))
+            {
+                printf("czh line %d\n",__LINE__);
+
+                hour_temp = data->totalSportTime / 3600;
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = func_sport_sub_target_remind_form_create(LAST_KCAL_REMID);
+                return;
+            }
         }
 
         if(txt_heart != NULL && uint_heart != NULL)
         {
+            int heart_value = uteModuleHeartGetHeartValue();
             memset(txt_buf, 0, sizeof(txt_buf));
-            snprintf(txt_buf, sizeof(txt_buf), "%d", uteModuleHeartGetHeartValue());
+            snprintf(txt_buf, sizeof(txt_buf), "%d", heart_value);
             compo_textbox_set(txt_heart, txt_buf);
 
             area_t leng_size = widget_text_get_area(txt_heart->txt);
@@ -3257,6 +3418,14 @@ static void func_sport_sub_run_updata(void)
             area_t leng_size_uint = widget_text_get_area(uint_heart->txt);
             compo_picturebox_set_pos(pic_heart_about,120 + leng_size.wid + leng_size_uint.wid + 30 / 2, 240 + 32/2);
             compo_button_set_pos(btn_heart_about,120 + leng_size.wid + leng_size_uint.wid + 30 / 2, 240 + 32/2);
+
+            if(heart_value > 150 && heart_value != 0xff && uteModuleHeartWaringOpenCtrl(false,false) && herat_alarm > 20)
+            {
+                herat_alarm = 0;
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = func_sport_sub_target_remind_form_create(HEART_ALARM);
+                return;
+            }
 
         }
         if(pic_heart_lever != NULL)
@@ -3279,6 +3448,15 @@ static void func_sport_sub_run_updata(void)
             else
             {
                 compo_textbox_set_pos(unit_kcal,30 + leng_size.wid,82 + 80 / 2);
+            }
+            if(((data->saveData.sportCaloire == uteModuleSportTargetGetKcalGoal() ) &&uteModuleSportTargetGetKcalGoal() != 0) && uteModuleSportTargetGetIsNoTarget())
+            {
+                if(!uteModuleSportTargetGetKcalGoalNotify())
+                {
+                    compo_form_destroy(func_cb.frm_main);
+                    func_cb.frm_main = func_sport_sub_target_remind_form_create(KCAL_TARGET_ACHIEVEMENT);
+                    return;
+                }
             }
 
         }
@@ -3305,6 +3483,23 @@ static void func_sport_sub_run_updata(void)
             memset(txt_buf,0,sizeof(txt_buf));
             snprintf(txt_buf,sizeof(txt_buf),"%d.%02d",km_integer,km_decimals);
             compo_textbox_set(txt_km, txt_buf);
+            static u8 km_temp = 0;
+            if((data->saveData.sportDistanceInteger * 1000 + data->saveData.sportDistanceDecimals *10) >= uteModuleSportTargetGetDistanceGoal() &&uteModuleSportTargetGetDistanceGoal() > 4)
+            {
+                if(!uteModuleSportTargetGetDistanceGoalNotify())
+                {
+                    compo_form_destroy(func_cb.frm_main);
+                    func_cb.frm_main = func_sport_sub_target_remind_form_create(DANST_TARGET_ACHIEVEMENT);
+                    return;
+                }
+            }
+            else if(km_integer > 1 && (km_temp != km_integer))
+            {
+                km_temp = km_integer;
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = func_sport_sub_target_remind_form_create(LAST_SPEED_REMIND);
+                return;
+            }
         }
         if(uint_km != NULL)
         {
@@ -7626,7 +7821,7 @@ static void func_sport_sub_run_process(void)
     func_sport_sub_run_updata();
     func_sport_sub_run_move_handle();
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-    if(page_type == HEART_ABOUT)
+    if(page_type == HEART_ABOUT || page_type == TARGET_REMIND)
     {
         func_process();
         return;
@@ -7713,7 +7908,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
         case MSG_CTP_TOUCH:
             f_sport_sub_run->touch_flag = true;
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-            if(page_type == HEART_ABOUT)
+            if(page_type == HEART_ABOUT ||page_type == TARGET_REMIND)
             {
                 f_sport_sub_run->touch_flag = false;
                 return;
@@ -7765,7 +7960,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
         case MSG_CTP_SHORT_RIGHT:
         case MSG_CTP_LONG_RIGHT:
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-            if((msg == MSG_CTP_LONG_RIGHT ) &&(page_type == HEART_ABOUT))
+            if((msg == MSG_CTP_LONG_RIGHT ) &&(page_type == HEART_ABOUT || page_type == TARGET_REMIND))
             {
                 compo_form_destroy(func_cb.frm_main);
                 func_cb.frm_main = func_sport_sub_run_form_create();
@@ -7780,7 +7975,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
             break;
         case KU_BACK:
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-            if(page_type == HEART_ABOUT)
+            if(page_type == HEART_ABOUT || page_type == TARGET_REMIND)
             {
                 compo_form_destroy(func_cb.frm_main);
                 func_cb.frm_main = func_sport_sub_run_form_create();

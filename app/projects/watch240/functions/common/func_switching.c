@@ -172,8 +172,25 @@ static bool func_switching_lr_alpha(u16 switch_mode, bool flag_auto, void* param
             return false;
     }
     compo_form_set_pos(frm_cur, xpos2_start, GUI_SCREEN_CENTER_Y);
+#if EN_CUM_SWITCH_LR_TRANSLATION || EN_CUM_SWITCH_LR_UNIL_SCALE
+    if (switch_mode == FUNC_SWITCH_LR_ZOOM_LEFT || switch_mode == FUNC_SWITCH_LR_ZOOM_RIGHT
+#if EN_CUM_SWITCH_LR_UNIL_SCALE
+        || switch_mode == FUNC_SWITCH_LR_UNIL_ZOOM_LEFT || switch_mode == FUNC_SWITCH_LR_UNIL_ZOOM_RIGHT
+#endif
+       )
+    {
+        compo_form_scale_to(frm_cur, SWITCHING_LR_WIDTH, SWITCHING_LR_HEIGHT);
+        compo_form_set_alpha(frm_cur, SWITCHING_LR_ALPHA);
+    }
+    else
+    {
+        compo_form_scale_to(frm_cur, GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT);
+        compo_form_set_alpha(frm_cur, 255);
+    }
+#else
     compo_form_scale_to(frm_cur, SWITCHING_LR_WIDTH, SWITCHING_LR_HEIGHT);
-    compo_form_set_alpha(frm_cur, lr_alpha);
+    compo_form_set_alpha(frm_cur, SWITCHING_LR_ALPHA);
+#endif
     for (;;)
     {
         flag_pos = FLAG_POS_NORM;
@@ -339,6 +356,12 @@ static bool func_switching_lr(u16 switch_mode, bool flag_auto)
     {
         x_distance = SWITCHING_LR_DISTANCE;     //带缩放的切换，两个场景中心距离要稍微近一点
     }
+#if EN_CUM_SWITCH_LR_UNIL_SCALE
+    else if (switch_mode == FUNC_SWITCH_LR_UNIL_ZOOM_LEFT || switch_mode == FUNC_SWITCH_LR_UNIL_ZOOM_RIGHT)
+    {
+        x_distance = SWITCHING_LR_DISTANCE;     //带缩放的切换，两个场景中心距离要稍微近一点
+    }
+#endif
     else
     {
         x_distance = GUI_SCREEN_WIDTH;          //平移切换，按屏幕宽度做中心距离
@@ -347,6 +370,9 @@ static bool func_switching_lr(u16 switch_mode, bool flag_auto)
     {
         case FUNC_SWITCH_LR_LEFT:
         case FUNC_SWITCH_LR_ZOOM_LEFT:
+#if EN_CUM_SWITCH_LR_UNIL_SCALE
+        case FUNC_SWITCH_LR_UNIL_ZOOM_LEFT:
+#endif
             //左划，右侧任务向左移入
             xpos2_start = GUI_SCREEN_CENTER_X + x_distance;
             dx_auto = -SWITCHING_LR_STEP;
@@ -354,6 +380,9 @@ static bool func_switching_lr(u16 switch_mode, bool flag_auto)
 
         case FUNC_SWITCH_LR_RIGHT:
         case FUNC_SWITCH_LR_ZOOM_RIGHT:
+#if EN_CUM_SWITCH_LR_UNIL_SCALE
+        case FUNC_SWITCH_LR_UNIL_ZOOM_RIGHT:
+#endif
             //右划，左侧任务向右移入
             xpos2_start = GUI_SCREEN_CENTER_X - x_distance;
             dx_auto = SWITCHING_LR_STEP;
@@ -364,8 +393,25 @@ static bool func_switching_lr(u16 switch_mode, bool flag_auto)
             return false;
     }
     compo_form_set_pos(frm_cur, xpos2_start, GUI_SCREEN_CENTER_Y);
+#if EN_CUM_SWITCH_LR_TRANSLATION || EN_CUM_SWITCH_LR_UNIL_SCALE
+    if (switch_mode == FUNC_SWITCH_LR_ZOOM_LEFT || switch_mode == FUNC_SWITCH_LR_ZOOM_RIGHT
+#if EN_CUM_SWITCH_LR_UNIL_SCALE
+        || switch_mode == FUNC_SWITCH_LR_UNIL_ZOOM_LEFT || switch_mode == FUNC_SWITCH_LR_UNIL_ZOOM_RIGHT
+#endif
+       )
+    {
+        compo_form_scale_to(frm_cur, SWITCHING_LR_WIDTH, SWITCHING_LR_HEIGHT);
+        compo_form_set_alpha(frm_cur, SWITCHING_LR_ALPHA);
+    }
+    else
+    {
+        compo_form_scale_to(frm_cur, GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT);
+        compo_form_set_alpha(frm_cur, 255);
+    }
+#else
     compo_form_scale_to(frm_cur, SWITCHING_LR_WIDTH, SWITCHING_LR_HEIGHT);
     compo_form_set_alpha(frm_cur, SWITCHING_LR_ALPHA);
+#endif
     for (;;)
     {
         flag_pos = FLAG_POS_NORM;
@@ -382,6 +428,9 @@ static bool func_switching_lr(u16 switch_mode, bool flag_auto)
                     {
                         case FUNC_SWITCH_LR_LEFT:
                         case FUNC_SWITCH_LR_ZOOM_LEFT:
+#if EN_CUM_SWITCH_LR_UNIL_SCALE
+                        case FUNC_SWITCH_LR_UNIL_ZOOM_LEFT:
+#endif
                             //下拉往上, 上拉往上
                             if (dx <= -SWITCHING_LR_DRAG_THRESHOLD)
                             {
@@ -395,6 +444,9 @@ static bool func_switching_lr(u16 switch_mode, bool flag_auto)
 
                         case FUNC_SWITCH_LR_RIGHT:
                         case FUNC_SWITCH_LR_ZOOM_RIGHT:
+#if EN_CUM_SWITCH_LR_UNIL_SCALE
+                        case FUNC_SWITCH_LR_UNIL_ZOOM_RIGHT:
+#endif
                             //下拉往下, 上拉往下
                             if (dx >= SWITCHING_LR_DRAG_THRESHOLD)
                             {
@@ -428,6 +480,9 @@ static bool func_switching_lr(u16 switch_mode, bool flag_auto)
             {
                 case FUNC_SWITCH_LR_LEFT:
                 case FUNC_SWITCH_LR_ZOOM_LEFT:
+#if EN_CUM_SWITCH_LR_UNIL_SCALE
+                case FUNC_SWITCH_LR_UNIL_ZOOM_LEFT:
+#endif
                     //左划，右侧任务向左移入
                     if (dx >= 0)
                     {
@@ -443,6 +498,9 @@ static bool func_switching_lr(u16 switch_mode, bool flag_auto)
 
                 case FUNC_SWITCH_LR_RIGHT:
                 case FUNC_SWITCH_LR_ZOOM_RIGHT:
+#if EN_CUM_SWITCH_LR_UNIL_SCALE
+                case FUNC_SWITCH_LR_UNIL_ZOOM_RIGHT:
+#endif
                     //右划，左侧任务向右移入
                     if (dx <= 0)
                     {
@@ -481,6 +539,25 @@ static bool func_switching_lr(u16 switch_mode, bool flag_auto)
                 compo_form_set_alpha(frm_last, xa1);
                 compo_form_set_alpha(frm_cur, xa2);
             }
+#if EN_CUM_SWITCH_LR_UNIL_SCALE
+            else if (switch_mode == FUNC_SWITCH_LR_UNIL_ZOOM_LEFT || switch_mode == FUNC_SWITCH_LR_UNIL_ZOOM_RIGHT)
+            {
+                s32 abs_dx = abs_s(dx);
+                s32 dw = (GUI_SCREEN_WIDTH - SWITCHING_LR_WIDTH) * abs_dx / x_distance;
+                // s32 xw1 = GUI_SCREEN_WIDTH - dw;
+                s32 xw2 = SWITCHING_LR_WIDTH + dw;
+                s32 dh = (GUI_SCREEN_HEIGHT - SWITCHING_LR_HEIGHT) * abs_dx / x_distance;
+                // s32 xh1 = GUI_SCREEN_HEIGHT - dh;
+                s32 xh2 = SWITCHING_LR_HEIGHT + dh;
+                u8 da = (255 - SWITCHING_LR_ALPHA) * abs_dx / x_distance;
+                u8 xa1 = 255 - da;
+                u8 xa2 = SWITCHING_LR_ALPHA + da;
+                // compo_form_scale_to(frm_last, xw1, xh1);
+                compo_form_scale_to(frm_cur, xw2, xh2);
+                compo_form_set_alpha(frm_last, xa1);
+                compo_form_set_alpha(frm_cur, xa2);
+            }
+#endif
         }
         func_process();
         if (!flag_auto)

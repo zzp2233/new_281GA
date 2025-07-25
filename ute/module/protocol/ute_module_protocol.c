@@ -35,6 +35,7 @@
 #include "ute_module_appbinding.h"
 #include "ute_module_emotionPressure.h"
 #include "func_cover.h"
+#include "ute_module_quickReply.h"
 #if UTE_MODULE_TIME_ZONE_SETTING_SUPPORT
 #include "ute_module_timezonesetting.h"
 #endif
@@ -3140,6 +3141,118 @@ void uteModuleProtocolGetExerciseData(uint8_t *receive, uint8_t length)
 #endif
 }
 
+/**
+*@brief       祈祷提醒设置
+*@details
+*@param[in] uint8_t*receive
+*@param[in] uint8_t length
+*@author       wuhuowang
+*@date       2024-01-04
+*/
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
+void uteModuleProtocolCustomRemindSetting(uint8_t *receive, uint8_t length)
+{
+    uint8_t response[20];
+    uint16_t receiveLenth = 0;
+    static uint8_t testReceivecrc = 0;//for test
+
+    memset(response, 0, 20);
+    response[0] = receive[0];
+    response[1] = receive[1];
+    if (receive[1] == 0xAA)
+    {
+        if (uteModuleSystemtimeGetRemindTotalCnt() == 0)
+        {
+            response[2] = 0xFF;
+            uteModuleProfileBle50SendToPhone((uint8_t *)&response[0], 3);
+        }
+        else
+        {
+            uteModuleSystemtimeSetSendCustomRemindType(receive[1]);
+            uteModuleSystemtimeSendAllCustomRemindData();
+        }
+    }
+    else if (receive[1] == 0xAC)
+    {
+        if (uteModuleSystemtimeGetSupportRemindSetting() == true)
+            response[2] = 0x01;
+        else
+            response[2] = 0x00;
+        uteModuleProfileBle50SendToPhone((uint8_t *)&response[0], 3);
+    }
+    else if (receive[1] == 0xFA)
+    {
+        if (receive[2] == 0x01)
+        {
+            uteModuleSystemtimeSetSupportRemindSetting(true);
+        }
+        else
+        {
+            uteModuleSystemtimeSetSupportRemindSetting(false);
+        }
+        response[2] = receive[2];
+        uteModuleProfileBle50SendToPhone((uint8_t *)&response[0], 3);
+    }
+    else if (receive[1] == 0xFB)
+    {
+        if (receive[2] == 0xFD)
+        {
+            if (receive[3] == testReceivecrc)
+            {
+                response[2] = 0xFD;
+                response[3] = testReceivecrc;
+#if APP_MODULE_RECEIVE_SAVE_TO_FILESYS_SUPPORT
+                uteModuleSystemtimeProcessRemindData();
+#else
+                //todo
+#endif
+                uteModuleProfileBle50SendToPhone((uint8_t *)&response[0], 4);
+            }
+            else
+            {
+                response[1] = 0xFF;
+                uteModuleProfileBle50SendToPhone((uint8_t *)&response[0], 2);
+            }
+        }
+        else
+        {
+            if (receive[2] == 0)
+            {
+                testReceivecrc = 0;
+                uteModuleSystemtimeSetCustomRemindLenth(length - 3);
+#if APP_MODULE_RECEIVE_SAVE_TO_FILESYS_SUPPORT
+                uteModuleSystemTimeSaveReceiveData(&receive[3], length - 3, 0x04, true);
+#else
+                //todo
+#endif
+            }
+            else
+            {
+                receiveLenth = uteModuleSystemtimeGetCustomRemindLenth();
+                receiveLenth += length - 3;
+                uteModuleSystemtimeSetCustomRemindLenth(receiveLenth);
+#if APP_MODULE_RECEIVE_SAVE_TO_FILESYS_SUPPORT
+                uteModuleSystemTimeSaveReceiveData(&receive[3], length - 3, 0x04, false);
+#else
+                //todo
+#endif
+            }
+            for (uint8_t i = 0; i < length - 2; i ++)
+            {
+                testReceivecrc ^= receive[i + 2];
+                UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,receiveCrc = %02x,receive[%d]=%02x", __func__,testReceivecrc,i+2,receive[i+2]);
+            }
+            response[2] = receive[2];
+            uteModuleProfileBle50SendToPhone((uint8_t *)&response[0], 3);
+        }
+    }
+    else if (receive[1] == 0xFC)
+    {
+        uteModuleSystemTimeResetRemindData();
+        uteModuleProfileBle50SendToPhone((uint8_t *)&response[0], 2);
+    }
+}
+#endif
 
 /*!指令转化列表 zn.zeng, 2021-08-17  */
 const ute_module_protocol_cmd_list_t uteModuleProtocolCmdList[]=
@@ -3212,6 +3325,9 @@ const ute_module_protocol_cmd_list_t uteModuleProtocolCmdList[]=
     {.privateCmd = CMD_SET_TIME_ZONE,.publicCmd=CMD_SET_TIME_ZONE,.function=uteModuleProtocolTimeZoneCtrl},
 #if UTE_MODULE_BT_ONCE_PAIR_CONNECT_SUPPORT
     {.privateCmd = CMD_BT30_CTRL,.publicCmd=CMD_BT30_CTRL,.function=uteModuleProtocolCtrlBT},
+#endif
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
+    {.privateCmd = CMD_CUSTOM_REIMIND_SETTING,.publicCmd=CMD_CUSTOM_REIMIND_SETTING,.function=uteModuleProtocolCustomRemindSetting},
 #endif
 };
 
@@ -3650,6 +3766,9 @@ void uteModuleProtocolReadExpandFunctionSupport(uint8_t *data,uint8_t size)
 #endif
 #if UTE_MODULE_BLOODPRESSURE_DESIGNATED_TIME_TEST_SUPPORT
     data[15] |= 0x20;
+#endif
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
+    data[15] |= 0x40;
 #endif
 #if UTE_MODULE_SHUTANG_METABOLISM_ALGORITHM_SUPPORT
     data[15] |= 0x80;

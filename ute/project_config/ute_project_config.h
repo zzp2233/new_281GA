@@ -501,6 +501,11 @@
 #endif
 #endif
 
+/*! 默认切换样式,wang.luo 2025-07-25 */
+#ifndef DEFAULT_SWITCH_MODE
+#define DEFAULT_SWITCH_MODE SWITCH_MODE_NORMAL
+#endif
+
 /*! 默认打开通话模块 zn.zeng, 2021-10-27  */
 #ifndef UTE_BT30_CALL_SUPPORT
 #define UTE_BT30_CALL_SUPPORT 1

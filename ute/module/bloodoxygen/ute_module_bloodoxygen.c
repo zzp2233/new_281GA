@@ -435,9 +435,9 @@ void uteModuleBloodoxygenAutoSaveOxygenData(void)
     }
     uint16_t buffSize = 12 * 24 + 4;
     uint8_t *readBuff = uteModulePlatformMemoryAlloc(buffSize);
-    uint8_t path[30];
+    char path[50];
     memset(&readBuff[0], 0xff, buffSize);
-    memset(&path[0], 0, 30);
+    memset(&path[0], 0, 50);
     ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
@@ -446,13 +446,13 @@ void uteModuleBloodoxygenAutoSaveOxygenData(void)
     if ((dirInfo->filesCnt >= UTE_MODULE_BLOODOXYGEN_SAVE_DATA_MAX_DAYS) && (memcmp(&path[0], &dirInfo->filesName[0][0], 8) != 0))
     {
         /*! 删除最旧一天的数据zn.zeng, 2021-08-25*/
-        memset(&path[0], 0, 30);
-        sprintf((char *)&path[0], "%s/%s", UTE_MODULE_FILESYSTEM_BLOODOXYGEN_AUTO_DATA_DIR, &dirInfo->filesName[0][0]);
+        memset(&path[0], 0, 50);
+        sprintf(&path[0], "%s/%s", UTE_MODULE_FILESYSTEM_BLOODOXYGEN_AUTO_DATA_DIR, &dirInfo->filesName[0][0]);
         UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,del file=%s", __func__,&path[0]);
         uteModuleFilesystemDelFile(&path[0]);
     }
-    memset(&path[0], 0, 30);
-    sprintf((char *)&path[0], "%s/%04d%02d%02d", UTE_MODULE_FILESYSTEM_BLOODOXYGEN_AUTO_DATA_DIR, time.year, time.month, time.day);
+    memset(&path[0], 0, 50);
+    sprintf(&path[0], "%s/%04d%02d%02d", UTE_MODULE_FILESYSTEM_BLOODOXYGEN_AUTO_DATA_DIR, time.year, time.month, time.day);
     UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,dirInfo->filesCnt=%d", __func__,dirInfo->filesCnt);
     UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,save file=%s", __func__,&path[0]);
     /*! 保存当前数据zn.zeng, 2021-08-30  */
@@ -513,7 +513,7 @@ void uteModuleBloodoxygenSendHistoryData(void)
         sprintf((char *)&path[0], "%s/%s", UTE_MODULE_FILESYSTEM_BLOODOXYGEN_AUTO_DATA_DIR, &sendParam->dirInfo.filesName[sendParam->currSendFileIndex][0]);
         UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,read file=%s", __func__,&path[0]);
         UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,currSendFileIndex=%d,currSendMinIndex=%d", __func__,sendParam->currSendFileIndex,sendParam->currSendMinIndex);
-        if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_RDONLY))
+        if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_RDONLY))
         {
             uteModuleFilesystemReadData(file, &tempDataBuff[0], sendParam->dataBuffSize);
             memcpy(&dataBuff[0], tempDataBuff, 4);      /*!获取年月日*/
@@ -524,7 +524,7 @@ void uteModuleBloodoxygenSendHistoryData(void)
         {
             memset(&tempDataBuff[0], 0, sendParam->dataBuffSize);
             sprintf((char *)&path[0], "%s/%s", UTE_MODULE_FILESYSTEM_BLOODOXYGEN_AUTO_DATA_DIR, &sendParam->dirInfo.filesName[sendParam->currSendFileIndex + 1][0]);
-            if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_RDONLY))
+            if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_RDONLY))
             {
                 uteModuleFilesystemReadData(file, &tempDataBuff[0], sendParam->dataBuffSize);
                 memcpy(&dataBuff[sendParam->dataBuffSize - 1], &tempDataBuff[4], 1); /*!获取后一天00：00的数据*/
@@ -1057,7 +1057,7 @@ bool uteModuleBloodoxygenGetTodayHistoryData(uint8_t *Bloodoxygen, uint8_t Blood
     }
     else
     {
-#if UTE_LOG_GUI_LVL // test 
+#if UTE_LOG_GUI_LVL // test
         uteModuleBloodoxygenSetBloodoxygenHistoryGraph(Bloodoxygen, BloodoxygenCount, BloodoxygenHistoryData, 144);
 #endif
         return false;

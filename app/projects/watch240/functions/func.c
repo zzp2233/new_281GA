@@ -1315,7 +1315,11 @@ static int func_get_order(u8 sta)
 //切换到上一个任务
 void func_switch_prev(bool flag_auto)
 {
+#if EN_CUM_SWITCH_LR_MODE_CHOOSE
+    u16 switch_mode = flag_auto ? (sys_cb.switch_lr_rigth_mode_choose | FUNC_SWITCH_AUTO) : sys_cb.switch_lr_rigth_mode_choose;
+#else
     u16 switch_mode = flag_auto ? (FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO) : FUNC_SWITCH_LR_ZOOM_RIGHT;
+#endif
     s8 idx = func_get_order(func_cb.sta);
     if (idx <= 0)
     {
@@ -1348,7 +1352,11 @@ void func_switch_prev(bool flag_auto)
 //切换到下一个任务
 void func_switch_next(bool flag_auto, bool flag_loop)
 {
+#if EN_CUM_SWITCH_LR_MODE_CHOOSE
+    u16 switch_mode = flag_auto ? (sys_cb.switch_lr_left_mode_choose | FUNC_SWITCH_AUTO) : sys_cb.switch_lr_left_mode_choose;
+#else
     u16 switch_mode = flag_auto ? (FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO) : FUNC_SWITCH_LR_ZOOM_LEFT;
+#endif
     u8 idx = func_get_order(func_cb.sta);
     if (idx < 0)
     {
@@ -1424,7 +1432,11 @@ void func_switch_to(u8 sta, u16 switch_mode)
 //切换回主时钟
 void func_switch_to_clock(void)
 {
+#if EN_CUM_SWITCH_LR_MODE_CHOOSE
+    func_switch_to(FUNC_CLOCK, sys_cb.switch_lr_rigth_mode_choose | FUNC_SWITCH_AUTO);
+#else
     func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);
+#endif
     func_cb.flag_sort = false;
     func_cb.flag_sort_jump = false;
 }
@@ -1594,7 +1606,11 @@ void func_backing_to(void)
     }
     else
     {
+#if EN_CUM_SWITCH_LR_MODE_CHOOSE
+        func_switch_to(stack_top, sys_cb.switch_lr_rigth_mode_choose);   //返回上一个界面
+#else
         func_switch_to(stack_top, FUNC_SWITCH_LR_ZOOM_RIGHT);   //返回上一个界面
+#endif
     }
     if (func_cb.sta != stack_top)                               //如果页面没切换需要重新入栈
     {
@@ -1641,7 +1657,11 @@ void func_back_to(void)
     }
     else
     {
+#if EN_CUM_SWITCH_LR_MODE_CHOOSE
+        func_switch_to(stack_top, sys_cb.switch_lr_rigth_mode_choose | FUNC_SWITCH_AUTO);    //返回上一个界面
+#else
         func_switch_to(stack_top, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);    //返回上一个界面
+#endif
     }
 
     if (func_cb.flag_sort_jump && func_get_order(stack_top) > 0)

@@ -258,7 +258,7 @@ void uteModuleGuiCommonGetScreenTblSort(uint8_t *tblSort, uint8_t *sortCnt)
 void uteModuleGuiCommonReadConfig(void)
 {
     void *file;
-    uint8_t readbuff[12];
+    uint8_t readbuff[13];
     memset(readbuff,0,sizeof(readbuff));
     /*! 显示参数zn.zeng, 2021-08-20  */
     readbuff[0] = DEFAULT_SCREEN_ON_TIME_SECOND;
@@ -272,6 +272,7 @@ void uteModuleGuiCommonReadConfig(void)
 #if UTE_MODULE_ENCODER_SWITCH_WATCHMAIN_LOCK_SUPPORT
     readbuff[11] = DEFAULT_SWITCHOVER_WATCHMAIN_LOCK;
 #endif
+    readbuff[12] = DEFAULT_SWITCH_MODE;
     if(uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_DISPLAYINFO,&file,FS_O_RDONLY))
     {
         uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
@@ -290,6 +291,26 @@ void uteModuleGuiCommonReadConfig(void)
     uteModuleGuiCommonData.isPowerSavingOpen = readbuff[10];
 #if UTE_MODULE_ENCODER_SWITCH_WATCHMAIN_LOCK_SUPPORT
     uteModuleGuiCommonData.displayCtrl.isWatchMainLock = readbuff[11];
+#endif
+    uteModuleGuiCommonData.displayCtrl.switchMode = readbuff[12];
+#if EN_CUM_SWITCH_LR_MODE_CHOOSE
+    switch (uteModuleGuiCommonData.displayCtrl.switchMode)
+    {
+        case SWITCH_PODE_SINGLE_SCALE:
+            sys_cb.switch_lr_left_mode_choose = FUNC_SWITCH_LR_UNIL_ZOOM_LEFT;
+            sys_cb.switch_lr_rigth_mode_choose = FUNC_SWITCH_LR_UNIL_ZOOM_RIGHT;
+            break;
+
+        case SWITCH_MODE_BILATERAL_SCALE:
+            sys_cb.switch_lr_left_mode_choose = FUNC_SWITCH_LR_ZOOM_LEFT;
+            sys_cb.switch_lr_rigth_mode_choose = FUNC_SWITCH_LR_ZOOM_RIGHT;
+            break;
+
+        default:
+            sys_cb.switch_lr_left_mode_choose = FUNC_SWITCH_LR_LEFT;
+            sys_cb.switch_lr_rigth_mode_choose = FUNC_SWITCH_LR_RIGHT;
+            break;
+    }
 #endif
     uteModuleGuiCommonReadScreenTblSort();
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,displayOffTime=%d,isFahrenheit=%d,backLightPercent=%d,currWatchIndex=%d,themeTypeId=%d", __func__,uteModuleGuiCommonData.displayCtrl.displayOffTimeSecond,uteModuleGuiCommonData.displayCtrl.isFahrenheit,
@@ -969,6 +990,53 @@ int uteModuleGuiCommonGetLastScreenId(void)
     return task_stack_get_last();//gui_get_stack_top();
 }
 
+/**
+ * @brief        获取当前切换样式
+ * @details
+ * @return       切换样式 ute_gui_switch_mode
+ * @author       Wang.Luo
+ * @date         2025-07-25
+ */
+uint8_t uteModuleGuiCommonGetDisplayCtrlSwitchMode(void)
+{
+    return uteModuleGuiCommonData.displayCtrl.switchMode;
+}
+
+/**
+ * @brief        设置切换样式
+ * @details
+ * @param[in]    switchMode 切换样式 ute_gui_switch_mode
+ * @return       void*
+ * @author       Wang.Luo
+ * @date         2025-07-25
+ */
+void uteModuleGuiCommonSetDisplayCtrlSwitchMode(uint8_t switchMode)
+{
+    if (switchMode != uteModuleGuiCommonData.displayCtrl.switchMode)
+    {
+        uteModuleGuiCommonData.displayCtrl.switchMode = switchMode;
+        uteModuleGuiCommonSaveConfig();
+    }
+#if EN_CUM_SWITCH_LR_MODE_CHOOSE
+    switch (switchMode)
+    {
+        case SWITCH_PODE_SINGLE_SCALE:
+            sys_cb.switch_lr_left_mode_choose = FUNC_SWITCH_LR_UNIL_ZOOM_LEFT;
+            sys_cb.switch_lr_rigth_mode_choose = FUNC_SWITCH_LR_UNIL_ZOOM_RIGHT;
+            break;
+
+        case SWITCH_MODE_BILATERAL_SCALE:
+            sys_cb.switch_lr_left_mode_choose = FUNC_SWITCH_LR_ZOOM_LEFT;
+            sys_cb.switch_lr_rigth_mode_choose = FUNC_SWITCH_LR_ZOOM_RIGHT;
+            break;
+
+        default:
+            sys_cb.switch_lr_left_mode_choose = FUNC_SWITCH_LR_LEFT;
+            sys_cb.switch_lr_rigth_mode_choose = FUNC_SWITCH_LR_RIGHT;
+            break;
+    }
+#endif
+}
 
 #if UTE_MODULE_GUI_TESTING_NOT_GOTO_NOTIFICATION_SCREEN_SUPPORT
 /**
