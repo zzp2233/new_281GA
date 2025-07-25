@@ -401,7 +401,71 @@ static void func_heart_warning_updata(void)
         compo_textbox_set(txt_uint, txt_buf);
     }
 }
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+//创建心率预警窗体
+compo_form_t *func_heart_warning_form_create(void)
+{
+    //新建窗体
+    compo_form_t *frm = compo_form_create(true);
 
+    compo_animation_t *animation = compo_animation_create(frm, UI_BUF_I341001_6_HEART_HEART_GIF_BIN);
+    compo_animation_set_pos(animation,GUI_SCREEN_CENTER_X,22 + 260 / 2);  //需要更替为弹窗图标
+    compo_animation_set_radix(animation,3);
+    compo_animation_set_interval(animation,30);
+
+    char txt_buf[10];
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleHeartGetHeartValue());
+    compo_textbox_t *textbox = compo_textbox_create(frm, 3);
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
+    compo_textbox_set_align_center(textbox,false);
+    compo_textbox_set_location(textbox,100,281 + 76 / 2, 180, 46);
+    compo_textbox_set(textbox,txt_buf);
+    compo_textbox_set_align_center(textbox, false);
+    compo_setid(textbox,COMPO_ID_TEXT_HEART_VALUE);
+    area_t leng_size = widget_text_get_area(textbox->txt);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]));
+    compo_textbox_set_align_center(textbox,false);
+    compo_textbox_set_location(textbox,123 +leng_size.wid,281 + 76 / 2, 130, 40);
+    compo_textbox_set(textbox,i18n[STR_PER_MINUTE]);
+    compo_setid(textbox,COMPO_ID_TEXT_UINT);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_HEART_HIGHT])+strlen(i18n[STR_HEART_LOW]));
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,357 + 48 / 2, 340, 48);
+    compo_textbox_set_forecolor(textbox,make_color(255,69,46));
+    if(uteModuleHeartGetHeartValue() >= uteModuleHeartGetHeartWaringMaxValue())
+    {
+        compo_textbox_set(textbox,i18n[STR_HEART_HIGHT]);
+    }
+    else if (uteModuleHeartGetHeartValue() < uteModuleHeartGetMinHeartValue())
+    {
+        compo_textbox_set(textbox,i18n[STR_HEART_LOW]);
+    }
+
+    return frm;
+}
+
+
+static void func_heart_warning_updata(void)
+{
+    compo_textbox_t *textbox = compo_getobj_byid(COMPO_ID_TEXT_HEART_VALUE);
+    compo_textbox_t *text_uint = compo_getobj_byid(COMPO_ID_TEXT_UINT);
+    uint8_t heart_value = uteModuleHeartGetHeartValue();
+    if(heart_value > 0 && heart_value < 0xff)
+    {
+        char txt_buf[10];
+        memset(txt_buf, 0, sizeof(txt_buf));
+        snprintf(txt_buf, sizeof(txt_buf), "%d", heart_value);
+        compo_textbox_set(textbox, txt_buf);
+        area_t leng_size = widget_text_get_area(textbox->txt);
+        compo_textbox_set_location(text_uint,123 +leng_size.wid,281 + 76 / 2, 130, 40);
+    }
+    if (uteModuleHeartGetHeartValue() < uteModuleHeartGetHeartWaringMaxValue() && uteModuleHeartGetHeartValue() > uteModuleHeartGetHeartWaringMinValue())
+    {
+        uteModuleGuiCommonGoBackLastScreen();
+    }
+}
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
 //创建心率预警窗体
 compo_form_t *func_heart_warning_form_create(void)
@@ -686,14 +750,16 @@ static void func_heart_warning_updata(void)
 //心率预警功能事件处理
 static void func_heart_warning_process(void)
 {
-    func_heart_warning_updata();
+    //func_heart_warning_updata();
     func_process();
 }
 static void func_heart_warning_message(size_msg_t msg)
 {
     switch (msg)
     {
-
+        case MSG_SYS_500MS:
+            func_heart_warning_updata();
+            break;
         default:
             func_message(msg);
             break;
