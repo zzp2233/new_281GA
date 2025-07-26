@@ -258,7 +258,7 @@ void uteModuleGuiCommonGetScreenTblSort(uint8_t *tblSort, uint8_t *sortCnt)
 void uteModuleGuiCommonReadConfig(void)
 {
     void *file;
-    uint8_t readbuff[13];
+    uint8_t readbuff[14];
     memset(readbuff,0,sizeof(readbuff));
     /*! 显示参数zn.zeng, 2021-08-20  */
     readbuff[0] = DEFAULT_SCREEN_ON_TIME_SECOND;
@@ -273,6 +273,7 @@ void uteModuleGuiCommonReadConfig(void)
     readbuff[11] = DEFAULT_SWITCHOVER_WATCHMAIN_LOCK;
 #endif
     readbuff[12] = DEFAULT_SWITCH_MODE;
+    readbuff[13] = DEFAULT_COVER_DISPLAY_OFF;
     if(uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_DISPLAYINFO,&file,FS_O_RDONLY))
     {
         uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
@@ -293,6 +294,9 @@ void uteModuleGuiCommonReadConfig(void)
     uteModuleGuiCommonData.displayCtrl.isWatchMainLock = readbuff[11];
 #endif
     uteModuleGuiCommonData.displayCtrl.switchMode = readbuff[12];
+#if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
+    uteModuleGuiCommonData.isCoverDisplayOffOpen = readbuff[13];
+#endif
 #if EN_CUM_SWITCH_LR_MODE_CHOOSE
     switch (uteModuleGuiCommonData.displayCtrl.switchMode)
     {
@@ -664,7 +668,7 @@ void uteModuleGuiCommonSaveConfig(void)
 {
     /*! 保存到文件zn.zeng, 2021-08-20*/
     void *file;
-    uint8_t writebuff[12];
+    uint8_t writebuff[14];
     memset(writebuff,0,sizeof(writebuff));
     writebuff[0] = uteModuleGuiCommonData.displayCtrl.displayOffTimeSecond;
     writebuff[1] = uteModuleGuiCommonData.displayCtrl.isFahrenheit;
@@ -683,6 +687,10 @@ void uteModuleGuiCommonSaveConfig(void)
 #endif
 #if UTE_MODULE_ENCODER_SWITCH_WATCHMAIN_LOCK_SUPPORT
     writebuff[11] = uteModuleGuiCommonData.displayCtrl.isWatchMainLock;
+#endif
+    writebuff[12] = uteModuleGuiCommonData.displayCtrl.switchMode;
+#if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
+    writebuff[13] = uteModuleGuiCommonData.isCoverDisplayOffOpen;
 #endif
     if( uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_DISPLAYINFO,&file,FS_O_WRONLY|FS_O_CREAT|FS_O_TRUNC))
     {
@@ -1233,6 +1241,34 @@ bool uteModuleGuiCommonGetPowerSavingModeOpen(void)
     return uteModuleGuiCommonData.isPowerSavingOpen;
 }
 #endif
+
+#if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
+/**
+*@brief  设置覆盖息屏开关
+*@details
+*@author      dengli.lu
+*@date        2022-06-17
+*/
+void uteModuleGuiCommonSetCoverDisplayOffSwitch(bool isCoverDisplayOffOpen)
+{
+    if (isCoverDisplayOffOpen != uteModuleGuiCommonData.isCoverDisplayOffOpen)
+    {
+        uteModuleGuiCommonData.isCoverDisplayOffOpen = isCoverDisplayOffOpen;
+        uteModuleGuiCommonSaveConfig();
+    }
+}
+/**
+*@brief  获取覆盖息屏开关
+*@details
+*@author      dengli.lu
+*@date        2022-06-17
+*/
+bool uteModuleGuiCommonGetCoverDisplayOffSwitch(void)
+{
+    return uteModuleGuiCommonData.isCoverDisplayOffOpen;
+}
+#endif
+
 /**
 *@brief  是否允许手势息屏,下列状态不允许息屏（可运用于落腕息屏、覆盖息屏）,其他界面可自行添加
 *@details

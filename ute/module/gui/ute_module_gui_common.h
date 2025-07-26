@@ -74,6 +74,9 @@ typedef struct
     bool isScreenSaverUpdate; //唤醒刷屏
     uint16_t lastScreenId;
 #endif
+#if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
+    bool isCoverDisplayOffOpen; //覆盖息屏
+#endif
 } ute_module_gui_common_t;
 
 typedef struct

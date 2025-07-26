@@ -711,6 +711,15 @@
 #define UTE_DRV_REUSE_HEART_POWER_SUPPORT 1
 #endif
 
+/*! 覆盖息屏,wang.luo 2025-06-19 */
+#ifndef UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
+#define UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT 0
+#endif
+/*! 默认覆盖息屏开关,wang.luo 2025-07-25 */
+#ifndef DEFAULT_COVER_DISPLAY_OFF
+#define DEFAULT_COVER_DISPLAY_OFF 0
+#endif
+
 /*! 默认语言 zn.zeng, 2021-08-23  */
 #ifndef DEFAULT_LANGUAGE
 #define DEFAULT_LANGUAGE 0x02//ENGLISH_LANGUAGE_ID

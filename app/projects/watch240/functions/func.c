@@ -1875,7 +1875,13 @@ void func_message(size_msg_t msg)
             break;
 
         case MSG_CTP_COVER:
-            sys_cb.sleep_delay = 1; //100ms后进入休眠
+#if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
+            if(!sys_cb.gui_sleep_sta && uteModuleGuiCommonIsAllowHandGestureDisplayOff())
+            {
+                sys_cb.guioff_delay = 1; //100ms后进入休眠
+                sys_cb.sleep_delay = 1;
+            }
+#endif
             break;
 
         case MSG_QDEC_FORWARD:
