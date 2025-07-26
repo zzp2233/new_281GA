@@ -148,13 +148,6 @@ static void func_saving_button_click(void)
         {
             powersaving_state = !uteModuleGuiCommonGetPowerSavingModeOpen();
             uteModuleGuiCommonSetPowerSavingModeOpen(powersaving_state);
-#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
-            if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_SAVING))
-            {
-                uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_SAVING);
-                uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
-            }
-#endif
             if(uteModuleGuiCommonGetPowerSavingModeOpen())
             {
                 compo_cardbox_icon_set(cardbox, 0, tbl_saving_switch_res[0]);
@@ -164,6 +157,13 @@ static void func_saving_button_click(void)
             {
                 compo_cardbox_icon_set(cardbox, 0, tbl_saving_switch_res[1]);
             }
+#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+            if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_SAVING))
+            {
+                uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_SAVING);
+                uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
+            }
+#endif
             tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
         }
     }

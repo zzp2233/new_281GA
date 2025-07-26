@@ -202,8 +202,8 @@ compo_form_t *func_bright_set_form_create(void)
 //更新显示界面
 static void func_set_sub_bright_disp(void)
 {
-    //compo_cardbox_t *cardbox_switch  = compo_getobj_byid(COMPO_ID_CLOCK_SWITCH);
-    //compo_cardbox_icon_set(cardbox_switch, 0, uteModuleCallIsEntertranmentVoiceOn() ? ON_PIC : OFF_PIC);
+    compo_cardbox_t *cardbox_switch  = compo_getobj_byid(COMPO_ID_CLOCK_SWITCH);
+    compo_cardbox_icon_set(cardbox_switch, 0, uteModuleGuiCommonIsScreenSaverSetOn() ? ON_PIC : OFF_PIC);
 }
 
 //获取点击的卡片组件id
@@ -248,6 +248,9 @@ void func_bright_set_icon_click(void)
             break;
         case COMPO_ID_TIME_SET:
             uteTaskGuiStartScreen(FUNC_SET_SUB_DOUSING, 0, __func__);
+            break;
+        case COMPO_ID_CLOCK_SWITCH:
+            uteModuleGuiCommonScreenSaverSetSwitch();
             break;
         case COMPO_ID_CLOCK_STYLE:
             break;

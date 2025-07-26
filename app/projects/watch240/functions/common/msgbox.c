@@ -5,6 +5,7 @@
 #include "ute_drv_motor.h"
 #include "ute_module_message.h"
 #include "ute_module_charencode.h"
+#include "ute_module_systemtime.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -1575,6 +1576,64 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本
                 compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X,122 + 84 / 2);
                 compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_48_BIN);
+                compo_textbox_set(txt_title, title);
+            }
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
+            else if (sys_cb.cover_index == REMIND_COVER_PRAY)
+            {
+                char str_buff[20] = {0};
+                ute_module_systemtime_custom_remind_t RemindData;
+                uteModuleSystemtimeGetRemindData(&RemindData);
+                uint8_t RemindIndex = uteModuleScreenGetRemindSettingIndex();
+                uint8_t hour_num = 0, min_num = 0, type = 0;
+                ute_module_systemtime_time_t time;
+                uteModuleSystemtimeGetTime(&time);
+                for (uint8_t i = 0; i < APP_CUSTOM_REMIND_SETTING_DAY_CNT; i++)
+                {
+                    if ((RemindData.remindParam[RemindIndex].oneDayRemind[i].hour == time.hour) \
+                        && (RemindData.remindParam[RemindIndex].oneDayRemind[i].min == time.min))
+                    {
+                        hour_num = RemindData.remindParam[RemindIndex].oneDayRemind[i].hour;
+                        min_num = RemindData.remindParam[RemindIndex].oneDayRemind[i].min;
+                        type = RemindData.remindParam[RemindIndex].oneDayRemind[i].type;
+                        break;
+                    }
+                }
+
+                if (uteModuleSystemtime12HOn())
+                {
+                    if(hour_num < 12)
+                    {
+                        snprintf(str_buff, 20, "%02d:%02d AM", hour_num, min_num);//, i18n[STR_AM]);
+                    }
+                    else
+                    {
+                        hour_num %= 12;
+                        if(hour_num == 0)
+                        {
+                            hour_num = 12;
+                        }
+                        snprintf(str_buff, 20, "%02d:%02d PM", hour_num, min_num);//, i18n[STR_PM]);
+                    }
+                }
+#endif
+                else
+                {
+                    snprintf(str_buff, 20, "%02d:%02d", hour_num, min_num);
+                }
+
+                compo_form_add_image(frm, func_cover_get_pic_res_addr(msg_type),
+                                     GUI_SCREEN_CENTER_X,
+                                     func_cover_get_pic_y(msg_type)-6);  //需要更替为弹窗图标
+                //msg1
+                compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
+                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, 303, 300, 80);  //调整文本位置
+                compo_textbox_set_font(txt_msg, UI_BUF_0FONT_FONT_NUM_64_BIN);
+                compo_textbox_set(txt_msg, str_buff);
+
+                //title
+                compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本
+                compo_textbox_set_location(txt_title, GUI_SCREEN_CENTER_X, 380, 300, 50);  //调整文本位置
                 compo_textbox_set(txt_title, title);
             }
             else

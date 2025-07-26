@@ -1449,6 +1449,9 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_recorder.h" />
+		<Unit filename="functions/func_remind_prayer.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_saving_sub_show.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1555,6 +1558,9 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_sub_sos_contact.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="functions/func_switch_designor.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_system.c">

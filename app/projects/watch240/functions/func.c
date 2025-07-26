@@ -148,6 +148,10 @@ extern void func_saving_sub_show(void);
 #if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
 extern void func_setting_remind(void);
 #endif
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
+extern void func_remind_prayer(void);
+#endif
+extern void func_switch_designor(void);
 //extern void func_set_sub_time(void);
 //extern void func_time_sub_custom(void);
 //extern void func_set_sub_password(void);
@@ -408,10 +412,14 @@ compo_form_t *func_compass_form_create(void);
 #if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
 compo_form_t *func_setting_remind_form_create(void);
 #endif
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
+compo_form_t *func_remind_prayer_form_create(void);
+#endif
 #if UTE_MODULE_POWER_SAVING_SUPPORT
 compo_form_t *func_set_sub_saving_form_create(void);
 compo_form_t *func_saving_sub_show_form_create(void);
 #endif
+compo_form_t *func_switch_designor_form_create(void);
 compo_form_t *func_address_book_form_create(void);
 compo_form_t *func_set_sub_list_form_create(void);
 compo_form_t *func_wrist_sub_set_form_create(void);
@@ -651,10 +659,14 @@ const func_t tbl_func_create[] =
 #if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
     {FUNC_SETTING_REMIND,               func_setting_remind_form_create},
 #endif
-#if UTE_MODULE_POWER_SAVING_SUPPORT
-    {FUNC_SET_SUB_SAVING,              func_set_sub_saving_form_create},
-    {FUNC_SAVING_SUB_SHOW,             func_saving_sub_show_form_create},
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
+    {FUNC_REMIND_PRAYER,                func_remind_prayer_form_create},
 #endif
+#if UTE_MODULE_POWER_SAVING_SUPPORT
+    {FUNC_SET_SUB_SAVING,               func_set_sub_saving_form_create},
+    {FUNC_SAVING_SUB_SHOW,              func_saving_sub_show_form_create},
+#endif
+    {FUNC_SWITCH_DESIGOR,               func_switch_designor_form_create},
     {FUNC_SET_SUB_DOUSING,              func_set_sub_dousing_form_create},
     {FUNC_SET_SUB_WRIST,                func_set_sub_wrist_form_create},
     {FUNC_WRIST_SUB_SET,                func_wrist_sub_set_form_create},
@@ -936,13 +948,17 @@ const func_t tbl_func_entry[] =
 #if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
     {FUNC_SETTING_REMIND,               func_setting_remind},
 #endif
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
+    {FUNC_REMIND_PRAYER,                func_remind_prayer},
+#endif
 #if UTE_MODULE_POWER_SAVING_SUPPORT
-    {FUNC_SET_SUB_SAVING,              func_set_sub_saving},
-    {FUNC_SAVING_SUB_SHOW,             func_saving_sub_show},
+    {FUNC_SET_SUB_SAVING,               func_set_sub_saving},
+    {FUNC_SAVING_SUB_SHOW,              func_saving_sub_show},
 #endif
 #if UTE_MODULE_SCREENS_SETTING_SUPPORT
     {FUNC_SETTING,                      func_set_sub_list},             //设置
 #endif // UTE_MODULE_SCREENS_SETTING_SUPPORT
+    {FUNC_SWITCH_DESIGOR,               func_switch_designor},
     {FUNC_SET_SUB_DOUSING,              func_set_sub_dousing},          //设置--熄屏
     {FUNC_SET_SUB_WRIST,                func_set_sub_wrist},            //设置--抬腕
     {FUNC_WRIST_SUB_SET,                func_wrist_sub_set},            //设置--抬腕--定时

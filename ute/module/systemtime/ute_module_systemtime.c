@@ -2912,6 +2912,8 @@ void uteModuleSystemtimeCustomRemindShow(uint8_t index)
 #endif
     systemRemind.isRemindingIndex = index;
     // uteTaskGuiStartScreen(UTE_MODULE_SCREENS_CUSTOM_REMIND_ID); //跳转提醒界面
+    sys_cb.cover_index = REMIND_COVER_PRAY;
+    sys_cb.remind_tag = true;
     uteDrvMotorStart(500, 500, 2);
 #if 0//UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
     if (!uteModuleLocalRingtoneGetMuteStatus())
