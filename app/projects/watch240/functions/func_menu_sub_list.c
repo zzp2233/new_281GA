@@ -130,9 +130,9 @@ static compo_listbox_item_t tbl_menu_list[] =
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
     {.func_sta=FUNC_BLOOD_OXYGEN,               .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SPO2_BIN,              .str_idx=STR_BLOOD_OXYGEN},          //血氧
 #endif
-// #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
-    // {.func_sta=FUNC_BLOOD_OXYGEN,             .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_BLOOD_PRESSURE_BIN,         .str_idx=STR_BLOOD_PRESSURE},       //血压
-// #endif // UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
+#if UTE_MODULE_SCREENS_MEASURE_SUPPORT
+    {.func_sta = FUNC_MEASURE,                      .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_KEY_MEASURE_BIN,         .str_idx=STR_BLOOD_PRESSURE},       //一键测量
+#endif // UTE_MODULE_SCREENS_MEASURE_SUPPORT
 #if UTE_MODULE_SCREENS_SLEEP_SUPPORT
     {.func_sta=FUNC_SLEEP,                      .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SLEEP_BIN,             .str_idx=STR_SLEEP},                 //睡眠
 #endif

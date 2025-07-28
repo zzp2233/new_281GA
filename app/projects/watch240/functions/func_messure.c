@@ -1,0 +1,258 @@
+#include "include.h"
+#include "func.h"
+#include "ute_module_heart.h"
+#include "ute_module_emotionPressure.h"
+#include "ute_module_bloodoxygen.h"
+#include "ute_drv_motor.h"
+
+enum
+{
+    COMPO_ID_BTN_NO = 1,
+    COMPO_ID_BTN_YES,
+    COMPO_ID_MEASURING_ARC,
+    COMPO_ID_NUM_TIME,
+
+};
+
+enum
+{
+    READY_PAGE,         //  准备界面
+    MEASURING_PAGE,     //测量中界面
+    SUCCESS_PAGE,       //测量成功界面
+    FAIL_PAGE,          //测量失败界面
+};
+static u8 page_type = 0;
+typedef struct f_measure_t_
+{
+    u8 time;
+} f_measure_t;
+
+#if UTE_MODULE_SCREENS_MEASURE_SUPPORT
+compo_form_t *func_measure_ready_form_create(void)
+{
+    compo_form_t *frm = compo_form_create(true);
+    compo_textbox_t *textbox;
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_WEAR_CHECK]));
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,300,180);
+    compo_textbox_set_multiline(textbox,true);
+    compo_textbox_set(textbox, i18n[STR_WEAR_CHECK]);
+
+    compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_20_ALARM_CLOCK_CENCEL_BIN);
+    compo_setid(btn, COMPO_ID_BTN_NO);
+    compo_button_set_pos(btn, 24+156/2, 347+80/2);
+
+    btn = compo_button_create_by_image(frm, UI_BUF_I341001_28_SET_CONFIRM_2_BIN);
+    compo_setid(btn, COMPO_ID_BTN_YES);
+    compo_button_set_pos(btn, 188 + 156 / 2, 347+80/2);
+    page_type = READY_PAGE;
+    return frm;
+}
+
+compo_form_t *func_measuring_form_create(void)
+{
+    char txt_buf[20];
+    compo_form_t *frm = compo_form_create(true);
+    compo_picturebox_t* pic = compo_picturebox_create(frm,UI_BUF_I341001_21_KEY_MEASURE_ICON_GIF_BIN);
+    compo_picturebox_set_pos(pic,GUI_SCREEN_CENTER_X,188/2+57);
+    compo_picturebox_cut(pic,0,8);
+    compo_setid(pic,COMPO_ID_MEASURING_ARC);
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",60);
+    compo_textbox_t *textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_64_BIN);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X - 40,256,100,90);
+    compo_textbox_set(textbox, txt_buf);
+    compo_setid(textbox,COMPO_ID_NUM_TIME);
+    area_t txt_leng = widget_text_get_area(textbox->txt);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_SEC]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X - 20 + txt_leng.wid,296,100,widget_text_get_max_height());
+    compo_textbox_set(textbox, i18n[STR_SEC]);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_MESSAGE1]));
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,350 + 40 / 2,300,widget_text_get_max_height());
+    compo_textbox_set(textbox, i18n[STR_MESSAGE1]);
+    page_type = MEASURING_PAGE;
+    return frm;
+}
+
+compo_form_t *func_succeess_form_create(void)
+{
+#define MOVE_Y 104
+    compo_form_t *frm = compo_form_create(true);
+    compo_picturebox_t* pic = compo_picturebox_create(frm,UI_BUF_I341001_6_HEART_00_BIN);
+    compo_picturebox_set_pos(pic,38 + 60 / 2,44 + 60 / 2);
+
+    pic = compo_picturebox_create(frm,UI_BUF_I341001_7_SPO2_SPO2_BIN);
+    compo_picturebox_set_pos(pic,38 + 60 / 2,44 + 60 / 2 + MOVE_Y);
+
+    pic = compo_picturebox_create(frm,UI_BUF_I341001_16_PRESSURE_ICON_BIN);
+    compo_picturebox_set_pos(pic,38 + 60 / 2,44 + 60 / 2 + MOVE_Y * 2);
+
+    compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_HEART_RATE]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox,make_color(0xff,0x45,0x15));
+    compo_textbox_set_location(textbox,117,30,160,widget_text_get_max_height());
+    compo_textbox_set(textbox, i18n[STR_HEART_RATE]);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_BLOOD_OXYGEN]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox,make_color(0xff,0x45,0x15));
+    compo_textbox_set_location(textbox,117,30 + MOVE_Y,160,widget_text_get_max_height());
+    compo_textbox_set(textbox, i18n[STR_BLOOD_OXYGEN]);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_STRESS]));
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_forecolor(textbox,make_color(0x00,0xd6,0xde));
+    compo_textbox_set_location(textbox,117,30 + MOVE_Y * 2,160,widget_text_get_max_height());
+    compo_textbox_set(textbox, i18n[STR_STRESS]);
+
+
+
+    page_type = SUCCESS_PAGE;
+    return frm;
+}
+
+compo_form_t *func_succeess_form_create(void)
+{
+    compo_form_t *frm = compo_form_create(true);
+
+    page_type = FAIL_PAGE;
+    return frm;
+}
+
+compo_form_t *func_measure_form_create(void)
+{
+    compo_form_t *frm = func_measure_ready_form_create();
+
+    return frm;
+}
+
+static void func_measure_updata()
+{
+    char txt_buf[20];
+    f_measure_t *f_measure = (f_measure_t *)func_cb.f_cb;
+    compo_picturebox_t* pic = compo_getobj_byid(COMPO_ID_MEASURING_ARC);
+    compo_textbox_t *textbox = compo_getobj_byid(COMPO_ID_NUM_TIME);
+    static u8 index = 0;
+    switch(page_type)
+    {
+        case READY_PAGE:
+            break;
+        case MEASURING_PAGE:
+            if(!uteModuleHeartIsWear())
+            {
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = func_succeess_form_create();
+                return;
+            }
+            reset_guioff_delay();
+            index = index + 1 > 7 ? 0 : index + 1;
+            printf("line %d, index = %d\n",__LINE__,index);
+            compo_picturebox_cut(pic,index,8);
+            f_measure->time = f_measure->time - index % 2;
+            memset(txt_buf,0,sizeof(txt_buf));
+            snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",f_measure->time);
+            compo_textbox_set(textbox,txt_buf);
+            if(f_measure->time == 0)
+            {
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = func_succeess_form_create();
+                return;
+            }
+            break;
+        case SUCCESS_PAGE:
+            break;
+        case FAIL_PAGE:
+            break;
+    }
+}
+
+static void func_measure_start()
+{
+    uteModuleHeartStartSingleTesting(TYPE_HEART);
+    uteModuleHeartStartSingleTesting(TYPE_BLOODOXYGEN);
+    uteModuleEmotionPressureStartSingleTesting(false);
+}
+
+static void func_measure_process()
+{
+
+    func_process();
+}
+
+//单击按钮
+static void func_measure_button_click(void)
+{
+    //f_breathe_t *f_breathe = (f_breathe_t *)func_cb.f_cb;
+    int id = compo_get_button_id();
+    switch(page_type)
+    {
+        case READY_PAGE:
+            switch(id)
+            {
+                case COMPO_ID_BTN_NO:
+                    func_back_to();
+                    break;
+                case COMPO_ID_BTN_YES:
+                    func_measure_start();
+                    compo_form_destroy(func_cb.frm_main);
+                    func_cb.frm_main = func_measuring_form_create();
+                    return;
+                    break;
+            }
+            break;
+    }
+}
+
+static void func_measure_message(size_msg_t msg)
+{
+
+    switch (msg)
+    {
+        case MSG_CTP_TOUCH:
+
+            break;
+        case MSG_CTP_CLICK:
+            func_measure_button_click();
+            break;
+        case MSG_SYS_500MS:
+            func_measure_updata();
+        default:
+            func_message(msg);
+            break;
+    }
+
+}
+
+
+//进入一键测量功能
+static void func_measure_enter(void)
+{
+    func_cb.f_cb = func_zalloc(sizeof(f_measure_t));
+    f_measure_t *f_measure = (f_measure_t *)func_cb.f_cb;
+    func_cb.frm_main = func_measure_form_create();
+    f_measure->time = 60;
+}
+
+static void func_measure_exit(void)
+{
+
+}
+
+//一键测量功能
+void func_measure(void)
+{
+    printf("%s\n", __func__);
+    func_measure_enter();
+    while (func_cb.sta == FUNC_MEASURE)
+    {
+        func_measure_process();
+        func_measure_message(msg_dequeue());
+    }
+    func_measure_exit();
+}
+#endif //UTE_MODULE_SCREENS_MEASURE_SUPPORT
