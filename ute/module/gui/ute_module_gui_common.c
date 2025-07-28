@@ -839,7 +839,11 @@ void uteTaskGuiStartScreen(uint8_t screenId, uint16_t switchMode, const char *fo
         return;
     }
 
-    if(func_cb.flag_sort) //在快捷任务界面跳转到其他界面
+    if (func_cb.flag_sort
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+        && screenId != FUNC_CLOCK_SAVER
+#endif
+       ) // 在快捷任务界面跳转到其他界面
     {
         func_cb.flag_sort_jump = true;
         func_cb.flag_sort = false;
