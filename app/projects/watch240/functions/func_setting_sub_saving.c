@@ -55,7 +55,7 @@ compo_form_t *func_set_sub_saving_form_create(void)
                                     320/2 - 5 - gui_image_get_size(tbl_saving_switch_res[0]).wid/2,
                                     0, gui_image_get_size(tbl_saving_switch_res[0]).wid, gui_image_get_size(tbl_saving_switch_res[0]).hei);
 
-    if(uteModuleSportGetIsOpenHandScreenOn())
+    if(uteModuleGuiCommonGetPowerSavingModeOpen())
     {
         compo_cardbox_icon_set(card, 0, tbl_saving_switch_res[0]);
     }
@@ -72,12 +72,12 @@ compo_form_t *func_set_sub_saving_form_create(void)
     widget_text_set_color(card->text[0], make_color(255,255,255));
     compo_cardbox_text_set(card, 0, i18n[STR_POWER_SAVING]);
 
-    compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_SILENT_MODE_PROMAT]));
+    compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_SAVING_TIP]));
     compo_textbox_set_location(textbox, 24, 168, 320, 300);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_multiline(textbox, true);
     widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
-    compo_textbox_set(textbox, i18n[STR_SILENT_MODE_PROMAT]);
+    compo_textbox_set(textbox, i18n[STR_SAVING_TIP]);
     compo_textbox_set_forecolor(textbox,make_color(102, 102, 102));
 
     return frm;
