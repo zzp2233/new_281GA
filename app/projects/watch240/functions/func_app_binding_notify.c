@@ -28,18 +28,18 @@ compo_form_t *func_binding_notify_form_create(void)
         picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_SUCCEED_BIN);
         compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 104+72);
 
-        textbox = compo_textbox_create(frm, strlen(i18n[STR_UPDATED]));
+        textbox = compo_textbox_create(frm, strlen(i18n[STR_BINDING_SUCC]));
         compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y+95,320,50);
-        compo_textbox_set(textbox,i18n[STR_UPDATED]);
+        compo_textbox_set(textbox,i18n[STR_BINDING_SUCC]);
     }
     else
     {
         picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_FAIL_BIN);
         compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 104+72);
 
-        textbox = compo_textbox_create(frm, strlen(i18n[STR_UPDATE_FAILED]));
+        textbox = compo_textbox_create(frm, strlen(i18n[STR_BINDING_FAIL]));
         compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y+95,320,50);
-        compo_textbox_set(textbox,i18n[STR_UPDATE_FAILED]);
+        compo_textbox_set(textbox,i18n[STR_BINDING_FAIL]);
     }
 
     return frm;

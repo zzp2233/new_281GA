@@ -251,11 +251,16 @@ static const compo_listbox_item_t tbl_setting_list[] =
     {STR_DIAL_SWICTH,                    UI_BUF_I341001_28_SET_ICON_DIAL_BIN,                    .func_sta = FUNC_CLOCK_PREVIEW}, //表盘
 #endif
     {STR_SETTING_LIGHT,                  UI_BUF_I341001_28_SET_ICON_DISPLAY_AND_BRIGHTNESS_BIN,  .func_sta = FUNC_BRIGHT_SET},  //亮度调节
+#if UTE_MODULE_POWER_SAVING_SUPPORT
     {STR_POWER_SAVING,                   UI_BUF_I341001_28_SET_ICON_POWER_SAVING_BIN,            .func_sta = FUNC_SET_SUB_SAVING},  //省电模式
-    {STR_SOUND_AND_VIBRATION,            UI_BUF_I341001_28_SET_ICON_RING_BIN,                    .func_sta = FUNC_SET_SUB_SAV},  //声音
-    {STR_STYLE,                          UI_BUF_I341001_28_SET_ICON_TOGGLE_EFFECT_BIN,           .func_sta = FUNC_SWITCH_DESIGOR},  //切换效果
-    // {STR_SETTING_PASSWORD,               UI_BUF_I341001_28_SET_ICON_PASSWORD_BIN,         .func_sta = FUNC_SET_SUB_PASSWORD}, //密码锁
+#endif
     {STR_SETTING_UP,                     UI_BUF_I341001_28_SET_ICON_RAISE_THE_WRIST_BIN,         .func_sta = FUNC_SET_SUB_WRIST},  //抬腕亮屏
+    {STR_SOUND_AND_VIBRATION,            UI_BUF_I341001_28_SET_ICON_RING_BIN,                    .func_sta = FUNC_SET_SUB_SAV},  //声音
+    {STR_SWITCH_EFFECT,                  UI_BUF_I341001_28_SET_ICON_TOGGLE_EFFECT_BIN,           .func_sta = FUNC_SWITCH_DESIGOR},  //切换效果
+#if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
+    {STR_COVER_SCREEN,                   UI_BUF_I341001_28_SET_ICON_COVER_SCREEN_BIN,            .func_sta = FUNC_SET_COVER_SCREEN},  //覆盖息屏
+#endif
+    // {STR_SETTING_PASSWORD,               UI_BUF_I341001_28_SET_ICON_PASSWORD_BIN,         .func_sta = FUNC_SET_SUB_PASSWORD}, //密码锁
     {STR_STYLE,                          UI_BUF_I341001_28_SET_ICON_THEME_BIN,                   .func_sta = FUNC_STYLE},    //主题
     {STR_SETTING_DISTURD,                UI_BUF_I341001_28_SET_ICON_DO_NOT_DISTURB_BIN,          .func_sta = FUNC_SET_SUB_DISTURD}, //勿扰模式
 #if UTE_MODULE_SCREENS_LANGUAGE_SUPPORT
@@ -264,8 +269,8 @@ static const compo_listbox_item_t tbl_setting_list[] =
 #if UTE_MODULE_SCREENS_SCAN_SUPPORT
     //{STR_QRCODE,                         UI_BUF_I341001_28_SET_ICON_CODE_BIN,                    .func_sta = FUNC_SCAN},    //二维码
 #endif
-    {STR_SYSTEM_SET,                     UI_BUF_I341001_28_SET_ICON_MENU_BIN,                    .func_sta = FUNC_SYSTEM},   //系统
     {STR_SETTING_ABOUT,                  UI_BUF_I341001_28_SET_ICON_ABOUT_BIN,                   .func_sta = FUNC_SET_SUB_ABOUT},    //关于
+    {STR_SYSTEM_SET,                     UI_BUF_I341001_28_SET_ICON_MENU_BIN,                    .func_sta = FUNC_SYSTEM},   //系统
 };
 
 //创建主菜单窗体，创建窗体中不要使用功能结构体 func_cb.f_cb

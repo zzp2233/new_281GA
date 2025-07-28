@@ -22,9 +22,9 @@ enum
 //风格列表tbl
 static const compo_listbox_item_t tbl_style_list[] =
 {
-    {STR_STYLE_LIST_1,          UI_BUF_I341001_28_SET_THEME_03_BIN,             .menu_style = MENU_STYLE_LIST},   //列表
-    {STR_GONG_GE,               UI_BUF_I341001_28_SET_THEME_02_BIN,             .menu_style = MENU_STYLE_SUDOKU},   //宫格
-    {STR_STYLE_HONEYCOMB,       UI_BUF_I341001_28_SET_THEME_00_BIN,             .menu_style = MENU_STYLE_HONEYCOMB},  //蜂窝
+    {STR_STRANSLATION,          .vidx = 0},   //平移
+    {STR_SINGLE_SCAL,           .vidx = 1},   //单边缩放
+    {STR_DOUBLE_SCAL,           .vidx = 2},   //双边缩放
 };
 
 typedef struct func_switch_t_
@@ -55,7 +55,7 @@ compo_form_t *func_switch_designor_form_create(void)
 
     //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, (char *)"切换效果");//i18n[STR_STYLE]);
+    compo_form_set_title(frm, i18n[STR_SWITCH_EFFECT]);
 
     //新建 选择列表
     compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_SELECT);
@@ -77,7 +77,7 @@ static void func_set_sub_list_icon_click(void)
     int icon_idx;
     func_switch_t *f_set = (func_switch_t *)func_cb.f_cb;
     compo_listbox_t *listbox = f_set->listbox;
-    u8 menu_style;
+    //u8 menu_style;
 
     icon_idx = compo_listbox_select(listbox, ctp_get_sxy());
     if (icon_idx < 0 || icon_idx >= SET_LIST_CNT)
