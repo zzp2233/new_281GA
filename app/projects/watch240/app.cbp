@@ -1563,6 +1563,9 @@
 		<Unit filename="functions/func_switch_designor.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_switch_mode_rotary.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_system.c">
 			<Option compilerVar="CC" />
 		</Unit>
