@@ -1891,7 +1891,7 @@ void func_message(size_msg_t msg)
 
         case MSG_CTP_COVER:
 #if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
-            if(!sys_cb.gui_sleep_sta && uteModuleGuiCommonIsAllowHandGestureDisplayOff())
+            if(!sys_cb.gui_sleep_sta && uteModuleGuiCommonGetCoverDisplayOffSwitch() && uteModuleGuiCommonIsAllowHandGestureDisplayOff())
             {
                 sys_cb.guioff_delay = 1; //100ms后进入休眠
                 sys_cb.sleep_delay = 1;
