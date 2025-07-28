@@ -2767,7 +2767,7 @@ void uteModuleProtocolAppBindingCtrl(uint8_t *receive, uint8_t length)
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 1);
 #if UTE_MODULE_SCREENS_APP_BINDING_SUPPORT
                 // uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_WHETHER_BINDING_ID);
-                uint8_t ret = uteModuleGuiCommonStartMsgbox("是否绑定？", NULL, NULL, MSGBOX_MODE_BTN_YESNO, MSGBOX_MSG_TYPE_BINDING, 0, false);
+                uint8_t ret = uteModuleGuiCommonStartMsgbox(i18n[STR_WETH_BINDING], NULL, NULL, MSGBOX_MODE_BTN_YESNO, MSGBOX_MSG_TYPE_BINDING, 0, false);
                 if (ret == MSGBOX_RES_OK)
                 {
                     uteModuleAppBindingStrat();
@@ -2785,7 +2785,6 @@ void uteModuleProtocolAppBindingCtrl(uint8_t *receive, uint8_t length)
                     delay_5ms(100);
                     uteModulePlatformBleDisconnect(connectStatus.connId);
                     uteTaskGuiStartScreen(FUNC_BINDING_NOTIFY, 0, __func__);
-                    //uteModuleGuiCommonStartMsgbox("绑定失败", NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_BINDING, 0, false);
                 }
 #endif
             }

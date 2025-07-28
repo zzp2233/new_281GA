@@ -1476,6 +1476,9 @@
 		<Unit filename="functions/func_setting_sub_about.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_setting_sub_cover_screen.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_setting_sub_disturd.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1564,6 +1567,9 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_switch_designor.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="functions/func_switch_mode_rotary.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_system.c">

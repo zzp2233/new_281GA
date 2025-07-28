@@ -155,6 +155,9 @@ extern void func_setting_remind(void);
 extern void func_remind_prayer(void);
 #endif
 extern void func_switch_designor(void);
+#if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
+extern void func_set_sub_cover_screen(void);
+#endif
 //extern void func_set_sub_time(void);
 //extern void func_time_sub_custom(void);
 //extern void func_set_sub_password(void);
@@ -293,7 +296,7 @@ extern void func_key_set_function(void);//KEY_LEFT按键进入设置选择功能
 extern void func_clock_saver(void);
 extern void func_clock_saver_preview(void);
 #endif
-
+extern void func_sort_preview(void);
 
 #if UTE_MODULE_SCREENS_NEW_DWON_MENU_SUPPORT
 compo_form_t *func_clock_dropdown_menu_form_create(void);
@@ -424,6 +427,9 @@ compo_form_t *func_set_sub_saving_form_create(void);
 compo_form_t *func_saving_sub_show_form_create(void);
 #endif
 compo_form_t *func_switch_designor_form_create(void);
+#if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
+compo_form_t *func_set_sub_cover_screen_form_create(void);
+#endif
 compo_form_t *func_address_book_form_create(void);
 compo_form_t *func_set_sub_list_form_create(void);
 compo_form_t *func_wrist_sub_set_form_create(void);
@@ -499,6 +505,7 @@ compo_form_t *func_key_set_function_form_create(void);//KEY_LEFT按键进入设�
 compo_form_t *func_clock_saver_form_create(void);
 compo_form_t *func_clock_saver_preview_form_create(void);
 #endif
+compo_form_t *func_sort_preview_form_create(void);
 
 bool func_music_is_play(void);
 void func_music_play(bool sta);
@@ -674,6 +681,9 @@ const func_t tbl_func_create[] =
     {FUNC_SAVING_SUB_SHOW,              func_saving_sub_show_form_create},
 #endif
     {FUNC_SWITCH_DESIGOR,               func_switch_designor_form_create},
+#if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
+    {FUNC_SET_COVER_SCREEN,             func_set_sub_cover_screen_form_create},
+#endif
     {FUNC_SET_SUB_DOUSING,              func_set_sub_dousing_form_create},
     {FUNC_SET_SUB_WRIST,                func_set_sub_wrist_form_create},
     {FUNC_WRIST_SUB_SET,                func_wrist_sub_set_form_create},
@@ -788,6 +798,7 @@ const func_t tbl_func_create[] =
     {FUNC_CLOCK_SAVER,                  func_clock_saver_form_create},
     {FUNC_CLOCK_SAVER_PREVIEW,          func_clock_saver_preview_form_create},
 #endif
+    {FUNC_SWITCH_MODE_ROTARY,           func_sort_preview_form_create},
 };
 
 const func_t tbl_func_entry[] =
@@ -969,6 +980,9 @@ const func_t tbl_func_entry[] =
     {FUNC_SETTING,                      func_set_sub_list},             //设置
 #endif // UTE_MODULE_SCREENS_SETTING_SUPPORT
     {FUNC_SWITCH_DESIGOR,               func_switch_designor},
+#if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
+    {FUNC_SET_COVER_SCREEN,             func_set_sub_cover_screen},
+#endif
     {FUNC_SET_SUB_DOUSING,              func_set_sub_dousing},          //设置--熄屏
     {FUNC_SET_SUB_WRIST,                func_set_sub_wrist},            //设置--抬腕
     {FUNC_WRIST_SUB_SET,                func_wrist_sub_set},            //设置--抬腕--定时
@@ -1087,6 +1101,7 @@ const func_t tbl_func_entry[] =
     {FUNC_CLOCK_SAVER,                  func_clock_saver},
     {FUNC_CLOCK_SAVER_PREVIEW,          func_clock_saver_preview},
 #endif
+    {FUNC_SWITCH_MODE_ROTARY,           func_sort_preview},
 
 };
 
@@ -1886,7 +1901,7 @@ void func_message(size_msg_t msg)
 
         case MSG_CTP_COVER:
 #if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
-            if(!sys_cb.gui_sleep_sta && uteModuleGuiCommonIsAllowHandGestureDisplayOff())
+            if(!sys_cb.gui_sleep_sta && uteModuleGuiCommonGetCoverDisplayOffSwitch() && uteModuleGuiCommonIsAllowHandGestureDisplayOff())
             {
                 sys_cb.guioff_delay = 1; //100ms后进入休眠
                 sys_cb.sleep_delay = 1;

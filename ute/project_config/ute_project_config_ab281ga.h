@@ -10,7 +10,7 @@
 #define _UTE_PROJECT_CONFIG_AB281GA_H_
 
 #define DEFAULT_BLE_DEV_NAME "oraimo Watch 4 Plus"
-#define UTE_SW_VERSION "AB281GAV000145"
+#define UTE_SW_VERSION "AB281GAV000173"
 /*! 指定资源路径,如果不定义则使用对应项目号的路径,wang.luo 2025-01-07 */
 #define UTE_UI_CONFIG_PATCH "AB281GA"
 
@@ -240,6 +240,9 @@
 /*! 血氧功能zn.zeng, 2021-07-23  */
 #define UTE_MODULE_BLOODOXYGEN_SUPPORT 1
 
+/*! 默认切换样式,wang.luo 2025-07-25 */
+#define DEFAULT_SWITCH_MODE SWITCH_MODE_ROTARY
+
 /*! 一级界面默认排序,wang.luo 2024-11-16 */
 #define UTE_CUI_SCREEN_TBL_SORT_CNT_DEFAULT 6
 #define UTE_CUI_SCREEN_TBL_SORT_ARRAY_DEFAULT {FUNC_CLOCK, FUNC_ACTIVITY, FUNC_HEARTRATE, FUNC_SLEEP, FUNC_WEATHER, FUNC_BT}//, FUNC_BLOOD_OXYGEN
@@ -263,6 +266,9 @@
 #define UTE_WATCHS_DIALPLATE_BTF_INDEX 1        // 蝴蝶表盘索引
 #define UTE_WATCHS_DIALPLATE_CUBE_INDEX 0       // 立方体表盘索引
 #define UTE_WATCHS_DIALPLATE_LIGHT_CUBE_INDEX  0// 立方体光束表盘索引
+
+/*! 表盘预览样式选择: 1 横向列表 2 堆叠 3 立体转盘,wang.luo 2025-05-29 */
+#define UTE_MODULE_WATCH_PREVIEW_STYLE 1
 
 /*! 熄屏显示（时钟屏保）总开关 cxd 2022-05-03 */
 #define UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT 1

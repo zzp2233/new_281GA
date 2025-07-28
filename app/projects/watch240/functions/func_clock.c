@@ -379,6 +379,17 @@ static void func_clock_message(size_msg_t msg)
 #endif
             break;
 
+        case MSG_CTP_SHORT_LEFT:
+            if(uteModuleGuiCommonGetDisplayCtrlSwitchMode() == SWITCH_MODE_ROTARY)
+            {
+                uteTaskGuiStartScreen(FUNC_SWITCH_MODE_ROTARY, 0, __func__);
+            }
+            else
+            {
+                func_message(msg);
+            }
+            break;
+
         case MSG_CTP_SHORT_DOWN:
 #if UTE_MODULE_SCREENS_NEW_DWON_MENU_SUPPORT
             if(UTE_CUI_SCREEN_WATCHDIAL_DOWN != FUNC_NULL)

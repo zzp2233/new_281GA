@@ -12,8 +12,6 @@
 #if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
 #define SET_LIST_CNT                       ((int)(sizeof(tbl_style_list) / sizeof(tbl_style_list[0])))
 
-u8 func_menu_sub_skyrer_get_first_idx(void);
-
 enum
 {
     COMPO_ID_LISTBOX = 1,
@@ -22,9 +20,10 @@ enum
 //风格列表tbl
 static const compo_listbox_item_t tbl_style_list[] =
 {
-    {STR_STYLE_LIST_1,          UI_BUF_I341001_28_SET_THEME_03_BIN,             .menu_style = MENU_STYLE_LIST},   //列表
-    {STR_GONG_GE,               UI_BUF_I341001_28_SET_THEME_02_BIN,             .menu_style = MENU_STYLE_SUDOKU},   //宫格
-    {STR_STYLE_HONEYCOMB,       UI_BUF_I341001_28_SET_THEME_00_BIN,             .menu_style = MENU_STYLE_HONEYCOMB},  //蜂窝
+    {STR_CYLINDER,              .vidx = SWITCH_MODE_ROTARY},   //柱面体
+    {STR_STRANSLATION,          .vidx = SWITCH_MODE_NORMAL},   //平移
+    {STR_SINGLE_SCAL,           .vidx = SWITCH_PODE_SINGLE_SCALE},   //单边缩放
+    {STR_DOUBLE_SCAL,           .vidx = SWITCH_MODE_BILATERAL_SCALE},   //双边缩放
 };
 
 typedef struct func_switch_t_
@@ -55,7 +54,7 @@ compo_form_t *func_switch_designor_form_create(void)
 
     //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, (char *)"切换效果");//i18n[STR_STYLE]);
+    compo_form_set_title(frm, i18n[STR_SWITCH_EFFECT]);
 
     //新建 选择列表
     compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_SELECT);
@@ -67,7 +66,6 @@ compo_form_t *func_switch_designor_form_create(void)
 
     compo_listbox_set_focus_byidx(listbox, 1);
     compo_listbox_update(listbox);
-    //printf("uteModuleGuiCommonGetDisplayCtrlSwitchMode = %d\n", uteModuleGuiCommonGetDisplayCtrlSwitchMode());
     return frm;
 }
 
@@ -77,7 +75,7 @@ static void func_set_sub_list_icon_click(void)
     int icon_idx;
     func_switch_t *f_set = (func_switch_t *)func_cb.f_cb;
     compo_listbox_t *listbox = f_set->listbox;
-    u8 menu_style;
+    u8 move_style;
 
     icon_idx = compo_listbox_select(listbox, ctp_get_sxy());
     if (icon_idx < 0 || icon_idx >= SET_LIST_CNT)
@@ -86,33 +84,16 @@ static void func_set_sub_list_icon_click(void)
     }
 
     //根据图标索引获取应用ID
-    //menu_style = tbl_style_list[icon_idx].menu_style;
+    move_style = tbl_style_list[icon_idx].vidx;
 
     //切换风格
-    //if (menu_style >= 0)
-    {
-        uteModuleGuiCommonSetDisplayCtrlSwitchMode(icon_idx);
-    }
+    uteModuleGuiCommonSetDisplayCtrlSwitchMode(move_style);
+    //printf("uteModuleGuiCommonGetDisplayCtrlSwitchMode = %d\n", uteModuleGuiCommonGetDisplayCtrlSwitchMode());
 }
 
-//切换到设置时钟页面
-//static void func_set_sub_list_switch_to_clock(void)
-//{
-//    u8 func_sta = FUNC_CLOCK;
-//    func_switch_t *f_set = (func_switch_t *)func_cb.f_cb;
-//    compo_listbox_t *listbox = f_set->listbox;
-//    widget_icon_t *icon = compo_listbox_select_byidx(listbox, 0);
-//    compo_form_t *frm = func_create_form(func_sta);
-//    func_switching(FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO, icon);
-//    compo_form_destroy(frm);
-//    func_cb.sta = func_sta;
-//    // sys_cb.set_idx = 0;
-//}
 #else
 
 #define SET_LIST_CNT                       ((int)(sizeof(tbl_style_list) / sizeof(tbl_style_list[0])))
-
-u8 func_menu_sub_skyrer_get_first_idx(void);
 
 enum
 {
@@ -150,11 +131,7 @@ static void func_set_sub_list_icon_click(void)
 {
 }
 
-//切换到设置时钟页面
-static void func_set_sub_list_switch_to_clock(void)
-{
-}
-#endif // GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
+#endif
 
 
 // 风格功能事件处理
@@ -181,7 +158,6 @@ static void func_switch_designor_message(size_msg_t msg)
     {
         case MSG_CTP_CLICK:
             func_set_sub_list_icon_click();                //单击图标
-            //func_switch_to_menu();                      //退回到主
             break;
 
         case MSG_CTP_LONG:
@@ -189,15 +165,7 @@ static void func_switch_designor_message(size_msg_t msg)
 
         case MSG_CTP_SHORT_RIGHT:
             func_message(msg);
-            // sys_cb.set_idx = 0;
             break;
-
-//        case KU_DELAY_BACK:
-//            if (tick_check_expire(func_cb.enter_tick, TICK_IGNORE_KEY))
-//            {
-//                func_set_sub_list_switch_to_clock();       //返回时钟
-//            }
-//            break;
 
         default:
             func_message(msg);

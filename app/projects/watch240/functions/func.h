@@ -182,6 +182,9 @@ enum
     FUNC_REMIND_PRAYER,
 #endif
     FUNC_SWITCH_DESIGOR,
+#if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
+    FUNC_SET_COVER_SCREEN,
+#endif
     FUNC_POWER_ON_LANGUAGE,
     FUNC_POWER_ON_SCAN,
 //    FUNC_SET_SUB_TIME,                  //设置--时间
@@ -296,6 +299,8 @@ enum
 
     FUNC_CLOCK_SAVER,                   //息屏表盘
     FUNC_CLOCK_SAVER_PREVIEW,           //息屏表盘预览
+
+    FUNC_SWITCH_MODE_ROTARY,            //一级卡片旋转切换
 
     FUNC_MAX_NUM,           //用于计数
 };
