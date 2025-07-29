@@ -140,7 +140,7 @@ compo_form_t *func_sport_sub_set_form_create(void)
     textbox = compo_textbox_create(frm, 20);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,120,190,150, widget_text_get_max_height());
-    compo_textbox_set(textbox,uteModuleSportTargetGetIsNoTarget() ? "设置目标":"无目标");
+    compo_textbox_set(textbox,uteModuleSportTargetGetIsNoTarget() ? i18n[STR_SET_GOAL]:i18n[STR_NO_GOAL]);
     txt_leng = widget_text_get_area(textbox->txt);
 
     pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_2_MOTION_TARGET_NEXT_BIN);
@@ -161,7 +161,7 @@ compo_form_t *func_sport_sub_target_form_create(void)
     uteModuleSportGetMoreSportsDatas(&sportsData);
     ///设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, "设置目标");
+    compo_form_set_title(frm, i18n[STR_SET_GOAL]);
     compo_button_t *button = compo_button_create_by_image(frm,UI_BUF_I341001_3_EXERCISE_2_MOTION_TARGET_SETING_TIMES_BIN);
     compo_button_set_pos(button,19 + 150 / 2,98 + 90 / 2);
     compo_setid(button,COMPO_ID_BTN_TIME);
@@ -195,7 +195,7 @@ compo_form_t *func_sport_sub_target_form_create(void)
 
         textbox = compo_textbox_create(frm, 10);/// 数据
         compo_textbox_set_pos(textbox,198 + 150 / 2,360 + 36 / 2);
-        compo_textbox_set(textbox,"无目标");
+        compo_textbox_set(textbox,i18n[STR_NO_GOAL]);
     }
     else
     {
@@ -205,7 +205,7 @@ compo_form_t *func_sport_sub_target_form_create(void)
 
         textbox = compo_textbox_create(frm, 10);/// 数据
         compo_textbox_set_pos(textbox,19 + 150 / 2,360 + 36 / 2);
-        compo_textbox_set(textbox,"无目标");
+        compo_textbox_set(textbox,i18n[STR_NO_GOAL]);
     }
 
     __this = frm;

@@ -295,7 +295,7 @@ void uteModuleSportTargetMoreGetMoreFromIndex(uint8_t index)
 */
 void uteModuleSportTargetSetShowIndex(uint8_t index)
 {
-    if (index < UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM)
+    if (index <= UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM)
         uteModuleSportTargetData.showIndex = index;
     else
         uteModuleSportTargetData.showIndex = 0;
