@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-07-28 11:00:47
+*@date   2025-07-29 15:57:21
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -329,10 +329,6 @@ enum
     STR_SOS_WXZYY_SMEWMTZAPP, // 未下载应用，扫描二维码跳转App Store或GooglePlay应用商城下载应用。
     STR_TIP1, // 1.要在手表中使用通话功能，请打开通话开关并在手机中连接蓝牙注意：这样会减少手表的电池寿命2.要关闭蓝牙通话功能，请关闭通话开关
     STR_TIP2, // 天气获取失败，请确保蓝牙正常连接并授权GPS定位权限，并保证“oraimo health App”在后台运行。
-    STR_SPORT_COUNTRY, // 越野跑
-    STR_SPORT_CYCLOUT, // 户外骑行
-    STR_SPORT_CYCLIND, // 室内骑行
-    STR_SPORT_WALKOUT, // 户外健走
     STR_WRIST_AVETIME, // 抬腕亮屏已开启生效时间：
     STR_POWER_SAVING, // 省电模式
     STR_SWITCH_EFFECT, // 切换效果
@@ -346,6 +342,140 @@ enum
     STR_WETH_BINDING, // 是否绑定？
     STR_BINDING_SUCC, // 绑定成功
     STR_BINDING_FAIL, // 绑定失败
+    STR_BATTER_REMIND, // 开启后，将缩短电池续航时间。
+    STR_AOD_DAIL, // 熄屏表盘
+    STR_EFFECT, // 生效时段
+    STR_CHARGING, // 充电中
+    STR_CHARGING_COMPLETED, // 充电完成
+    STR_MEASURE, // 一键测量
+    STR_PRAYER_REMIND, // 祈祷提醒
+    STR_FAJR, // 晨礼
+    STR_DHUHR, // 晌礼
+    STR_ASR, // 晡礼
+    STR_MAGHRIB, // 昏礼
+    STR_ISHA, // 宵礼
+    STR_PRAYER_FAILED, // 祈祷时间获取失败，请确保蓝牙正常连接并授权GPS定位权限，并保证“oraimo health App”在后台运行。
+    STR_MAX_CADENCE, // 最大步频
+    STR_MIN_CADENCE, // 最低步频
+    STR_MAX_SPEED, // 最大速度
+    STR_MIN_SPEED, // 最低速度
+    STR_FAST_PACE, // 最快配速
+    STR_SLOW_PACE, // 最慢配速
+    STR_REAL_SPEED, // 实时速度
+    STR_REAL_TIME_CADENCE, // 实时步频
+    STR_REAL_TIME_PACE, // 实时配速
+    STR_AVG_CADENCE, // 平均步频
+    STR_AVG_PACE, // 平均配速
+    STR_AVG_HEART_RATE, // 平均心率
+    STR_AVG_SPEED, // 平均速度
+    STR_PACE_UINT, // 公里/时
+    STR_CADENCE_UINT, // 步/分
+    STR_HEART_RATE_RANGE, // 心率区间
+    STR_WARN_UP, // 热身
+    STR_FAT_BURNING, // 燃脂
+    STR_AEROBIC_ENDURANCE, // 有氧耐力
+    STR_ANAEROBIC_ENDURANCE, // 无氧耐力
+    STR_LIMIT, // 极限
+    STR_EXERCISE_RECODE, // 运动记录
+    STR_SET_GOAL, // 设置目标
+    STR_NO_GOAL, // 无目标
+    STR_OUTDOOR_RUN, // 户外跑步
+    STR_INDOOR_WALKING, // 室内走路
+    STR_OUTDOOR_CYCLING, // 户外骑行
+    STR_INDOOR_RUNNING, // 室内跑步
+    STR_STRENGTH_TRAINING, // 力量训练
+    STR_STEPER, // 踏步
+    STR_HOCKEY, // 曲棍球
+    STR_TABLE_TENNIS, // 乒乓球
+    STR_BADMINTON, // 羽毛球
+    STR_INDOOR_CYCLING, // 室内骑行
+    STR_ELLIPTICAL_MACHINE, // 椭圆机
+    STR_YOGA, // 瑜伽
+    STR_CRICKET, // 板球
+    STR_TAI_CHI, // 太极
+    STR_SHUTTLECOCK, // 毽球
+    STR_BOXING, // 拳击
+    STR_OUTDOOR_WALK, // 户外健走
+    STR_CROSS_COUNTRY_RUNNING, // 越野跑
+    STR_SKI, // 滑雪
+    STR_GYMNASTICS, // 体操
+    STR_PUCK, // 冰球
+    STR_TAEKWONDO, // 跆拳道
+    STR_MAX_O2, // 最大摄氧量测试
+    STR_ROWING_MACHINE, // 划船机
+    STR_AIR_WALKER, // 漫步机
+    STR_HIKING, // 户外徒步
+    STR_TENNIS, // 网球
+    STR_DANCE, // 舞蹈
+    STR_TRACK_AND_FIELD, // 田径
+    STR_WAIST_AND_ABDOMEN_TRAINING, // 腰腹训练
+    STR_KARATE, // 空手道
+    STR_CROSSFIT, // 交叉训练
+    STR_PILATES, // 普拉提
+    STR_FUNCTIONAL_TRAINING, // 功能性训练
+    STR_PHYSICAL_TRAINING, // 体能训练
+    STR_ROPE_SKIPPING, // 跳绳
+    STR_ARCHERY, // 射箭
+    STR_MIXED_AEROBIC, // 混合有氧
+    STR_LATIN_DANCE, // 拉丁舞
+    STR_STREET_DANCE, // 街舞
+    STR_FREE_SPARRING, // 自由搏击
+    STR_BALLET, // 芭蕾舞
+    STR_AUSTRALIAN_RULES_FOOTBALL, // 澳式足球
+    STR_MARTIAL_ARTS, // 武术
+    STR_HANDBALL, // 手球
+    STR_BASEBALL, // 棒球
+    STR_BOWING, // 保龄球
+    STR_SQUASH, // 壁球
+    STR_CURLING, // 冰壶
+    STR_HUNT, // 打猎
+    STR_SNOWBOARDING, // 单板滑雪
+    STR_LEISURE_SPORT, // 休闲运动
+    STR_AMERICAN_FOOTBALL, // 美式橄榄球
+    STR_HANDCAR, // 手摇车
+    STR_FISHING, // 钓鱼
+    STR_FRISBEE, // 飞盘
+    STR_RUGBY, // 橄榄球
+    STR_GOLF, // 高尔夫
+    STR_NATIONAL_DANCE, // 民族舞
+    STR_ALPINE_SKIING, // 高山滑雪
+    STR_SNOW_SPORTS, // 雪上运动
+    STR_VOLLEYBALL, // 排球
+    STR_MEDITATION, // 舒缓冥想运动
+    STR_CORE_TRAINING, // 核心训练
+    STR_FITNESS_GAMES, // 健身游戏
+    STR_AERBOICS, // 健身操
+    STR_GROUP_CALLISHENICS, // 团体操
+    STR_KICK_BOXING, // 搏击操
+    STR_LACROSSE, // 长曲棍球
+    STR_FOAM_ROLLER_STRECHING, // 泡沫轴筋膜放松
+    STR_WRESTING, // 摔跤
+    STR_FENCING, // 击剑
+    STR_SOFTBALL, // 垒球
+    STR_HORIZONTAL_BAR, // 单杠
+    STR_PARALLEL_BARS, // 双杠
+    STR_INDOOR_SKATING, // 轮滑
+    STR_HULA_HOOP, // 呼啦圈
+    STR_DARTS, // 飞镖
+    STR_PICKLEBALL, // 匹克球
+    STR_SIT_UP, // 仰卧起坐
+    STR_SHOOTING, // 射击
+    STR_JUDO, // 柔道
+    STR_TRAMPOLINING, // 蹦床
+    STR_SKATEBOARD, // 滑板
+    STR_HOVER_BOARD, // 平衡车
+    STR_ROLLER_SKATING, // 溜旱冰
+    STR_PARKOUR, // 跑酷
+    STR_DIVING, // 跳水
+    STR_SNORKELING, // 浮潜
+    STR_PULL_UPS, // 引体向上
+    STR_PUSH_UPS, // 俯卧撑
+    STR_PLANKING, // 平板支撑
+    STR_ROCK_CLIMBING, // 攀岩
+    STR_HIG_JUMPING, // 跳高
+    STR_BUNGEE_JUMPING, // 蹦极
+    STR_LONG_JUMPING, // 跳远
+    STR_MATATHON, // 马拉松
 };
 
 extern const char * const *i18n;
