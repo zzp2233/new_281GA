@@ -130,9 +130,9 @@ static compo_listbox_item_t tbl_menu_list[] =
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
     {.func_sta=FUNC_BLOOD_OXYGEN,               .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SPO2_BIN,              .str_idx=STR_BLOOD_OXYGEN},          //血氧
 #endif
-// #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
-    // {.func_sta=FUNC_BLOOD_OXYGEN,             .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_BLOOD_PRESSURE_BIN,         .str_idx=STR_BLOOD_PRESSURE},       //血压
-// #endif // UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
+#if UTE_MODULE_SCREENS_MEASURE_SUPPORT
+    {.func_sta = FUNC_MEASURE,                      .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_KEY_MEASURE_BIN,         .str_idx=STR_BLOOD_PRESSURE},       //一键测量
+#endif // UTE_MODULE_SCREENS_MEASURE_SUPPORT
 #if UTE_MODULE_SCREENS_SLEEP_SUPPORT
     {.func_sta=FUNC_SLEEP,                      .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SLEEP_BIN,             .str_idx=STR_SLEEP},                 //睡眠
 #endif
@@ -170,7 +170,7 @@ static compo_listbox_item_t tbl_menu_list[] =
     {.func_sta=FUNC_WOMEN_HEALTH,               .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PERIOD_BIN,            .str_idx=STR_WOMEN_HEALTH},          //女性健康
 #endif
 #if UTE_MODULE_SCREENS_WORLD_CLOCK_SUPPORT
-    {.func_sta = FUNC_WORLD_CLOCK,              .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_WORLD_TIME_BIN,        .str_idx=STR_CUSTOM_TIME},          //游戏
+    {.func_sta = FUNC_WORLD_CLOCK,              .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_WORLD_TIME_BIN,        .str_idx=STR_WORLD_CLOCK},          //世界时钟
 #endif
 #if UTE_MODULE_SCREENS_GAME_SUPPORT
     {.func_sta = FUNC_GAME,                     .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_GAME_BIN,              .str_idx=STR_GAME},          //游戏

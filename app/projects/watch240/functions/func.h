@@ -64,6 +64,9 @@ enum
 #endif // UTE_MODULE_SCREENS_BREATHE_SUPPORT
     FUNC_BREATHE_SUB_MODE,              //呼吸--模式设置
     FUNC_BREATHE_SUB_TIME,              //呼吸--时间设置
+#if UTE_MODULE_SCREENS_MEASURE_SUPPORT
+    FUNC_MEASURE,                       //一键测量
+#endif // UTE_MODULE_SCREENS_MEASURE_SUPPORT
 #if UTE_MODULE_SCREENS_CALCULATOR_SUPPORT
     FUNC_CALCULATOR,                    //计算器
 #endif // UTE_MODULE_SCREENS_CALCULATOR_SUPPORT
@@ -176,7 +179,7 @@ enum
     FUNC_SETTING_REMIND,
 #endif
 #if APP_CUSTOM_REMIND_SETTING_SUPPORT
-    FUNC_REMIND_PRAYER,
+    FUNC_REMIND_PRAYER,                 //祈祷晨礼
 #endif
     FUNC_SWITCH_DESIGOR,
 #if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
@@ -298,6 +301,7 @@ enum
     FUNC_CLOCK_SAVER_PREVIEW,           //息屏表盘预览
 
     FUNC_CARD_SETTING,                  //卡片设置界面
+    FUNC_SWITCH_MODE_ROTARY,            //一级卡片旋转切换
 
     FUNC_MAX_NUM,           //用于计数
 };
