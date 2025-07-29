@@ -126,6 +126,7 @@ void bsp_uitool_image_create(compo_form_t *frm, uitool_res_t *uitool_res, u32 re
         case COMPO_BOND_STEPS_PROGRESS:
         case COMPO_BOND_VBAT_PROGRESS:
         case COMPO_BOND_TEMPERATURE_UNIT:
+        case COMPO_BOND_HEART_PROGRESS:
         {
             compo_picturebox_t *pic;
             pic = compo_picturebox_create(frm, res_addr);
@@ -142,6 +143,7 @@ void bsp_uitool_image_create(compo_form_t *frm, uitool_res_t *uitool_res, u32 re
         case COMPO_BOND_TIME_WEEK:
         case COMPO_BOND_TIME_MONTH:
         case COMPO_BOND_DISTANCE_UNIT:
+        case COMPO_BOND_TIME_SYSTEM:
         {
             compo_picturebox_t *pic;
             pic = compo_picturebox_create(frm, res_addr);
@@ -383,6 +385,7 @@ void bsp_uitool_create(compo_form_t *frm, u32 base_addr, u16 compo_num)
             case COMPO_BOND_TIME_WEEK:
             case COMPO_BOND_TIME_MONTH:
             case COMPO_BOND_DISTANCE_UNIT:
+            case COMPO_BOND_TIME_SYSTEM:
                 if (uteModuleSystemtimeCompareLanguage(uitool_res.rsv))
                 {
                     has_default_lang_pic = true;

@@ -6,6 +6,7 @@
 #include "ute_module_bloodoxygen.h"
 #include "ute_module_weather.h"
 #include "ute_language_common.h"
+#include "ute_application_common.h"
 
 #define TRACE_EN                1
 
@@ -351,6 +352,63 @@ void compo_set_bonddata(component_t *compo, tm_t tm)
             sprintf(value_str, "%d", value);
             break;
 
+        case COMPO_BOND_HEART_PROGRESS:
+            value = 0;
+            uint8_t HeartValue = uteModuleHeartGetHeartValue();
+            if (compo->type == COMPO_TYPE_PICTUREBOX && HeartValue > UTE_MODULE_HEART_MIN_VALUE && HeartValue < UTE_MODULE_HEART_MAX_VALUE)
+            {
+                ute_personal_info_t info;
+                uteApplicationCommonGetPersonalInfo(&info);
+                uint8_t maxHeat = 220 - info.age;
+                if (((compo_picturebox_t *)compo)->radix == 6)
+                {
+                    // 图片数量等于6时，按心率区间输出0-5的数值
+                    uint8_t lowZone = maxHeat * 0.5f;     // 50%以下为zone 0
+                    uint8_t mediumZone = maxHeat * 0.6f;  // 50%-60%为zone 1
+                    uint8_t highZone = maxHeat * 0.7f;    // 60%-70%为zone 2
+                    uint8_t higherZone = maxHeat * 0.8f;  // 70%-80%为zone 3
+                    uint8_t highestZone = maxHeat * 0.9f; // 80%-90%为zone 4
+                    // 90%以上为zone 5
+                    if (HeartValue < lowZone)
+                    {
+                        value = 0;
+                    }
+                    else if (HeartValue < mediumZone)
+                    {
+                        value = 1;
+                    }
+                    else if (HeartValue < highZone)
+                    {
+                        value = 2;
+                    }
+                    else if (HeartValue < higherZone)
+                    {
+                        value = 3;
+                    }
+                    else if (HeartValue < highestZone)
+                    {
+                        value = 4;
+                    }
+                    else
+                    {
+                        value = 5;
+                    }
+                }
+                else
+                {
+                    // 图片数量不等于6时，按实际图片数量等分
+                    uint8_t radix = ((compo_picturebox_t *)compo)->radix;
+                    if (radix > 0)
+                    {
+                        value = (HeartValue * radix) / maxHeat;
+                        if (value >= radix)
+                        {
+                            value = radix - 1;
+                        }
+                    }
+                }
+            }
+            break;
 
         case COMPO_BOND_KCAL:
             value = sys_cb.kcal_cur;
@@ -424,6 +482,10 @@ void compo_set_bonddata(component_t *compo, tm_t tm)
         case COMPO_BOND_DISTANCE_UNIT:
             value = uteModuleSystemtimeGetDistanceMiType() == true ? 1 : 0;              //0:km 1:mile
             //strcpy(value_str, i18n[STR_KM + value]);
+            break;
+
+        case COMPO_BOND_TIME_SYSTEM:
+            value = uteModuleSystemtime12HOn() == true ? 0 : 1; //0:12H 1:24H
             break;
 
         case COMPO_BOND_DISTANCE:
