@@ -1213,6 +1213,9 @@
 		<Unit filename="functions/func_camera.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_card_setting.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_charge.c">
 			<Option compilerVar="CC" />
 		</Unit>

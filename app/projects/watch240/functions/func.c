@@ -294,6 +294,8 @@ extern void func_clock_saver(void);
 extern void func_clock_saver_preview(void);
 #endif
 
+extern void func_card_setting(void);
+
 
 #if UTE_MODULE_SCREENS_NEW_DWON_MENU_SUPPORT
 compo_form_t *func_clock_dropdown_menu_form_create(void);
@@ -501,6 +503,8 @@ compo_form_t *func_key_set_function_form_create(void);//KEY_LEFT按键进入设�
 compo_form_t *func_clock_saver_form_create(void);
 compo_form_t *func_clock_saver_preview_form_create(void);
 #endif
+
+compo_form_t* func_card_setting_form_create(void);
 
 bool func_music_is_play(void);
 void func_music_play(bool sta);
@@ -790,6 +794,8 @@ const func_t tbl_func_create[] =
     {FUNC_CLOCK_SAVER,                  func_clock_saver_form_create},
     {FUNC_CLOCK_SAVER_PREVIEW,          func_clock_saver_preview_form_create},
 #endif
+
+    {FUNC_CARD_SETTING,                 func_card_setting_form_create},
 };
 
 const func_t tbl_func_entry[] =
@@ -1089,6 +1095,8 @@ const func_t tbl_func_entry[] =
     {FUNC_CLOCK_SAVER,                  func_clock_saver},
     {FUNC_CLOCK_SAVER_PREVIEW,          func_clock_saver_preview},
 #endif
+
+    {FUNC_CARD_SETTING,             func_card_setting},
 
 };
 
