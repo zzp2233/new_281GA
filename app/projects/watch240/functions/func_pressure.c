@@ -431,9 +431,9 @@ compo_form_t *func_pressure_form_create(void)
     compo_setid(textbox,COMPO_ID_TXT_VALUE);
 
 
-    textbox = compo_textbox_create(frm, 20);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_START_MEAR]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,390 + 40 / 2,150,46);
-    compo_textbox_set(textbox,"开始测量");
+    compo_textbox_set(textbox,i18n[STR_START_MEAR]);
     compo_textbox_set_forecolor(textbox,make_color(0xff,0x45,0x1f));
     compo_setid(textbox,COMPO_ID_TXT_START);
 
@@ -508,11 +508,11 @@ compo_form_t *func_pressure_form_create(void)
     {
         crc = crc + test_date[i];
     }
-    textbox = compo_textbox_create(frm, 20);///
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_NO_DATA]));///
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,210 + 40 / 2,300,46);
     compo_textbox_set_visible(textbox,crc ? false :true);
     compo_textbox_set_alpha(textbox,180);
-    compo_textbox_set(textbox,"暂无数据");
+    compo_textbox_set(textbox,i18n[STR_NO_DATA]);
     compo_setid(textbox,COMPO_ID_TXT_NODATE);
 
     compo_chartbox_t* chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 24);///图表内的柱形图
@@ -554,25 +554,25 @@ compo_form_t *func_pressure_form_create(void)
     compo_picturebox_set_visible(picbox,false);
     compo_setid(picbox,COMPO_ID_PIC_GIF);
 
-    textbox = compo_textbox_create(frm, 12);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_MESSAGE1]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,300 + 46 / 2,300,46);
     compo_textbox_set_visible(textbox,false);
-    compo_textbox_set(textbox,"测量中...");
+    compo_textbox_set(textbox,i18n[STR_MESSAGE1]);
     compo_setid(textbox,COMPO_ID_TXT_TEST);
 
-    textbox = compo_textbox_create(frm, 30);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_SOS_QBCSWJZ]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,358 + 46 / 2,300,46);
     compo_textbox_set_visible(textbox,false);
-    compo_textbox_set(textbox,"请保持手腕静止");
+    compo_textbox_set(textbox,i18n[STR_SOS_QBCSWJZ]);
     compo_setid(textbox,COMPO_ID_TXT_TIP);
 
 
     //测量失败
-    textbox = compo_textbox_create(frm, 100);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_WEAR_CHECK]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,300,150);
     compo_textbox_set_visible(textbox,false);
     compo_textbox_set_multiline(textbox,true);
-    compo_textbox_set(textbox,"请系紧佩戴，确保手表背面紧贴手腕，并保持静止。");
+    compo_textbox_set(textbox,i18n[STR_WEAR_CHECK]);
     compo_setid(textbox,COMPO_ID_TXT_MES_FAIL);
 
     btn = compo_button_create_by_image(frm,UI_BUF_I341001_7_SPO2_AGAIN01_BIN);
@@ -581,11 +581,11 @@ compo_form_t *func_pressure_form_create(void)
     compo_setid(btn,COMPO_ID_BTN_RSTART);
 
     //佩戴检测失败
-    textbox = compo_textbox_create(frm, 30);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_PLEASE_WEAR]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,300,100);
     compo_textbox_set_visible(textbox,false);
     compo_textbox_set_multiline(textbox,true);
-    compo_textbox_set(textbox,"请佩戴手表测量");
+    compo_textbox_set(textbox,i18n[STR_PLEASE_WEAR]);
     compo_setid(textbox,COMPO_ID_TXT_WEAR_FAIL);
 
     return frm;
