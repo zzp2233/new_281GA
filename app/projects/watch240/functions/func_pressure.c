@@ -431,9 +431,9 @@ compo_form_t *func_pressure_form_create(void)
     compo_setid(textbox,COMPO_ID_TXT_VALUE);
 
 
-    textbox = compo_textbox_create(frm, 20);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_START_MEAR]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,390 + 40 / 2,150,46);
-    compo_textbox_set(textbox,"开始测量");
+    compo_textbox_set(textbox,i18n[STR_START_MEAR]);
     compo_textbox_set_forecolor(textbox,make_color(0xff,0x45,0x1f));
     compo_setid(textbox,COMPO_ID_TXT_START);
 
@@ -508,11 +508,11 @@ compo_form_t *func_pressure_form_create(void)
     {
         crc = crc + test_date[i];
     }
-    textbox = compo_textbox_create(frm, 20);///
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_NO_DATA]));///
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,210 + 40 / 2,300,46);
     compo_textbox_set_visible(textbox,crc ? false :true);
     compo_textbox_set_alpha(textbox,180);
-    compo_textbox_set(textbox,"暂无数据");
+    compo_textbox_set(textbox,i18n[STR_NO_DATA]);
     compo_setid(textbox,COMPO_ID_TXT_NODATE);
 
     compo_chartbox_t* chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 24);///图表内的柱形图
@@ -554,25 +554,25 @@ compo_form_t *func_pressure_form_create(void)
     compo_picturebox_set_visible(picbox,false);
     compo_setid(picbox,COMPO_ID_PIC_GIF);
 
-    textbox = compo_textbox_create(frm, 12);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_MESSAGE1]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,300 + 46 / 2,300,46);
     compo_textbox_set_visible(textbox,false);
-    compo_textbox_set(textbox,"测量中...");
+    compo_textbox_set(textbox,i18n[STR_MESSAGE1]);
     compo_setid(textbox,COMPO_ID_TXT_TEST);
 
-    textbox = compo_textbox_create(frm, 30);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_SOS_QBCSWJZ]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,358 + 46 / 2,300,46);
     compo_textbox_set_visible(textbox,false);
-    compo_textbox_set(textbox,"请保持手腕静止");
+    compo_textbox_set(textbox,i18n[STR_SOS_QBCSWJZ]);
     compo_setid(textbox,COMPO_ID_TXT_TIP);
 
 
     //测量失败
-    textbox = compo_textbox_create(frm, 100);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_WEAR_CHECK]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,300,150);
     compo_textbox_set_visible(textbox,false);
     compo_textbox_set_multiline(textbox,true);
-    compo_textbox_set(textbox,"请系紧佩戴，确保手表背面紧贴手腕，并保持静止。");
+    compo_textbox_set(textbox,i18n[STR_WEAR_CHECK]);
     compo_setid(textbox,COMPO_ID_TXT_MES_FAIL);
 
     btn = compo_button_create_by_image(frm,UI_BUF_I341001_7_SPO2_AGAIN01_BIN);
@@ -581,11 +581,11 @@ compo_form_t *func_pressure_form_create(void)
     compo_setid(btn,COMPO_ID_BTN_RSTART);
 
     //佩戴检测失败
-    textbox = compo_textbox_create(frm, 30);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_PLEASE_WEAR]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,300,100);
     compo_textbox_set_visible(textbox,false);
     compo_textbox_set_multiline(textbox,true);
-    compo_textbox_set(textbox,"请佩戴手表测量");
+    compo_textbox_set(textbox,i18n[STR_PLEASE_WEAR]);
     compo_setid(textbox,COMPO_ID_TXT_WEAR_FAIL);
 
     return frm;
@@ -593,6 +593,12 @@ compo_form_t *func_pressure_form_create(void)
 }
 static void func_press_date_refresh(void)
 {
+    uint8_t max_val= uteModuleEmotionPressureGetEmotionPressureMaxValue();
+    uint8_t min_val= uteModuleEmotionPressureGetEmotionPressureMinValue();
+
+    u8 Pressure_val = uteModuleEmotionPressureGetPressureValue();
+    bool press_vaule_flage = (Pressure_val!=255 && Pressure_val) ? true :false;
+
     compo_textbox_t *text_value = compo_getobj_byid(COMPO_ID_TXT_VALUE);
     compo_textbox_t *max_value = compo_getobj_byid(COMPO_ID_MAX_VLA);
     compo_textbox_t *min_value = compo_getobj_byid(COMPO_ID_MIN_VLA);
@@ -602,32 +608,29 @@ static void func_press_date_refresh(void)
     compo_textbox_t *text_time = compo_getobj_byid(COMPO_ID_TXT_TMEE);
 
     char txt_buf[20];
-    uint8_t oxygen_max;
-    uint8_t oxygen_min;
-    uint8_t oxygen_val = uteModuleBloodoxygenGetValue();
     ute_module_systemtime_time_t time;
-    uteModuleBloodoxygenGetMinMaxValue(&oxygen_min,&oxygen_max);
+    uteModuleSystemtimeGetTime(&time);//暂无接口
 
-    if(oxygen_val)
+    if(press_vaule_flage)
     {
-        snprintf(txt_buf,sizeof(txt_buf),"%d",oxygen_val);
+        snprintf(txt_buf,sizeof(txt_buf),"%d",press_vaule_flage);
     }
     else
     {
         snprintf(txt_buf,sizeof(txt_buf),"--");
     }
     compo_textbox_set(text_value,txt_buf);
-    compo_textbox_set_visible(text_tip,oxygen_val ? true : false);
+    compo_textbox_set_visible(text_tip,press_vaule_flage ? true : false);
 
     uteModuleSystemtimeGetTime(&time);
     snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
     compo_textbox_set(text_time,txt_buf);
-    compo_textbox_set_visible(text_time,oxygen_val ? true : false);
+    compo_textbox_set_visible(text_time,press_vaule_flage ? true : false);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    if(oxygen_max > 0 && oxygen_max != 255)
+    if(max_val > 0 && max_val != 255)
     {
-        snprintf(txt_buf,sizeof(txt_buf),"%d%",oxygen_max);
+        snprintf(txt_buf,sizeof(txt_buf),"%d%",max_val);
     }
     else
     {
@@ -636,9 +639,9 @@ static void func_press_date_refresh(void)
     compo_textbox_set(max_value,txt_buf);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    if(oxygen_min > 0 && oxygen_min != 255)
+    if(min_val > 0 && min_val != 255)
     {
-        snprintf(txt_buf,sizeof(txt_buf),"%d%",oxygen_min);
+        snprintf(txt_buf,sizeof(txt_buf),"%d%",min_val);
     }
     else
     {
@@ -646,20 +649,20 @@ static void func_press_date_refresh(void)
     }
     compo_textbox_set(min_value,txt_buf);
 
-    uint8_t oxygen_date[24];
-    uteModuleBloodoxygenGetTodayHistoryData(oxygen_date,24);///获取一天的血氧
+    uint8_t test_date[24];
+    bool had_date = uteModuleEmotionPressureGetTodayPressureHistoryData(test_date, 24);
 #if DATE_DEBUG
     for (int i=0; i<24; i++)
     {
-        oxygen_date[i] = get_random(101);
+        test_date[i] = get_random(101);
     }
-    oxygen_date[1] = 0;
-    oxygen_date[23] = 100;
+    test_date[1] = 0;
+    test_date[23] = 100;
 #endif
     int crc = 0;
     for (int i=0; i<24; i++)
     {
-        crc = crc + oxygen_date[i];
+        crc = crc + test_date[i];
     }
     compo_textbox_set_visible(txt_nodate,crc ? false : true);
 
@@ -669,8 +672,25 @@ static void func_press_date_refresh(void)
     for (int i=0; i<24; i++)
     {
         chart_info.x = i*chart_info.width + i*7;
-        chart_info.height = oxygen_date[i]*1.25;///心率数据转换为柱形条显示数据
-        compo_chartbox_set_value(chart, i, chart_info, COLOR_RED);
+        chart_info.height = test_date[i]*1.25;///心率数据转换为柱形条显示数据
+        if(test_date[i] < 30)
+        {
+            compo_chartbox_set_value(chart, i, chart_info, make_color(0x9b,0xfe,0xcb));
+        }
+        else if(test_date[i] < 60 && test_date[i] > 29)
+        {
+            compo_chartbox_set_value(chart, i, chart_info, make_color(0x34,0xe0,0x84));
+        }
+        else if(test_date[i] < 80 && test_date[i] > 59)
+        {
+            compo_chartbox_set_value(chart, i, chart_info, make_color(0xfe,0xc0,0x30));
+        }
+        else if(test_date[i] <= 100 && test_date[i] > 79)
+        {
+            compo_chartbox_set_value(chart, i, chart_info, make_color(0xfd,0x64,0x30));
+        }
+
+
     }
 
 }
@@ -871,6 +891,10 @@ static void func_pressure_refresh(void)
         f_pressure->tick = tick_get();
         if(f_pressure->press_state == PRESS_STA_TESTING)
         {
+            if(!uteModuleEmotionPressureIsWear() && !uteModuleEmotionPressureIsTesting())
+            {
+                uteModuleEmotionPressureStartSingleTesting(false);
+            }
             if (!uteModuleEmotionPressureIsWear())
             {
                 time_count = 0;
@@ -879,20 +903,20 @@ static void func_pressure_refresh(void)
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
                 func_press_layout_init(f_pressure->press_state);
             }
-            else if (uteModuleEmotionPressureIsWear() && (time_count / 10 > (TIME_OUT / 2)) && (!bsp_sensor_spo2_data_get()))
+            //else if (uteModuleEmotionPressureIsWear() && (time_count / 10 > (TIME_OUT / 2)))
+            //{
+            //    time_count = 0;
+            //    f_pressure->press_state = PRESS_STA_FAIL;
+            //    uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
+            //    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+            //    func_press_layout_init(f_pressure->press_state);
+            //}
+            else if(uteModuleEmotionPressureIsTesting() && uteModuleEmotionPressureIsWear() && time_count / 10 >= TIME_OUT)
             {
                 time_count = 0;
-                f_pressure->press_state = PRESS_STA_FAIL;
-                uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
-                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
-                func_press_layout_init(f_pressure->press_state);
-            }
-            else if(uteModuleEmotionPressureIsTesting() && uteModuleEmotionPressureIsWear() && bsp_sensor_spo2_data_get() && time_count / 10 >= TIME_OUT)
-            {
-                time_count = 0;
-                f_pressure->press_state = PRESS_STA_SUCCSEE;
                 uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+                f_pressure->press_state = PRESS_STA_SUCCSEE;
                 func_press_layout_init(f_pressure->press_state);
             }
         }

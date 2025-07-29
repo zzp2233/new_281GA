@@ -1213,6 +1213,9 @@
 		<Unit filename="functions/func_camera.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_card_setting.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_charge.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1386,6 +1389,9 @@
 		<Unit filename="functions/func_message_detail.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_messure.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_modem_call.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1443,6 +1449,9 @@
 		</Unit>
 		<Unit filename="functions/func_pressure.h" />
 		<Unit filename="functions/func_pressure_explain.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="functions/func_quick_card_setting.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_recorder.c">

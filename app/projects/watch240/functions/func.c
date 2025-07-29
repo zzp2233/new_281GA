@@ -49,6 +49,9 @@ extern void func_disturd_sub_set(void);
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
 extern void func_blood_oxygen(void);
 #endif // UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
+#if UTE_MODULE_SCREENS_MEASURE_SUPPORT
+extern void func_measure(void);
+#endif //UTE_MODULE_SCREENS_MEASURE_SUPPORT
 #if UTE_MODULE_SCREENS_SCAN_EXPAND_SUPPORT
 extern void func_scan_expand(void);
 #endif
@@ -294,6 +297,7 @@ extern void func_clock_saver(void);
 extern void func_clock_saver_preview(void);
 #endif
 extern void func_sort_preview(void);
+extern void func_card_setting(void);
 
 #if UTE_MODULE_SCREENS_NEW_DWON_MENU_SUPPORT
 compo_form_t *func_clock_dropdown_menu_form_create(void);
@@ -367,6 +371,7 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void);
 compo_form_t *func_alarm_clock_sub_label_form_create(void);
 compo_form_t *func_alarm_clock_sub_pop_form_create(void);
 compo_form_t *func_blood_oxygen_form_create(void);
+compo_form_t *func_measure_form_create(void);
 compo_form_t *func_breathe_form_create(void);
 compo_form_t *func_breathe_sub_mode_form_create(void);
 compo_form_t *func_breathe_sub_time_form_create(void);
@@ -502,7 +507,7 @@ compo_form_t *func_clock_saver_form_create(void);
 compo_form_t *func_clock_saver_preview_form_create(void);
 #endif
 compo_form_t *func_sort_preview_form_create(void);
-
+compo_form_t* func_card_setting_form_create(void);
 bool func_music_is_play(void);
 void func_music_play(bool sta);
 
@@ -553,6 +558,9 @@ const func_t tbl_func_create[] =
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
     {FUNC_BLOOD_OXYGEN,                 func_blood_oxygen_form_create},
 #endif // UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
+#if UTE_MODULE_SCREENS_MEASURE_SUPPORT
+    {FUNC_MEASURE,                 func_measure_form_create},
+#endif //UTE_MODULE_SCREENS_MEASURE_SUPPORT
 #if UTE_MODULE_SCREENS_NEW_DWON_MENU_SUPPORT
     {FUNC_CLOCK_DROPDOWN_MENU,          func_clock_dropdown_menu_form_create},
 #endif
@@ -792,6 +800,7 @@ const func_t tbl_func_create[] =
     {FUNC_CLOCK_SAVER_PREVIEW,          func_clock_saver_preview_form_create},
 #endif
     {FUNC_SWITCH_MODE_ROTARY,           func_sort_preview_form_create},
+    {FUNC_CARD_SETTING,                 func_card_setting_form_create},
 };
 
 const func_t tbl_func_entry[] =
@@ -825,6 +834,9 @@ const func_t tbl_func_entry[] =
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
     {FUNC_BLOOD_OXYGEN,                 func_blood_oxygen},             //血氧
 #endif // UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
+#if UTE_MODULE_SCREENS_MEASURE_SUPPORT
+    {FUNC_MEASURE,                 func_measure},             //血氧
+#endif //UTE_MODULE_SCREENS_MEASURE_SUPPORT
 #if UTE_MODULE_SCREENS_NEW_DWON_MENU_SUPPORT
     {FUNC_CLOCK_DROPDOWN_MENU,          func_clock_dropdown_menu},
 #endif
@@ -1092,7 +1104,7 @@ const func_t tbl_func_entry[] =
     {FUNC_CLOCK_SAVER_PREVIEW,          func_clock_saver_preview},
 #endif
     {FUNC_SWITCH_MODE_ROTARY,           func_sort_preview},
-
+    {FUNC_CARD_SETTING,             func_card_setting},
 };
 
 AT(.text.func.process)

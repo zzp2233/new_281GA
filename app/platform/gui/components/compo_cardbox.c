@@ -326,6 +326,14 @@ void compo_cardbox_icon_set_visible(compo_cardbox_t *cardbox, u8 idx, bool visib
     }
 }
 
+bool compo_cardbox_icon_get_visible(compo_cardbox_t *cardbox, u8 idx)
+{
+    if (cardbox->icon[idx] && idx < CARD_ICON_MAX)
+    {
+        widget_get_visble(cardbox->icon[idx]);
+    }
+}
+
 /**
  * @brief 设置卡片中文字可见性
  * @param[in] cardbox : 卡片指针

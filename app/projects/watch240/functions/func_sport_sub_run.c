@@ -2628,10 +2628,10 @@ compo_form_t *func_sport_sub_run_form_create(void)
         pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_PACE_BIN);
         compo_picturebox_set_pos(pic,24 + 66 / 2, 240 + 32/2 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
 
-        txt = compo_textbox_create(frm, strlen(i18n[STR_PACE]));///实时配速文本
+        txt = compo_textbox_create(frm, strlen(i18n[STR_REAL_TIME_PACE]));///实时配速文本
         compo_textbox_set_location(txt,113,220 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 130, 40);
         compo_textbox_set_align_center(txt, false);
-        compo_textbox_set(txt, i18n[STR_PACE]);
+        compo_textbox_set(txt, i18n[STR_REAL_TIME_PACE]);
 
         txt = compo_textbox_create(frm, 3);///配速数据文本
         compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
@@ -2684,10 +2684,10 @@ compo_form_t *func_sport_sub_run_form_create(void)
         pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_PACE_BIN);
         compo_picturebox_set_pos(pic,24 + 66 / 2, 240 + 32/2 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
 
-        txt = compo_textbox_create(frm, strlen(i18n[STR_PACE]));///配速文本
+        txt = compo_textbox_create(frm, strlen(i18n[STR_AVG_PACE]));///配速文本
         compo_textbox_set_location(txt,113,220 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 130, 40);
         compo_textbox_set_align_center(txt, false);
-        compo_textbox_set(txt, i18n[STR_PACE]);
+        compo_textbox_set(txt, i18n[STR_AVG_PACE]);
 
         txt = compo_textbox_create(frm, 3);///配速数据文本
         compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
@@ -2742,10 +2742,10 @@ compo_form_t *func_sport_sub_run_form_create(void)
             pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_SPEED_BIN);
             compo_picturebox_set_pos(pic,24 + 66 / 2, 240 + 32/2 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
 
-            txt = compo_textbox_create(frm, 20);//速度
+            txt = compo_textbox_create(frm, strlen(i18n[STR_REAL_SPEED]));//速度
             compo_textbox_set_location(txt,113,220 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 130, 40);
             compo_textbox_set_align_center(txt, false);
-            compo_textbox_set(txt, "实时速度");
+            compo_textbox_set(txt, i18n[STR_REAL_SPEED]);
 
             txt = compo_textbox_create(frm, 6);
             compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
@@ -2757,10 +2757,10 @@ compo_form_t *func_sport_sub_run_form_create(void)
             compo_setid(txt,COMPO_ID_NUM_SPORT_REAL_AVER_SPEED);
             leng_size = widget_text_get_area(txt->txt);
 
-            txt = compo_textbox_create(frm, 10);
+            txt = compo_textbox_create(frm, strlen(i18n[STR_PACE_UINT]));
             compo_textbox_set_align_center(txt, false);
             compo_textbox_set_location(txt,123 + leng_size.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 180, 40);
-            compo_textbox_set(txt, "公里/小时");
+            compo_textbox_set(txt, i18n[STR_PACE_UINT]);
             compo_setid(txt,COMPO_ID_TXT_SPORT_SPEED_UINT);
 
             index_space++; //4
@@ -2768,10 +2768,10 @@ compo_form_t *func_sport_sub_run_form_create(void)
             pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_SPEED_BIN);
             compo_picturebox_set_pos(pic,24 + 66 / 2, 240 + 32/2 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
 
-            txt = compo_textbox_create(frm, 20);//速度
+            txt = compo_textbox_create(frm, strlen(i18n[STR_AVG_SPEED]));//速度
             compo_textbox_set_location(txt,113,220 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 130, 40);
             compo_textbox_set_align_center(txt, false);
-            compo_textbox_set(txt, "平均速度");
+            compo_textbox_set(txt, i18n[STR_AVG_SPEED]);
 
             txt = compo_textbox_create(frm, 6);
             compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
@@ -2783,10 +2783,10 @@ compo_form_t *func_sport_sub_run_form_create(void)
             compo_setid(txt,COMPO_ID_NUM_SPORT_SAVE_AVER_SPEED);
             leng_size = widget_text_get_area(txt->txt);
 
-            txt = compo_textbox_create(frm, 10);
+            txt = compo_textbox_create(frm, strlen(i18n[STR_PACE_UINT]));
             compo_textbox_set_align_center(txt, false);
             compo_textbox_set_location(txt,123 + leng_size.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 180, 40);
-            compo_textbox_set(txt, "公里/小时");
+            compo_textbox_set(txt, i18n[STR_PACE_UINT]);
             compo_setid(txt,COMPO_ID_TXT_SPORT_SPEED_UINT1);
         }
 
@@ -2795,10 +2795,10 @@ compo_form_t *func_sport_sub_run_form_create(void)
         pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_CADENCE_BIN);
         compo_picturebox_set_pos(pic,24 + 66 / 2, 240 + 32/2 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
 
-        txt = compo_textbox_create(frm, 20);
+        txt = compo_textbox_create(frm, strlen(i18n[STR_REAL_TIME_CADENCE]));
         compo_textbox_set_location(txt,113,220 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 130, 40);
         compo_textbox_set_align_center(txt, false);
-        compo_textbox_set(txt, "实时步频");
+        compo_textbox_set(txt, i18n[STR_REAL_TIME_CADENCE]);
 
         txt = compo_textbox_create(frm, 6);
         compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
@@ -2810,10 +2810,10 @@ compo_form_t *func_sport_sub_run_form_create(void)
         compo_setid(txt,COMPO_ID_NUM_SPORT_REAL_STEP);
         leng_size = widget_text_get_area(txt->txt);
 
-        txt = compo_textbox_create(frm, 10);
+        txt = compo_textbox_create(frm, strlen(i18n[STR_CADENCE_UINT]));
         compo_textbox_set_align_center(txt, false);
         compo_textbox_set_location(txt,123 + leng_size.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 180, 40);
-        compo_textbox_set(txt, "步/分");
+        compo_textbox_set(txt, i18n[STR_CADENCE_UINT]);
         compo_setid(txt,COMPO_ID_TXT_SPORT_REAL_STEP);
         /**********************************************平均步频*******************************************************/
 
@@ -2821,10 +2821,10 @@ compo_form_t *func_sport_sub_run_form_create(void)
         pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_CADENCE_BIN);
         compo_picturebox_set_pos(pic,24 + 66 / 2, 240 + 32/2 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
 
-        txt = compo_textbox_create(frm, 20);
+        txt = compo_textbox_create(frm, strlen(i18n[STR_AVG_CADENCE]));
         compo_textbox_set_location(txt,113,220 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 130, 40);
         compo_textbox_set_align_center(txt, false);
-        compo_textbox_set(txt, "平均步频");
+        compo_textbox_set(txt, i18n[STR_AVG_CADENCE]);
 
         txt = compo_textbox_create(frm, 6);
         compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
@@ -2836,10 +2836,10 @@ compo_form_t *func_sport_sub_run_form_create(void)
         compo_setid(txt,COMPO_ID_NUM_SPORT_REAL_AVER_STEP);
         leng_size = widget_text_get_area(txt->txt);
 
-        txt = compo_textbox_create(frm, 10);
+        txt = compo_textbox_create(frm, strlen(i18n[STR_CADENCE_UINT]));
         compo_textbox_set_align_center(txt, false);
         compo_textbox_set_location(txt,123 + leng_size.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 180, 40);
-        compo_textbox_set(txt, "步/分");
+        compo_textbox_set(txt, i18n[STR_CADENCE_UINT]);
         compo_setid(txt,COMPO_ID_TXT_SPORT_REAL_AVER_STEP);
     }
 
@@ -2924,7 +2924,7 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
     //新建窗体和背景
     compo_form_t *frm = compo_form_create(true);
     //设置标题栏
-    compo_form_set_title(frm,"心率区间");
+    compo_form_set_title(frm,i18n[STR_HEART_RATE_RANGE]);
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_picturebox_t* pic = NULL;
     for(u8 i = 0; i < 5; i++)
@@ -2932,10 +2932,10 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
         pic = compo_picturebox_create(frm, heart_pic[i]);///心率进度指针
         compo_picturebox_set_pos(pic,26 + 36 / 2,97 + 32 / 2 + 66 *i);
     }
-    compo_textbox_t *txt = compo_textbox_create(frm,10);
+    compo_textbox_t *txt = compo_textbox_create(frm,strlen(i18n[STR_WARN_UP]));
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_location(txt,80,94, 180, 46);
-    compo_textbox_set(txt, "热身");
+    compo_textbox_set(txt, i18n[STR_WARN_UP]);
 
     txt = compo_textbox_create(frm,10);
     compo_textbox_get_right_align(txt,true);
@@ -2943,10 +2943,10 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
     compo_textbox_set_location(txt,300,110, 180, 46);
     compo_textbox_set(txt, "0-80");
 
-    txt = compo_textbox_create(frm,10);
+    txt = compo_textbox_create(frm,strlen(i18n[STR_FAT_BURNING]));
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_location(txt,80,94 + 66, 180, 46);
-    compo_textbox_set(txt, "燃脂");
+    compo_textbox_set(txt, i18n[STR_FAT_BURNING]);
 
     txt = compo_textbox_create(frm,10);
     compo_textbox_get_right_align(txt,true);
@@ -2954,10 +2954,10 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
     compo_textbox_set_location(txt,286,110 + 66, 180, 46);
     compo_textbox_set(txt, "84-102");
 
-    txt = compo_textbox_create(frm,10);
+    txt = compo_textbox_create(frm,strlen(i18n[STR_AEROBIC_ENDURANCE]));
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_location(txt,80,94 + 66 * 2, 180, 46);
-    compo_textbox_set(txt, "有氧");
+    compo_textbox_set(txt, i18n[STR_AEROBIC_ENDURANCE]);
 
     txt = compo_textbox_create(frm,10);
     compo_textbox_get_right_align(txt,true);
@@ -2965,10 +2965,10 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
     compo_textbox_set_location(txt,280,110 + 66 * 2, 180, 46);
     compo_textbox_set(txt, "102-120");
 
-    txt = compo_textbox_create(frm,10);
+    txt = compo_textbox_create(frm,strlen(i18n[STR_ANAEROBIC_ENDURANCE]));
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_location(txt,80,94 + 66 * 3, 180, 46);
-    compo_textbox_set(txt, "无氧");
+    compo_textbox_set(txt, i18n[STR_ANAEROBIC_ENDURANCE]);
 
     txt = compo_textbox_create(frm,10);
     compo_textbox_get_right_align(txt,true);
@@ -2976,10 +2976,10 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
     compo_textbox_set_location(txt,280,110 + 66 * 3, 180, 46);
     compo_textbox_set(txt, "120-180");
 
-    txt = compo_textbox_create(frm,10);
+    txt = compo_textbox_create(frm,strlen(i18n[STR_LIMIT]));
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_location(txt,80,94 + 66 * 4, 180, 46);
-    compo_textbox_set(txt, "极限");
+    compo_textbox_set(txt, i18n[STR_LIMIT]);
 
     txt = compo_textbox_create(frm,10);
     compo_textbox_get_right_align(txt,true);
