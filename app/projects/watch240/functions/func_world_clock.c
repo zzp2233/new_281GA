@@ -202,9 +202,10 @@ compo_form_t *func_world_clock_default_create(void)
     compo_picturebox_t * picbox = compo_picturebox_create(frm, UI_BUF_I341001_18_WORLD_CLOCK_PHONE_BIN);
     compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 96 + 144 / 2);
 
-    compo_textbox_t *textbox = compo_textbox_create(frm, 100);
-    compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, 289 + 88 / 2, 300, 88);
-    compo_textbox_set(textbox,"请前往“oraimo health App”添加城市");
+    compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_APP_ADD]));
+    compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, 289 + 88 / 2, 300, 120);
+    compo_textbox_set_multiline(textbox,true);
+    compo_textbox_set(textbox,i18n[STR_APP_ADD]);
     return frm;
 }
 
@@ -218,7 +219,7 @@ compo_form_t *func_world_clock_date_create(void)
     uteModuleSystemtimeGetTime(&time);
     //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, "世界时钟");
+    compo_form_set_title(frm, i18n[STR_WORLD_CLOCK]);
     for(u8 i = 0; i < worldClockListTotalNumeber; i++)
     {
         compo_cardbox_t *cardbox = compo_cardbox_create(frm,1,0,5,318,112);
@@ -263,7 +264,14 @@ compo_form_t *func_world_clock_date_create(void)
         {
             snprintf(txt_num_buf,sizeof(txt_num_buf),"-%d", 0 - hour_temp);
         }
-        uteModuleCharencodeReplaceSubString("##小时",str_buff,"##",txt_num_buf);
+        if(uteModuleSystemtimeReadLanguage() == CHINESE_LANGUAGE_ID)
+        {
+            uteModuleCharencodeReplaceSubString("##小时",str_buff,"##",txt_num_buf);
+        }
+        else
+        {
+            uteModuleCharencodeReplaceSubString("##h",str_buff,"##",txt_num_buf);
+        }
         compo_cardbox_text_set(cardbox,3,str_buff);
         compo_cardbox_text_set_forecolor(cardbox,3, COLOR_GRAY);
 #if 1//时区差为整点无分钟误差
@@ -271,7 +279,7 @@ compo_form_t *func_world_clock_date_create(void)
         memset(str_buff,0,sizeof(str_buff));
         area_t txt_leng = widget_text_get_area(cardbox->text[3]);
         snprintf(txt_num_buf,sizeof(txt_num_buf),"%d",time_temp);
-        uteModuleCharencodeReplaceSubString("##分钟",str_buff,"##",txt_num_buf);
+        uteModuleCharencodeReplaceSubString(i18n[STR_MIN_JOINT],str_buff,"##",txt_num_buf);
         compo_cardbox_text_set(cardbox,4,str_buff);
         compo_cardbox_text_set_location(cardbox,4,PRO_X(150) + txt_leng.wid,PRO_Y(142),100,46);
         compo_cardbox_text_set_align_center(cardbox,4, false);
@@ -279,10 +287,10 @@ compo_form_t *func_world_clock_date_create(void)
 #endif
     }
 
-    compo_textbox_t *textbox = compo_textbox_create(frm, 100);
+    compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_APP_ADD]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X, CARD_Y + CARD_H * worldClockListTotalNumeber + 90 / 2,300,88);
     compo_textbox_set_multiline(textbox,true);
-    compo_textbox_set(textbox, "请前往“oraimo health App”添加城市");
+    compo_textbox_set(textbox, i18n[STR_APP_ADD]);
     return frm;
 }
 
