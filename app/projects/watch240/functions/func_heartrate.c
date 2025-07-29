@@ -530,7 +530,7 @@ compo_form_t *func_heartrate_form_create(void)
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_TXT_VALUE);
     area_t txt_leng = widget_text_get_area(textbox->txt);
-    textbox = compo_textbox_create(frm, 2);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,92+txt_leng.wid,94,100, widget_text_get_max_height());
     compo_textbox_set_forecolor(textbox,make_color(0xff,0x74,0x00));
