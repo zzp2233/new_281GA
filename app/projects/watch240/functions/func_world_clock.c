@@ -195,6 +195,12 @@ static void func_get_world_time(ute_module_systemtime_time_t *buffer,ute_module_
     }
 }
 
+enum
+{
+    NODATA_PAGE,
+    DATA_PAGE,
+};
+static u8 page_type = 0;
 compo_form_t *func_world_clock_default_create(void)
 {
     compo_form_t *frm = compo_form_create(true);
@@ -206,6 +212,7 @@ compo_form_t *func_world_clock_default_create(void)
     compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, 289 + 88 / 2, 300, 120);
     compo_textbox_set_multiline(textbox,true);
     compo_textbox_set(textbox,i18n[STR_APP_ADD]);
+    page_type = NODATA_PAGE;
     return frm;
 }
 
@@ -291,6 +298,7 @@ compo_form_t *func_world_clock_date_create(void)
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X, CARD_Y + CARD_H * worldClockListTotalNumeber + 90 / 2,300,88);
     compo_textbox_set_multiline(textbox,true);
     compo_textbox_set(textbox, i18n[STR_APP_ADD]);
+    page_type = DATA_PAGE;
     return frm;
 }
 
@@ -325,7 +333,7 @@ static void func_world_clock_process(void)
     {
         compo_page_move_process(f_world_time->ptm);
     }
-    if(crc != worldClockData.receiveCrc || worldClockData.number == 0)
+    if(crc != worldClockData.receiveCrc || (worldClockData.number == 0 && page_type == DATA_PAGE))
     {
         WCLOCK_DEBUG("line %d ,crc = %d,worldClockListTotalcrc = %d\n",__LINE__,crc,worldClockData.receiveCrc);
         crc = worldClockData.receiveCrc;
