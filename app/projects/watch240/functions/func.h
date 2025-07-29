@@ -300,6 +300,7 @@ enum
     FUNC_CLOCK_SAVER,                   //息屏表盘
     FUNC_CLOCK_SAVER_PREVIEW,           //息屏表盘预览
 
+    FUNC_CARD_SETTING,                  //卡片设置界面
     FUNC_SWITCH_MODE_ROTARY,            //一级卡片旋转切换
 
     FUNC_MAX_NUM,           //用于计数

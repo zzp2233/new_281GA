@@ -271,6 +271,7 @@ static const compo_listbox_item_t tbl_setting_list[] =
 #endif
     {STR_SETTING_ABOUT,                  UI_BUF_I341001_28_SET_ICON_ABOUT_BIN,                   .func_sta = FUNC_SET_SUB_ABOUT},    //关于
     {STR_SYSTEM_SET,                     UI_BUF_I341001_28_SET_ICON_MENU_BIN,                    .func_sta = FUNC_SYSTEM},   //系统
+    {STR_SETTING,                        UI_BUF_I341001_28_SET_ICON_CARD_SETTINGS_BIN,           .func_sta = FUNC_CARD_SETTING}, //卡片设置
 };
 
 //创建主菜单窗体，创建窗体中不要使用功能结构体 func_cb.f_cb

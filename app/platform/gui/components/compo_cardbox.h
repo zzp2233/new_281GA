@@ -258,4 +258,6 @@ void compo_cardbox_text_scroll_reset(compo_cardbox_t *cardbox);
  **/
 void compo_cardbox_text_map_center2left_location(compo_cardbox_t *cardbox, u8 idx, s16 cx, s16 cy, u16 cwid, u16 chei);
 
+bool compo_cardbox_icon_get_visible(compo_cardbox_t *cardbox, u8 idx);
+
 #endif
