@@ -32,7 +32,10 @@
 #define UI_DEL_DIS_BIN                  UI_BUF_I341001_28_SET_CARD_SETTINGS_REDUCE_BIN
 
 #define TEXT_COLOR_EN                   COLOR_WHITE
-#define TEXT_COLOR_DIS                  COLOR_GRAY
+#define TEXT_COLOR_DIS                  COLOR_WHITE//COLOR_GRAY
+
+#define CLICK_ICON_AREA_SIZE            20
+
 
 typedef struct
 {
@@ -132,8 +135,8 @@ void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
                 compo_setid(card, COMPO_ID_CARD_START+i);
             }
             compo_cardbox_set_location(card, CO_CARD_POS_MAP(0, CARD_ADD_TEXT_POS_Y+CARD_ADD_TEXT_HEI+CARD_HEIGHT*i, GUI_SCREEN_WIDTH, CARD_HEIGHT));
-            compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
-            compo_cardbox_rect_set_location(card, 0, CO_ELEM_POS_MAP(GUI_SCREEN_WIDTH/2, CARD_HEIGHT-5, GUI_SCREEN_WIDTH, CARD_HEIGHT), GUI_SCREEN_WIDTH, 5, 0);
+            compo_cardbox_rect_set_color(card, 0, make_color(85,85,85));
+            compo_cardbox_rect_set_location(card, 0, CO_ELEM_POS_MAP(GUI_SCREEN_WIDTH/2, CARD_HEIGHT/2, GUI_SCREEN_WIDTH, CARD_HEIGHT), GUI_SCREEN_WIDTH, CARD_HEIGHT-5, 10);
             compo_cardbox_icon_set_location(card, 0, CO_ELEM_POS_MAP(19+38/2, CARD_HEIGHT/2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 38, 38);
             compo_cardbox_icon_set(card, 0, (i == 0)? UI_UP_DIS_BIN : UI_UP_EN_BIN);
             compo_cardbox_icon_set_visible(card, 0, true);
@@ -151,7 +154,7 @@ void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
                 //卡片未添加
                 compo_textbox_t* text_added = (is_create == true || unadd_text_is_create == false)? compo_textbox_create(frm, 20) : compo_getobj_byid(COMPO_ID_TXT_UNADD);
                 compo_textbox_set_align_center(text_added, false);
-                compo_textbox_set_location(text_added, CARD_ADD_TEXT_POS_X, 20+CARD_ADD_TEXT_POS_Y+CARD_ADD_TEXT_HEI+CARD_HEIGHT*i, CARD_ADD_TEXT_WID, CARD_ADD_TEXT_HEI);
+                compo_textbox_set_location(text_added, CARD_ADD_TEXT_POS_X, 15+CARD_ADD_TEXT_POS_Y+CARD_ADD_TEXT_HEI+CARD_HEIGHT*i, CARD_ADD_TEXT_WID, CARD_ADD_TEXT_HEI);
                 compo_textbox_set(text_added, CARD_UNADD_TEXT);
                 compo_textbox_set_visible(text_added, (card_info_tmp.unadd_cnt > 0) ? true : false);
                 if (is_create || unadd_text_is_create == false)
@@ -169,8 +172,8 @@ void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
                 compo_setid(card, COMPO_ID_CARD_START+i);
             }
             compo_cardbox_set_location(card, CO_CARD_POS_MAP(0, 15+CARD_ADD_TEXT_POS_Y+CARD_ADD_TEXT_HEI+CARD_ADD_TEXT_HEI+CARD_HEIGHT*i, GUI_SCREEN_WIDTH, CARD_HEIGHT));
-            compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
-            compo_cardbox_rect_set_location(card, 0, CO_ELEM_POS_MAP(GUI_SCREEN_WIDTH/2, CARD_HEIGHT-5, GUI_SCREEN_WIDTH, CARD_HEIGHT), GUI_SCREEN_WIDTH, 5, 0);
+            compo_cardbox_rect_set_color(card, 0, make_color(85,85,85));
+            compo_cardbox_rect_set_location(card, 0, CO_ELEM_POS_MAP(GUI_SCREEN_WIDTH/2, CARD_HEIGHT/2, GUI_SCREEN_WIDTH, CARD_HEIGHT), GUI_SCREEN_WIDTH, CARD_HEIGHT-5, 10);
             compo_cardbox_icon_set_location(card, 0, CO_ELEM_POS_MAP(19+38/2, CARD_HEIGHT/2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 38, 38);
             compo_cardbox_icon_set(card, 0, (i == 0)? UI_UP_DIS_BIN : UI_UP_EN_BIN);
             compo_cardbox_icon_set_visible(card, 0, false);
@@ -254,7 +257,7 @@ static void func_card_setting_click(void)
     u16 index = compo_id - COMPO_ID_CARD_START;
 
 
-    if (compo_cardbox_icon_get_visible(card, 0) && (abs_s(pt.x - up_icon_pos.x) * 2 <= (up_icon_pos.wid + 10) && abs_s(pt.y - up_icon_pos.y) * 2 <= (up_icon_pos.hei + 10)))
+    if (compo_cardbox_icon_get_visible(card, 0) && (abs_s(pt.x - up_icon_pos.x) * 2 <= (up_icon_pos.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - up_icon_pos.y) * 2 <= (up_icon_pos.hei + CLICK_ICON_AREA_SIZE)))
     {
         printf("click icon up\n");
         card_str_t tmp_card_str;
@@ -272,7 +275,7 @@ static void func_card_setting_click(void)
         }
     }
 
-    if (compo_cardbox_icon_get_visible(card, 1) &&(abs_s(pt.x - add_del_icon_pos.x) * 2 <= (add_del_icon_pos.wid + 10) && abs_s(pt.y - add_del_icon_pos.y) * 2 <= (add_del_icon_pos.hei + 10)))
+    if (compo_cardbox_icon_get_visible(card, 1) &&(abs_s(pt.x - add_del_icon_pos.x) * 2 <= (add_del_icon_pos.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - add_del_icon_pos.y) * 2 <= (add_del_icon_pos.hei + CLICK_ICON_AREA_SIZE)))
     {
         printf("click icon down\n");
         card_str_t tmp_card_str_1;
@@ -494,9 +497,6 @@ static void func_card_setting_enter(void)
         printf("[%d,%d] ",card_info.card_str_sta[i].str_id, card_info.card_str_sta[i].func_sta);
     }
     printf("\n");
-
-
-
 }
 
 static void func_card_setting_exit(void)

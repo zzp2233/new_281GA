@@ -14,6 +14,7 @@
  * Module    : Function选择相关配置
  *****************************************************************************/
 #define MAX_FUNC_SORT_CNT               20   //最大支持左右快捷切换任务的个数
+#define MAX_FUNC_MINI_SORT_CNT          15   //最大支持小组件任务个数
 
 #define FUNC_BT_EN                      1   //是否打开蓝牙功能
 #define FUNC_BT_DUT_EN                  0   //是否打开蓝牙的独立DUT测试模式

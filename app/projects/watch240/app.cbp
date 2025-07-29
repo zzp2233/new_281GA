@@ -1451,6 +1451,9 @@
 		<Unit filename="functions/func_pressure_explain.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_quick_card_setting.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_recorder.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1685,10 +1688,6 @@
 		<Unit filename="ui.h" />
 		<Unit filename="ui_external.h" />
 		<Unit filename="xcfg.h" />
-		<Extensions>
-			<code_completion />
-			<envvars />
-			<debugger />
-		</Extensions>
+		<Extensions />
 	</Project>
 </CodeBlocks_project_file>

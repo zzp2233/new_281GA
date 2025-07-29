@@ -321,6 +321,8 @@ typedef struct
     u8 sta_break;                                   //被中断的任务
     u8 sort_cnt;                                    //快捷任务个数
     u8 tbl_sort[MAX_FUNC_SORT_CNT];                 //快捷任务表
+    u8 mini_sort_cnt;                               //小组件任务个数
+    u8 mini_tbl_sort[MAX_FUNC_MINI_SORT_CNT];       //小组件任务表
     u16 left_sta;                                   //CLOCK左边界面
     u16 pullup_sta;                                 //CLOCK上拉界面
     u16 down_sta;                                   //CLOCK下拉界面
