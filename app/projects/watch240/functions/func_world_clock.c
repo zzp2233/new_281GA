@@ -325,7 +325,7 @@ static void func_world_clock_process(void)
     {
         compo_page_move_process(f_world_time->ptm);
     }
-    if(crc != worldClockData.receiveCrc)
+    if(crc != worldClockData.receiveCrc || worldClockData.number == 0)
     {
         WCLOCK_DEBUG("line %d ,crc = %d,worldClockListTotalcrc = %d\n",__LINE__,crc,worldClockData.receiveCrc);
         crc = worldClockData.receiveCrc;
