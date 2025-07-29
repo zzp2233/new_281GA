@@ -1029,11 +1029,11 @@ static void get_sport_taget_text(compo_listbox_item_t *list)
         uteModuleSportTargetMoreGetMoreFromIndex(tbl_sport_list_sort[i].vidx);
         if(uteModuleSportTargetGetIsNoTarget())
         {
-            list[i].str_idx1 = STR_GOAL_ACHIEVE;
+            list[i].str_idx1 = STR_SET_GOAL;
         }
         else
         {
-            list[i].str_idx1 = STR_NO_MSG;//无目标
+            list[i].str_idx1 = STR_NO_GOAL;//无目标
         }
     }
 }
