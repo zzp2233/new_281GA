@@ -1006,7 +1006,7 @@ static compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_DISPLAY_MAX_SPO
 
 u32 func_sport_get_str(u8 sport_idx)
 {
-    if (sport_idx < UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM)
+    if (sport_idx <= UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM)
     {
         return tbl_sport_list_sort[sport_idx - 1].str_idx;
     }
@@ -1015,7 +1015,7 @@ u32 func_sport_get_str(u8 sport_idx)
 
 u32 func_sport_get_ui(u8 sport_idx)
 {
-    if (sport_idx < UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM)
+    if (sport_idx <= UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM)
     {
         return tbl_sport_list_sort[sport_idx - 1].res_addr;
     }
