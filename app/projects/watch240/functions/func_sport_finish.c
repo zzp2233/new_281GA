@@ -1837,8 +1837,8 @@ compo_form_t *func_sport_finish_form_create(void)
 #define HEASPACE 74
 
 
-    uint16_t tempPercent[5];
-    uint16_t realPercent[5];
+    uint16_t tempPercent[5] = {0};
+    uint16_t realPercent[5] = {0};
     uint16_t tempValue = 0;
     uint16_t totalHeartRange = 0;
     totalHeartRange = sport_data.saveData.hrWarmupCnt + sport_data.saveData.hrWeightReductionCnt\
