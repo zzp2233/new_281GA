@@ -73,6 +73,8 @@ enum COMPO_BOND_DATA
     COMPO_BOND_TIME_MONTH,              //月份
     COMPO_BOND_TEMPERATURE_UNIT,        //温度单位
     COMPO_BOND_DISTANCE_UNIT,           //距离单位
+    COMPO_BOND_HEART_PROGRESS,          //心率进度
+    COMPO_BOND_TIME_SYSTEM,             //时间制
 
     COMPO_BOND_KCAL = 64,               //卡路里
     COMPO_BOND_STEP,                    //步数

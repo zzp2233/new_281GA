@@ -253,15 +253,17 @@
 /*! 默认表盘索引 zn.zeng, 2021-10-25  */
 #define DEFAULT_WATCH_INDEX 0
 /*! 最大表盘数量，不包括在线表盘 zn.zeng, 2021-10-23  */
-#define UTE_MODULE_SCREENS_WATCH_CNT_MAX 2
+#define UTE_MODULE_SCREENS_WATCH_CNT_MAX 3
 /*! 表盘排序地址数组,wang.luo 2024-11-26 */
-#define UTE_MODULE_WATCHS_SORT_ADDRESS_ARRAYS { UI_BUF_DIALPLATE_CUBE_BIN,      \
-                                                UI_BUF_DIALPLATE_BTF_BIN,       \
+#define UTE_MODULE_WATCHS_SORT_ADDRESS_ARRAYS {\
+                                                UI_BUF_DIALPLATE_D20533001_BIN, \
+                                                UI_BUF_DIALPLATE_D20534001_BIN, \
+                                                UI_BUF_DIALPLATE_D20535001_BIN, \
                                               }
 //     UI_BUF_DIALPLATE_CUBE_BIN
 
-#define UTE_WATCHS_BUTTERFLY_DIAL_SUPPORT 1     // 使用蝴蝶表盘
-#define UTE_WATCHS_CUBE_DIAL_SUPPORT 1          // 使用立方体表盘
+#define UTE_WATCHS_BUTTERFLY_DIAL_SUPPORT 0     // 使用蝴蝶表盘
+#define UTE_WATCHS_CUBE_DIAL_SUPPORT 0          // 使用立方体表盘
 #define UTE_WATCHS_LIGHT_CUBE_DIAL_SUPPORT 0    // 使用光束立方体表盘
 #define UTE_WATCHS_DIALPLATE_BTF_INDEX 1        // 蝴蝶表盘索引
 #define UTE_WATCHS_DIALPLATE_CUBE_INDEX 0       // 立方体表盘索引
