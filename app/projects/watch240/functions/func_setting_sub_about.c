@@ -288,6 +288,32 @@ compo_form_t *func_set_sub_about_form_create(void)
 
 #define UTE_MODULE_SETTING_SUB_ABOUT_LONG_PAGE_SUPPORT 1
 
+enum
+{
+    COMPO_ID_QR = 1,
+};
+
+bool oraimoWatchAppBindingGetQRcodeData1(char *getQRcodeLink, uint8_t *maxSizeQrCodeLink)
+{
+    if (maxSizeQrCodeLink == NULL || getQRcodeLink == NULL || *maxSizeQrCodeLink == 0)
+    {
+        return false;
+    }
+    uint8_t qrCodeLinkSize = *maxSizeQrCodeLink;
+
+    int written = snprintf(getQRcodeLink, qrCodeLinkSize, "%s",
+                           UTE_BINDING_QRENCODE_LINK);
+    *maxSizeQrCodeLink = written;
+
+    // 检查是否写入成功且未被截断
+    if (written < 0 || written >= qrCodeLinkSize)
+    {
+        getQRcodeLink[0] = '\0'; // 清空无效内容
+        return false;
+    }
+    return true;
+}
+
 //关于页面
 compo_form_t *func_set_sub_about_form_create(void)
 {
@@ -384,12 +410,30 @@ compo_form_t *func_set_sub_about_form_create(void)
     compo_picturebox_cut(picbox, 1, 2);
     compo_picturebox_set_visible(picbox, (func_cb.last == FUNC_POWER_ON_SCAN) ? true : false);
 
-    picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_QR_CODE_BIN);
-    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 554 + 170 + GUI_SCREEN_CENTER_Y/1.8);
-    compo_picturebox_set_size(picbox, 310, 310);
-    compo_picturebox_set_visible(picbox, (func_cb.last == FUNC_POWER_ON_SCAN) ? false : true);
+    uint8_t maxSizeQrCodeLink = 140;
+    char *qr_str = (char *)uteModulePlatformMemoryAlloc(maxSizeQrCodeLink);
+    oraimoWatchAppBindingGetQRcodeData1(qr_str,&maxSizeQrCodeLink);
+    compo_qrcodebox_t *qrbox = compo_qrcodebox_create(frm, QRCODE_TYPE_2D, maxSizeQrCodeLink);
+    compo_qrcodebox_set(qrbox, qr_str);
+    compo_qrcodebox_set_bitwid_by_qrwid(qrbox, 290);
+    uteModulePlatformMemoryFree(qr_str);
+    compo_qrcodebox_set_pos(qrbox, GUI_SCREEN_CENTER_X, 554 + 170 + GUI_SCREEN_CENTER_Y/1.8);
+    widget_rect_set_radius(qrbox->bg, 22);
+    compo_setid(qrbox, COMPO_ID_QR);
+    if (func_cb.last == FUNC_POWER_ON_SCAN)
+    {
+        widget_set_visible(qrbox->bg, false);
+        widget_set_visible(qrbox->qrcode, false);
+    }
 
     return frm;
+}
+
+void func_set_sub_about_dis(void)
+{
+    f_about_t *f_about = (f_about_t *)func_cb.f_cb;
+    compo_qrcodebox_t *qrbox = compo_getobj_byid(COMPO_ID_QR);
+    compo_qrcodebox_set_pos(qrbox, GUI_SCREEN_CENTER_X, 554 + 170 + GUI_SCREEN_CENTER_Y/1.8 + f_about->ptm->move_offset);
 }
 
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
@@ -720,6 +764,9 @@ static void func_set_sub_about_process(void)
     {
         compo_page_move_process(f_about->ptm);
     }
+#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+    func_set_sub_about_dis();
+#endif
 #endif  // UTE_MODULE_SETTING_SUB_ABOUT_LONG_PAGE_SUPPORT
     func_process();
 }
@@ -734,9 +781,9 @@ static void func_set_sub_about_enter(void)
     page_move_info_t info =
     {
         .title_used = true,
-        .page_size =  (func_cb.last == FUNC_POWER_ON_SCAN) ? 638 : 962,
+        .page_size =  (func_cb.last == FUNC_POWER_ON_SCAN) ? 638 : 992,
         .page_count = 1,
-        .quick_jump_perc =10,
+        .quick_jump_perc = 10,
     };
     compo_page_move_init(f_about->ptm, func_cb.frm_main->page_body, &info);
     f_about->click_cnt = 0;
