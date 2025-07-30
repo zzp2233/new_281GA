@@ -38,6 +38,7 @@ compo_form_t *func_scan_expand_form_create(void)
     compo_qrcodebox_set_bitwid_by_qrwid(qrbox, 240);
     uteModulePlatformMemoryFree(qr_str);
     compo_qrcodebox_set_pos(qrbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
+    widget_rect_set_radius(qrbox->bg, 20);
 
     return frm;
 }

@@ -78,8 +78,8 @@ typedef struct sport_history_item_t_
     char  txt[20];
     char  time[20];
 } sport_history_item_t;
-
-static sport_history_item_t sport_history_list[UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM];
+#define HISTORY_MAX 7
+static sport_history_item_t sport_history_list[HISTORY_MAX];
 extern u32 func_sport_get_ui(u8 sport_idx);
 extern compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM];
 extern void func_sport_list_reorder(compo_listbox_item_t *sportList);
@@ -186,7 +186,9 @@ compo_form_t *func_sport_history_data_form_create(void)
 
     //新建菜单列表
     sport_history_upadata(sport_history_list);
-    for(u8 i=0; i<uteModuleSportsHistoryGetRecordTotalCnt(); i++)
+    printf("uteModuleSportsHistoryGetRecordTotalCnt() = %d\n",uteModuleSportsHistoryGetRecordTotalCnt());
+    uint8_t count = uteModuleSportsHistoryGetRecordTotalCnt() > HISTORY_MAX ? HISTORY_MAX :uteModuleSportsHistoryGetRecordTotalCnt(); //最大七条，否则ram不够
+    for(u8 i=0; i<count; i++)
     {
         u8 mode = sportsHistoryRecordData.oneHistoryRecordData[i].sportsType;
         compo_cardbox_t *cardbox = compo_cardbox_create(frm,0,2,4,CARD_W,CARD_H);
@@ -354,7 +356,7 @@ static void func_sport_history_button_click(void)
     rect_t rect;
     point_t pt = ctp_get_sxy();
     //编辑/开关闹钟
-    u8 count = uteModuleSportsHistoryGetRecordTotalCnt();
+    uint8_t count = uteModuleSportsHistoryGetRecordTotalCnt() > HISTORY_MAX ? HISTORY_MAX :uteModuleSportsHistoryGetRecordTotalCnt(); //最大七条，否则ram不够
     for(u8 i=0; i<count; i++)
     {
         compo_cardbox_t *cardbox = compo_getobj_byid(COMPO_ID_CARD_0 + i);

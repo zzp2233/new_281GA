@@ -1166,7 +1166,7 @@ static void func_sport_list_icon_click(void)
     uteTaskGuiStartScreen(FUNC_SPORT_SUB_SET, 0, __func__);
     printf("line %d,id = %d\n",__LINE__,uteModuleSportTargetGetShowIndex());
     sys_cb.sport_idx = tbl_sport_list_sort[icon_idx].vidx;
-    uteModuleSportMoreSportSetType(uteModuleSportTargetGetShowIndex());
+    uteModuleSportMoreSportSetType(tbl_sport_list_sort[icon_idx].vidx);
 
 }
 

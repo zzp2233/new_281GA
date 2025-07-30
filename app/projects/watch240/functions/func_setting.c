@@ -256,6 +256,7 @@ static const compo_listbox_item_t tbl_setting_list[] =
 #endif
     {STR_SETTING_UP,                     UI_BUF_I341001_28_SET_ICON_RAISE_THE_WRIST_BIN,         .func_sta = FUNC_SET_SUB_WRIST},  //抬腕亮屏
     {STR_SOUND_AND_VIBRATION,            UI_BUF_I341001_28_SET_ICON_RING_BIN,                    .func_sta = FUNC_SET_SUB_SAV},  //声音
+    {STR_SETTING,                        UI_BUF_I341001_28_SET_ICON_CARD_SETTINGS_BIN,           .func_sta = FUNC_CARD_SETTING}, //卡片设置
     {STR_SWITCH_EFFECT,                  UI_BUF_I341001_28_SET_ICON_TOGGLE_EFFECT_BIN,           .func_sta = FUNC_SWITCH_DESIGOR},  //切换效果
 #if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
     {STR_COVER_SCREEN,                   UI_BUF_I341001_28_SET_ICON_COVER_SCREEN_BIN,            .func_sta = FUNC_SET_COVER_SCREEN},  //覆盖息屏
@@ -271,9 +272,6 @@ static const compo_listbox_item_t tbl_setting_list[] =
 #endif
     {STR_SETTING_ABOUT,                  UI_BUF_I341001_28_SET_ICON_ABOUT_BIN,                   .func_sta = FUNC_SET_SUB_ABOUT},    //关于
     {STR_SYSTEM_SET,                     UI_BUF_I341001_28_SET_ICON_MENU_BIN,                    .func_sta = FUNC_SYSTEM},   //系统
-    {STR_SETTING,                        UI_BUF_I341001_28_SET_ICON_CARD_SETTINGS_BIN,           .func_sta = FUNC_CARD_SETTING}, //卡片设置
-//    {STR_SETTING,                        UI_BUF_I341001_28_SET_ICON_CARD_SETTINGS_BIN,           .func_sta = FUNC_QUICK_CARD_SETTING}, //卡片设置
-
 };
 
 //创建主菜单窗体，创建窗体中不要使用功能结构体 func_cb.f_cb

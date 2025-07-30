@@ -260,9 +260,10 @@ compo_form_t *func_power_on_scan_form_create(void)
     oraimoWatchAppBindingGetQRcodeData(qr_str,&maxSizeQrCodeLink);
     compo_qrcodebox_t *qrbox = compo_qrcodebox_create(frm, QRCODE_TYPE_2D, maxSizeQrCodeLink);
     compo_qrcodebox_set(qrbox, qr_str);
-    compo_qrcodebox_set_bitwid_by_qrwid(qrbox, 140);
+    compo_qrcodebox_set_bitwid_by_qrwid(qrbox, 180);
     uteModulePlatformMemoryFree(qr_str);
-    compo_qrcodebox_set_pos(qrbox, GUI_SCREEN_CENTER_X, 184);
+    compo_qrcodebox_set_pos(qrbox, GUI_SCREEN_CENTER_X, 170);
+    widget_rect_set_radius(qrbox->bg, 10);
 
     return frm;
 }
