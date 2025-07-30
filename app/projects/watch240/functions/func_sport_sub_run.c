@@ -2320,7 +2320,7 @@ static void func_sport_sub_run_exit_data(void)
 }
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-
+bool sport_run_page = false;
 static const heart_pic_line[] =
 {
     UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_HEART_RATE_ZONES_00_BIN,
@@ -2467,8 +2467,6 @@ compo_form_t *func_sport_sub_run_form_create(void)
     ute_module_more_sports_data_t *data = ab_zalloc(sizeof(ute_module_more_sports_data_t));
     uteModuleSportGetMoreSportsDatas(data);
 
-    ute_module_more_sports_data_t sportsData;
-    uteModuleSportGetMoreSportsDatas(&sportsData);
     //新建窗体和背景
     compo_form_t *frm = compo_form_create(true);
 
@@ -3446,7 +3444,7 @@ static void func_sport_sub_run_updata(void)
             compo_textbox_set(txt_time, txt_buf);
             static u8 hour_temp = 0;
 
-            if((((data->totalSportTime % 3600) / 60 == uteModuleSportTargetGetTimeGoal() /60) &&uteModuleSportTargetGetTimeGoal() != 0) && uteModuleSportTargetGetIsNoTarget())
+            if((((data->totalSportTime % 3600) / 60 >= uteModuleSportTargetGetTimeGoal() /60) &&uteModuleSportTargetGetTimeGoal() != 0) && uteModuleSportTargetGetIsNoTarget())
             {
                 if(!uteModuleSportTargetGetTimeGoalNotify())
                 {
@@ -3508,7 +3506,7 @@ static void func_sport_sub_run_updata(void)
             {
                 compo_textbox_set_pos(unit_kcal,30 + leng_size.wid,82 + 80 / 2);
             }
-            if(((data->saveData.sportCaloire == uteModuleSportTargetGetKcalGoal() ) &&uteModuleSportTargetGetKcalGoal() != 0) && uteModuleSportTargetGetIsNoTarget())
+            if(((data->saveData.sportCaloire >= uteModuleSportTargetGetKcalGoal() ) &&uteModuleSportTargetGetKcalGoal() != 0) && uteModuleSportTargetGetIsNoTarget())
             {
                 if(!uteModuleSportTargetGetKcalGoalNotify())
                 {
@@ -3681,6 +3679,7 @@ static void func_sport_sub_run_updata(void)
 static void func_sport_sub_run_init(void)
 {
     f_sport_sub_run_t *f_sport_sub_run = (f_sport_sub_run_t*)func_cb.f_cb;
+    sport_run_page = false;
     switch(func_sport_get_disp_mode())
     {
         case MULTIPLE_DATA:
@@ -8026,6 +8025,12 @@ static void func_sport_sub_run_message(size_msg_t msg)
                 func_sport_sub_run_updata();
                 break;
             }
+            if((msg == MSG_CTP_SHORT_LEFT) &&(page_type == MAIN_PAGE) && (f_sport_sub_run->page_num == PAGE_1))
+            {
+                sport_run_page = true;
+                func_switch_to(FUNC_BT, FUNC_SWITCH_LR_LEFT);
+                return;
+            }
 #endif
             if(f_sport_sub_run->direction==TOUCH_NULL)
             {
@@ -8177,6 +8182,12 @@ static void func_sport_sub_run_enter(void)
 //退出室内跑步功能
 static void func_sport_sub_run_exit(void)
 {
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    if(sport_run_page)
+    {
+        return;
+    }
+#endif
     func_sport_sub_run_exit_data();
 }
 

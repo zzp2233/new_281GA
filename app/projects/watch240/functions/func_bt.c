@@ -691,6 +691,9 @@ typedef struct f_bt_t_
  *          func_bt_music(UI)
 *****************************************************************************/
 //创建蓝牙音乐播放器窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+extern bool sport_run_page;
+#endif
 compo_form_t *func_bt_form_create(void)
 {
     char title_buf[BT_TITLE_BUF_LEN];
@@ -782,9 +785,23 @@ compo_form_t *func_bt_form_create(void)
     compo_picturebox_cut(pic,vol,17);
     compo_picturebox_set_size(pic, 184, 8);
     compo_setid(pic,COMPO_ID_SHAPE_MUSIC_VOL);
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    if(sport_run_page)
+    {
+        compo_shape_t* shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+        ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,UTE_DRV_SCREEN_HEIGHT - 10, GUI_SCREEN_WIDTH,20,0,0XFF,make_color(0x00,0x00,0x00));
 
+        shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+        ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X - 20,430 + 12 / 2, 12,12,12 / 2,0XFF,make_color(0x66,0x66,0x66));
 
+        shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+        ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,430 + 12 / 2, 12,12,12 / 2,0XFF,make_color(0x66,0x66,0x66));
+
+        shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+        ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X + 20,430 + 12 / 2, 12,12,12 / 2,0XFF,make_color(0xff,0xff,0xff));
+    }
     return frm;
+#endif
 }
 static void func_bt_music_refresh_disp(void)
 {
@@ -2481,6 +2498,19 @@ static void func_bt_message_do(size_msg_t msg)
                 break;
             }
         }
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+        case MSG_CTP_SHORT_RIGHT:
+            if(sport_run_page)
+            {
+                func_switch_to(FUNC_SPORT_SUB_RUN, FUNC_SWITCH_LR_RIGHT);
+                return;
+            }
+            else
+            {
+                func_message(msg);
+            }
+            break;
+#endif
 
         default:
             func_message(msg);
