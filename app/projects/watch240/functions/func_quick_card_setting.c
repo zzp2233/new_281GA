@@ -1,6 +1,6 @@
 #include "include.h"
 
-#if 0
+#if 1
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -8,7 +8,7 @@
 #define TRACE(...)
 #endif
 
-#define CARD_SETTING_ITEM_CNT           9
+#define CARD_SETTING_ITEM_CNT           13
 
 #define CARD_ADD_TEXT_POS_X             15
 #define CARD_ADD_TEXT_POS_Y             85
@@ -53,18 +53,22 @@ typedef struct card_info_t_
 
 static const card_info_t card_info_raw =
 {
-    .added_cnt = 6,
-    .unadd_cnt = 3,
+    .added_cnt = 9,
+    .unadd_cnt = 4,
     .card_str_sta = {
-        [0] = {STR_EVREY_DAY_ACTIVITY,  FUNC_ACTIVITY},
-        [1] = {STR_HEART_RATE,          FUNC_HEARTRATE},
-        [2] = {STR_BLOOD_OXYGEN_UINT,   FUNC_BLOOD_OXYGEN},
-        [3] = {STR_STRESS,              FUNC_PRESSURE},
-        [4] = {STR_SLEEP,               FUNC_SLEEP},
-        [5] = {STR_WEATHER,             FUNC_WEATHER},
-        [6] = {STR_MUSIC,               FUNC_BT},
-        [7] = {STR_PHONE,               FUNC_CALL},
-        [8] = {STR_SPORTS,              FUNC_SPORT},
+        [0]  = {STR_EVREY_DAY_ACTIVITY,  FUNC_ACTIVITY},
+        [1]  = {STR_MUSIC,               FUNC_BT},
+        [2]  = {STR_HEART_RATE,          FUNC_HEARTRATE},
+        [3]  = {STR_BLOOD_OXYGEN_UINT,   FUNC_BLOOD_OXYGEN},
+        [4]  = {STR_STRESS,              FUNC_PRESSURE},
+        [5]  = {STR_ALARM_CLOCK,         FUNC_ALARM_CLOCK},
+        [6]  = {STR_WEATHER,             FUNC_WEATHER},
+        [7]  = {STR_SLEEP,               FUNC_SLEEP},
+        [8]  = {STR_EXERCISE_RECODE,     FUNC_SPORT_HISTORY},
+        [9]  = {STR_WOMEN_HEALTH,        FUNC_WOMEN_HEALTH},
+        [10] = {STR_STOP_WATCH,          FUNC_STOPWATCH},
+        [11] = {STR_TIMER,               FUNC_TIMER},
+        [12] = {STR_WORLD_CLOCK,         FUNC_WORLD_CLOCK},
     },
 };
 
@@ -87,11 +91,11 @@ typedef struct f_card_setting_t_
 } f_card_setting_t;
 
 
-void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
+static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
 {
     if (is_create == false)
     {
-        if (func_cb.sta != FUNC_CARD_SETTING)
+        if (func_cb.sta != FUNC_QUICK_CARD_SETTING)
         {
             return;
         }
@@ -195,12 +199,12 @@ void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
 
 }
 
-compo_form_t* func_card_setting_form_create(void)
+compo_form_t* func_quick_card_setting_form_create(void)
 {
     compo_form_t* frm = compo_form_create(true);
     //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, i18n[STR_SETTING]);
+    compo_form_set_title(frm, "快捷卡片");
     func_card_setting_update_o_create(frm, true);
     return frm;
 }
@@ -349,19 +353,19 @@ static void func_card_setting_click(void)
     }
 
     //保存序号
-    func_cb.sort_cnt = card_info.added_cnt+1;
-    memset(func_cb.tbl_sort, 0, sizeof(func_cb.tbl_sort));
-    func_cb.tbl_sort[0] = FUNC_CLOCK;
-    printf("tbl_sort cnt:%d -> [%d ", func_cb.sort_cnt, func_cb.tbl_sort[0]);
+    func_cb.mini_sort_cnt = card_info.added_cnt;
+    memset(func_cb.mini_tbl_sort, 0, sizeof(func_cb.mini_tbl_sort));
+//    func_cb.mini_tbl_sort[0] = FUNC_CLOCK;
+    printf("mini_tbl_sort cnt:%d -> [ ", func_cb.mini_sort_cnt);
     for (int i=0; i<card_info.added_cnt; i++)
     {
-        func_cb.tbl_sort[i+1] = card_info.card_str_sta[i].func_sta;
-        printf("%d ", func_cb.tbl_sort[i+1]);
+        func_cb.mini_tbl_sort[i] = card_info.card_str_sta[i].func_sta;
+        printf("%d ", func_cb.mini_tbl_sort[i]);
     }
     printf("]\n");
 
 
-//    uteModuleGuiCommonSavescreenTblSort(func_cb.tbl_sort, func_cb.sort_cnt);
+//    uteModuleGuiCommonSavescreenTblSort(func_cb.mini_tbl_sort, func_cb.mini_sort_cnt);
 
 
 }
@@ -458,14 +462,14 @@ static void func_card_setting_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_card_setting_t));
 
-    func_cb.frm_main = func_card_setting_form_create();
+    func_cb.frm_main = func_quick_card_setting_form_create();
 
     f_card_setting_t *f_card_setting = (f_card_setting_t*)func_cb.f_cb;
     f_card_setting->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
     page_move_info_t info =
     {
         .title_used = true,
-        .page_size = 1024-50,
+        .page_size = 1410-50,
         .page_count = 1,
         .quick_jump_perc = 80,
     };
@@ -475,12 +479,12 @@ static void func_card_setting_enter(void)
     if (ui_init_flag == false)
     {
         memcpy(&card_info, &card_info_raw, sizeof(card_info));
-        custom_sort(func_cb.tbl_sort, func_cb.sort_cnt, card_info.card_str_sta, CARD_SETTING_ITEM_CNT, result);
+        custom_sort(func_cb.mini_tbl_sort, func_cb.mini_sort_cnt, card_info.card_str_sta, CARD_SETTING_ITEM_CNT, result);
         ui_init_flag = true;
     }
     else
     {
-        custom_sort(func_cb.tbl_sort, func_cb.sort_cnt, card_info.card_str_sta, CARD_SETTING_ITEM_CNT, result);
+        custom_sort(func_cb.mini_tbl_sort, func_cb.mini_sort_cnt, card_info.card_str_sta, CARD_SETTING_ITEM_CNT, result);
     }
 
 //    memcpy(card_info.card_str_sta, result, CARD_SETTING_ITEM_CNT);
@@ -511,7 +515,7 @@ static void func_card_setting_exit(void)
     unadd_text_is_create = false;
 }
 
-void func_card_setting(void)
+void func_quick_card_setting(void)
 {
     printf("%s\n", __func__);
     func_card_setting_enter();

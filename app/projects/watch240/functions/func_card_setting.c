@@ -86,7 +86,7 @@ typedef struct f_card_setting_t_
 } f_card_setting_t;
 
 
-void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
+static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
 {
     if (is_create == false)
     {
