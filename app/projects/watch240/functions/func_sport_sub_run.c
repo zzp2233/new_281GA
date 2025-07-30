@@ -3116,7 +3116,7 @@ static compo_form_t *func_sport_sub_target_remind_form_create(u8 index)
 
             compo_textbox_set_location(txt_uint,123 +leng_size.wid,281 + 76 / 2, 130, 40);
             compo_textbox_set(txt_uint, i18n[STR_PER_MINUTE]);
-            compo_textbox_set(txt_mess, "心率过高！");
+            compo_textbox_set(txt_mess, i18n[STR_HEART_HIGHT]);
             compo_textbox_set_forecolor(txt_mess,make_color(0xf9,0x34,0x34));
             break;
         default :
