@@ -1002,7 +1002,7 @@ u32 func_sport_get_disp_mode(void)//对应运动中显示运动数据种类->不
 }
 
 #define SPORT_MAIN_NUM 8
-static compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM];
+compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM];
 
 u32 func_sport_get_str(u8 sport_idx)
 {

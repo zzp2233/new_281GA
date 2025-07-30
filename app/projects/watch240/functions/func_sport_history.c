@@ -81,6 +81,8 @@ typedef struct sport_history_item_t_
 
 static sport_history_item_t sport_history_list[UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM];
 extern u32 func_sport_get_ui(u8 sport_idx);
+extern compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM];
+extern void func_sport_list_reorder(compo_listbox_item_t *sportList);
 static void sport_history_upadata(sport_history_item_t *sport_history_list)
 {
     ute_module_systemtime_time_t time;
@@ -89,6 +91,7 @@ static void sport_history_upadata(sport_history_item_t *sport_history_list)
     for(u8 i = 0; i < uteModuleSportsHistoryGetRecordTotalCnt(); i++)
     {
         u8 mode = sportsHistoryRecordData.oneHistoryRecordData[i].sportsType;
+        func_sport_list_reorder(tbl_sport_list_sort);
         sport_history_list[i].res_addr = func_sport_get_ui(mode);
         if(sport_data_type(mode)!= LESS_DATA)
         {
@@ -168,7 +171,7 @@ compo_form_t *func_sport_history_data_form_create(void)
     compo_form_t *frm = compo_form_create(true);
     ///设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, "运动记录");
+    compo_form_set_title(frm, i18n[STR_EXERCISE_RECODE]);
     uteModuleSportsHistoryRecordSetIsHistoryRecordData(true);
     uteModuleSportsHistoryRecordGetData(&sportsHistoryRecordData);
 
