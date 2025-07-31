@@ -1392,6 +1392,9 @@
 		<Unit filename="functions/func_messure.c">
 			<Option compilerVar="CC" />
 		</Unit>
+		<Unit filename="functions/func_mini_compo_card.c">
+			<Option compilerVar="CC" />
+		</Unit>
 		<Unit filename="functions/func_modem_call.c">
 			<Option compilerVar="CC" />
 		</Unit>

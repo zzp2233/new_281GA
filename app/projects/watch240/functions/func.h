@@ -303,6 +303,9 @@ enum
     FUNC_CARD_SETTING,                  //卡片设置界面
     FUNC_SWITCH_MODE_ROTARY,            //一级卡片旋转切换
 
+    FUNC_QUICK_CARD_SETTING,            //快捷卡片
+    FUNC_MINI_COMPO_CARD,               //小组件卡片
+
     FUNC_MAX_NUM,           //用于计数
 };
 

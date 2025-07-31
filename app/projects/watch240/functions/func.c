@@ -298,6 +298,8 @@ extern void func_clock_saver_preview(void);
 #endif
 extern void func_sort_preview(void);
 extern void func_card_setting(void);
+extern void func_quick_card_setting(void);
+extern void func_mini_compo_card(void);
 
 #if UTE_MODULE_SCREENS_NEW_DWON_MENU_SUPPORT
 compo_form_t *func_clock_dropdown_menu_form_create(void);
@@ -508,6 +510,9 @@ compo_form_t *func_clock_saver_preview_form_create(void);
 #endif
 compo_form_t *func_sort_preview_form_create(void);
 compo_form_t* func_card_setting_form_create(void);
+compo_form_t* func_quick_card_setting_form_create(void);
+compo_form_t* func_mini_compo_card_form_create(void);
+
 bool func_music_is_play(void);
 void func_music_play(bool sta);
 
@@ -801,6 +806,8 @@ const func_t tbl_func_create[] =
 #endif
     {FUNC_SWITCH_MODE_ROTARY,           func_sort_preview_form_create},
     {FUNC_CARD_SETTING,                 func_card_setting_form_create},
+    {FUNC_QUICK_CARD_SETTING,           func_quick_card_setting_form_create},
+    {FUNC_MINI_COMPO_CARD,              func_mini_compo_card_form_create},
 };
 
 const func_t tbl_func_entry[] =
@@ -1104,7 +1111,9 @@ const func_t tbl_func_entry[] =
     {FUNC_CLOCK_SAVER_PREVIEW,          func_clock_saver_preview},
 #endif
     {FUNC_SWITCH_MODE_ROTARY,           func_sort_preview},
-    {FUNC_CARD_SETTING,             func_card_setting},
+    {FUNC_CARD_SETTING,                 func_card_setting},
+    {FUNC_QUICK_CARD_SETTING,           func_quick_card_setting},
+    {FUNC_MINI_COMPO_CARD,              func_mini_compo_card},
 };
 
 AT(.text.func.process)
@@ -2178,6 +2187,23 @@ void func_run(void)
     func_cb.sta = FUNC_EMPTY;//FUNC_OTA_SUCC;//FUNC_OTA_MODE;//FUNC_CLOCK;//FUNC_OTA_UI_MODE;//FUNC_OTA_MODE;//;//
     // 获取自定义排序
     uteModuleGuiCommonGetScreenTblSort(func_cb.tbl_sort, &func_cb.sort_cnt);
+
+    //小组件自定义顺序
+    func_cb.mini_tbl_sort[0] = FUNC_ACTIVITY;
+    func_cb.mini_tbl_sort[1] = FUNC_BT;
+    func_cb.mini_tbl_sort[2] = FUNC_HEARTRATE;
+    func_cb.mini_tbl_sort[3] = FUNC_BLOOD_OXYGEN;
+    func_cb.mini_tbl_sort[4] = FUNC_PRESSURE;
+    func_cb.mini_tbl_sort[5] = FUNC_ALARM_CLOCK;
+    func_cb.mini_tbl_sort[6] = FUNC_WEATHER;
+    func_cb.mini_tbl_sort[7] = FUNC_SLEEP;
+    func_cb.mini_tbl_sort[8] = FUNC_SPORT_HISTORY;
+    func_cb.mini_sort_cnt = 9;
+//    func_cb.mini_tbl_sort[9] = FUNC_WOMEN_HEALTH;
+//    func_cb.mini_tbl_sort[10] = FUNC_STOPWATCH;
+//    func_cb.mini_tbl_sort[11] = FUNC_TIMER;
+//    func_cb.mini_tbl_sort[12] = FUNC_WORLD_CLOCK;
+
 
     task_stack_init();  //任务堆栈
     latest_task_init(); //最近任务
