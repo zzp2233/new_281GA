@@ -6181,6 +6181,8 @@ void uteModuleSportTodayTargetHandler(void)
 #endif
             {
                 // uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_TARGET_COMPLETED_ID, 0, __func__); //目标达成
+                sys_cb.cover_index = REMIND_COVER_GOAL;
+                sys_cb.remind_tag = true;
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
             }
 #endif
@@ -6202,7 +6204,9 @@ void uteModuleSportTodayTargetHandler(void)
             if(quick.isGoalReach)
 #endif
             {
-                uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_TARGET_COMPLETED_ID, 0, __func__);
+                //uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_TARGET_COMPLETED_ID, 0, __func__);
+                sys_cb.cover_index = REMIND_COVER_GOAL;
+                sys_cb.remind_tag = true;
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
             }
 #endif
@@ -6220,6 +6224,8 @@ void uteModuleSportTodayTargetHandler(void)
                 uteModuleSprotData.todayTargetNotify.todayTargetNotifyType.isTodayExerciseTimeTargetNotify = true;
                 uteModuleSprotData.todayTargetNotify.isExerciseTimeTargetHasNotify = true;
                 // uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_TARGET_COMPLETED_ID, 0, __func__); //目标达成
+                sys_cb.cover_index = REMIND_COVER_GOAL;
+                sys_cb.remind_tag = true;
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 2);
             }
         }

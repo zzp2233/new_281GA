@@ -4,6 +4,9 @@
 #include "ute_module_notify.h"
 #include "ute_drv_motor.h"
 #include "api_co_time.h"
+#include "ute_module_sport.h"
+#include "ute_module_systemtime.h"
+
 #define TRACE_EN    0
 
 #if TRACE_EN
@@ -212,7 +215,7 @@ const f_cover_remind_item_t tbl_cover_remind_item[] =
     [REMIND_COVER_PRAY]             = {UI_BUF_I341001_10_PRAY_PRAY_BIN,        STR_NULL,                 68 + 94,                    0,                          0},
 #endif
     [REMIND_COVER_FIND_WATCH]       = {0,                                      STR_NULL,                 GUI_SCREEN_CENTER_Y,        GUI_SCREEN_HEIGHT*4/5,      0},
-    [REMIND_COVER_GOAL]             = {UI_BUF_I341001_REMIND_GOAL_BIN,         STR_GOAL_ACHIEVE,         22 + 130,                   GUI_SCREEN_HEIGHT*4/5,      0},
+    [REMIND_COVER_GOAL]             = {UI_BUF_I341001_REMIND_GOAL_BIN,         STR_GOAL_ACHIEVE,         22 + 130,                   GUI_SCREEN_HEIGHT*5/6,      318},
     [REMIND_GCOVER_BT_NOT_CONNECT]  = {UI_BUF_I341001_23_SOS_BLUETOOTH_BIN,    STR_VOICE_BT_NOT_CONNECT, GUI_SCREEN_CENTER_Y,        GUI_SCREEN_HEIGHT*4/5,      0},
     [REMIND_COVER_LOW_BATTERY]      = {UI_BUF_I341001_CHARGE_LOW_BATTERY20_BIN,STR_NULL,                 0,                          0,                          0},  //自定义
     [REMIND_COVER_TIMER_FINISH]     = {NULL,                                   STR_NULL,                 0,                          0,                          0},  //自定义
@@ -1703,7 +1706,7 @@ void gui_set_cover_index(uint8_t index)
     {
         //char *msg = (char *)i18n[tbl_cover_remind_item[sys_cb.cover_index - 1].str_idx];
         char *msg = (char *)i18n[func_cover_get_str_idx(MSGBOX_MSG_TYPE_REMIND_COVER)];
-        char title[8] = {'\0'};
+        char title[20] = {'\0'};
         char txt[50] = {'\0'};
         if ((sys_cb.cover_index >= REMIND_COVER_ALARM) && (sys_cb.cover_index <= REMIND_COVER_HEALTH_DRINK))
         {
@@ -1806,6 +1809,27 @@ void gui_set_cover_index(uint8_t index)
             {
 //                tm_t tm = time_to_tm(RTCCNT);
 //                snprintf(title, sizeof(title), "%02d:%02d", tm.hour, tm.min);
+            }
+        }
+        else if (sys_cb.cover_index == REMIND_COVER_GOAL)
+        {
+            ute_module_target_notify_data_t todayTarget;
+            uteModuleSportGetTodayTargetNotifyData(&todayTarget);
+            if (todayTarget.todayTargetNotifyType.isTodayDistanceTargetNotify)
+            {
+                snprintf(title, sizeof(title), "%d%s", todayTarget.todayDistanceTarget, uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KM]);
+            }
+            else if (todayTarget.todayTargetNotifyType.isTodayExerciseTimeTargetNotify)
+            {
+                snprintf(title, sizeof(title), "%d%s", todayTarget.exerciseTimeTargetSetMin, i18n[STR_MIN]);
+            }
+            else if (todayTarget.todayTargetNotifyType.isTodayKcalTargetNotify)
+            {
+                snprintf(title, sizeof(title), "%d%s", todayTarget.todayKcalTarget, i18n[STR_KCAL]);
+            }
+            else
+            {
+                snprintf(title, sizeof(title), "%d%s", uteModuleSportGetStepsTargetCnt(), i18n[STR_STEP]);
             }
         }
         int res=0;
