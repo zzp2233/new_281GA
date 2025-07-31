@@ -1,9 +1,9 @@
 #ifndef _COMPO_CARDBOX_H
 #define _COMPO_CARDBOX_H
 
-#define CARD_RECT_MAX   2
-#define CARD_ICON_MAX   5
-#define CARD_TEXT_MAX   5
+#define CARD_RECT_MAX   5
+#define CARD_ICON_MAX   10
+#define CARD_TEXT_MAX   6
 
 typedef struct compo_cardbox_t_
 {
