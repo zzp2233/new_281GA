@@ -167,7 +167,7 @@ static void func_power_on_click_handler(void)
     }
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 // 获取传音二维码链接（含随机码）
 bool oraimoWatchAppBindingGetQRcodeData(char *getQRcodeLink, uint8_t *maxSizeQrCodeLink)
 {
@@ -418,12 +418,12 @@ static void func_power_on_scan_message(size_msg_t msg)
     switch (msg)
     {
         case MSG_CTP_CLICK:
-#if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
+#if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
             func_power_on_click_handler();
 #endif
             break;
 
-#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
         case MSG_CTP_SHORT_RIGHT:
             func_switch_to(FUNC_POWER_ON_LANGUAGE, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);
             break;

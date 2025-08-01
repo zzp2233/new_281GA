@@ -213,7 +213,7 @@ static void func_set_sub_sav_disp(void)
     compo_cardbox_icon_set(cardbox_mute,0,uteModuleLocalRingtoneGetMuteStatus()==false ? OFF_PIC : ON_PIC);
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 #define VOL_CHANGE          4  //音量等级每次增加或者减少4
 #define MOTOR_MAX_LEVEL     4  //马达最大等级
@@ -687,7 +687,7 @@ static void func_sav_button_click(void)
             uteTaskGuiStartScreen(FUNC_MOTOR_GRADE, 0, __func__);
             break;
 #endif
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
         case COMPO_ID_VOL:
             uteTaskGuiStartScreen(FUNC_VOLUME, 0, __func__);
             break;
@@ -749,7 +749,7 @@ static void func_set_sub_sav_enter(void)
         .quick_jump_perc =10,
     };
     compo_page_move_init(f_sav->ptm, func_cb.frm_main->page_body, &info);
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     f_sav_t *f_sav = (f_sav_t *)func_cb.f_cb;
     f_sav->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
     page_move_info_t info =

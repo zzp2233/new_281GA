@@ -860,7 +860,7 @@ static void func_call_sub_record_icon_click(void)
 
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 // 判断从指定位置开始的字节序列是否是一个完整的UTF - 8字符
 static int is_complete_utf8_char(const char *str, int pos)

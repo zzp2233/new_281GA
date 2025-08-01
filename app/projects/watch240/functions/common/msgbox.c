@@ -1637,6 +1637,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_textbox_set(txt_title, title);
             }
 #endif
+#if APP_STAND_SPORT_STEP_KCAL_DISTANCE_NOTIFY_SUPPORT
             else if (sys_cb.cover_index == REMIND_COVER_GOAL)
             {
                 ute_module_target_notify_data_t todayTarget;
@@ -1647,20 +1648,20 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                                      func_cover_get_pic_y(msg_type));  //需要更替为弹窗图标
                 if (todayTarget.todayTargetNotifyType.isTodayDistanceTargetNotify)
                 {
-                    compo_form_add_image(frm, UI_BUF_I341001_REMIND_GOAL_BIN, GUI_SCREEN_CENTER_X, 146);
+                    compo_form_add_image(frm, UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_DIS_BIN, GUI_SCREEN_CENTER_X, 146);
 
                 }
                 else if (todayTarget.todayTargetNotifyType.isTodayExerciseTimeTargetNotify)
                 {
-                    compo_form_add_image(frm, UI_BUF_I341001_REMIND_GOAL_BIN, GUI_SCREEN_CENTER_X, 146);
+                    compo_form_add_image(frm, UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_TIMES_BIN, GUI_SCREEN_CENTER_X, 146);
                 }
                 else if (todayTarget.todayTargetNotifyType.isTodayKcalTargetNotify)
                 {
-                    compo_form_add_image(frm, UI_BUF_I341001_REMIND_GOAL_BIN, GUI_SCREEN_CENTER_X, 146);
+                    compo_form_add_image(frm, UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_KCAL_BIN, GUI_SCREEN_CENTER_X, 146);
                 }
                 else
                 {
-                    compo_form_add_image(frm, UI_BUF_I341001_REMIND_GOAL_BIN, GUI_SCREEN_CENTER_X, 146);
+                    compo_form_add_image(frm, UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_STEPS_BIN, GUI_SCREEN_CENTER_X, 146);
                 }
 
                 //msg1
@@ -1677,6 +1678,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 //compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_38_BIN);
                 compo_textbox_set(txt_title, title);
             }
+#endif
             else
             {
                 compo_form_add_image(frm, func_cover_get_pic_res_addr(msg_type),

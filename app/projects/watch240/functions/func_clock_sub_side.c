@@ -284,7 +284,7 @@ static void func_clock_sub_side_button_click(void)
     }
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 static const f_clock_sub_sider_t f_clock_sub_sider[] =
 {
     [WEATHER_TYPE_UNKNOWN]={.wether_res=UI_BUF_I341001_12_WEATHER_WEATHER_00_UNKNOWEN_BIN},
@@ -1128,7 +1128,7 @@ static void func_clock_sub_side_button_click(void)
 //时钟表盘主要事件流程处理
 static void func_clock_sub_side_process(void)
 {
-#if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
+#if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
     func_clock_sub_side_reflash();
 #endif
     func_clock_sub_process();

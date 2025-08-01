@@ -312,7 +312,7 @@ compo_form_t *func_sub_sos_form_create(void)
     return frm;
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 //SOS页面
 compo_form_t *func_sub_sos_form_create(void)
 {
@@ -549,7 +549,7 @@ compo_form_t *func_sub_sos_form_create(void)
 static void func_sub_sos_process(void)
 {
     // f_sos_t *f_sos = (f_sos_t *)func_cb.f_cb;
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     func_long_press_slide_disp_handle();
 #endif
     updata_sos_state();
@@ -557,7 +557,7 @@ static void func_sub_sos_process(void)
 }
 
 ///按键事件处理
-#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 static void func_sos_button_click(void)
 {
     int id = compo_get_button_id();
@@ -584,7 +584,7 @@ static void func_sub_sos_message(size_msg_t msg)
 
     switch (msg)
     {
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
         case MSG_CTP_TOUCH:
             func_long_press_button();
             break;

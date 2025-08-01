@@ -143,7 +143,7 @@ compo_form_t *func_bt_ring_form_create(void)
     return frm;
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 static bool call_quick_msg_flag = false;
 
@@ -583,7 +583,7 @@ void func_bt_ring_up_date_process(void)
 }
 void func_bt_ring_process(void)
 {
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     if (call_quick_msg_flag)
     {
         //卡片文本滚动
@@ -627,7 +627,7 @@ static void func_bt_ring_click(void)
             bt_call_terminate();
             break;
 
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
         case COMPO_ID_BTN_QUICKREPLY:       //快捷回复
             //使用弹窗显示
             if(uteModuleCallBtIsConnected())  //连接BT后，apk不会发号码下来
@@ -655,7 +655,7 @@ static void func_bt_ring_message(size_msg_t msg)
     switch (msg)
     {
         case MSG_CTP_CLICK:
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             if (call_quick_msg_flag)
             {
                 func_bt_call_quick_click_handle();
@@ -672,7 +672,7 @@ static void func_bt_ring_message(size_msg_t msg)
             break;
 
         case MSG_SYS_500MS:
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             func_bt_call_quick_msg_update();
 #endif // GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
             reset_sleep_delay_all();                           //来电不休眠
@@ -682,7 +682,7 @@ static void func_bt_ring_message(size_msg_t msg)
         case MSG_QDEC_BACKWARD:
             break;
         case MSG_CTP_SHORT_RIGHT:
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             if (call_quick_msg_flag)                            //退出快速消息回复页面
             {
                 call_quick_msg_flag = false;

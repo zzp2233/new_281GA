@@ -303,7 +303,7 @@ static menu_hc_item_t tbl_menu_sudoku[] =
 #endif // UTE_MODULE_SCREENS_HEARTRATE_SUPPORT
 };
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 static menu_hc_item_t tbl_menu_sudoku[] =
 {
 #if UTE_MODULE_SCREENS_CALL_SUPPORT
@@ -738,7 +738,7 @@ compo_form_t *func_menu_sub_sudoku_form_create(void)
         }
     }
 #endif
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     if(uteModuleMenstrualCycleIsOpen())
     {
         tbl_menu_sudoku[MENU_SUD_CNT-1].func_sta = FUNC_WOMEN_HEALTH;

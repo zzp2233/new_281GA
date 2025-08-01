@@ -22,7 +22,7 @@ enum
     COMPO_CARD_END,
 };
 
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 typedef struct func_hour_format_t_
 {

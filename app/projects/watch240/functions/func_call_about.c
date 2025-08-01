@@ -15,7 +15,7 @@ typedef struct f_call_about_t_
 } f_call_about_t;
 
 
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 compo_form_t *func_call_about_form_create(void)
 {
     compo_form_t *frm = compo_form_create(true);
@@ -84,7 +84,7 @@ static void func_call_about_enter(void)
     func_cb.frm_main = func_call_about_form_create();
     f_call_about_t *f_scan_about = (f_call_about_t *)func_cb.f_cb;
     f_scan_about->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     page_move_info_t info =
     {
         .title_used = true,

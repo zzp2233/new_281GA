@@ -74,7 +74,7 @@ void func_dial_and_theme_icon_click(void)
     }
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 static const compo_listbox_item_t tbl_dial_and_theme_list[] =
 {

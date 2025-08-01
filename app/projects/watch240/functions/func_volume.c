@@ -130,7 +130,7 @@ static void func_volume_button_click(void)
     func_set_sub_volume_disp();
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 enum
 {
@@ -256,7 +256,7 @@ static void func_volume_message(size_msg_t msg)
         case MSG_CTP_CLICK:
             func_volume_button_click();
             break;
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
         case MSG_CTP_TOUCH:
             f_volume->touch_flag = true;
             break;

@@ -298,7 +298,7 @@ static menu_hc_item_t tbl_menu_grid[] =
 #endif // UTE_MODULE_SCREENS_HEARTRATE_SUPPORT
 };
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 //全部图标资源tbl, 最大可以显示81个图标
 static menu_hc_item_t tbl_menu_grid[] =
 {
@@ -733,7 +733,7 @@ compo_form_t* func_menu_sub_grid_form_create(void)
             }
         }
     }
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     if(uteModuleMenstrualCycleIsOpen())
     {
         tbl_menu_grid[MENU_GRID_CNT-1].func_sta = FUNC_WOMEN_HEALTH;

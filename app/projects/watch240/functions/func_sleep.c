@@ -379,7 +379,7 @@ compo_form_t *func_sleep_form_create(void)
     return frm;
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 enum
 {
@@ -3546,7 +3546,7 @@ static void func_sleep_process(void)
     {
         compo_page_move_process(f_sleep->ptm);
     }
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     s32 dx, dy;
     s16 value = abs_s(f_sleep->ptm->move_offset) * 1000 / abs_s(f_sleep->ptm->down_spring_offset);
     compo_scroll_t* scroll = compo_getobj_byid(COMPO_ID_SCROLLBAR);
@@ -3661,7 +3661,7 @@ static void func_sleep_enter(void)
         .quick_jump_perc = 80,
     };
     compo_page_move_init(f_sleep->ptm, func_cb.frm_main->page_body, &info);
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     f_sleep->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
     page_move_info_t info =
     {

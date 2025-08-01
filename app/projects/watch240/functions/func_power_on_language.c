@@ -213,7 +213,7 @@ compo_form_t *func_power_on_language_form_create(void)
     return frm;
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 //语言设置页面
 compo_form_t *func_power_on_language_form_create(void)
 {
@@ -423,7 +423,7 @@ static void func_power_on_language_enter(void)
     compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, LANGUAGE_LIST_CNT - 2)+40);
 #elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
     compo_listbox_move_init_modify(listbox, 100, compo_listbox_gety_byidx(listbox, LANGUAGE_LIST_CNT - 2));
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     compo_listbox_move_init_modify(listbox, 147, compo_listbox_gety_byidx(listbox, LANGUAGE_LIST_CNT - 2));
 #elif GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT
     compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, LANGUAGE_LIST_CNT - 2)+40);

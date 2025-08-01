@@ -94,7 +94,7 @@ void func_call_icon_click(void)
     }
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 #define CALL_LIST_CNT                       ((int)(sizeof(tbl_call_list) / sizeof(tbl_call_list[0])))
 #define CALL_LIST_CNT1                       ((int)(sizeof(tbl_call_list1) / sizeof(tbl_call_list1[0])))
 
@@ -557,7 +557,7 @@ static void func_call_list_message(size_msg_t msg)
     f_call_list_t *f_call = (f_call_list_t *)func_cb.f_cb;
     compo_listbox_t *listbox = f_call->listbox;
 
-#if GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     if(f_call->listbox != NULL)
     {
         if (compo_listbox_message(listbox, msg))
@@ -610,7 +610,7 @@ static void func_call_enter(void)
         halt(HALT_GUI_COMPO_LISTBOX_TYPE);
     }
 
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
     if (uteModuleCallBtIsPowerOn())
     {

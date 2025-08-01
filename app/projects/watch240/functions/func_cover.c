@@ -192,7 +192,7 @@ const f_cover_detail_msg_item_t tbl_cover_detail_msg_item[] =
 #endif // APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
 };
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 ///闹钟蓝牙连接提醒等简单界面弹窗
 #define COVER_REMIND_ITEM_CNT            ((int)(sizeof(tbl_cover_remind_item) / sizeof(tbl_cover_remind_item[0])))
 typedef struct f_cover_remind_item_t_
@@ -209,7 +209,7 @@ const f_cover_remind_item_t tbl_cover_remind_item[] =
 {
     /*id                               res_addr,                               str_idx,                  pic_y,                      txt_y                       title_y   */
     [REMIND_COVER_ALARM]            = {0,                                      STR_NULL,                 GUI_SCREEN_HEIGHT/3,        GUI_SCREEN_HEIGHT/5-20,     GUI_SCREEN_CENTER_Y-20},
-    [REMIND_COVER_HEALTH_SEDENTARY] = {UI_BUF_I341001_REMIND_ICON_BIN,         STR_SEDENTARY_REMIND,     GUI_SCREEN_CENTER_Y-10,     GUI_SCREEN_HEIGHT*4/5,      0},
+    [REMIND_COVER_HEALTH_SEDENTARY] = {UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN,STR_SEDENTARY_REMIND, GUI_SCREEN_CENTER_Y-10, GUI_SCREEN_HEIGHT*4/5,      0},
     [REMIND_COVER_HEALTH_DRINK]     = {UI_BUF_I341001_REMIND_DRINK_WATER_BIN,  STR_SEDENTARY_REMIND,     81 + 100,                   GUI_SCREEN_HEIGHT*4/5,      0},
 #if APP_CUSTOM_REMIND_SETTING_SUPPORT
     [REMIND_COVER_PRAY]             = {UI_BUF_I341001_10_PRAY_PRAY_BIN,        STR_NULL,                 68 + 94,                    0,                          0},
@@ -1811,6 +1811,7 @@ void gui_set_cover_index(uint8_t index)
 //                snprintf(title, sizeof(title), "%02d:%02d", tm.hour, tm.min);
             }
         }
+#if APP_STAND_SPORT_STEP_KCAL_DISTANCE_NOTIFY_SUPPORT
         else if (sys_cb.cover_index == REMIND_COVER_GOAL)
         {
             ute_module_target_notify_data_t todayTarget;
@@ -1832,6 +1833,7 @@ void gui_set_cover_index(uint8_t index)
                 snprintf(title, sizeof(title), "%d%s", uteModuleSportGetStepsTargetCnt(), i18n[STR_STEP]);
             }
         }
+#endif
         int res=0;
         u8 cover_index_last = sys_cb.cover_index;
 

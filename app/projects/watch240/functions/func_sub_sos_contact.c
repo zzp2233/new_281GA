@@ -29,7 +29,7 @@ typedef struct f_sos_book_list_t_
 } f_sos_book_list_t;
 
 
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 static const compo_listbox_item_t tbl_call_list[UTE_MODULE_CALL_ADDRESSBOOK_MAX_COUNT] = {0};       //list列表
 static ute_module_call_addressbook_t* address_book_tbl = NULL;            //电话簿数据
 static u16 address_book_cnt = 0;                                       //联系人个数
@@ -204,7 +204,7 @@ compo_form_t *func_sos_book_form_create(void)
 //电话簿功能事件处理
 static void func_sos_book_process(void)
 {
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     f_sos_book_list_t *f_book = (f_sos_book_list_t *)func_cb.f_cb;
 
     //两秒更新一次
@@ -246,7 +246,7 @@ static void func_sos_book_process(void)
 //电话簿功能消息处理
 static void func_sos_book_message(size_msg_t msg)
 {
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     f_sos_book_list_t *f_book = (f_sos_book_list_t *)func_cb.f_cb;
     compo_listbox_t *listbox = f_book->listbox;
 
@@ -319,7 +319,7 @@ static void func_sos_book_enter(void)
     func_cb.f_cb = func_zalloc(sizeof(f_sos_book_list_t));
     func_cb.frm_main = func_sos_book_form_create();
 
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     f_sos_book_list_t *f_book = (f_sos_book_list_t *)func_cb.f_cb;
     f_book->listbox = compo_getobj_byid(COMPO_ID_LISTBOX);
     compo_listbox_t *listbox = f_book->listbox;
@@ -337,7 +337,7 @@ static void func_sos_book_enter(void)
 //退出电话簿功能
 static void func_sos_book_exit(void)
 {
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     f_sos_book_list_t *f_book = (f_sos_book_list_t *)func_cb.f_cb;
     compo_listbox_t *listbox = f_book->listbox;
 

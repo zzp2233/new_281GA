@@ -162,7 +162,7 @@ compo_form_t *func_set_sub_wrist_form_create(void)
     return frm;
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 static void func_set_sub_wrist_exit(void);
 static void func_set_sub_wrist_enter(void);
 
@@ -1298,7 +1298,7 @@ compo_form_t *func_set_sub_wrist_form_create(void)
 //抬腕亮屏事件处理
 static void func_set_sub_wrist_process(void)
 {
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     f_wrist_t* f_wrist = (f_wrist_t*)func_cb.f_cb;
     if (f_wrist->flag_drag)
     {
@@ -1482,7 +1482,7 @@ static void func_set_sub_wrist_process(void)
     func_process();
 }
 
-#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 //获取点击卡片的id
 static u16 func_wrist_card_get_id(point_t pt)
 {
@@ -1545,7 +1545,7 @@ static void func_set_sub_wrist_message(size_msg_t msg)
     f_wrist_t *f_wrist = (f_wrist_t *)func_cb.f_cb;
     switch (msg)
     {
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
         case MSG_CTP_CLICK:
             func_wrist_card_click();
             break;
@@ -1599,7 +1599,7 @@ static void func_set_sub_wrist_enter(void)
     {
         wrs->value = false;
     }
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     wrs->focus_y = DRAG_MIN_BACK_DISTANCE;
     widget_page_set_client(func_cb.frm_main->page_body, 0, -wrs->focus_y);
     wrs->time_scale = uteModuleSystemtime12HOn();

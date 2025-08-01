@@ -1116,7 +1116,7 @@ static void func_timer_button_click(void)
 //    TRACE("page[%d] sta[%d]\n", f_timer->page_disp, sys_cb.timer_sta);
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 #define PAGE_LOCATION_LAST            -403-34
 #define PAGE_HEIGHT                   700
 #define CONTROL_LENGTH                20
@@ -4820,7 +4820,7 @@ static void func_timer_process(void)
 
 
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     u8 hour, min, sec;
     char str_buff[24];
     compo_textbox_t *txt_num;
@@ -5935,7 +5935,7 @@ static void func_timer_message(size_msg_t msg)
             break;
     }
 #elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT \
-      || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
+      || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
     //f_timer_t *f_timer = (f_timer_t*)func_cb.f_cb;
     switch (msg)
     {
@@ -6048,7 +6048,7 @@ static void func_timer_enter(void)
     f_timer_t *f_timer = (f_timer_t*)func_cb.f_cb;
     f_timer->page_disp = sys_cb.timer_sta == TIMER_STA_IDLE ? TIMER_PAGE_SELECT : TIMER_PAGE_COUNTDOWN;
 #elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT \
-      || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
+      || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
     f_timer_t *f_timer = (f_timer_t*)func_cb.f_cb;
     f_timer->page_disp = sys_cb.timer_sta == TIMER_STA_IDLE ? TIMER_PAGE_SELECT : TIMER_PAGE_COUNTDOWN;
 #endif // GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT

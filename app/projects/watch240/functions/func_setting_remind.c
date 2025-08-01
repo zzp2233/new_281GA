@@ -24,7 +24,7 @@ enum
     COMPO_ID_PIC_CLICK,
 };
 
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 compo_form_t *func_setting_remind_form_create(void)
 {
     compo_form_t *frm = compo_form_create(true);
