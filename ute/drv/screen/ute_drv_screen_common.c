@@ -394,7 +394,7 @@ void uteDrvScreenCommonIdleMode(bool enable)
 void uteDrvScreenCommonDisplayOff(void)
 {
 #if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
-    if (!uteModuleGuiCommonIsScreenSaverSetOn())
+    if (!uteModuleGuiCommonCurrIsScreenSaverTimeBucket())
 #endif
     {
         uteDrvScreenCommonOpenBacklight(0);

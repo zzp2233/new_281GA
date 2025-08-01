@@ -171,6 +171,130 @@ bool uteModuleGuiCommonIsUpdateScreenSaver(void)
     return uteModuleGuiCommonData.isScreenSaverUpdate;
 }
 
+/**
+ * @brief        息屏显示更新显示
+ * @details      0秒时调用一次
+ * @return       void*
+ * @author       Wang.Luo
+ * @date         2025-07-31
+ */
+void uteModuleGuiCommonScreenSaverUpdateCb(void)
+{
+    if (uteModuleGuiCommonIsInScreenSaver())
+    {
+        if(uteModuleGuiCommonCurrIsScreenSaverTimeBucket())
+        {
+            uteModuleGuiCommonSetUpdateScreenSaver(true);
+        }
+        else
+        {
+            tft_exit();
+            ctp_exit();
+            power_gate_3v3_off();
+            uteDrvScreenCommonDisplayOff();
+        }
+    }
+    else
+    {
+        if (!uteModuleGuiCommonIsDisplayOn() && uteModuleGuiCommonCurrIsScreenSaverTimeBucket())
+        {
+            // uteTaskGuiStartScreen(FUNC_CLOCK_SAVER, 0, __func__);
+            uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_HNAD_SCREEN_ON_NOTIFY,0);
+        }
+    }
+}
+
+/**
+ * @brief        当前是否在息屏显示时间段
+ * @details
+ * @return       true 当前在息屏显示时间段
+ * @author       Wang.Luo
+ * @date         2025-07-31
+ */
+bool uteModuleGuiCommonCurrIsScreenSaverTimeBucket(void)
+{
+    bool screenSaverTimeBucket = false;
+    if (uteModuleGuiCommonIsScreenSaverSetOn())
+    {
+        if (uteModuleGuiCommonData.displayCtrl.screenSaverTimeBucket)
+        {
+            ute_module_systemtime_time_t time;
+            uteModuleSystemtimeGetTime(&time);
+            uint16_t currentTime = time.hour * 60 + time.min;
+            if (uteModuleGuiCommonData.displayCtrl.screenSaverStartTimeHourMin == uteModuleGuiCommonData.displayCtrl.screenSaverEndTimeHourMin)
+            {
+                // 如果开始和结束时间相等，可以视作全天启用或全天禁用
+                screenSaverTimeBucket = true;
+            }
+            else if (uteModuleGuiCommonData.displayCtrl.screenSaverEndTimeHourMin > uteModuleGuiCommonData.displayCtrl.screenSaverStartTimeHourMin)
+            {
+                if ((currentTime >= uteModuleGuiCommonData.displayCtrl.screenSaverStartTimeHourMin) && (currentTime <= uteModuleGuiCommonData.displayCtrl.screenSaverEndTimeHourMin))
+                {
+                    screenSaverTimeBucket = true;
+                }
+            }
+            else
+            {
+                if ((currentTime >= uteModuleGuiCommonData.displayCtrl.screenSaverStartTimeHourMin) || (currentTime <= uteModuleGuiCommonData.displayCtrl.screenSaverEndTimeHourMin))
+                {
+                    screenSaverTimeBucket = true;
+                }
+            }
+            UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,currentTime:%d,StartTimeHourMin:%d,EndTimeHourMin:%d,screenSaverTimeBucket:%d\n", __func__, currentTime, uteModuleGuiCommonData.displayCtrl.screenSaverStartTimeHourMin, uteModuleGuiCommonData.displayCtrl.screenSaverEndTimeHourMin, screenSaverTimeBucket);
+        }
+        else
+        {
+            screenSaverTimeBucket = true;
+        }
+    }
+    return screenSaverTimeBucket;
+}
+
+/**
+ * @brief        切换息屏表盘时间段开关
+ * @details
+ * @return       void*
+ * @author       Wang.Luo
+ * @date         2025-08-01
+ */
+void uteModuleGuiCommonSwitchScreenSaverTimeBucket(void)
+{
+    uteModuleGuiCommonData.displayCtrl.screenSaverTimeBucket = !uteModuleGuiCommonData.displayCtrl.screenSaverTimeBucket;
+    uteModuleGuiCommonSaveConfig();
+}
+
+/**
+ * @brief        获取息屏表盘时间段开关
+ * @details
+ * @return       uint16_t
+ * @author       Wang.Luo
+ * @date         2025-08-01
+ */
+uint16_t uteModuleGuiCommonScreenSaverTimeBucketIsOpen(void)
+{
+    return uteModuleGuiCommonData.displayCtrl.screenSaverTimeBucket;
+}
+
+/**
+ * @brief        设置息屏表盘时间段
+ * @details
+ * @param[in]    startMin: 开始分钟
+ * @param[in]    endMin: 结束分钟
+ * @return       void
+ * @author       Wang.Luo
+ * @date         2025-08-01
+ */
+void uteModuleGuiCommonSetScreenSaverTimeBucket(uint16_t startMin, uint16_t endMin)
+{
+    if (uteModuleGuiCommonData.displayCtrl.screenSaverStartTimeHourMin != startMin || uteModuleGuiCommonData.displayCtrl.screenSaverEndTimeHourMin != endMin)
+    {
+        uteModuleGuiCommonData.displayCtrl.screenSaverStartTimeHourMin = startMin;
+        uteModuleGuiCommonData.displayCtrl.screenSaverEndTimeHourMin = endMin;
+        uteModuleGuiCommonSaveConfig();
+    }
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,startMin:%d,endMin:%d", __func__, startMin, endMin);
+}
+
 #endif
 
 /**
@@ -258,7 +382,7 @@ void uteModuleGuiCommonGetScreenTblSort(uint8_t *tblSort, uint8_t *sortCnt)
 void uteModuleGuiCommonReadConfig(void)
 {
     void *file;
-    uint8_t readbuff[14];
+    uint8_t readbuff[19];
     memset(readbuff,0,sizeof(readbuff));
     /*! 显示参数zn.zeng, 2021-08-20  */
     readbuff[0] = DEFAULT_SCREEN_ON_TIME_SECOND;
@@ -274,6 +398,13 @@ void uteModuleGuiCommonReadConfig(void)
 #endif
     readbuff[12] = DEFAULT_SWITCH_MODE;
     readbuff[13] = DEFAULT_COVER_DISPLAY_OFF;
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+    readbuff[14] = UTE_MODULE_SCREEN_SAVE_DEFAULT_TIME_BUCKET_OPEN;
+    readbuff[15] = (UTE_MODULE_SCREEN_SAVE_DEFAULT_TIME_BUCKET_START >> 8) & 0xff;
+    readbuff[16] = (UTE_MODULE_SCREEN_SAVE_DEFAULT_TIME_BUCKET_START) & 0xff;
+    readbuff[17] = (UTE_MODULE_SCREEN_SAVE_DEFAULT_TIME_BUCKET_END >> 8) & 0xff;
+    readbuff[18] = (UTE_MODULE_SCREEN_SAVE_DEFAULT_TIME_BUCKET_END) & 0xff;
+#endif
     if(uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_DISPLAYINFO,&file,FS_O_RDONLY))
     {
         uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
@@ -288,6 +419,9 @@ void uteModuleGuiCommonReadConfig(void)
 #if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
     uteModuleGuiCommonData.displayCtrl.isScreenSaverSetOn = readbuff[8];
     uteModuleGuiCommonData.displayCtrl.currScreenSaverIndex = readbuff[9];
+    uteModuleGuiCommonData.displayCtrl.screenSaverTimeBucket = readbuff[14];
+    uteModuleGuiCommonData.displayCtrl.screenSaverStartTimeHourMin = readbuff[15] << 8 | readbuff[16];
+    uteModuleGuiCommonData.displayCtrl.screenSaverEndTimeHourMin = readbuff[17] << 8 | readbuff[18];
 #endif
     uteModuleGuiCommonData.isPowerSavingOpen = readbuff[10];
 #if UTE_MODULE_ENCODER_SWITCH_WATCHMAIN_LOCK_SUPPORT
@@ -416,7 +550,7 @@ void uteModuleGuiCommonDisplayDepthClearTop(bool isAllClear)
     }
 
 #if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
-    if (uteModuleGuiCommonIsScreenSaverSetOn())
+    if (uteModuleGuiCommonIsInScreenSaver())
     {
         uteModuleGuiCommonData.lastScreenId = screenId;
     }
@@ -668,7 +802,7 @@ void uteModuleGuiCommonSaveConfig(void)
 {
     /*! 保存到文件zn.zeng, 2021-08-20*/
     void *file;
-    uint8_t writebuff[14];
+    uint8_t writebuff[19];
     memset(writebuff,0,sizeof(writebuff));
     writebuff[0] = uteModuleGuiCommonData.displayCtrl.displayOffTimeSecond;
     writebuff[1] = uteModuleGuiCommonData.displayCtrl.isFahrenheit;
@@ -691,6 +825,13 @@ void uteModuleGuiCommonSaveConfig(void)
     writebuff[12] = uteModuleGuiCommonData.displayCtrl.switchMode;
 #if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
     writebuff[13] = uteModuleGuiCommonData.isCoverDisplayOffOpen;
+#endif
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+    writebuff[14] = uteModuleGuiCommonData.displayCtrl.screenSaverTimeBucket;
+    writebuff[15] = (uteModuleGuiCommonData.displayCtrl.screenSaverStartTimeHourMin>>8)&0xff;
+    writebuff[16] = (uteModuleGuiCommonData.displayCtrl.screenSaverStartTimeHourMin)&0xff;
+    writebuff[17] = (uteModuleGuiCommonData.displayCtrl.screenSaverEndTimeHourMin>>8)&0xff;
+    writebuff[18] = (uteModuleGuiCommonData.displayCtrl.screenSaverEndTimeHourMin)&0xff;
 #endif
     if( uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_DISPLAYINFO,&file,FS_O_WRONLY|FS_O_CREAT|FS_O_TRUNC))
     {
