@@ -253,6 +253,7 @@ void func_bright_set_icon_click(void)
             uteModuleGuiCommonScreenSaverSetSwitch();
             break;
         case COMPO_ID_CLOCK_STYLE:
+            uteTaskGuiStartScreen(FUNC_CLOCK_SAVER_PREVIEW, 0, __func__);
             break;
         case COMPO_ID_CLOCK_TIME:
             uteTaskGuiStartScreen(FUNC_DISPLAY_TIME_PERIOD, 0, __func__);
