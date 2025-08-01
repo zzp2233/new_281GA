@@ -60,6 +60,8 @@ typedef struct
     uint16_t chargeCurrentValue;//充电电流，用于记录分段充电记录设置的充电电流
 #endif
     uint8_t fullFactoryAgingLvl;
+    float voltLvlFiltered;
+    uint32_t chargingTimeoutSeconds;
 } ute_drv_battery_common_data_t;
 void uteDrvBatteryCommonInit(void);
 void uteDrvBatteryCommonReadConfig(void);

@@ -39,6 +39,8 @@ typedef u8 size_msg_t;                      //定义MSG的SIZE
 #define MSG_CHECK_LANGUAGE      0xAD        //语言切换
 #define MSG_REBUILD_FUNC        0xAE        //重建界面
 
+#define MSG_CTP_DOUBLE_CLICK    0xAF        //双击
+
 //编码器
 #define MSG_QDEC_FORWARD        0xBF
 #define MSG_QDEC_BACKWARD        0xBE

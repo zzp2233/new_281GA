@@ -71,12 +71,16 @@ void uteDrvHeartVcxxStopPressureSample(uint8_t stopReasion)
     {
         if (uteModuleEmotionPressureData.isEmotionPressureAutoTestFlag && uteModuleHeartGetHeartValue() > 40 && uteModuleHeartGetHeartValue() < 0xff)
         {
-            uteModuleEmotionPressureData.vkPressureValue = uteModuleHeartGetHeartValue() / 5;
+            uteModuleEmotionPressureData.vkPressureValue = uteModuleHeartGetHeartValue() / 3;
         }
         else
         {
             uteModuleEmotionPressureData.vkPressureValue = 0xFF;
         }
+    }
+    if(!uteModuleHeartIsAutoTesting())
+    {
+        uteModuleHeartSetHeartValue(0);
     }
     uint8_t EmotionValue = 2;
     if (uteModuleEmotionPressureData.vkPressureValue == 0xFF)

@@ -7,6 +7,7 @@
 #include "ute_module_weather.h"
 #include "ute_language_common.h"
 #include "ute_application_common.h"
+#include "ute_drv_battery_common.h"
 
 #define TRACE_EN                1
 
@@ -346,8 +347,7 @@ void compo_set_bonddata(component_t *compo, tm_t tm)
             value = 0;
             if (compo->type == COMPO_TYPE_PICTUREBOX)
             {
-                value = ((compo_picturebox_t*)compo)->radix * sys_cb.vbat_percent / 100;
-                value = MAX(0, MIN(((compo_picturebox_t*)compo)->radix - 1, value));
+                value = uteDrvBatteryCommonGetBatteryIndex(((compo_picturebox_t*)compo)->radix);
             }
             sprintf(value_str, "%d", value);
             break;
@@ -470,7 +470,7 @@ void compo_set_bonddata(component_t *compo, tm_t tm)
             break;
 
         case COMPO_BOND_BATTERY:
-            value = sys_cb.vbat_percent;
+            value = uteDrvBatteryCommonGetLvl();
             sprintf(value_str, "%d%%", value);
             break;
 

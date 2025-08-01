@@ -38,14 +38,13 @@ u16 bsp_vbat_get_voltage(u32 rst_flag)
     {
         if (adc_cb.vbat_gui_sleep > vbat)
         {
-            if (adc_cb.vbat_gui_sleep - vbat < UTE_MODULE_BATTERY_SCREEN_COMPENSATION_MAX_STEP)
+            uint16_t diff = adc_cb.vbat_gui_sleep - vbat;
+            // 限制补偿幅度，避免过度补偿
+            if (diff > UTE_MODULE_BATTERY_SCREEN_COMPENSATION_MAX_STEP)
             {
-                vbat += adc_cb.vbat_gui_sleep - vbat;
+                diff = UTE_MODULE_BATTERY_SCREEN_COMPENSATION_MAX_STEP;
             }
-            else
-            {
-                vbat += UTE_MODULE_BATTERY_SCREEN_COMPENSATION_MAX_STEP;
-            }
+            vbat += diff;
         }
     }
 #endif

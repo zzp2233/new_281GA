@@ -405,6 +405,10 @@ static void func_clock_message(size_msg_t msg)
             func_clock_button_click();
             break;
 
+        case MSG_CTP_DOUBLE_CLICK:
+
+            break;
+
         case MSG_SYS_500MS: //秒跳动处理
 
             break;

@@ -16,6 +16,8 @@ u8 charge_dc_detect(void);
 void charge_detect(u8 mode);
 void bsp_charge_sta(u8 sta);
 void bsp_charge_set_stop_time(u16 stop_time);
+void bsp_charge_set_stop_curr(u8 stop_curr);
+void bsp_charge_set_const_curr(u8 const_curr);
 void bsp_charge_bled_ctrl(void);
 void charge_set_detect_cnt(u8 value);
 bool charge_dc_change_detect(void);

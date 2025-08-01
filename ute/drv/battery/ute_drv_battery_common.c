@@ -166,6 +166,10 @@ void uteDrvBatteryCommonChargerChangeCb(uint8_t state)
             uteDrvBatteryCommonData.chargerStatus = BAT_STATUS_CHARGED;
         }
 #endif
+        else if (uteDrvBatteryCommonData.chargingTimeoutSeconds >= UTE_MODULE_BATTERY_CHARGING_TIMEOUT_SECONDS)
+        {
+            uteDrvBatteryCommonData.chargerStatus = BAT_STATUS_CHARGED;
+        }
         else
         {
             uteDrvBatteryCommonData.chargerStatus = BAT_STATUS_CHARGING;
@@ -173,7 +177,14 @@ void uteDrvBatteryCommonChargerChangeCb(uint8_t state)
     }
     else
     {
-        uteDrvBatteryCommonData.chargerStatus = BAT_STATUS_CHARGED;
+        if(uteDrvBatteryCommonData.lvl < 100 && uteDrvBatteryCommonData.chargerTimeSecond < 30)
+        {
+            uteDrvBatteryCommonData.chargerStatus = BAT_STATUS_CHARGING;
+        }
+        else
+        {
+            uteDrvBatteryCommonData.chargerStatus = BAT_STATUS_CHARGED;
+        }
     }
 #endif
 
@@ -190,6 +201,72 @@ void uteDrvBatteryCommonChargerChangeCb(uint8_t state)
     UTE_MODULE_LOG(UTE_LOG_DRV_BAT_LVL, "%s,uteDrvBatteryCommonData.chargerStatus=%d", __func__,uteDrvBatteryCommonData.chargerStatus);
 }
 /**
+ * @brief        计算电池电量百分比
+ * @details
+ * @param[in]    voltage 电池电压
+ * @return       电池百分比
+ * @author       Wang.Luo
+ * @date         2025-07-30
+ */
+uint8_t uteDrvBatteryCommonCountBatLvl(uint16_t voltage)
+{
+    uint8_t lvl = 0;
+    uint16_t tmpVoltage = voltage;
+    if (tmpVoltage < UTE_DRV_BATTERY_000)
+    {
+        tmpVoltage = UTE_DRV_BATTERY_000;
+    }
+    else if (tmpVoltage > UTE_DRV_BATTERY_100)
+    {
+        tmpVoltage = UTE_DRV_BATTERY_100;
+    }
+    if (tmpVoltage < UTE_DRV_BATTERY_010)
+    {
+        lvl = (tmpVoltage - UTE_DRV_BATTERY_000) * 10.0f / (UTE_DRV_BATTERY_010 - UTE_DRV_BATTERY_000);
+    }
+    else if (tmpVoltage < UTE_DRV_BATTERY_020)
+    {
+        lvl = (tmpVoltage - UTE_DRV_BATTERY_010) * 10.0f / (UTE_DRV_BATTERY_020 - UTE_DRV_BATTERY_010) + 10;
+    }
+    else if (tmpVoltage < UTE_DRV_BATTERY_030)
+    {
+        lvl = (tmpVoltage - UTE_DRV_BATTERY_020) * 10.0f / (UTE_DRV_BATTERY_030 - UTE_DRV_BATTERY_020) + 20;
+    }
+    else if (tmpVoltage < UTE_DRV_BATTERY_040)
+    {
+        lvl = (tmpVoltage - UTE_DRV_BATTERY_030) * 10.0f / (UTE_DRV_BATTERY_040 - UTE_DRV_BATTERY_030) + 30;
+    }
+    else if (tmpVoltage < UTE_DRV_BATTERY_050)
+    {
+        lvl = (tmpVoltage - UTE_DRV_BATTERY_040) * 10.0f / (UTE_DRV_BATTERY_050 - UTE_DRV_BATTERY_040) + 40;
+    }
+    else if (tmpVoltage < UTE_DRV_BATTERY_060)
+    {
+        lvl = (tmpVoltage - UTE_DRV_BATTERY_050) * 10.0f / (UTE_DRV_BATTERY_060 - UTE_DRV_BATTERY_050) + 50;
+    }
+    else if (tmpVoltage < UTE_DRV_BATTERY_070)
+    {
+        lvl = (tmpVoltage - UTE_DRV_BATTERY_060) * 10.0f / (UTE_DRV_BATTERY_070 - UTE_DRV_BATTERY_060) + 60;
+    }
+    else if (tmpVoltage < UTE_DRV_BATTERY_080)
+    {
+        lvl = (tmpVoltage - UTE_DRV_BATTERY_070) * 10.0f / (UTE_DRV_BATTERY_080 - UTE_DRV_BATTERY_070) + 70;
+    }
+    else if (tmpVoltage < UTE_DRV_BATTERY_090)
+    {
+        lvl = (tmpVoltage - UTE_DRV_BATTERY_080) * 10.0f / (UTE_DRV_BATTERY_090 - UTE_DRV_BATTERY_080) + 80;
+    }
+    else if (tmpVoltage < UTE_DRV_BATTERY_100)
+    {
+        lvl = (tmpVoltage - UTE_DRV_BATTERY_090) * 10.0f / (UTE_DRV_BATTERY_100 - UTE_DRV_BATTERY_090) + 90;
+    }
+    else
+    {
+        lvl = 100;
+    }
+    return lvl;
+}
+/**
 *@brief 更新电池数据
 *@details
 *@author        zn.zeng
@@ -201,60 +278,8 @@ uint8_t uteDrvBatteryCommonCalibrationBatLvl(uint16_t voltage,int16_t current,ut
     UTE_MODULE_LOG(UTE_LOG_DRV_BAT_LVL, "%s,status=%d,uteApplicationCommonIsStartupFinish=%d", __func__,status,uteApplicationCommonIsStartupFinish());
     if((status==BAT_STATUS_NO_CHARGE)||(status==BAT_STATUS_CHARGED)||!uteApplicationCommonIsStartupFinish())
     {
-        uint16_t tmpVoltage = voltage;
-        if(tmpVoltage<UTE_DRV_BATTERY_000)
-        {
-            tmpVoltage = UTE_DRV_BATTERY_000;
-        }
-        else if(tmpVoltage>UTE_DRV_BATTERY_100)
-        {
-            tmpVoltage = UTE_DRV_BATTERY_100;
-        }
-        if(tmpVoltage<UTE_DRV_BATTERY_010)
-        {
-            lvl = (tmpVoltage-UTE_DRV_BATTERY_000)*10.0f/(UTE_DRV_BATTERY_010-UTE_DRV_BATTERY_000);
-        }
-        else if(tmpVoltage<UTE_DRV_BATTERY_020)
-        {
-            lvl = (tmpVoltage-UTE_DRV_BATTERY_010)*10.0f/(UTE_DRV_BATTERY_020-UTE_DRV_BATTERY_010)+10;
-        }
-        else if(tmpVoltage<UTE_DRV_BATTERY_030)
-        {
-            lvl = (tmpVoltage-UTE_DRV_BATTERY_020)*10.0f/(UTE_DRV_BATTERY_030-UTE_DRV_BATTERY_020)+20;
-        }
-        else if(tmpVoltage<UTE_DRV_BATTERY_040)
-        {
-            lvl = (tmpVoltage-UTE_DRV_BATTERY_030)*10.0f/(UTE_DRV_BATTERY_040-UTE_DRV_BATTERY_030)+30;
-        }
-        else if(tmpVoltage<UTE_DRV_BATTERY_050)
-        {
-            lvl = (tmpVoltage-UTE_DRV_BATTERY_040)*10.0f/(UTE_DRV_BATTERY_050-UTE_DRV_BATTERY_040)+40;
-        }
-        else if(tmpVoltage<UTE_DRV_BATTERY_060)
-        {
-            lvl = (tmpVoltage-UTE_DRV_BATTERY_050)*10.0f/(UTE_DRV_BATTERY_060-UTE_DRV_BATTERY_050)+50;
-        }
-        else if(tmpVoltage<UTE_DRV_BATTERY_070)
-        {
-            lvl = (tmpVoltage-UTE_DRV_BATTERY_060)*10.0f/(UTE_DRV_BATTERY_070-UTE_DRV_BATTERY_060)+60;
-        }
-        else if(tmpVoltage<UTE_DRV_BATTERY_080)
-        {
-            lvl = (tmpVoltage-UTE_DRV_BATTERY_070)*10.0f/(UTE_DRV_BATTERY_080-UTE_DRV_BATTERY_070)+70;
-        }
-        else if(tmpVoltage<UTE_DRV_BATTERY_090)
-        {
-            lvl = (tmpVoltage-UTE_DRV_BATTERY_080)*10.0f/(UTE_DRV_BATTERY_090-UTE_DRV_BATTERY_080)+80;
-        }
-        else if(tmpVoltage<UTE_DRV_BATTERY_100)
-        {
-            lvl = (tmpVoltage-UTE_DRV_BATTERY_090)*10.0f/(UTE_DRV_BATTERY_100-UTE_DRV_BATTERY_090)+90;
-        }
-        else
-        {
-            lvl = 100;
-        }
-        UTE_MODULE_LOG(UTE_LOG_DRV_BAT_LVL, "%s,lvl=%d,tmpVoltage=%d", __func__,lvl,tmpVoltage);
+        lvl = uteDrvBatteryCommonCountBatLvl(voltage);
+        UTE_MODULE_LOG(UTE_LOG_DRV_BAT_LVL, "%s,lvl=%d,tmpVoltage=%d", __func__,lvl,voltage);
         uteDrvBatteryCommonData.chargerTimeSecond = -1;
         if(status==BAT_STATUS_CHARGED)
         {
@@ -274,6 +299,8 @@ uint8_t uteDrvBatteryCommonCalibrationBatLvl(uint16_t voltage,int16_t current,ut
             uteDrvBatteryCommonData.chargerTimeSecond = 0;
             uteDrvBatteryCommonData.chargerMAS = 0;
             uteDrvBatteryCommonData.chargedTimeSecond = 0;
+            uteDrvBatteryCommonData.voltLvlFiltered = 0.0f;
+            uteDrvBatteryCommonData.chargingTimeoutSeconds = 0;
         }
         uteDrvBatteryCommonData.chargerTimeSecond++;
         if (current > (UTE_DRV_BATTERY_ELECTRICITY_POWER_MAH))
@@ -283,14 +310,62 @@ uint8_t uteDrvBatteryCommonCalibrationBatLvl(uint16_t voltage,int16_t current,ut
         uteDrvBatteryCommonData.chargerMAS = uteDrvBatteryCommonData.chargerMAS+current;
         UTE_MODULE_LOG(UTE_LOG_DRV_BAT_LVL, "%s,.startChargerLvl=%d,chargerTimeSecond=%d,current=%d,chargerMAS=%d", __func__,uteDrvBatteryCommonData.startChargerLvl,uteDrvBatteryCommonData.chargerTimeSecond,current,uteDrvBatteryCommonData.chargerMAS);
 #if UTE_MODULE_BATTERY_COMPENSATION_SUPPORT
-        lvl = uteDrvBatteryCommonData.startChargerLvl + (uint8_t)(uteDrvBatteryCommonData.chargerMAS*100.0f/(3600.0f*(UTE_DRV_BATTERY_ELECTRICITY_POWER_MAH*UTE_MODULE_BATTERY_COMPENSATION_PERCENT)));
+        uint8_t currentLvl = uteDrvBatteryCommonData.startChargerLvl + (uint8_t)(uteDrvBatteryCommonData.chargerMAS*100.0f/(3600.0f*(UTE_DRV_BATTERY_ELECTRICITY_POWER_MAH*UTE_MODULE_BATTERY_COMPENSATION_PERCENT)));
+#else
+        uint8_t currentLvl = uteDrvBatteryCommonData.startChargerLvl + (uint8_t)(uteDrvBatteryCommonData.chargerMAS*100.0f/(3600.0f*UTE_DRV_BATTERY_ELECTRICITY_POWER_MAH));
+#endif
         if (status == BAT_STATUS_CHARGING)
         {
-            lvl = (lvl > 99) ? 99 : lvl;
+            if (currentLvl > 99)
+            {
+                if (uteDrvBatteryCommonData.chargingTimeoutSeconds < UTE_MODULE_BATTERY_CHARGING_TIMEOUT_SECONDS)
+                {
+                    currentLvl = 99;
+                    uteDrvBatteryCommonData.chargingTimeoutSeconds++;
+                }
+                else
+                {
+                    currentLvl = 100;
+                }
+                UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,chargingTimeoutSeconds=%d", __func__, uteDrvBatteryCommonData.chargingTimeoutSeconds);
+            }
+            else
+            {
+                uteDrvBatteryCommonData.chargingTimeoutSeconds = 0;
+            }
         }
-#else
-        lvl = uteDrvBatteryCommonData.startChargerLvl + (uint8_t)(uteDrvBatteryCommonData.chargerMAS*100.0f/(3600.0f*UTE_DRV_BATTERY_ELECTRICITY_POWER_MAH));
-#endif
+
+        // 电压结果
+        uint8_t voltLvlRaw = uteDrvBatteryCommonCountBatLvl(voltage);
+        // 正常滞后滤波，系数可调
+        uteDrvBatteryCommonData.voltLvlFiltered = (voltLvlRaw * 2.0f + uteDrvBatteryCommonData.voltLvlFiltered * 8.0f) / 10.0f;
+        uint8_t voltLvl = uteDrvBatteryCommonData.voltLvlFiltered;
+        // 如果差值很小，直接使用原始值
+        if (abs((uint8_t)uteDrvBatteryCommonData.voltLvlFiltered - voltLvlRaw) <= 2)
+        {
+            voltLvl = voltLvlRaw;
+        }
+        // 信任区间，渐进修正
+        int16_t delta = (int16_t)currentLvl - (int16_t)voltLvl;
+
+        // 电流结果偏低：把积分器起点抬高 1%，一次只修 1% */
+        if (delta < -10)
+        {
+            uteDrvBatteryCommonData.startChargerLvl = MIN(voltLvl, uteDrvBatteryCommonData.startChargerLvl + 1);
+            uteDrvBatteryCommonData.chargerMAS = 0; // 重置已积电量
+            lvl = uteDrvBatteryCommonData.startChargerLvl;
+        }
+        // 电流结果偏高：不改变结果
+        else if (delta > 5)
+        {
+            lvl = uteDrvBatteryCommonData.lastLvl;
+        }
+        // 在区间内：完全信任电流结果
+        else
+        {
+            lvl = currentLvl;
+        }
+        UTE_MODULE_LOG(UTE_LOG_DRV_BAT_LVL, "%s,voltLvlRaw: %d, voltLvl: %d, voltLvlFiltered: %d, currentLvl: %d, delta: %d", __func__, voltLvlRaw, voltLvl, (uint8_t)uteDrvBatteryCommonData.voltLvlFiltered, currentLvl, delta);
     }
     UTE_MODULE_LOG(UTE_LOG_DRV_BAT_LVL, "%s,lvl=%d,.chargedTimeSecond=%d,lastLvl=%d", __func__,lvl,uteDrvBatteryCommonData.chargedTimeSecond,uteDrvBatteryCommonData.lastLvl);
     return lvl;
@@ -319,11 +394,11 @@ void uteDrvBatteryCommonUpdateBatteryInfo(void)
     {
         uteDrvBatteryCommonData.current = 0;
     }
-    else if (uteDrvBatteryCommonData.voltage > UTE_DRV_BATTERY_090)
+    else if (uteDrvBatteryCommonData.lvl > 90)
     {
-        uteDrvBatteryCommonData.current = CHARGE_TRICKLE_CURR * 5 + 5;
+        uteDrvBatteryCommonData.current = current * 50 / 100;
     }
-    else if (uteDrvBatteryCommonData.voltage > UTE_DRV_BATTERY_080)
+    else if (uteDrvBatteryCommonData.lvl > 80)
     {
         uteDrvBatteryCommonData.current = current * 80 / 100;
     }
@@ -352,7 +427,7 @@ void uteDrvBatteryCommonUpdateBatteryInfo(void)
     }
     /*!xjc delete, 2022-05-04*/
 #if (!UTE_MODULE_BATTERY_CHARGED_DISPLAY_ON_SUPPORT)
-    if ((uteDrvBatteryCommonData.chargerStatus == BAT_STATUS_CHARGING) && (uteDrvBatteryCommonData.lvl == 100))
+    if ((uteDrvBatteryCommonData.chargerStatus == BAT_STATUS_CHARGING) && (uteDrvBatteryCommonData.lvl == 100) && uteDrvBatteryCommonData.chargingTimeoutSeconds < UTE_MODULE_BATTERY_CHARGING_TIMEOUT_SECONDS)
     {
 #if UTE_MODULE_BATTERY_LINEAR_CONSUME_SUPPORT
         if (uteDrvBatteryCommonData.bat100PercentTimeout == 0)
