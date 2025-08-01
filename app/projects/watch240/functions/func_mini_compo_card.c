@@ -5,6 +5,7 @@
 #include "ute_module_weather.h"
 #include "ute_module_systemtime.h"
 #include "ute_module_sport.h"
+#include "ute_module_timezonesetting.h"
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
 #else
@@ -26,6 +27,8 @@
 #define CARD_BG_GRAY_START              70                                                                      //卡片开始缩小位置处背景的灰度
 #define CARD_BG_GRAY_STOP               20                                                                      //卡片停止缩小位置处背景的灰度
 #define GRAY_LV(x)                      make_color(x, x, x)                                                     //生成灰度颜色值（0:黑 255:白）
+#define PRO_X(a)    ((a) - CARD_GAP - CARD_WIDTH / 2)
+#define PRO_Y(a)    ((a) - CARD_START_POS_Y - CARD_HEIGHT / 2)
 
 #define CARD_EDIT_HEI                   90
 
@@ -76,6 +79,164 @@ static const int press_str[] =
 };
 
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+static void func_get_world_time(ute_module_systemtime_time_t *buffer,ute_module_timezonesetting_data_t worldClockData,uint8_t index)
+{
+
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
+    static uint8_t worldClockMonthBuff[13] = {0,31,28,31,30,31,30,31,31,30,31,30,31};
+    static uint8_t worldClockLeapMonthBuff[13] = {0,31,29,31,30,31,30,31,31,30,31,30,31};
+    static uint8_t *monday;
+    buffer->zone = (worldClockData.info[index].timezone_dec != 0xff) ? worldClockData.info[index].timezone_dec : 0;
+    if(worldClockData.info[index].timezone > 0)//东
+    {
+        if((worldClockData.info[index].timezone*10 + buffer->zone - time.zone *10) >= 0)//设置的时区大于当前时区
+        {
+            buffer->hour = time.hour + (worldClockData.info[index].timezone - time.zone);
+            buffer->min = time.min + buffer->zone*60/10;
+            if(buffer->min >= 60)
+            {
+                buffer->hour = buffer->hour + 1;
+                buffer->min = buffer->min - 60;
+            }
+            if(buffer->hour >= 24)  //判断是否大于24，看日期是否加1
+            {
+                buffer->hour = buffer->hour - 24;
+                buffer->day = time.day + 1;
+                if(uteModuleTimeZoneSettingIsLeapYear(time.year)) //判段平年还是闰年
+                {
+                    monday = &worldClockLeapMonthBuff[0];
+                }
+                else
+                {
+                    monday = &worldClockMonthBuff[0];
+                }
+                if(buffer->day  > monday[time.month])
+                {
+                    buffer->day = 1;
+                    buffer->month = time.month + 1;
+                    if(buffer->month > 12)
+                    {
+                        buffer->month = 1;
+                        buffer->year = time.year + 1;
+                    }
+                    else
+                    {
+                        buffer->year = time.year;
+                    }
+                }
+                else
+                {
+                    buffer->year = time.year;
+                    buffer->month = time.month;
+                }
+            }
+            else
+            {
+                buffer->day = time.day;
+                buffer->month = time.month;
+                buffer->year = time.year;
+            }
+        }
+        else//设置的时区小于当前时区
+        {
+            buffer->hour = time.hour - (time.zone - worldClockData.info[index].timezone);
+            buffer->min = time.min + buffer->zone*60/100;
+            if(buffer->min >= 60)
+            {
+                buffer->hour = buffer->hour + 1;
+                buffer->min = buffer->min - 60;
+            }
+            if(buffer->hour<0)  //判断是否小于0，看日期是否减1
+            {
+                buffer->hour = buffer->hour + 24;
+                buffer->day = time.day - 1;
+                if(uteModuleTimeZoneSettingIsLeapYear(time.year)) //判段平年还是闰年
+                {
+                    monday = &worldClockLeapMonthBuff[0];
+                }
+                else
+                {
+                    monday = &worldClockMonthBuff[0];
+                }
+                if(buffer->day  <= 0)
+                {
+                    buffer->month = time.month - 1;
+                    buffer->day  = monday[buffer->month];
+                    if(buffer->month <= 0)
+                    {
+                        buffer->month = 12;
+                        buffer->year =time.year - 1;
+                    }
+                    else
+                    {
+                        buffer->year = time.year;
+                    }
+                }
+                else
+                {
+                    buffer->year = time.year;
+                    buffer->month = time.month;
+                }
+            }
+            else
+            {
+                buffer->day  = time.day;
+                buffer->month = time.month;
+                buffer->year = time.year;
+            }
+        }
+    }
+    else//西
+    {
+        buffer->hour = time.hour - (time.zone-worldClockData.info[index].timezone);
+        buffer->min = time.min - buffer->zone*60/100;
+        if(buffer->min < 0)
+        {
+            buffer->hour = buffer->hour - 1;
+            buffer->min = buffer->min + 60;
+        }
+        if(buffer->hour<0)  //判断是否小于0，看日期是否减1
+        {
+            buffer->hour = buffer->hour + 24;
+            buffer->day = time.day - 1;
+            if(uteModuleTimeZoneSettingIsLeapYear(time.year)) //判段平年还是闰年
+            {
+                monday = &worldClockLeapMonthBuff[0];
+            }
+            else
+            {
+                monday = &worldClockMonthBuff[0];
+            }
+            if(buffer->day <= 0)
+            {
+                buffer->month = time.month - 1;
+                buffer->day = monday[buffer->month];
+                if(buffer->month <= 0)
+                {
+                    buffer->month = 12;
+                    buffer->year =time.year - 1;
+                }
+                else
+                {
+                    buffer->year = time.year;
+                }
+            }
+            else
+            {
+                buffer->year = time.year;
+                buffer->month = time.month;
+            }
+        }
+        else
+        {
+            buffer->day = time.day;
+            buffer->month = time.month;
+            buffer->year = time.year;
+        }
+    }
+}
+
 extern compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM];
 extern void func_sport_list_reorder(compo_listbox_item_t *sportList);
 extern u32 func_sport_get_str(u8 sport_idx);
@@ -84,6 +245,9 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
     ute_module_sports_record_data_t sportsHistoryRecordData;
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
+
+    ute_module_timezonesetting_data_t worldClockData;
+    uteModuleTimeZoneSettingGetData(&worldClockData);
 //    printf("%s create\n", __func__);
     if (is_create == false)
     {
@@ -823,9 +987,55 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
                 compo_cardbox_text_set(card, 0, i18n[STR_WORLD_CLOCK]);
 
-                compo_cardbox_text_set_align_center(card, 1, false);
-                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 56-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
-                compo_cardbox_text_set(card, 1, "请前往App添加城市");
+                if(worldClockData.number)
+                {
+                    ute_module_systemtime_time_t get_time;
+                    func_get_world_time(&get_time,worldClockData,0);
+
+                    snprintf(tmp, sizeof(tmp), "%02d:%02d", get_time.hour, get_time.min);
+                    compo_cardbox_text_set_location(card,1,PRO_X(18),- 20,150,50);
+                    compo_cardbox_text_set_font(card,1, UI_BUF_0FONT_FONT_NUM_48_BIN);
+                    compo_cardbox_text_set_align_center(card,1, false);
+                    compo_cardbox_text_set(card,1,tmp);
+
+                    uint8_t txt[100] = {};
+                    int txt_len = 100;
+                    uteModuleCharencodeUtf8ConversionUnicode(&txt,&txt_len,&worldClockData.info[0].countryNameU8[0],worldClockData.info[0].countryNameLen);
+                    if(worldClockData.number == 1)
+                    {
+                        compo_cardbox_text_set_location(card,2,PRO_X(18),26,250,46);
+                        compo_cardbox_text_set_align_center(card,2, false);
+
+                    }
+                    else
+                    {
+                        compo_cardbox_text_set_location(card,2,PRO_X(90),46,150,46);
+                    }
+                    compo_cardbox_text_set(card,2,worldClockData.info[0].countryNameU8);
+
+                    if(worldClockData.number > 1)
+                    {
+                        memset(&get_time,0,sizeof(ute_module_systemtime_time_t));
+                        func_get_world_time(&get_time,worldClockData,1);
+
+                        snprintf(tmp, sizeof(tmp), "%02d:%02d", get_time.hour, get_time.min);
+                        compo_cardbox_text_set_location(card,3,PRO_X(208),- 20,150,50);
+                        compo_cardbox_text_set_font(card,3, UI_BUF_0FONT_FONT_NUM_48_BIN);
+                        compo_cardbox_text_set_align_center(card,3, false);
+                        compo_cardbox_text_set(card,3,tmp);
+
+                        uteModuleCharencodeUtf8ConversionUnicode(&txt,&txt_len,&worldClockData.info[1].countryNameU8[0],worldClockData.info[1].countryNameLen);
+                        compo_cardbox_text_set_location(card,4,PRO_X(268),46,150,46);
+                        compo_cardbox_text_set(card,4,worldClockData.info[1].countryNameU8);
+                    }
+                }
+                else
+                {
+                    compo_cardbox_text_set_align_center(card, 1, false);
+                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 56-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
+                    compo_cardbox_text_set(card, 1, "请前往App添加城市");
+                }
+
                 break;
         }
 
@@ -1333,6 +1543,10 @@ static void func_mini_compo_card_message(size_msg_t msg)
 
             case MSG_CTP_CLICK:
                 func_mini_compo_card_click();
+                break;
+
+            case KU_BACK:
+                func_switch_to_clock();                     //切换回主时钟
                 break;
 
             default:
