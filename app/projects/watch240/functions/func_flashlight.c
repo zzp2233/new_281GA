@@ -197,7 +197,7 @@ static void func_flashlight_button_click(void)
     }
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 //创建手电筒窗体
 compo_form_t *func_flashlight_form_create(void)
 {

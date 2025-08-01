@@ -838,7 +838,7 @@ compo_form_t *func_menu_sub_list_form_create(void)
     {
 #if GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT
         listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_MENU_CIRCLE);
-#elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
         listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_TITLE_NORMAL);
 #else
         listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_MENU_NORMAL);
@@ -878,7 +878,7 @@ compo_form_t *func_menu_sub_list_form_create(void)
         }
 #endif
     }
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     if (uteModuleSystemtimeGetSupportRemindSetting())
     {
         compo_listbox_set(listbox, tbl_menu_list, MENU_LIST_CNT);
@@ -1149,7 +1149,7 @@ static void func_menu_sub_list_enter(void)
     listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
 #if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
     compo_listbox_move_init_modify(listbox, 100, compo_listbox_gety_byidx(listbox, MENU_LIST_CNT - 2));
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     compo_listbox_move_init_modify(listbox, 170, compo_listbox_gety_byidx(listbox, MENU_LIST_CNT - 2));
 #else
     compo_listbox_move_init(listbox);

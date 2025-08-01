@@ -133,7 +133,7 @@ compo_form_t *func_ble_call_form_create(void)
 
     return frm;
 }
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 #define TXT_X_MIN 20
 
 //创建窗体，创建窗体中不要使用功能结构体 func_cb.f_cb

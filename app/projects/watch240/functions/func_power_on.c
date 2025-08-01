@@ -285,7 +285,7 @@ static void func_power_on_disp_process(void)
 }
 
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 //创建开机窗体
 compo_form_t *func_power_on_form_create(void)

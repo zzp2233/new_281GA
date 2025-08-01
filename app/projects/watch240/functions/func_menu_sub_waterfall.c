@@ -334,7 +334,7 @@ static menu_hc_item_t tbl_menu_waterfall[] =
 #endif // UTE_MODULE_SCREENS_HEARTRATE_SUPPORT
 };
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 //瀑布流图标列表及顺序
 static menu_hc_item_t tbl_menu_waterfall[] =
 {
@@ -744,7 +744,7 @@ compo_form_t *func_menu_sub_waterfall_form_create(void)
         }
     }
 #endif
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     if(uteModuleMenstrualCycleIsOpen())
     {
         tbl_menu_waterfall[MENU_WF_CNT-1].func_sta = FUNC_WOMEN_HEALTH;

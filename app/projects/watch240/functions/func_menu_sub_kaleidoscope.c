@@ -318,7 +318,7 @@ static menu_kale_item_t tbl_menu_kaleidoscope[] =
 #endif
 };
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 //万花筒图标列表及顺序
 static menu_kale_item_t tbl_menu_kaleidoscope[] =
 {
@@ -746,7 +746,7 @@ compo_form_t *func_menu_sub_kale_form_create(void)
         }
     }
 #endif
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     if(uteModuleMenstrualCycleIsOpen())
     {
         tbl_menu_kaleidoscope[MENU_KALE_CNT-1].func_sta = FUNC_WOMEN_HEALTH;

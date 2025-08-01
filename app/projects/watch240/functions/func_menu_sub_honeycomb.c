@@ -443,7 +443,7 @@ compo_form_t *func_menu_sub_honeycomb_form_create(void)
     return frm;
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 static menu_hc_item_t tbl_menu_honeycomb[] =
 {
 #if UTE_MODULE_SCREENS_CALL_SUPPORT

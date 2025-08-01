@@ -22,7 +22,7 @@ enum
 };
 typedef struct f_bright_set_list_t_
 {
-#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     compo_listbox_t *listbox;
 #else
     page_tp_move_t *ptm;
@@ -85,7 +85,7 @@ void func_bright_set_icon_click(void)
     }
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 #define  ON_PIC     UI_BUF_I341001_28_SET_SWITCH_OPEN_BUTTON_BIN
 #define  OFF_PIC    UI_BUF_I341001_28_SET_SWITCH_CLOSE_BUTTON_BIN
@@ -484,7 +484,7 @@ static void func_bright_set_list_message(size_msg_t msg)
 static void func_bright_set_process(void)
 {
     f_bright_set_list_t *f_bright_set = (f_bright_set_list_t *)func_cb.f_cb;
-#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     if(f_bright_set->listbox != NULL)
     {
         compo_listbox_move(f_bright_set->listbox);
@@ -505,7 +505,7 @@ static void func_bright_set_enter(void)
     func_cb.f_cb = func_zalloc(sizeof(f_bright_set_list_t));
     func_cb.frm_main = func_bright_set_form_create();
     f_bright_set_list_t *f_bright_set = (f_bright_set_list_t *)func_cb.f_cb;
-#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     f_bright_set->listbox = compo_getobj_byid(COMPO_ID_LISTBOX);
     compo_listbox_t *listbox = f_bright_set->listbox;
     if (listbox->type != COMPO_TYPE_LISTBOX)
@@ -532,7 +532,7 @@ static void func_bright_set_enter(void)
 static void func_bright_set_exit(void)
 {
     f_bright_set_list_t *f_bright_set = (f_bright_set_list_t *)func_cb.f_cb;
-#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     compo_listbox_t *listbox = f_bright_set->listbox;
     func_free(listbox->mcb);
 #else

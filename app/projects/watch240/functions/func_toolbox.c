@@ -49,7 +49,7 @@ static const compo_listbox_item_t tbl_toolbox_list[] =
 #endif
 #if UTE_MODULE_SCREENS_CALENDAER_SUPPORT
     {STR_CALENDAR,               .res_addr=UI_BUF_I335001_2_HONEYCOMB_CALENDAR_BIN,                                              .func_sta=FUNC_CALENDAER,  },      //日历
-#endif // 
+#endif //
 #if UTE_MODULE_SCREENS_COMPASS_SUPPORT
     {STR_COMPASS,                UI_BUF_I335003_SETTING_COMPASS_BIN,                                                             .func_sta = FUNC_COMPASS}, //指南针
 #endif
@@ -138,7 +138,7 @@ compo_form_t *func_toolbox_list_form_create(void)
     return frm;
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 static const compo_listbox_item_t tbl_toolbox_list[] =
 {
@@ -394,7 +394,7 @@ static void func_toolbox_list_enter(void)
     compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, TOOLBOX_LIST_CNT - 2)+40);
 #elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
     compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, TOOLBOX_LIST_CNT - 3)+40);
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, TOOLBOX_LIST_CNT - 2)+40);
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
     compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, TOOLBOX_LIST_CNT - 2)+40);

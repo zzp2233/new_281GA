@@ -317,7 +317,7 @@ static compo_rings_item_t tbl_menu_skyrer[] =
 #endif // UTE_MODULE_SCREENS_HEARTRATE_SUPPORT
 };
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 //天圆地方图标列表及顺序
 static compo_rings_item_t tbl_menu_skyrer[] =
 {
@@ -562,7 +562,7 @@ static compo_rings_item_t tbl_menu_skyrer[] =
     {UI_BUF_I340001_THEME_ICON1_FINDPHONE_BIN,                 FUNC_FINDPHONE},
 #if UTE_MODULE_SCREENS_WOMEN_HEALTH_SUPPORT
     {UI_BUF_I340001_THEME_ICON1_PERIOD_BIN,            .func_sta = FUNC_WOMEN_HEALTH},
-#endif // 
+#endif //
 };
 
 #elif GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT
@@ -753,7 +753,7 @@ compo_form_t *func_menu_sub_skyrer_form_create(void)
         }
     }
 #endif
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     if(uteModuleMenstrualCycleIsOpen())
     {
         tbl_menu_skyrer[SKYRER_LOOP_ICON_NUM-1].func_sta = FUNC_WOMEN_HEALTH;

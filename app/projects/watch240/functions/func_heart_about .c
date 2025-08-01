@@ -42,7 +42,7 @@ compo_form_t *func_heart_about_form_create(void)
    return frm;
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 compo_form_t *func_heart_about_form_create(void)
 {
    compo_form_t *frm = compo_form_create(true);
@@ -185,7 +185,7 @@ static void func_heart_about_enter(void)
       .quick_jump_perc =10,
    };
    compo_page_move_init(f_heart_about->ptm, func_cb.frm_main->page_body, &info);
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
    f_heart_about->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
    page_move_info_t info =
    {
