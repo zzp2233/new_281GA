@@ -698,7 +698,7 @@ bool sleep_process(is_sleep_func is_sleep)
             else if (sys_cb.guioff_delay == 0 && !sys_cb.gui_sleep_sta)
             {
 #if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
-                if (uteModuleGuiCommonIsScreenSaverSetOn() && !uteModuleGuiCommonIsInScreenSaver())
+                if (uteModuleGuiCommonCurrIsScreenSaverTimeBucket() && !uteModuleGuiCommonIsInScreenSaver())
                 {
                     uteTaskGuiStartScreen(FUNC_CLOCK_SAVER, 0, __func__);
                     reset_sleep_delay_all();
@@ -719,7 +719,7 @@ bool sleep_process(is_sleep_func is_sleep)
             {
                 printf("sleep_delay:%d,only off screen\n", sys_cb.sleep_delay);
 #if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
-                if (uteModuleGuiCommonIsScreenSaverSetOn() && !uteModuleGuiCommonIsInScreenSaver())
+                if (uteModuleGuiCommonCurrIsScreenSaverTimeBucket() && !uteModuleGuiCommonIsInScreenSaver())
                 {
                     uteTaskGuiStartScreen(FUNC_CLOCK_SAVER, 0, __func__);
                     reset_sleep_delay_all();
@@ -737,7 +737,7 @@ bool sleep_process(is_sleep_func is_sleep)
             if (sys_cb.guioff_delay == 0) /*! 亮屏时不休眠,wang.luo 2024-10-21 */
             {
 #if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
-                if (!sys_cb.gui_sleep_sta && uteModuleGuiCommonIsScreenSaverSetOn() && !uteModuleGuiCommonIsInScreenSaver())
+                if (!sys_cb.gui_sleep_sta && uteModuleGuiCommonCurrIsScreenSaverTimeBucket() && !uteModuleGuiCommonIsInScreenSaver())
                 {
                     uteTaskGuiStartScreen(FUNC_CLOCK_SAVER, 0, __func__);
                     reset_sleep_delay_all();
@@ -759,7 +759,7 @@ bool sleep_process(is_sleep_func is_sleep)
         if (sys_cb.guioff_delay == 0 && !sys_cb.gui_sleep_sta)
         {
 #if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
-            if (uteModuleGuiCommonIsScreenSaverSetOn() && !uteModuleGuiCommonIsInScreenSaver())
+            if (uteModuleGuiCommonCurrIsScreenSaverTimeBucket() && !uteModuleGuiCommonIsInScreenSaver())
             {
                 uteTaskGuiStartScreen(FUNC_CLOCK_SAVER, 0, __func__);
                 reset_sleep_delay_all();

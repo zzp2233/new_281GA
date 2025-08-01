@@ -1378,10 +1378,7 @@ void uteModuleSystemtimeSecondCb(void)
             uteModuleSystemtimeCustomRemindCb();
 #endif
 #if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
-            if(uteModuleGuiCommonIsInScreenSaver())
-            {
-                uteModuleGuiCommonSetUpdateScreenSaver(true);
-            }
+            uteModuleGuiCommonScreenSaverUpdateCb();
 #endif
             uteModuleSystemtimeSaveTimeInfo();
         }
