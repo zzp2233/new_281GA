@@ -176,7 +176,7 @@ static const compo_menu_Mapping_Table[]=    //菜单映射表
     MENU_STYLE_FOOTBALL,
 };
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 static const compo_rotary_item_t tbl_rotary_item_en[] =
 {
     {UI_BUF_I335001_THEME_PREVIEW_00_BIN,           STR_STYLE_LIST_1},

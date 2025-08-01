@@ -18,7 +18,7 @@ enum
     COMPO_ID_BTN_SKIP = 1,
 };
 
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 extern bool oraimoWatchAppBindingGetQRcodeData(char *getQRcodeLink, uint8_t *maxSizeQrCodeLink);
 

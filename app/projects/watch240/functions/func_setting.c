@@ -230,7 +230,7 @@ compo_form_t *func_set_sub_list_form_create(void)
 }
 
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 #define SET_LIST_CNT                       ((int)(sizeof(tbl_setting_list) / sizeof(tbl_setting_list[0])))
 
@@ -288,12 +288,13 @@ compo_form_t *func_set_sub_list_form_create(void)
     compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_TITLE_NORMAL);
     compo_listbox_set(listbox, tbl_setting_list, SET_LIST_CNT);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
+    compo_listbox_set_item_height(listbox, 114);
     compo_setid(listbox, COMPO_ID_LISTBOX);
 
     for(int i=0; i<SET_LIST_CNT; i++)
     {
         compo_picturebox_t *pic = compo_picturebox_create_for_page(frm, listbox->page, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
-        compo_picturebox_set_pos(pic, 330, 112/2 + i*116);
+        compo_picturebox_set_pos(pic, 330, 110/2 + i*128);
     }
 
     u8 set_idx = sys_cb.set_idx;
@@ -696,8 +697,8 @@ static void func_set_sub_list_enter(void)
     compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, SET_LIST_CNT - 2)+40);
 #elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
     compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, SET_LIST_CNT - 2)+40);
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
-    compo_listbox_move_init_modify(listbox, 170, compo_listbox_gety_byidx(listbox, SET_LIST_CNT - 2)+40);
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    compo_listbox_move_init_modify(listbox, 170, compo_listbox_gety_byidx(listbox, SET_LIST_CNT - 2));
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
     compo_listbox_move_init_modify(listbox, 80+40, compo_listbox_gety_byidx(listbox, SET_LIST_CNT - 2)+40);
 #elif GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT

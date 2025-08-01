@@ -71,7 +71,7 @@ static const compo_cube_item_t tbl_menu_cube[] =
 #define CUBE_DATE_WIDTH      300
 #define CUBE_DATE_HEIGHT     70
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 static const compo_cube_item_t tbl_menu_cube[] =
 {
 #if UTE_MODULE_SCREENS_ACTIVITY_SUPPORT

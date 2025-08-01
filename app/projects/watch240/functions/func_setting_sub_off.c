@@ -168,7 +168,7 @@ compo_form_t *func_set_sub_off_form_create(void)
     return frm;
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 //关机页面
 compo_form_t *func_set_sub_off_form_create(void)

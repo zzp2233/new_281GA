@@ -728,7 +728,7 @@ static void func_stopwatch_button_click(u32 key_flag)
     compo_textbox_set_pos(num_time, GUI_SCREEN_CENTER_X/4, sys_cb.stopwatch_rec_cnt ? 40 : 110);
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 //组件ID
 enum
@@ -2089,7 +2089,7 @@ static void func_stopwatch_process(void)
         }
     }
 #elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT \
-      || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT \
+      || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT \
       || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
     compo_textbox_t *num_time = compo_getobj_byid(COMPO_ID_NUM_STOPWATCH_TIME);
     if (sys_cb.stopwatch_sta)
@@ -2199,7 +2199,7 @@ static void func_stopwatch_message(size_msg_t msg)
             break;
     }
 #elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT \
-      || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT \
+      || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT \
       || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
     f_stopwatch_t *f_stopwatch = (f_stopwatch_t *)func_cb.f_cb;
 #if !GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT
@@ -2282,7 +2282,7 @@ static void func_stopwatch_enter(void)
     listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
     // compo_listbox_move_init(listbox);
     compo_listbox_move_init_modify(listbox, 85, compo_listbox_gety_byidx(listbox,sys_cb.stopwatch_rec_cnt+1)+34);
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     f_stopwatch_t *f_stopwatch = (f_stopwatch_t *)func_cb.f_cb;
     f_stopwatch->listbox = compo_getobj_byid(COMPO_ID_LISTBOX);
     compo_listbox_t *listbox = f_stopwatch->listbox;
@@ -2324,7 +2324,7 @@ static void func_stopwatch_exit(void)
     uteModuleGuiCommonDisplayOffAllowGoBack(true);
     func_cb.last = FUNC_STOPWATCH;
 #if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT \
-    || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT \
+    || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT \
     || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
     f_stopwatch_t *f_stopwatch = (f_stopwatch_t *)func_cb.f_cb;
     if(f_stopwatch->listbox != NULL)

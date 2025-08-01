@@ -225,7 +225,7 @@ static void func_message_card_init()
     compo_page_move_init(f_message->ptm, func_cb.frm_main->page_body, &info);
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 typedef struct f_message_card_t_
 {
     s32  pic_x;
@@ -1747,7 +1747,7 @@ static void func_message_click(void)
         {
 #if (GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT \
  || GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT\
- ||GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT \
+ ||GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT \
  || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT)
             point_t pt = ctp_get_sxy();
             u16 compo_id = func_message_card_get_btn_id(pt);

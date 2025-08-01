@@ -15,7 +15,7 @@ typedef struct f_binding_notify_t_
 } f_binding_notify_t;
 
 
-#if GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 compo_form_t *func_binding_notify_form_create(void)
 {
     //新建窗体

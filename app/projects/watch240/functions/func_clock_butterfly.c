@@ -105,7 +105,7 @@ enum
 #define BUTTERFLY_DATE_WIDTH      290
 #define BUTTERFLY_DATE_HEIGHT     70
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 // 蝴蝶表盘
 #define BTF_MIN_WING 20      // 翅膀挥动最小幅度
 #define BTF_MAX_WING 25      // 翅膀挥动最大幅度

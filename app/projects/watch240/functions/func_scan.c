@@ -121,7 +121,7 @@ compo_form_t *func_scan_form_create(void)
     return frm;
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 //创建扫一扫窗体
 compo_form_t *func_scan_form_create(void)
 {

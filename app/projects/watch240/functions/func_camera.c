@@ -754,7 +754,7 @@ static void func_camera_button_handle(void)
     }
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 ///非相机传输功能
 enum
 {

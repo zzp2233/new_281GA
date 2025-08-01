@@ -53,7 +53,7 @@ compo_form_t *func_system_sub_system_form_create(void)
     return frm;
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 #define SYSTEM_LIST_CNT                       ((int)(sizeof(tbl_system_list) / sizeof(tbl_system_list[0])))
 
@@ -346,7 +346,7 @@ static void func_system_sub_system_switch_to_clock(void)
 //主菜单功能事件处理
 static void func_system_sub_system_process(void)
 {
-#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     f_set_list_t *f_set = (f_set_list_t *)func_cb.f_cb;
     compo_listbox_move(f_set->listbox);
 #endif
@@ -366,7 +366,7 @@ static void func_system_sub_system_enter(void)
     {
         halt(HALT_GUI_COMPO_LISTBOX_TYPE);
     }
-#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
 #endif
 #if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
@@ -414,7 +414,7 @@ static void func_system_sub_system_message(size_msg_t msg)
 void func_system_sub_exit(void)
 {
 //    printf("func_set_sub_exit\r\n");
-#if !GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     f_set_list_t *f_set = (f_set_list_t *)func_cb.f_cb;
     compo_listbox_t *listbox = f_set->listbox;
     func_free(listbox->mcb);                                         //释放移动控制块

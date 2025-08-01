@@ -294,7 +294,7 @@ static void func_up_watch_dial_disp(void)
     }
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 compo_form_t *func_up_watch_dial_form_create(void)
 {
     compo_form_t *frm = compo_form_create(true);

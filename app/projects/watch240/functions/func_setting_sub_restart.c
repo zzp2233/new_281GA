@@ -251,7 +251,7 @@ static void func_restart_button_click(void)
     }
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 //重启页面
 compo_form_t *func_set_sub_restart_form_create(void)
 {

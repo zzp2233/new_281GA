@@ -196,7 +196,7 @@ static void func_ota_update_disp(void)
     }
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 compo_form_t *func_ota_update_form_create(void)
 {
     char txt_buf[30];
