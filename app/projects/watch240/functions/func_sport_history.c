@@ -114,7 +114,7 @@ static void sport_history_upadata(sport_history_item_t *sport_history_list)
             u8 sportsDateHour = sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.hour;
             if (time.is12HourTime)
             {
-                if (sportsDateHour >= 12)
+                if (sportsDateHour > 12)
                 {
                     sportsDateHour = sportsDateHour - 12;
                 }
