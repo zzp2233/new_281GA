@@ -2,6 +2,9 @@
 
 #if 1
 
+#include "ute_module_weather.h"
+#include "ute_module_systemtime.h"
+
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
 #else
@@ -26,16 +29,20 @@
 #define CARD_EDIT_HEI                   90
 
 #define SPRING_Y_MAX                    0                                                                       //回弹到顶部时的ofs_y
-#define SPRING_Y_MIN                    (GUI_SCREEN_CENTER_Y - ((func_cb.mini_sort_cnt+1) * CARD_HEIGHT + CARD_GAP))                    //回弹到底部时的ofs_y
-#define DRAG_Y_MAX                      (SPRING_Y_MAX + 30)                                                     //拖动到顶部时的ofs_y
-#define DRAG_Y_MIN                      (SPRING_Y_MIN - 78)                                                     //拖动到底部时的ofs_y
+#define SPRING_Y_MIN                    (GUI_SCREEN_CENTER_Y - (((func_cb.mini_sort_cnt == 1) ? 1 : (func_cb.mini_sort_cnt+1)) * CARD_HEIGHT + CARD_GAP + 5 * func_cb.mini_sort_cnt))                    //回弹到底部时的ofs_y
+#define DRAG_Y_MAX                      (SPRING_Y_MAX + ((func_cb.mini_sort_cnt == 1) ? 0 : 30))                                                     //拖动到顶部时的ofs_y
+#define DRAG_Y_MIN                      (SPRING_Y_MIN - ((func_cb.mini_sort_cnt == 1) ? 0 : 78))                                                     //拖动到底部时的ofs_y
 
-#define DRAG_AUTO_SPEED     12
+#define FOCUS_AUTO_TICK_EXPIRE          18                                                                      //松手后自动对齐焦点单位时间(ms)
+#define FOCUS_AUTO_STEP                 16                                                                      //松手后自动对齐焦点单位时间步进
+#define FOCUS_AUTO_STEP_DIV             6
+#define DRAG_AUTO_SPEED                 5                                                                      //拖动松手后的速度(惯性)
 
 #define VOICE_POS_Y        8+76/2
 #define VOICE_PIC_WID      76
 #define VOICE_PIC_HEI      76
 
+#define CLICK_ICON_AREA_SIZE        20
 
 enum
 {
@@ -59,130 +66,731 @@ typedef struct f_mini_compo_card_t_
     u32 tick;
 } f_mini_compo_card_t;
 
-compo_cardbox_t* func_mini_compo_card_create_by_sta(compo_form_t* frm, u16 sta)
+
+static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_create)
 {
-    printf("%s create sta = %d\n", __func__, sta);
-    compo_cardbox_t* card = NULL;
-    switch (sta)
+//    printf("%s create\n", __func__);
+    if (is_create == false)
     {
-        case FUNC_ACTIVITY:
-            card = compo_cardbox_create(frm, 1, 0, 1, CARD_WIDTH, CARD_HEIGHT);
-            compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
-            compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
-            compo_cardbox_text_set_align_center(card, 0, false);
-            compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-            compo_cardbox_text_set(card, 0, i18n[STR_EVREY_DAY_ACTIVITY]);
-            break;
-
-        case FUNC_BT:
-            card = compo_cardbox_create(frm, 1, 0, 1, CARD_WIDTH, CARD_HEIGHT);
-            compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
-            compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
-            compo_cardbox_text_set_align_center(card, 0, false);
-            compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-            compo_cardbox_text_set(card, 0, i18n[STR_MUSIC]);
-            break;
-
-        case FUNC_HEARTRATE:
-            card = compo_cardbox_create(frm, 1, 0, 1, CARD_WIDTH, CARD_HEIGHT);
-            compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
-            compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
-            compo_cardbox_text_set_align_center(card, 0, false);
-            compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-            compo_cardbox_text_set(card, 0, i18n[STR_HEART_RATE]);
-            break;
-
-        case FUNC_BLOOD_OXYGEN:
-            card = compo_cardbox_create(frm, 1, 0, 1, CARD_WIDTH, CARD_HEIGHT);
-            compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
-            compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
-            compo_cardbox_text_set_align_center(card, 0, false);
-            compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-            compo_cardbox_text_set(card, 0, i18n[STR_BLOOD_OXYGEN_UINT]);
-            break;
-
-        case FUNC_PRESSURE:
-            card = compo_cardbox_create(frm, 1, 0, 1, CARD_WIDTH, CARD_HEIGHT);
-            compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
-            compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
-            compo_cardbox_text_set_align_center(card, 0, false);
-            compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-            compo_cardbox_text_set(card, 0, i18n[STR_STRESS]);
-            break;
-
-        case FUNC_ALARM_CLOCK:
-            card = compo_cardbox_create(frm, 1, 0, 1, CARD_WIDTH, CARD_HEIGHT);
-            compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
-            compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
-            compo_cardbox_text_set_align_center(card, 0, false);
-            compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-            compo_cardbox_text_set(card, 0, i18n[STR_ALARM_CLOCK]);
-            break;
-
-        case FUNC_WEATHER:
-            card = compo_cardbox_create(frm, 1, 0, 1, CARD_WIDTH, CARD_HEIGHT);
-            compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
-            compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
-            compo_cardbox_text_set_align_center(card, 0, false);
-            compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-            compo_cardbox_text_set(card, 0, i18n[STR_WEATHER]);
-            break;
-
-        case FUNC_SLEEP:
-            card = compo_cardbox_create(frm, 1, 0, 1, CARD_WIDTH, CARD_HEIGHT);
-            compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
-            compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
-            compo_cardbox_text_set_align_center(card, 0, false);
-            compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-            compo_cardbox_text_set(card, 0, i18n[STR_SLEEP]);
-            break;
-
-        case FUNC_SPORT_HISTORY:
-            card = compo_cardbox_create(frm, 1, 0, 1, CARD_WIDTH, CARD_HEIGHT);
-            compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
-            compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
-            compo_cardbox_text_set_align_center(card, 0, false);
-            compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-            compo_cardbox_text_set(card, 0, i18n[STR_EXERCISE_RECODE]);
-            break;
-
-        case FUNC_WOMEN_HEALTH:
-            card = compo_cardbox_create(frm, 1, 0, 1, CARD_WIDTH, CARD_HEIGHT);
-            compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
-            compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
-            compo_cardbox_text_set_align_center(card, 0, false);
-            compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-            compo_cardbox_text_set(card, 0, i18n[STR_WOMEN_HEALTH]);
-            break;
-
-        case FUNC_STOPWATCH:
-            card = compo_cardbox_create(frm, 1, 0, 1, CARD_WIDTH, CARD_HEIGHT);
-            compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
-            compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
-            compo_cardbox_text_set_align_center(card, 0, false);
-            compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-            compo_cardbox_text_set(card, 0, i18n[STR_STOP_WATCH]);
-            break;
-
-        case FUNC_TIMER:
-            card = compo_cardbox_create(frm, 1, 0, 1, CARD_WIDTH, CARD_HEIGHT);
-            compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
-            compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
-            compo_cardbox_text_set_align_center(card, 0, false);
-            compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, 100, widget_text_get_height());
-            compo_cardbox_text_set(card, 0, i18n[STR_TIMER]);
-            break;
-
-        case FUNC_WORLD_CLOCK:
-            card = compo_cardbox_create(frm, 1, 0, 1, CARD_WIDTH, CARD_HEIGHT);
-            compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
-            compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
-            compo_cardbox_text_set_align_center(card, 0, false);
-            compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, 100, widget_text_get_height());
-            compo_cardbox_text_set(card, 0, i18n[STR_WORLD_CLOCK]);
-            break;
+        if (func_cb.sta != FUNC_MINI_COMPO_CARD)
+        {
+            return;
+        }
     }
-    return card;
+    compo_cardbox_t* card = NULL;
+    char tmp[50] = {0};
+    memset(tmp, 0, sizeof(tmp));
+    for (int i=0; i<func_cb.mini_sort_cnt; i++)
+    {
+        switch (func_cb.mini_tbl_sort[func_cb.mini_sort_cnt-1-i])
+        {
+            case FUNC_ACTIVITY:
+            {
+                //用户数据接口
+                u16 kcal_value = 320;         //卡路里（热量）
+                u16 step_value = 6000;         //步数
+                u16 timer_value = 12;        //运动时间
+
+                card = (is_create == true) ? compo_cardbox_create(frm, 1, 7, 3, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+//                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
+                compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
+
+                compo_cardbox_icon_set_location(card, 0, 17+34/2-CARD_WIDTH/2, 14+34/2-CARD_HEIGHT/2, 34, 34);
+                compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_ACTIVITY_ICON_KACL_BIN);
+
+                compo_cardbox_icon_set_location(card, 1, 17+34/2-CARD_WIDTH/2, 60+34/2-CARD_HEIGHT/2, 34, 34);
+                compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_ACTIVITY_ICON_STEPS_BIN);
+
+                compo_cardbox_icon_set_location(card, 2, 17+34/2-CARD_WIDTH/2, 106+34/2-CARD_HEIGHT/2, 34, 34);
+                compo_cardbox_icon_set(card, 2, UI_BUF_I341001_23_WIDGETS_ACTIVITY_ICON_ACTIVITY_DURATION_BIN);
+
+                compo_cardbox_icon_set_location(card, 3, 191+140/2-CARD_WIDTH/2, 7+140/2-CARD_HEIGHT/2, 140, 140);
+                compo_cardbox_icon_set(card, 3, UI_BUF_I341001_23_WIDGETS_ACTIVITY_BG_BIN);
+
+                compo_cardbox_icon_set(card, 4, UI_BUF_I341001_23_WIDGETS_ACTIVITY_KCAL_GIF_BIN);
+                compo_cardbox_icon_cut(card, 4, 1, 11);
+                compo_cardbox_icon_set_pos(card, 4, 191+140/2-CARD_WIDTH/2, 7+140/2-CARD_HEIGHT/2);
+
+                compo_cardbox_icon_set(card, 5, UI_BUF_I341001_23_WIDGETS_ACTIVITY_STEPS_GIF_BIN);
+                compo_cardbox_icon_cut(card, 5, 1, 11);
+                compo_cardbox_icon_set_pos(card, 5, 191+140/2-CARD_WIDTH/2, 7+140/2-CARD_HEIGHT/2);
+
+                compo_cardbox_icon_set(card, 6, UI_BUF_I341001_23_WIDGETS_ACTIVITY_TIMES_GIF_BIN);
+                compo_cardbox_icon_cut(card, 6, 1, 11);
+                compo_cardbox_icon_set_pos(card, 6, 191+140/2-CARD_WIDTH/2, 7+140/2-CARD_HEIGHT/2);
+
+                if (kcal_value > 0)
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "%d", kcal_value);
+                }
+                else
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "--");
+                }
+                compo_cardbox_text_set_align_center(card, 0, false);
+                compo_cardbox_text_set_location(card, 0, 61-CARD_WIDTH/2, 14-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 0, tmp);
+                compo_cardbox_text_set_forecolor(card, 0, COLOR_RED);
+
+                if (step_value > 0)
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "%d", step_value);
+                }
+                else
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "--");
+                }
+                compo_cardbox_text_set_align_center(card, 1, false);
+                compo_cardbox_text_set_location(card, 1, 61-CARD_WIDTH/2, 60-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 1, tmp);
+                compo_cardbox_text_set_forecolor(card, 1, COLOR_GREEN);
+
+                if (timer_value > 0)
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "%d", timer_value);
+                }
+                else
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "--");
+                }
+                compo_cardbox_text_set_align_center(card, 2, false);
+                compo_cardbox_text_set_location(card, 2, 61-CARD_WIDTH/2, 106-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 2, tmp);
+                compo_cardbox_text_set_forecolor(card, 2, COLOR_BLUE);
+            }
+            break;
+
+            case FUNC_BT:
+            {
+                card = (is_create == true) ? compo_cardbox_create(frm, 1, 4, 1, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+//                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
+                compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
+
+                compo_cardbox_icon_set_location(card, 0, 0, 5, CARD_WIDTH+10, CARD_HEIGHT+10);
+                compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_MUSIC_BG_BIN);
+
+                compo_cardbox_text_set_align_center(card, 0, true);
+                compo_cardbox_text_set_location(card, 0, 0, 20-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+
+                if(ble_is_connect() || uteModuleCallBtIsConnected())
+                {
+                    compo_cardbox_text_set(card, 0, bt_cb.music_playing ? "播放中" : "未播放");
+                }
+                else
+                {
+                    compo_cardbox_text_set(card, 0, "未播放");
+                }
+
+                compo_cardbox_icon_set_location(card, 1, 0, 74+72/2-CARD_HEIGHT/2, 72, 72);
+                if(ble_is_connect() || uteModuleCallBtIsConnected())
+                {
+                    compo_cardbox_icon_set(card, 1, bt_cb.music_playing ? UI_BUF_I341001_23_WIDGETS_MUSIC_PLAY_BIN : UI_BUF_I341001_23_WIDGETS_MUSIC_PAUSE_BIN);
+                }
+                else
+                {
+                    compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_MUSIC_PAUSE_BIN);
+                }
+
+                compo_cardbox_icon_set_location(card, 2, 52+40/2-CARD_WIDTH/2, 90+40/2-CARD_HEIGHT/2, 40, 40);
+                compo_cardbox_icon_set(card, 2, UI_BUF_I341001_23_WIDGETS_MUSIC_PREVIOUS_SONG_BIN);
+
+                compo_cardbox_icon_set_location(card, 3, 256+40/2-CARD_WIDTH/2, 90+40/2-CARD_HEIGHT/2, 40, 40);
+                compo_cardbox_icon_set(card, 3, UI_BUF_I341001_23_WIDGETS_MUSIC_NEXT_SONG_BIN);
+            }
+            break;
+
+            case FUNC_HEARTRATE:
+            {
+                //用户数据接口
+                u16 heart_rate_value = 80;
+                u16 heart_rate_max = 102;
+                u16 heart_rate_min = 82;
+
+                card = (is_create == true) ? compo_cardbox_create(frm, 1, 3, 5, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+//                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
+                compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
+
+
+                compo_cardbox_text_set_align_center(card, 0, false);
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_forecolor(card, 0, COLOR_RED);
+                compo_cardbox_text_set(card, 0, i18n[STR_HEART_RATE]);
+
+                if (heart_rate_value > 0)
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "%d", heart_rate_value);
+                }
+                else
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "--");
+                }
+                compo_cardbox_text_set_align_center(card, 1, false);
+                compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_48_BIN);
+                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 60-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
+                compo_cardbox_text_set(card, 1, tmp);
+
+                compo_cardbox_text_set_align_center(card, 2, false);
+                compo_cardbox_text_set_location(card, 2, (18 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 73-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 2, "次/分");
+
+                if (heart_rate_max > 0)
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "%d", heart_rate_max);
+                }
+                else
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "--");
+                }
+                compo_cardbox_text_set_align_center(card, 3, false);
+                compo_cardbox_text_set_location(card, 3, 41 - CARD_WIDTH/2, 111-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 3, tmp);
+
+                if (heart_rate_min > 0)
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "%d", heart_rate_min);
+                }
+                else
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "--");
+                }
+                compo_cardbox_text_set_align_center(card, 4, false);
+                compo_cardbox_text_set_location(card, 4, 125-CARD_WIDTH/2, 111-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 4, tmp);
+
+                compo_cardbox_icon_set_location(card, 0, 19+18/2-CARD_WIDTH/2, 116+18/2-CARD_HEIGHT/2, 18, 18);
+                compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_MAX_BIN);
+
+                compo_cardbox_icon_set_location(card, 1, 103+18/2-CARD_WIDTH/2, 116+18/2-CARD_HEIGHT/2, 18, 18);
+                compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_MIN_BIN);
+
+                compo_cardbox_icon_set_location(card, 2, 261+68/2-CARD_WIDTH/2, 71+68/2-CARD_HEIGHT/2, 68, 68);
+                compo_cardbox_icon_set(card, 2, UI_BUF_I341001_23_WIDGETS_RETRY_BIN);
+
+            }
+            break;
+
+            case FUNC_BLOOD_OXYGEN:
+            {
+                u16 oxy_value = 98;
+                u16 oxy_max = 100;
+                u16 oxy_min = 82;
+
+                card = (is_create == true) ? compo_cardbox_create(frm, 1, 3, 5, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+//                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
+                compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
+
+                compo_cardbox_text_set_align_center(card, 0, false);
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_forecolor(card, 0, COLOR_RED);
+                compo_cardbox_text_set(card, 0, i18n[STR_BLOOD_OXYGEN]);
+
+                if (oxy_value > 0)
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "%d", oxy_value);
+                }
+                else
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "--");
+                }
+                compo_cardbox_text_set_align_center(card, 1, false);
+                compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_48_BIN);
+                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 60-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
+                compo_cardbox_text_set(card, 1, tmp);
+
+                compo_cardbox_text_set_align_center(card, 2, false);
+                compo_cardbox_text_set_location(card, 2, (18 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 73-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 2, "%");
+
+                if (oxy_max > 0)
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "%d", oxy_max);
+                }
+                else
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "--");
+                }
+                compo_cardbox_text_set_align_center(card, 3, false);
+                compo_cardbox_text_set_location(card, 3, 41 - CARD_WIDTH/2, 111-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 3, tmp);
+
+                if (oxy_min > 0)
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "%d", oxy_min);
+                }
+                else
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "--");
+                }
+                compo_cardbox_text_set_align_center(card, 4, false);
+                compo_cardbox_text_set_location(card, 4, 125-CARD_WIDTH/2, 111-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 4, tmp);
+
+                compo_cardbox_icon_set_location(card, 0, 19+18/2-CARD_WIDTH/2, 116+18/2-CARD_HEIGHT/2, 18, 18);
+                compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_MAX_BIN);
+
+                compo_cardbox_icon_set_location(card, 1, 103+18/2-CARD_WIDTH/2, 116+18/2-CARD_HEIGHT/2, 18, 18);
+                compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_MIN_BIN);
+
+                compo_cardbox_icon_set_location(card, 2, 261+68/2-CARD_WIDTH/2, 71+68/2-CARD_HEIGHT/2, 68, 68);
+                compo_cardbox_icon_set(card, 2, UI_BUF_I341001_23_WIDGETS_RETRY_BIN);
+            }
+            break;
+
+            case FUNC_PRESSURE:
+            {
+                u16 pressure_value = 32;
+                u16 pressure_max = 52;
+                u16 pressure_min = 24;
+
+                card = (is_create == true) ? compo_cardbox_create(frm, 1, 3, 5, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+//                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
+                compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
+
+                compo_cardbox_text_set_align_center(card, 0, false);
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_forecolor(card, 0, make_color(0,255,218));
+                compo_cardbox_text_set(card, 0, i18n[STR_STRESS]);
+
+                if (pressure_value > 0)
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "%d", pressure_value);
+                }
+                else
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "--");
+                }
+                compo_cardbox_text_set_align_center(card, 1, false);
+                compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_48_BIN);
+                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 60-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
+                compo_cardbox_text_set(card, 1, tmp);
+
+                compo_cardbox_text_set_align_center(card, 2, false);
+                compo_cardbox_text_set_location(card, 2, (18 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 73-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 2, "中等");
+
+                if (pressure_max > 0)
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "%d", pressure_max);
+                }
+                else
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "--");
+                }
+                compo_cardbox_text_set_align_center(card, 3, false);
+                compo_cardbox_text_set_location(card, 3, 41 - CARD_WIDTH/2, 111-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 3, tmp);
+
+                if (pressure_min > 0)
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "%d", pressure_min);
+                }
+                else
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "--");
+                }
+                compo_cardbox_text_set_align_center(card, 4, false);
+                compo_cardbox_text_set_location(card, 4, 125-CARD_WIDTH/2, 111-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 4, tmp);
+
+                compo_cardbox_icon_set_location(card, 0, 19+18/2-CARD_WIDTH/2, 116+18/2-CARD_HEIGHT/2, 18, 18);
+                compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_MAX_BIN);
+
+                compo_cardbox_icon_set_location(card, 1, 103+18/2-CARD_WIDTH/2, 116+18/2-CARD_HEIGHT/2, 18, 18);
+                compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_MIN_BIN);
+
+                compo_cardbox_icon_set_location(card, 2, 261+68/2-CARD_WIDTH/2, 71+68/2-CARD_HEIGHT/2, 68, 68);
+                compo_cardbox_icon_set(card, 2, UI_BUF_I341001_23_WIDGETS_RETRY_BIN);
+            }
+            break;
+
+            case FUNC_ALARM_CLOCK:
+            {
+                card = (is_create == true) ? compo_cardbox_create(frm, 1, 1+7, 3, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+//                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
+                compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
+                compo_cardbox_text_set_align_center(card, 0, false);
+                compo_cardbox_text_set_forecolor(card, 0, make_color(0, 223, 235));
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 0, i18n[STR_ALARM_CLOCK]);
+
+
+                if (uteModuleSystemtimeGetAlarmTotalCnt() > 0)
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "%02d:%02d", uteModuleSystemtimeGetAlarmHour(0), uteModuleSystemtimeGetAlarmMin(0));
+                    compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_38_BIN);
+                }
+                else
+                {
+                    compo_cardbox_text_set_font(card, 1, 0);
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "无闹钟");
+                }
+                compo_cardbox_text_set_align_center(card, 1, false);
+                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 60-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_height());
+                compo_cardbox_text_set(card, 1, tmp);
+
+
+                const uint32_t clock_off_day[7]=
+                {
+                    UI_BUF_I341001_20_ALARM_CLOCK_DEFAULT_00_BIN,
+                    UI_BUF_I341001_20_ALARM_CLOCK_DEFAULT_01_BIN,
+                    UI_BUF_I341001_20_ALARM_CLOCK_DEFAULT_02_BIN,
+                    UI_BUF_I341001_20_ALARM_CLOCK_DEFAULT_03_BIN,
+                    UI_BUF_I341001_20_ALARM_CLOCK_DEFAULT_04_BIN,
+                    UI_BUF_I341001_20_ALARM_CLOCK_DEFAULT_05_BIN,
+                    UI_BUF_I341001_20_ALARM_CLOCK_DEFAULT_06_BIN,
+                };
+                const uint32_t clock_on_day[7]=
+                {
+                    UI_BUF_I341001_20_ALARM_CLOCK_STATE_00_BIN,
+                    UI_BUF_I341001_20_ALARM_CLOCK_STATE_01_BIN,
+                    UI_BUF_I341001_20_ALARM_CLOCK_STATE_02_BIN,
+                    UI_BUF_I341001_20_ALARM_CLOCK_STATE_03_BIN,
+                    UI_BUF_I341001_20_ALARM_CLOCK_STATE_04_BIN,
+                    UI_BUF_I341001_20_ALARM_CLOCK_STATE_05_BIN,
+                    UI_BUF_I341001_20_ALARM_CLOCK_STATE_06_BIN,
+                };
+                compo_cardbox_text_set_align_center(card, 2, false);
+                compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                if (uteModuleSystemtimeGetAlarmTotalCnt() > 0)
+                {
+                    if (uteModuleSystemtimeGetAlarmCycle(0) & BIT(7))
+                    {
+                        memset(tmp, 0, sizeof(tmp));
+                        snprintf(tmp, sizeof(tmp), "%s", i18n[STR_ONCE]);
+                        compo_cardbox_text_set(card, 2, tmp);
+                        compo_cardbox_text_set_visible(card, 2, true);
+                    }
+                    else if (uteModuleSystemtimeGetAlarmCycle(0) == 0x7f)
+                    {
+                        memset(tmp, 0, sizeof(tmp));
+                        snprintf(tmp, sizeof(tmp), "%s", i18n[STR_EVERY_DAY]);
+                        compo_cardbox_text_set(card, 2, tmp);
+                        compo_cardbox_text_set_visible(card, 2, true);
+                    }
+                    else
+                    {
+                        compo_cardbox_text_set_visible(card, 2, false);
+                        for (u8 j = 0; j < 7; j++)
+                        {
+                            compo_cardbox_icon_set_location(card, j, 18+32/2-CARD_WIDTH/2+38*j, 112+32/2-CARD_HEIGHT/2, 32, 32);
+                            compo_cardbox_icon_set(card, j, (uteModuleSystemtimeGetAlarmCycle(0) & BIT(j)) ? clock_on_day[j] : clock_off_day[j]);
+                        }
+                    }
+                }
+                else
+                {
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "去添加 >");
+                    compo_cardbox_text_set(card, 2, tmp);
+                    compo_cardbox_text_set_visible(card, 2, true);
+                }
+
+                compo_cardbox_icon_set_location(card, 7, 272+58/2-CARD_WIDTH/2, 62+34/2-CARD_HEIGHT/2, 58, 34);
+                compo_cardbox_icon_set(card, 7, uteModuleSystemtimeGetAlarmEnableState(0) ? UI_BUF_I341001_23_WIDGETS_SWITCH_OPEN_BUTTON_BIN : UI_BUF_I341001_23_WIDGETS_SWITCH_CLOSE_BUTTON_BIN);
+
+            }
+            break;
+
+            case FUNC_WEATHER:
+            {
+
+                ute_module_weather_data_t weater_data;
+                uteModuleWeatherGetData(&weater_data);
+                int tempe_value = weater_data.fristDayCurrTemperature;
+                int tempe_max = weater_data.dayTemperatureMax;
+                int tempe_min = weater_data.dayTemperatureMin;
+
+                card = (is_create == true) ? compo_cardbox_create(frm, 1, 1, 5, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+//                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
+                compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
+
+                compo_cardbox_text_set_align_center(card, 0, false);
+                compo_cardbox_text_set_forecolor(card, 0, make_color(67, 203, 248));
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 0, i18n[STR_WEATHER]);
+
+                memset(tmp, 0, sizeof(tmp));
+                if (weater_data.DayWeather[0] != WEATHER_TYPE_UNKNOWN)
+                {
+                    snprintf(tmp, sizeof(tmp), "%d", tempe_value);
+                }
+                else
+                {
+                    snprintf(tmp, sizeof(tmp), "--");
+                }
+                compo_cardbox_text_set_align_center(card, 1, false);
+                compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_48_BIN);
+                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 60-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
+                compo_cardbox_text_set(card, 1, tmp);
+
+                compo_cardbox_text_set_align_center(card, 2, false);
+                compo_cardbox_text_set_location(card, 2, (18 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 61-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 2, "°C");
+
+                memset(tmp, 0, sizeof(tmp));
+                if (weater_data.DayWeather[0] != WEATHER_TYPE_UNKNOWN)
+                {
+                    snprintf(tmp, sizeof(tmp), "%d/%d°C", tempe_max, tempe_min);
+                }
+                else
+                {
+                    snprintf(tmp, sizeof(tmp), "--/--°C");
+                }
+                compo_cardbox_text_set_align_center(card, 3, false);
+                compo_cardbox_text_set_location(card, 3, 18 - CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 3, tmp);
+
+
+                const u8 weather_list[] =
+                {
+                    STR_UNKNOWN,           //0 },                //未知
+                    STR_SUNNY,             //1  },                //晴天
+                    STR_CLOUDY,            //2  },                //多云
+                    STR_OVERCAST,          //3  },                //阴天
+                    STR_MODERATE_RAIN,     //4  },                //阵雨
+                    STR_RAINY_SHOWERS,     //5  },                //雷阵雨
+                    STR_SLEET,             //6  },                //雨夹雪
+                    STR_DRIZZLE,           //7  },                //小雨
+                    STR_HEAVY_RAIN,        //8  },                //大雨
+                    STR_RAINY,             //9  },                //雪
+                    STR_SAND_AND_DUST,     //10  },                //沙尘暴
+                    STR_HAZE,              //11  },                //雾霾
+                    STR_WINDY,             //12  },                //大风
+                    STR_SUNNY,             //13  },                //明夜
+                    STR_CLOUDY,            //14  },                //云遮月
+                    STR_RAINY_SHOWERS,     //15  },                //阵雨夜
+                    STR_RAINY_SHOWERS,     //16  },                //阵雨夜
+                };
+                compo_cardbox_text_set_align_center(card, 4, false);
+                compo_cardbox_text_set_location(card, 4, 274 - CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 4, i18n[weather_list[weater_data.DayWeather[0]]]);
+
+
+                const u32 future_weather_icon[16] =
+                {
+                    UI_BUF_I341001_12_WEATHER_WEATHER_00_UNKNOWEN_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_01_SUNNY_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_02_CLOUDY_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_03_OVERCAST_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_04_SHOWER_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_05_T_STORM_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_06_SLEET_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_07_LIGHT_RAIN_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_08_HEAVY_RAIN_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_09_SNOW_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_10_SAND_STORM_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_11_HAZE_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_12_WINDY_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_13_NIGHT_SUNNY_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_14_NIGHT_CLOUDY_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_15_NIGHT_RAIN_BIN,
+                };
+                compo_cardbox_icon_set_location(card, 0, 288+40/2-CARD_WIDTH/2, 61+40/2-CARD_HEIGHT/2, 40, 40);
+                compo_cardbox_icon_set(card, 0, future_weather_icon[weater_data.DayWeather[0]]);
+
+            }
+            break;
+
+            case FUNC_SLEEP:
+            {
+                card = (is_create == true) ? compo_cardbox_create(frm, 4, 1, 2, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+//                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
+                compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
+
+                compo_cardbox_text_set_forecolor(card, 0, make_color(192,67,255));
+                compo_cardbox_text_set_align_center(card, 0, false);
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 0, i18n[STR_SLEEP]);
+
+                compo_cardbox_text_set_align_center(card, 1, false);
+                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 64-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 1, "无数据");
+
+                compo_cardbox_icon_set_location(card, 0, 16+315/2-CARD_WIDTH/2, 118+20/2-CARD_HEIGHT/2, 315, 20);
+                compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_SLEEP_BG_BIN);
+
+            }
+            break;
+
+            case FUNC_SPORT_HISTORY:
+            {
+
+                u16 sport_type = 0;
+                u16 sport_timer = 0;
+
+                card = (is_create == true) ? compo_cardbox_create(frm, 1, 0, 3, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+//                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
+                compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
+
+                compo_cardbox_text_set_forecolor(card, 0, make_color(160,254,0));
+                compo_cardbox_text_set_align_center(card, 0, false);
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 0, i18n[STR_EXERCISE_RECODE]);
+
+                memset(tmp, 0, sizeof(tmp));
+                if (sport_type)
+                {
+                    snprintf(tmp, sizeof(tmp), "%s", "户外跑步");
+                }
+                else
+                {
+                    snprintf(tmp, sizeof(tmp), "无数据");
+                }
+                compo_cardbox_text_set_align_center(card, 1, false);
+                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (sport_type ? 74 : 58)-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 1, tmp);
+
+                memset(tmp, 0, sizeof(tmp));
+                if (sport_type)
+                {
+                    snprintf(tmp, sizeof(tmp), "%02d:%02d%s", 12, 0, "上午");
+                    compo_cardbox_text_set_visible(card, 2, true);
+                }
+                else
+                {
+                    compo_cardbox_text_set_visible(card, 2, false);
+                }
+                compo_cardbox_text_set_align_center(card, 2, false);
+                compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 2, tmp);
+
+            }
+            break;
+
+            case FUNC_WOMEN_HEALTH:
+            {
+
+                u16 women_state = 0;
+
+                card = (is_create == true) ? compo_cardbox_create(frm, 1, 0, 3, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+//                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
+                compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
+
+                compo_cardbox_text_set_forecolor(card, 0, make_color(246,34,199));
+                compo_cardbox_text_set_align_center(card, 0, false);
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 0, i18n[STR_WOMEN_HEALTH]);
+
+                memset(tmp, 0, sizeof(tmp));
+                if (women_state)
+                {
+                    snprintf(tmp, sizeof(tmp), "%s", "月经期");
+                }
+                else
+                {
+                    snprintf(tmp, sizeof(tmp), "无记录");
+                }
+                compo_cardbox_text_set_align_center(card, 1, false);
+                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (women_state ? 74 : 58)-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 1, tmp);
+
+                memset(tmp, 0, sizeof(tmp));
+                if (women_state)
+                {
+                    snprintf(tmp, sizeof(tmp), "%s", "当前周期");
+                    compo_cardbox_text_set_visible(card, 2, true);
+                }
+                else
+                {
+                    compo_cardbox_text_set_visible(card, 2, false);
+                }
+                compo_cardbox_text_set_align_center(card, 2, false);
+                compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 2, tmp);
+
+            }
+            break;
+
+            case FUNC_STOPWATCH:
+                card = (is_create == true) ? compo_cardbox_create(frm, 1, 2, 2, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+//                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
+                compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
+                compo_cardbox_text_set_align_center(card, 0, false);
+                compo_cardbox_text_set_forecolor(card, 0, make_color(255, 177, 0));
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 0, i18n[STR_STOP_WATCH]);
+
+                compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_38_BIN);
+                compo_cardbox_text_set_align_center(card, 1, false);
+                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 92-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
+                compo_cardbox_text_set(card, 1, "00:00.00");
+
+                compo_cardbox_icon_set_location(card, 0, 261+68/2-CARD_WIDTH/2, 72+68/2-CARD_HEIGHT/2, 68, 68);
+                compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_STOPWATCH_PAUSE_BIN);
+
+                break;
+
+            case FUNC_TIMER:
+                card = (is_create == true) ? compo_cardbox_create(frm, 1, 4, 5, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+//                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
+                compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
+                compo_cardbox_text_set_align_center(card, 0, false);
+                compo_cardbox_text_set_forecolor(card, 0, make_color(34, 152, 255));
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
+                compo_cardbox_text_set(card, 0, i18n[STR_TIMER]);
+
+                for (int i=0; i<4; i++)
+                {
+                    compo_cardbox_icon_set_location(card, i, 17+68/2+80*i-CARD_WIDTH/2, 71+68/2-CARD_HEIGHT/2, 68, 68);
+                    compo_cardbox_icon_set(card, i, UI_BUF_I341001_23_WIDGETS_TIMER_BG_BIN);
+                }
+
+                for(int i=1; i<5; i++)
+                {
+                    compo_cardbox_text_set_location(card, i, 17+68/2+80*(i-1)-CARD_WIDTH/2, 71+68/2-CARD_HEIGHT/2, 68, widget_text_get_height());
+                    snprintf(tmp, sizeof(tmp), "%d分", i);
+                    compo_cardbox_text_set(card, i, tmp);
+                }
+
+
+                break;
+
+            case FUNC_WORLD_CLOCK:
+                card = (is_create == true) ? compo_cardbox_create(frm, 1, 0, 5, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+//                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
+                compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
+                compo_cardbox_text_set_align_center(card, 0, false);
+                compo_cardbox_text_set_forecolor(card, 0, make_color(72, 222, 255));
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
+                compo_cardbox_text_set(card, 0, i18n[STR_WORLD_CLOCK]);
+
+                compo_cardbox_text_set_align_center(card, 1, false);
+                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 56-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
+                compo_cardbox_text_set(card, 1, "请前往App添加城市");
+                break;
+        }
+
+        if (card != NULL && is_create == true)
+        {
+            compo_setid(card, COMPO_ID_CARD_START+i);
+        }
+    }
 }
 
 static void func_mini_compo_card_update(s32 ofs_y, bool creating)
@@ -194,7 +802,6 @@ static void func_mini_compo_card_update(s32 ofs_y, bool creating)
     component_t *compo = (component_t *)compo_pool_get_top();
     while (compo != NULL )
     {
-
         switch (compo->id)
         {
             case COMPO_ID_BTN_VOICE:
@@ -226,7 +833,7 @@ static void func_mini_compo_card_update(s32 ofs_y, bool creating)
                     card_id = compo->id - COMPO_ID_CARD_START;
                     x = GUI_SCREEN_CENTER_X;
                     card_y = y = CARD_START_POS_Y + (CARD_HEIGHT + CARD_GAP) * (func_cb.mini_sort_cnt-1-card_id);
-                    printf("[update] id[%d], xy[%d,%d]\n", card_id, x, y);
+//                    printf("[update] id[%d], xy[%d,%d]\n", card_id, x, y);
                     w = CARD_WIDTH;
                     h = CARD_HEIGHT;
                     card_id += 2;
@@ -332,15 +939,11 @@ compo_form_t* func_mini_compo_card_form_create(void)
 {
     compo_form_t* frm = compo_form_create(true);
 
-    compo_button_t* edit_btn = compo_button_create_by_image(frm, UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_ICON_BTN_CUSTOM_BIN);
+    compo_button_t* edit_btn = compo_button_create_by_image(frm, UI_BUF_I341001_23_WIDGETS_EDIT_BIN);
 //    compo_button_set_pos(edit_btn, GUI_SCREEN_CENTER_X, CARD_START_POS_Y + (CARD_HEIGHT + CARD_GAP) * (func_cb.mini_sort_cnt-1) + CARD_HEIGHT/2);
     compo_setid(edit_btn, COMPO_ID_BTN_EDIT);
 
-    for (int i=0; i<func_cb.mini_sort_cnt; i++)
-    {
-        compo_cardbox_t* card = func_mini_compo_card_create_by_sta(frm, func_cb.mini_tbl_sort[func_cb.mini_sort_cnt-1-i]);
-        compo_setid(card, COMPO_ID_CARD_START+i);
-    }
+    func_mini_compo_card_create_o_update(frm, true);
 
     compo_picturebox_t* pic = compo_picturebox_create(frm, UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_VOICE_ASSISTANT_BIN);
 //    compo_picturebox_set_location(pic, GUI_SCREEN_CENTER_X, VOICE_POS_Y, VOICE_PIC_WID, VOICE_PIC_HEI);
@@ -359,6 +962,175 @@ static s16 func_mini_compo_card_limit_y(s16 ofs_y)
 {
     ofs_y = MIN(DRAG_Y_MAX, MAX(DRAG_Y_MIN, ofs_y));
     return ofs_y;
+}
+
+//获取点击的卡片组件id
+static u16 func_mini_compo_card_get_btn_id(point_t pt)
+{
+    u16 id = ID_NULL;
+    component_t *compo = (component_t *)compo_pool_get_bottom();
+    while (compo != NULL)
+    {
+        if (compo->type == COMPO_TYPE_CARDBOX)
+        {
+            compo_cardbox_t* card = (compo_cardbox_t*)compo;
+            rect_t rect = compo_cardbox_get_absolute(card);
+            if (compo_cardbox_get_visible(card) && abs_s(pt.x - rect.x) * 2 <= rect.wid && abs_s(pt.y - rect.y) * 2 <= rect.hei)
+            {
+                id = card->id;
+            }
+        }
+
+        if (compo->type <= COMPO_TYPE_PROGRESSBAR && compo->type > COMPO_TYPE_NONE)
+        {
+            compo = compo_get_next(compo);          //遍历组件
+        }
+        else
+        {
+            return ID_NULL;
+        }
+    }
+    return id;
+}
+
+static void func_mini_compo_card_click(void)
+{
+    int btn_id = compo_get_button_id();
+    u8 func_jump = FUNC_NULL;
+    point_t pt = ctp_get_sxy();
+    u16 compo_id = func_mini_compo_card_get_btn_id(pt);
+    printf("click compo_id:%d\n", compo_id);
+
+    if (compo_id != ID_NULL)
+    {
+        compo_cardbox_t* card = compo_getobj_byid(compo_id);
+        u8 card_sort_idx = (func_cb.mini_sort_cnt - 1) - (compo_id - COMPO_ID_CARD_START);
+        printf("idx[%d] sta[%d]\n", card_sort_idx, func_cb.mini_tbl_sort[card_sort_idx]);
+
+        switch (func_cb.mini_tbl_sort[card_sort_idx])
+        {
+            case FUNC_ACTIVITY:
+                func_jump = FUNC_ACTIVITY;
+                break;
+
+            case FUNC_BT:
+            {
+                rect_t play_rect = compo_cardbox_get_icon_absolute(card, 1);
+                rect_t pre_rect = compo_cardbox_get_icon_absolute(card, 2);
+                rect_t next_rect = compo_cardbox_get_icon_absolute(card, 3);
+                if (abs_s(pt.x - play_rect.x) * 2 <= (play_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - play_rect.y) * 2 <= (play_rect.hei + CLICK_ICON_AREA_SIZE))
+                {
+                    //播放音乐
+                    printf("FUNC_BT play btn click\n");
+                    if(ble_is_connect() || uteModuleCallBtIsConnected())
+                    {
+                        uteModuleMusicCtrlPaused(false);
+                    }
+                }
+                else if (abs_s(pt.x - pre_rect.x) * 2 <= (pre_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - pre_rect.y) * 2 <= (pre_rect.hei + CLICK_ICON_AREA_SIZE))
+                {
+                    //上一首
+                    printf("FUNC_BT pre btn click\n");
+                    if(ble_is_connect() || uteModuleCallBtIsConnected())
+                    {
+                        uteModuleMusicCtrl(false, true, false);
+                    }
+                }
+                else if (abs_s(pt.x - next_rect.x) * 2 <= (next_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - next_rect.y) * 2 <= (next_rect.hei + CLICK_ICON_AREA_SIZE))
+                {
+                    //下一首
+                    printf("FUNC_BT pre btn click\n");
+                    if(ble_is_connect() || uteModuleCallBtIsConnected())
+                    {
+                        uteModuleMusicCtrl(true, true, false);
+                    }
+                }
+                else
+                {
+                    func_jump = FUNC_BT;
+                }
+            }
+            break;
+
+            case FUNC_HEARTRATE:
+                func_jump = FUNC_HEARTRATE;
+                break;
+
+            case FUNC_BLOOD_OXYGEN:
+                func_jump = FUNC_BLOOD_OXYGEN;
+                break;
+
+            case FUNC_PRESSURE:
+                func_jump = FUNC_PRESSURE;
+                break;
+
+            case FUNC_ALARM_CLOCK:
+                func_jump = FUNC_ALARM_CLOCK;
+                break;
+
+            case FUNC_WEATHER:
+                func_jump = FUNC_WEATHER;
+                break;
+
+            case FUNC_SLEEP:
+                func_jump = FUNC_SLEEP;
+                break;
+
+            case FUNC_SPORT_HISTORY:
+                func_jump = FUNC_SPORT_HISTORY;
+                break;
+
+            case FUNC_WOMEN_HEALTH:
+                func_jump = FUNC_WOMEN_HEALTH;
+                break;
+
+            case FUNC_STOPWATCH:
+                func_jump = FUNC_STOPWATCH;
+                break;
+
+            case FUNC_TIMER:
+                func_jump = FUNC_TIMER;
+                break;
+
+            case FUNC_WORLD_CLOCK:
+                func_jump = FUNC_WORLD_CLOCK;
+                break;
+        }
+
+    }
+    else if (btn_id != ID_NULL)
+    {
+        switch (btn_id)
+        {
+            case COMPO_ID_BTN_VOICE:
+                printf("COMPO_ID_BTN_VOICE\n");
+                func_jump = FUNC_VOICE;
+                break;
+
+            case COMPO_ID_BTN_EDIT:
+                printf("COMPO_ID_BTN_EDIT\n");
+                func_jump = FUNC_QUICK_CARD_SETTING;
+                break;
+
+            default:
+                break;
+        }
+    }
+
+    if (func_jump != FUNC_NULL)
+    {
+        func_switch_to(func_jump, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO);  //切换动画
+//        func_cb.sta = func_jump;  //直接跳转
+    }
+}
+
+//设置页面偏移位置
+static void func_mini_compo_card_set_offs(s16 ofs_y)
+{
+    f_mini_compo_card_t *f_mini_compo_card = (f_mini_compo_card_t*)func_cb.f_cb;
+
+    f_mini_compo_card->ofs_y = ofs_y;
+    func_mini_compo_card_update(f_mini_compo_card->ofs_y, false);
 }
 
 static void func_mini_compo_card_process(void)
@@ -388,16 +1160,80 @@ static void func_mini_compo_card_process(void)
             s16 last_dy = ctp_get_last_dxy().y;
             s16 to_y = f_mini_compo_card->ofs_y + (last_dy * DRAG_AUTO_SPEED);
 //            f_mini_compo_card->moveto_y =
-            f_mini_compo_card->flag_move_auto = true;
+
+            if (to_y >= DRAG_Y_MAX)
+            {
+                f_mini_compo_card->moveto_y = DRAG_Y_MAX;  //回弹效果
+            }
+            else if (to_y <= DRAG_Y_MIN)
+            {
+                f_mini_compo_card->moveto_y = DRAG_Y_MIN;
+            }
+            else
+            {
+                f_mini_compo_card->moveto_y = to_y;//f_mini_compo_card->ofs_y;
+            }
+
+            f_mini_compo_card->flag_move_auto = (func_cb.mini_sort_cnt == 1) ? false : true;
             f_mini_compo_card->tick = tick_get();
         }
     }
     else if (f_mini_compo_card->flag_move_auto)
     {
         //自动移动
+        if (f_mini_compo_card->ofs_y == f_mini_compo_card->moveto_y)
+        {
+            if (f_mini_compo_card->ofs_y < SPRING_Y_MIN)
+            {
+                f_mini_compo_card->moveto_y = SPRING_Y_MIN;
+            }
+            else if (f_mini_compo_card->ofs_y > SPRING_Y_MAX)
+            {
+                f_mini_compo_card->moveto_y = SPRING_Y_MAX;
+            }
+            else
+            {
+                f_mini_compo_card->flag_move_auto = false;            //移动完成
+                f_mini_compo_card->moveto_card = f_mini_compo_card->focus_card;
+            }
+        }
+        else if (tick_check_expire(f_mini_compo_card->tick, FOCUS_AUTO_TICK_EXPIRE))
+        {
+            printf("[%d]--move_to->[%d] [%d,%d]\n", f_mini_compo_card->ofs_y, f_mini_compo_card->moveto_y, SPRING_Y_MIN, SPRING_Y_MAX);
+            s16 dy;
+            f_mini_compo_card->tick = tick_get();
+            dy = f_mini_compo_card->moveto_y - f_mini_compo_card->ofs_y;
+            if (dy > 0)
+            {
+                if (dy > FOCUS_AUTO_STEP * FOCUS_AUTO_STEP_DIV)
+                {
+                    dy = dy / FOCUS_AUTO_STEP_DIV;
+                }
+                else if (dy > FOCUS_AUTO_STEP)
+                {
+                    dy = FOCUS_AUTO_STEP;
+//                } else {
+//                    dy = 1;
+                }
+            }
+            else if (dy < 0)
+            {
+                if (dy < -FOCUS_AUTO_STEP * FOCUS_AUTO_STEP_DIV)
+                {
+                    dy = dy / FOCUS_AUTO_STEP_DIV;
+                }
+                else if (dy < -FOCUS_AUTO_STEP)
+                {
+                    dy = -FOCUS_AUTO_STEP;
+//                } else {
+//                    dy = -1;
+                }
+            }
+            func_mini_compo_card_set_offs(f_mini_compo_card->ofs_y + dy);
+        }
     }
 
-
+    func_mini_compo_card_create_o_update(func_cb.frm_main, false);
     func_process();
 }
 
@@ -407,7 +1243,20 @@ static void func_mini_compo_card_message(size_msg_t msg)
 
     if (f_mini_compo_card->flag_drag)
     {
-        evt_message(msg);       //拖动中，只处理部分消息
+        switch (msg)
+        {
+            case MSG_CTP_CLICK:
+                func_mini_compo_card_click();
+                break;
+
+            case MSG_CTP_SHORT_LEFT:
+                func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT);
+                break;
+
+            default:
+                evt_message(msg);       //拖动中，只处理部分消息
+                break;
+        }
         return;
     }
     else if (f_mini_compo_card->flag_move_auto)
@@ -415,7 +1264,7 @@ static void func_mini_compo_card_message(size_msg_t msg)
         switch (msg)
         {
             case MSG_CTP_TOUCH:   //自动移动过程中，触屏停止
-                f_mini_compo_card->flag_drag = true;
+                f_mini_compo_card->flag_drag = func_cb.mini_sort_cnt == 1 ? false : true;
                 f_mini_compo_card->flag_move_auto = false;
                 break;
 
@@ -433,6 +1282,14 @@ static void func_mini_compo_card_message(size_msg_t msg)
                 }
                 break;
 
+            case MSG_CTP_SHORT_LEFT:
+                func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT);
+                break;
+
+            case MSG_CTP_CLICK:
+                func_mini_compo_card_click();
+                break;
+
             default:
                 evt_message(msg);
                 break;
@@ -443,7 +1300,7 @@ static void func_mini_compo_card_message(size_msg_t msg)
     switch (msg)
     {
         case MSG_CTP_CLICK:
-//            func_clock_sub_card_click_handler();
+            func_mini_compo_card_click();
             break;
 
         case MSG_CTP_SHORT_UP:
@@ -451,12 +1308,14 @@ static void func_mini_compo_card_message(size_msg_t msg)
 //            if (msg == MSG_CTP_SHORT_DOWN && ctp_get_sxy().y < EXIT_Y_MAX) {   //下滑返回到时钟主界面
 //                func_clock_sub_card_switch_to_clock(false);
 //            } else {
-            f_mini_compo_card->flag_drag = true;
+            f_mini_compo_card->flag_drag = func_cb.mini_sort_cnt == 1 ? false : true;
             f_mini_compo_card->flag_move_auto = false;
 //            }
             break;
 
         case MSG_CTP_SHORT_LEFT:
+            func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT);
+            break;
         case MSG_CTP_SHORT_RIGHT:
         case MSG_CTP_LONG:
             break;

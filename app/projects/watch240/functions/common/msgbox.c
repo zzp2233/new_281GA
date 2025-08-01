@@ -6,6 +6,7 @@
 #include "ute_module_message.h"
 #include "ute_module_charencode.h"
 #include "ute_module_systemtime.h"
+#include "ute_module_sport.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -1616,7 +1617,6 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                         snprintf(str_buff, 20, "%02d:%02d PM", hour_num, min_num);//, i18n[STR_PM]);
                     }
                 }
-#endif
                 else
                 {
                     snprintf(str_buff, 20, "%02d:%02d", hour_num, min_num);
@@ -1634,6 +1634,47 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 //title
                 compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本
                 compo_textbox_set_location(txt_title, GUI_SCREEN_CENTER_X, 380, 300, 50);  //调整文本位置
+                compo_textbox_set(txt_title, title);
+            }
+#endif
+            else if (sys_cb.cover_index == REMIND_COVER_GOAL)
+            {
+                ute_module_target_notify_data_t todayTarget;
+                uteModuleSportGetTodayTargetNotifyData(&todayTarget);
+
+                compo_form_add_image(frm, func_cover_get_pic_res_addr(msg_type),
+                                     GUI_SCREEN_CENTER_X,
+                                     func_cover_get_pic_y(msg_type));  //需要更替为弹窗图标
+                if (todayTarget.todayTargetNotifyType.isTodayDistanceTargetNotify)
+                {
+                    compo_form_add_image(frm, UI_BUF_I341001_REMIND_GOAL_BIN, GUI_SCREEN_CENTER_X, 146);
+
+                }
+                else if (todayTarget.todayTargetNotifyType.isTodayExerciseTimeTargetNotify)
+                {
+                    compo_form_add_image(frm, UI_BUF_I341001_REMIND_GOAL_BIN, GUI_SCREEN_CENTER_X, 146);
+                }
+                else if (todayTarget.todayTargetNotifyType.isTodayKcalTargetNotify)
+                {
+                    compo_form_add_image(frm, UI_BUF_I341001_REMIND_GOAL_BIN, GUI_SCREEN_CENTER_X, 146);
+                }
+                else
+                {
+                    compo_form_add_image(frm, UI_BUF_I341001_REMIND_GOAL_BIN, GUI_SCREEN_CENTER_X, 146);
+                }
+
+                //msg1
+                compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
+                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
+                                           func_cover_get_txt_y(msg_type),
+                                           GUI_SCREEN_WIDTH/1.1, widget_text_get_max_height());              //调整文本位置
+                compo_textbox_set(txt_msg, msg);
+
+                //title
+                compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本
+                compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X,
+                                      func_cover_get_title_txt_y(msg_type));
+                //compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_38_BIN);
                 compo_textbox_set(txt_title, title);
             }
             else

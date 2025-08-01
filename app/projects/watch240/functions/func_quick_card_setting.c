@@ -8,6 +8,8 @@
 #define TRACE(...)
 #endif
 
+#define MAX_SHOW_CNT                    9
+
 #define CARD_SETTING_ITEM_CNT           13
 
 #define CARD_ADD_TEXT_POS_X             15
@@ -28,7 +30,7 @@
 #define UI_UP_DIS_BIN                   UI_BUF_I341001_28_SET_CARD_SETTINGS_UP_DIS_BIN
 
 #define UI_ADD_EN_BIN                   UI_BUF_I341001_28_SET_CARD_SETTINGS_ADD_BIN
-#define UI_ADD_DIS_BIN                  UI_BUF_I341001_28_SET_CARD_SETTINGS_ADD_BIN
+#define UI_ADD_DIS_BIN                  0//UI_BUF_I341001_28_SET_CARD_SETTINGS_ADD_BIN
 
 #define UI_DEL_EN_BIN                   UI_BUF_I341001_28_SET_CARD_SETTINGS_REDUCE_BIN
 #define UI_DEL_DIS_BIN                  UI_BUF_I341001_28_SET_CARD_SETTINGS_REDUCE_BIN
@@ -183,7 +185,7 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
             compo_cardbox_icon_set(card, 0, (i == 0)? UI_UP_DIS_BIN : UI_UP_EN_BIN);
             compo_cardbox_icon_set_visible(card, 0, false);
             compo_cardbox_icon_set_location(card, 1, CO_ELEM_POS_MAP(311+38/2, CARD_HEIGHT/2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 38, 38);
-            compo_cardbox_icon_set(card, 1, (i == 0)? UI_ADD_DIS_BIN : UI_ADD_EN_BIN);
+            compo_cardbox_icon_set(card, 1, (card_info.added_cnt >= MAX_SHOW_CNT)? UI_ADD_DIS_BIN : UI_ADD_EN_BIN);
             compo_cardbox_text_set_align_center(card, 0, false);
             compo_cardbox_text_set_location(card, 0, CO_ELEM_POS_MAP(19, CARD_HEIGHT/2-46/2+2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 180, 46);
             compo_cardbox_text_set_forecolor(card, 0, (i == 0)? TEXT_COLOR_DIS : TEXT_COLOR_EN);
@@ -339,6 +341,16 @@ static void func_card_setting_click(void)
                 }
             }
 
+            if (card_info.added_cnt < MAX_SHOW_CNT)
+            {
+                card_info.added_cnt++;
+                card_info.unadd_cnt--;
+            }
+            else
+            {
+                return;
+            }
+
             for(int i=0; i<CARD_SETTING_ITEM_CNT; i++)
             {
                 printf("[%d,%d] ",tmp_card_str[i].str_id, tmp_card_str[i].func_sta);
@@ -346,9 +358,6 @@ static void func_card_setting_click(void)
                 card_info.card_str_sta[i].str_id = tmp_card_str[i].str_id;
             }
             printf("\n");
-
-            card_info.added_cnt++;
-            card_info.unadd_cnt--;
         }
     }
 

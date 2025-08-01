@@ -11,14 +11,14 @@ __base = 0x10000000;
 __bram_vma = 0x10C00; //加大6K个ble_cache
 __cram_vma = 0x1C400; //0x1AC00;
 __sram_vma = 0x20400; //0x1EC00;
-__disp_vma = 0x50000 - 0x800;
+__disp_vma = 0x50000 - 0x800 - 0x800 - 0x800;
 __aram_vma = 0x68000;
 __dram_vma = 0x6C000;
 __eram_vma = 0x6F000;
 
 __comm_vma = __sram_vma;
-__sram_size = 191k - 2K;
-__disp_size = 96k + 2K;
+__sram_size = 191k - 2K - 2K - 2K;
+__disp_size = 96k + 2K + 2K + 2K;
 
 //复用6K AINS3的空间
 __dnn_vma = __cram_vma + 0x2800;

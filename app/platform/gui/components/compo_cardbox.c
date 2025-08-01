@@ -89,10 +89,10 @@ void compo_cardbox_icon_cut(compo_cardbox_t *cardbox, u8 idx, u8 index, u8 total
     widget_image_t *img = cardbox->icon[idx] ;
     if (img && idx < CARD_ICON_MAX && total_cnt && index < total_cnt)
     {
-        rect_t rect = widget_get_location(img);
+//        rect_t rect = widget_get_location(img);
         area_t area = widget_image_get_size(img);
         widget_image_cut(img, 0, index * (area.hei / total_cnt), area.wid, area.hei / total_cnt);
-        widget_set_size(img, rect.wid, rect.hei);
+//        widget_set_size(img, rect.wid, rect.hei);
     }
 }
 
