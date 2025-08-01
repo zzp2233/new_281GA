@@ -1,6 +1,6 @@
 #include "include.h"
 
-#if 1
+#if UTE_MODULE_SCREENS_QUICKLY_SET_SUPPORT
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -536,4 +536,4 @@ void func_quick_card_setting(void)
     func_card_setting_exit();
 }
 
-#endif
+#endif //UTE_MODULE_SCREENS_QUICKLY_SET_SUPPORT

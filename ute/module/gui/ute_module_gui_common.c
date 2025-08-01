@@ -276,23 +276,80 @@ uint16_t uteModuleGuiCommonScreenSaverTimeBucketIsOpen(void)
 }
 
 /**
- * @brief        设置息屏表盘时间段
+ * @brief        设置当前修改的时间是开始时间还是结束时间
  * @details
- * @param[in]    startMin: 开始分钟
- * @param[in]    endMin: 结束分钟
- * @return       void
+ * @param[in]    isStart true:开始时间  false:结束时间
+ * @return       void*
  * @author       Wang.Luo
  * @date         2025-08-01
  */
-void uteModuleGuiCommonSetScreenSaverTimeBucket(uint16_t startMin, uint16_t endMin)
+void uteModuleGuiCommonSetScreenSaverTimeBucketType(bool isStart)
 {
-    if (uteModuleGuiCommonData.displayCtrl.screenSaverStartTimeHourMin != startMin || uteModuleGuiCommonData.displayCtrl.screenSaverEndTimeHourMin != endMin)
+    uteModuleGuiCommonData.displayCtrl.setScreenSaverType = isStart;
+}
+
+/**
+ * @brief        获取当前修改的时间是开始时间还是结束时间
+ * @details
+ * @return       bool true:开始时间  false:结束时间
+ * @author       Wang.Luo
+ * @date         2025-08-01
+ */
+bool uteModuleGuiCommonCurrSetTimeBucketTypeIsStart(void)
+{
+    return uteModuleGuiCommonData.displayCtrl.setScreenSaverType;
+}
+
+/**
+ * @brief        设置息屏表盘生效时间段
+ * @details
+ * @param[in]    hour 小时
+ * @param[in]    min 分钟
+ * @return       void*
+ * @author       Wang.Luo
+ * @date         2025-08-01
+ */
+void uteModuleGuiCommonSetScreenSaverTimeBucket(uint8_t hour, uint8_t min)
+{
+    uint16_t timeBucket = hour * 60 + min;
+    if (uteModuleGuiCommonData.displayCtrl.setScreenSaverType)
     {
-        uteModuleGuiCommonData.displayCtrl.screenSaverStartTimeHourMin = startMin;
-        uteModuleGuiCommonData.displayCtrl.screenSaverEndTimeHourMin = endMin;
-        uteModuleGuiCommonSaveConfig();
+        if (timeBucket != uteModuleGuiCommonData.displayCtrl.screenSaverStartTimeHourMin)
+        {
+            uteModuleGuiCommonData.displayCtrl.screenSaverStartTimeHourMin = timeBucket;
+            uteModuleGuiCommonSaveConfig();
+        }
     }
-    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,startMin:%d,endMin:%d", __func__, startMin, endMin);
+    else
+    {
+        if (timeBucket != uteModuleGuiCommonData.displayCtrl.screenSaverEndTimeHourMin)
+        {
+            uteModuleGuiCommonData.displayCtrl.screenSaverEndTimeHourMin = timeBucket;
+            uteModuleGuiCommonSaveConfig();
+        }
+    }
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,startMin:%d,endMin:%d", __func__, uteModuleGuiCommonData.displayCtrl.screenSaverStartTimeHourMin, uteModuleGuiCommonData.displayCtrl.screenSaverEndTimeHourMin);
+}
+
+/**
+ * @brief        获取息屏表盘时间段
+ * @details
+ * @param[out]   startMin 息屏开始时间 hour*60+min
+ * @param[out]   endMin 息屏结束时间 hour*60+min
+ * @return       void*
+ * @author       Wang.Luo
+ * @date         2025-08-01
+ */
+void uteModuleGuiCommonGetScreenSaverTimeBucket(uint16_t *startMin, uint16_t *endMin)
+{
+    if (startMin)
+    {
+        *startMin = uteModuleGuiCommonData.displayCtrl.screenSaverStartTimeHourMin;
+    }
+    if (endMin)
+    {
+        *endMin = uteModuleGuiCommonData.displayCtrl.screenSaverEndTimeHourMin;
+    }
 }
 
 #endif

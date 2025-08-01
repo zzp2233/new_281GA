@@ -259,7 +259,6 @@ static void func_display_sub_set_button_click(void)
     f_display_sub_set_t *f_display_set = (f_display_sub_set_t *) func_cb.f_cb;
     u8 hour = f_display_set->hour;
     u8 min  = f_display_set->min;
-    u16 hourmin = 0;
     int id = compo_get_button_id();
     switch (id)
     {
@@ -276,9 +275,8 @@ static void func_display_sub_set_button_click(void)
                     if(hour!=0)hour+=12;
                 }
             }
-            hourmin = (hour << 8) | (min & 0xff);
 
-            //uteModuleLiftWristSetTime(hourmin);
+            uteModuleGuiCommonSetScreenSaverTimeBucket(hour, min);
 
             uteTaskGuiStartScreen(FUNC_DISPLAY_TIME_PERIOD, 0, __func__);
         }

@@ -1,6 +1,7 @@
 #include "include.h"
 #include "func.h"
 #include "ute_module_systemtime.h"
+#include "ute_module_gui_common.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -81,8 +82,11 @@ compo_form_t *func_display_time_period_form_create(void)
     compo_cardbox_text_set(cardbox, 0, i18n[STR_DISTURD_TIM_START]);
     compo_cardbox_text_set_align_center(cardbox, 0, false);
 
-    u8 hour = 18;
-    u8 min  = 30;
+    u16 startMin = 0;
+    u16 endMin = 0;
+    uteModuleGuiCommonGetScreenSaverTimeBucket(&startMin, &endMin);
+    u8 hour = startMin / 60;
+    u8 min  = startMin % 60;
     u8 am_pm = 0;
     func_hour_format_t hour_cov = func_convert_to_12hour(hour);
     hour = hour_cov.hour;
@@ -119,8 +123,8 @@ compo_form_t *func_display_time_period_form_create(void)
     compo_cardbox_text_set(cardbox, 0, i18n[STR_DISTURD_TIM_END]);
     compo_cardbox_text_set_align_center(cardbox, 0, false);
 
-    hour = 0;//uteModuleLiftWristGetTime(LIFT_WRIST_START_TIME) >> 8 & 0xff;
-    min = 0;//uteModuleLiftWristGetTime(LIFT_WRIST_START_TIME) & 0xff;
+    hour = endMin / 60;
+    min = endMin % 60;
     hour_cov = func_convert_to_12hour(hour);
     hour = hour_cov.hour;
     am_pm = hour_cov.am_pm;
@@ -196,10 +200,12 @@ static void func_time_period_button_click(void)
     {
         if (compo_id == COMPO_CARD_1)
         {
+            uteModuleGuiCommonSetScreenSaverTimeBucketType(true);
             uteTaskGuiStartScreen(FUNC_DISPLAY_SUB_SET, 0, __func__);
         }
         if (compo_id == COMPO_CARD_2)
         {
+            uteModuleGuiCommonSetScreenSaverTimeBucketType(false);
             uteTaskGuiStartScreen(FUNC_DISPLAY_SUB_SET, 0, __func__);
         }
     }

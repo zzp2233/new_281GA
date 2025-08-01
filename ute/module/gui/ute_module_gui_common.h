@@ -57,6 +57,7 @@ typedef struct
     uint16_t screenSaverTimeBucket; // 息屏显示时间段开关
     uint16_t screenSaverStartTimeHourMin;
     uint16_t screenSaverEndTimeHourMin;
+    bool setScreenSaverType; //true 开始时间 false 结束时间
 #endif
 #if UTE_MODULE_ENCODER_SWITCH_WATCHMAIN_LOCK_SUPPORT
     bool isWatchMainLock;
@@ -105,6 +106,10 @@ uint16_t uteModuleGuiCommonGetTempScreenId(void);
 void uteModuleGuiCommonSetTempScreenId(uint16_t screenId);
 void uteModuleGuiCommonScreenSaverUpdateCb(void);
 bool uteModuleGuiCommonCurrIsScreenSaverTimeBucket(void);
+void uteModuleGuiCommonGetScreenSaverTimeBucket(uint16_t *startMin, uint16_t *endMin);
+void uteModuleGuiCommonSetScreenSaverTimeBucket(uint8_t hour, uint8_t min);
+void uteModuleGuiCommonSetScreenSaverTimeBucketType(bool isStart);
+bool uteModuleGuiCommonCurrSetTimeBucketTypeIsStart(void);
 #endif
 void uteModuleGuiCommonDisplayExternalClearDepth(void);
 void uteModuleGuiCommonSetDisplayTemperatureUtil(bool isFahrenheit);

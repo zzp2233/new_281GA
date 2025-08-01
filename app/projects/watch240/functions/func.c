@@ -298,9 +298,12 @@ extern void func_clock_saver_preview(void);
 #endif
 extern void func_sort_preview(void);
 extern void func_card_setting(void);
+#if UTE_MODULE_SCREENS_QUICKLY_SET_SUPPORT
 extern void func_quick_card_setting(void);
+#endif
+#if UTE_MODULE_SCREENS_MINI_CARD_SUPPORT
 extern void func_mini_compo_card(void);
-
+#endif
 #if UTE_MODULE_SCREENS_NEW_DWON_MENU_SUPPORT
 compo_form_t *func_clock_dropdown_menu_form_create(void);
 #endif
@@ -510,9 +513,12 @@ compo_form_t *func_clock_saver_preview_form_create(void);
 #endif
 compo_form_t *func_sort_preview_form_create(void);
 compo_form_t* func_card_setting_form_create(void);
+#if UTE_MODULE_SCREENS_QUICKLY_SET_SUPPORT
 compo_form_t* func_quick_card_setting_form_create(void);
+#endif
+#if UTE_MODULE_SCREENS_MINI_CARD_SUPPORT
 compo_form_t* func_mini_compo_card_form_create(void);
-
+#endif
 bool func_music_is_play(void);
 void func_music_play(bool sta);
 
@@ -806,8 +812,12 @@ const func_t tbl_func_create[] =
 #endif
     {FUNC_SWITCH_MODE_ROTARY,           func_sort_preview_form_create},
     {FUNC_CARD_SETTING,                 func_card_setting_form_create},
+#if UTE_MODULE_SCREENS_QUICKLY_SET_SUPPORT
     {FUNC_QUICK_CARD_SETTING,           func_quick_card_setting_form_create},
+#endif
+#if UTE_MODULE_SCREENS_MINI_CARD_SUPPORT
     {FUNC_MINI_COMPO_CARD,              func_mini_compo_card_form_create},
+#endif
 };
 
 const func_t tbl_func_entry[] =
@@ -1112,8 +1122,12 @@ const func_t tbl_func_entry[] =
 #endif
     {FUNC_SWITCH_MODE_ROTARY,           func_sort_preview},
     {FUNC_CARD_SETTING,                 func_card_setting},
+#if UTE_MODULE_SCREENS_QUICKLY_SET_SUPPORT
     {FUNC_QUICK_CARD_SETTING,           func_quick_card_setting},
+#endif
+#if UTE_MODULE_SCREENS_MINI_CARD_SUPPORT
     {FUNC_MINI_COMPO_CARD,              func_mini_compo_card},
+#endif
 };
 
 AT(.text.func.process)

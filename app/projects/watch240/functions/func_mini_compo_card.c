@@ -1,16 +1,17 @@
 #include "include.h"
 
-#if 1
+#if UTE_MODULE_SCREENS_MINI_CARD_SUPPORT
 
 #include "ute_module_weather.h"
 #include "ute_module_systemtime.h"
-
+#include "ute_module_sport.h"
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
 #else
 #define TRACE(...)
 #endif
 
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 #define CARD_START_POS_Y        (96+CARD_HEIGHT/2)
 #define CARD_WIDTH      348
 #define CARD_HEIGHT     158
@@ -43,7 +44,7 @@
 #define VOICE_PIC_HEI      76
 
 #define CLICK_ICON_AREA_SIZE        20
-
+#endif
 enum
 {
     COMPO_ID_BTN_VOICE = 1,
@@ -66,9 +67,23 @@ typedef struct f_mini_compo_card_t_
     u32 tick;
 } f_mini_compo_card_t;
 
+static const int press_str[] =
+{
+    STR_RELAXED, // 轻松
+    STR_NORMAL, // 正常
+    STR_MEDIUM, // 中等
+    STR_HIGH, // 偏高
+};
 
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+extern compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM];
+extern void func_sport_list_reorder(compo_listbox_item_t *sportList);
+extern u32 func_sport_get_str(u8 sport_idx);
 static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_create)
 {
+    ute_module_sports_record_data_t sportsHistoryRecordData;
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
 //    printf("%s create\n", __func__);
     if (is_create == false)
     {
@@ -87,10 +102,10 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
             case FUNC_ACTIVITY:
             {
                 //用户数据接口
-                u16 kcal_value = 320;         //卡路里（热量）
-                u16 step_value = 6000;         //步数
-                u16 timer_value = 12;        //运动时间
-
+                u16 kcal_value = uteModuleSportGetCurrDayKcalData();         //卡路里（热量）
+                uint32_t step_value = 0;         //步数
+                u16 timer_value = uteModuleSportGetCurrDayExerciseData() / 60;        //运动时间
+                uteModuleSportGetCurrDayStepCnt(&step_value,NULL,NULL);
                 card = (is_create == true) ? compo_cardbox_create(frm, 1, 7, 3, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
 //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
@@ -208,10 +223,12 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
             case FUNC_HEARTRATE:
             {
                 //用户数据接口
-                u16 heart_rate_value = 80;
-                u16 heart_rate_max = 102;
-                u16 heart_rate_min = 82;
-
+                u16 heart_rate_value = uteModuleHeartGetHeartValue();
+                heart_rate_value = (heart_rate_value == 0xff) ? 0 : heart_rate_value;
+                u16 heart_rate_max = uteModuleHeartGetMaxHeartValue();
+                heart_rate_max = (heart_rate_max == 0xff) ? 0 : heart_rate_max;
+                u16 heart_rate_min = uteModuleHeartGetMinHeartValue();
+                heart_rate_min = (heart_rate_min == 0xff) ? 0 : heart_rate_min;
                 card = (is_create == true) ? compo_cardbox_create(frm, 1, 3, 5, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
 //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
@@ -283,10 +300,13 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
             case FUNC_BLOOD_OXYGEN:
             {
-                u16 oxy_value = 98;
-                u16 oxy_max = 100;
-                u16 oxy_min = 82;
-
+                int oxy_value = uteModuleBloodoxygenGetValue();
+                oxy_value = (oxy_value == 0xff) ? 0 : oxy_value;
+                int oxy_max = 0;
+                int oxy_min = 0;
+                uteModuleBloodoxygenGetMinMaxValue(&oxy_min,&oxy_max);
+                oxy_min = (oxy_min == 0xff) ? 0 : oxy_min;
+                oxy_max = (oxy_max == 0xff) ? 0 : oxy_max;
                 card = (is_create == true) ? compo_cardbox_create(frm, 1, 3, 5, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
 //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
@@ -356,10 +376,12 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
             case FUNC_PRESSURE:
             {
-                u16 pressure_value = 32;
-                u16 pressure_max = 52;
-                u16 pressure_min = 24;
-
+                u16 pressure_value = uteModuleEmotionPressureGetPressureValue();
+                pressure_value = (pressure_value == 0xff) ? 0 : pressure_value;
+                u16 pressure_max = uteModuleEmotionPressureGetEmotionPressureMaxValue();
+                pressure_max = (pressure_max == 0xff) ? 0 : pressure_max;
+                u16 pressure_min = uteModuleEmotionPressureGetEmotionPressureMinValue();
+                pressure_min = (pressure_min == 0xff) ? 0 : pressure_min;
                 card = (is_create == true) ? compo_cardbox_create(frm, 1, 3, 5, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
 //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
@@ -386,7 +408,8 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
                 compo_cardbox_text_set_align_center(card, 2, false);
                 compo_cardbox_text_set_location(card, 2, (18 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 73-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-                compo_cardbox_text_set(card, 2, "中等");
+                u8 index = (pressure_value < 80) ? pressure_value % 30 : 3;
+                compo_cardbox_text_set(card, 2, i18n[press_str[index]]);
 
                 if (pressure_max > 0)
                 {
@@ -640,9 +663,9 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
             case FUNC_SPORT_HISTORY:
             {
-
-                u16 sport_type = 0;
-                u16 sport_timer = 0;
+                uteModuleSportsHistoryRecordGetData(&sportsHistoryRecordData);
+                u8 sport_type = sportsHistoryRecordData.oneHistoryRecordData[0].sportsType;
+                u8 sport_time_hour = sportsHistoryRecordData.oneHistoryRecordData[0].startSportTime.hour;
 
                 card = (is_create == true) ? compo_cardbox_create(frm, 1, 0, 3, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
 //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
@@ -656,20 +679,40 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 memset(tmp, 0, sizeof(tmp));
                 if (sport_type)
                 {
-                    snprintf(tmp, sizeof(tmp), "%s", "户外跑步");
+                    func_sport_list_reorder(tbl_sport_list_sort);
+                    snprintf(tmp, sizeof(tmp), "%s", i18n[func_sport_get_str(sport_type)]);
                 }
                 else
                 {
-                    snprintf(tmp, sizeof(tmp), "无数据");
+                    snprintf(tmp, sizeof(tmp), i18n[STR_NO_DATA]);
                 }
                 compo_cardbox_text_set_align_center(card, 1, false);
                 compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (sport_type ? 74 : 58)-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 1, tmp);
-
                 memset(tmp, 0, sizeof(tmp));
                 if (sport_type)
                 {
-                    snprintf(tmp, sizeof(tmp), "%02d:%02d%s", 12, 0, "上午");
+                    if(sportsHistoryRecordData.oneHistoryRecordData[0].startSportTime.day == time.day)
+                    {
+                        u8 sportsDateHour = sportsHistoryRecordData.oneHistoryRecordData[0].startSportTime.hour;
+                        if (time.is12HourTime)
+                        {
+                            if (sportsDateHour > 12)
+                            {
+                                sportsDateHour = sportsDateHour - 12;
+                            }
+                            if (sportsDateHour == 0)
+                            {
+                                sportsDateHour = 12;
+                            }
+                        }
+                        snprintf(tmp, sizeof(tmp), "%02d:%02d%s", sportsDateHour, \
+                                 sportsHistoryRecordData.oneHistoryRecordData[0].startSportTime.min,time.is12HourTime ?(sportsHistoryRecordData.oneHistoryRecordData[0].startSportTime.hour < 12 ? i18n[STR_AM] : i18n[STR_PM]):' ');
+                    }
+                    else
+                    {
+                        snprintf(tmp, sizeof(tmp), "%02d/%02d", sportsHistoryRecordData.oneHistoryRecordData[0].startSportTime.month, sportsHistoryRecordData.oneHistoryRecordData[0].startSportTime.day);
+                    }
                     compo_cardbox_text_set_visible(card, 2, true);
                 }
                 else
@@ -1252,7 +1295,9 @@ static void func_mini_compo_card_message(size_msg_t msg)
             case MSG_CTP_SHORT_LEFT:
                 func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT);
                 break;
-
+            case KU_BACK:
+                func_switch_to_clock();                     //切换回主时钟
+                break;
             default:
                 evt_message(msg);       //拖动中，只处理部分消息
                 break;
@@ -1348,7 +1393,7 @@ static void func_mini_compo_card_message(size_msg_t msg)
     }
 
 }
-
+#endif
 static void func_mini_compo_card_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_mini_compo_card_t));
@@ -1376,4 +1421,4 @@ void func_mini_compo_card(void)
     func_mini_compo_card_exit();
 }
 
-#endif // 1
+#endif // UTE_MODULE_SCREENS_MINI_CARD_SUPPORT
