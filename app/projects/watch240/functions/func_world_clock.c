@@ -51,7 +51,7 @@ static void func_get_world_time(ute_module_systemtime_time_t *buffer,ute_module_
         if((worldClockData.info[index].timezone*10 + buffer->zone - time.zone *10) >= 0)//设置的时区大于当前时区
         {
             buffer->hour = time.hour + (worldClockData.info[index].timezone - time.zone);
-            buffer->min = time.min + buffer->zone*60/100;
+            buffer->min = time.min + buffer->zone*60/10;
             if(buffer->min >= 60)
             {
                 buffer->hour = buffer->hour + 1;
@@ -259,39 +259,20 @@ compo_form_t *func_world_clock_date_create(void)
         u8 temp = (get_time.day - time.day) > 1 ? (-1) :((get_time.day - time.day) < -1 ? 1 : get_time.day - time.day);
         hour_temp = ((temp * 24 * 60 + get_time.hour * 60 + get_time.min) - (time.hour *60 + time.min)) / 60;
         time_temp = ((temp * 24 * 60 + get_time.hour * 60 + get_time.min) - (time.hour *60 + time.min)) % 60;
-        WCLOCK_DEBUG("line %d ,hour = %d\n",__LINE__,hour_temp);
-        compo_cardbox_text_set_location(cardbox,3,PRO_X(150),PRO_Y(142),100,46);
+        WCLOCK_DEBUG("line %d ,hour_temp = %d\n",__LINE__,hour_temp);
+        compo_cardbox_text_set_location(cardbox,3,PRO_X(150),PRO_Y(142),180,46);
         compo_cardbox_text_set_align_center(cardbox,3, false);
-        char txt_num_buf[20] = {};
+        memset(str_buff,0,sizeof(str_buff));
         if(hour_temp >= 0 || (hour_temp == 0 && time_temp > 0))
         {
-            snprintf(txt_num_buf,sizeof(txt_num_buf),"+%d",hour_temp);
+            snprintf(str_buff,sizeof(str_buff),"+%d%s%d%s",hour_temp,i18n[STR_HOUR],time_temp,i18n[STR_MINUTE]);
         }
         else
         {
-            snprintf(txt_num_buf,sizeof(txt_num_buf),"-%d", 0 - hour_temp);
-        }
-        if(uteModuleSystemtimeReadLanguage() == CHINESE_LANGUAGE_ID)
-        {
-            uteModuleCharencodeReplaceSubString("##小时",str_buff,"##",txt_num_buf);
-        }
-        else
-        {
-            uteModuleCharencodeReplaceSubString("##h",str_buff,"##",txt_num_buf);
+            snprintf(str_buff,sizeof(str_buff),"%d%s%d%s", hour_temp,i18n[STR_HOUR],time_temp,i18n[STR_MINUTE]);
         }
         compo_cardbox_text_set(cardbox,3,str_buff);
         compo_cardbox_text_set_forecolor(cardbox,3, COLOR_GRAY);
-#if 1//时区差为整点无分钟误差
-        memset(txt_num_buf,0,sizeof(txt_num_buf));
-        memset(str_buff,0,sizeof(str_buff));
-        area_t txt_leng = widget_text_get_area(cardbox->text[3]);
-        snprintf(txt_num_buf,sizeof(txt_num_buf),"%d",time_temp);
-        uteModuleCharencodeReplaceSubString(i18n[STR_MIN_JOINT],str_buff,"##",txt_num_buf);
-        compo_cardbox_text_set(cardbox,4,str_buff);
-        compo_cardbox_text_set_location(cardbox,4,PRO_X(150) + txt_leng.wid,PRO_Y(142),100,46);
-        compo_cardbox_text_set_align_center(cardbox,4, false);
-        compo_cardbox_text_set_forecolor(cardbox,4, COLOR_GRAY);
-#endif
     }
 
     compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_APP_ADD]));
