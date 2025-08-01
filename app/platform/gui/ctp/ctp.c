@@ -41,6 +41,11 @@ static struct ctp_cb_t
     u8 cnt;
     u8 sta;
     bool flag_last;
+#if UTE_DRV_TOUCH_MULTI_CLICK_SUPPORT
+    uint8_t click_count;              // 点击计数
+    uint32_t click_time_cnt;          // 点击时间
+    bool multi_click_pending;         // 多击待处理标志
+#endif
 } ctp_cb;
 
 #if (PORT_CTP_IIC_HW == 0)
@@ -116,6 +121,14 @@ void ctp_msg_deal(bool press)
                     ctp_cb.cnt++;
                     if (ctp_cb.cnt >= CTP_CNT_LONG)
                     {
+#if UTE_DRV_TOUCH_MULTI_CLICK_SUPPORT
+                        // 取消多击待处理状态
+                        if (ctp_cb.multi_click_pending)
+                        {
+                            ctp_cb.multi_click_pending = false;
+                            ctp_cb.click_count = 0;
+                        }
+#endif
                         msg_enqueue(MSG_CTP_LONG);                       //长按
                         ctp_cb.sta = CTP_STA_PRESS_LONG;
                         return;
@@ -125,6 +138,14 @@ void ctp_msg_deal(bool press)
                 {
                     if (mx >= CTP_CNT_LONG_MOV)
                     {
+#if UTE_DRV_TOUCH_MULTI_CLICK_SUPPORT
+                        // 取消多击待处理状态
+                        if (ctp_cb.multi_click_pending)
+                        {
+                            ctp_cb.multi_click_pending = false;
+                            ctp_cb.click_count = 0;
+                        }
+#endif
                         if (ctp_cb.x < ctp_cb.sx)
                         {
                             if (ctp_cb.sta != CTP_STA_MOV_SHORT)
@@ -147,6 +168,14 @@ void ctp_msg_deal(bool press)
                     }
                     if (ctp_cb.sta != CTP_STA_MOV_SHORT && mx >= CTP_CNT_SHORT_MOV)
                     {
+#if UTE_DRV_TOUCH_MULTI_CLICK_SUPPORT
+                        // 取消多击待处理状态
+                        if (ctp_cb.multi_click_pending)
+                        {
+                            ctp_cb.multi_click_pending = false;
+                            ctp_cb.click_count = 0;
+                        }
+#endif
                         if (ctp_cb.x < ctp_cb.sx)
                         {
                             msg_enqueue(MSG_CTP_SHORT_LEFT);            //左短划
@@ -164,6 +193,14 @@ void ctp_msg_deal(bool press)
                 {
                     if (my >= CTP_CNT_LONG_MOV)
                     {
+#if UTE_DRV_TOUCH_MULTI_CLICK_SUPPORT
+                        // 取消多击待处理状态
+                        if (ctp_cb.multi_click_pending)
+                        {
+                            ctp_cb.multi_click_pending = false;
+                            ctp_cb.click_count = 0;
+                        }
+#endif
                         if (ctp_cb.y < ctp_cb.sy)
                         {
                             if (ctp_cb.sta != CTP_STA_MOV_SHORT)
@@ -186,6 +223,14 @@ void ctp_msg_deal(bool press)
                     }
                     if (ctp_cb.sta != CTP_STA_MOV_SHORT && my >= CTP_CNT_SHORT_MOV)
                     {
+#if UTE_DRV_TOUCH_MULTI_CLICK_SUPPORT
+                        // 取消多击待处理状态
+                        if (ctp_cb.multi_click_pending)
+                        {
+                            ctp_cb.multi_click_pending = false;
+                            ctp_cb.click_count = 0;
+                        }
+#endif
                         if (ctp_cb.y < ctp_cb.sy)
                         {
                             msg_enqueue(MSG_CTP_SHORT_UP);              //上短划
@@ -210,13 +255,51 @@ void ctp_msg_deal(bool press)
     {
         if (ctp_cb.sta == CTP_STA_PRESS)
         {
+#if UTE_DRV_TOUCH_MULTI_CLICK_SUPPORT
+            ctp_cb.click_count ++;
+            ctp_cb.multi_click_pending = true;
+            ctp_cb.click_time_cnt = 0;
+#else
             msg_enqueue(MSG_CTP_CLICK);                             //单击
+#endif
         }
         ctp_cb.cnt = 0;
         ctp_cb.sta = CTP_STA_IDLE;
     }
     uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_RESET_ROVLLVER_SCREEN_MODE, 0);
 }
+
+#if UTE_DRV_TOUCH_MULTI_CLICK_SUPPORT
+AT(.com_text.ctp)
+void multi_click_5ms_handler(void)
+{
+    if (ctp_cb.multi_click_pending)
+    {
+        if (ctp_cb.click_time_cnt >= (UTE_DRV_TOUCH_MULTI_CLICK_TIMEOUT_MS / 5))
+        {
+            switch (ctp_cb.click_count)
+            {
+                case 1:
+                    msg_enqueue(MSG_CTP_CLICK);
+                    break;
+                case 2:
+                    msg_enqueue(MSG_CTP_DOUBLE_CLICK);
+                    break;
+                default:
+                    msg_enqueue(MSG_CTP_CLICK);
+                    break;
+            }
+            ctp_cb.multi_click_pending = false;
+            ctp_cb.click_count = 0;
+            ctp_cb.click_time_cnt = 0;
+        }
+        else
+        {
+            ctp_cb.click_time_cnt++;
+        }
+    }
+}
+#endif
 
 void sys_ctp_irq_enble(int vector)
 {

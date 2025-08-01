@@ -333,6 +333,9 @@
 /*! TP固件升级功能开关*/
 #define UTE_DRV_TP_COMMON_FW_UPDATE_SUPPORT 1
 
+/*! TP多击，打开会影响单击速度,wang.luo 2025-04-16 */
+#define UTE_DRV_TOUCH_MULTI_CLICK_SUPPORT 1
+
 #define UTE_ALARM_NOTDISTURB_ALLOW_MOTOR_VIBRATION_SUPPORT 1 //勿扰模式闹钟开启马达震动
 
 #define UTE_DRV_SCREEN_WIDTH 368

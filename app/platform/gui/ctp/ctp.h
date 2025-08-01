@@ -9,6 +9,7 @@ void ctp_init(void);
 void ctp_exit(void);
 void ctp_sleep(void);
 void ctp_int_isr(void);
+void multi_click_5ms_handler(void);
 bool ctp_get_cur_point(s32 *sx, s32 *sy, s32 *x, s32 *y);
 bool ctp_get_dxy(s32 *dx, s32 *dy);
 point_t ctp_get_sxy(void);

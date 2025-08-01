@@ -345,6 +345,10 @@ void usr_tmr5ms_isr(void)
             dac_set_power_on_off(0);
         }
     }
+
+#if UTE_DRV_TOUCH_MULTI_CLICK_SUPPORT
+    multi_click_5ms_handler();
+#endif
 }
 
 AT(.com_text.bsp.sys)
