@@ -54,13 +54,13 @@ static co_timer_t timer;
 #define RIGHT_WID                       80
 #define RIGHT_HEI                       80
 
-#define RESTART_X                       GUI_SCREEN_CENTER_X / 2
-#define RESTART_Y                       (GUI_SCREEN_CENTER_Y + 40)
+#define RESTART_X                       GUI_SCREEN_CENTER_X
+#define RESTART_Y                       (230 + 68 / 2)
 #define RESTART_WID                     170
 #define RESTART_HEI                     50
 
-#define RETURN_X                        GUI_SCREEN_CENTER_X + GUI_SCREEN_CENTER_X / 2
-#define RETURN_Y                        (GUI_SCREEN_CENTER_Y + 120)
+#define RETURN_X                        GUI_SCREEN_CENTER_X
+#define RETURN_Y                        (304 + 68 / 2)
 #define RETURN_WID                      170
 #define RETURN_HEI                      50
 
@@ -529,36 +529,28 @@ compo_form_t *func_tetris_form_create(void)
     compo_cardbox_set_visible(cardbox,1);
 
     //创建游戏结束背景
-    f_tetris->gameover_img = widget_image_create(frm->page_body, UI_BUF_I341001_17_GAME_BIRD_BG01_BIN);
-    widget_set_location(f_tetris->gameover_img, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, 320, 385);
+    f_tetris->gameover_img = widget_image_create(frm->page_body, UI_BUF_I341001_17_GAME_TETRIS_BG1_BIN);
+    widget_set_pos(f_tetris->gameover_img, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
     widget_set_visible(f_tetris->gameover_img, false);
 
-    compo_picturebox_t* pic = compo_picturebox_create(frm,UI_BUF_I341001_20_ALARM_CLOCK_CANCEL_BIN);
-    compo_picturebox_set_pos(pic,RESTART_X,RESTART_Y);
+    compo_picturebox_t* pic = compo_picturebox_create(frm,UI_BUF_I341001_17_GAME_TETRIS_PAUSE_BIN);
+    compo_picturebox_set_pos(pic,GUI_SCREEN_CENTER_X,230 + 68 / 2);
     compo_picturebox_set_visible(pic,false);
     compo_setid(pic,COMPO_ID_BTN_OVER_NO);
 
-    pic = compo_picturebox_create(frm,UI_BUF_I341001_20_ALARM_CLOCK_SNOOZE_BIN);
-    compo_picturebox_set_pos(pic,RETURN_X,RETURN_Y);
+    pic = compo_picturebox_create(frm,UI_BUF_I341001_17_GAME_TETRIS_EXIT_BIN);
+    compo_picturebox_set_pos(pic,GUI_SCREEN_CENTER_X,304 + 68 / 2);
     compo_picturebox_set_visible(pic,false);
     compo_setid(pic,COMPO_ID_BTN_OVER_YES);
 
-    //最高纪录
-    cardbox = compo_cardbox_create(frm, 0, 2, 4, 290, 150);
-    compo_setid(cardbox, COMPO_ID_CARDBOX_MAXSCORE_SCORE);
-    sprintf(str_buff,"最高纪录 %lu分",sys_cb.max_score);
-    compo_cardbox_text_set(cardbox, 0, str_buff);
-    compo_cardbox_text_set_location(cardbox, 0, 0, 0, 290, 35);
-    compo_cardbox_set_location(cardbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y+95, 160, 85);
-    compo_cardbox_set_visible(cardbox,0);
 
     //结束界面当前得分
-    cardbox = compo_cardbox_create(frm, 0, 2, 4, 250, 150);
+    cardbox = compo_cardbox_create(frm, 0, 2, 4, 250, 50);
+    compo_cardbox_set_location(cardbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y - 30,250, 85);
     compo_setid(cardbox, COMPO_ID_CARDBOX_GAMEOVER_SCORE);
     sprintf(str_buff,"%d",f_tetris->total_score);
     compo_cardbox_text_set(cardbox, 0, str_buff);
-    compo_cardbox_text_set_location(cardbox, 0, 0, 0, 250, 46);
-    compo_cardbox_set_pos(cardbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
+    compo_cardbox_text_set_location(cardbox, 0, 0, 0, 250, 60);
     widget_text_set_color(cardbox->text[0], COLOR_RED);
     compo_cardbox_set_visible(cardbox,0);
     page_type = GAME_RUNNING_PAGE;
@@ -574,14 +566,14 @@ static compo_form_t *func_tetris_come_back_form_create(void)
     ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,GUI_SCREEN_WIDTH,GUI_SCREEN_HEIGHT,25,0x80,make_color(0x00,0x00,0x00));
 
     compo_textbox_t* textbox = compo_textbox_create(frm, 10);
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,300,46);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y - 30,300,46);
     compo_textbox_set(textbox,"是否退出游戏？");
 
-    compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_20_ALARM_CLOCK_CENCEL_BIN);
+    compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_17_GAME_TETRIS_FAILURE_BIN);
     compo_setid(btn, COMPO_ID_BTN_NO);
     compo_button_set_pos(btn, 24+156/2, 347+80/2);
 
-    btn = compo_button_create_by_image(frm, UI_BUF_I341001_28_SET_CONFIRM_2_BIN);
+    btn = compo_button_create_by_image(frm, UI_BUF_I341001_17_GAME_TETRIS_SUCCESSFUL_BIN);
     compo_setid(btn, COMPO_ID_BTN_YES);
     compo_button_set_pos(btn, 188 + 156 / 2, 347+80/2);
 
@@ -619,6 +611,7 @@ static void func_tetris_process(void)
     compo_cardbox_t *compo_line_score = compo_getobj_byid(COMPO_ID_CARDBOX_LINE_SCORE);
     compo_cardbox_t *compo_gameover_score = compo_getobj_byid(COMPO_ID_CARDBOX_GAMEOVER_SCORE);
     compo_picturebox_t* icon_cancle = compo_getobj_byid(COMPO_ID_BTN_OVER_NO);
+    compo_picturebox_t* icon_exit = compo_getobj_byid(COMPO_ID_BTN_OVER_YES);
     char str_buff[25];
 
 
@@ -734,6 +727,7 @@ static void func_tetris_process(void)
                     printf("game over!\n");
                     widget_set_visible(f_tetris->gameover_img, true);
                     compo_picturebox_set_visible(icon_cancle, true);
+                    compo_picturebox_set_visible(icon_exit, true);
                     //游戏结束，页面切换，方块回收
                     sprintf(str_buff,"%d分",f_tetris->total_score);
                     compo_cardbox_text_set(compo_gameover_score, 0, str_buff);
@@ -915,9 +909,9 @@ static void func_tetris_click(void)
     compo_button_t *compo_start_button = compo_getobj_byid(COMPO_ID_GAME_START_BUTTON);
     compo_cardbox_t *compo_total_score = compo_getobj_byid(COMPO_ID_CARDBOX_TOTAL_SCORE);
     compo_cardbox_t *compo_line_score = compo_getobj_byid(COMPO_ID_CARDBOX_LINE_SCORE);
-    compo_cardbox_t *compo_maxscore = compo_getobj_byid(COMPO_ID_CARDBOX_MAXSCORE_SCORE);
     compo_cardbox_t *compo_gameover_score = compo_getobj_byid(COMPO_ID_CARDBOX_GAMEOVER_SCORE);
     compo_picturebox_t* icon_cancle = compo_getobj_byid(COMPO_ID_BTN_OVER_NO);
+    compo_picturebox_t* icon_exit = compo_getobj_byid(COMPO_ID_BTN_OVER_YES);
     char str_buff[25];
 
     point_t pt;
@@ -971,7 +965,6 @@ static void func_tetris_click(void)
             }
             compo_cardbox_set_visible(compo_total_score, 1);
             compo_cardbox_set_visible(compo_line_score, 1);
-            compo_cardbox_set_visible(compo_maxscore, 0);
 
             f_tetris->downtime_interval = 1000;
         }
@@ -992,7 +985,6 @@ static void func_tetris_click(void)
             }
             compo_cardbox_set_visible(compo_total_score, 1);
             compo_cardbox_set_visible(compo_line_score, 1);
-            compo_cardbox_set_visible(compo_maxscore, 0);
 
         }
     }
@@ -1003,6 +995,7 @@ static void func_tetris_click(void)
             f_tetris->isfail_clear = 0;
             widget_set_visible(f_tetris->gameover_img, 0);
             compo_picturebox_set_visible(icon_cancle, false);
+            compo_picturebox_set_visible(icon_exit, false);
             compo_cardbox_set_visible(compo_gameover_score, 0);
             f_tetris->status = GAME_STATUS_RUNING;
             for(int i=0; i<16; i++)
@@ -1028,10 +1021,10 @@ static void func_tetris_click(void)
             compo_cardbox_text_set(compo_total_score, 0, str_buff);
 
         }
-        //else if (abs_s(pt.x - RETURN_X) * 2 <= RETURN_WID && abs_s(pt.y - RETURN_Y) * 2 <= RETURN_HEI)
-        //{
-        //    func_switch_to(FUNC_TETRIS_START, FUNC_SWITCH_DIRECT);
-        //}
+        else if (abs_s(pt.x - RETURN_X) * 2 <= RETURN_WID && abs_s(pt.y - RETURN_Y) * 2 <= RETURN_HEI)
+        {
+            func_back_to();
+        }
 
     }
     else if(GAME_STATUS_RUNING == f_tetris->status)
@@ -1093,6 +1086,7 @@ static void func_tetris_click(void)
             widget_set_visible(f_tetris->gameexit_img, 0);
             widget_set_visible(f_tetris->gameover_img, 0);
             compo_picturebox_set_visible(icon_cancle, false);
+            compo_picturebox_set_visible(icon_exit, false);
             for(int i=0; i<16; i++)
             {
                 for(int j=0; j<10; j++)
@@ -1130,9 +1124,6 @@ static void func_tetris_click(void)
             {
                 sys_cb.max_score = f_tetris->total_score;
             }
-            sprintf(str_buff,"最高纪录 %lu分",sys_cb.max_score);
-            compo_cardbox_text_set(compo_maxscore, 0, str_buff);
-            compo_cardbox_set_visible(compo_maxscore, true);
 
             for(int i=0; i<16; i++)
             {
@@ -1449,7 +1440,6 @@ static void func_tetris_enter(void)
     f_tetris_t *f_tetris = (f_tetris_t *)func_cb.f_cb;
     compo_cardbox_t *compo_total_score = compo_getobj_byid(COMPO_ID_CARDBOX_TOTAL_SCORE);
     compo_cardbox_t *compo_line_score = compo_getobj_byid(COMPO_ID_CARDBOX_LINE_SCORE);
-    compo_cardbox_t *compo_maxscore = compo_getobj_byid(COMPO_ID_CARDBOX_MAXSCORE_SCORE);
 
     f_tetris->status = GAME_STATUS_RUNING;  //进入该界面游戏直接就运行了的
     f_tetris->isstart = 1;
@@ -1460,7 +1450,6 @@ static void func_tetris_enter(void)
     }
     compo_cardbox_set_visible(compo_total_score, 1);
     compo_cardbox_set_visible(compo_line_score, 1);
-    compo_cardbox_set_visible(compo_maxscore, 0);
 
     co_timer_set(&timer, 50, TIMER_REPEAT, LEVEL_LOW_PRI, score_calculate_process, NULL);
     co_timer_enable(&timer, 0);
