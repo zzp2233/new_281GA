@@ -1014,9 +1014,9 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 {
                     compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_38_BIN);
                     compo_cardbox_text_set_align_center(card, 1, false);
-                    compo_cardbox_text_set_location(card, 1, 80-CARD_WIDTH/2, 92-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
+                    compo_cardbox_text_set_location(card, 1, 84-CARD_WIDTH/2, 92-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
 
-                    compo_cardbox_icon_set_location(card, 1, 24 + 68/2-CARD_WIDTH/2, 72+68/2-CARD_HEIGHT/2, 68, 68);
+                    compo_cardbox_icon_set_location(card, 1, 18 + 68/2-CARD_WIDTH/2, 72+68/2-CARD_HEIGHT/2, 68, 68);
                     compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_STOPWATCH_CANCEL_BIN);
                 }
                 else
