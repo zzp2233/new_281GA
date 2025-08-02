@@ -25,8 +25,8 @@
 #define CARD_WIDTH_MIN                  200                                                                     //卡片缩小的最小宽度
 #define CARD_UNVISIBLE_POS_TOP          (-160)                                                                  //卡片超出屏幕顶部某位置后设为不可见
 #define CARD_UNVISIBLE_POS_BOTTOM       (CARD_SCALE_STOP_Y + 156)                                               //卡片缩到最小后实际位置大于某值设为不可见
-#define CARD_BG_GRAY_START              70                                                                      //卡片开始缩小位置处背景的灰度
-#define CARD_BG_GRAY_STOP               20                                                                      //卡片停止缩小位置处背景的灰度
+#define CARD_BG_GRAY_START              0X25                                                                      //卡片开始缩小位置处背景的灰度
+#define CARD_BG_GRAY_STOP               0X10                                                                      //卡片停止缩小位置处背景的灰度
 #define GRAY_LV(x)                      make_color(x, x, x)                                                     //生成灰度颜色值（0:黑 255:白）
 #define PRO_X(a)    ((a) - CARD_GAP - CARD_WIDTH / 2)
 #define PRO_Y(a)    ((a) - CARD_START_POS_Y - CARD_HEIGHT / 2)
@@ -421,7 +421,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
                 compo_cardbox_text_set_align_center(card, 2, false);
                 compo_cardbox_text_set_location(card, 2, (18 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 73-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-                compo_cardbox_text_set(card, 2, "次/分");
+                compo_cardbox_text_set(card, 2, i18n[STR_PER_MINUTE]);
 
                 if (heart_rate_max > 0)
                 {
@@ -711,8 +711,8 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 ute_module_weather_data_t weater_data;
                 uteModuleWeatherGetData(&weater_data);
                 int tempe_value = weater_data.fristDayCurrTemperature;
-                int tempe_max = weater_data.dayTemperatureMax;
-                int tempe_min = weater_data.dayTemperatureMin;
+                int tempe_max = weater_data.dayTemperatureMax[0];
+                int tempe_min = weater_data.dayTemperatureMin[0];
 
                 card = (is_create == true) ? compo_cardbox_create(frm, 1, 1, 5, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
 //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
@@ -738,7 +738,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set(card, 1, tmp);
 
                 compo_cardbox_text_set_align_center(card, 2, false);
-                compo_cardbox_text_set_location(card, 2, (18 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 61-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 2, (18 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 66-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 2, "°C");
 
                 memset(tmp, 0, sizeof(tmp));
@@ -986,6 +986,23 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
             break;
 
             case FUNC_STOPWATCH:
+            {
+                uint8_t stopmin = 0;
+                uint8_t stopsec = 0;
+                uint16_t stopmsec = 0;
+                if(sys_cb.stopwatch_total_msec / 1000 / 60 >= 100)
+                {
+                    stopmin = 99;
+                    stopsec = 59;
+                    stopmsec = 99;
+                }
+                else
+                {
+                    stopmin = ((sys_cb.stopwatch_total_msec / 1000) % 60) / 100;
+                    stopsec = (sys_cb.stopwatch_total_msec / 1000) % 60;
+                    stopmsec = sys_cb.stopwatch_total_msec % 1000;
+                }
+
                 card = (is_create == true) ? compo_cardbox_create(frm, 1, 2, 2, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
 //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
@@ -993,16 +1010,31 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_forecolor(card, 0, make_color(255, 177, 0));
                 compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 0, i18n[STR_STOP_WATCH]);
+                if(sys_cb.stopwatch_sta)
+                {
+                    compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_38_BIN);
+                    compo_cardbox_text_set_align_center(card, 1, false);
+                    compo_cardbox_text_set_location(card, 1, 80-CARD_WIDTH/2, 92-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
 
-                compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_38_BIN);
-                compo_cardbox_text_set_align_center(card, 1, false);
-                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 92-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
-                compo_cardbox_text_set(card, 1, "00:00.00");
-
+                    compo_cardbox_icon_set_location(card, 1, 24 + 68/2-CARD_WIDTH/2, 72+68/2-CARD_HEIGHT/2, 68, 68);
+                    compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_STOPWATCH_CANCEL_BIN);
+                }
+                else
+                {
+                    compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_48_BIN);
+                    compo_cardbox_text_set_align_center(card, 1, false);
+                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 82-CARD_HEIGHT/2, CARD_WIDTH,60);
+                    compo_cardbox_icon_set(card, 1, NULL);
+                }
+                memset(tmp, 0, sizeof(tmp));
+                snprintf(tmp, sizeof(tmp), "%02d:%02d.%02d",stopmin,stopsec,stopmsec / 10);
+                compo_cardbox_text_set(card, 1, tmp);
+                u32 res_addr = (sys_cb.stopwatch_sta ? UI_BUF_I341001_23_WIDGETS_STOPWATCH_PLAY_BIN : UI_BUF_I341001_23_WIDGETS_STOPWATCH_PAUSE_BIN);//复位/计次
                 compo_cardbox_icon_set_location(card, 0, 261+68/2-CARD_WIDTH/2, 72+68/2-CARD_HEIGHT/2, 68, 68);
-                compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_STOPWATCH_PAUSE_BIN);
+                compo_cardbox_icon_set(card, 0, res_addr);
+            }
 
-                break;
+            break;
 
             case FUNC_TIMER:
                 card = (is_create == true) ? compo_cardbox_create(frm, 1, 4, 5, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
@@ -1084,7 +1116,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 {
                     compo_cardbox_text_set_align_center(card, 1, false);
                     compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 56-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
-                    compo_cardbox_text_set(card, 1, "请前往App添加城市");
+                    compo_cardbox_text_set(card, 1, i18n[STR_APP_ADD]);
                 }
 
                 break;
@@ -1389,8 +1421,44 @@ static void func_mini_compo_card_click(void)
                 break;
 
             case FUNC_STOPWATCH:
-                func_jump = FUNC_STOPWATCH;
-                break;
+            {
+                extern co_timer_t stopwatch_timer;
+                rect_t stopwatch_rect = compo_cardbox_get_icon_absolute(card, 0);
+                rect_t stopwatch_rest = compo_cardbox_get_icon_absolute(card, 1);
+                if (abs_s(pt.x - stopwatch_rect.x) * 2 <= (stopwatch_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - stopwatch_rect.y) * 2 <= (stopwatch_rect.hei + CLICK_ICON_AREA_SIZE))
+                {
+                    u32 res_addr = 0;
+                    if(sys_cb.stopwatch_sta)
+                    {
+                        res_addr = UI_BUF_I341001_23_WIDGETS_STOPWATCH_PAUSE_BIN;
+                        sys_cb.stopwatch_sta = 0;
+                    }
+                    else
+                    {
+                        res_addr = UI_BUF_I341001_23_WIDGETS_STOPWATCH_PLAY_BIN;
+                        sys_cb.stopwatch_sta = 1;
+                        if (sys_cb.stopwatch_sta && sys_cb.stopwatch_total_msec == 0)
+                        {
+                            extern void stopwatch_50ms_pro(co_timer_t *timer, void *param);
+                            co_timer_set(&stopwatch_timer, 50, TIMER_REPEAT, LEVEL_LOW_PRI, stopwatch_50ms_pro, NULL);
+                        }
+                    }
+                    compo_cardbox_icon_set(card, 0, res_addr);
+
+                }
+                else if (abs_s(pt.x - stopwatch_rest.x) * 2 <= (stopwatch_rest.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - stopwatch_rest.y) * 2 <= (stopwatch_rest.hei + CLICK_ICON_AREA_SIZE))
+                {
+                    co_timer_del(&stopwatch_timer);
+                    sys_cb.stopwatch_rec_cnt = 0;
+                    sys_cb.stopwatch_total_msec = 0;
+                    sys_cb.stopwatch_sta = 0;
+                }
+                else
+                {
+                    func_jump = FUNC_STOPWATCH;
+                }
+            }
+            break;
 
             case FUNC_TIMER:
                 func_jump = FUNC_TIMER;

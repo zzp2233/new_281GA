@@ -752,7 +752,7 @@ typedef struct f_stopwatch_t_
 #define SART_MODE_COUNT_PIC          UI_BUF_I341001_27_MORE_STOPWATCH_STOPWATCH_BIN
 #define PAUSE_MODE_END_PIC           UI_BUF_I341001_27_MORE_STOPWATCH_GRAY_YELLOW_START_BIN
 
-static co_timer_t stopwatch_timer;
+co_timer_t stopwatch_timer;
 
 static const compo_listbox_item_t tbl_stopwatch_list[STOPWATCH_REC_NUM_MAX+3];
 
@@ -858,7 +858,7 @@ compo_form_t *func_stopwatch_form_create(void)
 }
 
 //50ms秒表毫秒刷新回调函数（10ms误差大）
-static void stopwatch_50ms_pro(co_timer_t *timer, void *param)
+void stopwatch_50ms_pro(co_timer_t *timer, void *param)
 {
     static u32 real_total_msec;
     if (sys_cb.stopwatch_sta)      //休眠不计时
