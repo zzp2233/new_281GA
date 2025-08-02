@@ -6,6 +6,7 @@
 #include "ute_module_systemtime.h"
 #include "ute_module_sport.h"
 #include "ute_module_timezonesetting.h"
+#include "ute_module_sleep.h"
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
 #else
@@ -806,7 +807,9 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
             case FUNC_SLEEP:
             {
-                card = (is_create == true) ? compo_cardbox_create(frm, 4, 1, 2, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+                ute_module_sleep_display_data_t * sleep_data = (ute_module_sleep_display_data_t *)ab_zalloc(sizeof(ute_module_sleep_display_data_t));
+                uteModuleSleepGetCurrDayDataDisplay(sleep_data);
+                card = (is_create == true) ? compo_cardbox_create(frm, 1, 4, 5, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
 //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
 
@@ -815,13 +818,61 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 0, i18n[STR_SLEEP]);
 
-                compo_cardbox_text_set_align_center(card, 1, false);
-                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 64-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-                compo_cardbox_text_set(card, 1, "无数据");
+                if(!sleep_data->totalSleepMin) ///是否有睡眠时长
+                {
+                    compo_cardbox_text_set_align_center(card, 1, false);
+                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 64-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                    compo_cardbox_text_set(card, 1,  i18n[STR_NO_DATA]);
 
-                compo_cardbox_icon_set_location(card, 0, 16+315/2-CARD_WIDTH/2, 118+20/2-CARD_HEIGHT/2, 315, 20);
-                compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_SLEEP_BG_BIN);
+                    compo_cardbox_icon_set_location(card, 0, 16+315/2-CARD_WIDTH/2, 118+20/2-CARD_HEIGHT/2, 316, 20);
+                    compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_SLEEP_BG_BIN);
+                }
+                else
+                {
 
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "%d", sleep_data->totalSleepMin / 60);
+                    compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_48_BIN);
+                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 64-CARD_HEIGHT/2, CARD_WIDTH/2,60);
+                    compo_cardbox_text_set_align_center(card, 1, false);
+                    compo_cardbox_text_set(card, 1,tmp);
+
+                    compo_cardbox_text_set_align_center(card, 2, false);
+                    compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2 + widget_text_get_area(card->text[1]).wid, 70-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                    compo_cardbox_text_set(card, 2,  i18n[STR_HOUR]);
+
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "%d", sleep_data->totalSleepMin % 60);
+                    compo_cardbox_text_set_font(card, 3, UI_BUF_0FONT_FONT_NUM_48_BIN);
+                    compo_cardbox_text_set_location(card, 3, 18-CARD_WIDTH/2 +  widget_text_get_area(card->text[1]).wid\
+                                                    + widget_text_get_area(card->text[2]).wid, 64-CARD_HEIGHT/2, CARD_WIDTH/2, 60);
+                    compo_cardbox_text_set_align_center(card, 3, false);
+                    compo_cardbox_text_set(card, 3,tmp);
+
+                    compo_cardbox_text_set_align_center(card, 4, false);
+                    compo_cardbox_text_set_location(card, 4, 18-CARD_WIDTH/2 + widget_text_get_area(card->text[1]).wid + widget_text_get_area(card->text[2]).wid + \
+                                                    widget_text_get_area(card->text[3]).wid, 70-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                    compo_cardbox_text_set(card, 4,  i18n[STR_MINUTE]);
+
+                    u8 deep = sleep_data->deepSleepMin * 100 / sleep_data->totalSleepMin;
+                    u8 wake = sleep_data->wakeSleepMin * 100 / sleep_data->totalSleepMin;
+                    u8 rem = sleep_data->RemSleepMin * 100 / sleep_data->totalSleepMin;
+                    u8 light = sleep_data->lightSleepMin * 100 / sleep_data->totalSleepMin;
+                    u8 crc = deep + wake + rem + light;
+
+                    compo_cardbox_icon_set_location(card, 0, PRO_X(30 + 316 * deep / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * deep / crc, 20);
+                    compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_SLEEP_00_BIN);
+
+                    compo_cardbox_icon_set_location(card, 1, PRO_X(30 + 316 * deep / crc + 2 + 316 * wake / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * wake / crc, 20);
+                    compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_SLEEP_01_BIN);
+
+                    compo_cardbox_icon_set_location(card, 2, PRO_X(30 + 316 * (deep + wake) / crc + 4 + 316 * rem / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * rem / crc, 20);
+                    compo_cardbox_icon_set(card, 2, UI_BUF_I341001_23_WIDGETS_SLEEP_02_BIN);
+
+                    compo_cardbox_icon_set_location(card, 3, PRO_X(30 + 316 * (deep + wake + rem) / crc + 6 + 316 * light / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * light / crc, 20);
+                    compo_cardbox_icon_set(card, 3, UI_BUF_I341001_23_WIDGETS_SLEEP_03_BIN);
+                }
+                ab_free(sleep_data);
             }
             break;
 
@@ -971,7 +1022,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 for(int i=1; i<5; i++)
                 {
                     compo_cardbox_text_set_location(card, i, 17+68/2+80*(i-1)-CARD_WIDTH/2, 71+68/2-CARD_HEIGHT/2, 68, widget_text_get_height());
-                    snprintf(tmp, sizeof(tmp), "%d分", i);
+                    snprintf(tmp, sizeof(tmp), "%d%s", i,i18n[STR_MIN]);
                     compo_cardbox_text_set(card, i, tmp);
                 }
 
