@@ -1506,7 +1506,9 @@ static void func_mini_compo_card_message(size_msg_t msg)
                 func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT);
                 break;
             case KU_BACK:
-                func_switch_to_clock();                     //切换回主时钟
+                func_switch_to(FUNC_CLOCK,FUNC_SWITCH_LR_ZOOM_LEFT);
+                return;
+                //func_switch_to_clock();                     //切换回主时钟
                 break;
             default:
                 evt_message(msg);       //拖动中，只处理部分消息
@@ -1546,7 +1548,8 @@ static void func_mini_compo_card_message(size_msg_t msg)
                 break;
 
             case KU_BACK:
-                func_switch_to_clock();                     //切换回主时钟
+                func_switch_to(FUNC_CLOCK,FUNC_SWITCH_LR_ZOOM_LEFT);
+                return;
                 break;
 
             default:
@@ -1598,8 +1601,8 @@ static void func_mini_compo_card_message(size_msg_t msg)
             break;
 
         case KU_BACK:
-//            func_clock_sub_card_switch_to_clock(true);  //单击BACK键返回到时钟主界面
-            break;
+            func_switch_to(FUNC_CLOCK,FUNC_SWITCH_LR_ZOOM_LEFT);
+            return;
 
         default:
             func_message(msg);
