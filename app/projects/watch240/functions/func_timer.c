@@ -1475,7 +1475,7 @@ static void func_timer_button_touch_handle(void)
     }
 }
 
-static u32 rtccnt_tmp=0;
+u32 rtccnt_tmp=0;
 //100ms计时器秒数刷新回调函数
 void timer_100ms_pro(co_timer_t *timer, void *param)
 {
