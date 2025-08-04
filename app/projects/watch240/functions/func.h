@@ -306,6 +306,8 @@ enum
     FUNC_QUICK_CARD_SETTING,            //快捷卡片
     FUNC_MINI_COMPO_CARD,               //小组件卡片
 
+    FUNC_TBL_SORT_CUBE,                 //快捷卡片魔方
+
     FUNC_MAX_NUM,           //用于计数
 };
 

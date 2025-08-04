@@ -304,6 +304,10 @@ extern void func_quick_card_setting(void);
 #if UTE_MODULE_SCREENS_MINI_CARD_SUPPORT
 extern void func_mini_compo_card(void);
 #endif
+#if UTE_MODULE_SCREENS_TBL_SORT_CUBE_SUPPORT
+extern void func_tbl_sort_cube(void);
+#endif
+
 #if UTE_MODULE_SCREENS_NEW_DWON_MENU_SUPPORT
 compo_form_t *func_clock_dropdown_menu_form_create(void);
 #endif
@@ -519,6 +523,10 @@ compo_form_t* func_quick_card_setting_form_create(void);
 #if UTE_MODULE_SCREENS_MINI_CARD_SUPPORT
 compo_form_t* func_mini_compo_card_form_create(void);
 #endif
+#if UTE_MODULE_SCREENS_TBL_SORT_CUBE_SUPPORT
+compo_form_t *func_tbl_sort_cube_form_create(void);
+#endif
+
 bool func_music_is_play(void);
 void func_music_play(bool sta);
 
@@ -817,6 +825,9 @@ const func_t tbl_func_create[] =
 #endif
 #if UTE_MODULE_SCREENS_MINI_CARD_SUPPORT
     {FUNC_MINI_COMPO_CARD,              func_mini_compo_card_form_create},
+#endif
+#if UTE_MODULE_SCREENS_TBL_SORT_CUBE_SUPPORT
+    {FUNC_TBL_SORT_CUBE,                func_tbl_sort_cube_form_create},
 #endif
 };
 
@@ -1127,6 +1138,9 @@ const func_t tbl_func_entry[] =
 #endif
 #if UTE_MODULE_SCREENS_MINI_CARD_SUPPORT
     {FUNC_MINI_COMPO_CARD,              func_mini_compo_card},
+#endif
+#if UTE_MODULE_SCREENS_TBL_SORT_CUBE_SUPPORT
+    {FUNC_TBL_SORT_CUBE,                func_tbl_sort_cube},
 #endif
 };
 
