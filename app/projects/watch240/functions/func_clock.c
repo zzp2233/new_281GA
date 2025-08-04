@@ -136,7 +136,7 @@ static void func_clock_button_click(void)
     u16 animation_id = compo_get_animation_id();
     if (btn_id)
     {
-        func_switch_to(quick_btn_tbl[btn_id], FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
+        func_switch_to(quick_btn_tbl[btn_id], sys_cb.switch_lr_left_mode_choose | FUNC_SWITCH_AUTO);
     }
     else if (animation_id)
     {
@@ -371,7 +371,7 @@ static void func_clock_message(size_msg_t msg)
                 }
                 else
                 {
-                    func_switch_to(UTE_CUI_SCREEN_WATCHDIAL_LEFT, FUNC_SWITCH_LR_ZOOM_RIGHT);
+                    func_switch_to(UTE_CUI_SCREEN_WATCHDIAL_LEFT, sys_cb.switch_lr_rigth_mode_choose);
                 }
 
             }
@@ -406,7 +406,9 @@ static void func_clock_message(size_msg_t msg)
             break;
 
         case MSG_CTP_DOUBLE_CLICK:
-
+#if UTE_MODULE_SCREENS_TBL_SORT_CUBE_SUPPORT
+            uteTaskGuiStartScreen(FUNC_TBL_SORT_CUBE, 0, __func__);
+#endif
             break;
 
         case MSG_SYS_500MS: //秒跳动处理

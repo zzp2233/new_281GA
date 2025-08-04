@@ -48,8 +48,8 @@
 #define UTE_DRV_AMOLED_S368X448_CH13620_193WY01012_QSPI_SUPPORT 1
 
 /*! 不同TE模式下的spiclk,用于优化撕裂,spiclk : baud = sys_clk / (div +1),wang.luo 2025-01-11 */
-#define UTE_DRV_SCREEN_1TE_SPI_CLK 32000000
-#define UTE_DRV_SCREEN_2TE_SPI_CLK 24000000
+#define UTE_DRV_SCREEN_1TE_SPI_CLK 40000000
+#define UTE_DRV_SCREEN_2TE_SPI_CLK 32000000
 
 #define UTE_DRV_CTP_SELECT              CTP_SPT5113C
 
@@ -92,6 +92,9 @@
 #define UTE_DRV_PWRKEY_SUPPORT 1
 /*! PWRKEY按键最大数量,wang.luo 2024-12-03 */
 #define UTE_DRV_PWRKEY_MAX_CNT 1
+
+/*! KEY_MSG_USER 按键事件功能SOS,.quan.qi.cai 2025-05-29 */
+#define UTE_THREE_KEY_EVENT_SOS 1
 
 /*! 心率最大最小值数字显示跟随柱状图中的最大最小值 xjc, 2022-01-17  */
 #define UTE_HEART_MAX_MIN_AVG_FOLLOW_HISTOGRAM_SUPPORT 1
@@ -406,7 +409,8 @@
 #endif
 #define UTE_MODULE_SCREENS_SCREEN_LIFT_WRIST_HANDLE_SUPPORT 1 //抬手亮屏设置
 
-#define UTE_MODULE_SCREENS_VOLUME_SUPPORT              1//媒体音频音量设置界面
+#define UTE_MODULE_SCREENS_VOLUME_SUPPORT              1 //媒体音频音量设置界面
+#define UTE_MODULE_SCREENS_TBL_SORT_CUBE_SUPPORT       1 //快捷魔方界面
 
 #define UTE_MODULE_SCREENS_WORLD_CLOCK_SUPPORT         1   //世界时钟
 /*! 世界时钟时区设置模块,wang.luo 2025-07-07 */
