@@ -552,6 +552,14 @@ void uteModuleEmotionPressureStopSingleTestingMsgHandler(uint32_t param)
     uteModuleEmotionPressureData.stopSendMidValue = true;
     uteModuleHeartStopSingleTestingMsgHandler((uint32_t)TYPE_EMOTION_PRESSURE);
 #endif
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
+    uteModuleEmotionPressureData.lastTestTime.year = time.year;
+    uteModuleEmotionPressureData.lastTestTime.month = time.month;
+    uteModuleEmotionPressureData.lastTestTime.day = time.day;
+    uteModuleEmotionPressureData.lastTestTime.hour = time.hour;
+    uteModuleEmotionPressureData.lastTestTime.min = time.min;
+    uteModuleEmotionPressureData.lastTestTime.sec = time.sec;
 }
 /**
  *@brief        是否佩戴
@@ -2139,5 +2147,17 @@ void uteModuleEmotionPressureCalculateGetPressurePercent(emotion_pressure_result
     memcpy(param, &uteModuleEmotionPressureData.result, sizeof(emotion_pressure_result_data_t));
 }
 #endif
+
+/**
+ * @brief        获取上次测试时间
+ * @details
+ * @return       void*
+ * @author       Wang.Luo
+ * @date         2025-08-04
+ */
+void uteModuleEmotionPressureGetLastTestTime(ute_module_systemtime_measure_time_t *time)
+{
+    memcpy(time, &uteModuleEmotionPressureData.lastTestTime, sizeof(ute_module_systemtime_measure_time_t));
+}
 
 #endif
