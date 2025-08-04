@@ -1,6 +1,7 @@
 #include "include.h"
 #include "func.h"
 #include "ute_module_menstrualcycle.h"
+#include "ute_module_systemtime.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -129,7 +130,7 @@ static uint16_t current_checked_btn_id = 0;     //选中的按钮id
 #define UI_NO_UPDATE_RES                UI_BUF_I341001_26_WOMEN_HEALTH_ROUND_00_BIN          //无信息UI资源
 #define UI_MENSTRUAL_PERIOD_RES         UI_BUF_I341001_26_WOMEN_HEALTH_ROUND_01_BIN          //月经期UI资源
 #define UI_FERTILE_PERIOD_RES           UI_BUF_I341001_26_WOMEN_HEALTH_ROUND_02_BIN          //易孕期UI资源
-#define UI_SELECT_BTN_RES               UI_BUF_I341001_26_WOMEN_HEALTH_ROUND_SELECT_BIN      // 定义选择按钮的资源标识符 
+#define UI_SELECT_BTN_RES               UI_BUF_I341001_26_WOMEN_HEALTH_ROUND_SELECT_BIN      // 定义选择按钮的资源标识符
 #define UI_LAST_BTN_RES                 UI_BUF_I341001_26_WOMEN_HEALTH_VECTOR_1_BIN          // 定义最后一个按钮的资源标识符
 #define UI_NEXT_BTN_RES                 UI_BUF_I341001_26_WOMEN_HEALTH_VECTOR_BIN            // 定义下一个按钮的资源标识符
 
@@ -229,15 +230,24 @@ static point_t func_women_health_get_btn_pos(uint16_t id)
 
 void func_women_health_update(void)
 {
-
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
+    ute_menstrual_cycle_each_phase_date_t eachPhaseDate;
+    int8_t dayLeft = 0;
+    uteModuleMenstrualCycleCalEachPhaseDate(time.year, time.month, time.day, &eachPhaseDate, &dayLeft);
+    ute_menstrual_cycle_param_t periodParam;
     //用户接口传入 月经期开始和结束日期 易孕期开始和结束日期
     //test start
-    uint8_t menstrual_period_start_day = 4; //月经
-    uint8_t menstrual_period_end_day = 10;
-    uint8_t fertile_period_start_day = 20;//易孕
-    uint8_t fertile_period_end_day = 25;
-    //test end
+    uint8_t menstrual_period_start_day = eachPhaseDate.menstruationCycle.startDay; //4月经
+    uint8_t menstrual_period_end_day = eachPhaseDate.menstruationCycle.endDay;  //10
+    uint8_t fertile_period_start_day = eachPhaseDate.ovulatoryCycle.startDay;   //20易孕
+    uint8_t fertile_period_end_day = eachPhaseDate.ovulatoryCycle.endDay;   //25
 
+    //test end
+    uteModuleMenstrualCycleGetParam(&periodParam);
+
+    //printf("%d   %d ----%d   %d\r\n",menstrual_period_start_day, menstrual_period_end_day, fertile_period_start_day, fertile_period_end_day);
+    //printf("%d %d %d %d ----%d   %d\r\n",periodParam.lastTimestamp[0], periodParam.lastTimestamp[1], periodParam.lastTimestamp[2], periodParam.lastTimestamp[3], periodParam.cycleDays, periodParam.keepDays);
     uint16_t year = compo_cb.tm.year;
     uint8_t month = compo_cb.tm.mon;
     int day = current_checked_btn_id + 1 - COMPO_ID_BTN_DATE;
@@ -264,6 +274,16 @@ void func_women_health_update(void)
     {
         printf("[error] current_checked_btn_id err:%d",current_checked_btn_id);
         return;
+    }
+
+    if (menstrual_period_start_day > menstrual_period_end_day)
+    {
+        menstrual_period_end_day = mon_day_count;
+    }
+
+    if (fertile_period_start_day > fertile_period_end_day)
+    {
+        fertile_period_end_day = mon_day_count;
     }
 
     //文本描述更新
