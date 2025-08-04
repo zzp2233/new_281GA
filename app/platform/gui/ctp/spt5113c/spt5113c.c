@@ -22,6 +22,9 @@
 #include "spt5113c_firmware_YCY_5758B01_A0_01.h"
 #endif
 
+// 动态申请内存升级TP固件 1: malloc, 0: static
+#define SPT5113C_FIRMWARE_MALLOC 1
+
 static bool spt5113c_firmware_update(void);
 static bool spt5113c_is_init = false;
 typedef enum
@@ -35,7 +38,11 @@ typedef enum
 } FIRMWARE_UPDATE_STATUS;
 
 #define MAX_CTP_UPDATE_LEN          (0x2800)
+#if (SPT5113C_FIRMWARE_MALLOC)
+static uint8_t *ctp_fw_temp_buffer = NULL;
+#else
 static uint8_t ctp_fw_temp_buffer[MAX_CTP_UPDATE_LEN] AT(.ctp_ota);
+#endif
 
 #define UPDATE_INFO_EN              1
 #if (UPDATE_INFO_EN)
@@ -219,13 +226,37 @@ static void spt5113c_write_code_crc(void)
 
 static FIRMWARE_UPDATE_STATUS spt5113c_write_code(uint16_t write_addr, uint8_t *write_buffer, uint16_t write_length)
 {
-    if((write_buffer == NULL) || (write_length == 0) || ((write_addr + write_length) > 0x2800))
+#if (SPT5113C_FIRMWARE_MALLOC)
+    if (ctp_fw_temp_buffer == NULL)
     {
+        ctp_fw_temp_buffer = ab_malloc(write_length);
+    }
+#endif
+
+    if ((write_buffer == NULL) || (write_length == 0) || ((write_addr + write_length) > 0x2800) || ctp_fw_temp_buffer == NULL)
+    {
+
+#if (SPT5113C_FIRMWARE_MALLOC)
+        if (ctp_fw_temp_buffer != NULL)
+        {
+            ab_free(ctp_fw_temp_buffer);
+            ctp_fw_temp_buffer = NULL;
+        }
+#endif
+
         return WRITE_CODE_ERR;
     }
 
     memcpy(ctp_fw_temp_buffer, write_buffer, write_length);
     spt5113c_i2c_write_16bit(ASU_DEV_ADDR, write_addr, ctp_fw_temp_buffer, write_length);
+
+#if (SPT5113C_FIRMWARE_MALLOC)
+    if (ctp_fw_temp_buffer != NULL)
+    {
+        ab_free(ctp_fw_temp_buffer);
+        ctp_fw_temp_buffer = NULL;
+    }
+#endif
 
     return EXEC_OK;
 }
