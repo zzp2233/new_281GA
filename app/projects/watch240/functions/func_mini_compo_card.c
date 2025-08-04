@@ -7,6 +7,8 @@
 #include "ute_module_sport.h"
 #include "ute_module_timezonesetting.h"
 #include "ute_module_sleep.h"
+#include "ute_module_heart.h"
+#include "ute_module_emotionPressure.h"
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
 #else
@@ -1438,16 +1440,76 @@ static void func_mini_compo_card_click(void)
             break;
 
             case FUNC_HEARTRATE:
-                func_jump = FUNC_HEARTRATE;
-                break;
+            {
+                rect_t messure_rect = compo_cardbox_get_icon_absolute(card, 2);
+                if (abs_s(pt.x - messure_rect.x) * 2 <= (messure_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - messure_rect.y) * 2 <= (messure_rect.hei + CLICK_ICON_AREA_SIZE))
+                {
+                    uteModuleHeartStopSingleTesting(TYPE_HEART);
+                    if (uteModuleBloodoxygenIsTesting())
+                    {
+                        uteModuleBloodoxygenStopSingleTesting();///关闭测试
+                    }
+                    if(uteModuleEmotionPressureIsTesting())
+                    {
+                        uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
+                    }
+                    uteModuleHeartStartSingleTesting(TYPE_HEART);
+                }
+                else
+                {
+                    func_jump = FUNC_HEARTRATE;
+                }
+
+            }
+            break;
 
             case FUNC_BLOOD_OXYGEN:
-                func_jump = FUNC_BLOOD_OXYGEN;
-                break;
+            {
+                rect_t messure_rect = compo_cardbox_get_icon_absolute(card, 2);
+                if (abs_s(pt.x - messure_rect.x) * 2 <= (messure_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - messure_rect.y) * 2 <= (messure_rect.hei + CLICK_ICON_AREA_SIZE))
+                {
+                    uteModuleHeartStopSingleTesting(TYPE_HEART);
+                    if (uteModuleBloodoxygenIsTesting())
+                    {
+                        uteModuleBloodoxygenStopSingleTesting();///关闭测试
+                    }
+                    if(uteModuleEmotionPressureIsTesting())
+                    {
+                        uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
+                    }
+                    uteModuleBloodoxygenStartSingleTesting(); /// 开启测试
+                }
+                else
+                {
+                    func_jump = FUNC_BLOOD_OXYGEN;
+                }
+
+            }
+            break;
 
             case FUNC_PRESSURE:
-                func_jump = FUNC_PRESSURE;
-                break;
+            {
+                rect_t messure_rect = compo_cardbox_get_icon_absolute(card, 2);
+                if (abs_s(pt.x - messure_rect.x) * 2 <= (messure_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - messure_rect.y) * 2 <= (messure_rect.hei + CLICK_ICON_AREA_SIZE))
+                {
+                    uteModuleHeartStopSingleTesting(TYPE_HEART);
+                    if (uteModuleBloodoxygenIsTesting())
+                    {
+                        uteModuleBloodoxygenStopSingleTesting();///关闭测试
+                    }
+                    if(uteModuleEmotionPressureIsTesting())
+                    {
+                        uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
+                    }
+                    uteModuleEmotionPressureStartSingleTesting(false);
+                }
+                else
+                {
+                    func_jump = FUNC_PRESSURE;
+                }
+
+            }
+            break;
 
             case FUNC_ALARM_CLOCK:
                 func_jump = FUNC_ALARM_CLOCK;
@@ -1670,6 +1732,15 @@ static void func_mini_compo_card_process(void)
             //拖动页面
             f_mini_compo_card->ofs_y_drag = func_mini_compo_card_limit_y(f_mini_compo_card->ofs_y + dy);
             func_mini_compo_card_update(f_mini_compo_card->ofs_y_drag, false);
+            uteModuleHeartStopSingleTesting(TYPE_HEART);
+            if (uteModuleBloodoxygenIsTesting())
+            {
+                uteModuleBloodoxygenStopSingleTesting();///关闭测试
+            }
+            if(uteModuleEmotionPressureIsTesting())
+            {
+                uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
+            }
         }
         else
         {
@@ -1891,6 +1962,15 @@ static void func_mini_compo_card_enter(void)
 
 static void func_mini_compo_card_exit(void)
 {
+    uteModuleHeartStopSingleTesting(TYPE_HEART);
+    if (uteModuleBloodoxygenIsTesting())
+    {
+        uteModuleBloodoxygenStopSingleTesting();///关闭测试
+    }
+    if(uteModuleEmotionPressureIsTesting())
+    {
+        uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
+    }
     func_cb.last = FUNC_MINI_COMPO_CARD;
 }
 
