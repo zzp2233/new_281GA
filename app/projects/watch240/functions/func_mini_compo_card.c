@@ -654,7 +654,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 {
                     compo_cardbox_text_set_font(card, 1, 0);
                     memset(tmp, 0, sizeof(tmp));
-                    snprintf(tmp, sizeof(tmp), "无闹钟");
+                    snprintf(tmp, sizeof(tmp), i18n[STR_NO_CLOCK]);
                 }
                 compo_cardbox_text_set_align_center(card, 1, false);
                 compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 60-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_height());
@@ -708,6 +708,8 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                             compo_cardbox_icon_set(card, j, (uteModuleSystemtimeGetAlarmCycle(0) & BIT(j)) ? clock_on_day[j] : clock_off_day[j]);
                         }
                     }
+                    compo_cardbox_icon_set_location(card, 7, 272+58/2-CARD_WIDTH/2, 62+34/2-CARD_HEIGHT/2, 58, 34);
+                    compo_cardbox_icon_set(card, 7, uteModuleSystemtimeGetAlarmEnableState(0) ? UI_BUF_I341001_23_WIDGETS_SWITCH_OPEN_BUTTON_BIN : UI_BUF_I341001_23_WIDGETS_SWITCH_CLOSE_BUTTON_BIN);
                 }
                 else
                 {
@@ -717,8 +719,6 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     compo_cardbox_text_set_visible(card, 2, true);
                 }
 
-                compo_cardbox_icon_set_location(card, 7, 272+58/2-CARD_WIDTH/2, 62+34/2-CARD_HEIGHT/2, 58, 34);
-                compo_cardbox_icon_set(card, 7, uteModuleSystemtimeGetAlarmEnableState(0) ? UI_BUF_I341001_23_WIDGETS_SWITCH_OPEN_BUTTON_BIN : UI_BUF_I341001_23_WIDGETS_SWITCH_CLOSE_BUTTON_BIN);
 
             }
             break;
@@ -1512,8 +1512,18 @@ static void func_mini_compo_card_click(void)
             break;
 
             case FUNC_ALARM_CLOCK:
-                func_jump = FUNC_ALARM_CLOCK;
-                break;
+            {
+                rect_t alarm_isopen = compo_cardbox_get_icon_absolute(card, 7);
+                if (abs_s(pt.x - alarm_isopen.x) * 2 <= (alarm_isopen.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - alarm_isopen.y) * 2 <= (alarm_isopen.hei + CLICK_ICON_AREA_SIZE))
+                {
+                    uteModuleSystemtimeEnableAlarm(0, !uteModuleSystemtimeGetAlarmEnableState(0));
+                }
+                else
+                {
+                    func_jump = FUNC_ALARM_CLOCK;
+                }
+            }
+            break;
 
             case FUNC_WEATHER:
                 func_jump = FUNC_WEATHER;
