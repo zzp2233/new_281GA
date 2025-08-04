@@ -414,7 +414,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
     compo_setid(textbox,COMPO_ID_PIC_UNIT);
 
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_START_MEAR]));
+    textbox = compo_textbox_create(frm, 30);
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,390 + 40 / 2,150,46);
     compo_textbox_set(textbox,i18n[STR_START_MEAR]);
     compo_textbox_set_forecolor(textbox,make_color(0xff,0x45,0x1f));
@@ -713,7 +713,7 @@ static void func_blood_oxygen_layout_init(u8 state)
             compo_textbox_set_visible(text_time,true);
             compo_textbox_set_visible(text_value,true);
             compo_textbox_set_visible(pic_uint,true);
-            compo_textbox_set(text_start,"开始测量");
+            compo_textbox_set(text_start,i18n[STR_START_MEAR]);
             compo_textbox_set_visible(text_start,true);
             compo_button_set_visible(btn_start, true);
             compo_picturebox_set_visible(picbox_about,true);
@@ -766,7 +766,7 @@ static void func_blood_oxygen_layout_init(u8 state)
             compo_textbox_set_visible(text_time,true);
             compo_textbox_set_visible(text_value,true);
             compo_textbox_set_visible(pic_uint,true);
-            compo_textbox_set(text_start,"重新测量");
+            compo_textbox_set(text_start,i18n[STR_AGAIN]);
             compo_textbox_set_visible(text_start,true);
             compo_button_set_visible(btn_start, true);
             compo_picturebox_set_visible(picbox_about,true);
