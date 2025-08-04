@@ -7,6 +7,8 @@
 #include "ute_module_sport.h"
 #include "ute_module_timezonesetting.h"
 #include "ute_module_sleep.h"
+#include "ute_module_heart.h"
+#include "ute_module_emotionPressure.h"
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
 #else
@@ -652,7 +654,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 {
                     compo_cardbox_text_set_font(card, 1, 0);
                     memset(tmp, 0, sizeof(tmp));
-                    snprintf(tmp, sizeof(tmp), "无闹钟");
+                    snprintf(tmp, sizeof(tmp), i18n[STR_NO_CLOCK]);
                 }
                 compo_cardbox_text_set_align_center(card, 1, false);
                 compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 60-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_height());
@@ -706,6 +708,8 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                             compo_cardbox_icon_set(card, j, (uteModuleSystemtimeGetAlarmCycle(0) & BIT(j)) ? clock_on_day[j] : clock_off_day[j]);
                         }
                     }
+                    compo_cardbox_icon_set_location(card, 7, 272+58/2-CARD_WIDTH/2, 62+34/2-CARD_HEIGHT/2, 58, 34);
+                    compo_cardbox_icon_set(card, 7, uteModuleSystemtimeGetAlarmEnableState(0) ? UI_BUF_I341001_23_WIDGETS_SWITCH_OPEN_BUTTON_BIN : UI_BUF_I341001_23_WIDGETS_SWITCH_CLOSE_BUTTON_BIN);
                 }
                 else
                 {
@@ -715,8 +719,6 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     compo_cardbox_text_set_visible(card, 2, true);
                 }
 
-                compo_cardbox_icon_set_location(card, 7, 272+58/2-CARD_WIDTH/2, 62+34/2-CARD_HEIGHT/2, 58, 34);
-                compo_cardbox_icon_set(card, 7, uteModuleSystemtimeGetAlarmEnableState(0) ? UI_BUF_I341001_23_WIDGETS_SWITCH_OPEN_BUTTON_BIN : UI_BUF_I341001_23_WIDGETS_SWITCH_CLOSE_BUTTON_BIN);
 
             }
             break;
@@ -1438,20 +1440,90 @@ static void func_mini_compo_card_click(void)
             break;
 
             case FUNC_HEARTRATE:
-                func_jump = FUNC_HEARTRATE;
-                break;
+            {
+                rect_t messure_rect = compo_cardbox_get_icon_absolute(card, 2);
+                if (abs_s(pt.x - messure_rect.x) * 2 <= (messure_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - messure_rect.y) * 2 <= (messure_rect.hei + CLICK_ICON_AREA_SIZE))
+                {
+                    uteModuleHeartStopSingleTesting(TYPE_HEART);
+                    if (uteModuleBloodoxygenIsTesting())
+                    {
+                        uteModuleBloodoxygenStopSingleTesting();///关闭测试
+                    }
+                    if(uteModuleEmotionPressureIsTesting())
+                    {
+                        uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
+                    }
+                    uteModuleHeartStartSingleTesting(TYPE_HEART);
+                }
+                else
+                {
+                    func_jump = FUNC_HEARTRATE;
+                }
+
+            }
+            break;
 
             case FUNC_BLOOD_OXYGEN:
-                func_jump = FUNC_BLOOD_OXYGEN;
-                break;
+            {
+                rect_t messure_rect = compo_cardbox_get_icon_absolute(card, 2);
+                if (abs_s(pt.x - messure_rect.x) * 2 <= (messure_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - messure_rect.y) * 2 <= (messure_rect.hei + CLICK_ICON_AREA_SIZE))
+                {
+                    uteModuleHeartStopSingleTesting(TYPE_HEART);
+                    if (uteModuleBloodoxygenIsTesting())
+                    {
+                        uteModuleBloodoxygenStopSingleTesting();///关闭测试
+                    }
+                    if(uteModuleEmotionPressureIsTesting())
+                    {
+                        uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
+                    }
+                    uteModuleBloodoxygenStartSingleTesting(); /// 开启测试
+                }
+                else
+                {
+                    func_jump = FUNC_BLOOD_OXYGEN;
+                }
+
+            }
+            break;
 
             case FUNC_PRESSURE:
-                func_jump = FUNC_PRESSURE;
-                break;
+            {
+                rect_t messure_rect = compo_cardbox_get_icon_absolute(card, 2);
+                if (abs_s(pt.x - messure_rect.x) * 2 <= (messure_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - messure_rect.y) * 2 <= (messure_rect.hei + CLICK_ICON_AREA_SIZE))
+                {
+                    uteModuleHeartStopSingleTesting(TYPE_HEART);
+                    if (uteModuleBloodoxygenIsTesting())
+                    {
+                        uteModuleBloodoxygenStopSingleTesting();///关闭测试
+                    }
+                    if(uteModuleEmotionPressureIsTesting())
+                    {
+                        uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
+                    }
+                    uteModuleEmotionPressureStartSingleTesting(false);
+                }
+                else
+                {
+                    func_jump = FUNC_PRESSURE;
+                }
+
+            }
+            break;
 
             case FUNC_ALARM_CLOCK:
-                func_jump = FUNC_ALARM_CLOCK;
-                break;
+            {
+                rect_t alarm_isopen = compo_cardbox_get_icon_absolute(card, 7);
+                if (abs_s(pt.x - alarm_isopen.x) * 2 <= (alarm_isopen.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - alarm_isopen.y) * 2 <= (alarm_isopen.hei + CLICK_ICON_AREA_SIZE))
+                {
+                    uteModuleSystemtimeEnableAlarm(0, !uteModuleSystemtimeGetAlarmEnableState(0));
+                }
+                else
+                {
+                    func_jump = FUNC_ALARM_CLOCK;
+                }
+            }
+            break;
 
             case FUNC_WEATHER:
                 func_jump = FUNC_WEATHER;
@@ -1670,6 +1742,15 @@ static void func_mini_compo_card_process(void)
             //拖动页面
             f_mini_compo_card->ofs_y_drag = func_mini_compo_card_limit_y(f_mini_compo_card->ofs_y + dy);
             func_mini_compo_card_update(f_mini_compo_card->ofs_y_drag, false);
+            uteModuleHeartStopSingleTesting(TYPE_HEART);
+            if (uteModuleBloodoxygenIsTesting())
+            {
+                uteModuleBloodoxygenStopSingleTesting();///关闭测试
+            }
+            if(uteModuleEmotionPressureIsTesting())
+            {
+                uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
+            }
         }
         else
         {
@@ -1891,6 +1972,15 @@ static void func_mini_compo_card_enter(void)
 
 static void func_mini_compo_card_exit(void)
 {
+    uteModuleHeartStopSingleTesting(TYPE_HEART);
+    if (uteModuleBloodoxygenIsTesting())
+    {
+        uteModuleBloodoxygenStopSingleTesting();///关闭测试
+    }
+    if(uteModuleEmotionPressureIsTesting())
+    {
+        uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
+    }
     func_cb.last = FUNC_MINI_COMPO_CARD;
 }
 
