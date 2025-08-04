@@ -406,7 +406,8 @@
 #endif
 #define UTE_MODULE_SCREENS_SCREEN_LIFT_WRIST_HANDLE_SUPPORT 1 //抬手亮屏设置
 
-#define UTE_MODULE_SCREENS_VOLUME_SUPPORT              1//媒体音频音量设置界面
+#define UTE_MODULE_SCREENS_VOLUME_SUPPORT              1 //媒体音频音量设置界面
+#define UTE_MODULE_SCREENS_TBL_SORT_CUBE_SUPPORT       1 //快捷魔方界面
 
 #define UTE_MODULE_SCREENS_WORLD_CLOCK_SUPPORT         1   //世界时钟
 /*! 世界时钟时区设置模块,wang.luo 2025-07-07 */

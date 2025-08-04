@@ -406,7 +406,9 @@ static void func_clock_message(size_msg_t msg)
             break;
 
         case MSG_CTP_DOUBLE_CLICK:
-
+#if UTE_MODULE_SCREENS_TBL_SORT_CUBE_SUPPORT
+            uteTaskGuiStartScreen(FUNC_TBL_SORT_CUBE, 0, __func__);
+#endif
             break;
 
         case MSG_SYS_500MS: //秒跳动处理
