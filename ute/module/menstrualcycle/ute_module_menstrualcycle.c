@@ -11,6 +11,7 @@
 #include "ute_module_systemtime.h"
 #include "ute_application_common.h"
 #include "ute_drv_motor.h"
+#include "func_cover.h"
 
 ute_menstrual_cycle_param_t uteModuleMenstrualCycleData;
 /* menstrualcycle 互斥量 zn.zeng 2022-02-14*/
@@ -457,7 +458,9 @@ void uteModuleMenstrualCycleRemindCb(void)
             (time.min == uteModuleMenstrualCycleData.menstrualRemindTime[2]) &&
             uteModuleMenstrualCycleData.isMenstrualRemindOpen)
         {
-            uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_MENSTRUAL_NOTIFY_ID);
+            //uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_MENSTRUAL_NOTIFY_ID);
+            sys_cb.cover_index = REMIND_COVER_MENSTRUAL;
+            sys_cb.remind_tag = true;
             uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
             remindStatus = REMIND_MENSTRUAL;
         }
@@ -467,7 +470,9 @@ void uteModuleMenstrualCycleRemindCb(void)
             (time.min == uteModuleMenstrualCycleData.ovulationRemindTime[2]) &&
             uteModuleMenstrualCycleData.isOvulationRemindOpen)
         {
-            uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_MENSTRUAL_NOTIFY_ID);
+            //uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_MENSTRUAL_NOTIFY_ID);
+            sys_cb.cover_index = REMIND_COVER_MENSTRUAL;
+            sys_cb.remind_tag = true;
             uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
             remindStatus = REMIND_OVULATION;
         }

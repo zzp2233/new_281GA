@@ -7,6 +7,7 @@
 #include "ute_module_charencode.h"
 #include "ute_module_systemtime.h"
 #include "ute_module_sport.h"
+#include "ute_module_menstrualcycle.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -1635,6 +1636,37 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本
                 compo_textbox_set_location(txt_title, GUI_SCREEN_CENTER_X, 380, 300, 50);  //调整文本位置
                 compo_textbox_set(txt_title, title);
+            }
+#endif
+#if UTE_MODULE_SCREENS_MENSTRUAL_NOTIFY_SUPPORT
+            else if (sys_cb.cover_index == REMIND_COVER_MENSTRUAL)
+            {
+                if (uteModuleMenstrualCycleGetRemindStatus() == REMIND_MENSTRUAL)
+                {
+                    compo_form_add_image(frm,  UI_BUF_I341001_26_WOMEN_HEALTH_00_BIN,
+                                         GUI_SCREEN_CENTER_X,
+                                         func_cover_get_pic_y(msg_type));  //需要更替为弹窗图标
+
+                    //msg1
+                    compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
+                    compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
+                                               func_cover_get_txt_y(msg_type),
+                                               GUI_SCREEN_WIDTH/1.1, widget_text_get_max_height());              //调整文本位置
+                    compo_textbox_set(txt_msg, (char *)"月经期开始");
+                }
+                else
+                {
+                    compo_form_add_image(frm,  UI_BUF_I341001_26_WOMEN_HEALTH_02_BIN,
+                                         GUI_SCREEN_CENTER_X,
+                                         func_cover_get_pic_y(msg_type));  //需要更替为弹窗图标
+
+                    //msg1
+                    compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
+                    compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
+                                               func_cover_get_txt_y(msg_type),
+                                               GUI_SCREEN_WIDTH/1.1, widget_text_get_max_height());              //调整文本位置
+                    compo_textbox_set(txt_msg, (char *)"易孕期开始");
+                }
             }
 #endif
 #if APP_STAND_SPORT_STEP_KCAL_DISTANCE_NOTIFY_SUPPORT
