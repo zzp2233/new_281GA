@@ -505,6 +505,10 @@ bool uteModuleProfileBleSendToPhone(uint8_t *data,uint8_t size)
             // binding
             UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,send data binding", __func__);
         }
+        else if (data[0] == CMD_DEBUG_TEST_DATA)
+        {
+            UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL,"%s,send debug data",__func__);
+        }
         else
         {
             UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,send data return", __func__);
@@ -549,6 +553,29 @@ bool uteModuleProfileBle50SendToPhone(uint8_t *data,uint8_t size)
     {
         return false;
     }
+#if UTE_USER_ID_FOR_BINDING_SUPPORT
+    if(!uteModuleAppBindingGetOurAppConnection())
+    {
+        if ((data[0] == CMD_USER_ID_FOR_BINDING) || (data[0] == PUBLIC_CMD_USER_ID_FOR_BINDING)
+#if APP_MODULE_ORAIMO_BINDING_SUPPORT
+            || (data[0] == CMD_SET_ANCS_PARAM)
+#endif
+           )
+        {
+            // binding
+            UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,send data binding", __func__);
+        }
+        else if (data[0] == CMD_DEBUG_TEST_DATA)
+        {
+            UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL,"%s,send debug data",__func__);
+        }
+        else
+        {
+            UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,send data return", __func__);
+            return isRet;
+        }
+    }
+#endif
 #if UTE_SERVICE_PUBLIC_BLE_SUPPORT
     if(uteModuleProfileIsPublicProtocol)
     {
