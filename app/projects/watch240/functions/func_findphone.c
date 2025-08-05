@@ -1258,7 +1258,7 @@ static void func_findphone_message(size_msg_t msg)
             func_message(msg);
             break;
     }
-#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     switch (msg)
     {
         case MSG_CTP_TOUCH:

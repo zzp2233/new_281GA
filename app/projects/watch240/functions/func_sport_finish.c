@@ -1773,11 +1773,11 @@ compo_form_t *func_sport_finish_form_create(void)
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_HEART_MAX_BIN);
     compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 66 / 2 + TXT_SPACING * index_space);
 
-    textbox = compo_textbox_create(frm, 20);//速度
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_MAX_HEART]));//速度
     compo_textbox_set_location(textbox,113,207 + TXT_SPACING * index_space,130,40);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_forecolor(textbox, COLOR_GRAY);
-    compo_textbox_set(textbox, "最大心率");
+    compo_textbox_set(textbox, i18n[STR_MAX_HEART]);
 
     textbox = compo_textbox_create(frm, 6);
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
@@ -1802,11 +1802,11 @@ compo_form_t *func_sport_finish_form_create(void)
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_HEART_MIN_BIN);
     compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 66 / 2 + TXT_SPACING * index_space);
 
-    textbox = compo_textbox_create(frm, 20);//速度
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_MIN_HEART]));//速度
     compo_textbox_set_location(textbox,113,207 + TXT_SPACING * index_space,130,40);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_forecolor(textbox, COLOR_GRAY);
-    compo_textbox_set(textbox, "最小心率");
+    compo_textbox_set(textbox, i18n[STR_MIN_HEART]);
 
     textbox = compo_textbox_create(frm, 6);
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
@@ -1889,10 +1889,10 @@ compo_form_t *func_sport_finish_form_create(void)
 
     }
 
-    textbox = compo_textbox_create(frm, 10);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_LIMIT]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * index_space + HEASPACE);
-    compo_textbox_set(textbox, "极限");
+    compo_textbox_set(textbox, i18n[STR_LIMIT]);
 
     textbox = compo_textbox_create(frm, 6);
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
@@ -1909,10 +1909,10 @@ compo_form_t *func_sport_finish_form_create(void)
     shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
     ute_compo_shape_set(shape,19 + tempPercent[4] * 330 / 100 / 2,299 + TXT_SPACING * index_space + HEASPACE,tempPercent[4] * 330 / 100,14,7,0xff,make_color(0xff,0x57,0x1B));
 
-    textbox = compo_textbox_create(frm, 10);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_ANAEROBIC_ENDURANCE]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * index_space + HEASPACE * 2);
-    compo_textbox_set(textbox, "无氧耐力");
+    compo_textbox_set(textbox, i18n[STR_ANAEROBIC_ENDURANCE]);
 
     textbox = compo_textbox_create(frm, 6);
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
@@ -1928,10 +1928,10 @@ compo_form_t *func_sport_finish_form_create(void)
     shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
     ute_compo_shape_set(shape,19 + tempPercent[3] * 330 / 100 / 2,299 + TXT_SPACING * index_space + HEASPACE * 2,tempPercent[3] * 330 / 100,14,7,0xff,make_color(0xff,0x85,0x00));
 
-    textbox = compo_textbox_create(frm, 10);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_AEROBIC_ENDURANCE]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * index_space + HEASPACE * 3);
-    compo_textbox_set(textbox, "有氧耐力");
+    compo_textbox_set(textbox, i18n[STR_AEROBIC_ENDURANCE]);
 
     textbox = compo_textbox_create(frm, 6);
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
@@ -1947,10 +1947,10 @@ compo_form_t *func_sport_finish_form_create(void)
     shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
     ute_compo_shape_set(shape,19 + tempPercent[2] * 330 / 100 / 2,299 + TXT_SPACING * index_space + HEASPACE * 3,tempPercent[2] * 330 / 100,14,7,0xff,make_color(0xff,0xe4,0x00));
 
-    textbox = compo_textbox_create(frm, 10);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_FAT_BURNING]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * index_space + HEASPACE * 4);
-    compo_textbox_set(textbox, "燃脂");
+    compo_textbox_set(textbox, i18n[STR_FAT_BURNING]);
 
     textbox = compo_textbox_create(frm, 6);
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
@@ -1966,10 +1966,10 @@ compo_form_t *func_sport_finish_form_create(void)
     shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
     ute_compo_shape_set(shape,19 + tempPercent[1] * 330 / 100 / 2,299 + TXT_SPACING * index_space + HEASPACE * 4,tempPercent[1] * 330 / 100,14,7,0xff,make_color(0x00,0xf3,0xcb));
 
-    textbox = compo_textbox_create(frm, 10);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_WARN_UP]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_pos(textbox,20,246 + TXT_SPACING * index_space + HEASPACE * 5);
-    compo_textbox_set(textbox, "热身");
+    compo_textbox_set(textbox, i18n[STR_WARN_UP]);
 
     textbox = compo_textbox_create(frm, 6);
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);

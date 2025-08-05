@@ -240,7 +240,7 @@ void func_set_sub_language_list_icon_click(void)
     uteModuleSystemtimeSetLanguage(tbl_language_list[icon_idx].vidx);
 }
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
 //语言设置页面
 compo_form_t *func_set_sub_language_form_create(void)
 {
@@ -556,7 +556,7 @@ static void func_set_sub_language_enter(void)
     compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, SET_LIST_CNT - 2)+40);
 #elif GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT
     compo_listbox_move_init_modify(listbox, 70, compo_listbox_gety_byidx(listbox, SET_LIST_CNT - 2)+40);
-#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     compo_listbox_move_init_modify(listbox, 100, compo_listbox_gety_byidx(listbox, SET_LIST_CNT - 2));
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
     compo_listbox_move_init_modify(listbox, 100+20, compo_listbox_gety_byidx(listbox, SET_LIST_CNT - 2));

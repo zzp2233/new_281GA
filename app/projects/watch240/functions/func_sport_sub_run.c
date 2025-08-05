@@ -3061,7 +3061,7 @@ static compo_form_t *func_sport_sub_target_remind_form_create(u8 index)
             compo_textbox_set_location(txt_uint,123 + leng_size.wid + leng_size_min.wid,281 + 76 / 2, 130, 40);
             compo_textbox_set(txt_uint, txt_buf);
 
-            compo_textbox_set(txt_mess, "上一公里配速");
+            compo_textbox_set(txt_mess, i18n[STR_LAST_KM_PACE]);
             break;
         case LAST_KCAL_REMID:
             snprintf(txt_buf, sizeof(txt_buf), "%d", data->saveData.sportCaloire);
@@ -3072,7 +3072,7 @@ static compo_form_t *func_sport_sub_target_remind_form_create(u8 index)
             compo_textbox_set(txt_uint, i18n[STR_KCAL]);
 
             compo_picturebox_set(picbox,UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_KCAL_BIN);
-            compo_textbox_set(txt_mess, "上一小时消耗");
+            compo_textbox_set(txt_mess, i18n[STR_LAST_HOUR_BURN]);
             break;
         case TIME_TARGET_ACHIEVEMENT:
             snprintf(txt_buf, sizeof(txt_buf), "%d", uteModuleSportTargetGetTimeGoal() / 60);
@@ -3083,7 +3083,7 @@ static compo_form_t *func_sport_sub_target_remind_form_create(u8 index)
             compo_textbox_set(txt_uint, i18n[STR_MINUTE]);
             compo_picturebox_set(picbox,UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_TIMES_BIN);
             uteModuleSportTargetSetTimeGoalHasNotify(true);
-            compo_textbox_set(txt_mess, "目标达成");
+            compo_textbox_set(txt_mess, i18n[STR_GOAL_ACHIEVE]);
             break;
         case KCAL_TARGET_ACHIEVEMENT:
             snprintf(txt_buf, sizeof(txt_buf), "%d", uteModuleSportTargetGetKcalGoal());
@@ -3094,7 +3094,7 @@ static compo_form_t *func_sport_sub_target_remind_form_create(u8 index)
             compo_textbox_set(txt_uint, i18n[STR_KCAL]);
             compo_picturebox_set(picbox,UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_KCAL_BIN);
             uteModuleSportTargetSetKcalGoalNotify(true);
-            compo_textbox_set(txt_mess, "目标达成");
+            compo_textbox_set(txt_mess, i18n[STR_GOAL_ACHIEVE]);
             break;
         case DANST_TARGET_ACHIEVEMENT:
             snprintf(txt_buf, sizeof(txt_buf), "%d.%d", uteModuleSportTargetGetDistanceGoal() / 1000,uteModuleSportTargetGetDistanceGoal() % 1000 / 100);
@@ -3105,7 +3105,7 @@ static compo_form_t *func_sport_sub_target_remind_form_create(u8 index)
             compo_textbox_set(txt_uint, i18n[STR_KM]);
             compo_picturebox_set(picbox,UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_DIS_BIN);
             uteModuleSportTargetSetDistanceGoalNotify(true);
-            compo_textbox_set(txt_mess, "目标达成");
+            compo_textbox_set(txt_mess, i18n[STR_GOAL_ACHIEVE]);
             break;
         case HEART_ALARM:
             snprintf(txt_buf, sizeof(txt_buf), "%d", heart_value);

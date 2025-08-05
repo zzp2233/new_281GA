@@ -13,6 +13,7 @@
 #define UTE_SW_VERSION "AB281GAV000173"
 /*! 指定资源路径,如果不定义则使用对应项目号的路径,wang.luo 2025-01-07 */
 #define UTE_UI_CONFIG_PATCH "AB281GA"
+/** Log模块控制开关*/
 
 #define UTE_MODULE_BLE_NAME_FORMET1_SUPPORT 1
 
