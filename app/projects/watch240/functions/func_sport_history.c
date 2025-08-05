@@ -177,7 +177,7 @@ compo_form_t *func_sport_history_data_form_create(void)
     ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,71 + 62 / 2,342,62,12,0XFF,make_color(0x33,0x33,0x33));
     ute_compo_setid_for_btn(shape,COMPO_ID_BTN_SHAPE);
 
-    compo_textbox_t *textbox = compo_textbox_create(frm, 20);
+    compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_LAST_SUMMARY]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,26,84,300,46);
     compo_textbox_set(textbox, i18n[STR_LAST_SUMMARY]);
@@ -363,7 +363,7 @@ static void func_sport_history_button_click(void)
             rect_t rect = compo_cardbox_get_icon_absolute(cardbox, 0);
             if (abs_s(pt.x - rect.x) <= rect.wid && abs_s(pt.y - rect.y)  <= rect.hei * 2)
             {
-                //func_cb.sta = FUNC_SPORT_FINISH;
+                ;//func_cb.sta = FUNC_SPORT_FINISH;
             }
             else
             {
