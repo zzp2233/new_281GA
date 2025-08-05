@@ -11,7 +11,7 @@
 #define _UTE_MULTI_LANGUAGE_FA_RIR_H_
 
 #include "ute_multi_language.h"
-
+#if 0
 const char * const i18n_fa_rir[] =
 {
     [STR_NULL] = "\x20\x00", // [1]
@@ -516,6 +516,6 @@ const char * const i18n_fa_rir[] =
     [STR_ADDED] = "\xd8\xa7\xd8\xb6\xd8\xa7\xd9\x81\xd9\x87\x20\xd8\xb4\xd8\xaf\x00", // [500] اضافه شد
     [STR_CAN_ADD] = "\xd9\x85\xdb\x8c\x20\xd8\xaa\xd9\x88\xd8\xa7\xd9\x86\x20\xd8\xa7\xd8\xb6\xd8\xa7\xd9\x81\xd9\x87\x20\xda\xa9\xd8\xb1\xd8\xaf\x00", // [501] می توان اضافه کرد
 };
-
+#endif
 #endif
 
