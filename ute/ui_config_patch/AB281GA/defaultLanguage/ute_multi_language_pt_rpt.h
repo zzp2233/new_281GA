@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 葡萄牙语(葡萄牙）
 *@author
-*@date   2025-08-05 14:39:25
+*@date   2025-08-05 17:55:50
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -515,6 +515,7 @@ const char * const i18n_pt_rpt[] =
     [STR_CURRENT_CYCLE] = "\x43\x69\x63\x6c\x6f\x20\x61\x74\x75\x61\x6c\x00", // [499] Ciclo atual
     [STR_ADDED] = "\x41\x64\x69\x63\x69\x6f\x6e\x61\x64\x6f\x00", // [500] Adicionado
     [STR_CAN_ADD] = "\x50\x6f\x64\x65\x20\x61\x64\x69\x63\x69\x6f\x6e\x61\x72\x00", // [501] Pode adicionar
+    [STR_SOS] = "\xd9\x81\xd8\xa7\xd8\xb1\xd8\xb3\xdb\x8c\x00", // [502] فارسی
 };
 
 #endif

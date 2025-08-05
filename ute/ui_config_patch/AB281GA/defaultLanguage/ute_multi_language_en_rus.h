@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 英语(美国）
 *@author
-*@date   2025-08-05 14:39:19
+*@date   2025-08-05 17:55:44
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -515,6 +515,7 @@ const char * const i18n_en_rus[] =
     [STR_CURRENT_CYCLE] = "\x43\x75\x72\x72\x65\x6e\x74\x20\x43\x79\x63\x6c\x65\x00", // [499] Current Cycle
     [STR_ADDED] = "\x41\x64\x64\x65\x64\x00", // [500] Added
     [STR_CAN_ADD] = "\x43\x61\x6e\x20\x41\x64\x64\x00", // [501] Can Add
+    [STR_SOS] = "\xd9\x81\xd8\xa7\xd8\xb1\xd8\xb3\xdb\x8c\x00", // [502] فارسی
 };
 
 #endif
