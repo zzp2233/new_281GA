@@ -382,7 +382,7 @@ int8_t uteModuleMenstrualCycleGetRemaindays(void)
     menstrualMonth = uteModuleMenstrualCycleData.lastTimestamp[2];
     menstrualDay = uteModuleMenstrualCycleData.lastTimestamp[3];
     int diffDays = uteModuleMenstrualCycleGetDiffDay(menstrualYear, menstrualMonth, menstrualDay, time.year, time.month, time.day);
-    int judgeDays = diffDays % uteModuleMenstrualCycleData.cycleDays;
+    int judgeDays = uteModuleMenstrualCycleData.cycleDays > 0 ? diffDays % uteModuleMenstrualCycleData.cycleDays : 0;
     if (diffDays >= 0)
     {
         remaindays = uteModuleMenstrualCycleData.cycleDays - judgeDays;
