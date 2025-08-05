@@ -1,7 +1,7 @@
 #ifndef _CLIB_H
 #define _CLIB_H
 
-#if UTE_MODULE_LOG_SUPPORT
+#if A_CONTROL
 
 #define printf(...)                     a_printf(__VA_ARGS__)
 #define vprintf(...)                    a_vprintf(__VA_ARGS__)
