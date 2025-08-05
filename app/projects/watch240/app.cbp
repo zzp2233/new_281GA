@@ -1135,9 +1135,6 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_alipay.h" />
-		<Unit filename="functions/func_altitude.c">
-			<Option compilerVar="CC" />
-		</Unit>
 		<Unit filename="functions/func_app_binding_notify.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1278,9 +1275,6 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_cover.h" />
-		<Unit filename="functions/func_debug_info.c">
-			<Option compilerVar="CC" />
-		</Unit>
 		<Unit filename="functions/func_dial_and_theme.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1321,9 +1315,6 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_long_press.c">
-			<Option compilerVar="CC" />
-		</Unit>
-		<Unit filename="functions/func_map.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_menu.c">
@@ -1429,12 +1420,6 @@
 		<Unit filename="functions/func_oxygen_about.c">
 			<Option compilerVar="CC" />
 		</Unit>
-		<Unit filename="functions/func_passwod_sub_disp.c">
-			<Option compilerVar="CC" />
-		</Unit>
-		<Unit filename="functions/func_password_sub_select.c">
-			<Option compilerVar="CC" />
-		</Unit>
 		<Unit filename="functions/func_power_off.c">
 			<Option compilerVar="CC" />
 		</Unit>
@@ -1498,9 +1483,6 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_setting_sub_off.c">
-			<Option compilerVar="CC" />
-		</Unit>
-		<Unit filename="functions/func_setting_sub_password.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/func_setting_sub_restart.c">
@@ -1640,9 +1622,6 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="functions/test_mode/func_test_mode.c">
-			<Option compilerVar="CC" />
-		</Unit>
-		<Unit filename="functions/test_mode/func_test_mode_list.c">
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="main.c">

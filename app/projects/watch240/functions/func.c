@@ -119,7 +119,7 @@ extern void func_game(void);
 extern void func_style(void);
 #endif // UTE_MODULE_SCREENS_STYLE_SUPPORT
 extern void func_findphone(void);
-extern void func_altitude(void);
+// extern void func_altitude(void);
 //extern void func_map(void);
 extern void func_message_info(void);
 extern void func_message_detail_info(void);
@@ -161,8 +161,8 @@ extern void func_set_sub_cover_screen(void);
 //extern void func_set_sub_time(void);
 //extern void func_time_sub_custom(void);
 //extern void func_set_sub_password(void);
-extern void func_password_sub_disp(void);
-extern void func_password_sub_select(void);
+// extern void func_password_sub_disp(void);
+// extern void func_password_sub_select(void);
 extern void func_set_sub_about(void);
 #if UTE_MODULE_SCREENS_RESTART_SUPPORT
 extern void func_set_sub_restart(void);
@@ -187,7 +187,7 @@ extern void func_charge(void);
 #if UTE_MODULE_SCREENS_APP_BINDING_NOTIFY_SUPPORT
 extern void func_binding_notify(void);
 #endif
-extern void func_debug_info(void);
+// extern void func_debug_info(void);
 extern void func_heart_warning(void);
 extern void func_music(void);
 extern void func_idle(void);
@@ -237,7 +237,7 @@ extern void func_power_off(void);//关机logo界面
 extern void func_power_on_scan(void);
 extern void func_power_on_language(void);
 extern void func_test_mode(void);///*出厂测试模式选择*/
-extern void func_test_mode_list(void);///*出厂测试模式选择*/
+// extern void func_test_mode_list(void);///*出厂测试模式选择*/
 extern void func_factory_testing(void);///*工厂测试*/
 #if UTE_MODULE_NEW_FACTORY_MODULE_USE_OLD_AGING_TEST
 extern void func_ageing(void);///*老化测试*/
@@ -417,7 +417,7 @@ compo_form_t *func_call_sort_form_create(void);
 compo_form_t *func_game_form_create(void);
 compo_form_t *func_style_form_create(void);
 compo_form_t *func_findphone_form_create(void);
-compo_form_t *func_altitude_form_create(void);
+// compo_form_t *func_altitude_form_create(void);
 //compo_form_t *func_map_form_create(void);
 compo_form_t *func_message_form_create(void);
 compo_form_t *func_message_detail_form_create(void);
@@ -450,8 +450,8 @@ compo_form_t *func_set_sub_language_form_create(void);
 //compo_form_t *func_set_sub_time_form_create(void);
 //compo_form_t *func_time_sub_custom_form_create(void);
 //compo_form_t *func_set_sub_password_form_create(void);
-compo_form_t *func_password_sub_disp_form_create(void);
-compo_form_t *func_password_sub_select_form_create(void);
+// compo_form_t *func_password_sub_disp_form_create(void);
+// compo_form_t *func_password_sub_select_form_create(void);
 //compo_form_t *func_set_sub_4g_form_create(void);
 compo_form_t *func_set_sub_about_form_create(void);
 compo_form_t *func_set_sub_restart_form_create(void);
@@ -470,7 +470,7 @@ compo_form_t *func_charge_form_create(void);
 compo_form_t *func_clock_preview_form_create(void);
 compo_form_t *func_compo_select_form_create(void);
 compo_form_t *func_compo_select_sub_form_create(void);
-compo_form_t *func_debug_info_form_create(void);
+// compo_form_t *func_debug_info_form_create(void);
 //compo_form_t * func_smartstack_form_create(void);
 compo_form_t *func_music_form_create(void);
 compo_form_t *func_usbdev_form_create(void);
@@ -490,7 +490,7 @@ compo_form_t *func_sos_book_form_create(void);
 #endif
 compo_form_t *func_empty_form_create(void);
 compo_form_t *func_test_mode_form_create(void);///*出厂测试模式选择*/
-compo_form_t *func_test_mode_list_form_create(void);///*出厂测试模式选择*/
+// compo_form_t *func_test_mode_list_form_create(void);///*出厂测试模式选择*/
 compo_form_t *func_factory_testing_create(void);///*工厂测试*/
 #if UTE_MODULE_NEW_FACTORY_MODULE_USE_OLD_AGING_TEST
 compo_form_t *func_ageing_create(void);///*老化测试*/
@@ -644,7 +644,7 @@ const func_t tbl_func_create[] =
     {FUNC_STYLE,                        func_style_form_create},
 #endif // UTE_MODULE_SCREENS_STYLE_SUPPORT
     {FUNC_FINDPHONE,                    func_findphone_form_create},
-    {FUNC_ALTITUDE,                     func_altitude_form_create},
+    // {FUNC_ALTITUDE,                     func_altitude_form_create},
 //    {FUNC_MAP,                          func_map_form_create},
 #if UTE_MODULE_SCREENS_MESSAGE_SUPPORT
     {FUNC_MESSAGE,                      func_message_form_create},
@@ -735,8 +735,8 @@ const func_t tbl_func_create[] =
 #if UTE_MODULE_SCREENS_WORLD_CLOCK_SUPPORT
     {FUNC_WORLD_CLOCK,                 func_world_clock_form_create},
 #endif
-    {FUNC_PASSWORD_SUB_DISP,            func_password_sub_disp_form_create},
-    {FUNC_PASSWORD_SUB_SELECT,          func_password_sub_select_form_create},
+    // {FUNC_PASSWORD_SUB_DISP,            func_password_sub_disp_form_create},
+    // {FUNC_PASSWORD_SUB_SELECT,          func_password_sub_select_form_create},
     {FUNC_SET_SUB_SAV,                  func_set_sub_sav_form_create},
     {FUNC_SET_SUB_ABOUT,                func_set_sub_about_form_create},
 //    {FUNC_SET_SUB_4G,                   func_set_sub_4g_form_create},
@@ -751,7 +751,7 @@ const func_t tbl_func_create[] =
 #endif // UTE_MODULE_SCREENS_RESFY_SUPPORT
     {FUNC_SET_SUB_OFF,                  func_set_sub_off_form_create},
     {FUNC_CHARGE,                       func_charge_form_create},
-    {FUNC_DEBUG_INFO,                   func_debug_info_form_create},
+    // {FUNC_DEBUG_INFO,                   func_debug_info_form_create},
 //    {FUNC_SMARTSTACK,                   func_smartstack_form_create},
 #if FUNC_MUSIC_EN
     {FUNC_MUSIC,                        func_music_form_create},
@@ -785,7 +785,7 @@ const func_t tbl_func_create[] =
     {FUNC_POWER_OFF,                    func_power_off_form_create},
 #endif
     {FUNC_TEST_MODE,                    func_test_mode_form_create},///*出厂测试模式选择*/
-    {FUNC_TEST_MODE_LIST,               func_test_mode_list_form_create},///*出厂测试模式选择*/
+    // {FUNC_TEST_MODE_LIST,               func_test_mode_list_form_create},///*出厂测试模式选择*/
     {FUNC_FACTORY_TESTING,              func_factory_testing_create},///*出厂测试模式选择*/
 #if UTE_MODULE_NEW_FACTORY_MODULE_USE_OLD_AGING_TEST
     {FUNC_AGEING,                       func_ageing_create},///*老化测试*/
@@ -962,7 +962,7 @@ const func_t tbl_func_entry[] =
 #if UTE_MODULE_SCREENS_STYLE_SUPPORT
     {FUNC_STYLE,                        func_style},                    //菜单风格
 #endif // UTE_MODULE_SCREENS_STYLE_SUPPORT
-    {FUNC_ALTITUDE,                     func_altitude},                 //海拔
+    // {FUNC_ALTITUDE,                     func_altitude},                 //海拔
     {FUNC_FINDPHONE,                    func_findphone},                //寻找手机
 //    {FUNC_MAP,                          func_map},                      //地图
 #if UTE_MODULE_SCREENS_MESSAGE_SUPPORT
@@ -1025,8 +1025,8 @@ const func_t tbl_func_entry[] =
 //    {FUNC_SET_SUB_TIME,                 func_set_sub_time},             //设置--时间
 //    {FUNC_TIME_SUB_CUSTOM,              func_time_sub_custom},          //设置--自定义时间
 //    {FUNC_SET_SUB_PASSWORD,             func_set_sub_password},         //设置--密码锁
-    {FUNC_PASSWORD_SUB_DISP,            func_password_sub_disp},        //设置--新密码锁设置
-    {FUNC_PASSWORD_SUB_SELECT,          func_password_sub_select},      //设置--密码锁确认
+    // {FUNC_PASSWORD_SUB_DISP,            func_password_sub_disp},        //设置--新密码锁设置
+    // {FUNC_PASSWORD_SUB_SELECT,          func_password_sub_select},      //设置--密码锁确认
     {FUNC_SET_SUB_ABOUT,                func_set_sub_about},            //设置--关于
 #if UTE_MODULE_SCREENS_APP_BINDING_NOTIFY_SUPPORT
     {FUNC_BINDING_NOTIFY,              func_binding_notify},
@@ -1043,7 +1043,7 @@ const func_t tbl_func_entry[] =
 #if UTE_MODULE_SCREENS_HEART_WARNING_SUPPORT
     {FUNC_HEART_WARNING,                func_heart_warning},
 #endif
-    {FUNC_DEBUG_INFO,                   func_debug_info},               //DEBUG
+    // {FUNC_DEBUG_INFO,                   func_debug_info},               //DEBUG
 //    {FUNC_SMARTSTACK,                   func_smartstack},               //智能堆栈
 #if FUNC_BT_EN
 #if UTE_MODULE_SCREENS_MUSIC_SUPPORT
@@ -1103,7 +1103,7 @@ const func_t tbl_func_entry[] =
 #endif
     {FUNC_TEST_MODE,                    func_test_mode}, ///*出厂测试模式选择*/
     {FUNC_FACTORY_TESTING,              func_factory_testing},///*工厂测试*/
-    {FUNC_TEST_MODE_LIST,               func_test_mode_list},///*出厂测试模式选择*/
+    // {FUNC_TEST_MODE_LIST,               func_test_mode_list},///*出厂测试模式选择*/
 #if UTE_MODULE_NEW_FACTORY_MODULE_USE_OLD_AGING_TEST
     {FUNC_AGEING,                       func_ageing},///*老化测试*/
 #endif

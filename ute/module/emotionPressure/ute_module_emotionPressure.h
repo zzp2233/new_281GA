@@ -127,6 +127,7 @@ typedef struct
     uint8_t lastFatigueValue;
 #endif
     emotion_pressure_result_data_t result;
+    ute_module_systemtime_measure_time_t lastTestTime;
 } ute_module_emotion_pressure_data_t;
 
 typedef enum
@@ -198,6 +199,8 @@ void uteDrvHeartVcxxStopPressureSample(uint8_t stopReasion);
 bool uteDrvHeartVcxxIsPressureTesting(void);
 uint8_t uteDrvHeartVcxxGetVkPressureValue(void);
 #endif
+
+void uteModuleEmotionPressureGetLastTestTime(ute_module_systemtime_measure_time_t *time);
 
 #endif
 #endif //_UTE_MODULE_EMOTION_PRESSURE_H_

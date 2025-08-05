@@ -1852,10 +1852,10 @@ static void func_mini_compo_card_message(size_msg_t msg)
                 break;
 
             case MSG_CTP_SHORT_LEFT:
-                func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT);
+                func_switch_to(FUNC_CLOCK, sys_cb.switch_lr_left_mode_choose);
                 break;
             case KU_BACK:
-                func_switch_to(FUNC_CLOCK,FUNC_SWITCH_LR_ZOOM_LEFT);
+                func_switch_to(FUNC_CLOCK,sys_cb.switch_lr_left_mode_choose);
                 return;
                 //func_switch_to_clock();                     //切换回主时钟
                 break;
@@ -1889,7 +1889,7 @@ static void func_mini_compo_card_message(size_msg_t msg)
                 break;
 
             case MSG_CTP_SHORT_LEFT:
-                func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT);
+                func_switch_to(FUNC_CLOCK, sys_cb.switch_lr_left_mode_choose);
                 break;
 
             case MSG_CTP_CLICK:
@@ -1897,7 +1897,7 @@ static void func_mini_compo_card_message(size_msg_t msg)
                 break;
 
             case KU_BACK:
-                func_switch_to(FUNC_CLOCK,FUNC_SWITCH_LR_ZOOM_LEFT);
+                func_switch_to(FUNC_CLOCK,sys_cb.switch_lr_left_mode_choose);
                 return;
                 break;
 
@@ -1925,7 +1925,7 @@ static void func_mini_compo_card_message(size_msg_t msg)
             break;
 
         case MSG_CTP_SHORT_LEFT:
-            func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT);
+            func_switch_to(FUNC_CLOCK, sys_cb.switch_lr_left_mode_choose);
             break;
         case MSG_CTP_SHORT_RIGHT:
         case MSG_CTP_LONG:
@@ -1950,7 +1950,7 @@ static void func_mini_compo_card_message(size_msg_t msg)
             break;
 
         case KU_BACK:
-            func_switch_to(FUNC_CLOCK,FUNC_SWITCH_LR_ZOOM_LEFT);
+            func_switch_to(FUNC_CLOCK,sys_cb.switch_lr_left_mode_choose);
             return;
 
         default:
@@ -1968,6 +1968,7 @@ static void func_mini_compo_card_enter(void)
 
     f_mini_compo_card_t *f_mini_compo_card = (f_mini_compo_card_t*)func_cb.f_cb;
 
+    tft_set_temode(0);
 }
 
 static void func_mini_compo_card_exit(void)
@@ -1982,6 +1983,8 @@ static void func_mini_compo_card_exit(void)
         uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
     }
     func_cb.last = FUNC_MINI_COMPO_CARD;
+
+    tft_set_temode(DEFAULT_TE_MODE);
 }
 
 void func_mini_compo_card(void)

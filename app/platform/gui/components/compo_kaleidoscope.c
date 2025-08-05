@@ -12,15 +12,19 @@
 #define KALE_GET_ICON_REL_X(r, angle)            (-muls_shift16(r, SIN(KALE_GET_ANGLE(angle))))           //根据角度获取相对X
 #define KALE_GET_ICON_REL_Y(r, angle)            (-muls_shift16(r, COS(KALE_GET_ANGLE(angle))))           //根据角度获取相对Y
 
-static const int16_t tbl_angle[KALE_CIR_ICON_NUM] = {
+static const int16_t tbl_angle[KALE_CIR_ICON_NUM] =
+{
     3150, 0, 450, 900, 1350, 1800, 2250, 2700,
 };
 
 int limit_range(int val, int min, int max)
 {
-    if (val > max) {
+    if (val > max)
+    {
         val = max;
-    } else if (val < min) {
+    }
+    else if (val < min)
+    {
         val = min;
     }
     return val;
@@ -28,18 +32,24 @@ int limit_range(int val, int min, int max)
 
 void cycle_plus(u8 *val, u8 min, u8 max)
 {
-    if(*val >= max){
+    if(*val >= max)
+    {
         *val = min;
-    }else{
+    }
+    else
+    {
         (*val)++;
     }
 }
 
 void cycle_sub(u8 *val, u8 min, u8 max)
 {
-    if(*val <= min){
+    if(*val <= min)
+    {
         *val = max;
-    }else{
+    }
+    else
+    {
         (*val)--;
     }
 }
@@ -69,8 +79,10 @@ compo_kaleidoscope_t *compo_kaleidoscope_create(compo_form_t *frm)
 void compo_kaleidoscope_angle_init(compo_kaleidoscope_t *kale)
 {
     compo_kale_icon_t *p = NULL;
-    for (u8 k = 0; k < KALE_CIR_MAX; k++) {
-        for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++) {
+    for (u8 k = 0; k < KALE_CIR_MAX; k++)
+    {
+        for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++)
+        {
             p = &kale->dcir[k].icon[i];
             p->angle = tbl_angle[i] + k * KALE_CIR_ANGLE_DEV;
         }
@@ -90,7 +102,7 @@ void compo_kaleidoscope_angle_init(compo_kaleidoscope_t *kale)
  **/
 void compo_kaleidoscope_init(compo_kaleidoscope_t *kale, s16 dc_width, s16 dc_height, u16 osize, u16 isize, s16 edge_space, s16 icon_space)
 {
-    u16 short_side , sw, sh = 0;
+    u16 short_side, sw, sh = 0;
     sw = dc_width;
     sh = dc_height;
     kale->cen.x = sw >> 1;
@@ -121,42 +133,54 @@ void compo_kaleidoscope_init(compo_kaleidoscope_t *kale, s16 dc_width, s16 dc_he
  **/
 void compo_kaleidoscope_icon_add(compo_kaleidoscope_t *kale, menu_kale_item_t const *item, int item_cnt)
 {
-	if (item_cnt <= 0) {
-		halt(HALT_GUI_COMPO_ICONLIST_ADD);
-	}
-    if (item_cnt > (KALE_FUNC_LAYER * KALE_CIR_ICON_NUM)) {
-        item_cnt = KALE_FUNC_LAYER * KALE_CIR_ICON_NUM;
+    if (item_cnt <= 0)
+    {
+        halt(HALT_GUI_COMPO_ICONLIST_ADD);
     }
 
-    kale->dcir[kale->ctl.oidx].lay  = (item_cnt - 1) / KALE_CIR_ICON_NUM;
+    // 不再限制item_cnt的最大值，允许少于一圈的数量
+    // 计算需要填充的总图标数
+    int total_icons_needed = KALE_FUNC_LAYER * KALE_CIR_ICON_NUM;
+
+    kale->dcir[kale->ctl.oidx].lay  = (total_icons_needed - 1) / KALE_CIR_ICON_NUM;
     kale->dcir[kale->ctl.iidx].lay  = KALE_FUNC_LAY_0;
 
-    for (int i = 0; i < item_cnt; i++) {
+    for (int i = 0; i < total_icons_needed; i++)
+    {
+        // 使用循环方式获取图标，当图标不足时重复使用前面的图标
+        int src_idx = i % item_cnt;
         u8 idx_cir  = i / KALE_CIR_ICON_NUM;
         u8 idx_icon = i % KALE_CIR_ICON_NUM;
-        widget_icon_t *icon = widget_icon_create(kale->page, item[i].res_addr);
-		if (i == 0) {
-			kale->time_bg = icon;    //默认第一个为时钟
-		}
+
+        widget_icon_t *icon = widget_icon_create(kale->page, item[src_idx].res_addr);
+        if (i == 0)
+        {
+            kale->time_bg = icon;    //默认第一个为时钟
+        }
 
         kale->ofunc[idx_cir].fsub[idx_icon].widget   = icon;
-        kale->ofunc[idx_cir].fsub[idx_icon].func_sta = item[i].func_sta;
+        kale->ofunc[idx_cir].fsub[idx_icon].func_sta = item[src_idx].func_sta;
 
         compo_kale_func_t *fp = &kale->ofunc[idx_cir].fsub[idx_icon];
 
-        if (idx_cir == kale->dcir[kale->ctl.oidx].lay) {
+        if (idx_cir == kale->dcir[kale->ctl.oidx].lay)
+        {
             compo_kale_icon_t *dp = &kale->dcir[kale->ctl.oidx].icon[idx_icon];
             dp->fsub.widget       = fp->widget;
             dp->fsub.func_sta     = fp->func_sta;
         }
 
-        if (idx_cir == kale->dcir[kale->ctl.iidx].lay) {
+        if (idx_cir == kale->dcir[kale->ctl.iidx].lay)
+        {
             compo_kale_icon_t *dp = &kale->dcir[kale->ctl.iidx].icon[idx_icon];
             dp->fsub.widget      = fp->widget;
             dp->fsub.func_sta    = fp->func_sta;
         }
         kale->total_cnt++;
     }
+
+    // 如果total_cnt不是KALE_CIR_ICON_NUM的整数倍，需要调整
+    kale->total_cnt = total_icons_needed;
 }
 
 /**
@@ -170,7 +194,8 @@ void compo_kaleidoscope_update_r(compo_kaleidoscope_t *kale, s16 dr)
     kale->dcir[kale->ctl.iidx].r += dr;
     kale->dcir[kale->ctl.oidx].r = limit_range(kale->dcir[kale->ctl.oidx].r, kale->ctl.org_ir, kale->ctl.org_or);
     kale->dcir[kale->ctl.iidx].r = limit_range(kale->dcir[kale->ctl.iidx].r, kale->ctl.org_ir, kale->ctl.org_or);
-    if (kale->dcir[kale->ctl.oidx].r == kale->ctl.org_ir || kale->dcir[kale->ctl.oidx].r == kale->ctl.org_or) {
+    if (kale->dcir[kale->ctl.oidx].r == kale->ctl.org_ir || kale->dcir[kale->ctl.oidx].r == kale->ctl.org_or)
+    {
         kale->ctl.sta = KALE_CTL_ROTATE;
     }
 }
@@ -206,20 +231,31 @@ void compo_kaleidoscope_update_angle(compo_kaleidoscope_t *kale, int16_t dangle)
     int16_t angle = dangle;
     angle = (angle < 0 || angle > KALE_CIR_ANGLE_COM) ? 1 : angle;
     compo_kale_icon_t *p = NULL;
-    for (u8 k = 0; k < KALE_CIR_MAX; k++) {
-        for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++) {
+    for (u8 k = 0; k < KALE_CIR_MAX; k++)
+    {
+        for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++)
+        {
             p = &kale->dcir[k].icon[i];
             p->angle = (kale->ctl.oidx == k) ? (p->angle - angle) : (p->angle + angle);
-            if (kale->ctl.oidx == k) {
-                if (kale->ctl.oidx == KALE_CIR_0) {
+            if (kale->ctl.oidx == k)
+            {
+                if (kale->ctl.oidx == KALE_CIR_0)
+                {
                     p->angle = (p->angle <= (tbl_angle[i] - KALE_CIR_ANGLE_COM)) ? (tbl_angle[i] - KALE_CIR_ANGLE_COM) : p->angle;
-                } else if (kale->ctl.oidx == KALE_CIR_1) {
+                }
+                else if (kale->ctl.oidx == KALE_CIR_1)
+                {
                     p->angle = (p->angle <= (tbl_angle[i] + KALE_CIR_ANGLE_DEV)) ? (tbl_angle[i] + KALE_CIR_ANGLE_DEV) : p->angle;
                 }
-            } else {
-                if (kale->ctl.oidx == KALE_CIR_0) {
+            }
+            else
+            {
+                if (kale->ctl.oidx == KALE_CIR_0)
+                {
                     p->angle = (p->angle >= (tbl_angle[i] + KALE_CIR_ANGLE_DEV_OI)) ? (tbl_angle[i] + KALE_CIR_ANGLE_DEV_OI) : p->angle;
-                } else if (kale->ctl.oidx == KALE_CIR_1) {
+                }
+                else if (kale->ctl.oidx == KALE_CIR_1)
+                {
                     p->angle = (p->angle >= (tbl_angle[i])) ? (tbl_angle[i]) : p->angle;
                 }
             }
@@ -227,7 +263,8 @@ void compo_kaleidoscope_update_angle(compo_kaleidoscope_t *kale, int16_t dangle)
     }
 
     p = &kale->dcir[kale->ctl.oidx].icon[0];
-    if (p->angle == (tbl_angle[0] - KALE_CIR_ANGLE_COM) || p->angle == tbl_angle[0] + KALE_CIR_ANGLE_DEV) {
+    if (p->angle == (tbl_angle[0] - KALE_CIR_ANGLE_COM) || p->angle == tbl_angle[0] + KALE_CIR_ANGLE_DEV)
+    {
         kale->ctl.oidx = (kale->ctl.oidx == KALE_CIR_0) ? KALE_CIR_1 : KALE_CIR_0;
         kale->ctl.iidx = (kale->ctl.iidx == KALE_CIR_0) ? KALE_CIR_1 : KALE_CIR_0;
         kale->ctl.sta = KALE_CTL_SWAP;
@@ -243,7 +280,8 @@ void compo_kaleidoscope_ctl_swap_set(compo_kaleidoscope_t *kale, size_msg_t msg)
 {
     if (kale->ctl.sta) return;
 
-    switch (msg) {
+    switch (msg)
+    {
         case MSG_CTP_SHORT_UP:
         case MSG_CTP_SHORT_RIGHT:
         case MSG_QDEC_FORWARD:
@@ -276,22 +314,29 @@ bool compo_kaleidoscope_ctl_swap_pro(compo_kaleidoscope_t *kale, u8 swap)
 
     u8 lay;
     compo_kale_func_t *fp, *dp = NULL;
-    if (swap == KALE_SWAP_LAST) {                            //上一级
+    if (swap == KALE_SWAP_LAST)                              //上一级
+    {
         lay = kale->dcir[kale->ctl.oidx].lay;
-        cycle_sub((u8 *)&lay, KALE_FUNC_LAY_0, ((kale->total_cnt - 1) / KALE_CIR_ICON_NUM));
+        // 使用实际的层数进行循环，而不是基于total_cnt计算
+        cycle_sub((u8 *)&lay, KALE_FUNC_LAY_0, KALE_FUNC_LAYER - 1);
         kale->dcir[kale->ctl.iidx].lay = lay;
-        for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++) {
+        for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++)
+        {
             fp = &kale->ofunc[kale->dcir[kale->ctl.iidx].lay].fsub[i];
             dp = &kale->dcir[kale->ctl.iidx].icon[i].fsub;
             dp->widget = fp->widget;
             dp->func_sta = fp->func_sta;
         }
         sf = true;
-    } else if (kale->ctl.swap == KALE_SWAP_NEXT) {         //下一级
+    }
+    else if (kale->ctl.swap == KALE_SWAP_NEXT)             //下一级
+    {
         lay = kale->dcir[kale->ctl.iidx].lay;
-        cycle_plus((u8 *)&lay, KALE_FUNC_LAY_0, ((kale->total_cnt - 1) / KALE_CIR_ICON_NUM));
+        // 使用实际的层数进行循环，而不是基于total_cnt计算
+        cycle_plus((u8 *)&lay, KALE_FUNC_LAY_0, KALE_FUNC_LAYER - 1);
         kale->dcir[kale->ctl.oidx].lay = lay;
-        for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++) {
+        for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++)
+        {
             fp = &kale->ofunc[kale->dcir[kale->ctl.oidx].lay].fsub[i];
             dp = &kale->dcir[kale->ctl.oidx].icon[i].fsub;
             dp->widget = fp->widget;
@@ -311,7 +356,8 @@ void compo_kaleidoscope_ctl_switch_pro(compo_kaleidoscope_t *kale, u8 sta)
 {
     if (kale->ctl.sta) return;
 
-    if (compo_kaleidoscope_ctl_swap_pro(kale, kale->ctl.swap)) {
+    if (compo_kaleidoscope_ctl_swap_pro(kale, kale->ctl.swap))
+    {
         compo_kale_update(kale);
         kale->ctl.sta = sta;
     }
@@ -357,12 +403,14 @@ void compo_kaleidoscope_adm_animation_pro(compo_kaleidoscope_t *kale)
     compo_kale_func_t *fp, *dp = NULL;
     kale->dcir[kale->ctl.iidx].lay = kale->dcir[kale->ctl.oidx].lay + 1;
 
-    if (kale->dcir[kale->ctl.iidx].lay > ((kale->total_cnt - 1) / KALE_CIR_ICON_NUM)) {
-        printf("%s ctl.iidx lay over %d\n", __func__, ((kale->total_cnt - 1) / KALE_CIR_ICON_NUM));
-        kale->dcir[kale->ctl.iidx].lay = ((kale->total_cnt - 1) / KALE_CIR_ICON_NUM);
+    // 使用固定的KALE_FUNC_LAYER而不是基于total_cnt计算
+    if (kale->dcir[kale->ctl.iidx].lay >= KALE_FUNC_LAYER)
+    {
+        kale->dcir[kale->ctl.iidx].lay = KALE_FUNC_LAY_0;
     }
 
-    for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++) {
+    for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++)
+    {
         fp = &kale->ofunc[kale->dcir[kale->ctl.iidx].lay].fsub[i];
         dp = &kale->dcir[kale->ctl.iidx].icon[i].fsub;
         dp->widget = fp->widget;
@@ -382,21 +430,26 @@ void compo_kaleidoscope_set_vis(compo_kaleidoscope_t *kale)
     u8 dolay = kale->dcir[kale->ctl.oidx].lay;
     u8 dilay = kale->dcir[kale->ctl.iidx].lay;
 
-	if (kale->page_time != NULL) {
-		widget_set_visible(kale->page_time, false);
-	}
-    for (int i = 0; i < kale->total_cnt; i++) {
+    if (kale->page_time != NULL)
+    {
+        widget_set_visible(kale->page_time, false);
+    }
+    for (int i = 0; i < kale->total_cnt; i++)
+    {
         u8 idx_cir  = i / KALE_CIR_ICON_NUM;
         u8 idx_icon = i % KALE_CIR_ICON_NUM;
         compo_kale_func_t *fp = &kale->ofunc[idx_cir].fsub[idx_icon];
-        if (fp->widget) {
+        if (fp->widget)
+        {
             widget_set_visible(fp->widget, false);
-            if (idx_cir == dolay || idx_cir == dilay) {
+            if (idx_cir == dolay || idx_cir == dilay)
+            {
                 widget_set_visible(fp->widget, true);
-				
-				if(kale->page_time != NULL && fp->widget == kale->time_bg) {
-					widget_set_visible(kale->page_time, true);
-				}
+
+                if(kale->page_time != NULL && fp->widget == kale->time_bg)
+                {
+                    widget_set_visible(kale->page_time, true);
+                }
             }
         }
 
@@ -411,20 +464,27 @@ void compo_kaleidoscope_switch_animation(compo_kaleidoscope_t *kale, u32 expire,
 {
     if (!kale->ctl.sta) return;
     static u32 ticks = 0;
-    if (kale->ctl.sta == KALE_CTL_SWITCH) {
-        if (tick_check_expire(ticks, expire)) {
+    if (kale->ctl.sta == KALE_CTL_SWITCH)
+    {
+        if (tick_check_expire(ticks, expire))
+        {
             ticks = tick_get();
             compo_kaleidoscope_update_r(kale, dr);
             compo_kaleidoscope_update_size(kale);
             compo_kale_update(kale);
         }
-    } else if (kale->ctl.sta == KALE_CTL_ROTATE) {
-        if (tick_check_expire(ticks, expire)) {
+    }
+    else if (kale->ctl.sta == KALE_CTL_ROTATE)
+    {
+        if (tick_check_expire(ticks, expire))
+        {
             ticks = tick_get();
             compo_kaleidoscope_update_angle(kale, dangle);
             compo_kale_update(kale);
         }
-    } else if (kale->ctl.sta == KALE_CTL_SWAP) {
+    }
+    else if (kale->ctl.sta == KALE_CTL_SWAP)
+    {
         compo_kaleidoscope_adm_animation_pro(kale);
         kale->ctl.sta = KALE_CTL_NULL;
     }
@@ -436,7 +496,8 @@ void compo_kaleidoscope_switch_animation(compo_kaleidoscope_t *kale, u32 expire,
  **/
 void compo_kale_update(compo_kaleidoscope_t *kale)
 {
-    if (kale == NULL) {
+    if (kale == NULL)
+    {
         halt(HALT_GUI_COMPO_LISTBOX_UPDATE);
     }
 
@@ -444,20 +505,24 @@ void compo_kale_update(compo_kaleidoscope_t *kale)
 
     //刷新显示层
     compo_kale_icon_t *p = NULL;
-    for (u8 k = 0; k < KALE_CIR_MAX; k++) {
-        for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++) {
+    for (u8 k = 0; k < KALE_CIR_MAX; k++)
+    {
+        for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++)
+        {
             p = &kale->dcir[k].icon[i];
-            if (p->fsub.widget) {
+            if (p->fsub.widget)
+            {
                 int16_t ix = kale->cen.x + KALE_GET_ICON_REL_X(kale->dcir[k].r, p->angle);
                 int16_t iy = kale->cen.y + KALE_GET_ICON_REL_Y(kale->dcir[k].r, p->angle);
                 widget_set_location(p->fsub.widget, ix, iy, kale->dcir[k].size, kale->dcir[k].size);
-			
-				//更新时钟尺寸
-			    if (kale->page_time != NULL && p->fsub.widget == kale->time_bg) {
-					widget_page_scale_to(kale->page_time, kale->dcir[k].size, kale->dcir[k].size);
-			        widget_set_pos(kale->page_time, ix, iy);
-				}
-			
+
+                //更新时钟尺寸
+                if (kale->page_time != NULL && p->fsub.widget == kale->time_bg)
+                {
+                    widget_page_scale_to(kale->page_time, kale->dcir[k].size, kale->dcir[k].size);
+                    widget_set_pos(kale->page_time, ix, iy);
+                }
+
             }
         }
     }
@@ -473,21 +538,26 @@ void compo_kale_update(compo_kaleidoscope_t *kale)
  **/
 int compo_kale_select(compo_kaleidoscope_t *kale, int x, int y)
 {
-    if (kale == NULL) {
+    if (kale == NULL)
+    {
         halt(HALT_GUI_COMPO_LISTBOX_SELECT);
     }
 
     compo_kale_icon_t *p = NULL;
     bool select = false;
     int idx;
-    for (u8 k = 0; k < KALE_CIR_MAX; k++) {
-        for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++) {
+    for (u8 k = 0; k < KALE_CIR_MAX; k++)
+    {
+        for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++)
+        {
             p = &kale->dcir[k].icon[i];
-            if (p->fsub.widget) {
+            if (p->fsub.widget)
+            {
                 rect_t rect = widget_get_absolute(p->fsub.widget);
                 select = rect.wid > kale->ctl.isize && abs_s(x - rect.x) * 2 <= rect.wid && abs_s(y - rect.y) * 2 <= rect.hei;
                 idx = kale->dcir[k].lay * KALE_CIR_ICON_NUM + i;
-                if (select) {
+                if (select)
+                {
                     kale->sel_icon = p->fsub.widget;
                     kale->sel_idx = idx;
                     return kale->sel_idx;
@@ -508,18 +578,23 @@ int compo_kale_select(compo_kaleidoscope_t *kale, int x, int y)
  **/
 widget_icon_t *compo_kale_select_byidx(compo_kaleidoscope_t *kale, int idx)
 {
-    if (kale == NULL) {
+    if (kale == NULL)
+    {
         halt(HALT_GUI_COMPO_LISTBOX_SELECT);
     }
 
     compo_kale_icon_t *p = NULL;
     int byidx;
-    for (u8 k = 0; k < KALE_CIR_MAX; k++) {
-        for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++) {
+    for (u8 k = 0; k < KALE_CIR_MAX; k++)
+    {
+        for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++)
+        {
             p = &kale->dcir[k].icon[i];
-            if (p->fsub.widget) {
+            if (p->fsub.widget)
+            {
                 byidx = kale->dcir[k].lay * KALE_CIR_ICON_NUM + i;
-                if (byidx == idx) {
+                if (byidx == idx)
+                {
                     kale->sel_icon = p->fsub.widget;
                     kale->sel_idx = idx;
                     return kale->sel_icon;
@@ -539,12 +614,14 @@ widget_icon_t *compo_kale_select_byidx(compo_kaleidoscope_t *kale, int idx)
  **/
 void compo_kale_set_focus_byidx(compo_kaleidoscope_t *kale, int idx)
 {
-    if (kale == NULL) {
+    if (kale == NULL)
+    {
         halt(HALT_GUI_COMPO_LISTBOX_SELECT);
     }
 
     kale->focus_icon_idx = idx;
-    if (kale->focus_icon_idx == 0) {
+    if (kale->focus_icon_idx == 0)
+    {
         return;
     }
 
@@ -554,10 +631,13 @@ void compo_kale_set_focus_byidx(compo_kaleidoscope_t *kale, int idx)
     cycle_plus((u8 *)&dilay, KALE_FUNC_LAY_0, ((kale->total_cnt - 1) / KALE_CIR_ICON_NUM));
 
     //更新内外圈的圈层编号
-    if ((dolay % 2) == 0) {                 //任务在外圈 圈层为 KALE_CIR_1
+    if ((dolay % 2) == 0)                   //任务在外圈 圈层为 KALE_CIR_1
+    {
         kale->ctl.oidx = KALE_CIR_1;
         kale->ctl.iidx = KALE_CIR_0;
-    } else {                                //任务在外圈 圈层为 KALE_CIR_0
+    }
+    else                                    //任务在外圈 圈层为 KALE_CIR_0
+    {
         kale->ctl.oidx = KALE_CIR_0;
         kale->ctl.iidx = KALE_CIR_1;
     }
@@ -572,29 +652,34 @@ void compo_kale_set_focus_byidx(compo_kaleidoscope_t *kale, int idx)
     kale->dcir[kale->ctl.oidx].lay = dolay;
     kale->dcir[kale->ctl.iidx].lay = dilay;
 
-    for (int i = 0; i < kale->total_cnt; i++) {
+    for (int i = 0; i < kale->total_cnt; i++)
+    {
         u8 idx_cir  = i / KALE_CIR_ICON_NUM;
         u8 idx_icon = i % KALE_CIR_ICON_NUM;
         compo_kale_func_t *fp = &kale->ofunc[idx_cir].fsub[idx_icon];
-        
+
         //设置外圈的任务层
-        if (idx_cir == kale->dcir[kale->ctl.oidx].lay) {                        //外圈
+        if (idx_cir == kale->dcir[kale->ctl.oidx].lay)                          //外圈
+        {
             compo_kale_icon_t *dp = &kale->dcir[kale->ctl.oidx].icon[idx_icon];
             dp->fsub.widget       = fp->widget;
             dp->fsub.func_sta     = fp->func_sta;
 
-            if ((idx_cir % 2) == 0) {                   //任务在外圈 圈层为 KALE_CIR_1
+            if ((idx_cir % 2) == 0)                     //任务在外圈 圈层为 KALE_CIR_1
+            {
                 dp->angle += KALE_CIR_ANGLE_DEV;
             }
         }
 
         //设置内圈的任务层
-        if (idx_cir == kale->dcir[kale->ctl.iidx].lay) {                        //内圈
+        if (idx_cir == kale->dcir[kale->ctl.iidx].lay)                          //内圈
+        {
             compo_kale_icon_t *dp = &kale->dcir[kale->ctl.iidx].icon[idx_icon];
             dp->fsub.widget       = fp->widget;
             dp->fsub.func_sta     = fp->func_sta;
 
-            if ((idx_cir % 2) != 0) {                   //任务在外圈 圈层为 KALE_CIR_0
+            if ((idx_cir % 2) != 0)                     //任务在外圈 圈层为 KALE_CIR_0
+            {
                 dp->angle -= KALE_CIR_ANGLE_DEV;
             }
         }
@@ -615,7 +700,8 @@ void compo_kale_set_focus_byidx(compo_kaleidoscope_t *kale, int idx)
  **/
 void compo_kale_add_time(compo_kaleidoscope_t *kale, u8 type, u32 res_addr, s16 cx, s16 cy, s16 size)
 {
-    if (kale->page_time == NULL) {
+    if (kale->page_time == NULL)
+    {
         kale->page_time = widget_page_create(kale->page);
         widget_set_location(kale->page_time, 0, 0, size, size);
         widget_page_set_client(kale->page_time, size / 2, size / 2);
@@ -623,22 +709,23 @@ void compo_kale_add_time(compo_kaleidoscope_t *kale, u8 type, u32 res_addr, s16 
     widget_image_t *img = widget_image_create(kale->page_time, res_addr);
     widget_image_set_rotation_center(img, cx, cy);
 
-    switch (type) {
-    case COMPO_ICONLIST_TIME_TYPE_HOUR:
-        kale->hour = img;
-        break;
+    switch (type)
+    {
+        case COMPO_ICONLIST_TIME_TYPE_HOUR:
+            kale->hour = img;
+            break;
 
-    case COMPO_ICONLIST_TIME_TYPE_MIN:
-        kale->min = img;
-        break;
+        case COMPO_ICONLIST_TIME_TYPE_MIN:
+            kale->min = img;
+            break;
 
-    case COMPO_ICONLIST_TIME_TYPE_SEC:
-        kale->sec = img;
-        break;
+        case COMPO_ICONLIST_TIME_TYPE_SEC:
+            kale->sec = img;
+            break;
 
-    default:
-        halt(HALT_GUI_COMPO_ICONLIST_TIME_TYPE);
-        return;
+        default:
+            halt(HALT_GUI_COMPO_ICONLIST_TIME_TYPE);
+            return;
     }
     compo_cb.rtc_update = true;                 //创建时钟组件，需要同步更新时间
 }
