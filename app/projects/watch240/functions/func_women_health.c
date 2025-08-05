@@ -433,6 +433,52 @@ void func_women_health_update(void)
             compo_textbox_set_visible(date_next_txt, true);
 
         }
+        else if ((menstrual_period_start_day - periodParam.cycleDays + periodParam.keepDays) >= 0 && current_checked_btn_id <= (menstrual_period_start_day - periodParam.cycleDays + periodParam.keepDays))
+        {
+            compo_textbox_set(period_txt, "月经期");
+            compo_textbox_set_forecolor(period_txt, make_color(145,108,252));
+            compo_textbox_set_visible(period_txt, true);
+
+            memset(tmp_buf, 0, sizeof(tmp_buf));
+            sprintf(tmp_buf, "%s%d%s",
+                    "第",
+                    (menstrual_period_start_day - periodParam.cycleDays + periodParam.keepDays) - current_checked_btn_id ? periodParam.keepDays : (periodParam.keepDays - (menstrual_period_start_day - periodParam.cycleDays + periodParam.keepDays) - current_checked_btn_id),
+                    "天");
+            compo_textbox_set(date_txt, tmp_buf);
+            compo_textbox_set_visible(date_txt, true);
+
+            memset(tmp_buf, 0, sizeof(tmp_buf));
+            sprintf(tmp_buf, "%s%d%s",
+                    "距离下次易孕期",
+                    fertile_period_start_day_btn_id - current_checked_btn_id,
+                    "天");
+            compo_textbox_set(date_next_txt, tmp_buf);
+            compo_textbox_set_visible(date_next_txt, true);
+
+        }
+        else if ((fertile_period_start_day_btn_id - periodParam.cycleDays) + 1 > 0 && current_checked_btn_id <= (menstrual_period_start_day_btn_id - periodParam.cycleDays))      //当按钮选择在 易孕期内时
+        {
+            compo_textbox_set(period_txt, "易孕期");
+            compo_textbox_set_forecolor(period_txt, make_color(145,108,252));
+            compo_textbox_set_visible(period_txt, true);
+
+            memset(tmp_buf, 0, sizeof(tmp_buf));
+            sprintf(tmp_buf, "%s%d%s",
+                    "第",
+                    (fertile_period_start_day_btn_id - periodParam.cycleDays) - current_checked_btn_id ? periodParam.keepDays : periodParam.keepDays - (menstrual_period_start_day_btn_id - periodParam.cycleDays) - current_checked_btn_id,
+                    "天");
+            compo_textbox_set(date_txt, tmp_buf);
+            compo_textbox_set_visible(date_txt, true);
+
+            memset(tmp_buf, 0, sizeof(tmp_buf));
+            sprintf(tmp_buf, "%s%d%s",
+                    "距离下次月经期",
+                    fertile_period_start_day_btn_id - current_checked_btn_id,
+                    "天");
+            compo_textbox_set(date_next_txt, tmp_buf);
+            compo_textbox_set_visible(date_next_txt, true);
+
+        }
         else
         {
             compo_textbox_set_visible(no_data_text, true);
