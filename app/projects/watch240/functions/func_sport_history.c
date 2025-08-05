@@ -98,14 +98,12 @@ static void sport_history_upadata(sport_history_item_t *sport_history_list)
             memset(txt_buf,0,sizeof(txt_buf));
             snprintf(txt_buf,sizeof(txt_buf),"%d.%02d",sportsHistoryRecordData.oneHistoryRecordData[i].sportDistanceInteger,\
                      sportsHistoryRecordData.oneHistoryRecordData[i].sportDistanceDecimals);
-            printf("sportsHistoryRecordData.oneHistoryRecordData[i].sportDistanceDecimals %d\n",sportsHistoryRecordData.oneHistoryRecordData[i].sportDistanceDecimals);
             memcpy(sport_history_list[i].txt,txt_buf,sizeof(txt_buf));
         }
         else
         {
             memset(txt_buf,0,sizeof(txt_buf));
             snprintf(txt_buf,sizeof(txt_buf),"%d",sportsHistoryRecordData.oneHistoryRecordData[i].sportCaloire);
-            printf("sportsHistoryRecordData.oneHistoryRecordData[i].sportCaloire %d\n",sportsHistoryRecordData.oneHistoryRecordData[i].sportCaloire);
             memcpy(sport_history_list[i].txt,txt_buf,sizeof(txt_buf));
 
         }
@@ -182,7 +180,7 @@ compo_form_t *func_sport_history_data_form_create(void)
     compo_textbox_t *textbox = compo_textbox_create(frm, 20);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,26,84,300,46);
-    compo_textbox_set(textbox, "近7日总结");
+    compo_textbox_set(textbox, i18n[STR_LAST_SUMMARY]);
 
     //新建菜单列表
     sport_history_upadata(sport_history_list);
@@ -258,7 +256,7 @@ compo_form_t *func_sport_history_summary_form_create(void)
 {
     compo_form_t *frm = compo_form_create(true);
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, "总结");
+    compo_form_set_title(frm, i18n[STR_SUMMARY]);
 
     compo_picturebox_t *picbox = NULL;
     compo_textbox_t *textbox = NULL;
@@ -365,7 +363,6 @@ static void func_sport_history_button_click(void)
             rect_t rect = compo_cardbox_get_icon_absolute(cardbox, 0);
             if (abs_s(pt.x - rect.x) <= rect.wid && abs_s(pt.y - rect.y)  <= rect.hei * 2)
             {
-                printf(" line %d\n",__LINE__);
                 //func_cb.sta = FUNC_SPORT_FINISH;
             }
             else
