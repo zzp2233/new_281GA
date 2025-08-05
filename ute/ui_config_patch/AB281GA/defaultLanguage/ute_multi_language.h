@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-07-29 15:57:21
+*@date   2025-08-05 14:39:17
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -476,6 +476,45 @@ enum
     STR_BUNGEE_JUMPING, // 蹦极
     STR_LONG_JUMPING, // 跳远
     STR_MATATHON, // 马拉松
+    STR_PACE_IN_LAST, // 上一公里配速
+    STR_GOAL, // 目标
+    STR_TAG, // 标签
+    STR_GETUP, // 起床
+    STR_METTING, // 会议
+    STR_APPOINTMENT, // 约会
+    STR_SCORE, // 得分
+    STR_HOUR1, // 小时
+    STR_TETIRIS, // 俄罗斯方块
+    STR_EXTRACTOR, // 拔轮
+    STR_STAR_TRAILS, // 星轨
+    STR_NO_PROMPT, // 不再提示
+    STR_WRIST_ON, // 抬腕亮屏已开启
+    STR_WRIST_OFF, // 抬腕亮屏已关闭
+    STR_SILENT_ON, // 静音模式已开启
+    STR_SILENT_OFF, // 静音模式已关闭
+    STR_POWER_SAVE_TIP, // 开启省电模式，手表将不再获取通知消息且手表亮度会为最低显示
+    STR_POWER_SAVE_OFF, // 省电模式已关闭
+    STR_MIN_HEART, // 最小心率
+    STR_MAX_HEART, // 最大心率
+    STR_LAST_SUMMARY, // 近7日总结
+    STR_SUMMARY, // 总结
+    STR_LAST_KM_PACE, // 上一公里配速
+    STR_LAST_HOUR_BURN, // 上一小时消耗
+    STR_PERSONAL_BEST, // 最高纪录
+    STR_LAST_UPDATED, // 更新时间
+    STR_DAYS_TO_PERIOD, // 距离月经期##天
+    STR_DAYS_TO_FERTILE_WINDOWS, // 距离易孕期##天
+    STR_DAYS_TO_NEXT_PERIOD, // 距离下次月经期##天
+    STR_DAYS_TO_NEXT_FERTILE_WINDOW, // 距离下次易孕期##天
+    STR_DAY, // 第##天
+    STR_LONG_TIME_NO_UP, // 好久没有更新了
+    STR_PLAYING, // 播放中
+    STR_NOT_PLAYED, // 未播放
+    STR_GO_ADD, // 去添加
+    STR_NO_RECORDS, // 无记录
+    STR_CURRENT_CYCLE, // 当前周期
+    STR_ADDED, // 已添加
+    STR_CAN_ADD, // 可添加
 };
 
 extern const char * const *i18n;
@@ -490,5 +529,6 @@ extern const char * const i18n_it_rit[];
 extern const char * const i18n_pt_rpt[];
 extern const char * const i18n_th_rth[];
 extern const char * const i18n_vi_rvn[];
+extern const char * const i18n_fa_rir[];
 
 #endif // _UTE_MULTI_LANGUAGE_H_
