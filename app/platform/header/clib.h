@@ -1,7 +1,7 @@
 #ifndef _CLIB_H
 #define _CLIB_H
 
-#if A_CONTROL
+#if UTE_MODULE_LOG_SUPPORT
 
 #define printf(...)                     a_printf(__VA_ARGS__)
 #define vprintf(...)                    a_vprintf(__VA_ARGS__)
@@ -32,15 +32,24 @@ int a_sscanf(const char * buf, const char * fmt, ...);
 
 #else
 
-#define printf(...)                     my_printf(__VA_ARGS__)
-#define vprintf(...)                    my_vprintf(__VA_ARGS__)
-#define print_r(...)                    my_print_r(__VA_ARGS__)
-#define print_r16(...)                  my_print_r16(__VA_ARGS__)
-#define print_r32(...)                  my_print_r32(__VA_ARGS__)
-
-#define sscanf(...)                     my_sscanf(__VA_ARGS__)
+#define printf(...)                     //a_printf(__VA_ARGS__)
+#define vprintf(...)                    //a_vprintf(__VA_ARGS__)
+#define print_r(...)                    //a_print_r(__VA_ARGS__)
+#define print_r16(...)                  //a_print_r16(__VA_ARGS__)
+#define print_r32(...)                  //a_print_r32(__VA_ARGS__)
+//
+#define printk(...)                     //my_printf(__VA_ARGS__)
+#define vprintk(...)                    //my_vprintf(__VA_ARGS__)
+#define print_kr(...)                   //my_print_r(__VA_ARGS__)
+#define print_kr16(...)                 //my_print_r16(__VA_ARGS__)
+#define print_kr32(...)                 //my_print_r32(__VA_ARGS__)
+//
+#define printe(...)                     //extern_printf(__VA_ARGS__)  //不支持中断打印，支持最大9位精度的浮点数打印
+//
+#define printf_end(x)                   //{WDT_DIS(); printf(x); printf("\nTEST_END\n"); while(1);}
+#define sscanf(...)                     //a_sscanf(__VA_ARGS__)
+#define sscank(...)                     //my_sscanf(__VA_ARGS__)
 #endif
-
 void uart_putchar(char ch);
 void my_printf_init(void (*putchar)(char));
 void my_printf(const char *format, ...);
