@@ -430,6 +430,7 @@ static void func_modem_call_message(size_msg_t msg)
     switch (msg)
     {
         case KU_BACK:
+        case KU_DELAY_BACK:
 #if MODEM_CAT1_EN
             // if(modem_get_call_indicate() == BT_CALL_INCOMING) {
             //     modem_call_answer();                  //接听第2路通话

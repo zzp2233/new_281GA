@@ -8038,6 +8038,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
             }
             break;
         case KU_BACK:
+        case KU_DELAY_BACK:
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             if(page_type == HEART_ABOUT || page_type == TARGET_REMIND)
             {
@@ -8086,6 +8087,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
             func_switch_to(FUNC_SPORT_SUB_PAUSE, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);
             break;
         case KU_BACK:
+        case KU_DELAY_BACK:
             uteModuleSportSyncAppSportStatus(ALL_SPORT_STATUS_PAUSE);
             uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
             func_switch_to(FUNC_SPORT_SUB_PAUSE, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);
@@ -8113,6 +8115,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
             }
             break;
         case KU_BACK:
+        case KU_DELAY_BACK:
             switch (uteModuleSportMoreSportGetStatus())
             {
                 case ALL_SPORT_STATUS_CLOSE:
@@ -8133,7 +8136,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
 
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
         case KU_BACK:
-
+        case KU_DELAY_BACK:
 
             if(f_sport_sub_run->page_num == PAGE_1)f_sport_sub_run->page_num = PAGE_2;
             else if(f_sport_sub_run->page_num == PAGE_2)f_sport_sub_run->page_num = PAGE_1;

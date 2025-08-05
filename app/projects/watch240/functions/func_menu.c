@@ -111,6 +111,7 @@ void func_menu_sub_message(size_msg_t msg)
     switch (msg)
     {
         case KU_BACK:
+        case KU_DELAY_BACK:
             //不响应
             break;
 

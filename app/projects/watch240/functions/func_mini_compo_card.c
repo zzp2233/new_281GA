@@ -1855,6 +1855,7 @@ static void func_mini_compo_card_message(size_msg_t msg)
                 func_switch_to(FUNC_CLOCK, sys_cb.switch_lr_left_mode_choose);
                 break;
             case KU_BACK:
+            case KU_DELAY_BACK:
                 func_switch_to(FUNC_CLOCK,sys_cb.switch_lr_left_mode_choose);
                 return;
                 //func_switch_to_clock();                     //切换回主时钟
@@ -1897,6 +1898,7 @@ static void func_mini_compo_card_message(size_msg_t msg)
                 break;
 
             case KU_BACK:
+            case KU_DELAY_BACK:
                 func_switch_to(FUNC_CLOCK,sys_cb.switch_lr_left_mode_choose);
                 return;
                 break;
@@ -1950,6 +1952,7 @@ static void func_mini_compo_card_message(size_msg_t msg)
             break;
 
         case KU_BACK:
+        case KU_DELAY_BACK:
             func_switch_to(FUNC_CLOCK,sys_cb.switch_lr_left_mode_choose);
             return;
 

@@ -1765,6 +1765,7 @@ static void func_long_press_message(size_msg_t msg)
 #endif
             break;
         case KU_BACK:
+        case KU_DELAY_BACK:
             func_directly_back_to();
             break;
             break;

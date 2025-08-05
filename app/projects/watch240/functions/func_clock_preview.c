@@ -149,6 +149,7 @@ static void func_clock_preview_message(size_msg_t msg)
     switch (msg)
     {
         case KU_BACK:
+        case KU_DELAY_BACK:
             // sys_cb.dialplate_index = compo_rotary_get_idx(rotary);
             uteModuleGuiCommonSetCurrWatchIndex(compo_rotary_get_idx(rotary));
             break;
@@ -379,6 +380,7 @@ static void func_clock_preview_message(size_msg_t msg)
             break;
 
         case KU_BACK:
+        case KU_DELAY_BACK:
             // sys_cb.dialplate_index = rowbox->img_idx[IMG_MAX/2];    //中间为焦点
             uteModuleGuiCommonSetCurrWatchIndex(rowbox->img_idx[IMG_MAX / 2]);
             func_switch_to(FUNC_CLOCK, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO);
@@ -498,6 +500,7 @@ static void func_clock_preview_message(size_msg_t msg)
 
         case MSG_CTP_CLICK:
         case KU_BACK:
+        case KU_DELAY_BACK:
             // sys_cb.dialplate_index = stacklist->cur_index;
             uteModuleGuiCommonSetCurrWatchIndex(stacklist->cur_index);
             func_switch_to(FUNC_CLOCK, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO); // 切换回表盘界面

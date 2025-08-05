@@ -2155,6 +2155,7 @@ static void func_stopwatch_message(size_msg_t msg)
             break;
 
         case KU_BACK:
+        case KU_DELAY_BACK:
             func_stopwatch_button_click(COMPO_ID_BTN_START_REC);
             break;
 
@@ -2188,6 +2189,7 @@ static void func_stopwatch_message(size_msg_t msg)
             break;
 
         case KU_BACK:
+        case KU_DELAY_BACK:
             func_stopwatch_button_click(COMPO_ID_BTN_START_REC);
             break;
 
@@ -2218,6 +2220,7 @@ static void func_stopwatch_message(size_msg_t msg)
             func_stopwatch_button_click(0);
             break;
         case KU_BACK:
+        case KU_DELAY_BACK:
 #if !GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT
             func_stopwatch_button_click(COMPO_ID_BTN_PAUSE_PLAY);
 #else
@@ -2250,6 +2253,7 @@ static void func_stopwatch_message(size_msg_t msg)
             break;
 
         case KU_BACK:
+        case KU_DELAY_BACK:
             func_stopwatch_button_click(COMPO_ID_BTN_START_REC);
             break;
 

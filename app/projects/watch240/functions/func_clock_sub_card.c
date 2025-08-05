@@ -5715,6 +5715,7 @@ static void func_clock_sub_card_message(size_msg_t msg)
             break;
 
         case KU_BACK:
+        case KU_DELAY_BACK:
             func_clock_sub_card_switch_to_clock(true);  //单击BACK键返回到时钟主界面
             break;
         case MSG_SYS_500MS:

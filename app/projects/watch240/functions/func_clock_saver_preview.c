@@ -110,6 +110,7 @@ static void func_clock_saver_preview_message(size_msg_t msg)
     switch (msg)
     {
         case KU_BACK:
+        case KU_DELAY_BACK:
             uteModuleGuiCommonSetCurrSreenSaverIndex(compo_rotary_get_idx(rotary));
             uteModuleGuiCommonGoBackLastScreen();
             break;
@@ -288,6 +289,7 @@ static void func_clock_saver_preview_message(size_msg_t msg)
             break;
 
         case KU_BACK:
+        case KU_DELAY_BACK:
             uteModuleGuiCommonSetCurrSreenSaverIndex(rowbox->img_idx[IMG_MAX / 2]);
             uteModuleGuiCommonGoBackLastScreen();
             break;
@@ -406,6 +408,7 @@ static void func_clock_saver_preview_message(size_msg_t msg)
 
         case MSG_CTP_CLICK:
         case KU_BACK:
+        case KU_DELAY_BACK:
             // sys_cb.dialplate_index = stacklist->cur_index;
             uteModuleGuiCommonSetCurrWatchIndex(stacklist->cur_index);
             func_switch_to(FUNC_CLOCK, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO); // 切换回表盘界面

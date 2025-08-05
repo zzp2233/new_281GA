@@ -68,6 +68,7 @@ static void func_scan_expand_message(size_msg_t msg)
             break;
 
         case KU_BACK:
+        case KU_DELAY_BACK:
         case MSG_CTP_SHORT_RIGHT:
             //uteTaskGuiStartScreen(FUNC_POWER_ON_SCAN, FUNC_SWITCH_LR_RIGHT | FUNC_SWITCH_AUTO, __func__);
             func_switch_to(FUNC_POWER_ON_SCAN, FUNC_SWITCH_LR_RIGHT | FUNC_SWITCH_AUTO);

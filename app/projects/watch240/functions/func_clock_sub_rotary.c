@@ -6,11 +6,13 @@
 
 #define TBL_ROTARY_ITEM_CNT                     ((int)(sizeof(tbl_rotary_item) / sizeof(tbl_rotary_item[0])))
 
-enum {
+enum
+{
     COMPO_ID_ROTARY = 40,
 };
 
-typedef struct f_clk_sub_window_t_ {
+typedef struct f_clk_sub_window_t_
+{
     u32 tick;
     compo_rotary_t *rotary;
     s32 last_dx;
@@ -18,7 +20,8 @@ typedef struct f_clk_sub_window_t_ {
     bool flag_drag;
 } f_clk_sub_window_t;
 
-static const u32 dialplate_base_addr[] = {
+static const u32 dialplate_base_addr[] =
+{
     UI_BUF_Z_PREV_DIAL_1_BIN,
     UI_BUF_Z_PREV_DIAL_2_BIN,
     UI_BUF_Z_PREV_DIAL_3_BIN,
@@ -45,25 +48,34 @@ static void func_clock_sub_rotary_process(void)
     f_clk_sub_window_t *f_clk_sub_window = f_clk->sub_cb;
     s32 move_dx = 0;
 
-    if (f_clk_sub_window->flag_drag) {
+    if (f_clk_sub_window->flag_drag)
+    {
         s32 dx, dy;
         f_clk_sub_window->flag_drag = ctp_get_dxy(&dx, &dy);
-        if (f_clk_sub_window->flag_drag) {
+        if (f_clk_sub_window->flag_drag)
+        {
             move_dx = dx - f_clk_sub_window->last_dx;
             f_clk_sub_window->last_dx = dx;
             move_dx = -(10 * move_dx);
         }
-    } else {
+    }
+    else
+    {
         f_clk_sub_window->last_dx = 0;
     }
 
-    if (move_dx) {
-        if ((f_clk_sub_window->test_angle + move_dx) < 0) {
+    if (move_dx)
+    {
+        if ((f_clk_sub_window->test_angle + move_dx) < 0)
+        {
             f_clk_sub_window->test_angle = 3600 + (f_clk_sub_window->test_angle + move_dx);
-        } else {
+        }
+        else
+        {
             f_clk_sub_window->test_angle += move_dx;
         }
-        if (f_clk_sub_window->test_angle >= 3600) {
+        if (f_clk_sub_window->test_angle >= 3600)
+        {
             f_clk_sub_window->test_angle = 0;
         }
         compo_rotary_set_rotation(f_clk_sub_window->rotary, f_clk_sub_window->test_angle);
@@ -79,22 +91,24 @@ static void func_clock_sub_rotary_message(size_msg_t msg)
     f_clock_t *f_clk = (f_clock_t *)func_cb.f_cb;
     f_clk_sub_window_t *f_clk_sub_window = f_clk->sub_cb;
 
-    switch (msg) {
-    case MSG_CTP_TOUCH:
-        f_clk_sub_window->flag_drag = true;
-        break;
+    switch (msg)
+    {
+        case MSG_CTP_TOUCH:
+            f_clk_sub_window->flag_drag = true;
+            break;
 
-    case MSG_CTP_CLICK:
-    case MSG_CTP_SHORT_RIGHT:
-    case MSG_CTP_SHORT_LEFT:
-        break;
+        case MSG_CTP_CLICK:
+        case MSG_CTP_SHORT_RIGHT:
+        case MSG_CTP_SHORT_LEFT:
+            break;
 
-    case KU_BACK:
-        break;
+        case KU_BACK:
+        case KU_DELAY_BACK:
+            break;
 
-    default:
-        func_clock_sub_message(msg);
-        break;
+        default:
+            func_clock_sub_message(msg);
+            break;
     }
 }
 
@@ -108,7 +122,8 @@ static void func_clock_sub_rotary_enter(void)
     f_clk->sub_frm = func_clock_sub_rotary_form_create();
     f_clk_sub_window->rotary = compo_getobj_byid(COMPO_ID_ROTARY);
     compo_rotary_t *rotary = f_clk_sub_window->rotary;
-    if (rotary->type != COMPO_TYPE_ROTARY) {
+    if (rotary->type != COMPO_TYPE_ROTARY)
+    {
         halt(HALT_GUI_COMPO_ROTARY_TYPE);
     }
 
@@ -133,7 +148,8 @@ void func_clock_sub_rotary(void)
 {
     printf("%s\n", __func__);
     func_clock_sub_rotary_enter();
-    while (func_cb.sta == FUNC_CLOCK && ((f_clock_t *)func_cb.f_cb)->sta == FUNC_CLOCK_SUB_ROTARY) {
+    while (func_cb.sta == FUNC_CLOCK && ((f_clock_t *)func_cb.f_cb)->sta == FUNC_CLOCK_SUB_ROTARY)
+    {
         func_clock_sub_rotary_process();
         func_clock_sub_rotary_message(msg_dequeue());
     }

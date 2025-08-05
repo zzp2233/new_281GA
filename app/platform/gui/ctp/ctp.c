@@ -495,6 +495,8 @@ void ctp_init(void)
     //配置IIC模块
 #if (CTP_SELECT == CTP_AXS5106) || (CTP_SELECT == CTP_AXS152x)
     CTP_IIC->sfr->IICxCON0 = BIT(10) | (16 << 4) | BIT(0);         //WSCL_OPT, POSDIV, IIC EN  5106 200K 以下能够读到正确的ID
+#elif (CTP_SELECT == CTP_SPT5113C)
+    CTP_IIC->sfr->IICxCON0 = BIT(10) | (4 << 4) | BIT(0);
 #else
     CTP_IIC->sfr->IICxCON0 = BIT(10) | (8 << 4) | BIT(0);         //WSCL_OPT, POSDIV, IIC EN
 #endif

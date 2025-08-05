@@ -143,6 +143,7 @@ static void func_alarm_clock_sub_pop_message(size_msg_t msg)
         case MSG_CTP_SHORT_RIGHT:
         case MSG_CTP_LONG:
         case KU_BACK:
+        case KU_DELAY_BACK:
             func_directly_back_to();
             break;
 

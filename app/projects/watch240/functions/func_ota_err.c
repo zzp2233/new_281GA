@@ -238,6 +238,7 @@ static void func_ota_err_message(size_msg_t msg)
         //     break;
 
         case KU_BACK:
+        case KU_DELAY_BACK:
             func_switch_to(FUNC_CLOCK, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO);
             break;
 

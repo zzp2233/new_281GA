@@ -313,6 +313,7 @@ static void func_ble_call_message(size_msg_t msg)
 //            func_ble_ring_number_update();
 //            break;
         case KU_BACK:
+        case KU_DELAY_BACK:
             break;
         case MSG_QDEC_FORWARD:
         case MSG_QDEC_BACKWARD:

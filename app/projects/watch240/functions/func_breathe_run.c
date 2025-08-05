@@ -977,6 +977,7 @@ static void func_breathe_run_message(size_msg_t msg)
     switch (msg)
     {
         case KU_BACK:
+        case KU_DELAY_BACK:
             uteTaskGuiStartScreen(FUNC_BREATHE, 0, __func__);
             break;
 

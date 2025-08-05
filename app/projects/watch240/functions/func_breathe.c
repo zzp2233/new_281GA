@@ -1105,6 +1105,7 @@ static void func_breathe_message(size_msg_t msg)
         switch (msg)
         {
             case KU_BACK:
+            case KU_DELAY_BACK:
                 f_breathe->time_past = 0;
                 f_breathe->animation_sta = ANIMATION_FINISH;
                 break;
@@ -1504,6 +1505,7 @@ static void func_breathe_message(size_msg_t msg)
         switch (msg)
         {
             case KU_BACK:
+            case KU_DELAY_BACK:
                 f_breathe->time_past = 0;
                 f_breathe->animation_sta = ANIMATION_FINISH;
                 break;
@@ -1903,6 +1905,7 @@ static void func_breathe_message(size_msg_t msg)
         switch (msg)
         {
             case KU_BACK:
+            case KU_DELAY_BACK:
                 f_breathe->time_past = 0;
                 f_breathe->animation_sta = ANIMATION_FINISH;
                 break;

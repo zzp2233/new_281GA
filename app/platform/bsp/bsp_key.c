@@ -469,7 +469,7 @@ u16 bsp_key_process(u16 key_val)
     //多击处理
 #if USER_MULTI_PRESS_EN
     key_return = key_multi_press_process(key_return);
-    if (key != key_return && (key & KEY_TYPE_MASK) == KEY_SHORT_UP)
+    if (key != key_return && (key & KEY_TYPE_MASK) == KEY_SHORT_UP_DELAY)
     {
         if (sys_cb.gui_sleep_sta == 0)
         {

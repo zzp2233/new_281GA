@@ -1919,6 +1919,7 @@ static void func_charge_message(size_msg_t msg)
             break;
 
         case KU_BACK:
+        case KU_DELAY_BACK:
         case KL_BACK:
         case MSG_QDEC_FORWARD:
         case MSG_QDEC_BACKWARD:

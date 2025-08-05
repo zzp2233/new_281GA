@@ -227,6 +227,7 @@ static void func_sport_sub_pause_message(size_msg_t msg)
             func_sport_sub_pause_updata();
             break;
         case KU_BACK:
+        case KU_DELAY_BACK:
             if(uteModuleSportMoreSportIsAppStart())//app发起的运动
             {
                 if(ble_is_connect() && f_sport_pause->ble_line_back_flag == false)//app连接时按键有效

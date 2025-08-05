@@ -442,6 +442,7 @@ static void func_power_on_scan_message(size_msg_t msg)
             // sys_cb.power_on_state = true;
             break;
         case KU_BACK:
+        case KU_DELAY_BACK:
 #if UTE_DRV_PWRKEY_KEY0_KU_BACK_IN_CLOCK
             task_stack_init();  // 任务堆栈
             latest_task_init(); // 最近任务

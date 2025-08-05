@@ -137,6 +137,7 @@ static void func_sort_preview_message(size_msg_t msg)
     switch (msg)
     {
         case KU_BACK:
+        case KU_DELAY_BACK:
             func_directly_back_to();
             break;
         default:

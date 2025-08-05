@@ -1412,6 +1412,7 @@ static void func_tetris_message(size_msg_t msg)
         case MSG_CTP_LONG:
             break;
         case KU_BACK:
+        case KU_DELAY_BACK:
             if(page_type == GAME_COME_BACK_PAGE)
             {
                 compo_form_destroy(func_cb.frm_main);

@@ -4200,6 +4200,7 @@ static void msgbox_message(size_msg_t msg)
 
         case MSG_CTP_SHORT_RIGHT:
         case KU_BACK:
+        case KU_DELAY_BACK:
             if (tick_check_expire(msg_cb->tick, 1000))  //1s钟后才能手动退出弹窗
             {
                 msg_cb->hand_exit_flag =true;

@@ -3518,6 +3518,7 @@ static void func_bt_call_message(size_msg_t msg)
 #endif
             break;
         case KU_BACK:
+        case KU_DELAY_BACK:
             if(bt_get_call_indicate() == BT_CALL_INCOMING)
             {
                 bt_call_answer_incoming();                  //接听第2路通话

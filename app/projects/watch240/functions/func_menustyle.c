@@ -277,6 +277,7 @@ static void func_menustyle_message(size_msg_t msg)
     switch (msg)
     {
         case KU_BACK:
+        case KU_DELAY_BACK:
             func_cb.menu_style = compo_menu_Mapping_Table[compo_rotary_get_idx(rotary)];
             uteModuleGuiCommonSetThemeTypeId(func_cb.menu_style);
             break;

@@ -44,21 +44,24 @@ static void func_clock_sub_pullup_process(void)
 static void func_clock_sub_pullup_message(size_msg_t msg)
 {
     f_clock_t *f_clk = (f_clock_t *)func_cb.f_cb;
-    switch (msg) {
-    case MSG_CTP_SHORT_DOWN:
-        if (func_switching(FUNC_SWITCH_MENU_PULLUP_DOWN, NULL)) {
-            f_clk->sta = FUNC_CLOCK_MAIN;                   //下滑返回到时钟主界面
-        }
-        break;
+    switch (msg)
+    {
+        case MSG_CTP_SHORT_DOWN:
+            if (func_switching(FUNC_SWITCH_MENU_PULLUP_DOWN, NULL))
+            {
+                f_clk->sta = FUNC_CLOCK_MAIN;                   //下滑返回到时钟主界面
+            }
+            break;
 
-    case KU_BACK:
-        func_switching(FUNC_SWITCH_MENU_PULLUP_DOWN | FUNC_SWITCH_AUTO, NULL);
-        f_clk->sta = FUNC_CLOCK_MAIN;                       //单击BACK键返回到时钟主界面
-        break;
+        case KU_BACK:
+        case KU_DELAY_BACK:
+            func_switching(FUNC_SWITCH_MENU_PULLUP_DOWN | FUNC_SWITCH_AUTO, NULL);
+            f_clk->sta = FUNC_CLOCK_MAIN;                       //单击BACK键返回到时钟主界面
+            break;
 
-    default:
-        func_clock_sub_message(msg);
-        break;
+        default:
+            func_clock_sub_message(msg);
+            break;
     }
 }
 
@@ -66,7 +69,8 @@ static void func_clock_sub_pullup_message(size_msg_t msg)
 static void func_clock_sub_pullup_enter(void)
 {
     func_clock_sub_pullup_form_create();
-    if (!func_switching(FUNC_SWITCH_MENU_PULLUP_UP, NULL)) {
+    if (!func_switching(FUNC_SWITCH_MENU_PULLUP_UP, NULL))
+    {
         return;                                             //上拉到一半取消
     }
     f_clock_t *f_clk = (f_clock_t *)func_cb.f_cb;
@@ -85,7 +89,8 @@ static void func_clock_sub_pullup_exit(void)
 void func_clock_sub_pullup(void)
 {
     func_clock_sub_pullup_enter();
-    while (func_cb.sta == FUNC_CLOCK && ((f_clock_t *)func_cb.f_cb)->sta == FUNC_CLOCK_SUB_PULLUP) {
+    while (func_cb.sta == FUNC_CLOCK && ((f_clock_t *)func_cb.f_cb)->sta == FUNC_CLOCK_SUB_PULLUP)
+    {
         func_clock_sub_pullup_process();
         func_clock_sub_pullup_message(msg_dequeue());
     }
