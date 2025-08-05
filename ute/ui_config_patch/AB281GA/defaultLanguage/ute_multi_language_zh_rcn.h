@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 中文(简体）
 *@author
-*@date   2025-08-05 17:55:43
+*@date   2025-08-05 18:01:07
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -515,7 +515,7 @@ const char * const i18n_zh_rcn[] =
     [STR_CURRENT_CYCLE] = "\xe5\xbd\x93\xe5\x89\x8d\xe5\x91\xa8\xe6\x9c\x9f\x00", // [499] 当前周期
     [STR_ADDED] = "\xe5\xb7\xb2\xe6\xb7\xbb\xe5\x8a\xa0\x00", // [500] 已添加
     [STR_CAN_ADD] = "\xe5\x8f\xaf\xe6\xb7\xbb\xe5\x8a\xa0\x00", // [501] 可添加
-    [STR_SOS] = "\xd9\x81\xd8\xa7\xd8\xb1\xd8\xb3\xdb\x8c\x00", // [502] فارسی
+    [STR_LANGUAGE_FA] = "\xd9\x81\xd8\xa7\xd8\xb1\xd8\xb3\xdb\x8c\x00", // [502] فارسی
 };
 
 #endif
