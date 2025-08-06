@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-06 09:40:18
+*@date   2025-08-06 16:11:13
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -517,6 +517,12 @@ enum
     STR_CAN_ADD, // 可添加
     STR_LANGUAGE_FA, // فارسی
     STR_DINNNER_PARTY, // 聚餐
+    STR_DRINK_TIP, // 改喝水了！
+    STR_DECLARE, // 说明
+    STR_BT_NAME, // 蓝牙名称
+    STR_DEV_VERSION, // 设备版本
+    STR_BT_ADDR, // 蓝牙地址
+    STR_DOWNLOAD_APP, // 扫码下载“oraimo health App”，并扫码配对
 };
 
 extern const char * const *i18n;

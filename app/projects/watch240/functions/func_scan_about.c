@@ -21,28 +21,31 @@ compo_form_t *func_scan_about_form_create(void)
     compo_form_t *frm = compo_form_create(true);
 
     //设置标题栏
-    compo_form_set_title(frm, i18n[STR_MESSAGE]);
+    compo_form_set_title(frm, i18n[STR_DECLARE]);
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_textbox_t *textbox;
     u16 hei = 0;
-
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_SOS_Z_ORAIMO_HEALTH]));
+    char buff[500] = {0};
+    textbox = compo_textbox_create(frm, 500);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox, 20, 67, 328, 300);
     compo_textbox_set_multiline(textbox, true);
     widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
-    compo_textbox_set(textbox,i18n[STR_SOS_Z_ORAIMO_HEALTH]);
+    snprintf(buff, 500, "1. %s", i18n[STR_SOS_Z_ORAIMO_HEALTH]);
+    compo_textbox_set(textbox, buff);
     compo_textbox_set_location(textbox, 20, 67, 328, widget_text_get_area(textbox->txt).hei);
-    compo_textbox_set(textbox,i18n[STR_SOS_Z_ORAIMO_HEALTH]);
+    compo_textbox_set(textbox, buff);
     hei += (70 + widget_text_get_area(textbox->txt).hei);
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_SOS_WXZYY_SMEWMTZAPP]));
+    textbox = compo_textbox_create(frm, 500);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox, 20, hei, 328, 300);
     compo_textbox_set_multiline(textbox, true);
     widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
-    compo_textbox_set(textbox,i18n[STR_SOS_WXZYY_SMEWMTZAPP]);
+    memset(buff, 0, 500);
+    snprintf(buff, 500, "2. %s", i18n[STR_SOS_WXZYY_SMEWMTZAPP]);
+    compo_textbox_set(textbox, buff);
     compo_textbox_set_location(textbox, 20, hei, 328, widget_text_get_area(textbox->txt).hei);
-    compo_textbox_set(textbox,i18n[STR_SOS_WXZYY_SMEWMTZAPP]);
+    compo_textbox_set(textbox, buff);
     hei += (20 + widget_text_get_area(textbox->txt).hei);
 
     if(func_cb.sta == FUNC_SCAN_ABOUT)
@@ -71,7 +74,7 @@ static void func_scan_about_message(size_msg_t msg)
         case KU_BACK:
         case KU_DELAY_BACK:
         case MSG_CTP_SHORT_RIGHT:
-            func_switch_to(FUNC_POWER_ON_SCAN, FUNC_SWITCH_LR_RIGHT | FUNC_SWITCH_AUTO);
+            uteTaskGuiStartScreen(FUNC_POWER_ON_SCAN, 0, __func__);
             break;
     }
 }
