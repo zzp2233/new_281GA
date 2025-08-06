@@ -13,6 +13,7 @@
 #include "ute_module_systemtime.h"
 #include "ute_application_common.h"
 #include "ute_module_message.h"
+#include "ute_module_ship_mode.h"
 // #include "ute_module_temperature.h"
 // #include "ute_drv_temperature_common.h"
 #include "include.h"
@@ -784,6 +785,12 @@ void uteDrvBatteryCommonEverySecond(void)
     else
     {
         uteDrvBatteryCommonUpdateBatteryInfo();
+#if UTE_MODULE_SHIP_MODE_SUPPORT
+        if(uteModuleShipModeIsShip())
+        {
+            uteModuleShipModeExit();
+        }
+#endif
     }
     if(!isStartAutoPowerOff)
     {

@@ -219,6 +219,9 @@
 #define UTE_MODULE_NEW_FACTORY_TEST_RING_SUPPORT    1 //工厂测试音频测试
 #endif
 
+/*! 船运模式,wang.luo 2025-08-06 */
+#define UTE_MODULE_SHIP_MODE_SUPPORT 1
+
 /* 电池容量 zn.zeng 2022-01-07*/
 #define UTE_DRV_BATTERY_ELECTRICITY_POWER_MAH      260 //280 //mAh
 

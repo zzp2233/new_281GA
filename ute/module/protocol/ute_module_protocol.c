@@ -42,6 +42,9 @@
 #if UTE_MODULE_DRINK_WATER_NOTIFY_SCREEN_SUPPORT
 #include "ute_module_drinkwater.h"
 #endif
+#if UTE_MODULE_SHIP_MODE_SUPPORT
+#include "ute_module_ship_mode.h"
+#endif
 /**
 *@brief        设置时间12H或者24H格式，公里英里设置
 *@details      解析协议
@@ -184,6 +187,12 @@ void uteModuleProtocolSetDateTime(uint8_t*receive,uint8_t length)
 #if UTE_MODULE_ALI_UPAY_SUPPORT||UTE_MODULE_ALI_UPAY_V02_SUPPORT
         uteModuleAliUpayGetBindingStatus();
         uteModuleAliUpaySystemUpayTimeDone();
+#endif
+#if UTE_MODULE_SHIP_MODE_SUPPORT
+        if(uteModuleShipModeIsShip())
+        {
+            uteModuleShipModeExit();
+        }
 #endif
     }
     else

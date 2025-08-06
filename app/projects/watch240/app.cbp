@@ -107,6 +107,7 @@
 			<Add directory="../../../ute/module/drinkwater" />
 			<Add directory="../../../ute/module/quickReply" />
 			<Add directory="../../../ute/module/settingRemind" />
+			<Add directory="../../../ute/module/shipMode" />
 		</Compiler>
 		<Linker>
 			<Add option="-T$(TARGET_OBJECT_DIR)ram.o" />
@@ -347,6 +348,10 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="../../../ute/module/settingRemind/ute_module_settingremind.h" />
+		<Unit filename="../../../ute/module/shipMode/ute_module_ship_mode.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../ute/module/shipMode/ute_module_ship_mode.h" />
 		<Unit filename="../../../ute/module/sleep/ute_module_sleep.c">
 			<Option compilerVar="CC" />
 		</Unit>
