@@ -17,8 +17,8 @@
 #define CARD_ADD_TEXT_HEI               widget_text_get_height()
 #define CARD_ADD_TEXT_WID               GUI_SCREEN_WIDTH - 20
 
-#define CARD_ADD_TEXT                   "已添加"
-#define CARD_UNADD_TEXT                 "可添加"
+#define CARD_ADD_TEXT                   i18n[STR_ADDED]
+#define CARD_UNADD_TEXT                 i18n[STR_CAN_ADD]
 
 #define CARD_HEIGHT                     90
 
