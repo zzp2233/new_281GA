@@ -27,13 +27,16 @@ enum
     COMPO_ID_BTN_DANS,
     COMPO_ID_BTN_NOGOL,
 
+    COMPO_ID_BTN_ENTER,
+    COMPO_ID_BTN_EXIT,
+
 };
 
 enum
 {
     MAIN_PAGE,
     SET_PAGE,
-    LIST_PAGE,
+    TIP_PAGE,
 };
 
 typedef enum SET_MODE_T
@@ -42,6 +45,15 @@ typedef enum SET_MODE_T
     SET_KCAL_MODE,
     SET_DANS_MODE,
 } SET_MODE;
+
+typedef enum SPORT_TIP_T
+{
+    BLE_NO_BACK = 1,  //蓝牙无连接直接返回
+    BLE_NO_ENTER,      //蓝牙无连接可进入
+    GPS_WORING,        //GPS获取定位
+    GPS_FAIL_BACK,     //GPS获取位置失败退出
+    GPS_FAIL_ENTER,    //GPS获取位置失败可进入
+} SPORT_TIP;
 
 static SET_MODE list_mode;
 static void sport_set_mode(SET_MODE mode)
@@ -57,7 +69,9 @@ SET_MODE sport_get_mode(void)
 typedef struct f_sport_sub_set_list_t_
 {
     bool no_wear_flag;
-    bool click_is_enable;
+    u8 sport_tip;
+    u8 sport_gps_time;
+    bool sport_start;
     u32 tick;
 } f_sport_sub_set_list_t;
 
@@ -107,11 +121,9 @@ compo_form_t *func_sport_sub_set_form_create(void)
     if(func_cb.sta == FUNC_SPORT_SUB_SET)
     {
         f_sport_sub_set_list_t* f_sport_sub_set = (f_sport_sub_set_list_t *)func_cb.f_cb;
-        f_sport_sub_set->click_is_enable = (sportType == 0 && uteModuleSportGetMemoryFullType() == 0) ? true :false;
-
     }
-    u32 index = (sportType == 0 && uteModuleSportGetMemoryFullType() == 0) ? UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_GO01_BIN:UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_GO00_BIN;
-    compo_button_t *button = compo_button_create_by_image(frm,index);
+    printf("sportType  = %d\n",sportType);
+    compo_button_t *button = compo_button_create_by_image(frm,UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_GO01_BIN);
     compo_button_set_pos(button,GUI_SCREEN_CENTER_X,252 + 158 / 2);
     compo_setid(button,COMPO_ID_BTN_STAR);
 
@@ -213,6 +225,57 @@ compo_form_t *func_sport_sub_target_form_create(void)
     return frm;
 }
 
+static compo_form_t *func_sport_sub_tip_form_create(SPORT_TIP type)
+{
+    f_sport_sub_set_list_t* f_sport_sub_set = (f_sport_sub_set_list_t *)func_cb.f_cb;
+    compo_form_t *frm = compo_form_create(true);
+
+    compo_shape_t * shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,346 + 80 / 2,320,80,80 / 2,0xff,make_color(0x00,0xFF,0xD9));
+    ute_compo_setid_for_btn(shape,COMPO_ID_BTN_ENTER);
+    compo_shape_set_visible(shape,true);
+
+    compo_textbox_t *textbox = compo_textbox_create(frm, 15);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,346 + 80 / 2,280,50);
+    compo_textbox_set_forecolor(textbox,make_color(0x00,0x00,0x00));
+    compo_textbox_t *txt_remind = compo_textbox_create(frm, 100);
+    compo_textbox_set_location(txt_remind,GUI_SCREEN_CENTER_X,200,320,180);
+    compo_textbox_set_multiline(txt_remind,true);
+
+    switch(type)
+    {
+        case BLE_NO_BACK:
+            f_sport_sub_set->sport_start = false;
+            compo_textbox_set(textbox,i18n[STR_OK]);
+            compo_textbox_set(txt_remind,"手表与APP连接断开，无法开启运动。");
+            break;
+        case BLE_NO_ENTER:
+            f_sport_sub_set->sport_start = true;
+            compo_textbox_set(textbox,i18n[STR_OK]);
+            compo_textbox_set(txt_remind,"手表与APP连接断开，将无法记录运动轨迹");
+            break;
+        case GPS_WORING:
+            f_sport_sub_set->sport_start = false;
+            compo_textbox_set(textbox,i18n[STR_START]);
+            compo_textbox_set(txt_remind,"请到开阔区域等待手机手机定位成功。");
+            break;
+        case GPS_FAIL_BACK:
+            f_sport_sub_set->sport_start = false;
+            compo_textbox_set(textbox,i18n[STR_OK]);
+            compo_textbox_set(txt_remind,"定位失败，无法开启运动。");
+            break;
+        case GPS_FAIL_ENTER:
+            f_sport_sub_set->sport_start = true;
+            compo_textbox_set(textbox,i18n[STR_OK]);
+            compo_textbox_set(txt_remind,"定位成功之前将无法记录轨迹");
+            break;
+    }
+    f_sport_sub_set->sport_tip = type;
+    __this = frm;
+    page_type = TIP_PAGE;
+    return frm;
+
+}
 
 static void func_sport_sub_set_process(void)
 {
@@ -221,26 +284,16 @@ static void func_sport_sub_set_process(void)
     f_sport_sub_set_list_t* f_sport_sub_set = (f_sport_sub_set_list_t *)func_cb.f_cb;
     compo_textbox_t *textbox = compo_getobj_byid(COMPO_ID_TXT_VAL);
     compo_textbox_t *textbox_unt = compo_getobj_byid(COMPO_ID_TXT_UNT);
-    compo_button_t *button = compo_getobj_byid(COMPO_ID_BTN_STAR);
+    uint8_t sportType = uteModuleSportGetAPPSendGPSType();
     switch(page_type)
     {
         case MAIN_PAGE:
             if(tick_check_expire(f_sport_sub_set->tick, 500))
             {
                 f_sport_sub_set->tick = tick_get();
-                if(ble_is_connect() && f_sport_sub_set->click_is_enable == false)
-                {
-                    uteModuleSportSetGPSStatus(GPS_LACATION_IDLE);
-                    uteModuleSportSendMoreSportsGetGPSStatus(0x02);//ask APP no need send GPS
-                    printf("czh line %d\n",__LINE__);
-                }
-                if (uteModuleSportGetGPSStatus() == GPS_LACATION_OK)
-                {
-                    printf("czh line %d\n",__LINE__);
-                    f_sport_sub_set->click_is_enable = true;
-                }
-                u32 index = f_sport_sub_set->click_is_enable ? UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_GO01_BIN:UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_GO00_BIN;
-                compo_button_set_bgimg(button,index);
+                uteModuleSportSetGPSStatus(GPS_LACATION_IDLE);
+                uteModuleSportSendMoreSportsGetGPSStatus(0x02);
+
                 if(!uteModuleHeartIsWear())
                 {
                     msgbox(i18n[STR_WEAR_CHECK], NULL, NULL, MSGBOX_MODE_BTN_OK, MSGBOX_MSG_TYPE_NONE);
@@ -261,6 +314,54 @@ static void func_sport_sub_set_process(void)
             break;
         case SET_PAGE:
             break;
+        case TIP_PAGE:
+            if(tick_check_expire(f_sport_sub_set->tick, 500))
+            {
+                f_sport_sub_set->tick = tick_get();
+                switch(f_sport_sub_set->sport_tip)
+                {
+                    case BLE_NO_BACK:
+                        break;
+                    case BLE_NO_ENTER:
+                        break;
+                    case GPS_WORING:
+                    {
+                        f_sport_sub_set->sport_start = false;
+                        f_sport_sub_set->sport_gps_time++;
+                        if(f_sport_sub_set->sport_gps_time > 60)
+                        {
+                            if(sportType == 2)
+                            {
+                                compo_form_destroy(__this);
+                                func_sport_sub_tip_form_create(GPS_FAIL_BACK);
+                                return;
+                            }
+                            else
+                            {
+                                compo_form_destroy(__this);
+                                func_sport_sub_tip_form_create(GPS_FAIL_ENTER);
+                                return;
+                            }
+                        }
+                        if (uteModuleSportGetGPSStatus() == GPS_LACATION_OK)
+                        {
+                            f_sport_sub_set->sport_start = true;
+                            f_sport_sub_set->sport_gps_time = 0;
+                            uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
+                            uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
+                            //可点击进入
+                            return;
+                        }
+                        uteModuleSportSetGPSStatus(GPS_LACATION_ING);
+                        uteModuleSportSendMoreSportsGetGPSStatus(0x01);
+                    }
+                    break;
+                    case GPS_FAIL_BACK:
+                        break;
+                    case GPS_FAIL_ENTER:
+                        break;
+                }
+            }
     }
     func_process();
 }
@@ -268,7 +369,7 @@ static void func_sport_sub_set_process(void)
 static void func_sport_main_page_click()
 {
     f_sport_sub_set_list_t* f_sport_sub_set = (f_sport_sub_set_list_t *)func_cb.f_cb;
-    uint8_t sportType = 0;
+    uint8_t sportType = uteModuleSportGetAPPSendGPSType();
     int id = compo_get_button_id();
     switch(id)
     {
@@ -281,15 +382,41 @@ static void func_sport_main_page_click()
 #if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
             if (uteModuleSportGetMemoryFullType() == FULL_TYPE_IDLE)
             {
-                if (f_sport_sub_set->click_is_enable)
+                if(ble_is_connect())
                 {
-                    uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
-                    uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
+                    if(sportType == 2)
+                    {
+                        compo_form_destroy(__this);
+                        func_cb.frm_main = func_sport_sub_tip_form_create(GPS_WORING);
+                    }
+                    else if(sportType == 1)
+                    {
+                        compo_form_destroy(__this);
+                        func_cb.frm_main = func_sport_sub_tip_form_create(GPS_WORING);
+                    }
+                    else
+                    {
+                        uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
+                        uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
+                    }
                 }
                 else
                 {
-                    uteModuleSportSetGPSStatus(GPS_LACATION_ING);
-                    uteModuleSportSendMoreSportsGetGPSStatus(0x01);
+                    if(sportType == 2)
+                    {
+                        compo_form_destroy(__this);
+                        func_cb.frm_main = func_sport_sub_tip_form_create(BLE_NO_BACK);
+                    }
+                    else if(sportType == 1)
+                    {
+                        compo_form_destroy(__this);
+                        func_cb.frm_main = func_sport_sub_tip_form_create(BLE_NO_ENTER);
+                    }
+                    else
+                    {
+                        uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
+                        uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
+                    }
                 }
             }
             else
@@ -328,6 +455,44 @@ static void func_sport_set_page_click()
     }
 }
 
+static void func_sport_tip_page_click()
+{
+    f_sport_sub_set_list_t* f_sport_sub_set = (f_sport_sub_set_list_t *)func_cb.f_cb;
+    int id = compo_get_button_id();
+    uint8_t sportType = uteModuleSportGetAPPSendGPSType();
+    switch(id)
+    {
+        case COMPO_ID_BTN_ENTER:
+        {
+            if(f_sport_sub_set->sport_start)
+            {
+                uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
+                uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
+            }
+            else
+            {
+                if(uteModuleSportGetGPSStatus() == GPS_LACATION_ING)
+                {
+                    if(sportType == 2)
+                    {
+                        compo_form_destroy(__this);
+                        func_sport_sub_tip_form_create(GPS_FAIL_BACK);
+                        return;
+                    }
+                    else
+                    {
+                        compo_form_destroy(__this);
+                        func_sport_sub_tip_form_create(GPS_FAIL_ENTER);
+                        return;
+                    }
+                }
+                compo_form_destroy(__this);
+                func_cb.frm_main = func_sport_sub_set_form_create();
+                return;
+            }
+        }
+    }
+}
 static void func_sport_set_icon_click()
 {
     switch(page_type)
@@ -337,6 +502,9 @@ static void func_sport_set_icon_click()
             break;
         case SET_PAGE:
             func_sport_set_page_click();
+            break;
+        case TIP_PAGE:
+            func_sport_tip_page_click();
             break;
     }
 }
@@ -350,10 +518,23 @@ static void func_sport_sub_set_message(size_msg_t msg)
             func_sport_set_icon_click();                //单击图标
             break;
         case MSG_CTP_SHORT_RIGHT:
-            if(page_type == SET_PAGE)
+            if(page_type == SET_PAGE || page_type == TIP_PAGE)
             {
                 compo_form_destroy(__this);
                 func_cb.frm_main = func_sport_sub_set_form_create();
+                return;
+            }
+            else
+            {
+                func_cb.sta = FUNC_SPORT;                        //右滑缓慢退出任务
+            }
+            break;
+        case KU_BACK:
+            if(page_type == SET_PAGE || page_type == TIP_PAGE)
+            {
+                compo_form_destroy(__this);
+                func_cb.frm_main = func_sport_sub_set_form_create();
+                return;
             }
             else
             {
