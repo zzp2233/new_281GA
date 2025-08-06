@@ -86,6 +86,9 @@ static const compo_listbox_item_t tbl_language_list[] =
 #if SCREEN_TITLE_MULTIPLE_ROMANIAN_LANGUAGE_SUPPORT //罗马尼亚
     {STR_RAMANA,    .vidx = ROMANIAN_LANGUAGE_ID},
 #endif
+#if SCREEN_TITLE_MULTIPLE_FARSI_LANGUAGE_SUPPORT //波斯语（伊朗）
+    {STR_LANGUAGE_FA,    .vidx = PERSIAN_LANGUAGE_ID},
+#endif
 };
 
 u8 func_sel_language_bit(uint n)

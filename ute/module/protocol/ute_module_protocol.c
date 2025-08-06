@@ -566,6 +566,10 @@ void uteModuleProtocolSetMultipleLanguage(uint8_t*receive,uint8_t length)
 #ifdef SCREEN_TITLE_MULTIPLE_GREEK_LANGUAGE_SUPPORT
         response[8] |= SCREEN_TITLE_MULTIPLE_GREEK_LANGUAGE_SUPPORT << 1;
 #endif
+#ifdef SCREEN_TITLE_MULTIPLE_FARSI_LANGUAGE_SUPPORT //波斯语（伊朗）
+        response[15] |= SCREEN_TITLE_MULTIPLE_FARSI_LANGUAGE_SUPPORT << 7;
+#endif
+
         uteModuleProfileBleSendToPhone(&response[0],20);
     }
     else if(receive[1]==0xab)
