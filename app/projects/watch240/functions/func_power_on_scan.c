@@ -236,11 +236,11 @@ compo_form_t *func_power_on_scan_form_create(void)
     compo_button_set_location(btn, GUI_SCREEN_CENTER_X, 311, 50, 50);
     compo_setid(btn, COMPO_ID_BTN_ABOUT);
 
-    compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_SOS_WXZYY_SMEWMTZAPP]) );
+    compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_DOWNLOAD_APP]) );
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,372,328,70);
     compo_textbox_set_multiline(textbox,true);
     widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
-    compo_textbox_set(textbox,i18n[STR_SOS_WXZYY_SMEWMTZAPP]);
+    compo_textbox_set(textbox,i18n[STR_DOWNLOAD_APP]);
 
     ///创建页码点
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_POINT_BIN);
@@ -277,10 +277,10 @@ static void func_power_on_click_handler(void)
             //uteTaskGuiStartScreen(FUNC_CLOCK, 0, __func__);
             break;
         case COMPO_ID_BTN_ABOUT:
-            func_switch_to(FUNC_SCAN_ABOUT, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
+            uteTaskGuiStartScreen(FUNC_SCAN_ABOUT, 0, __func__);
             break;
         case COMPO_ID_BTN_EXPAND:
-            func_switch_to(FUNC_SCAN_EXPAND, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
+            uteTaskGuiStartScreen(FUNC_SCAN_EXPAND, 0, __func__);
             break;
         default:
             break;

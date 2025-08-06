@@ -746,13 +746,10 @@ compo_form_t *func_weather_form_create(void)
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_right_align(txt, true);
     compo_textbox_set(txt, str_buff);
-    txt = compo_textbox_create(frm, 20); //strlen(i18n[STR_UV])
+    txt = compo_textbox_create(frm, strlen(i18n[STR_LAST_UPDATED]));
     compo_textbox_set_pos(txt, 19, 255);
     compo_textbox_set_align_center(txt, false);
-    if (uteModuleSystemtimeReadLanguage() != CHINESE_LANGUAGE_ID)
-        compo_textbox_set(txt, "turnover time");
-    else
-        compo_textbox_set(txt, "更新时间");
+    compo_textbox_set(txt, i18n[STR_LAST_UPDATED]);
 
     //紫外线data txt
     txt = compo_textbox_create(frm,strlen(i18n[weather_uv[uteModuleWeatherGetUltravioletLevel(weather_date.fristDayWeatherUltraviolet)]]));

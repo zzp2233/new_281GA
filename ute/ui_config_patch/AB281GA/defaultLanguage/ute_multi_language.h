@@ -516,6 +516,13 @@ enum
     STR_ADDED, // 已添加
     STR_CAN_ADD, // 可添加
     STR_LANGUAGE_FA, // فارسی
+    STR_DINNNER_PARTY, // 聚餐
+    STR_DRINK_TIP, // 改喝水了！
+    STR_DECLARE, // 说明
+    STR_BT_NAME, // 蓝牙名称
+    STR_DEV_VERSION, // 设备版本
+    STR_BT_ADDR, // 蓝牙地址
+    STR_DOWNLOAD_APP, // 扫码下载“oraimo health App”，并扫码配对
     STR_DINNER_PARTY, // 聚餐
 };
 

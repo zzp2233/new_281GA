@@ -175,7 +175,7 @@ static compo_listbox_item_t tbl_menu_list[] =
 #if UTE_MODULE_SCREENS_GAME_SUPPORT
     {.func_sta = FUNC_GAME,                     .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_GAME_BIN,              .str_idx=STR_GAME},          //游戏
 #endif
-#if UTE_MODULE_SCREENS_GAME_SUPPORT
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
     {.func_sta = FUNC_REMIND_PRAYER,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PRAY_BIN,              .str_idx=STR_PRAYER_REMIND},         //祈祷
 #endif
 };
@@ -255,7 +255,7 @@ static const compo_listbox_item_t tbl_menu_list[] =
 #if UTE_MODULE_SCREENS_GAME_SUPPORT
     {.func_sta = FUNC_GAME,                     .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_GAME_BIN,              .str_idx=STR_GAME},          //游戏
 #endif
-#if UTE_MODULE_SCREENS_GAME_SUPPORT
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
     {.func_sta = FUNC_REMIND_PRAYER,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PRAY_BIN,              .str_idx=STR_GAME},         //游戏
 #endif
 

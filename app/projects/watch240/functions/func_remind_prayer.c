@@ -52,6 +52,8 @@ compo_form_t *func_remind_prayer_form_create(void)
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_PRAYER_REMIND]);
 
+    uint16_t str_pray_buff[5] = {STR_FAJR, STR_DHUHR, STR_ASR, STR_MAGHRIB, STR_ISHA};
+
     uint8_t RemindDataCnt = uteModuleSystemtimeGetRemindTotalCnt();
     uint8_t RemindIndex = uteModuleScreenGetRemindSettingIndex();
     if ((RemindDataCnt > 0) && (RemindIndex != 0xff))
@@ -109,10 +111,10 @@ compo_form_t *func_remind_prayer_form_create(void)
             compo_cardbox_text_set_font(cardbox, 0, UI_BUF_0FONT_FONT_NUM_48_BIN);
             compo_cardbox_text_set(cardbox, 0, str_buff);
             compo_cardbox_text_set_align_center(cardbox, 0, false);
-            memset(str_buff, 0, 20);
-            snprintf(str_buff, 20, "%d", RemindData.remindParam[RemindIndex].oneDayRemind[i].type);
+            //memset(str_buff, 0, 20);
+            //snprintf(str_buff, 20, "%d", RemindData.remindParam[RemindIndex].oneDayRemind[i].type);
             compo_cardbox_text_set_location(cardbox, 1, -GUI_SCREEN_CENTER_X+24, 0+11, 200, 48);
-            compo_cardbox_text_set(cardbox, 1, str_buff);//i18n[STR_VOL]);
+            compo_cardbox_text_set(cardbox, 1, i18n[str_pray_buff[RemindData.remindParam[RemindIndex].oneDayRemind[i].type]]);
             compo_cardbox_text_set_align_center(cardbox, 1, false);
         }
     }
@@ -122,7 +124,7 @@ compo_form_t *func_remind_prayer_form_create(void)
         compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_10_PRAY_ICON_NODATE_BIN);
         compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 108 + 132/2);
 
-        compo_textbox_t *textbox = compo_textbox_create(frm, 100);
+        compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_PRAYER_FAILED]));
         compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, 270 + 80, 338, 193);
         compo_textbox_set_multiline(textbox, true);
         widget_text_set_ellipsis(textbox->txt, false);

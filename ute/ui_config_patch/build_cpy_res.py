@@ -260,6 +260,8 @@ def main(argv):
                     new_base = "lib_hr"
                 elif "lib_spo2" in base_name.lower():
                     new_base = "lib_spo2"
+                elif "lib_stress" in base_name.lower():
+                    new_base = "lib_stress"
                 else:
                     new_base = base_name
                 

@@ -46,6 +46,9 @@
 #include "ute_module_timezonesetting.h"
 #endif
 #include "ute_module_quickReply.h"
+#if UTE_MODULE_SHIP_MODE_SUPPORT
+#include "ute_module_ship_mode.h"
+#endif
 #if 0
 #include "ute_drv_keys_common.h"
 #include "ute_module_bloodpressure.h"
@@ -81,9 +84,6 @@
 #endif
 #if UTE_MODULE_DRINK_WATER_NOTIFY_SCREEN_SUPPORT
 #include "ute_module_drinkwater.h"
-#endif
-#if UTE_MODULE_SHIP_MODE_SUPPORT
-#include "ute_module_ship_mode.h"
 #endif
 #if UTE_MODULE_LOCK_WATCH_DIAL_SUPPORT
 #include "ute_module_lockWatchDial.h"
@@ -160,8 +160,8 @@ void uteApplicationCommonStartupFrist(void)
 */
 void uteApplicationCommonStartupSecond(void)
 {
-#if UTE_MODULE_SHIP_MODE_SUPPORT
-    if(uteModuleShipModeIsBeforeEnter())
+#if (UTE_MODULE_SHIP_MODE_SUPPORT && UTE_MODULE_SHIP_MODE_ONLY_ALLOW_CHARGING_POWER_NO_SUPPORT)
+    if (uteModuleShipModeIsShip())
     {
         if (uteDrvBatteryCommonIsDelayDisplayCharger())
         {
@@ -169,12 +169,8 @@ void uteApplicationCommonStartupSecond(void)
         }
         else
         {
-            uteModuleShipModeEverySecond();
+            uteModuleShipModeEnter();
         }
-        return;
-    }
-    else if(uteModuleShipModeIsShip() || uteModuleShipModeIsWakeup())
-    {
         return;
     }
 #endif
