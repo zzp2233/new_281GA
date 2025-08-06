@@ -61,7 +61,7 @@ compo_form_t *func_alarm_clock_sub_label_form_create(void)
     compo_textbox_t *textbox = NULL;
     //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, "标签");
+    compo_form_set_title(frm, i18n[STR_TAG]);
 
 #define MOVE_X 102
 #define MOVE_Y 133
@@ -87,25 +87,25 @@ compo_form_t *func_alarm_clock_sub_label_form_create(void)
     compo_setid(btn_ok,COMD_PIC_LABEL_DINNER);
 
 
-    textbox = compo_textbox_create(frm, 10);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_ALARM_CLOCK]));
     compo_textbox_set_location(textbox,58 + 48 / 2, 141 + 34 /2,100,40);
     compo_textbox_set(textbox, i18n[STR_ALARM_CLOCK]);
 
-    textbox = compo_textbox_create(frm, 10);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_GETUP]));
     compo_textbox_set_location(textbox,58 + 48 / 2 + MOVE_X, 141 + 34 /2,100,40);
-    compo_textbox_set(textbox, "起床");
+    compo_textbox_set(textbox, i18n[STR_GETUP]);
 
-    textbox = compo_textbox_create(frm, 10);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_METTING]));
     compo_textbox_set_location(textbox,58 + 48 / 2 + MOVE_X * 2, 141 + 34 /2,100,40);
-    compo_textbox_set(textbox, "会议");
+    compo_textbox_set(textbox, i18n[STR_METTING]);
 
-    textbox = compo_textbox_create(frm, 10);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_APPOINTMENT]));
     compo_textbox_set_location(textbox,58 + 48 / 2 + MOVE_X / 2, 141 + 34 /2 + MOVE_Y,100,40);
-    compo_textbox_set(textbox, "约会");
+    compo_textbox_set(textbox, i18n[STR_APPOINTMENT]);
 
-    textbox = compo_textbox_create(frm, 10);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_DINNER_PARTY]));
     compo_textbox_set_location(textbox,58 + 48 / 2 + MOVE_X / 2 + MOVE_X, 141 + 34 /2 + MOVE_Y,100,40);
-    compo_textbox_set(textbox, "聚餐");
+    compo_textbox_set(textbox, i18n[STR_DINNER_PARTY]);
 
 
     pic = compo_picturebox_create(frm,alarm_label_get_switch(LABEL_ALARM)? UI_BUF_I341001_20_ALARM_CLOCK_SELECT_00_BIN:UI_BUF_I341001_20_ALARM_CLOCK_SELECT_01_BIN);

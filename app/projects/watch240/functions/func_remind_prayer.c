@@ -50,7 +50,7 @@ compo_form_t *func_remind_prayer_form_create(void)
 
     //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, (char *)"祈祷提醒");
+    compo_form_set_title(frm, i18n[STR_PRAYER_REMIND]);
 
     uint8_t RemindDataCnt = uteModuleSystemtimeGetRemindTotalCnt();
     uint8_t RemindIndex = uteModuleScreenGetRemindSettingIndex();
@@ -126,7 +126,7 @@ compo_form_t *func_remind_prayer_form_create(void)
         compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, 270 + 80, 338, 193);
         compo_textbox_set_multiline(textbox, true);
         widget_text_set_ellipsis(textbox->txt, false);
-        compo_textbox_set(textbox, (char *)"祈祷时间获取失败，请确保蓝牙正常连接并授权GPS定位权限，并保证“oraimo health”App在后台运行。");
+        compo_textbox_set(textbox, i18n[STR_PRAYER_FAILED]);
     }
 
     return frm;

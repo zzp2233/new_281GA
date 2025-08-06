@@ -1290,10 +1290,10 @@ void set_alarm_label(u8 index,  ALARM_LABEL label)
 static uint16_t label[5]=
 {
     STR_ALARM_CLOCK,    //闹钟
-    STR_ALARM_CLOCK,    //起床
-    STR_ALARM_CLOCK,    //会议
-    STR_ALARM_CLOCK,    //约会
-    STR_ALARM_CLOCK,    //聚餐
+    STR_GETUP,    //起床
+    STR_METTING,    //会议
+    STR_APPOINTMENT,    //约会
+    STR_DINNER_PARTY,    //聚餐
 };
 
 static func_alarm_sub_edithour_format_t func_alarm_sub_edit_convert_to_12hour(s8 hour24)
@@ -1468,10 +1468,10 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
     compo_cardbox_text_set_align_center(cardbox,0, false);
     compo_cardbox_text_set(cardbox,1,i18n[STR_MORE]);
 
-    compo_textbox_t* textbox = compo_textbox_create_for_page(frm,cardbox->page,10);
+    compo_textbox_t* textbox = compo_textbox_create_for_page(frm,cardbox->page,strlen(i18n[STR_TAG]));
     compo_textbox_set_pos(textbox, WEEK_LOCATION_X-8, -30);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set(textbox,"标签");
+    compo_textbox_set(textbox,i18n[STR_TAG]);
 
     compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,20,180,34);
     compo_cardbox_text_set_align_center(cardbox,0, false);
