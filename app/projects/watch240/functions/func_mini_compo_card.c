@@ -374,15 +374,15 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_MUSIC_BG_BIN);
 
                 compo_cardbox_text_set_align_center(card, 0, true);
-                compo_cardbox_text_set_location(card, 0, 0, 20-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 0, 0, 20-CARD_HEIGHT/2, CARD_WIDTH - 20, widget_text_get_height());
 
                 if(ble_is_connect() || uteModuleCallBtIsConnected())
                 {
-                    compo_cardbox_text_set(card, 0, bt_cb.music_playing ? "播放中" : "未播放");
+                    compo_cardbox_text_set(card, 0, bt_cb.music_playing ? i18n[STR_PLAYING] : i18n[STR_NOT_PLAYED]);
                 }
                 else
                 {
-                    compo_cardbox_text_set(card, 0, "未播放");
+                    compo_cardbox_text_set(card, 0, i18n[STR_NOT_PLAYED]);
                 }
 
                 compo_cardbox_icon_set_location(card, 1, 0, 74+72/2-CARD_HEIGHT/2, 72, 72);
@@ -714,7 +714,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 else
                 {
                     memset(tmp, 0, sizeof(tmp));
-                    snprintf(tmp, sizeof(tmp), "去添加 >");
+                    snprintf(tmp, sizeof(tmp), "%s >",i18n[STR_GO_ADD]);
                     compo_cardbox_text_set(card, 2, tmp);
                     compo_cardbox_text_set_visible(card, 2, true);
                 }
@@ -976,11 +976,11 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 memset(tmp, 0, sizeof(tmp));
                 if (women_state)
                 {
-                    snprintf(tmp, sizeof(tmp), "%s", "月经期");
+                    snprintf(tmp, sizeof(tmp), "%s", i18n[STR_MENSTRUAL_CYCLE]);
                 }
                 else
                 {
-                    snprintf(tmp, sizeof(tmp), "无记录");
+                    snprintf(tmp, sizeof(tmp), i18n[STR_NO_RECORDS]);
                 }
                 compo_cardbox_text_set_align_center(card, 1, false);
                 compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (women_state ? 74 : 58)-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
@@ -989,7 +989,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 memset(tmp, 0, sizeof(tmp));
                 if (women_state)
                 {
-                    snprintf(tmp, sizeof(tmp), "%s", "当前周期");
+                    snprintf(tmp, sizeof(tmp), "%s", i18n[STR_CURRENT_CYCLE]);
                     compo_cardbox_text_set_visible(card, 2, true);
                 }
                 else

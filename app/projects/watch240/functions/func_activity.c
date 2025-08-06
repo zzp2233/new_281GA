@@ -2481,12 +2481,12 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, txt_buf);
 
-    textbox = compo_textbox_create(frm, 5);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_GOAL]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_right_align(textbox,true);
     compo_textbox_set_location(textbox,125 - 150 / 2,181 + GUI_SCREEN_HEIGHT * 2,150,50);
     compo_textbox_set_alpha(textbox, 125);
-    compo_textbox_set(textbox, "目标");
+    compo_textbox_set(textbox, i18n[STR_GOAL]);
 
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",target_step);///目标数据
@@ -2558,12 +2558,12 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, txt_buf);
 
-    textbox = compo_textbox_create(frm, 5);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_GOAL]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_right_align(textbox,true);
     compo_textbox_set_location(textbox,125 - 150 / 2,181 + GUI_SCREEN_HEIGHT * 2 + STEP_Y,150,50);
     compo_textbox_set_alpha(textbox, 125);
-    compo_textbox_set(textbox, "目标");
+    compo_textbox_set(textbox, i18n[STR_GOAL]);
 
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",target_kcal);///目标数据
@@ -2637,12 +2637,12 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, txt_buf);
 
-    textbox = compo_textbox_create(frm, 5);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_GOAL]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_right_align(textbox,true);
     compo_textbox_set_location(textbox,125 - 150 / 2,181 + GUI_SCREEN_HEIGHT * 2 + STEP_Y*2,150,50);
     compo_textbox_set_alpha(textbox, 125);
-    compo_textbox_set(textbox, "目标");
+    compo_textbox_set(textbox, i18n[STR_GOAL]);
 
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",tag_time);///目标数据

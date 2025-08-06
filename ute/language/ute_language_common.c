@@ -159,6 +159,12 @@ void uteLanguageCommonSelect(MULTIPLE_LANGUAGE_ID langId)
             i18n = i18n_el;
             break;
 #endif
+#if SCREEN_TITLE_MULTIPLE_FARSI_LANGUAGE_SUPPORT //波斯语（伊朗）
+        case PERSIAN_LANGUAGE_ID:
+            i18n = i18n_fa_rir;
+            break;
+#endif
+
         default :
             if(DEFAULT_LANGUAGE == CHINESE_LANGUAGE_ID)
             {

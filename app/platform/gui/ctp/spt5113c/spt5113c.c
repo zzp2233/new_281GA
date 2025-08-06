@@ -25,8 +25,12 @@
 // 动态申请内存升级TP固件 1: malloc, 0: static
 #define SPT5113C_FIRMWARE_MALLOC 1
 
+//噪声检测及跳频
+#define APP_FUNC_FREQ_HOPPING 0 //=1=使能噪声检测及跳频功能，=0=不使能
+
 static bool spt5113c_firmware_update(void);
 static bool spt5113c_is_init = false;
+static u16 spt5113c_frequency = 0;
 typedef enum
 {
     EXEC_OK = 0,
@@ -308,6 +312,16 @@ void spt5113c_start_work_with_scan(void)
     uint8_t reg_temp;
     uint8_t hopping_ctrl[3] = {0x01, 0x00, 0x00};
 
+    reg_temp = (APP_DEV_ADDR & 0x7F) << 1;
+    spt5113c_i2c_write_16bit(ASU_DEV_ADDR, 0xC10E, &reg_temp, 1);
+
+    reg_temp = 0x2F;
+    spt5113c_i2c_write_16bit(ASU_DEV_ADDR, 0xC10F, &reg_temp, 1);
+
+    spt5113c_i2c_read_16bit(ASU_DEV_ADDR, 0xC10D, &reg_temp, 1);
+    reg_temp |= 0x01;
+    spt5113c_i2c_write_16bit(ASU_DEV_ADDR, 0xC10D, &reg_temp, 1);
+
     spt5113c_i2c_write_16bit(ASU_DEV_ADDR, 0x2FB0, hopping_ctrl, 3);
 
     spt5113c_i2c_read_16bit(ASU_DEV_ADDR, 0xC103, &reg_temp, 1);
@@ -352,6 +366,11 @@ uint16_t spt5113c_frequency_get(void)
     spt5113c_i2c_read_16bit(ASU_DEV_ADDR, 0x2FB1, &tp_freq, 2);
 
     return tp_freq;
+}
+
+void spt5113c_frequency_set(uint16_t freq)
+{
+    spt5113c_frequency = freq;
 }
 
 static void spt5113c_start_work(void)
@@ -400,7 +419,11 @@ static bool spt5113c_firmware_update(void)
     {
         UPDATE_INFO("## spt5113c firmware is already latest!\r\n");
 
+#if APP_FUNC_FREQ_HOPPING
+        spt5113c_start_work_with_freqset(spt5113c_frequency);
+#else
         spt5113c_start_work(); //exit must reboot
+#endif
         return true;
     }
     else
@@ -422,11 +445,19 @@ static bool spt5113c_firmware_update(void)
         goto exit;
     }
 
+#if APP_FUNC_FREQ_HOPPING
+    spt5113c_start_work_with_freqset(spt5113c_frequency);
+#else
     spt5113c_start_work(); //exit must reboot
+#endif
     return true;
 
 exit:
+#if APP_FUNC_FREQ_HOPPING
+    spt5113c_start_work_with_freqset(spt5113c_frequency);
+#else
     spt5113c_start_work(); //exit must reboot
+#endif
     return false;
 }
 
