@@ -496,14 +496,16 @@ void ctp_init(void)
 #if (CTP_SELECT == CTP_AXS5106) || (CTP_SELECT == CTP_AXS152x)
     CTP_IIC->sfr->IICxCON0 = BIT(10) | (16 << 4) | BIT(0);         //WSCL_OPT, POSDIV, IIC EN  5106 200K 以下能够读到正确的ID
 #elif (CTP_SELECT == CTP_SPT5113C)
-    CTP_IIC->sfr->IICxCON0 = BIT(10) | (4 << 4) | BIT(0);
+    CTP_IIC->sfr->IICxCON0 = BIT(10) | (5 << 4) | BIT(0);
 #else
     CTP_IIC->sfr->IICxCON0 = BIT(10) | (8 << 4) | BIT(0);         //WSCL_OPT, POSDIV, IIC EN
 #endif
     CTP_IIC->sfr->IICxCON1 = BIT(12) | BIT(11) | BIT(9) | BIT(8) | BIT(7) | BIT(5) | BIT(4) | BIT(3) | 1;
 
     //复位TP/等待模块使能
+#if (CTP_SELECT != CTP_SPT5113C)
     ctp_reset();
+#endif
 #if (CTP_SELECT == CTP_CST8X)
     res = ctp_cst8x_init();
 #elif (CTP_SELECT == CTP_CHSC6X)
