@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 德语(德国）
 *@author
-*@date   2025-08-06 09:40:23
+*@date   2025-08-06 09:44:46
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -516,7 +516,7 @@ const char * const i18n_de_rde[] =
     [STR_ADDED] = "\x48\x69\x6e\x7a\x75\x67\x65\x66\xc3\xbc\x67\x74\x00", // [500] Hinzugefügt
     [STR_CAN_ADD] = "\x48\x69\x6e\x7a\x75\x66\xc3\xbc\x67\x65\x6e\x20\x6d\xc3\xb6\x67\x6c\x69\x63\x68\x00", // [501] Hinzufügen möglich
     [STR_LANGUAGE_FA] = "\xd9\x81\xd8\xa7\xd8\xb1\xd8\xb3\xdb\x8c\x00", // [502] فارسی
-    [STR_DINNNER_PARTY] = "\x47\x65\x6d\x65\x69\x6e\x73\x61\x6d\x65\x73\x20\x45\x73\x73\x65\x6e\x00", // [503] Gemeinsames Essen
+    [STR_DINNER_PARTY] = "\x47\x65\x6d\x65\x69\x6e\x73\x61\x6d\x65\x73\x20\x45\x73\x73\x65\x6e\x00", // [503] Gemeinsames Essen
 };
 
 #endif

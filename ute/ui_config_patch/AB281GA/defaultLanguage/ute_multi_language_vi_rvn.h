@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 越南语(越南）
 *@author
-*@date   2025-08-06 09:40:29
+*@date   2025-08-06 09:44:57
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -516,7 +516,7 @@ const char * const i18n_vi_rvn[] =
     [STR_ADDED] = "\xc4\x90\xc3\xa3\x20\x74\x68\xc3\xaa\x6d\x00", // [500] Đã thêm
     [STR_CAN_ADD] = "\x43\xc3\xb3\x20\x74\x68\xe1\xbb\x83\x20\x74\x68\xc3\xaa\x6d\x00", // [501] Có thể thêm
     [STR_LANGUAGE_FA] = "\xd9\x81\xd8\xa7\xd8\xb1\xd8\xb3\xdb\x8c\x00", // [502] فارسی
-    [STR_DINNNER_PARTY] = "\xc4\x83\x6e\x20\x74\x69\xe1\xbb\x87\x63\x00", // [503] ăn tiệc
+    [STR_DINNER_PARTY] = "\xc4\x83\x6e\x20\x74\x69\xe1\xbb\x87\x63\x00", // [503] ăn tiệc
 };
 
 #endif
