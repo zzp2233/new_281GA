@@ -433,7 +433,7 @@ void func_women_health_update(void)
             compo_textbox_set_visible(date_next_txt, true);
 
         }
-        else if ((menstrual_period_start_day - periodParam.cycleDays + periodParam.keepDays) >= 0 && current_checked_btn_id <= (menstrual_period_start_day - periodParam.cycleDays + periodParam.keepDays))
+        /*else if ((menstrual_period_start_day - periodParam.cycleDays + periodParam.keepDays) >= 0 && current_checked_btn_id <= (menstrual_period_start_day - periodParam.cycleDays + periodParam.keepDays))
         {
             compo_textbox_set(period_txt, "月经期");
             compo_textbox_set_forecolor(period_txt, make_color(145,108,252));
@@ -478,7 +478,7 @@ void func_women_health_update(void)
             compo_textbox_set(date_next_txt, tmp_buf);
             compo_textbox_set_visible(date_next_txt, true);
 
-        }
+        }*/
         else
         {
             compo_textbox_set_visible(no_data_text, true);

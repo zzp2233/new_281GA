@@ -356,8 +356,8 @@ compo_form_t *func_set_sub_about_form_create(void)
     davNameLength = sizeof(davName);
     uteModulePlatformGetDevCompleteName((uint8_t*)davName,&davNameLength);//获取蓝牙名称
     printf("%s\n", davName);
-    txt = compo_textbox_create(frm, strlen(i18n[STR_DEV_NEME]));
-    compo_textbox_set(txt, i18n[STR_DEV_NEME]);
+    txt = compo_textbox_create(frm, strlen(i18n[STR_BT_NAME]));
+    compo_textbox_set(txt, i18n[STR_BT_NAME]);
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X/8, GUI_SCREEN_CENTER_Y*1.1 - SHAPE_HEIGTH/2.2);
 
@@ -380,9 +380,9 @@ compo_form_t *func_set_sub_about_form_create(void)
     compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X/8, GUI_SCREEN_CENTER_Y*1.1 + GUI_SCREEN_CENTER_Y/1.8);
     compo_textbox_set_forecolor(txt, make_color(0x80,0x80,0x80));
 
-    //系统版本
-    txt = compo_textbox_create(frm,strlen(i18n[STR_SYS_VERSION]));
-    compo_textbox_set(txt, i18n[STR_SYS_VERSION]);
+    //设备版本
+    txt = compo_textbox_create(frm,strlen(i18n[STR_DEV_VERSION]));
+    compo_textbox_set(txt, i18n[STR_DEV_VERSION]);
     compo_textbox_set_align_center(txt,false);
     compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X/8, GUI_SCREEN_CENTER_Y*1.1 - SHAPE_HEIGTH/2.2 + GUI_SCREEN_CENTER_Y/1.8*2);
 
@@ -393,8 +393,8 @@ compo_form_t *func_set_sub_about_form_create(void)
     compo_textbox_set_forecolor(txt, make_color(0x80,0x80,0x80));
 
     //蓝牙地址
-    txt = compo_textbox_create(frm,strlen(i18n[STR_BLE_MAC]));
-    compo_textbox_set(txt, i18n[STR_BLE_MAC]);
+    txt = compo_textbox_create(frm,strlen(i18n[STR_BT_ADDR]));
+    compo_textbox_set(txt, i18n[STR_BT_ADDR]);
     compo_textbox_set_align_center(txt,false);
     compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X/8, GUI_SCREEN_CENTER_Y*1.1 - SHAPE_HEIGTH/2.2 + GUI_SCREEN_CENTER_Y/1.8*3);
 

@@ -1583,6 +1583,8 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
 #if APP_CUSTOM_REMIND_SETTING_SUPPORT
             else if (sys_cb.cover_index == REMIND_COVER_PRAY)
             {
+                uint16_t str_pray_buff[5] = {STR_FAJR, STR_DHUHR, STR_ASR, STR_MAGHRIB, STR_ISHA};
+
                 char str_buff[20] = {0};
                 ute_module_systemtime_custom_remind_t RemindData;
                 uteModuleSystemtimeGetRemindData(&RemindData);
@@ -1635,12 +1637,13 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 //title
                 compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本
                 compo_textbox_set_location(txt_title, GUI_SCREEN_CENTER_X, 380, 300, 50);  //调整文本位置
-                compo_textbox_set(txt_title, title);
+                compo_textbox_set(txt_title, i18n[str_pray_buff[type]]);
             }
 #endif
 #if UTE_MODULE_SCREENS_MENSTRUAL_NOTIFY_SUPPORT
             else if (sys_cb.cover_index == REMIND_COVER_MENSTRUAL)
             {
+                char buf[30] = {0};
                 if (uteModuleMenstrualCycleGetRemindStatus() == REMIND_MENSTRUAL)
                 {
                     compo_form_add_image(frm,  UI_BUF_I341001_26_WOMEN_HEALTH_00_BIN,
@@ -1651,8 +1654,9 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                     compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
                     compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
                                                func_cover_get_txt_y(msg_type),
-                                               GUI_SCREEN_WIDTH/1.1, widget_text_get_max_height());              //调整文本位置
-                    compo_textbox_set(txt_msg, (char *)"月经期开始");
+                                               GUI_SCREEN_WIDTH/1.1, widget_text_get_max_height()); //调整文本位置
+                    snprintf(buf, 30, "%s%s", i18n[STR_MENSTRUAL_CYCLE], i18n[STR_START]);
+                    compo_textbox_set(txt_msg, buf);
                 }
                 else
                 {
@@ -1664,8 +1668,9 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                     compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
                     compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
                                                func_cover_get_txt_y(msg_type),
-                                               GUI_SCREEN_WIDTH/1.1, widget_text_get_max_height());              //调整文本位置
-                    compo_textbox_set(txt_msg, (char *)"易孕期开始");
+                                               GUI_SCREEN_WIDTH/1.1, widget_text_get_max_height());  //调整文本位置
+                    snprintf(buf, 30, "%s%s", i18n[STR_PREGNANCY], i18n[STR_START]);
+                    compo_textbox_set(txt_msg, buf);
                 }
             }
 #endif
