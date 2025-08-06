@@ -11,6 +11,9 @@
 #include "ute_module_log.h"
 #include "ute_module_filesystem.h"
 #include "ute_application_common.h"
+#include "ute_drv_battery_common.h"
+#include "ute_module_factorytest.h"
+#include "ute_module_newFactoryTest.h"
 
 #if UTE_MODULE_SHIP_MODE_SUPPORT
 
@@ -108,7 +111,11 @@ void uteModuleShipModeEverySecond(void)
 #if UTE_MODULE_SHIP_MODE_UNBOUND_AUTO_POWER_OFF_SUPPORT
     if (uteModuleShipModeData.mode == SHIP_SHIP_MODE)
     {
-        if (uteApplicationCommonIsPowerOn())
+        if (uteApplicationCommonIsPowerOn() && (uteDrvBatteryCommonGetChargerStatus() == BAT_STATUS_NO_CHARGE) && (uteModuleFactoryTestGetCurrTestItem() == TEST_ITEM_NONE)
+#if UTE_MODULE_NEW_FACTORY_TEST_SUPPORT
+            && (uteModuleNewFactoryTestGetMode() == FACTORY_TEST_MODE_NULL)
+#endif
+           )
         {
             uteModuleShipModeData.berforeSecondCnt++;
             if (!uteModuleGuiCommonIsDisplayOn() && uteModuleShipModeData.berforeSecondCnt >= UTE_MODULE_SHIP_MODE_UNBOUND_AUTO_POWER_OFF_SECONDS)
