@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-05 18:01:06
+*@date   2025-08-06 09:40:18
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -516,6 +516,7 @@ enum
     STR_ADDED, // 已添加
     STR_CAN_ADD, // 可添加
     STR_LANGUAGE_FA, // فارسی
+    STR_DINNNER_PARTY, // 聚餐
 };
 
 extern const char * const *i18n;

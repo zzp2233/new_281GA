@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 法语(法国）
 *@author
-*@date   2025-08-05 18:01:13
+*@date   2025-08-06 09:40:25
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -516,6 +516,7 @@ const char * const i18n_fr_rfr[] =
     [STR_ADDED] = "\x41\x6a\x6f\x75\x74\xc3\xa9\x00", // [500] Ajouté
     [STR_CAN_ADD] = "\x50\x65\x75\x74\x20\x61\x6a\x6f\x75\x74\x65\x72\x00", // [501] Peut ajouter
     [STR_LANGUAGE_FA] = "\xd9\x81\xd8\xa7\xd8\xb1\xd8\xb3\xdb\x8c\x00", // [502] فارسی
+    [STR_DINNNER_PARTY] = "\x72\x65\x70\x61\x73\x20\x65\x6e\x20\x67\x72\x6f\x75\x70\x65\x00", // [503] repas en groupe
 };
 
 #endif

@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 意大利语(意大利）
 *@author
-*@date   2025-08-05 18:01:14
+*@date   2025-08-06 09:40:26
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -516,6 +516,7 @@ const char * const i18n_it_rit[] =
     [STR_ADDED] = "\x41\x67\x67\x69\x75\x6e\x74\x6f\x00", // [500] Aggiunto
     [STR_CAN_ADD] = "\x50\x75\xc3\xb2\x20\x61\x67\x67\x69\x75\x6e\x67\x65\x72\x65\x00", // [501] Può aggiungere
     [STR_LANGUAGE_FA] = "\xd9\x81\xd8\xa7\xd8\xb1\xd8\xb3\xdb\x8c\x00", // [502] فارسی
+    [STR_DINNNER_PARTY] = "\x61\x76\x65\x72\x65\x20\x75\x6e\x61\x20\x63\x65\x6e\x61\x20\x63\x6f\x6e\x20\x69\x6e\x76\x69\x74\x61\x74\x69\x00", // [503] avere una cena con invitati
 };
 
 #endif
