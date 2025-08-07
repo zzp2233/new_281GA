@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-07 09:53:42
+*@date   2025-08-07 15:39:11
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -528,6 +528,11 @@ enum
     STR_SPORT_TIP3, // 请到开阔区域等待手机手机定位成功。
     STR_SPORT_TIP4, // 定位失败，无法开启运动。
     STR_SPORT_TIP5, // 定位成功之前将无法记录轨迹
+    STR_QUICK_CARD, // 快捷卡片
+    STR_EIXT, // 是否退出游戏？
+    STR_HIGHT_RECORD, // 最高记录
+    STR_ALWAS_DISPLAY, // 息屏显示
+    STR_SPEED, // 速度
 };
 
 extern const char * const *i18n;
