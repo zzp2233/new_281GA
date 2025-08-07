@@ -565,9 +565,9 @@ static compo_form_t *func_tetris_come_back_form_create(void)
     compo_shape_t * shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
     ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,GUI_SCREEN_WIDTH,GUI_SCREEN_HEIGHT,25,0x80,make_color(0x00,0x00,0x00));
 
-    compo_textbox_t* textbox = compo_textbox_create(frm, 10);
+    compo_textbox_t* textbox = compo_textbox_create(frm, strlen(i18n[STR_EIXT]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y - 30,300,46);
-    compo_textbox_set(textbox,"是否退出游戏？");
+    compo_textbox_set(textbox,i18n[STR_EIXT]);
 
     compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_17_GAME_TETRIS_FAILURE_BIN);
     compo_setid(btn, COMPO_ID_BTN_NO);
@@ -729,7 +729,7 @@ static void func_tetris_process(void)
                     compo_picturebox_set_visible(icon_cancle, true);
                     compo_picturebox_set_visible(icon_exit, true);
                     //游戏结束，页面切换，方块回收
-                    sprintf(str_buff,"%d分",f_tetris->total_score);
+                    snprintf(str_buff,sizeof(str_buff),"%d",f_tetris->total_score);
                     compo_cardbox_text_set(compo_gameover_score, 0, str_buff);
                     compo_cardbox_set_visible(compo_gameover_score, 1);
                     if(f_tetris->isfail_clear == 0)
@@ -756,7 +756,7 @@ static void func_tetris_process(void)
                     {
                         sys_cb.max_score = f_tetris->total_score;
                     }
-                    sprintf(str_buff,"最高纪录 %lu分",sys_cb.max_score);
+                    sprintf(str_buff,"%s %d",i18n[STR_HIGHT_RECORD],sys_cb.max_score);
 
                     f_tetris->status = GAME_STATUS_RESULT_WAIT;
 

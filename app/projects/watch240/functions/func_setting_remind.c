@@ -43,10 +43,10 @@ compo_form_t *func_setting_remind_form_create(void)
     compo_picturebox_set_pos(pic, 94, 316);
     compo_setid(pic, COMPO_ID_PIC_CLICK);
 
-    textbox = compo_textbox_create(frm, 20);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_NO_PROMPT]));
     compo_textbox_set_location(textbox, 119, 300, 200, 50);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set(textbox, (char *)"不再提示");
+    compo_textbox_set(textbox, i18n[STR_NO_PROMPT]);
 
     if (uteModuleSettingRemindGetRemindId() == SETTING_REMIND_ID_WRIST)
     {
@@ -62,12 +62,12 @@ compo_form_t *func_setting_remind_form_create(void)
             }
             else
             {
-                compo_textbox_set(textbox, (char *)"抬腕亮屏已开启");
+                compo_textbox_set(textbox, i18n[STR_WRIST_ON]);
             }
         }
         else
         {
-            compo_textbox_set(textbox, (char *)"抬腕亮屏已关闭");
+            compo_textbox_set(textbox,  i18n[STR_WRIST_OFF]);
         }
     }
     else if (uteModuleSettingRemindGetRemindId() == SETTING_REMIND_ID_MUTE)
@@ -76,11 +76,11 @@ compo_form_t *func_setting_remind_form_create(void)
         compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT/5*2, 328, 240);
         if(uteModuleLocalRingtoneGetMuteStatus())
         {
-            compo_textbox_set(textbox, (char *)"静音模式已开启");
+            compo_textbox_set(textbox, i18n[STR_SILENT_ON]);
         }
         else
         {
-            compo_textbox_set(textbox, (char *)"静音模式已关闭");
+            compo_textbox_set(textbox, i18n[STR_SILENT_OFF]);
         }
     }
     else if (uteModuleSettingRemindGetRemindId() == SETTING_REMIND_ID_SAVING)
@@ -89,16 +89,16 @@ compo_form_t *func_setting_remind_form_create(void)
         compo_picturebox_set_visible(pic, false);
         compo_textbox_set_visible(textbox, false);
 
-        textbox = compo_textbox_create(frm, 100);
+        textbox = compo_textbox_create(frm, strlen(i18n[STR_POWER_SAVE_TIP]));
         compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT/5*2, 328, 240);
         if(uteModuleGuiCommonGetPowerSavingModeOpen())
         {
             compo_textbox_set_multiline(textbox, true);
-            compo_textbox_set(textbox, (char *)"开启省电模式，手表将不再获取通知消息且手表亮度会为最低显示");
+            compo_textbox_set(textbox, i18n[STR_POWER_SAVE_TIP]);
         }
         else
         {
-            compo_textbox_set(textbox, (char *)"省电模式已关闭");
+            compo_textbox_set(textbox, i18n[STR_POWER_SAVE_OFF]);
         }
     }
 
