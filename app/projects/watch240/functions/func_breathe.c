@@ -244,7 +244,7 @@ compo_form_t *func_breathe_form_create(void)
     compo_cardbox_text_set_location(cardbox,1,106-GUI_SCREEN_CENTER_X,0 - 36,130,36);
     widget_set_align_center(cardbox->text[1],false);
     compo_cardbox_text_set_forecolor(cardbox,1,make_color(0x14,0xaf,0xff));
-    compo_cardbox_text_set(cardbox,1,"时长");
+    compo_cardbox_text_set(cardbox,1,i18n[STR_DURATION]);
 
     cardbox = compo_cardbox_create(frm,0,3,2,346,102);
     compo_cardbox_set_pos(cardbox,GUI_SCREEN_CENTER_X,197+51);
@@ -281,7 +281,7 @@ compo_form_t *func_breathe_form_create(void)
     compo_cardbox_text_set_location(cardbox,1,106-GUI_SCREEN_CENTER_X,0 - 36,130,36);
     widget_set_align_center(cardbox->text[1],false);
     compo_cardbox_text_set_forecolor(cardbox,1,make_color(0x00,0xdd,0xd2));
-    compo_cardbox_text_set(cardbox,1,"速度");
+    compo_cardbox_text_set(cardbox,1,i18n[STR_SPEED]);
 
     //创建按钮
     compo_button_t* btn = compo_button_create_by_image(frm, UI_BUF_I341001_19_BREATHING_TRAINING_START_BIN);

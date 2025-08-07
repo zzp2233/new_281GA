@@ -396,12 +396,14 @@ compo_form_t *func_pressure_form_create(void)
 
     compo_textbox_t *textbox;
 
-    textbox = compo_textbox_create(frm, 20);///
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_LAST_UPDATED]));///
     compo_textbox_set_location(textbox,28,146,133,46);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_visible(textbox,press_vaule_flage);
     compo_textbox_set_alpha(textbox,180);
-    compo_textbox_set(textbox,"更新时间：");
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%s:",i18n[STR_LAST_UPDATED]);
+    compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_TXT_TMEE_TIP);
 
     textbox = compo_textbox_create(frm, 20);

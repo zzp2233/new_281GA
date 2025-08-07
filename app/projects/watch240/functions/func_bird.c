@@ -419,7 +419,7 @@ compo_form_t *func_bird_form_create(void)
     compo_textbox_set_location(textbox,80,210,200,46);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_visible(textbox,false);
-    uteModuleCharencodeReplaceSubString("得分：##分",txt_buf,"##",0);
+    snprintf(txt_buf,sizeof(txt_buf),"%s:%d",i18n[STR_SCORE],0);
     compo_textbox_set_forecolor(textbox,make_color(0xff,0x00,0x00));
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_TXT_SCORE);
@@ -458,8 +458,7 @@ static void func_bird_init(void)
     memset(txt_buf,0,sizeof(txt_buf));
     compo_textbox_t* textbox = compo_getobj_byid(COMPO_ID_TXT_SCORE);
     compo_textbox_set_visible(textbox,false);
-    snprintf(txt_num_buf,sizeof(txt_num_buf),"%d",bird->score);
-    uteModuleCharencodeReplaceSubString("得分：##分",txt_buf,"##",txt_num_buf);
+    snprintf(txt_num_buf,sizeof(txt_num_buf),"%s:%d",i18n[STR_SCORE],bird->score);
     compo_textbox_set(textbox,txt_buf);
     compo = compo_getobj_byid(COMPO_ID_BIRD_STOP_PIC);
     if(compo)
@@ -608,12 +607,10 @@ static void func_bird_fail(void)
     }
 
     char txt_buf[30] = {};
-    char txt_num_buf[30] = {};
     memset(txt_buf,0,sizeof(txt_buf));
     compo_textbox_t* textbox = compo_getobj_byid(COMPO_ID_TXT_SCORE);
     compo_textbox_set_visible(textbox,true);
-    snprintf(txt_num_buf,sizeof(txt_num_buf),"%d",bird->score);
-    uteModuleCharencodeReplaceSubString("得分：##分",txt_buf,"##",txt_num_buf);
+    snprintf(txt_buf,sizeof(txt_buf),"%s:%d",i18n[STR_SCORE],bird->score);
     compo_textbox_set(textbox,txt_buf);
     bird->score = 0;
 

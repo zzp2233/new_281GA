@@ -153,7 +153,7 @@ compo_form_t *func_bright_set_form_create(void)
     compo_cardbox_icon_set(cardbox, 0, OFF_PIC);
     compo_cardbox_text_scroll_process(cardbox, true);
     compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 200, 48);
-    compo_cardbox_text_set(cardbox, 0, (char *)"息屏显示");
+    compo_cardbox_text_set(cardbox, 0, i18n[STR_ALWAS_DISPLAY]);
     compo_cardbox_text_set_align_center(cardbox, 0, false);
 
     compo_textbox_t *textbox = compo_textbox_create(frm, 50);//strlen(i18n[STR_SILENT_MODE_PROMAT]));
@@ -161,7 +161,7 @@ compo_form_t *func_bright_set_form_create(void)
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_multiline(textbox, true);
     widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
-    compo_textbox_set(textbox, (char *)"开启时，将缩短电池寿命");//i18n[STR_SILENT_MODE_PROMAT]);
+    compo_textbox_set(textbox, i18n[STR_BATTER_REMIND]);//i18n[STR_SILENT_MODE_PROMAT]);
     compo_textbox_set_forecolor(textbox,make_color(102, 102, 102));
     compo_textbox_set_visible(textbox, false);
 
@@ -177,7 +177,7 @@ compo_form_t *func_bright_set_form_create(void)
     compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
     compo_cardbox_text_scroll_process(cardbox, true);
     compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 200, 48);
-    compo_cardbox_text_set(cardbox, 0, (char *)"息屏表盘");
+    compo_cardbox_text_set(cardbox, 0,i18n[STR_ALWAS_DISPLAY]);
     compo_cardbox_text_set_align_center(cardbox, 0, false);
 
 
@@ -193,7 +193,7 @@ compo_form_t *func_bright_set_form_create(void)
     compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
     compo_cardbox_text_scroll_process(cardbox, true);
     compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 200, 48);
-    compo_cardbox_text_set(cardbox, 0, (char *)"生效时段");
+    compo_cardbox_text_set(cardbox, 0,i18n[STR_EFFECT]);
     compo_cardbox_text_set_align_center(cardbox, 0, false);
 
     return frm;

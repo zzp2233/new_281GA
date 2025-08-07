@@ -22,7 +22,47 @@ typedef struct f_power_on_language_list_t_
     compo_listbox_t *listbox;
 
 } f_power_on_language_list_t;
-
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+static const compo_listbox_item_t tbl_power_on_language_list[] =
+{
+#if SCREEN_TITLE_MULTIPLE_ENGLISH_LANGUAGE_SUPPORT
+    {STR_LANGUAGE_ENG,  .vidx = ENGLISH_LANGUAGE_ID},
+#endif
+#if SCREEN_TITLE_MULTIPLE_GERMAN_LANGUAGE_SUPPORT
+    {STR_GERMAN,   .vidx = GERMAN_LANGUAGE_ID},//德文
+#endif
+#if SCREEN_TITLE_MULTIPLE_SPANISH_LANGUAGE_SUPPORT
+    {STR_SPANISH,    .vidx = SPANISH_LANGUAGE_ID},
+#endif
+#if SCREEN_TITLE_MULTIPLE_FRENCH_LANGUAGE_SUPPORT
+    {STR_LANGUAGE_FN,   .vidx = FRENCH_LANGUAGE_ID}, //法语
+#endif
+#if SCREEN_TITLE_MULTIPLE_ITALIAN_LANGUAGE_SUPPORT
+    {STR_ITALY,   .vidx = ITALIAN_LANGUAGE_ID},//意大利
+#endif
+#if SCREEN_TITLE_MULTIPLE_PORTUGUESE_LANGUAGE_SUPPORT
+    {STR_PORTUGUESE,    .vidx = PORTUGUESE_LANGUAGE_ID},
+#endif
+#if SCREEN_TITLE_MULTIPLE_ARABIC_LANGUAGE_SUPPORT
+    {STR_ARABIC,   .vidx = ARABIC_LANGUAGE_ID},//阿拉伯文
+#endif
+#if SCREEN_TITLE_MULTIPLE_RUSSIAN_LANGUAGE_SUPPORT
+    {STR_LANGUAGE_RU,   .vidx = RUSSIAN_LANGUAGE_ID},
+#endif
+#if SCREEN_TITLE_MULTIPLE_VIETNAMESE_LANGUAGE_SUPPORT
+    {STR_VIETNAMESE,    .vidx = VIETNAMESE_LANGUAGE_ID},
+#endif
+#if SCREEN_TITLE_MULTIPLE_THAI_LANGUAGE_SUPPORT
+    {STR_THAI,    .vidx = THAI_LANGUAGE_ID},
+#endif
+#if SCREEN_TITLE_MULTIPLE_FARSI_LANGUAGE_SUPPORT //波斯语（伊朗）
+    {STR_LANGUAGE_FA,    .vidx = PERSIAN_LANGUAGE_ID},
+#endif
+#if SCREEN_TITLE_MULTIPLE_CHINESE_LANGUAGE_SUPPORT
+    {STR_LANGUAGE_CN,   .vidx = CHINESE_LANGUAGE_ID},
+#endif
+};
+#else
 static const compo_listbox_item_t tbl_power_on_language_list[] =
 {
 #if SCREEN_TITLE_MULTIPLE_CHINESE_LANGUAGE_SUPPORT
@@ -89,7 +129,7 @@ static const compo_listbox_item_t tbl_power_on_language_list[] =
     {STR_LANGUAGE_FA,    .vidx = PERSIAN_LANGUAGE_ID},
 #endif
 };
-
+#endif
 extern u8 func_sel_language_bit(uint n);
 
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT

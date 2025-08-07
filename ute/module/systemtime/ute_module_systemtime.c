@@ -2197,6 +2197,9 @@ uint8_t uteModuleSystemtimeAlarmEdit(uint8_t index, bool enable, uint8_t cycle, 
     set->hour = alarm_hour;
     set->min = alarm_minute;
     set->sec = 0;
+#if UTE_MODULE_SCREENS_LOCAL_ALARM_LABEL_SUPPORT
+    set->alarmLabel = ute_moduleSystemtimeAlarmGetLabel(index);
+#endif
 #if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT    //编辑闹钟默认添加贪睡提醒次数
     set->alarmRepeat.repeatRemindTimes = ALARM_REPEAT_REMIND_DEFAULT_TIMES;
 #endif
@@ -2311,6 +2314,20 @@ void ute_moduleSystemtimeAlarmSetLabel(uint8_t index, uint16_t label)
 #endif
     uteModuleSystemtimeSaveAlarmInfo(systemAlarms.alarmParam[index],index);
     uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
+}
+/**
+ * @brief        获取某个闹钟标签
+ * @details      有效标签，NULL_LABEL、ALARM_BUTTON_CLICK、WAKING_BUTTON_CLICK、MEETING_BUTTON_CLICK、APPOINTMENT_BUTTON_CLICK、DINNER_BUTTON_CLICK，分别对应：空 闹钟，起床，会议，约会，聚餐
+ * @param[in]    index 闹钟索引
+ * @return       uint16_t*
+ * @author       caizhenhua
+ * @date         2025-08-07
+ */
+uint16_t ute_moduleSystemtimeAlarmGetLabel(uint8_t index)
+{
+    uint16_t label = 0;
+    label = systemAlarms.alarmParam[index].alarmLabel;
+    return label;
 }
 #endif
 

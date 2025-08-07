@@ -247,27 +247,27 @@ static compo_form_t *func_sport_sub_tip_form_create(SPORT_TIP type)
         case BLE_NO_BACK:
             f_sport_sub_set->sport_start = false;
             compo_textbox_set(textbox,i18n[STR_OK]);
-            compo_textbox_set(txt_remind,"手表与APP连接断开，无法开启运动。");
+            compo_textbox_set(txt_remind,i18n[STR_SPORT_TIP1]);
             break;
         case BLE_NO_ENTER:
             f_sport_sub_set->sport_start = true;
             compo_textbox_set(textbox,i18n[STR_OK]);
-            compo_textbox_set(txt_remind,"手表与APP连接断开，将无法记录运动轨迹");
+            compo_textbox_set(txt_remind,i18n[STR_SPORT_TIP2]);
             break;
         case GPS_WORING:
             f_sport_sub_set->sport_start = false;
             compo_textbox_set(textbox,i18n[STR_START]);
-            compo_textbox_set(txt_remind,"请到开阔区域等待手机手机定位成功。");
+            compo_textbox_set(txt_remind,i18n[STR_SPORT_TIP3]);
             break;
         case GPS_FAIL_BACK:
             f_sport_sub_set->sport_start = false;
             compo_textbox_set(textbox,i18n[STR_OK]);
-            compo_textbox_set(txt_remind,"定位失败，无法开启运动。");
+            compo_textbox_set(txt_remind,i18n[STR_SPORT_TIP4]);
             break;
         case GPS_FAIL_ENTER:
             f_sport_sub_set->sport_start = true;
             compo_textbox_set(textbox,i18n[STR_OK]);
-            compo_textbox_set(txt_remind,"定位成功之前将无法记录轨迹");
+            compo_textbox_set(txt_remind,i18n[STR_SPORT_TIP5]);
             break;
     }
     f_sport_sub_set->sport_tip = type;

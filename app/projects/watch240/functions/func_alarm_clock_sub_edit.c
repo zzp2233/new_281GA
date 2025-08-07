@@ -1475,7 +1475,7 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
 
     compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,20,180,34);
     compo_cardbox_text_set_align_center(cardbox,0, false);
-    u8 index = get_alarm_label(sys_cb.alarm_edit_idx);//标签接口
+    u8 index = ute_moduleSystemtimeAlarmGetLabel(sys_cb.alarm_edit_idx);//标签接口
     compo_cardbox_text_set(cardbox,0,i18n[label[index]]);
     return frm;
 }
