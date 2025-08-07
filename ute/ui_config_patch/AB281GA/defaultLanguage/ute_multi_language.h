@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-06 09:44:37
+*@date   2025-08-07 09:53:42
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -516,14 +516,18 @@ enum
     STR_ADDED, // 已添加
     STR_CAN_ADD, // 可添加
     STR_LANGUAGE_FA, // فارسی
-    STR_DINNNER_PARTY, // 聚餐
+    STR_DINNER_PARTY, // 聚餐
     STR_DRINK_TIP, // 改喝水了！
     STR_DECLARE, // 说明
     STR_BT_NAME, // 蓝牙名称
     STR_DEV_VERSION, // 设备版本
     STR_BT_ADDR, // 蓝牙地址
     STR_DOWNLOAD_APP, // 扫码下载“oraimo health App”，并扫码配对
-    STR_DINNER_PARTY, // 聚餐
+    STR_SPORT_TIP1, // 手表与APP连接断开，无法开启运动。
+    STR_SPORT_TIP2, // 手表与APP连接断开，将无法记录运动轨迹
+    STR_SPORT_TIP3, // 请到开阔区域等待手机手机定位成功。
+    STR_SPORT_TIP4, // 定位失败，无法开启运动。
+    STR_SPORT_TIP5, // 定位成功之前将无法记录轨迹
 };
 
 extern const char * const *i18n;
