@@ -349,8 +349,8 @@ uint8_t uteDrvBatteryCommonCalibrationBatLvl(uint16_t voltage,int16_t current,ut
         // 信任区间，渐进修正
         int16_t delta = (int16_t)currentLvl - (int16_t)voltLvl;
 
-        // 电流结果偏低：把积分器起点抬高 1%，一次只修 1% */
-        if (delta < -10)
+        // 电流结果偏低：把积分器起点抬高 1%，一次只修 1%，电压低时忽略 */
+        if (voltage > UTE_DRV_BATTERY_060 && delta < -20)
         {
             uteDrvBatteryCommonData.startChargerLvl = MIN(voltLvl, uteDrvBatteryCommonData.startChargerLvl + 1);
             uteDrvBatteryCommonData.chargerMAS = 0; // 重置已积电量

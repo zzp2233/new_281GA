@@ -65,6 +65,8 @@ enum
     COMPO_ID_TXT_UINT,
     COMPO_ID_TXT_CHART,
     COMPO_ID_PIC_STAC_BG,
+
+    COMPO_ID_SCROLLBAR,
 };
 
 typedef struct f_heartrate_t_
@@ -79,6 +81,7 @@ typedef struct f_heartrate_t_
     bool no_wear_flag;
     u8 heart_state;
     u32 tick_start;
+    bool touch_flag;
 } f_heartrate_t;
 #if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
 //创建心率窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
@@ -747,6 +750,14 @@ compo_form_t *func_heartrate_form_create(void)
         compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x74,0x00));
     }
 
+    compo_scroll_t* scroll = compo_scroll_create(frm, SCROLL_TYPE_VERTICAL);
+    compo_setid(scroll, COMPO_ID_SCROLLBAR);
+    compo_scroll_set_w_r(scroll, 10);
+    compo_scroll_set_range(scroll, 96);
+    compo_scroll_set_pos(scroll, 352, 78);
+    compo_scroll_set_value(scroll, 0);
+    compo_scroll_set_edge_circle(scroll, true);
+
     return frm;
 }
 
@@ -828,7 +839,7 @@ static void func_blood_heart_date_refresh(void)
     for (int i=0; i<24; i++)
     {
         chart_info.x = i*chart_info.width + i*7;
-        chart_info.height = heart_date[i]*1.25;///心率数据转换为柱形条显示数据
+        chart_info.height = heart_date[i]*0.625f;///心率数据转换为柱形条显示数据
         compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x74,0x00));
     }
     memset(txt_buf,0,sizeof(txt_buf));
@@ -1062,12 +1073,18 @@ static void func_heartrate_refresh(void)
 {
     f_heartrate_t *f_heartrate = (f_heartrate_t *)func_cb.f_cb;
     compo_picturebox_t * picbox_gif = compo_getobj_byid(COMPO_ID_PIC_GIF);
+    compo_scroll_t* scroll = compo_getobj_byid(COMPO_ID_SCROLLBAR);
     uint8_t state = f_heartrate->heart_state;
     static uint8_t index_pic = 0;
     static int time_count = 0;
     switch(state)
     {
         case HEART_STA_TESTING:
+            if (widget_get_visble(scroll->scroll_bg))
+            {
+                widget_set_visible(scroll->scroll_bg, false);
+                widget_set_visible(scroll->scroll_fg, false);
+            }
             if(tick_check_expire(f_heartrate->tick_start, 100))
             {
                 f_heartrate->tick_start = tick_get();
@@ -1106,8 +1123,39 @@ static void func_heartrate_refresh(void)
             }
             break;
         case HEART_STA_SUCCSEE:
+            if (widget_get_visble(scroll->scroll_bg))
+            {
+                widget_set_visible(scroll->scroll_bg, false);
+                widget_set_visible(scroll->scroll_fg, false);
+            }
             break;
+        case HEART_STA_IDLE:
+        {
+            s32 dx, dy;
+            s16 value = abs_s(f_heartrate->ptm->move_offset) * 1000 / abs_s(f_heartrate->ptm->down_spring_offset);
+            compo_scroll_set_pos(scroll, 352, 78 - f_heartrate->ptm->move_offset);
+            compo_scroll_set_value(scroll, value);
+            if (f_heartrate->touch_flag)
+            {
+                f_heartrate->tick = tick_get();
+                widget_set_visible(scroll->scroll_bg, true);
+                widget_set_visible(scroll->scroll_fg, true);
+                f_heartrate->touch_flag = false;
+            }
+            f_heartrate->touch_flag = ctp_get_dxy(&dx, &dy);
+            if (tick_check_expire(f_heartrate->tick, 3000))
+            {
+                widget_set_visible(scroll->scroll_bg, false);
+                widget_set_visible(scroll->scroll_fg, false);
+            }
+        }
+        break;
         default:
+            if (widget_get_visble(scroll->scroll_bg))
+            {
+                widget_set_visible(scroll->scroll_bg, false);
+                widget_set_visible(scroll->scroll_fg, false);
+            }
             break;
     }
 
@@ -3201,6 +3249,26 @@ static void func_heartrate_process(void)
     if(f_heartrate->ptm)
     {
         compo_page_move_process(f_heartrate->ptm);
+        f_heartrate_t *f_heartrate = (f_heartrate_t *)func_cb.f_cb;
+        s32 dx, dy;
+        s16 value = abs_s(f_heartrate->ptm->move_offset) * 1000 / abs_s(f_heartrate->ptm->down_spring_offset);
+        compo_scroll_t* scroll = compo_getobj_byid(COMPO_ID_SCROLLBAR);
+        compo_scroll_set_pos(scroll, 352, 78 - f_heartrate->ptm->move_offset);
+        compo_scroll_set_value(scroll, value);
+
+        if (f_heartrate->touch_flag)
+        {
+            f_heartrate->tick = tick_get();
+            widget_set_visible(scroll->scroll_bg, true);
+            widget_set_visible(scroll->scroll_fg, true);
+            f_heartrate->touch_flag = false;
+        }
+        f_heartrate->touch_flag = ctp_get_dxy(&dx, &dy);
+        if (tick_check_expire(f_heartrate->tick, 3000))
+        {
+            widget_set_visible(scroll->scroll_bg, false);
+            widget_set_visible(scroll->scroll_fg, false);
+        }
     }
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     if(f_heartrate->heart_state == HEART_STA_TESTING)
