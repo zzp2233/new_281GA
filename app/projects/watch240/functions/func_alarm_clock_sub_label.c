@@ -243,7 +243,6 @@ static void func_alarm_clock_label_enter(void)
 
     f_alarm_clock_sub_label_t *f_alarm_clock_sub_label = (f_alarm_clock_sub_label_t*)func_cb.f_cb;
     f_alarm_clock_sub_label->label = ute_moduleSystemtimeAlarmGetLabel(sys_cb.alarm_edit_idx);
-    printf("czh f_alarm_clock_sub_label->label %d\n",f_alarm_clock_sub_label->label);
 }
 
 static func_alarm_clock_sub_label_exit(void)
