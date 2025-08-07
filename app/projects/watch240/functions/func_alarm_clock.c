@@ -355,7 +355,7 @@ compo_form_t *func_alarm_clock_form_create(void)
             compo_cardbox_icon_set(cardbox, 0,  ALARM_GET_SWITCH(i) ? UI_BUF_I341001_20_ALARM_CLOCK_OPEN_BIN:UI_BUF_I341001_20_ALARM_CLOCK_GRAY_BUTTON_BIN);
 
             compo_cardbox_icon_set_pos(cardbox,1,PRO_X(26) + 58 / 2,PRO_Y(98) + 58 / 2);
-            compo_cardbox_icon_set(cardbox, 1,  alarm_label[get_alarm_label(i)]);
+            compo_cardbox_icon_set(cardbox, 1,  alarm_label[ute_moduleSystemtimeAlarmGetLabel(i)]);
 
             compo_cardbox_icon_set_pos(cardbox,2,PRO_X(24) + 320 / 2,PRO_Y(205));
             compo_cardbox_icon_set(cardbox, 2, UI_BUF_I341001_20_ALARM_CLOCK_LINE_BIN);

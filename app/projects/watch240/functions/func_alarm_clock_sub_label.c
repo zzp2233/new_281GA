@@ -38,7 +38,7 @@ typedef enum
 } ALARM_LABEL;
 bool alarm_label_get_switch(ALARM_LABEL label)
 {
-    if(label == get_alarm_label(sys_cb.alarm_edit_idx))
+    if(label == ute_moduleSystemtimeAlarmGetLabel(sys_cb.alarm_edit_idx))
     {
         return true;
     }
@@ -184,7 +184,7 @@ void func_alarm_clock_sub_label_click()
             f_alarm_clock_sub_label->label = LABEL_DINNER;
             break;
         case COMD_BUTTON_CONFIRM:
-            set_alarm_label(sys_cb.alarm_edit_idx,f_alarm_clock_sub_label->label);
+            ute_moduleSystemtimeAlarmSetLabel(sys_cb.alarm_edit_idx,f_alarm_clock_sub_label->label);
             func_cb.sta = FUNC_ALARM_CLOCK_SUB_EDIT;
             break;
         default:
@@ -242,7 +242,8 @@ static void func_alarm_clock_label_enter(void)
     func_cb.frm_main = func_alarm_clock_sub_label_form_create();
 
     f_alarm_clock_sub_label_t *f_alarm_clock_sub_label = (f_alarm_clock_sub_label_t*)func_cb.f_cb;
-
+    f_alarm_clock_sub_label->label = ute_moduleSystemtimeAlarmGetLabel(sys_cb.alarm_edit_idx);
+    printf("czh f_alarm_clock_sub_label->label %d\n",f_alarm_clock_sub_label->label);
 }
 
 static func_alarm_clock_sub_label_exit(void)
