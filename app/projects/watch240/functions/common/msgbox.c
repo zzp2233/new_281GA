@@ -1318,6 +1318,14 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
 }
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+static uint16_t label[5]=
+{
+    STR_ALARM_CLOCK,    //闹钟
+    STR_GETUP,    //起床
+    STR_METTING,    //会议
+    STR_APPOINTMENT,    //约会
+    STR_DINNER_PARTY,    //聚餐
+};
 //创建对话框窗体
 static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int mode, char msg_type)
 {
@@ -1571,7 +1579,8 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                     compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
                                                64 + 48 / 2,
                                                GUI_SCREEN_WIDTH, 50);              //调整文本位置
-                    compo_textbox_set(txt_msg, i18n[STR_ALARM_CLOCK]);//闹钟文字
+                    u8 index = ute_moduleSystemtimeAlarmGetLabel(uteModuleSystemtimeGetAlarmRingIndex());//标签接口
+                    compo_textbox_set(txt_msg, i18n[label[index]]);//闹钟文字//
                 }
 
                 //title
