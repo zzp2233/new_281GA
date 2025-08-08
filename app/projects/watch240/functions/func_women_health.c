@@ -10,7 +10,7 @@
 #endif
 
 #if UTE_MODULE_SCREENS_WOMEN_HEALTH_SUPPORT
-
+static int total_month = 0;
 typedef struct f_women_health_t_
 {
     s16 pic_x;
@@ -159,11 +159,13 @@ enum
 
 static point_t func_women_health_get_btn_pos(uint16_t id)
 {
-    uint8_t week_day = uteModuleMenstrualCycleWeekDay(compo_cb.tm.year, compo_cb.tm.mon);
+    int display_year = (total_month - 1) / 12;
+    int display_month = (total_month - 1) % 12 + 1;
+    uint8_t week_day = uteModuleMenstrualCycleWeekDay(display_year, display_month);
     week_day = (week_day == 7) ? 0 : week_day;
 
     point_t pos = {0,0};
-    if (id >= COMPO_ID_BTN_DATE && id <= COMPO_ID_BTN_DATE + uteModuleMenstrualCycleJudgeMonthDay(compo_cb.tm.year, compo_cb.tm.mon))
+    if (id >= COMPO_ID_BTN_DATE && id <= COMPO_ID_BTN_DATE + uteModuleMenstrualCycleJudgeMonthDay(display_year, display_month))
     {
     }
     else
@@ -171,18 +173,14 @@ static point_t func_women_health_get_btn_pos(uint16_t id)
         return pos;
     }
 
-    u8 left = WOMEN_HEALTH_X_START_GAP + WOMEN_HEALTH_PIC_WIDTH / 2;                  //开始的x位置
-    pos.y = WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT / 2;                 //开始的y位置
-    uint8_t mon_day_count = uteModuleMenstrualCycleJudgeMonthDay(compo_cb.tm.year, compo_cb.tm.mon);                               //get current month day count
-    for (int i = week_day; i <= id - COMPO_ID_BTN_DATE + week_day; i++)
-    {
-        if (!(i%7))             //计算y轴坐标
-        {
-            pos.y = WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT / 2 + (i / 7) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP);
-        }
-        pos.x = left + (WOMEN_HEALTH_PIC_WIDTH + WOMEN_HEALTH_X_GAP) *(i % 7);
-    }
-    printf("%s->mon_day_count[%d,%d]=>[%d], btn_xy[%d,%d]\n", __func__, compo_cb.tm.year, compo_cb.tm.mon, mon_day_count, pos.x, pos.y);
+    u8 left = WOMEN_HEALTH_X_START_GAP + WOMEN_HEALTH_PIC_WIDTH / 2;                   //开始的x位置
+    uint8_t mon_day_count = uteModuleMenstrualCycleJudgeMonthDay(display_year, display_month);                               //get current month day count
+    printf("get id = %d,week_day %d\n",id,week_day);
+
+    u8 index = id - COMPO_ID_BTN_DATE + week_day;
+    pos.y = WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT / 2 + (index / 7) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP);
+    pos.x = left + (WOMEN_HEALTH_PIC_WIDTH + WOMEN_HEALTH_X_GAP) *(index % 7);
+    printf("%s->mon_day_count[%d,%d]=>[%d], btn_xy[%d,%d]\n", __func__, display_year, display_month, mon_day_count, pos.x, pos.y);
     return pos;
 }
 
@@ -194,11 +192,14 @@ void func_women_health_update(void)
     uteModuleMenstrualCycleGetParam(&periodParam);
     //用户接口传入 月经期开始和结束日期 易孕期开始和结束日期
     //test start
-    uint16_t mon_day_count = uteModuleMenstrualCycleJudgeMonthDay(time.year, time.month);
-    uint8_t menstrual_period_start_day = periodParam.lastTimestamp[3]; //4月经
-    uint8_t menstrual_period_end_day = (periodParam.lastTimestamp[3] + periodParam.keepDays - 1 ) % mon_day_count;
-    uint8_t fertile_period_start_day = ((periodParam.cycleDays - 19 + menstrual_period_start_day) > 0 ? (periodParam.cycleDays - 19 + menstrual_period_start_day) : (menstrual_period_end_day + 1)) % mon_day_count;
-    uint8_t fertile_period_end_day = (fertile_period_start_day + 9) % mon_day_count;
+    int display_year = (total_month - 1) / 12;
+    int display_month = (total_month - 1) % 12 + 1;
+    int month_crc = (periodParam.lastTimestamp[0] << 2 + periodParam.lastTimestamp[1]) - total_month;
+    uint16_t mon_day_count = uteModuleMenstrualCycleJudgeMonthDay(display_year, display_month);
+    uint8_t menstrual_period_start_day = periodParam.lastTimestamp[3] + month_crc * periodParam.cycleDays; //4月经
+    uint8_t menstrual_period_end_day = (menstrual_period_start_day + periodParam.keepDays - 1 );
+    uint8_t fertile_period_start_day = ((periodParam.cycleDays - 19 + menstrual_period_start_day) > 0 ? (periodParam.cycleDays - 19 + menstrual_period_start_day) : (menstrual_period_end_day + 1));
+    uint8_t fertile_period_end_day = (fertile_period_start_day + 9) ;
 
     //printf("1 %d   2 %d ----\n %d   %d\r\n",menstrual_period_start_day, menstrual_period_end_day, fertile_period_start_day, fertile_period_end_day);
     //printf("%d %d %d %d ----%d   %d\r\n",periodParam.lastTimestamp[0], periodParam.lastTimestamp[1], periodParam.lastTimestamp[2], periodParam.lastTimestamp[3], periodParam.cycleDays, periodParam.keepDays);
@@ -384,52 +385,6 @@ void func_women_health_update(void)
             compo_textbox_set_visible(date_next_txt, true);
 
         }
-        /*else if ((menstrual_period_start_day - periodParam.cycleDays + periodParam.keepDays) >= 0 && current_checked_btn_id <= (menstrual_period_start_day - periodParam.cycleDays + periodParam.keepDays))
-        {
-            compo_textbox_set(period_txt, "月经期");
-            compo_textbox_set_forecolor(period_txt, make_color(145,108,252));
-            compo_textbox_set_visible(period_txt, true);
-
-            memset(tmp_buf, 0, sizeof(tmp_buf));
-            sprintf(tmp_buf, "%s%d%s",
-                    "第",
-                    (menstrual_period_start_day - periodParam.cycleDays + periodParam.keepDays) - current_checked_btn_id ? periodParam.keepDays : (periodParam.keepDays - (menstrual_period_start_day - periodParam.cycleDays + periodParam.keepDays) - current_checked_btn_id),
-                    "天");
-            compo_textbox_set(date_txt, tmp_buf);
-            compo_textbox_set_visible(date_txt, true);
-
-            memset(tmp_buf, 0, sizeof(tmp_buf));
-            sprintf(tmp_buf, "%s%d%s",
-                    "距离下次易孕期",
-                    fertile_period_start_day_btn_id - current_checked_btn_id,
-                    "天");
-            compo_textbox_set(date_next_txt, tmp_buf);
-            compo_textbox_set_visible(date_next_txt, true);
-
-        }
-        else if ((fertile_period_start_day_btn_id - periodParam.cycleDays) + 1 > 0 && current_checked_btn_id <= (menstrual_period_start_day_btn_id - periodParam.cycleDays))      //当按钮选择在 易孕期内时
-        {
-            compo_textbox_set(period_txt, "易孕期");
-            compo_textbox_set_forecolor(period_txt, make_color(145,108,252));
-            compo_textbox_set_visible(period_txt, true);
-
-            memset(tmp_buf, 0, sizeof(tmp_buf));
-            sprintf(tmp_buf, "%s%d%s",
-                    "第",
-                    (fertile_period_start_day_btn_id - periodParam.cycleDays) - current_checked_btn_id ? periodParam.keepDays : periodParam.keepDays - (menstrual_period_start_day_btn_id - periodParam.cycleDays) - current_checked_btn_id,
-                    "天");
-            compo_textbox_set(date_txt, tmp_buf);
-            compo_textbox_set_visible(date_txt, true);
-
-            memset(tmp_buf, 0, sizeof(tmp_buf));
-            sprintf(tmp_buf, "%s%d%s",
-                    "距离下次月经期",
-                    fertile_period_start_day_btn_id - current_checked_btn_id,
-                    "天");
-            compo_textbox_set(date_next_txt, tmp_buf);
-            compo_textbox_set_visible(date_next_txt, true);
-
-        }*/
         else
         {
             compo_textbox_set_visible(no_data_text, true);
@@ -452,14 +407,8 @@ void func_women_health_update(void)
         day = 1;
     }
     char date[128];
-    if (1 == time.month || 2 == time.month)
-    {
-        time.month = time.month + 12;
-        time.year--;
-    }
-    // year = 2025; month = 7; day = 7;        //test
-    uint16_t current_day_week = CAL_DAY_OF_WEEK(time.year, time.month, day);
-    snprintf(date, sizeof(date), "  %02d/%02d  %s  ",time.month, day, week_txt[current_day_week]);
+    uint16_t current_day_week = CAL_DAY_OF_WEEK(display_year, display_month, day);
+    snprintf(date, sizeof(date), "  %02d/%02d  %s  ",display_month, day, week_txt[current_day_week]);
     compo_textbox_t* mon_text = compo_getobj_byid(COMPO_ID_MON_TEXT);
     compo_textbox_set(mon_text, date);
 
@@ -478,10 +427,12 @@ compo_form_t *func_women_health_form_create(void)
     int16_t x_pos = WOMEN_HEALTH_X_START_GAP + WOMEN_HEALTH_PIC_WIDTH / 2;                  //开始的x位置
     int16_t y_pos = WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT / 2;                 //开始的y位置
 
-    uint8_t mon_day_count = uteModuleMenstrualCycleJudgeMonthDay(compo_cb.tm.year, compo_cb.tm.mon);                               //get current month day count
-    uint8_t week_day = uteModuleMenstrualCycleWeekDay(compo_cb.tm.year, compo_cb.tm.mon);
+    int display_year = (total_month - 1) / 12;
+    int display_month = (total_month - 1) % 12 + 1;
+    uint8_t mon_day_count = uteModuleMenstrualCycleJudgeMonthDay(display_year, display_month);                               //get current month day count
+    uint8_t week_day = uteModuleMenstrualCycleWeekDay(display_year, display_month);
     week_day = (week_day == 7) ? 0 : week_day;
-    printf("%s->[%d,%d] -> mon_day_count[%d]", __func__, compo_cb.tm.year, compo_cb.tm.mon, mon_day_count);
+    printf("%s->[%d,%d] -> mon_day_count[%d]", __func__, display_year, display_month, mon_day_count);
     for (int i = week_day; i < mon_day_count + week_day; i++)
     {
         u8 left = WOMEN_HEALTH_X_START_GAP + WOMEN_HEALTH_PIC_WIDTH / 2;
@@ -495,12 +446,12 @@ compo_form_t *func_women_health_form_create(void)
         compo_setid(btn, COMPO_ID_BTN_DATE + i - week_day);
     }
 
-    uint16_t year = compo_cb.tm.year;
-    uint8_t month = compo_cb.tm.mon;
+    uint16_t year = display_year;
+    uint8_t month = display_month;
     uint8_t day = compo_cb.tm.day;
 
     current_checked_btn_id = day - 1 + COMPO_ID_BTN_DATE;
-    if (current_checked_btn_id >= COMPO_ID_BTN_DATE && current_checked_btn_id < COMPO_ID_BTN_DATE + uteModuleMenstrualCycleJudgeMonthDay(compo_cb.tm.year, compo_cb.tm.mon))
+    if (current_checked_btn_id >= COMPO_ID_BTN_DATE && current_checked_btn_id < COMPO_ID_BTN_DATE + uteModuleMenstrualCycleJudgeMonthDay(display_year, display_month))
     {
         ;
     }
@@ -615,6 +566,8 @@ static void func_women_health_button_click(void)
 {
     // printf("%s\n", __func__);
     // f_women_health_t* f_women_health = (f_women_health_t*)func_cb.f_cb;
+    int display_year = total_month / 12;
+    int display_month = total_month % 13;
 
     if (func_cb.sta != FUNC_WOMEN_HEALTH)
     {
@@ -623,9 +576,9 @@ static void func_women_health_button_click(void)
 
     int btn_id = compo_get_button_id();
     compo_picturebox_t* select = compo_getobj_byid(COMPO_ID_PIC_SELECT);
-    if (btn_id >= COMPO_ID_BTN_DATE && btn_id < COMPO_ID_BTN_DATE + uteModuleMenstrualCycleJudgeMonthDay(compo_cb.tm.year, compo_cb.tm.mon))
+    if (btn_id >= COMPO_ID_BTN_DATE && btn_id < COMPO_ID_BTN_DATE + uteModuleMenstrualCycleJudgeMonthDay(display_year, display_month))
     {
-        printf("btn_id [%d,%d]=>[%d]\n", COMPO_ID_BTN_DATE, COMPO_ID_BTN_DATE - 1 + uteModuleMenstrualCycleJudgeMonthDay(compo_cb.tm.year, compo_cb.tm.mon), btn_id);
+        printf("btn_id [%d,%d]=>[%d]\n", COMPO_ID_BTN_DATE, COMPO_ID_BTN_DATE - 1 + uteModuleMenstrualCycleJudgeMonthDay(display_year, display_month), btn_id);
         compo_picturebox_set_pos(select, func_women_health_get_btn_pos(btn_id).x, func_women_health_get_btn_pos(btn_id).y);
         current_checked_btn_id = btn_id;
     }
@@ -634,28 +587,16 @@ static void func_women_health_button_click(void)
         switch (btn_id)
         {
             case COMPO_ID_BTN_NEXT:
-                if (current_checked_btn_id >= COMPO_ID_BTN_DATE && current_checked_btn_id < COMPO_ID_BTN_DATE + uteModuleMenstrualCycleJudgeMonthDay(compo_cb.tm.year, compo_cb.tm.mon) - 1)
-                {
-                    current_checked_btn_id++;
-                }
-                else
-                {
-                    current_checked_btn_id = COMPO_ID_BTN_DATE;
-                }
-                compo_picturebox_set_pos(select, func_women_health_get_btn_pos(current_checked_btn_id).x, func_women_health_get_btn_pos(current_checked_btn_id).y);
-                break;
+                total_month++;
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = func_women_health_form_create();
+                return;
 
             case COMPO_ID_BTN_LAST:
-                if (current_checked_btn_id > COMPO_ID_BTN_DATE && current_checked_btn_id <= COMPO_ID_BTN_DATE + uteModuleMenstrualCycleJudgeMonthDay(compo_cb.tm.year, compo_cb.tm.mon) - 1)
-                {
-                    current_checked_btn_id--;
-                }
-                else
-                {
-                    current_checked_btn_id = COMPO_ID_BTN_DATE + uteModuleMenstrualCycleJudgeMonthDay(compo_cb.tm.year, compo_cb.tm.mon) - 1;
-                }
-                compo_picturebox_set_pos(select, func_women_health_get_btn_pos(current_checked_btn_id).x, func_women_health_get_btn_pos(current_checked_btn_id).y);
-                break;
+                total_month--;
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = func_women_health_form_create();
+                return;
             default:
                 break;
         }
@@ -976,11 +917,16 @@ static void func_women_health_message(size_msg_t msg)
 static void func_women_health_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_women_health_t));
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
+    total_month = time.year *12 + time.month;
+    printf("total_month = %d,time.year = %d ,time.month = %d\n",total_month,time.year,time.month);
     func_cb.frm_main = func_women_health_form_create();
 
     f_women_health_t *f_women_health = (f_women_health_t*)func_cb.f_cb;
     uteModuleMenstrualCycleGetStatus(&f_women_health->state);
     f_women_health->open_flag = uteModuleMenstrualCycleIsOpen();
+
 }
 
 //退出女性健康功能
