@@ -159,6 +159,9 @@ enum
 
 static point_t func_women_health_get_btn_pos(uint16_t id)
 {
+    uint8_t week_day = uteModuleMenstrualCycleWeekDay(compo_cb.tm.year, compo_cb.tm.mon);
+    week_day = (week_day == 7) ? 0 : week_day;
+
     point_t pos = {0,0};
     if (id >= COMPO_ID_BTN_DATE && id <= COMPO_ID_BTN_DATE + uteModuleMenstrualCycleJudgeMonthDay(compo_cb.tm.year, compo_cb.tm.mon))
     {
@@ -168,20 +171,16 @@ static point_t func_women_health_get_btn_pos(uint16_t id)
         return pos;
     }
 
-    pos.x = WOMEN_HEALTH_X_START_GAP + WOMEN_HEALTH_PIC_WIDTH / 2;                  //开始的x位置
+    u8 left = WOMEN_HEALTH_X_START_GAP + WOMEN_HEALTH_PIC_WIDTH / 2;                  //开始的x位置
     pos.y = WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT / 2;                 //开始的y位置
     uint8_t mon_day_count = uteModuleMenstrualCycleJudgeMonthDay(compo_cb.tm.year, compo_cb.tm.mon);                               //get current month day count
-    for (int i = 0; i <= id - COMPO_ID_BTN_DATE; i++)
+    for (int i = week_day; i <= id - COMPO_ID_BTN_DATE + week_day; i++)
     {
         if (!(i%7))             //计算y轴坐标
         {
-            pos.x = WOMEN_HEALTH_X_START_GAP + WOMEN_HEALTH_PIC_WIDTH / 2;
             pos.y = WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT / 2 + (i / 7) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP);
         }
-        else
-        {
-            pos.x += (WOMEN_HEALTH_PIC_WIDTH + WOMEN_HEALTH_X_GAP);
-        }
+        pos.x = left + (WOMEN_HEALTH_PIC_WIDTH + WOMEN_HEALTH_X_GAP) *(i % 7);
     }
     printf("%s->mon_day_count[%d,%d]=>[%d], btn_xy[%d,%d]\n", __func__, compo_cb.tm.year, compo_cb.tm.mon, mon_day_count, pos.x, pos.y);
     return pos;
@@ -480,18 +479,20 @@ compo_form_t *func_women_health_form_create(void)
     int16_t y_pos = WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT / 2;                 //开始的y位置
 
     uint8_t mon_day_count = uteModuleMenstrualCycleJudgeMonthDay(compo_cb.tm.year, compo_cb.tm.mon);                               //get current month day count
+    uint8_t week_day = uteModuleMenstrualCycleWeekDay(compo_cb.tm.year, compo_cb.tm.mon);
+    week_day = (week_day == 7) ? 0 : week_day;
     printf("%s->[%d,%d] -> mon_day_count[%d]", __func__, compo_cb.tm.year, compo_cb.tm.mon, mon_day_count);
-    for (int i = 0; i < mon_day_count; i++)
+    for (int i = week_day; i < mon_day_count + week_day; i++)
     {
+        u8 left = WOMEN_HEALTH_X_START_GAP + WOMEN_HEALTH_PIC_WIDTH / 2;
         if (!(i%7))             //计算y轴坐标
         {
-            x_pos = WOMEN_HEALTH_X_START_GAP + WOMEN_HEALTH_PIC_WIDTH / 2;
             y_pos = WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT / 2 + (i / 7) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP);
         }
+        x_pos = left + (WOMEN_HEALTH_PIC_WIDTH + WOMEN_HEALTH_X_GAP) * (i % 7);
         compo_button_t* btn = compo_button_create_by_image(frm, UI_NO_UPDATE_RES);        // create women health content
         compo_button_set_location(btn, x_pos, y_pos, WOMEN_HEALTH_PIC_WIDTH, WOMEN_HEALTH_PIC_HEIGHT);
-        compo_setid(btn, COMPO_ID_BTN_DATE + i);
-        x_pos += (WOMEN_HEALTH_PIC_WIDTH + WOMEN_HEALTH_X_GAP);
+        compo_setid(btn, COMPO_ID_BTN_DATE + i - week_day);
     }
 
     uint16_t year = compo_cb.tm.year;
