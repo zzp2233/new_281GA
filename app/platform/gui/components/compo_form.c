@@ -19,7 +19,7 @@
 #define GUI_PAGE_BODY_HEIGHT            (GUI_SCREEN_HEIGHT - GUI_PAGE_HEAD_HEIGHT)
 #define GUI_PAGE_BODY_CENTER_Y          (GUI_PAGE_HEAD_HEIGHT + GUI_PAGE_BODY_HEIGHT / 2)
 
-#define GUI_PAGE_TITLE_WIDTH            (GUI_SCREEN_WIDTH -50)
+#define GUI_PAGE_TITLE_WIDTH            (GUI_SCREEN_WIDTH - 50)
 #define GUI_PAGE_TIME_WIDTH             (GUI_SCREEN_WIDTH - FORM_TITLE_RIGHT - GUI_SCREEN_WIDTH/12)//(GUI_SCREEN_WIDTH / 3)
 
 /**
@@ -59,7 +59,11 @@ compo_form_t *compo_form_create(bool flag_top)
 
     compo_textbox_t *time = compo_textbox_create(frm, MAX_WORD_CNT);
     compo_textbox_set_align_center(time, false);
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    compo_textbox_set_location(time, FORM_TITLE_RIGHT + 20, GUI_PAGE_HEAD_HEIGHT - FORM_TITLE_HEIGHT, GUI_PAGE_TIME_WIDTH, FORM_TITLE_HEIGHT);
+#else
     compo_textbox_set_location(time, FORM_TITLE_RIGHT, GUI_PAGE_HEAD_HEIGHT - FORM_TITLE_HEIGHT, GUI_PAGE_TIME_WIDTH, FORM_TITLE_HEIGHT);
+#endif
     compo_textbox_set_multiline(time, false);
     compo_textbox_set_autosize(time, false);
     compo_textbox_set_visible(time, false);
@@ -89,8 +93,18 @@ compo_form_t *compo_form_create(bool flag_top)
     frm->page_body = page_body;
     compo_textbox_set_font(title, UI_BUF_FONT_FORM_TIME);
     compo_textbox_set_location(title, GUI_SCREEN_CENTER_X, 20, 120, widget_text_get_max_height());
-//    compo_textbox_set_location(title, FORM_TITLE_LEFT, GUI_PAGE_HEAD_HEIGHT - FORM_TITLE_HEIGHT, 120, FORM_TITLE_HEIGHT);
     compo_textbox_set_autoroll_mode(title, TEXT_AUTOROLL_MODE_NULL);
+    frm->title = title;
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    compo_textbox_t *title = compo_textbox_create(frm, MAX_WORD_CNT);
+    frm->page_body = page_body;
+    compo_textbox_set_font(title, UI_BUF_FONT_FORM_TIME);
+    compo_textbox_set_location(title, FORM_TITLE_LEFT, GUI_PAGE_HEAD_HEIGHT - FORM_TITLE_HEIGHT, GUI_SCREEN_CENTER_X + GUI_SCREEN_CENTER_X / 4 - FORM_TITLE_LEFT, FORM_TITLE_HEIGHT);
+    compo_textbox_set_multiline(title, false);
+    compo_textbox_set_autosize(title, false);
+    compo_textbox_set_align_center(title, false);
+    compo_textbox_set_autoroll_mode(title, TEXT_AUTOROLL_MODE_SROLL_CIRC);
+    compo_textbox_set_visible(title, true);
     frm->title = title;
 #else
     compo_textbox_t *title = compo_textbox_create(frm, MAX_WORD_CNT);
@@ -236,6 +250,7 @@ void compo_form_set_title(compo_form_t *frm, const char *title)
         frm->mode |= COMPO_FORM_MODE_SHOW_TITLE;
         compo_textbox_set(frm->title, title);
 
+#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
         compo_textbox_t *compo_textbox = frm->title;
 
         area_t text_area = widget_text_get_area(compo_textbox->txt);
@@ -245,7 +260,7 @@ void compo_form_set_title(compo_form_t *frm, const char *title)
             compo_textbox->roll_cb.mode = TEXT_AUTOROLL_MODE_SROLL_CIRC;
             compo_textbox->roll_cb.direction = -1;
         }
-
+#endif
         compo_form_page_update(frm);
     }
 }
