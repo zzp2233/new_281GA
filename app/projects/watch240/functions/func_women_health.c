@@ -108,13 +108,13 @@ compo_form_t *func_women_health_form_create(void)
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
-#define WOMEN_HEALTH_X_START_GAP            10                                                                                      //x方向边界间隙
-#define WOMEN_HEALTH_X_GAP                  6                                                                                       //间隔间隙
-#define WOMEN_HEALTH_PIC_WIDTH                  ((GUI_SCREEN_WIDTH - 6*WOMEN_HEALTH_X_GAP - 2*WOMEN_HEALTH_X_START_GAP) / 7)        //图片宽度
+#define WOMEN_HEALTH_X_START_GAP            31                                                                                      //x方向边界间隙
+#define WOMEN_HEALTH_X_GAP                  16                                                                                       //间隔间隙
+#define WOMEN_HEALTH_PIC_WIDTH              30 //    ((GUI_SCREEN_WIDTH - 6*WOMEN_HEALTH_X_GAP - 2*WOMEN_HEALTH_X_START_GAP) / 7)        //图片宽度
 
 #define WOMEN_HEALTH_Y_START_GAP            32         //y方向上边界间隙
-#define WOMEN_HEALTH_Y_GAP                  6         //间隔间隙
-#define WOMEN_HEALTH_PIC_HEIGHT             WOMEN_HEALTH_PIC_WIDTH          //图片高度
+#define WOMEN_HEALTH_Y_GAP                  10         //间隔间隙
+#define WOMEN_HEALTH_PIC_HEIGHT             30  //WOMEN_HEALTH_PIC_WIDTH          //图片高度
 
 #define WOMEN_HEALTH_PIC_MAX                35
 
@@ -491,7 +491,7 @@ compo_form_t *func_women_health_form_create(void)
         }
         x_pos = left + (WOMEN_HEALTH_PIC_WIDTH + WOMEN_HEALTH_X_GAP) * (i % 7);
         compo_button_t* btn = compo_button_create_by_image(frm, UI_NO_UPDATE_RES);        // create women health content
-        compo_button_set_location(btn, x_pos, y_pos, WOMEN_HEALTH_PIC_WIDTH, WOMEN_HEALTH_PIC_HEIGHT);
+        compo_button_set_location(btn, x_pos, y_pos, WOMEN_HEALTH_PIC_WIDTH + WOMEN_HEALTH_X_GAP, WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP);
         compo_setid(btn, COMPO_ID_BTN_DATE + i - week_day);
     }
 
@@ -528,7 +528,7 @@ compo_form_t *func_women_health_form_create(void)
     snprintf(date, sizeof(date), "  %02d/%02d  %s  ", month, day, week_txt[current_day_week]);
     text = compo_textbox_create(frm, 20);
     compo_textbox_set_pos(text, GUI_SCREEN_CENTER_X,
-                          widget_text_get_height() + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP));
+                          widget_text_get_height() + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP));
     compo_textbox_set(text, date);
     compo_setid(text, COMPO_ID_MON_TEXT);
 
@@ -536,30 +536,30 @@ compo_form_t *func_women_health_form_create(void)
     uint16_t month_txt_wid = widget_text_get_area(text->txt).wid;
     compo_picturebox_t* last_pic = compo_picturebox_create(frm, UI_LAST_BTN_RES);
     compo_picturebox_set_pos(last_pic, GUI_SCREEN_CENTER_X - month_txt_wid/2,
-                             widget_text_get_height() + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP));
+                             widget_text_get_height() + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP));
 
     compo_picturebox_t* next_pic = compo_picturebox_create(frm, UI_NEXT_BTN_RES);
     compo_picturebox_set_pos(next_pic, GUI_SCREEN_CENTER_X + month_txt_wid/2,
-                             widget_text_get_height() + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP));
+                             widget_text_get_height() + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP));
 
     // compo_button_t* last_btn = compo_button_create_by_image(frm, UI_BUF_UI2CUM_UTE_24_WOMEN_HEALTH_VECTOR_1_BIN);    //test
     compo_button_t* last_btn = compo_button_create(frm);
     compo_setid(last_btn, COMPO_ID_BTN_LAST);
     compo_button_set_location(last_btn, GUI_SCREEN_CENTER_X - month_txt_wid/2,
-                              widget_text_get_height() + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                              widget_text_get_height() + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
                               month_txt_wid/4, widget_text_get_height()*2);
 
     // compo_button_t* nex_btn = compo_button_create_by_image(frm, UI_BUF_UI2CUM_UTE_24_WOMEN_HEALTH_VECTOR_BIN);       //test
     compo_button_t* nex_btn = compo_button_create(frm);
     compo_setid(nex_btn, COMPO_ID_BTN_NEXT);
     compo_button_set_location(nex_btn, GUI_SCREEN_CENTER_X + month_txt_wid/2,
-                              widget_text_get_height() + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                              widget_text_get_height() + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
                               month_txt_wid/4, widget_text_get_height()*2);
 
     //没有更新文本
     text = compo_textbox_create(frm, 20);
     compo_textbox_set_location(text, GUI_SCREEN_CENTER_X,
-                               widget_text_get_height()*2 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                               widget_text_get_height()*2 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
                                GUI_SCREEN_WIDTH-30, widget_text_get_height());
     compo_textbox_set(text, "好久没有更新了");
     compo_textbox_set_visible(text, false);
@@ -569,7 +569,7 @@ compo_form_t *func_women_health_form_create(void)
     text = compo_textbox_create(frm, 100);
     compo_textbox_set_multiline(text, true);
     compo_textbox_set_location(text, GUI_SCREEN_CENTER_X,
-                               10 + widget_text_get_height()*3/2 + widget_text_get_height()*2 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                               10 + widget_text_get_height()*3/2 + widget_text_get_height()*2 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
                                GUI_SCREEN_WIDTH - 30, widget_text_get_height()*3+5);
     compo_textbox_set(text, "请前往oraimo health Appt同步数据");
     compo_textbox_set_visible(text, false);
@@ -578,7 +578,7 @@ compo_form_t *func_women_health_form_create(void)
     //月经期/易孕期 文本
     text = compo_textbox_create(frm, 100);
     compo_textbox_set_location(text, GUI_SCREEN_CENTER_X,
-                               widget_text_get_height()*2 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                               widget_text_get_height()*2 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
                                GUI_SCREEN_WIDTH-30, widget_text_get_height());
     compo_textbox_set_visible(text, false);
     // compo_textbox_set(text, "易孕期");      //test
@@ -588,7 +588,7 @@ compo_form_t *func_women_health_form_create(void)
     //第x天 文本
     text = compo_textbox_create(frm, 20);
     compo_textbox_set_location(text, GUI_SCREEN_CENTER_X,
-                               widget_text_get_height()*3 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                               widget_text_get_height()*3 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
                                GUI_SCREEN_WIDTH-30, widget_text_get_height());
     // compo_textbox_set(text, "第x天");           //test
     compo_textbox_set_visible(text, false);
@@ -597,7 +597,7 @@ compo_form_t *func_women_health_form_create(void)
     //距离XX期X天
     text = compo_textbox_create(frm, 100);
     compo_textbox_set_location(text, GUI_SCREEN_CENTER_X,
-                               widget_text_get_height()*4 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                               widget_text_get_height()*4 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
                                GUI_SCREEN_WIDTH-30, widget_text_get_height());
     // compo_textbox_set(text, "距离xx期x天");     //test
     compo_textbox_set_visible(text, false);
