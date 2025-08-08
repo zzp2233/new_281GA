@@ -491,7 +491,7 @@ compo_form_t *func_women_health_form_create(void)
         }
         x_pos = left + (WOMEN_HEALTH_PIC_WIDTH + WOMEN_HEALTH_X_GAP) * (i % 7);
         compo_button_t* btn = compo_button_create_by_image(frm, UI_NO_UPDATE_RES);        // create women health content
-        compo_button_set_location(btn, x_pos, y_pos, WOMEN_HEALTH_PIC_WIDTH + WOMEN_HEALTH_X_GAP, WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP);
+        compo_button_set_location(btn, x_pos, y_pos, WOMEN_HEALTH_PIC_WIDTH, WOMEN_HEALTH_PIC_HEIGHT);
         compo_setid(btn, COMPO_ID_BTN_DATE + i - week_day);
     }
 
