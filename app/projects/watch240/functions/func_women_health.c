@@ -190,20 +190,24 @@ void func_women_health_update(void)
     uteModuleSystemtimeGetTime(&time);
     ute_menstrual_cycle_param_t periodParam;
     uteModuleMenstrualCycleGetParam(&periodParam);
-    //用户接口传入 月经期开始和结束日期 易孕期开始和结束日期
     //test start
     int display_year = (total_month - 1) / 12;
     int display_month = (total_month - 1) % 12 + 1;
-    int month_crc = (periodParam.lastTimestamp[0] << 2 + periodParam.lastTimestamp[1]) - total_month;
+    int year_high = periodParam.lastTimestamp[0] << 8;
+    int menstual_year = year_high + periodParam.lastTimestamp[1];
     uint16_t mon_day_count = uteModuleMenstrualCycleJudgeMonthDay(display_year, display_month);
-    uint8_t menstrual_period_start_day = periodParam.lastTimestamp[3] + month_crc * periodParam.cycleDays; //4月经
-    uint8_t menstrual_period_end_day = (menstrual_period_start_day + periodParam.keepDays - 1 );
-    uint8_t fertile_period_start_day = ((periodParam.cycleDays - 19 + menstrual_period_start_day) > 0 ? (periodParam.cycleDays - 19 + menstrual_period_start_day) : (menstrual_period_end_day + 1));
-    uint8_t fertile_period_end_day = (fertile_period_start_day + 9) ;
+    uint8_t week_day = uteModuleMenstrualCycleWeekDay(display_year, display_month);
 
-    //printf("1 %d   2 %d ----\n %d   %d\r\n",menstrual_period_start_day, menstrual_period_end_day, fertile_period_start_day, fertile_period_end_day);
-    //printf("%d %d %d %d ----%d   %d\r\n",periodParam.lastTimestamp[0], periodParam.lastTimestamp[1], periodParam.lastTimestamp[2], periodParam.lastTimestamp[3], periodParam.cycleDays, periodParam.keepDays);
     int day = current_checked_btn_id + 1 - COMPO_ID_BTN_DATE;
+    int diffDays = uteModuleMenstrualCycleGetDiffDay(menstual_year, periodParam.lastTimestamp[2], periodParam.lastTimestamp[3],display_year,display_month,day);
+    //if (diffDays >= 0)
+    {
+        diffDays = diffDays % periodParam.cycleDays + 1;
+    }
+    //else
+    //{
+    //    diffDays = periodParam.cycleDays - (abs(diffDays) % periodParam.cycleDays) + 1;
+    //}
     uint16_t mon_day_count_btn_id = mon_day_count - 1 + COMPO_ID_BTN_DATE;
 
     compo_textbox_t* period_txt = compo_getobj_byid(COMPO_ID_PERIOD_TEXT);          //易孕期、月经期文本
@@ -214,7 +218,7 @@ void func_women_health_update(void)
     compo_textbox_t* sync_data_text = compo_getobj_byid(COMPO_ID_SYNC_DATA_TEXT);
     if (func_cb.sta != FUNC_WOMEN_HEALTH)
     {
-        printf("[error] func_cb.sta != FUNC_WOMEN_HEALTH\n");
+        //printf("[error] func_cb.sta != FUNC_WOMEN_HEALTH\n");
         return;
     }
 
@@ -224,82 +228,49 @@ void func_women_health_update(void)
     }
     else
     {
-        printf("[error] current_checked_btn_id err:%d",current_checked_btn_id);
+        //printf("[error] current_checked_btn_id err:%d",current_checked_btn_id);
         return;
     }
-
-    if (menstrual_period_start_day > menstrual_period_end_day)
+    for(u8 i = 0; i < mon_day_count; i++)
     {
-        menstrual_period_end_day = mon_day_count;
-    }
-
-    if (fertile_period_start_day > fertile_period_end_day)
-    {
-        fertile_period_end_day = mon_day_count;
+        u8 state = uteModuleMenstrualCycleGetStatusByTime(display_year,display_month,i+1);
+        compo_button_t *btn = compo_getobj_byid(COMPO_ID_BTN_DATE + i);
+//     1,月经期; 2,排卵期; 3,排卵日; 4,安全期1; 5,安全期2;
+        switch(state)
+        {
+            case 1:
+                compo_button_set_bgimg(btn, UI_MENSTRUAL_PERIOD_RES);
+                break;
+            case 2:
+            case 3:
+                compo_button_set_bgimg(btn, UI_FERTILE_PERIOD_RES);
+                break;
+            case 4:
+            case 5:
+                break;
+        }
     }
 
     //文本描述更新
-    if (menstrual_period_start_day == 0 || menstrual_period_end_day == 0 || fertile_period_start_day == 0 || fertile_period_end_day == 0)
+    if (periodParam.keepDays == 0 || periodParam.lastTimestamp[3] == 0 || periodParam.cycleDays < 28)
     {
         compo_textbox_set_visible(no_data_text, true);
         compo_textbox_set_visible(sync_data_text, true);
     }
     else
     {
-        uint16_t menstrual_period_start_day_btn_id = menstrual_period_start_day - 1 + COMPO_ID_BTN_DATE;
-        uint16_t menstrual_period_end_day_btn_id = menstrual_period_end_day - 1 + COMPO_ID_BTN_DATE;
-        uint16_t fertile_period_start_day_btn_id = fertile_period_start_day - 1 + COMPO_ID_BTN_DATE;
-        uint16_t fertile_period_end_day_btn_id = fertile_period_end_day - 1 + COMPO_ID_BTN_DATE;
-
-        for (int i=menstrual_period_start_day_btn_id; i<=menstrual_period_end_day_btn_id; i++)
-        {
-            compo_button_t *btn = compo_getobj_byid(i);
-            if (btn != NULL)
-            {
-                compo_button_set_bgimg(btn, UI_MENSTRUAL_PERIOD_RES);
-                widget_set_size(btn->widget, WOMEN_HEALTH_PIC_WIDTH, WOMEN_HEALTH_PIC_HEIGHT);
-            }
-        }
-
-        for (int i=fertile_period_start_day_btn_id; i<=fertile_period_end_day_btn_id; i++)
-        {
-            compo_button_t *btn = compo_getobj_byid(i);
-            if (btn != NULL)
-            {
-                compo_button_set_bgimg(btn, UI_FERTILE_PERIOD_RES);
-                widget_set_size(btn->widget, WOMEN_HEALTH_PIC_WIDTH, WOMEN_HEALTH_PIC_HEIGHT);
-            }
-        }
-
-
         char tmp_buf[128] = {0};
 
         compo_textbox_set_forecolor(period_txt, COLOR_WHITE);
         compo_textbox_set_forecolor(date_txt, COLOR_WHITE);
         compo_textbox_set_forecolor(date_next_txt, COLOR_WHITE);
 
-        if (current_checked_btn_id < menstrual_period_start_day_btn_id && current_checked_btn_id < fertile_period_start_day_btn_id)     //当选择按钮在 月经期 和 易孕期 前
-        {
-            memset(tmp_buf, 0, sizeof(tmp_buf));
-            sprintf(tmp_buf, "%s%d%s",
-                    menstrual_period_start_day_btn_id < fertile_period_start_day_btn_id ? "距离月经期" : "距离易孕期",
-                    menstrual_period_start_day_btn_id < fertile_period_start_day_btn_id ? menstrual_period_start_day_btn_id-current_checked_btn_id : fertile_period_start_day_btn_id-current_checked_btn_id,
-                    "天");
-            compo_textbox_set(date_txt, tmp_buf);
-            compo_textbox_set_forecolor(date_txt,
-                                        menstrual_period_start_day_btn_id < fertile_period_start_day_btn_id ? make_color(253,94,181) : make_color(145,108,252));
-            compo_textbox_set_visible(date_txt, true);
-            compo_textbox_set(period_txt, " ");
-            compo_textbox_set_visible(period_txt, false);
-            compo_textbox_set(date_next_txt, " ");
-            compo_textbox_set_visible(date_next_txt, false);
-        }
-        else if (current_checked_btn_id > menstrual_period_end_day_btn_id && current_checked_btn_id < fertile_period_start_day_btn_id)      //当选择按钮在 月经期后 易孕期前
+        if((diffDays > periodParam.keepDays) && (diffDays <= (periodParam.cycleDays - 19)))
         {
             memset(tmp_buf, 0, sizeof(tmp_buf));
             sprintf(tmp_buf, "%s%d%s",
                     "距离易孕期",
-                    fertile_period_start_day_btn_id - current_checked_btn_id,
+                    (periodParam.cycleDays - 19) - diffDays + 1,
                     "天");
             compo_textbox_set(date_txt, tmp_buf);
             compo_textbox_set_forecolor(date_txt, make_color(145,108,252));
@@ -309,38 +280,7 @@ void func_women_health_update(void)
             compo_textbox_set(date_next_txt, " ");
             compo_textbox_set_visible(date_next_txt, false);
         }
-        else if (current_checked_btn_id < menstrual_period_start_day_btn_id && current_checked_btn_id > fertile_period_end_day_btn_id)      //当选择按钮在 易孕期后 月经期前
-        {
-            memset(tmp_buf, 0, sizeof(tmp_buf));
-            sprintf(tmp_buf, "%s%d%s",
-                    "距离月经期",
-                    menstrual_period_start_day_btn_id - current_checked_btn_id,
-                    "天");
-            compo_textbox_set(date_txt, tmp_buf);
-            compo_textbox_set_forecolor(date_txt, make_color(253,94,181));
-            compo_textbox_set_visible(date_txt, true);
-            compo_textbox_set(period_txt, " ");
-            compo_textbox_set_visible(period_txt, false);
-            compo_textbox_set(date_next_txt, " ");
-            compo_textbox_set_visible(date_next_txt, false);
-        }
-        else if (current_checked_btn_id > menstrual_period_end_day_btn_id && current_checked_btn_id > fertile_period_end_day_btn_id)        //当选择按钮在 月经期后 易孕期后
-        {
-            memset(tmp_buf, 0, sizeof(tmp_buf));
-            sprintf(tmp_buf, "%s%d%s",
-                    menstrual_period_start_day_btn_id < fertile_period_start_day_btn_id ? "距离下次月经期" : "距离下次易孕期",
-                    menstrual_period_start_day_btn_id < fertile_period_start_day_btn_id ? (mon_day_count_btn_id - current_checked_btn_id + menstrual_period_start_day) : (mon_day_count_btn_id - current_checked_btn_id + fertile_period_start_day),
-                    "天");
-            compo_textbox_set(date_txt, tmp_buf);
-            compo_textbox_set_forecolor(date_txt,
-                                        menstrual_period_start_day_btn_id < fertile_period_start_day_btn_id ? make_color(253,94,181) : make_color(145,108,252));
-            compo_textbox_set_visible(date_txt, true);
-            compo_textbox_set(period_txt, " ");
-            compo_textbox_set_visible(period_txt, false);
-            compo_textbox_set(date_next_txt, " ");
-            compo_textbox_set_visible(date_next_txt, false);
-        }
-        else if (current_checked_btn_id >= menstrual_period_start_day_btn_id && current_checked_btn_id <= menstrual_period_end_day_btn_id)      //当选择按钮子在 月经期区域时
+        else if (diffDays <= periodParam.keepDays && diffDays> 0)      //当选择按钮子在 月经期区域时
         {
             compo_textbox_set(period_txt, "月经期");
             compo_textbox_set_forecolor(period_txt, make_color(253,94,181));
@@ -349,20 +289,20 @@ void func_women_health_update(void)
             memset(tmp_buf, 0, sizeof(tmp_buf));
             sprintf(tmp_buf, "%s%d%s",
                     "第",
-                    current_checked_btn_id - menstrual_period_start_day_btn_id + 1,
+                    diffDays,
                     "天");
             compo_textbox_set(date_txt, tmp_buf);
             compo_textbox_set_visible(date_txt, true);
 
             memset(tmp_buf, 0, sizeof(tmp_buf));
             sprintf(tmp_buf, "%s%d%s",
-                    menstrual_period_start_day_btn_id < fertile_period_start_day_btn_id ? "距离易孕期" : "距离下次易孕期",
-                    menstrual_period_start_day_btn_id < fertile_period_start_day_btn_id ? (fertile_period_start_day_btn_id - current_checked_btn_id) : (mon_day_count_btn_id - current_checked_btn_id + fertile_period_start_day),
+                    "距离易孕期",
+                    (periodParam.cycleDays - 19) - diffDays + 1,
                     "天");
             compo_textbox_set(date_next_txt, tmp_buf);
             compo_textbox_set_visible(date_next_txt, true);
         }
-        else if (current_checked_btn_id >= fertile_period_start_day_btn_id && current_checked_btn_id <= fertile_period_end_day_btn_id)      //当按钮选择在 易孕期内时
+        else if ((diffDays > (periodParam.cycleDays - 19)) && (diffDays <= (periodParam.cycleDays - 9)))
         {
             compo_textbox_set(period_txt, "易孕期");
             compo_textbox_set_forecolor(period_txt, make_color(145,108,252));
@@ -371,27 +311,45 @@ void func_women_health_update(void)
             memset(tmp_buf, 0, sizeof(tmp_buf));
             sprintf(tmp_buf, "%s%d%s",
                     "第",
-                    current_checked_btn_id - fertile_period_start_day_btn_id + 1,
+                    diffDays - (periodParam.cycleDays - 19),
                     "天");
             compo_textbox_set(date_txt, tmp_buf);
             compo_textbox_set_visible(date_txt, true);
 
             memset(tmp_buf, 0, sizeof(tmp_buf));
             sprintf(tmp_buf, "%s%d%s",
-                    menstrual_period_start_day_btn_id < fertile_period_start_day_btn_id ? "距下次月经期" : "距离月经期",
-                    menstrual_period_start_day_btn_id < fertile_period_start_day_btn_id ? (mon_day_count_btn_id - current_checked_btn_id + menstrual_period_start_day) : (menstrual_period_start_day_btn_id - current_checked_btn_id),
+                    "距下次月经期",
+                    periodParam.cycleDays - (diffDays),
                     "天");
             compo_textbox_set(date_next_txt, tmp_buf);
             compo_textbox_set_visible(date_next_txt, true);
 
         }
+        else if(diffDays > (periodParam.cycleDays - 9) && (diffDays + week_day) <= mon_day_count)
+        {
+            memset(tmp_buf, 0, sizeof(tmp_buf));
+            sprintf(tmp_buf, "%s%d%s",
+                    "距下次月经期",
+                    periodParam.cycleDays - (diffDays),
+                    "天");
+            compo_textbox_set(date_next_txt, tmp_buf);
+            compo_textbox_set_visible(date_next_txt, true);
+            compo_textbox_set_visible(date_txt, false);
+            compo_textbox_set_visible(period_txt, false);
+        }
         else
         {
-            compo_textbox_set_visible(no_data_text, true);
-            compo_textbox_set_visible(sync_data_text, true);
-
+            memset(tmp_buf, 0, sizeof(tmp_buf));
+            sprintf(tmp_buf, "%s%d%s",
+                    "距离月经期",
+                    - diffDays,
+                    "天");
+            compo_textbox_set(date_txt, tmp_buf);
+            compo_textbox_set_forecolor(date_txt, make_color(253,94,181));
+            compo_textbox_set_visible(date_txt, true);
+            compo_textbox_set(period_txt, " ");
             compo_textbox_set_visible(period_txt, false);
-            compo_textbox_set_visible(date_txt, false);
+            compo_textbox_set(date_next_txt, " ");
             compo_textbox_set_visible(date_next_txt, false);
         }
     }
