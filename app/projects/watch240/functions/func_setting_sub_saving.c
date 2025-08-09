@@ -67,13 +67,13 @@ compo_form_t *func_set_sub_saving_form_create(void)
     compo_cardbox_text_set_font(card, 0, UI_BUF_0FONT_FONT_BIN);
     compo_cardbox_text_set_location(card, 0, 10-320/2, -14,
                                     320 - gui_image_get_size(tbl_saving_switch_res[0]).wid - 50,
-                                    30);
+                                    50);
     compo_cardbox_text_set_align_center(card, 0, false);
     widget_text_set_color(card->text[0], make_color(255,255,255));
     compo_cardbox_text_set(card, 0, i18n[STR_POWER_SAVING]);
 
     compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_SAVING_TIP]));
-    compo_textbox_set_location(textbox, 24, 168, 320, 300);
+    compo_textbox_set_location(textbox, 24, 158, 320, 280);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_multiline(textbox, true);
     widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况

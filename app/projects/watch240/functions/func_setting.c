@@ -294,7 +294,7 @@ compo_form_t *func_set_sub_list_form_create(void)
     for(int i=0; i<SET_LIST_CNT; i++)
     {
         compo_picturebox_t *pic = compo_picturebox_create_for_page(frm, listbox->page, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
-        compo_picturebox_set_pos(pic, 330, 110/2 + i*128);
+        compo_picturebox_set_pos(pic, 336, 110/2 + i*128);
     }
 
     u8 set_idx = sys_cb.set_idx;
