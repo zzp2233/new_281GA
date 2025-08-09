@@ -21,7 +21,7 @@
 #include "ute_drv_motor.h"
 #include "ute_language_common.h"
 #include "ute_module_protocol.h"
-// #include "ute_module_localRingtone.h"
+#include "ute_module_localRingtone.h"
 #include "ute_module_filesystem.h"
 #include "ute_module_music.h"
 #include "ute_module_profile_ble.h"
@@ -2929,7 +2929,7 @@ void uteModuleSystemtimeCustomRemindShow(uint8_t index)
     sys_cb.cover_index = REMIND_COVER_PRAY;
     sys_cb.remind_tag = true;
     uteDrvMotorStart(500, 500, 2);
-#if 0//UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
+#if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
     if (!uteModuleLocalRingtoneGetMuteStatus())
     {
         uteModuleLocalRingtonePlayRing(RINGTON_TYPE_ALARM);

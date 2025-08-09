@@ -1767,7 +1767,7 @@
 
 /*! 查找手环支持铃声播放 xjc, 2022-05-12  */
 #ifndef UTE_MODULE_LOCAL_RINGTONE_FIND_SUPPORT
-#define UTE_MODULE_LOCAL_RINGTONE_FIND_SUPPORT 0
+#define UTE_MODULE_LOCAL_RINGTONE_FIND_SUPPORT 1
 #endif
 /*! 查找手环铃声时长,根据铃声长度来定，超时之后重新开始播铃声 xjc, 2022-05-12  */
 #ifndef UTE_MODULE_LOCAL_RINGTONE_FIND_DURATION
@@ -1779,12 +1779,12 @@
 #endif
 /*! 查找手环铃声的序号 xjc, 2022-05-12  */
 #ifndef UTE_MODULE_LOCAL_RINGTONE_FIND_INDEX
-#define UTE_MODULE_LOCAL_RINGTONE_FIND_INDEX 0x01
+#define UTE_MODULE_LOCAL_RINGTONE_FIND_INDEX 0x02
 #endif
 
 /*! 闹钟支持铃声播放 xjc, 2022-05-12  */
 #ifndef UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
-#define UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT 0
+#define UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT 1
 #endif
 /*! 闹钟铃声时长,根据铃声长度来定，超时之后重新开始播铃声 xjc, 2022-05-12  */
 #ifndef UTE_MODULE_LOCAL_RINGTONE_ALARM_DURATION
@@ -1803,25 +1803,37 @@
 #define UTE_MODULE_LOCAL_ALARM_REMIND_USER_HANDLE_SUPPORT 0
 #endif
 
-/*! 新工厂老化测试支持播放铃声,xjc 2022-05-16*/
+/*! 新工厂音频测试支持播放铃声,xjc 2022-05-16*/
 #ifndef UTE_MODULE_NEW_FACTORY_TEST_RING_SUPPORT
 #define UTE_MODULE_NEW_FACTORY_TEST_RING_SUPPORT 0
 #endif
-/*! 新工厂老化测试铃声时长,根据铃声长度来定，超时之后重新开始播铃声 xjc, 2022-05-16*/
+/*! 新工厂音频测试铃声时长,根据铃声长度来定，超时之后重新开始播铃声 xjc, 2022-05-16*/
 #ifndef UTE_MODULE_NEW_FACTORY_TEST_RING_DURATION
 #define UTE_MODULE_NEW_FACTORY_TEST_RING_DURATION 3
 #endif
-/*! 新工厂老化测试铃声响铃总时长 xjc, 2022-05-16  */
+/*! 新工厂音频测试铃声响铃总时长 xjc, 2022-05-16  */
 #ifndef UTE_MODULE_NEW_FACTORY_TEST_RING_TIME
 #define UTE_MODULE_NEW_FACTORY_TEST_RING_TIME 30
 #endif
-/*! 新工厂老化测试铃声的序号 xjc, 2022-05-16  */
+/*! 新工厂音频测试铃声的序号 xjc, 2022-05-16  */
 #ifndef UTE_MODULE_NEW_FACTORY_TEST_RING_INDEX
-#define UTE_MODULE_NEW_FACTORY_TEST_RING_INDEX 0X01
+#define UTE_MODULE_NEW_FACTORY_TEST_RING_INDEX 0X03
 #endif
-/*! 新工厂老化测试铃声的默认音量 dengli.lu, 2022-08-03  */
+/*! 新工厂音频测试铃声的默认音量 dengli.lu, 2022-08-03  */
 #ifndef UTE_MODULE_NEW_FACTORY_TEST_RING_VOLUME_LEVEL
 #define UTE_MODULE_NEW_FACTORY_TEST_RING_VOLUME_LEVEL 12
+#endif
+/*! 新工厂老化测试铃声时长,根据铃声长度来定，超时之后重新开始播铃声 xjc, 2022-05-16*/
+#ifndef UTE_MODULE_NEW_FACTORY_TEST_AGING_RING_DURATION
+#define UTE_MODULE_NEW_FACTORY_TEST_AGING_RING_DURATION 6
+#endif
+/*! 新工厂老化测试铃声的序号 xjc, 2022-05-16  */
+#ifndef UTE_MODULE_NEW_FACTORY_TEST_AGING_RING_INDEX
+#define UTE_MODULE_NEW_FACTORY_TEST_AGING_RING_INDEX 0X04
+#endif
+/*! 新工厂老化测试铃声的默认音量 dengli.lu, 2022-08-03  */
+#ifndef UTE_MODULE_NEW_FACTORY_TEST_AGING_RING_VOLUME_LEVEL
+#define UTE_MODULE_NEW_FACTORY_TEST_AGING_RING_VOLUME_LEVEL 12
 #endif
 
 /*! 新工厂模式使用旧老化测试 yin, 2025-06-28  */

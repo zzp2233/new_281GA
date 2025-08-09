@@ -22,7 +22,6 @@
 #define UTE_MODULE_LOCALRINGTONE_VOLUME_MAX 15
 #endif
 
-
 typedef enum
 {
     RINGTON_TYPE_NONE = 0,
@@ -30,6 +29,7 @@ typedef enum
     RINGTON_TYPE_ALARM, /*闹钟*/
     RINGTON_TYPE_FIND, /*查找*/
     RINGTON_TYPE_FACTORY, /*工厂测试*/
+    RINGTON_TYPE_AGING, /*老化测试*/
 } ute_local_ringtone_type;
 
 typedef struct
@@ -38,6 +38,13 @@ typedef struct
     uint16_t duration;//秒为单位
     uint16_t totalTime;   //秒为单位
 } ute_local_ringtone_set_info_t;
+
+typedef struct
+{
+    uint32_t *ptr;  // 铃声资源地址
+    uint32_t *len;  // 铃声资源长度
+} ute_local_ringtone_res_info_t;
+
 typedef struct
 {
     uint8_t localRingtoneVolume;//0~15
@@ -48,10 +55,6 @@ typedef struct
     uint16_t ringResourceDuration;
     int16_t ringTime;
     bool OtherLocalRingtoneStatu;//其他铃声响铃开关，true打开，false关闭
-    ute_local_ringtone_set_info_t callSetInfo;
-    ute_local_ringtone_set_info_t alarmSetInfo;
-    ute_local_ringtone_set_info_t findSetInfo;
-    ute_local_ringtone_set_info_t factorySetInfo;
 } ute_local_ringtone_data_t;
 
 typedef struct
@@ -76,9 +79,7 @@ void uteModuleLocalRingtoneStopRingDetail(void);
 void uteModuleLocalRingtonePlayRingTimerStop(void);
 void uteModuleLocalRingtoneStopRing(void);
 void uteModuleLocalRingtonePlayRing(ute_local_ringtone_type playingRingType);
-void uteModuleLocalGetRingtoneInfo(ute_local_ringtone_type ringType,ute_local_ringtone_set_info_t *info);
-void uteModuleLocalSetRingtoneInfo(ute_local_ringtone_type ringType,ute_local_ringtone_set_info_t info);
-void uteModuleLocalGetRingtoneResInfo(ute_local_ringtone_type ringType, uint32_t *resAddr, uint32_t *resLen);
+const ute_local_ringtone_res_info_t *uteModuleLocalGetRingtoneResInfo(uint8_t ringResourceIndex);
 
 /*! 其他铃声的开关状态,包括查找手机、闹钟铃声开关 pcm, 2022-11-11  */
 #if UTE_MODULE_OTHER_RING_POWER_SUPPORT

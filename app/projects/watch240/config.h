@@ -495,7 +495,7 @@
 
 #define WARNING_POWER_ON                0
 #define WARNING_POWER_OFF               0
-#define WARNING_BT_INCALL               1            //是否打开蓝牙来电提示音
+#define WARNING_BT_INCALL               (1&!UTE_MODULE_BT_RINGTONE_USE_LOCAL_RESOURCE)            //是否打开蓝牙来电提示音
 
 /*****************************************************************************
  * Module    :线程大小配置

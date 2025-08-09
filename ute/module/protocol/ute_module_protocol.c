@@ -45,6 +45,8 @@
 #if UTE_MODULE_SHIP_MODE_SUPPORT
 #include "ute_module_ship_mode.h"
 #endif
+#include "ute_module_localRingtone.h"
+
 /**
 *@brief        设置时间12H或者24H格式，公里英里设置
 *@details      解析协议

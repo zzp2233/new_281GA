@@ -350,14 +350,15 @@ uint8_t uteDrvBatteryCommonCalibrationBatLvl(uint16_t voltage,int16_t current,ut
         int16_t delta = (int16_t)currentLvl - (int16_t)voltLvl;
 
         // 电流结果偏低：把积分器起点抬高 1%，一次只修 1%，电压低时忽略 */
-        if (voltage > UTE_DRV_BATTERY_060 && delta < -20)
-        {
-            uteDrvBatteryCommonData.startChargerLvl = MIN(voltLvl, uteDrvBatteryCommonData.startChargerLvl + 1);
-            uteDrvBatteryCommonData.chargerMAS = 0; // 重置已积电量
-            lvl = uteDrvBatteryCommonData.startChargerLvl;
-        }
-        // 电流结果偏高：不改变结果
-        else if (delta > 5)
+        // if (voltage > UTE_DRV_BATTERY_060 && delta < -20)
+        // {
+        //     uteDrvBatteryCommonData.startChargerLvl = MIN(voltLvl, uteDrvBatteryCommonData.startChargerLvl + 1);
+        //     uteDrvBatteryCommonData.chargerMAS = 0; // 重置已积电量
+        //     lvl = uteDrvBatteryCommonData.startChargerLvl;
+        // }
+        // // 电流结果偏高：不改变结果
+        // else
+        if (delta > 5)
         {
             lvl = uteDrvBatteryCommonData.lastLvl;
         }

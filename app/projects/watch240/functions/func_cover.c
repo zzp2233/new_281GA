@@ -6,6 +6,7 @@
 #include "api_co_time.h"
 #include "ute_module_sport.h"
 #include "ute_module_systemtime.h"
+#include "ute_module_localRingtone.h"
 
 #define TRACE_EN    0
 
@@ -1662,21 +1663,13 @@ void gui_cover_msg_enqueue(uint8_t index)
 
 static co_timer_t alarm_clock_timer;
 
-static u32 music_timer_sec = 0;
-void start_music(void)
+void alarm_clock_timer_cb(void)
 {
-    music_timer_sec++;
-
     if (sys_cb.gui_sleep_sta)
     {
         sys_cb.gui_need_wakeup = 1;
     }
     reset_sleep_delay_all();
-
-    if (music_timer_sec % 13 == 0)          //13S重新轮询播放一次音乐，这里根据实际音乐长度调整
-    {
-        func_bt_mp3_res_play(RES_BUF_RING_REDIAL_MP3, RES_LEN_RING_REDIAL_MP3);
-    }
 }
 
 void gui_set_cover_index(uint8_t index)
@@ -1749,12 +1742,12 @@ void gui_set_cover_index(uint8_t index)
                 {
                     ble_ams_remote_ctrl(AMS_REMOTE_CMD_PAUSE);
                 }
-                music_timer_sec = 0;
-                // start_music();
-                func_bt_mp3_res_play(RES_BUF_RING_REDIAL_MP3, RES_LEN_RING_REDIAL_MP3);
+#if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
+                uteModuleLocalRingtonePlayRing(RINGTON_TYPE_ALARM);
+#endif
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,0xff);
                 //开启马达 喇叭
-                co_timer_set(&alarm_clock_timer, 1000, TIMER_REPEAT, LEVEL_LOW_PRI, start_music, NULL);
+                co_timer_set(&alarm_clock_timer, 1000, TIMER_REPEAT, LEVEL_LOW_PRI, alarm_clock_timer_cb, NULL);
                 mode = MSGBOX_MODE_BTN_REMIND_LATER_CLOSE;
             }
 #else
@@ -1799,12 +1792,12 @@ void gui_set_cover_index(uint8_t index)
                 {
                     ble_ams_remote_ctrl(AMS_REMOTE_CMD_PAUSE);
                 }
-                music_timer_sec = 0;
-                // start_music();
-                func_bt_mp3_res_play(RES_BUF_RING_REDIAL_MP3, RES_LEN_RING_REDIAL_MP3);
+#if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
+                uteModuleLocalRingtonePlayRing(RINGTON_TYPE_ALARM);
+#endif
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,0xff);
                 //开启马达 喇叭
-                co_timer_set(&alarm_clock_timer, 1000, TIMER_REPEAT, LEVEL_LOW_PRI, start_music, NULL);
+                co_timer_set(&alarm_clock_timer, 1000, TIMER_REPEAT, LEVEL_LOW_PRI, alarm_clock_timer_cb, NULL);
                 mode = MSGBOX_MODE_BTN_REMIND_LATER_CLOSE;
             }
 #endif
@@ -1869,10 +1862,9 @@ void gui_set_cover_index(uint8_t index)
                     sys_cb.cover_index = REMIND_COVER_NONE;
                 }
                 co_timer_del(&alarm_clock_timer);
-                if (sys_cb.mp3_res_playing)
-                {
-                    music_control(MUSIC_MSG_STOP);
-                }
+#if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
+                uteModuleLocalRingtoneStopRing();
+#endif
             }
         }
         else if (res == MSGBOX_RES_EXIT)                   //强制退出弹窗
@@ -1888,10 +1880,9 @@ void gui_set_cover_index(uint8_t index)
                     sys_cb.cover_index = REMIND_COVER_NONE;
                 }
                 co_timer_del(&alarm_clock_timer);
-                if (sys_cb.mp3_res_playing)
-                {
-                    music_control(MUSIC_MSG_STOP);
-                }
+#if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
+                uteModuleLocalRingtoneStopRing();
+#endif
             }
         }
         else if (res == MSGBOX_RES_TIMEOUT_EXIT)            //提醒界面超时退出
@@ -1911,10 +1902,9 @@ void gui_set_cover_index(uint8_t index)
                     sys_cb.cover_index = REMIND_COVER_NONE;
                 }
                 co_timer_del(&alarm_clock_timer);
-                if (sys_cb.mp3_res_playing)
-                {
-                    music_control(MUSIC_MSG_STOP);
-                }
+#if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
+                uteModuleLocalRingtoneStopRing();
+#endif
             }
         }
         else if(res == MSGBOX_RES_NONE) //增加闹钟提醒界面按键退出
@@ -1934,10 +1924,9 @@ void gui_set_cover_index(uint8_t index)
                     sys_cb.cover_index = REMIND_COVER_NONE;
                 }
                 co_timer_del(&alarm_clock_timer);
-                if (sys_cb.mp3_res_playing)
-                {
-                    music_control(MUSIC_MSG_STOP);
-                }
+#if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
+                uteModuleLocalRingtoneStopRing();
+#endif
             }
         }
         else if(res == MSGBOX_RES_OK)
@@ -1977,10 +1966,9 @@ void gui_set_cover_index(uint8_t index)
                     sys_cb.cover_index = REMIND_COVER_NONE;
                 }
                 co_timer_del(&alarm_clock_timer);
-                if (sys_cb.mp3_res_playing)
-                {
-                    music_control(MUSIC_MSG_STOP);
-                }
+#if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
+                uteModuleLocalRingtoneStopRing();
+#endif
             }
         }
 

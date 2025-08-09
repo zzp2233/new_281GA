@@ -11,6 +11,7 @@
 #include "ute_module_micrecord.h"
 #include "ute_module_compass.h"
 #include "ute_drv_temperature_common.h"
+#include "ute_module_localRingtone.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -2566,10 +2567,7 @@ static void func_mode_test_ring_click(void)
             {
                 f_factory_testing->horn_flag = false;
                 f_factory_testing->count_num = 0;
-                if (sys_cb.mp3_res_playing)
-                {
-                    music_control(MUSIC_MSG_STOP);
-                }
+                uteModuleLocalRingtoneStopRing();
             }
             else
             {
@@ -3055,30 +3053,9 @@ static void func_mode_test_ring_process(void)
     if(f_factory_testing->horn_flag == true)
     {
         compo_textbox_set(textbox, "点击暂停播放");
-        if(tick_check_expire(f_factory_testing->tick, 1000))
+        if(uteModuleLocalRingtoneGetPlayRingType() == RINGTON_TYPE_NONE)
         {
-            f_factory_testing->tick = tick_get();
-#ifdef UTE_MODULE_NEW_FACTORY_TEST_RING_MP3_ADDR_SUPPORT
-            if(f_factory_testing->count_num == 0)
-            {
-                func_bt_mp3_res_play(UTE_MODULE_NEW_FACTORY_TEST_RING_MP3_ADDR_SUPPORT, UTE_MODULE_NEW_FACTORY_TEST_RING_MP3_LEN_SUPPORT);
-            }
-
-            if(++f_factory_testing->count_num==UTE_MODULE_NEW_FACTORY_TEST_RING_MP3_TIMER_SUPPORT)
-            {
-                f_factory_testing->count_num = 0;
-            }
-#else
-            if(f_factory_testing->count_num == 0)
-            {
-                func_bt_mp3_res_play(RES_BUF_RING_REDIAL_MP3, RES_LEN_RING_REDIAL_MP3);
-            }
-
-            if(++f_factory_testing->count_num==13)
-            {
-                f_factory_testing->count_num = 0;
-            }
-#endif
+            uteModuleLocalRingtonePlayRing(RINGTON_TYPE_FACTORY);
         }
     }
     else

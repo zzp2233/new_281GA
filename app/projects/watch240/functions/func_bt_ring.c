@@ -4,6 +4,9 @@
 #include "ute_drv_motor.h"
 #include "ute_module_message.h"
 #include "ute_module_quickReply.h"
+#include "ute_module_localRingtone.h"
+#include "ute_module_notdisturb.h"
+
 #define TXT_X_MIN 20
 enum
 {
@@ -708,6 +711,13 @@ void func_bt_ring_enter(void)
     func_cb.mp3_res_play = func_bt_mp3_res_play;
     bsp_bt_ring_enter();
 
+#if UTE_MODULE_BT_RINGTONE_USE_LOCAL_RESOURCE
+    if(uteModuleNotDisturbIsAllowLocalRingtone())
+    {
+        uteModuleLocalRingtonePlayRing(RINGTON_TYPE_CALL);
+    }
+#endif
+
     if (sys_cb.gui_sleep_sta)
     {
         sys_cb.gui_need_wakeup = 1;
@@ -720,6 +730,10 @@ void func_bt_ring_exit(void)
 {
     bsp_bt_ring_exit();
     uteDrvMotorStop();
+
+#if UTE_MODULE_BT_RINGTONE_USE_LOCAL_RESOURCE
+    uteModuleLocalRingtoneStopRing();
+#endif
 
     func_cb.last = FUNC_BT_RING;
 }
