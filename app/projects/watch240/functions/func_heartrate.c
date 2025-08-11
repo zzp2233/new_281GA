@@ -500,7 +500,7 @@ compo_form_t *func_heartrate_form_create(void)
     compo_setid(picbox,COMPO_ID_PIC_BG);
     compo_textbox_t *textbox;
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_LAST_UPDATED]));
+    textbox = compo_textbox_create(frm, 30);
     compo_textbox_set_location(textbox,28,146,133,46);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_visible(textbox,heart_value ? true :false);
@@ -537,10 +537,9 @@ compo_form_t *func_heartrate_form_create(void)
     area_t txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,92+txt_leng.wid,94,100, widget_text_get_max_height());
+    compo_textbox_set_location(textbox,102+txt_leng.wid,106,100, widget_text_get_max_height());
     compo_textbox_set_forecolor(textbox,make_color(0xff,0x74,0x00));
     compo_textbox_set(textbox,i18n[STR_PER_MINUTE]);
-    compo_textbox_set_visible(textbox,heart_value ? true :false);
     compo_setid(textbox,COMPO_ID_PIC_UNIT);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_START_MEAR]));
@@ -613,7 +612,7 @@ compo_form_t *func_heartrate_form_create(void)
         crc = crc + heart_date[i];
     }
     textbox = compo_textbox_create(frm, strlen(i18n[STR_NO_DATA]));///
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,210 + 40 / 2,300,46);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,230 + 40 / 2,300,46);
     compo_textbox_set_visible(textbox,crc ? false :true);
     compo_textbox_set_alpha(textbox,180);
     compo_textbox_set(textbox,i18n[STR_NO_DATA]);
@@ -871,6 +870,7 @@ static void func_heart_layout_init(u8 state)
     compo_textbox_t *text_time = compo_getobj_byid(COMPO_ID_TXT_TMEE);
     compo_textbox_t *text_value = compo_getobj_byid(COMPO_ID_TXT_VALUE);
     compo_textbox_t *text_start = compo_getobj_byid(COMPO_ID_TXT_START);
+    compo_textbox_t *text_uint = compo_getobj_byid(COMPO_ID_PIC_UNIT);
 
     compo_button_t *btn_start = compo_getobj_byid(COMPO_ID_BTN_START);
 
@@ -898,7 +898,7 @@ static void func_heart_layout_init(u8 state)
     compo_textbox_t *text_static_value = compo_getobj_byid(COMPO_ID_TXT_DATE);
     compo_textbox_t *txt_uint1 = compo_getobj_byid(COMPO_ID_TXT_UINT);
     compo_chartbox_t* chart_sta  = compo_getobj_byid(COMPO_ID_TXT_CHART);
-
+    area_t txt_leng = {0};
     switch (state)
     {
         case HEART_STA_IDLE:
@@ -906,7 +906,10 @@ static void func_heart_layout_init(u8 state)
             compo_textbox_set_visible(text_tip,true);
             compo_textbox_set_visible(text_time,true);
             compo_textbox_set_visible(text_value,true);
-            compo_textbox_set(text_start,"开始测量");
+            txt_leng = widget_text_get_area(text_value->txt);
+            compo_textbox_set_location(text_uint,102+txt_leng.wid,106,100, widget_text_get_max_height());
+            compo_textbox_set_visible(text_uint,true);
+            compo_textbox_set(text_start,i18n[STR_START_MEAR]);
             compo_textbox_set_visible(text_start,true);
             compo_button_set_visible(btn_start, true);
             compo_textbox_set_visible(max_value,true);
@@ -948,6 +951,7 @@ static void func_heart_layout_init(u8 state)
             compo_picturebox_set_visible(picbox_chart,false);
             compo_textbox_set_visible(txt_nodate,false);
             widget_set_visible(chart->chart, false);
+            compo_textbox_set_visible(text_uint,false);
 
             compo_textbox_set_visible(text_sta_value,false);
             compo_picturebox_set_visible(picbox_sta_bg,false);
@@ -971,7 +975,10 @@ static void func_heart_layout_init(u8 state)
             compo_textbox_set_visible(text_tip,true);
             compo_textbox_set_visible(text_time,true);
             compo_textbox_set_visible(text_value,true);
-            compo_textbox_set(text_start,"重新测量");
+            txt_leng = widget_text_get_area(text_value->txt);
+            compo_textbox_set_location(text_uint,102+txt_leng.wid,106,100, widget_text_get_max_height());
+            compo_textbox_set_visible(text_uint,true);
+            compo_textbox_set(text_start,i18n[STR_AGAIN]);
             compo_textbox_set_visible(text_start,true);
             compo_button_set_visible(btn_start, true);
             compo_textbox_set_visible(max_value,true);
@@ -1006,6 +1013,7 @@ static void func_heart_layout_init(u8 state)
             compo_textbox_set_visible(text_time,false);
             compo_textbox_set_visible(text_value,false);
             compo_textbox_set_visible(text_start,false);
+            compo_textbox_set_visible(text_uint,false);
             compo_button_set_visible(btn_start, false);
             compo_textbox_set_visible(max_value,false);
             compo_textbox_set_visible(min_value,false);
@@ -1037,6 +1045,7 @@ static void func_heart_layout_init(u8 state)
             compo_textbox_set_visible(text_tip,false);
             compo_textbox_set_visible(text_time,false);
             compo_textbox_set_visible(text_value,false);
+            compo_textbox_set_visible(text_uint,false);
             compo_textbox_set_visible(text_start,false);
             compo_button_set_visible(btn_start, false);
             compo_textbox_set_visible(max_value,false);
@@ -1170,7 +1179,7 @@ static void func_heartrate_click_handler(void)
     {
         case COMPO_ID_BTN_START:
         {
-            if(f_heartrate->heart_state == HEART_STA_IDLE)
+            if(f_heartrate->heart_state == HEART_STA_IDLE || f_heartrate->heart_state == HEART_STA_SUCCSEE)
             {
                 f_heartrate->ptm->move_offset = - (GUI_SCREEN_HEIGHT / 8); //系统标题栏高度
                 //compo_page_move_process(f_heartrate->ptm);
