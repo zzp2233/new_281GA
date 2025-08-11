@@ -23,6 +23,7 @@ typedef struct f_women_health_t_
     u32 res_addr;
     u8  state;
     bool open_flag;
+    u32 tick;
 } f_women_health_t;
 
 enum
@@ -812,6 +813,22 @@ compo_form_t *func_women_health_form_create(void)
 //女性健康功能事件处理
 static void func_women_health_process(void)
 {
+    f_women_health_t *f_women_health = (f_women_health_t*)func_cb.f_cb;
+    static u8 cycle_temp[7] = {0};
+    if (tick_check_expire(f_women_health->tick, 100))
+    {
+        f_women_health->tick = tick_get();
+        ute_menstrual_cycle_param_t periodParam;
+        uteModuleMenstrualCycleGetParam(&periodParam);
+        u8 crc = memcmp(&periodParam,cycle_temp,sizeof(cycle_temp));
+        if(crc)
+        {
+            memcpy(cycle_temp,&periodParam,sizeof(cycle_temp));
+            compo_form_destroy(func_cb.frm_main);
+            func_cb.frm_main = func_women_health_form_create();
+            return;
+        }
+    }
     func_process();
 }
 //女性健康功能消息处理
@@ -834,7 +851,6 @@ static void func_women_health_message(size_msg_t msg)
             break;
 
         case MSG_SYS_500MS:
-            func_women_health_update();
             break;
 
         default:
