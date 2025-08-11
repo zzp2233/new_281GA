@@ -256,7 +256,7 @@ static const compo_listbox_item_t tbl_setting_list[] =
 #endif
     {STR_SETTING_UP,                     UI_BUF_I341001_28_SET_ICON_RAISE_THE_WRIST_BIN,         .func_sta = FUNC_SET_SUB_WRIST},  //抬腕亮屏
     {STR_SOUND_AND_VIBRATION,            UI_BUF_I341001_28_SET_ICON_RING_BIN,                    .func_sta = FUNC_SET_SUB_SAV},  //声音
-    {STR_SETTING,                        UI_BUF_I341001_28_SET_ICON_CARD_SETTINGS_BIN,           .func_sta = FUNC_CARD_SETTING}, //卡片设置
+    {STR_SETTING_CARD,                   UI_BUF_I341001_28_SET_ICON_CARD_SETTINGS_BIN,           .func_sta = FUNC_CARD_SETTING}, //卡片设置
     {STR_SWITCH_EFFECT,                  UI_BUF_I341001_28_SET_ICON_TOGGLE_EFFECT_BIN,           .func_sta = FUNC_SWITCH_DESIGOR},  //切换效果
 #if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
     {STR_COVER_SCREEN,                   UI_BUF_I341001_28_SET_ICON_COVER_SCREEN_BIN,            .func_sta = FUNC_SET_COVER_SCREEN},  //覆盖息屏
