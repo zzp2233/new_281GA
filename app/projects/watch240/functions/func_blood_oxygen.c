@@ -355,7 +355,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
     compo_form_t *frm = compo_form_create(true);
     uint8_t oxygen_max;
     uint8_t oxygen_min;
-    uint8_t oxygen_val = uteModuleBloodoxygenGetValue();
+    uint8_t oxygen_val = (uteModuleBloodoxygenGetValue() == 255) ? 0 : uteModuleBloodoxygenGetValue();
     ute_module_bloodoxygen_test_time_t time;
 
     // //设置标题栏
@@ -369,9 +369,12 @@ compo_form_t *func_blood_oxygen_form_create(void)
     compo_setid(picbox,COMPO_ID_PIC_BG);
 
     compo_textbox_t *textbox;
+    widget_page_t *widget_page = widget_page_create(frm->page_body);
+    widget_set_location(widget_page, GUI_SCREEN_CENTER_X,146,GUI_SCREEN_WIDTH,70);
+    widget_page_scale_to(widget_page,GUI_SCREEN_WIDTH * 0.8,70 * 0.8);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_LAST_UPDATED]));///
-    compo_textbox_set_location(textbox,28,146,133,46);
+    textbox = compo_textbox_create_for_page(frm,widget_page, 30);
+    compo_textbox_set_location(textbox,20,30,230,46);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_visible(textbox,oxygen_val ? true :false);
     compo_textbox_set_alpha(textbox,180);
@@ -379,14 +382,15 @@ compo_form_t *func_blood_oxygen_form_create(void)
     snprintf(txt_buf,sizeof(txt_buf),"%s:",i18n[STR_LAST_UPDATED]);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_TXT_TMEE_TIP);
+    area_t txt_leng = widget_text_get_area(textbox->txt);
 
-    textbox = compo_textbox_create(frm, 20);
-    uteModuleBloodoxygenGetLastTestTime(&time);
+    textbox = compo_textbox_create_for_page(frm,widget_page, 20);
+    uteModuleHeartGetLastTestTime(&time);
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
     compo_textbox_set_visible(textbox,oxygen_val ? true :false);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,165,146,133,46);
+    compo_textbox_set_location(textbox,30 + txt_leng.wid,30,133,46);
     compo_textbox_set_alpha(textbox,180);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_TXT_TMEE);
@@ -406,7 +410,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_TXT_VALUE);
 
-    area_t txt_leng = widget_text_get_area(textbox->txt);
+    txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, 2);
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -423,7 +427,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
     compo_setid(textbox,COMPO_ID_TXT_START);
 
     compo_button_t *btn = compo_button_create(frm);///重新/测量按钮
-    compo_button_set_location(btn,GUI_SCREEN_CENTER_X,390 + 40 / 2, 150, 80);
+    compo_button_set_location(btn,GUI_SCREEN_CENTER_X,392 + 44 / 2, 300, 80);
     compo_setid(btn,COMPO_ID_BTN_START);
 
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_ABOUT_BIN);//////关于
@@ -500,7 +504,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
         crc = crc + oxygen_date[i];
     }
     textbox = compo_textbox_create(frm, strlen(i18n[STR_NO_DATA]));
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,210 + 40 / 2,300,46);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,230 + 40 / 2,300,46);
     compo_textbox_set_visible(textbox,crc ? false :true);
     compo_textbox_set_alpha(textbox,180);
     compo_textbox_set(textbox,i18n[STR_NO_DATA]);
@@ -603,7 +607,7 @@ static void func_blood_oxygen_date_refresh(void)
     char txt_buf[20];
     uint8_t oxygen_max;
     uint8_t oxygen_min;
-    uint8_t oxygen_val = uteModuleBloodoxygenGetValue();
+    uint8_t oxygen_val = (uteModuleBloodoxygenGetValue() == 255 ) ? 0 : uteModuleBloodoxygenGetValue();
     ute_module_bloodoxygen_test_time_t time;
     uteModuleBloodoxygenGetMinMaxValue(&oxygen_min,&oxygen_max);
 
@@ -2301,18 +2305,24 @@ static void func_blood_oxygen_process(void)
             if (!uteModuleBloodoxygenIsWear() && !uteModuleBloodoxygenIsTesting() &&(time_count / 10 > TIME_OUT / 10))
             {
                 time_count = 0;
-                f_bo->blood_oxygen_state = BO_STA_UNWEAR;
+                //f_bo->blood_oxygen_state = BO_STA_UNWEAR;
                 uteModuleBloodoxygenStopSingleTesting();
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+                u8 msg_flag = msgbox(i18n[STR_PLEASE_WEAR], NULL, NULL, MSGBOX_MODE_BTN_OK, MSGBOX_MSG_TYPE_NONE);
+                f_bo->blood_oxygen_state = BO_STA_IDLE;
                 func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
+                return;
             }
             else if (uteModuleBloodoxygenIsWear() && (time_count / 10 > (TIME_OUT / 2)) && (!bsp_sensor_spo2_data_get()))
             {
                 time_count = 0;
-                f_bo->blood_oxygen_state = BO_STA_FAIL;
+                //f_bo->blood_oxygen_state = BO_STA_FAIL;
                 uteModuleBloodoxygenStopSingleTesting();
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+                u8 msg_flag = msgbox(i18n[STR_WEAR_CHECK], NULL, NULL, MSGBOX_MODE_BTN_OK, MSGBOX_MSG_TYPE_NONE);
+                f_bo->blood_oxygen_state = BO_STA_IDLE;
                 func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
+                return;
             }
             else if(uteModuleBloodoxygenIsTesting() && uteModuleBloodoxygenIsWear() && bsp_sensor_spo2_data_get() && time_count / 10 >= TIME_OUT)
             {
