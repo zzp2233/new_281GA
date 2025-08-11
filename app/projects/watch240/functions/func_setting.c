@@ -291,10 +291,19 @@ compo_form_t *func_set_sub_list_form_create(void)
     compo_listbox_set_item_height(listbox, 114);
     compo_setid(listbox, COMPO_ID_LISTBOX);
 
+    compo_picturebox_t *pic;
+    compo_shape_t *shape;
     for(int i=0; i<SET_LIST_CNT; i++)
     {
-        compo_picturebox_t *pic = compo_picturebox_create_for_page(frm, listbox->page, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
-        compo_picturebox_set_pos(pic, 336, 110/2 + i*128);
+        pic = compo_picturebox_create_for_page(frm, listbox->page, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
+        compo_picturebox_set_pos(pic, 340, 110/2 + i*128);
+
+        if (i > 0)
+        {
+            shape = compo_shape_create_for_page(frm, listbox->page, COMPO_SHAPE_TYPE_RECTANGLE); //画线
+            compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, listbox->line_height_total * i - listbox->line_space / 2, 320, 1);
+            compo_shape_set_color(shape, make_color(0x29, 0x29, 0x29));
+        }
     }
 
     u8 set_idx = sys_cb.set_idx;

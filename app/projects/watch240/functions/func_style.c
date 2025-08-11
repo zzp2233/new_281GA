@@ -401,14 +401,14 @@ enum
 //风格列表tbl
 static const compo_listbox_item_t tbl_style_list[] =
 {
-    {STR_STYLE_LIST_1,          UI_BUF_I341001_28_SET_THEME_03_BIN,             .menu_style = MENU_STYLE_LIST},   //列表
-    {STR_GONG_GE,               UI_BUF_I341001_28_SET_THEME_02_BIN,             .menu_style = MENU_STYLE_SUDOKU},   //宫格
     {STR_STYLE_HONEYCOMB,       UI_BUF_I341001_28_SET_THEME_00_BIN,             .menu_style = MENU_STYLE_HONEYCOMB},  //蜂窝
+    {STR_STYLE_LIST_1,          UI_BUF_I341001_28_SET_THEME_03_BIN,             .menu_style = MENU_STYLE_LIST},   //列表
+    {STR_GONG_GE,               UI_BUF_I341001_28_SET_THEME_02_BIN,             .menu_style = MENU_STYLE_SUDOKU},   //九宫格
     //{STR_SPHERE,                UI_BUF_I341001_28_SET_THEME_07_BIN,                           .menu_style = MENU_STYLE_FOOTBALL}, //球体
     //{STR_CHECKERBOARD,          UI_BUF_I341001_28_SET_THEME_06_BIN,                           .menu_style = MENU_STYLE_GRID},  //棋盘
     {STR_HALO,                  UI_BUF_I341001_28_SET_THEME_01_BIN,             .menu_style = MENU_STYLE_KALE}, //光环
-    {STR_EXTRACTOR,             UI_BUF_I341001_28_SET_THEME_10_BIN,             .menu_style = MENU_STYLE_CUM_RING2},//环形1
-    {STR_STAR_TRAILS,           UI_BUF_I341001_28_SET_THEME_11_BIN,             .menu_style = MENU_STYLE_CUM_RING1},//环形1
+    {STR_EXTRACTOR,             UI_BUF_I341001_28_SET_THEME_10_BIN,             .menu_style = MENU_STYLE_CUM_RING2},//环形2拨轮
+    {STR_STAR_TRAILS,           UI_BUF_I341001_28_SET_THEME_11_BIN,             .menu_style = MENU_STYLE_CUM_RING1},//环形1星轨
     //{STR_STYLE_SKYRER,          UI_BUF_I341001_28_SET_THEME_08_BIN,                           .menu_style = MENU_STYLE_SKYRER},   //天圆地方
     //{STR_STYLE_GRID_1,          UI_BUF_I341001_28_SET_THEME_09_BIN,                           .menu_style = MENU_STYLE_CUM_GRID}, //网格
     {STR_STYLE_WATERFALL,       UI_BUF_I341001_28_SET_THEME_05_BIN,             .menu_style = MENU_STYLE_WATERFALL},  //瀑布
@@ -460,6 +460,14 @@ compo_form_t *func_style_form_create(void)
 
     compo_listbox_set_focus_byidx(listbox, 1);
     compo_listbox_update(listbox);
+
+    compo_shape_t *shape;
+    for (uint8_t i = 1; i < SET_LIST_CNT; i++)
+    {
+        shape = compo_shape_create_for_page(frm, listbox->page, COMPO_SHAPE_TYPE_RECTANGLE); //画线
+        compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, listbox->line_height_total * i - listbox->line_space / 2, 320, 1);
+        compo_shape_set_color(shape, make_color(0x29, 0x29, 0x29));
+    }
 
     return frm;
 }
@@ -1054,7 +1062,7 @@ static void func_style_process(void)
 {
     f_style_t *f_set = (f_style_t *)func_cb.f_cb;
     compo_listbox_move(f_set->listbox);
-    compo_listbox_update(f_set->listbox);
+    //compo_listbox_update(f_set->listbox);
     func_process();
 }
 
