@@ -298,6 +298,10 @@ void func_women_health_update(void)
             uteModuleCharencodeReplaceSubString( i18n[STR_DAYS_TO_FERTILE_WINDOWS],tmp_buf,"##",tmp_buf_number);
             compo_textbox_set(date_next_txt, tmp_buf);
             compo_textbox_set_visible(date_next_txt, true);
+            compo_textbox_set_location(date_next_txt, GUI_SCREEN_CENTER_X,
+                                       40*4 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                                       GUI_SCREEN_WIDTH-30, widget_text_get_height());
+
         }
         else if ((diffDays > (periodParam.cycleDays - 19)) && (diffDays <= (periodParam.cycleDays - 9)))
         {
@@ -320,6 +324,9 @@ void func_women_health_update(void)
 
             compo_textbox_set(date_next_txt, tmp_buf);
             compo_textbox_set_visible(date_next_txt, true);
+            compo_textbox_set_location(date_next_txt, GUI_SCREEN_CENTER_X,
+                                       40*4 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                                       GUI_SCREEN_WIDTH-30, widget_text_get_height());
 
         }
         else if(diffDays > (periodParam.cycleDays - 9) && (diffDays <= periodParam.cycleDays))
@@ -331,6 +338,9 @@ void func_women_health_update(void)
 
             compo_textbox_set(date_next_txt, tmp_buf);
             compo_textbox_set_visible(date_next_txt, true);
+            compo_textbox_set_location(date_next_txt, GUI_SCREEN_CENTER_X,
+                                       40*2 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                                       GUI_SCREEN_WIDTH-30, widget_text_get_height());
             compo_textbox_set_visible(date_txt, false);
             compo_textbox_set_visible(period_txt, false);
         }
@@ -483,7 +493,7 @@ compo_form_t *func_women_health_form_create(void)
     //月经期/易孕期 文本
     text = compo_textbox_create(frm, 100);
     compo_textbox_set_location(text, GUI_SCREEN_CENTER_X,
-                               widget_text_get_height()*2 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                               40*2 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
                                GUI_SCREEN_WIDTH-30, widget_text_get_height());
     compo_textbox_set_visible(text, false);
     // compo_textbox_set(text, "易孕期");      //test
@@ -493,7 +503,7 @@ compo_form_t *func_women_health_form_create(void)
     //第x天 文本
     text = compo_textbox_create(frm, 20);
     compo_textbox_set_location(text, GUI_SCREEN_CENTER_X,
-                               widget_text_get_height()*3 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                               40*3 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
                                GUI_SCREEN_WIDTH-30, widget_text_get_height());
     // compo_textbox_set(text, "第x天");           //test
     compo_textbox_set_visible(text, false);
@@ -502,7 +512,7 @@ compo_form_t *func_women_health_form_create(void)
     //距离XX期X天
     text = compo_textbox_create(frm, 100);
     compo_textbox_set_location(text, GUI_SCREEN_CENTER_X,
-                               widget_text_get_height()*4 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                               40*4 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
                                GUI_SCREEN_WIDTH-30, widget_text_get_height());
     // compo_textbox_set(text, "距离xx期x天");     //test
     compo_textbox_set_visible(text, false);
