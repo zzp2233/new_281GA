@@ -686,7 +686,14 @@ compo_form_t *func_heartrate_form_create(void)
     compo_setid(textbox,COMPO_ID_TXT_REST);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleHeartrGetCurrDayStaticHeartData());
+    if( uteModuleHeartrGetCurrDayStaticHeartData() > 0 && uteModuleHeartrGetCurrDayStaticHeartData() != 255)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleHeartrGetCurrDayStaticHeartData());
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"--");
+    }
     textbox = compo_textbox_create(frm, 3 );///次/分 数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_54_BIN);
     compo_textbox_set_pos(textbox,24,481);
@@ -849,7 +856,14 @@ static void func_blood_heart_date_refresh(void)
         compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x74,0x00));
     }
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleHeartrGetCurrDayStaticHeartData());
+    if( uteModuleHeartrGetCurrDayStaticHeartData() > 0 && uteModuleHeartrGetCurrDayStaticHeartData() != 255)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleHeartrGetCurrDayStaticHeartData());
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"--");
+    }
     compo_textbox_set_visible(text_sta_value, true);
     compo_textbox_set(text_sta_value,txt_buf);
     memset(txt_buf,0,sizeof(txt_buf));
