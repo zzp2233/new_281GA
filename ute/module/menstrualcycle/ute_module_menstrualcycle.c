@@ -331,7 +331,7 @@ uint8_t uteModuleMenstrualCycleGetStatusByTime(uint16_t year, uint8_t month, uin
     }
     else
     {
-        judgeDays = uteModuleMenstrualCycleData.cycleDays - (abs(diffDays) % uteModuleMenstrualCycleData.cycleDays);
+        judgeDays = (uteModuleMenstrualCycleData.cycleDays - (abs(diffDays) % uteModuleMenstrualCycleData.cycleDays) ) % uteModuleMenstrualCycleData.cycleDays;
         // menstrualStatus = 0;
         // UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "The current time is wrong because it is less than the last time !!!");
     }
