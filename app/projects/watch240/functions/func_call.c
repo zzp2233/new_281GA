@@ -129,7 +129,7 @@ compo_form_t *func_call_form_create(void)
     compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_TITLE_NORMAL);
     compo_listbox_set(listbox, uteModuleCallBtIsPowerOn() ? tbl_call_list : tbl_call_list1, uteModuleCallBtIsPowerOn() ? CALL_LIST_CNT : CALL_LIST_CNT1);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
-    compo_listbox_set_item_width(listbox, 348);
+    compo_listbox_set_item_width(listbox, 320);
     compo_setid(listbox, COMPO_ID_LISTBOX);
 
     compo_picturebox_t *pic = compo_picturebox_create_for_page(frm, listbox->page, uteModuleCallBtIsPowerOn() ? UI_BUF_I341001_28_SET_SWITCH_OPEN_BUTTON_BIN : UI_BUF_I341001_28_SET_SWITCH_CLOSE_BUTTON_BIN);

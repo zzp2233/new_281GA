@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-07 15:39:11
+*@date   2025-08-11 10:55:20
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -68,8 +68,8 @@ enum
     STR_FIND_PHONE, // 找手机
     STR_GAME, // 游戏
     STR_SETTING, // 设置
-    STR_SETTING_LIGHT, // 亮度调节
-    STR_SETTING_DOUSING, // 亮屏时长
+    STR_SETTING_LIGHT, // 显示与亮度
+    STR_SETTING_DOUSING, // 自动息屏
     STR_LIGHT_ALWAYS, // 常亮
     STR_SETTING_UP, // 抬腕亮屏
     STR_SETTING_DISTURD, // 勿扰模式
@@ -158,7 +158,7 @@ enum
     STR_SET_STEP_COUNT, // 步数
     STR_SET_DISTANCE, // 距离
     STR_GOAL_ACHIEVE, // 目标达成
-    STR_SEDENTARY_REMIND, // 起来活动一下吧
+    STR_SEDENTARY_REMIND, // 起来活动一下吧!
     STR_DEEP_SLEEP, // 深睡
     STR_LIGHT_SLEEP, // 浅睡
     STR_ALWAKE_SLEEP, // 清醒
@@ -169,9 +169,9 @@ enum
     STR_ONCE, // 单次
     STR_EVERY_DAY, // 每天
     STR_NO_CLOCK, // 无闹钟
-    STR_SURE_OFF, // 确认关机?
+    STR_SURE_OFF, // 是否关机?
     STR_SURE_RESET, // 恢复出厂设置将清空数据，是否继续？
-    STR_SURE_REBOOT, // 确认重启？
+    STR_SURE_REBOOT, // 是否重启？
     STR_FLY_BIRD, // 飞鸟游戏
     STR_IN_CALL, // 正在呼出...
     STR_CALL_ME, // 来电
@@ -189,7 +189,7 @@ enum
     STR_SLIDE_CALL, // 滑动呼叫
     STR_NO_DATA, // 无数据
     STR_BLOOD_OXYGEN_UINT, // 血氧饱和度
-    STR_GONG_GE, // 宫格
+    STR_GONG_GE, // 九宫格
     STR_SPHERE, // 球体
     STR_CHECKERBOARD, // 棋盘
     STR_HALO, // 光环
@@ -197,7 +197,7 @@ enum
     STR_DEL, // 删除
     STR_CLEAR, // 清除
     STR_CLEAR_ALL, // 全部清除
-    STR_DIAL_SWICTH, // 更换表盘
+    STR_DIAL_SWICTH, // 表盘
     STR_QRCODE, // 二维码
     STR_START, // 开始
     STR_STOP, // 停止
@@ -288,7 +288,7 @@ enum
     STR_INDONESUAN, // Indonesia
     STR_MALAYSIA, // Melayu
     STR_VIETNAMESE, // Tiếng Việt
-    STR_LOW_BATTERY_MODE, // 电量剩余##%，是否开启省电模式？
+    STR_LOW_BATTERY_MODE, // 电量低于##%
     STR_SILENT_MODE_PROMAT, // 在静音模式下，来电无铃声提醒（闹钟除外）。
     STR_BREATHE_EXPLAIN, // 请保持静止，将注意力集中在呼吸上。
     STR_MOOD_EXPLAIN1, // 压力在心理学上指精神上束缚和紧张的感受，适当压力有助于提高工作和学习的效率，压力过大则会影响到身心健康。压力指标是通过心率变异性(HRV)的数值变化进行计算，用来评定身体状态改变的指标。
@@ -302,7 +302,7 @@ enum
     STR_NORMAL, // 正常
     STR_MEDIUM, // 中等
     STR_HIGH, // 偏高
-    STR_VBRATION, // 振动强度
+    STR_VBRATION, // 震动强度
     STR_SOUND_AND_VIBRATION, // 声音和震动
     STR_HIGH_1, // 高
     STR_MIDDLE, // 中
@@ -343,7 +343,7 @@ enum
     STR_BINDING_SUCC, // 绑定成功
     STR_BINDING_FAIL, // 绑定失败
     STR_BATTER_REMIND, // 开启后，将缩短电池续航时间。
-    STR_AOD_DAIL, // 熄屏表盘
+    STR_AOD_DAIL, // 息屏表盘
     STR_EFFECT, // 生效时段
     STR_CHARGING, // 充电中
     STR_CHARGING_COMPLETED, // 充电完成
@@ -517,7 +517,7 @@ enum
     STR_CAN_ADD, // 可添加
     STR_LANGUAGE_FA, // فارسی
     STR_DINNER_PARTY, // 聚餐
-    STR_DRINK_TIP, // 改喝水了！
+    STR_DRINK_TIP, // 该喝水了！
     STR_DECLARE, // 说明
     STR_BT_NAME, // 蓝牙名称
     STR_DEV_VERSION, // 设备版本
@@ -533,6 +533,9 @@ enum
     STR_HIGHT_RECORD, // 最高记录
     STR_ALWAS_DISPLAY, // 息屏显示
     STR_SPEED, // 速度
+    STR_SETTING_CARD, // 卡片设置
+    STR_BRIGHTNESS, // 亮度
+    STR_MEDIA_SWITCH, // 开启该功能并与手机配对后，手机媒体音频会在手表播出。
 };
 
 extern const char * const *i18n;

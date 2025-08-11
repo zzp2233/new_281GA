@@ -487,6 +487,9 @@ void func_set_sub_language_list_icon_click(void)
 #else
 compo_form_t *func_set_sub_language_form_create(void)
 {
+    compo_form_t *frm = compo_form_create(true);
+
+    return frm;
 }
 void func_set_sub_language_list_icon_click(void)
 {

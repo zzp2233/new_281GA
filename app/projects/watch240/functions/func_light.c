@@ -419,7 +419,7 @@ compo_form_t *func_light_form_create(void)
 
     //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, i18n[STR_SETTING_LIGHT]);
+    compo_form_set_title(frm, i18n[STR_BRIGHTNESS]);
     //亮度
     compo_picturebox_t *light_pic = compo_picturebox_create(frm, UI_BUF_I341001_28_SET_BRIGHTNESS_BIN);
     compo_setid(light_pic, COMPO_ID_LIGHT_PIC);
