@@ -548,7 +548,7 @@ compo_form_t *func_heartrate_form_create(void)
     compo_setid(textbox,COMPO_ID_PIC_UNIT);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_START_MEAR]));
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,390 + 40 / 2,300,46);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,392 + 44 / 2,300,46);
     compo_textbox_set(textbox,i18n[STR_START_MEAR]);
     compo_textbox_set_forecolor(textbox,make_color(0xff,0x74,0x00));
     compo_setid(textbox,COMPO_ID_TXT_START);
@@ -569,7 +569,7 @@ compo_form_t *func_heartrate_form_create(void)
     textbox = compo_textbox_create(frm, 10);///最高数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,75,350,100,56);
+    compo_textbox_set_location(textbox,75,344,100,56);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_MAX_VLA);
 
@@ -586,7 +586,7 @@ compo_form_t *func_heartrate_form_create(void)
     textbox = compo_textbox_create(frm, 10);///最低数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,240,350,100,56);
+    compo_textbox_set_location(textbox,240,344,100,56);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_MIN_VLA);
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_ICON_MAX_1_BIN);
@@ -679,7 +679,7 @@ compo_form_t *func_heartrate_form_create(void)
     //第二页
 ////////////////////////////////////////////////////////////////
     textbox = compo_textbox_create(frm, strlen(i18n[STR_RESTING_HEART]) );///静态心率
-    compo_textbox_set_location(textbox,24,455,245, widget_text_get_max_height());
+    compo_textbox_set_location(textbox,24,455,320, widget_text_get_max_height());
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_forecolor(textbox,make_color(0xff,0x74,0x00));
     compo_textbox_set(textbox,i18n[STR_RESTING_HEART]);

@@ -450,7 +450,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
     textbox = compo_textbox_create(frm, 10);///最高数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,75,350,100,56);
+    compo_textbox_set_location(textbox,75,344,100,56);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_MAX_VLA);
 
@@ -468,7 +468,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
     textbox = compo_textbox_create(frm, 10);///最低数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,240,350,100,56);
+    compo_textbox_set_location(textbox,240,344,100,56);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_MIN_VLA);
 
