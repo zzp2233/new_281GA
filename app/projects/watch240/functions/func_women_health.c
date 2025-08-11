@@ -197,17 +197,16 @@ void func_women_health_update(void)
     int menstual_year = year_high + periodParam.lastTimestamp[1];
     uint16_t mon_day_count = uteModuleMenstrualCycleJudgeMonthDay(display_year, display_month);
     uint8_t week_day = uteModuleMenstrualCycleWeekDay(display_year, display_month);
-
     int day = current_checked_btn_id + 1 - COMPO_ID_BTN_DATE;
     int diffDays = uteModuleMenstrualCycleGetDiffDay(menstual_year, periodParam.lastTimestamp[2], periodParam.lastTimestamp[3],display_year,display_month,day);
-    //if (diffDays >= 0)
+    if (diffDays >= - week_day - 1)
     {
         diffDays = diffDays % periodParam.cycleDays + 1;
     }
-    //else
-    //{
-    //    diffDays = periodParam.cycleDays - (abs(diffDays) % periodParam.cycleDays) + 1;
-    //}
+    else
+    {
+        diffDays = (periodParam.cycleDays - (abs(diffDays) % periodParam.cycleDays)) % periodParam.cycleDays + 1;
+    }
     uint16_t mon_day_count_btn_id = mon_day_count - 1 + COMPO_ID_BTN_DATE;
 
     compo_textbox_t* period_txt = compo_getobj_byid(COMPO_ID_PERIOD_TEXT);          //易孕期、月经期文本
@@ -319,18 +318,18 @@ void func_women_health_update(void)
             memset(tmp_buf, 0, sizeof(tmp_buf));
             sprintf(tmp_buf, "%s%d%s",
                     "距下次月经期",
-                    periodParam.cycleDays - (diffDays),
+                    periodParam.cycleDays - (diffDays) + 1,
                     "天");
             compo_textbox_set(date_next_txt, tmp_buf);
             compo_textbox_set_visible(date_next_txt, true);
 
         }
-        else if(diffDays > (periodParam.cycleDays - 9) && (diffDays + week_day) <= mon_day_count)
+        else if(diffDays > (periodParam.cycleDays - 9) && (diffDays <= periodParam.cycleDays))
         {
             memset(tmp_buf, 0, sizeof(tmp_buf));
             sprintf(tmp_buf, "%s%d%s",
                     "距下次月经期",
-                    periodParam.cycleDays - (diffDays),
+                    periodParam.cycleDays - (diffDays) + 1,
                     "天");
             compo_textbox_set(date_next_txt, tmp_buf);
             compo_textbox_set_visible(date_next_txt, true);
@@ -342,7 +341,7 @@ void func_women_health_update(void)
             memset(tmp_buf, 0, sizeof(tmp_buf));
             sprintf(tmp_buf, "%s%d%s",
                     "距离月经期",
-                    - diffDays,
+                    1 - diffDays,
                     "天");
             compo_textbox_set(date_txt, tmp_buf);
             compo_textbox_set_forecolor(date_txt, make_color(253,94,181));
