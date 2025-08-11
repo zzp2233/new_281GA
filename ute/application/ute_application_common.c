@@ -932,7 +932,9 @@ void uteApplicationCommonStartPowerOffMsg(void)
         return;
     }
     // uteModuleCountDownStop();
-    // uteModuleLocalRingtoneSaveData();//关机的时候保存一次本地铃声配置
+#if UTE_MODULE_LOCAL_RINGTONE_VOLUME_SET
+    uteModuleLocalRingtoneSaveData();//关机的时候保存一次本地铃声配置
+#endif
 // #if UTE_MODULE_SCREENS_POWEROFF_SUPPORT
 //     uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_POWEROFF_ID, 0, __func__);
 // #else

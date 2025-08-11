@@ -18,6 +18,7 @@ enum
     COMPO_ID_CLOCK_SWITCH,
     COMPO_ID_CLOCK_STYLE,
     COMPO_ID_CLOCK_TIME,
+    COMPO_ID_TEXT,
     COMPO_ID_MAX,
 };
 typedef struct f_bright_set_list_t_
@@ -110,10 +111,10 @@ compo_form_t *func_bright_set_form_create(void)
 
     compo_cardbox_icon_set_pos(cardbox, 0, 320-20/2-160, 0);
     compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
-    compo_cardbox_text_scroll_process(cardbox, true);
-    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 200, 48);
+    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 280, 48);
     compo_cardbox_text_set(cardbox, 0, i18n[STR_SETTING_LIGHT]);
     compo_cardbox_text_set_align_center(cardbox, 0, false);
+    compo_cardbox_text_scroll_process(cardbox, true);
 
 
     //自动息屏
@@ -126,19 +127,19 @@ compo_form_t *func_bright_set_form_create(void)
 
     compo_cardbox_icon_set_pos(cardbox, 0, 320-20/2-160, 0);
     compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
-    compo_cardbox_text_scroll_process(cardbox, true);
-    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-39, 200, 48);
+    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-39, 280, 48);
     compo_cardbox_text_set(cardbox, 0, i18n[STR_SETTING_DOUSING]);
     compo_cardbox_text_set_align_center(cardbox, 0, false);
+    compo_cardbox_text_scroll_process(cardbox, true);
 
     char second[4] = {0};
     char str_buf[10] = {0};
     snprintf(second, sizeof(second), "%d", uteModuleGuiCommonGetDisplayOffTime());
     uteModuleCharencodeReplaceSubString(i18n[STR_SECOND_JOINT], str_buf, "##", second);
-    compo_cardbox_text_scroll_process(cardbox, true);
-    compo_cardbox_text_set_location(cardbox, 1, -GUI_SCREEN_CENTER_X+24, 4, 200, 48);
+    compo_cardbox_text_set_location(cardbox, 1, -GUI_SCREEN_CENTER_X+24, 4, 240, 48);
     compo_cardbox_text_set(cardbox, 1, str_buf);
     compo_cardbox_text_set_align_center(cardbox, 1, false);
+    compo_cardbox_text_scroll_process(cardbox, true);
 
 
     //息屏显示
@@ -151,19 +152,21 @@ compo_form_t *func_bright_set_form_create(void)
 
     compo_cardbox_icon_set_pos(cardbox, 0, 320-62/2-160, 0);
     compo_cardbox_icon_set(cardbox, 0, OFF_PIC);
-    compo_cardbox_text_scroll_process(cardbox, true);
-    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 200, 48);
+    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 240, 48);
     compo_cardbox_text_set(cardbox, 0, i18n[STR_ALWAS_DISPLAY]);
     compo_cardbox_text_set_align_center(cardbox, 0, false);
+    compo_cardbox_text_scroll_process(cardbox, true);
 
-    compo_textbox_t *textbox = compo_textbox_create(frm, 50);//strlen(i18n[STR_SILENT_MODE_PROMAT]));
-    compo_textbox_set_location(textbox, 24, 388+50, 320, 110);
+    compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_BATTER_REMIND]));
+    compo_textbox_set_location(textbox, 24, 388+50, 320, 200);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_multiline(textbox, true);
     widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
-    compo_textbox_set(textbox, i18n[STR_BATTER_REMIND]);//i18n[STR_SILENT_MODE_PROMAT]);
+    compo_textbox_set(textbox, i18n[STR_BATTER_REMIND]);
     compo_textbox_set_forecolor(textbox,make_color(102, 102, 102));
-    compo_textbox_set_visible(textbox, false);
+    compo_textbox_set_visible(textbox, uteModuleGuiCommonIsScreenSaverSetOn() ? false : true);
+    compo_setid(textbox, COMPO_ID_TEXT);
+
 
     //息屏表盘
     cardbox = compo_cardbox_create(frm, 1, 1, 1, 320, 116);
@@ -175,11 +178,11 @@ compo_form_t *func_bright_set_form_create(void)
 
     compo_cardbox_icon_set_pos(cardbox, 0, 320-20/2-160, 0);
     compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
-    compo_cardbox_text_scroll_process(cardbox, true);
-    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 200, 48);
-    compo_cardbox_text_set(cardbox, 0,i18n[STR_ALWAS_DISPLAY]);
+    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 280, 48);
+    compo_cardbox_text_set(cardbox, 0,i18n[STR_AOD_DAIL]);
     compo_cardbox_text_set_align_center(cardbox, 0, false);
-
+    compo_cardbox_text_scroll_process(cardbox, true);
+    widget_set_visible(cardbox->page, uteModuleGuiCommonIsScreenSaverSetOn() ? true : false);
 
     //生效时段
     cardbox = compo_cardbox_create(frm, 1, 1, 1, 320, 116);
@@ -187,14 +190,15 @@ compo_form_t *func_bright_set_form_create(void)
     compo_setid(cardbox, COMPO_ID_CLOCK_TIME);
 
     //compo_cardbox_rect_set_location(cardbox, 0, 0, 114/2, 320, 1, 16);    //画线
-    //Wcompo_cardbox_rect_set_color(cardbox,0,make_color(0x29,0x29,0x29));
+    //compo_cardbox_rect_set_color(cardbox,0,make_color(0x29,0x29,0x29));
 
     compo_cardbox_icon_set_pos(cardbox, 0, 320-20/2-160, 0);
     compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
-    compo_cardbox_text_scroll_process(cardbox, true);
-    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 200, 48);
+    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 280, 48);
     compo_cardbox_text_set(cardbox, 0,i18n[STR_EFFECT]);
     compo_cardbox_text_set_align_center(cardbox, 0, false);
+    compo_cardbox_text_scroll_process(cardbox, true);
+    widget_set_visible(cardbox->page, uteModuleGuiCommonIsScreenSaverSetOn() ? true : false);
 
     return frm;
 }
@@ -203,7 +207,13 @@ compo_form_t *func_bright_set_form_create(void)
 static void func_set_sub_bright_disp(void)
 {
     compo_cardbox_t *cardbox_switch  = compo_getobj_byid(COMPO_ID_CLOCK_SWITCH);
+    compo_cardbox_t *cardbox_style  = compo_getobj_byid(COMPO_ID_CLOCK_STYLE);
+    compo_cardbox_t *cardbox_time  = compo_getobj_byid(COMPO_ID_CLOCK_TIME);
+    compo_textbox_t *textbox = compo_getobj_byid(COMPO_ID_TEXT);
+    compo_textbox_set_visible(textbox, uteModuleGuiCommonIsScreenSaverSetOn() ? false : true);
     compo_cardbox_icon_set(cardbox_switch, 0, uteModuleGuiCommonIsScreenSaverSetOn() ? ON_PIC : OFF_PIC);
+    widget_set_visible(cardbox_style->page, uteModuleGuiCommonIsScreenSaverSetOn() ? true : false);
+    widget_set_visible(cardbox_time->page, uteModuleGuiCommonIsScreenSaverSetOn() ? true : false);
 }
 
 //获取点击的卡片组件id

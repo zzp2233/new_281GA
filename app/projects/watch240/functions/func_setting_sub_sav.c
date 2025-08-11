@@ -240,10 +240,10 @@ compo_form_t *func_set_sub_sav_form_create(void)
     compo_cardbox_rect_set_color(cardbox,0,make_color(0x29, 0x29, 0x29));
     compo_cardbox_icon_set_pos(cardbox, 0, 320-20/2-160, 0);
     compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
-    compo_cardbox_text_scroll_process(cardbox, true);
-    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 200, 48);
+    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 280, 48);
     compo_cardbox_text_set(cardbox, 0, i18n[STR_VOL]);
     compo_cardbox_text_set_align_center(cardbox, 0, false);
+    compo_cardbox_text_scroll_process(cardbox, true);
 
     //震动
     cardbox = compo_cardbox_create(frm, 1, 1, 1, 320, 116);
@@ -253,17 +253,17 @@ compo_form_t *func_set_sub_sav_form_create(void)
     compo_cardbox_rect_set_color(cardbox,0,make_color(0x29, 0x29, 0x29));
     compo_cardbox_icon_set_pos(cardbox, 0, 320-20/2-160, 0);
     compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
-    compo_cardbox_text_scroll_process(cardbox, true);
-    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 200, 48);
+    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 280, 48);
     compo_cardbox_text_set(cardbox, 0, i18n[STR_VBRATION]);
     compo_cardbox_text_set_align_center(cardbox, 0, false);
+    compo_cardbox_text_scroll_process(cardbox, true);
 
 
     //静音
     cardbox = compo_cardbox_create(frm, 0, 1, 1, 320, 116);
     compo_cardbox_set_location(cardbox, GUI_SCREEN_CENTER_X, 60+116/2+116*2, 320, 116);
     compo_setid(cardbox, COMPO_ID_MUTE);
-    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-27, 200, 48);
+    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-27, 240, 48);
     compo_cardbox_text_set(cardbox, 0, i18n[STR_MUTE]);
     compo_cardbox_text_set_align_center(cardbox, 0, false);
     compo_cardbox_icon_set_location(cardbox, 0, 320-62/2-160, 0-10, 62, 32);
@@ -290,7 +290,7 @@ compo_form_t *func_set_sub_sav_form_create(void)
 //    compo_cardbox_rect_set_location(cardbox,0, 0, 114/2, 320, 1, 16);    //画线
 //    compo_cardbox_rect_set_color(cardbox,0,make_color(0x29, 0x29, 0x29));
 
-    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 200, 48);
+    compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 240, 48);
     compo_cardbox_text_set(cardbox,0,i18n[STR_MEDIA_VOL]);
     compo_cardbox_text_set_align_center(cardbox, 0, false);
     compo_cardbox_icon_set_location(cardbox, 0, 320-62/2-160, 0, 62, 32);

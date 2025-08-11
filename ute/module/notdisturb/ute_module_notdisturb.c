@@ -14,6 +14,7 @@
 #include "ute_module_gui_common.h"
 #include "ute_module_sport.h"
 #include "ute_module_liftwrist.h"
+#include "ute_module_localRingtone.h"
 #include "func_cover.h"
 
 /* NotDisturb 互斥量 zn.zeng 2022-02-14*/
@@ -317,14 +318,14 @@ bool uteModuleNotDisturbIsAllowLocalRingtone(void)
     {
         isAllow = false;
     }
-    // else if(uteModuleLocalRingtoneGetMuteStatus())
-    // {
-    //     isAllow = false;
-    // }
-    // else if(uteModuleLocalRingtoneGetPlayRingType() != RINGTON_TYPE_CALL)
-    // {
-    //     isAllow = false;
-    // }
+    else if(uteModuleLocalRingtoneGetMuteStatus())
+    {
+        isAllow = false;
+    }
+    else if(uteModuleLocalRingtoneGetPlayRingType() != RINGTON_TYPE_CALL)
+    {
+        isAllow = false;
+    }
 #if UTE_MODULE_LOCAL_SET_NOT_DISTURB_SUPPORT
     else if (quick.isNotDisturb)
     {

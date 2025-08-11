@@ -31,7 +31,7 @@ static const u32 tbl_saving_switch_res[] =
     UI_BUF_I341001_28_SET_SWITCH_CLOSE_BUTTON_BIN,  //OFF
 };
 
-//省电模式页面
+//覆盖息屏页面
 compo_form_t *func_set_sub_cover_screen_form_create(void)
 {
     //新建窗体
@@ -66,7 +66,7 @@ compo_form_t *func_set_sub_cover_screen_form_create(void)
     compo_cardbox_text_set_font(card, 0, UI_BUF_0FONT_FONT_BIN);
     compo_cardbox_text_set_location(card, 0, 10-320/2, -14,
                                     320 - gui_image_get_size(tbl_saving_switch_res[0]).wid - 50,
-                                    30);
+                                    50);
     compo_cardbox_text_set_align_center(card, 0, false);
     widget_text_set_color(card->text[0], make_color(255,255,255));
     compo_cardbox_text_set(card, 0, i18n[STR_COVER_SCREEN]);
@@ -83,7 +83,7 @@ compo_form_t *func_set_sub_cover_screen_form_create(void)
 }
 
 #endif
-//省电模式事件处理
+//覆盖息屏事件处理
 static void func_set_sub_cover_screen_process(void)
 {
     compo_cardbox_t * card = compo_getobj_byid(COMPO_CARD_1);
@@ -150,7 +150,7 @@ static void func_cover_screen_button_click(void)
 
 }
 
-//省电模式功能消息处理
+//覆盖息屏功能消息处理
 static void func_set_sub_cover_screen_message(size_msg_t msg)
 {
     //f_cover_screen_t *f_cover_screen = (f_cover_screen_t *)func_cb.f_cb;
@@ -165,7 +165,7 @@ static void func_set_sub_cover_screen_message(size_msg_t msg)
     }
 }
 
-//进入省电模式功能
+//进入覆盖息屏功能
 static void func_set_sub_cover_screen_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_cover_screen_t));
@@ -173,13 +173,13 @@ static void func_set_sub_cover_screen_enter(void)
 
 }
 
-//退出省电模式功能
+//退出覆盖息屏功能
 static void func_set_sub_cover_screen_exit(void)
 {
     func_cb.last = FUNC_SET_COVER_SCREEN;
 }
 
-//省电模式功能
+//覆盖息屏功能
 void func_set_sub_cover_screen(void)
 {
     printf("%s\n", __func__);

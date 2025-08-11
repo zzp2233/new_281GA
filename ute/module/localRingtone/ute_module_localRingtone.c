@@ -17,11 +17,45 @@
 #include "ute_module_notdisturb.h"
 #include "ute_module_music.h"
 #include "include.h"
+#include "res.h"
 
 ute_local_ringtone_data_t uteModuleLocalRingtoneData;
 void *uteModuleLocalRingtonePlayRingTimer = NULL;
 
-// const ute_local_ringtone_res_addr_t uteModuleLocalRingtoneNumTbl[] = UTE_MODULE_LOCAL_DEFAULT_RINGTONE;
+static const ute_local_ringtone_res_info_t uteModuleLocalRingtoneResInfoTbl[] =
+{
+#ifdef RES_BUF_RING_CALL_MP3
+    {.ptr = &RES_BUF_RING_CALL_MP3, .len = &RES_LEN_RING_CALL_MP3},
+#else
+#ifdef RES_BUF_RING_RING_MP3
+    {.ptr = &RES_BUF_RING_RING_MP3, .len = &RES_LEN_RING_RING_MP3},
+#endif
+#endif
+#ifdef RES_BUF_RING_ALARM_MP3
+    {.ptr = &RES_BUF_RING_ALARM_MP3, .len = &RES_LEN_RING_ALARM_MP3},
+#else
+#ifdef RES_BUF_RING_REDIAL_MP3
+    {.ptr = &RES_BUF_RING_REDIAL_MP3, .len = &RES_LEN_RING_REDIAL_MP3},
+#endif
+#endif
+#ifdef RES_BUF_RING_FIND_MP3
+    {.ptr = &RES_BUF_RING_FIND_MP3, .len = &RES_LEN_RING_FIND_MP3},
+#endif
+#ifdef RES_BUF_RING_FACTORY_MP3
+    {.ptr = &RES_BUF_RING_FACTORY_MP3, .len = &RES_LEN_RING_FACTORY_MP3},
+#else
+#ifdef RES_BUF_RING_CALL_MP3
+    {.ptr = &RES_BUF_RING_CALL_MP3, .len = &RES_LEN_RING_CALL_MP3},
+#else
+#ifdef RES_BUF_RING_RING_MP3
+    {.ptr = &RES_BUF_RING_RING_MP3, .len = &RES_LEN_RING_RING_MP3},
+#endif
+#endif
+#endif
+#ifdef RES_BUF_RING_AGING_MP3
+    {.ptr = &RES_BUF_RING_AGING_MP3, .len = &RES_LEN_RING_AGING_MP3}
+#endif
+};
 
 /**
 *@brief  初始化函数
@@ -49,61 +83,22 @@ void uteModuleLocalRingtoneReadConfig(void)
 {
     /*! 保存到文件dengli.lu, 2022-04-24*/
     void *file;
-    uint8_t readbuff[23];
-    memset(readbuff,0,23);
+    uint8_t readbuff[3];
+    memset(readbuff,0,sizeof(readbuff));
     readbuff[0] = UTE_MODULE_LOCAL_RINGTONE_DEFAULT_VOLUME;
     readbuff[1] = UTE_MODULE_LOCAL_RINGTONE_DEFAULT_MUTE;
     readbuff[2] = UTE_MODULE_LOCAL_RINGTONE_DEFAULT_MUTE;
     if( uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_LOCAL_RINGTONE_INFO,&file,FS_O_RDONLY))
     {
         uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
-        uteModuleFilesystemReadData(file,&readbuff[0],23);
+        uteModuleFilesystemReadData(file,&readbuff[0],sizeof(readbuff));
         uteModuleFilesystemCloseFile(file);
     }
     uteModuleLocalRingtoneData.localRingtoneVolume = readbuff[0];
     uteModuleLocalRingtoneData.isLocalRingtoneMute = readbuff[1];
     uteModuleLocalRingtoneData.localRingtoneMuteStatusBeforeNotdisturb = readbuff[2];
-    uteModuleLocalRingtoneData.callSetInfo.index = readbuff[3];
-    uteModuleLocalRingtoneData.callSetInfo.duration = readbuff[4]<<8|readbuff[5];
-    uteModuleLocalRingtoneData.callSetInfo.totalTime = readbuff[6]<<8|readbuff[7];
-    uteModuleLocalRingtoneData.alarmSetInfo.index = readbuff[8];
-    uteModuleLocalRingtoneData.alarmSetInfo.duration = readbuff[9]<<8|readbuff[10];
-    uteModuleLocalRingtoneData.alarmSetInfo.totalTime = readbuff[11]<<8|readbuff[12];
-    uteModuleLocalRingtoneData.findSetInfo.index = readbuff[13];
-    uteModuleLocalRingtoneData.findSetInfo.duration = readbuff[14]<<8|readbuff[15];
-    uteModuleLocalRingtoneData.findSetInfo.totalTime = readbuff[16]<<8|readbuff[17];
-    uteModuleLocalRingtoneData.factorySetInfo.index = readbuff[18];
-    uteModuleLocalRingtoneData.factorySetInfo.duration = readbuff[19]<<8|readbuff[20];
-    uteModuleLocalRingtoneData.factorySetInfo.totalTime = readbuff[21]<<8|readbuff[22];
-    if (readbuff[3] == 0)
-    {
-        uteModuleLocalRingtoneData.callSetInfo.index = UTE_MODULE_BT_RINGTONE_HF_CALL_IN_INDEX;
-        uteModuleLocalRingtoneData.callSetInfo.duration = UTE_MODULE_BT_LOCAL_RINGTONE_DURATION;
-        uteModuleLocalRingtoneData.callSetInfo.totalTime = UTE_MODULE_BT_LOCAL_RINGTONE_DURATION*2;
-    }
-    if (readbuff[8] == 0)
-    {
-        uteModuleLocalRingtoneData.alarmSetInfo.index = UTE_MODULE_LOCAL_RINGTONE_ALARM_INDEX;
-        uteModuleLocalRingtoneData.alarmSetInfo.duration = UTE_MODULE_LOCAL_RINGTONE_ALARM_DURATION;
-        uteModuleLocalRingtoneData.alarmSetInfo.totalTime = UTE_MODULE_LOCAL_RINGTONE_ALARM_TIME;
-    }
-    if (readbuff[13] == 0)
-    {
-        uteModuleLocalRingtoneData.findSetInfo.index = UTE_MODULE_LOCAL_RINGTONE_FIND_INDEX;
-        uteModuleLocalRingtoneData.findSetInfo.duration = UTE_MODULE_LOCAL_RINGTONE_FIND_DURATION;
-        uteModuleLocalRingtoneData.findSetInfo.totalTime = UTE_MODULE_LOCAL_RINGTONE_FIND_TIME;
-    }
-    if (readbuff[18] == 0)
-    {
-        uteModuleLocalRingtoneData.factorySetInfo.index = UTE_MODULE_NEW_FACTORY_TEST_RING_INDEX;
-        uteModuleLocalRingtoneData.factorySetInfo.duration = UTE_MODULE_NEW_FACTORY_TEST_RING_DURATION;
-        uteModuleLocalRingtoneData.factorySetInfo.totalTime = UTE_MODULE_NEW_FACTORY_TEST_RING_TIME;
-    }
+
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,.localRingtoneVolume=%d", __func__,uteModuleLocalRingtoneData.localRingtoneVolume);
-    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,.callSetInfo=0x%x", __func__,uteModuleLocalRingtoneData.callSetInfo.index);
-    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,.alarmSetInfo=0x%x", __func__,uteModuleLocalRingtoneData.alarmSetInfo.index);
-    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,.findSetInfo=0x%x", __func__,uteModuleLocalRingtoneData.findSetInfo.index);
-    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,.factorySetInfo=0x%x", __func__,uteModuleLocalRingtoneData.factorySetInfo.index);
 }
 /**
 *@brief     RingVolume 保存绑定数据到内存
@@ -115,37 +110,19 @@ void uteModuleLocalRingtoneSaveData(void)
 {
     /*! 保存到文件，dengli.lu, 2022-04-24*/
     void *file;
-    uint8_t writebuff[23];
+    uint8_t writebuff[3];
     writebuff[0] = uteModuleLocalRingtoneData.localRingtoneVolume;
     writebuff[1] = uteModuleLocalRingtoneData.isLocalRingtoneMute;
     writebuff[2] = uteModuleLocalRingtoneData.localRingtoneMuteStatusBeforeNotdisturb;
-    writebuff[3] = uteModuleLocalRingtoneData.callSetInfo.index;
-    writebuff[4] = uteModuleLocalRingtoneData.callSetInfo.duration>>8&0xff;
-    writebuff[5] = uteModuleLocalRingtoneData.callSetInfo.duration&0xff;
-    writebuff[6] = uteModuleLocalRingtoneData.callSetInfo.totalTime >> 8 & 0xff;
-    writebuff[7] = uteModuleLocalRingtoneData.callSetInfo.totalTime & 0xff;
-    writebuff[8] = uteModuleLocalRingtoneData.alarmSetInfo.index;
-    writebuff[9] = uteModuleLocalRingtoneData.alarmSetInfo.duration>>8&0xff;
-    writebuff[10] = uteModuleLocalRingtoneData.alarmSetInfo.duration & 0xff;
-    writebuff[11] = uteModuleLocalRingtoneData.alarmSetInfo.totalTime >> 8 & 0xff;
-    writebuff[12] = uteModuleLocalRingtoneData.alarmSetInfo.totalTime & 0xff;
-    writebuff[13] = uteModuleLocalRingtoneData.findSetInfo.index;
-    writebuff[14] = uteModuleLocalRingtoneData.findSetInfo.duration >> 8 & 0xff;
-    writebuff[15] = uteModuleLocalRingtoneData.findSetInfo.duration & 0xff;
-    writebuff[16] = uteModuleLocalRingtoneData.findSetInfo.totalTime >> 8 & 0xff;
-    writebuff[17] = uteModuleLocalRingtoneData.findSetInfo.totalTime & 0xff;
-    writebuff[18] = uteModuleLocalRingtoneData.factorySetInfo.index;
-    writebuff[19] = uteModuleLocalRingtoneData.factorySetInfo.duration >> 8 & 0xff;
-    writebuff[20] = uteModuleLocalRingtoneData.factorySetInfo.duration & 0xff;
-    writebuff[21] = uteModuleLocalRingtoneData.factorySetInfo.totalTime >> 8 & 0xff;
-    writebuff[22] = uteModuleLocalRingtoneData.factorySetInfo.totalTime & 0xff;
 
-    if(uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_LOCAL_RINGTONE_INFO,&file,FS_O_WRONLY|FS_O_CREAT|FS_O_TRUNC))
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_LOCAL_RINGTONE_INFO, &file, FS_O_WRONLY | FS_O_CREAT | FS_O_TRUNC))
     {
-        uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
-        uteModuleFilesystemWriteData(file,&writebuff[0],23);
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemWriteData(file, &writebuff[0], sizeof(writebuff));
         uteModuleFilesystemCloseFile(file);
     }
+
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,.localRingtoneVolume=%d", __func__,uteModuleLocalRingtoneData.localRingtoneVolume);
 }
 
 /**
@@ -158,7 +135,8 @@ void uteModuleLocalRingtoneSaveData(void)
 void uteModuleLocalRingtoneSetVolume(uint8_t localRingtoneVolume)
 {
     uteModuleLocalRingtoneData.localRingtoneVolume = localRingtoneVolume;
-    // xcfg_cb.warning_volume = localRingtoneVolume;
+    bsp_change_volume(localRingtoneVolume);
+    xcfg_cb.warning_volume = localRingtoneVolume;
 }
 /**
 *@brief  获取音量
@@ -247,16 +225,13 @@ ute_local_ringtone_type uteModuleLocalRingtoneGetPlayRingType(void)
 */
 void uteModuleLocalRingtonePlayRingDetail(void)
 {
-    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s", __func__);
-#if 0
-    // app_audio_tone_play(uteModuleLocalRingtoneData.ringResourceIndex, false, false);
-    if(uteModuleLocalRingtoneData.ringResourceIndex > sizeof(uteModuleLocalRingtoneNumTbl)/sizeof(uteModuleLocalRingtoneNumTbl[0]) - 1)
+    ute_local_ringtone_res_info_t *res_info = uteModuleLocalGetRingtoneResInfo(uteModuleLocalRingtoneData.ringResourceIndex);
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,playingRingType:%d,addr:0x%x,len:%d", __func__,uteModuleLocalRingtoneData.playingRingType, *res_info->ptr, *res_info->len);
+    if (*res_info->len == 0 || *res_info->ptr == NULL)
     {
-        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s, ringResourceIndex is error!", __func__);
-        uteModuleLocalRingtoneData.ringResourceIndex = 0;
+        return;
     }
-    func_bt_mp3_res_play(uteModuleLocalRingtoneNumTbl[uteModuleLocalRingtoneData.ringResourceIndex].ptr, uteModuleLocalRingtoneNumTbl[uteModuleLocalRingtoneData.ringResourceIndex].len);
-#endif
+    func_bt_mp3_res_play(*res_info->ptr, *res_info->len);
 }
 
 /**
@@ -268,18 +243,12 @@ void uteModuleLocalRingtonePlayRingDetail(void)
 void uteModuleLocalRingtoneStopRingDetail(void)
 {
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s", __func__);
-#if 0
     uteModuleLocalRingtonePlayRingTimerStop();
-    uteModuleLocalRingtoneSetPlayRingType(RINGTON_TYPE_NONE);
-
-    printf("get_music_dec_sta:%d\n",get_music_dec_sta());
-    if(get_music_dec_sta() == MUSIC_STOP)
+    if (sys_cb.mp3_res_playing)
     {
-
+        music_control(MUSIC_MSG_STOP);
     }
-
-    music_control(MUSIC_MSG_STOP);
-#endif
+    bsp_change_volume(sys_cb.vol);
 }
 
 /**
@@ -304,11 +273,12 @@ void uteModuleLocalRingtonePlayRingTimerStop(void)
 void uteModuleLocalRingtonePlayRingTimerCallback(void *pxTimer)
 {
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s", __func__);
-    uteModulePlatformSendMsgToAppTask(TO_APP_TASK_PLAY_RING,0);
+    uteModulePlatformSendMsgToAppTask(TO_APP_TASK_PLAY_RING, 0);
     uteModuleLocalRingtoneData.ringTime -= uteModuleLocalRingtoneData.ringResourceDuration;
-    if(uteModuleLocalRingtoneData.ringTime>0)
+    if (uteModuleLocalRingtoneData.ringTime > 0)
     {
-        uteModulePlatformRestartTimer(&uteModuleLocalRingtonePlayRingTimer, uteModuleLocalRingtoneData.ringResourceDuration*1000);
+        uteModuleLocalRingtonePlayRingDetail();
+        uteModulePlatformRestartTimer(&uteModuleLocalRingtonePlayRingTimer, uteModuleLocalRingtoneData.ringResourceDuration * 1000);
     }
     else
     {
@@ -326,8 +296,10 @@ void uteModuleLocalRingtoneStopRing(void)
 {
     if(uteModuleLocalRingtoneData.playingRingType != RINGTON_TYPE_NONE)
     {
-        uteModulePlatformSendMsgToAppTask(TO_APP_TASK_STOP_RING,0);
+        uteModuleLocalRingtoneStopRingDetail();
     }
+    uteModuleLocalRingtoneData.playingRingType = RINGTON_TYPE_NONE;
+    uteModulePlatformDlpsEnable(UTE_MODULE_PLATFORM_DLPS_BIT_PLAY_RING);
 }
 
 /**
@@ -339,13 +311,13 @@ void uteModuleLocalRingtoneStopRing(void)
 */
 void uteModuleLocalRingtonePlayRing(ute_local_ringtone_type playingRingType)
 {
-    if(uteModuleLocalRingtoneData.playingRingType == RINGTON_TYPE_CALL)
+    if (uteModuleLocalRingtoneData.playingRingType == RINGTON_TYPE_CALL)
     {
         UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,.playingRingType is Call, return!", __func__);
         return;
     }
 #if UTE_MODULE_OTHER_RING_POWER_SUPPORT
-    if(!uteModuleLocalRingtoneGetOtherPowerStatus()&&(playingRingType==RINGTON_TYPE_ALARM||playingRingType==RINGTON_TYPE_FIND))
+    if (!uteModuleLocalRingtoneGetOtherPowerStatus() && (playingRingType == RINGTON_TYPE_ALARM || playingRingType == RINGTON_TYPE_FIND))
     {
         UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,.uteModuleLocalRingtoneGetOtherPowerStatus=true return!", __func__);
         return;
@@ -354,97 +326,52 @@ void uteModuleLocalRingtonePlayRing(ute_local_ringtone_type playingRingType)
     uteModuleLocalRingtoneData.playingRingType = playingRingType;
     if (uteModuleLocalRingtoneData.playingRingType == RINGTON_TYPE_CALL)
     {
-        uteModuleLocalRingtoneData.ringResourceIndex = uteModuleLocalRingtoneData.callSetInfo.index;
-        uteModuleLocalRingtoneData.ringResourceDuration = uteModuleLocalRingtoneData.callSetInfo.duration;
-        uteModuleLocalRingtoneData.ringTime = uteModuleLocalRingtoneData.callSetInfo.totalTime;
+        uteModuleLocalRingtoneData.ringResourceIndex = UTE_MODULE_BT_RINGTONE_HF_CALL_IN_INDEX;
+        uteModuleLocalRingtoneData.ringResourceDuration = UTE_MODULE_BT_LOCAL_RINGTONE_DURATION;
+        uteModuleLocalRingtoneData.ringTime = 0xffff / 2;
     }
-    else if(uteModuleLocalRingtoneData.playingRingType == RINGTON_TYPE_ALARM)
+    else if (uteModuleLocalRingtoneData.playingRingType == RINGTON_TYPE_ALARM)
     {
-        uteModuleLocalRingtoneData.ringResourceIndex = uteModuleLocalRingtoneData.alarmSetInfo.index;
-        uteModuleLocalRingtoneData.ringResourceDuration = uteModuleLocalRingtoneData.alarmSetInfo.duration;
-        uteModuleLocalRingtoneData.ringTime = uteModuleLocalRingtoneData.alarmSetInfo.totalTime;
+        uteModuleLocalRingtoneData.ringResourceIndex = UTE_MODULE_LOCAL_RINGTONE_ALARM_INDEX;
+        uteModuleLocalRingtoneData.ringResourceDuration = UTE_MODULE_LOCAL_RINGTONE_ALARM_DURATION;
+        uteModuleLocalRingtoneData.ringTime = UTE_MODULE_LOCAL_RINGTONE_ALARM_TIME;
     }
-    else if(uteModuleLocalRingtoneData.playingRingType == RINGTON_TYPE_FIND)
+    else if (uteModuleLocalRingtoneData.playingRingType == RINGTON_TYPE_FIND)
     {
-        uteModuleLocalRingtoneData.ringResourceIndex = uteModuleLocalRingtoneData.findSetInfo.index;
-        uteModuleLocalRingtoneData.ringResourceDuration = uteModuleLocalRingtoneData.findSetInfo.duration;
-        uteModuleLocalRingtoneData.ringTime = uteModuleLocalRingtoneData.findSetInfo.totalTime;
+        uteModuleLocalRingtoneData.ringResourceIndex = UTE_MODULE_LOCAL_RINGTONE_FIND_INDEX;
+        uteModuleLocalRingtoneData.ringResourceDuration = UTE_MODULE_LOCAL_RINGTONE_FIND_DURATION;
+        uteModuleLocalRingtoneData.ringTime = UTE_MODULE_LOCAL_RINGTONE_FIND_TIME;
     }
-    else
+    else if (uteModuleLocalRingtoneData.playingRingType == RINGTON_TYPE_FACTORY)
     {
-        uteModuleLocalRingtoneData.ringResourceIndex = uteModuleLocalRingtoneData.factorySetInfo.index;
-        uteModuleLocalRingtoneData.ringResourceDuration = uteModuleLocalRingtoneData.factorySetInfo.duration;
-        uteModuleLocalRingtoneData.ringTime = uteModuleLocalRingtoneData.factorySetInfo.totalTime;
+        uteModuleLocalRingtoneData.ringResourceIndex = UTE_MODULE_NEW_FACTORY_TEST_RING_INDEX;
+        uteModuleLocalRingtoneData.ringResourceDuration = UTE_MODULE_NEW_FACTORY_TEST_RING_DURATION;
+        uteModuleLocalRingtoneData.ringTime = UTE_MODULE_NEW_FACTORY_TEST_RING_TIME;
     }
-    uteModulePlatformSendMsgToAppTask(TO_APP_TASK_PLAY_RING,0);
-    if(uteModuleLocalRingtonePlayRingTimer == NULL)
+    else if (uteModuleLocalRingtoneData.playingRingType == RINGTON_TYPE_AGING)
     {
-        uteModulePlatformCreateTimer(&uteModuleLocalRingtonePlayRingTimer, "uteModuleLocalRingtonePlayRingTimer",1, 1000, false, uteModuleLocalRingtonePlayRingTimerCallback);
+        uteModuleLocalRingtoneData.ringResourceIndex = UTE_MODULE_NEW_FACTORY_TEST_AGING_RING_INDEX;
+        uteModuleLocalRingtoneData.ringResourceDuration = UTE_MODULE_NEW_FACTORY_TEST_RING_DURATION;
+        uteModuleLocalRingtoneData.ringTime = 0xffff / 2;
     }
-    uteModulePlatformRestartTimer(&uteModuleLocalRingtonePlayRingTimer, uteModuleLocalRingtoneData.ringResourceDuration*1000);
+    if (uteModuleLocalRingtoneData.ringResourceIndex >= sizeof(uteModuleLocalRingtoneResInfoTbl) / sizeof(uteModuleLocalRingtoneResInfoTbl[0]))
+    {
+        uteModuleLocalRingtoneData.ringResourceIndex = 0;
+    }
+    uteModulePlatformDlpsDisable(UTE_MODULE_PLATFORM_DLPS_BIT_PLAY_RING);
+    uteModuleLocalRingtonePlayRingDetail();
+    if (uteModuleLocalRingtonePlayRingTimer == NULL)
+    {
+        uteModulePlatformCreateTimer(&uteModuleLocalRingtonePlayRingTimer, "uteModuleLocalRingtonePlayRingTimer", 1, 1000, false, uteModuleLocalRingtonePlayRingTimerCallback);
+    }
+    uteModulePlatformRestartTimer(&uteModuleLocalRingtonePlayRingTimer, uteModuleLocalRingtoneData.ringResourceDuration * 1000);
 #if UTE_MODULE_PLAYBACK_SUPPORT
     /*2022 08-17  闹钟开始 暂停本地音乐*/
-    if(uteModuleMusicGetPlayerPaused()==false)
+    if (uteModuleMusicGetPlayerPaused() == false)
     {
-        uteModuleMusicSetPlayerPaused(true,UTE_MUSIC_PLAY_CHANNEL_LOCAL_TO_SPEAKER);
+        uteModuleMusicSetPlayerPaused(true, UTE_MUSIC_PLAY_CHANNEL_LOCAL_TO_SPEAKER);
     }
 #endif
-}
-
-/**
-*@brief     获取铃声信息
-*@details
-*@param[in] ute_local_ringtone_type ringType,铃声类型
-*@param[out] ute_local_ringtone_set_info_t *info 铃声信息
-*@author    zn.zeng
-*@date      2022-06-19
-*/
-void uteModuleLocalGetRingtoneInfo(ute_local_ringtone_type ringType,ute_local_ringtone_set_info_t *info)
-{
-    if (ringType == RINGTON_TYPE_CALL)
-    {
-        memcpy(info, &uteModuleLocalRingtoneData.callSetInfo, sizeof(ute_local_ringtone_set_info_t));
-    }
-    else if (ringType == RINGTON_TYPE_ALARM)
-    {
-        memcpy(info, &uteModuleLocalRingtoneData.alarmSetInfo, sizeof(ute_local_ringtone_set_info_t));
-    }
-    else if (ringType == RINGTON_TYPE_FIND)
-    {
-        memcpy(info, &uteModuleLocalRingtoneData.findSetInfo, sizeof(ute_local_ringtone_set_info_t));
-    }
-    else if (ringType == RINGTON_TYPE_FACTORY)
-    {
-        memcpy(info, &uteModuleLocalRingtoneData.factorySetInfo, sizeof(ute_local_ringtone_set_info_t));
-    }
-}
-/**
-*@brief     设置铃声信息
-*@details
-*@param[in] ute_local_ringtone_type ringType,铃声类型
-*@param[in] ute_local_ringtone_set_info_t info 铃声信息
-*@author    zn.zeng
-*@date      2022-06-19
-*/
-void uteModuleLocalSetRingtoneInfo(ute_local_ringtone_type ringType,ute_local_ringtone_set_info_t info)
-{
-    if (ringType == RINGTON_TYPE_CALL)
-    {
-        memcpy(&uteModuleLocalRingtoneData.callSetInfo, &info, sizeof(ute_local_ringtone_set_info_t));
-    }
-    else if (ringType == RINGTON_TYPE_ALARM)
-    {
-        memcpy(&uteModuleLocalRingtoneData.alarmSetInfo, &info, sizeof(ute_local_ringtone_set_info_t));
-    }
-    else if (ringType == RINGTON_TYPE_FIND)
-    {
-        memcpy(&uteModuleLocalRingtoneData.findSetInfo, &info, sizeof(ute_local_ringtone_set_info_t));
-    }
-    else if (ringType == RINGTON_TYPE_FACTORY)
-    {
-        memcpy(&uteModuleLocalRingtoneData.factorySetInfo, &info, sizeof(ute_local_ringtone_set_info_t));
-    }
-    uteModuleLocalRingtoneSaveData();
 }
 
 /**
@@ -453,30 +380,18 @@ void uteModuleLocalSetRingtoneInfo(ute_local_ringtone_type ringType,ute_local_ri
  * @author       Wang.Luo
  * @date         2025-01-17
  */
-void uteModuleLocalGetRingtoneResInfo(ute_local_ringtone_type ringType, uint32_t *resAddr, uint32_t *resLen)
+const ute_local_ringtone_res_info_t *uteModuleLocalGetRingtoneResInfo(uint8_t ringResourceIndex)
 {
-#if 0
-    if (ringType == RINGTON_TYPE_CALL)
+    uint8_t ringtoneCount = sizeof(uteModuleLocalRingtoneResInfoTbl) / sizeof(uteModuleLocalRingtoneResInfoTbl[0]);
+    if (ringResourceIndex < ringtoneCount)
     {
-        *resAddr = uteModuleLocalRingtoneNumTbl[uteModuleLocalRingtoneData.callSetInfo.index].ptr;
-        *resLen = uteModuleLocalRingtoneNumTbl[uteModuleLocalRingtoneData.callSetInfo.index].len;
+        return &uteModuleLocalRingtoneResInfoTbl[ringResourceIndex];
     }
-    else if (ringType == RINGTON_TYPE_ALARM)
+    else if (ringtoneCount > 0)
     {
-        *resAddr = uteModuleLocalRingtoneNumTbl[uteModuleLocalRingtoneData.alarmSetInfo.index].ptr;
-        *resLen = uteModuleLocalRingtoneNumTbl[uteModuleLocalRingtoneData.alarmSetInfo.index].len;
+        return &uteModuleLocalRingtoneResInfoTbl[0];
     }
-    else if (ringType == RINGTON_TYPE_FIND)
-    {
-        *resAddr = uteModuleLocalRingtoneNumTbl[uteModuleLocalRingtoneData.findSetInfo.index].ptr;
-        *resLen = uteModuleLocalRingtoneNumTbl[uteModuleLocalRingtoneData.findSetInfo.index].len;
-    }
-    else if (ringType == RINGTON_TYPE_FACTORY)
-    {
-        *resAddr = uteModuleLocalRingtoneNumTbl[uteModuleLocalRingtoneData.factorySetInfo.index].ptr;
-        *resLen = uteModuleLocalRingtoneNumTbl[uteModuleLocalRingtoneData.factorySetInfo.index].len;
-    }
-#endif
+    return NULL;
 }
 
 /*! 其他铃声的开关状态,包括查找手机、闹钟铃声开关 pcm, 2022-11-11  */

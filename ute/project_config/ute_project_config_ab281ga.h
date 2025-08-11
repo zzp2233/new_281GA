@@ -303,6 +303,30 @@
     MENU_STYLE_WATERFALL /* 瀑布流式菜单 */ \
 }
 
+/*! 本地铃声默认时长,根据铃声长度来定，超时之后重新开始播铃声 xjc, 2022-04-22  */
+#define UTE_MODULE_BT_LOCAL_RINGTONE_DURATION 6
+/*! 默认的本地铃声序号 xjc, 2022-04-19  */
+#define UTE_MODULE_BT_RINGTONE_HF_CALL_IN_INDEX 0X00
+
+/*! 查找手环支持铃声播放 xjc, 2022-05-12  */
+#define UTE_MODULE_LOCAL_RINGTONE_FIND_SUPPORT 1
+/*! 查找手环铃声时长,根据铃声长度来定，超时之后重新开始播铃声 xjc, 2022-05-12  */
+#define UTE_MODULE_LOCAL_RINGTONE_FIND_DURATION 4
+/*! 查找手环铃声的序号 xjc, 2022-05-12  */
+#define UTE_MODULE_LOCAL_RINGTONE_FIND_INDEX 0x02
+
+/*! 闹钟铃声时长,根据铃声长度来定，超时之后重新开始播铃声 xjc, 2022-05-12  */
+#define UTE_MODULE_LOCAL_RINGTONE_ALARM_DURATION 4
+/*! 闹钟铃声的序号 xjc, 2022-05-12  */
+#define UTE_MODULE_LOCAL_RINGTONE_ALARM_INDEX 0x01
+
+/*! 新工厂音频测试铃声时长,根据铃声长度来定，超时之后重新开始播铃声 xjc, 2022-05-16*/
+#define UTE_MODULE_NEW_FACTORY_TEST_RING_DURATION 6
+/*! 新工厂音频测试铃声响铃总时长 xjc, 2022-05-16  */
+#define UTE_MODULE_NEW_FACTORY_TEST_RING_TIME 30
+/*! 新工厂音频测试铃声的序号 xjc, 2022-05-16  */
+#define UTE_MODULE_NEW_FACTORY_TEST_RING_INDEX 0X00
+
 /*! SOS联系人拨号功能,xjc 2022-07-06  */
 #define UTE_MODUEL_CALL_SOS_CONTACT_SUPPORT 1
 

@@ -206,7 +206,13 @@ void bsp_bt_ring_process(void)
             if ((!f_bt_ring.play.inband_ring_sta) && tick_check_expire(f_bt_ring.play.ring_tick, 2500))
             {
                 bsp_bt_ring_sync();
+#ifdef RES_BUF_RING_RING_MP3
                 bsp_bt_ring_res_play(RES_BUF_RING_RING_MP3, RES_LEN_RING_RING_MP3);
+#else
+#ifdef RES_BUF_RING_CALL_MP3
+                bsp_bt_ring_res_play(RES_BUF_RING_CALL_MP3, RES_LEN_RING_CALL_MP3);
+#endif
+#endif
                 f_bt_ring.play.ring_cnt++;
                 f_bt_ring.play.ring_tick = tick_get();
             }

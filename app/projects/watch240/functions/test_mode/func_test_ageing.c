@@ -9,6 +9,7 @@
 #include "ute_module_platform.h"
 #include "ute_module_message.h"
 #include "ute_module_newFactoryTest.h"
+#include "ute_module_localRingtone.h"
 
 #if UTE_MODULE_NEW_FACTORY_MODULE_USE_OLD_AGING_TEST
 #define TXT_SPACING    GUI_SCREEN_HEIGHT/13
@@ -588,7 +589,7 @@ static void func_ageing_message(size_msg_t msg)
             if (ret == MSGBOX_RES_OK)
             {
                 uteModuleHeartStopSingleTesting(TYPE_HEART);
-                music_control(MUSIC_MSG_STOP);
+                uteModuleLocalRingtoneStopRing();
                 uteModulePlatformSystemReboot();
             }
             else
@@ -690,12 +691,10 @@ static void func_ageing_process(void)
             snprintf(txt_buf,sizeof(txt_buf),"运行时间:%d:%02d:%02d",f_ageing->hour,f_ageing->min,f_ageing->sec);
             compo_textbox_set(textbox8,txt_buf);
 
-#ifdef RES_BUF_RING_VOICE_DIAL_MP3
-            if(f_ageing->mode_flag == 2 && !sys_cb.mp3_res_playing)///模式三 放音乐
+            if(f_ageing->mode_flag == 2 && uteModuleLocalRingtoneGetPlayRingType() == RINGTON_TYPE_NONE)///模式三 放音乐
             {
-                func_bt_mp3_res_play(RES_BUF_RING_VOICE_DIAL_MP3, RES_LEN_RING_VOICE_DIAL_MP3);
+                uteModuleLocalRingtonePlayRing(RINGTON_TYPE_AGING);
             }
-#endif // RES_BUF_RING_VOICE_DIAL_MP3
             if(++f_ageing->sec == 60)
             {
                 f_ageing->sec = 0;
@@ -711,7 +710,7 @@ static void func_ageing_process(void)
                 if(f_ageing->sec == 0 && f_ageing->min == 0 && f_ageing->hour == (4 + f_ageing->time_flag * 8))
                 {
                     f_ageing->test_state = false;
-                    music_control(MUSIC_MSG_STOP);
+                    uteModuleLocalRingtoneStopRing();
                     uteModuleHeartStopSingleTesting(TYPE_HEART);
                     compo_textbox_set_visible(pass_txt, true);
                     compo_shape_set_visible(shape_pass, true);
