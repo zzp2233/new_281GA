@@ -2390,7 +2390,7 @@ compo_form_t *func_activity_form_create(void)
     txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, strlen(i18n[STR_KCAL]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,173+8+txt_leng.wid,40+GUI_SCREEN_HEIGHT,230-173+8+txt_leng.wid,50);
+    compo_textbox_set_location(textbox,104+8+txt_leng.wid,46+GUI_SCREEN_HEIGHT,230-173+8+txt_leng.wid,50);
     compo_textbox_set(textbox, i18n[STR_KCAL]);
 ///////////////////////////////////////////////////////////////////////////////////
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_STEPS_BIN);
@@ -2415,7 +2415,7 @@ compo_form_t *func_activity_form_create(void)
     txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, strlen(i18n[STR_STEP]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,173+8+txt_leng.wid,40+448 + TXT_SPACING,230-173+8+txt_leng.wid,50);
+    compo_textbox_set_location(textbox,104+8+txt_leng.wid,46+448 + TXT_SPACING,230-173+8+txt_leng.wid,50);
     compo_textbox_set(textbox, i18n[STR_STEP]);
     ///////////////////////////////////////////////////////////////////////////////////
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_DIS_BIN);
@@ -2440,7 +2440,7 @@ compo_form_t *func_activity_form_create(void)
     txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, strlen(i18n[STR_MIN]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,173+8+txt_leng.wid,40+GUI_SCREEN_HEIGHT + TXT_SPACING*2,230-173+8+txt_leng.wid,50);
+    compo_textbox_set_location(textbox,104+8+txt_leng.wid,46+448 + TXT_SPACING * 2,230-173+8+txt_leng.wid,50);
     compo_textbox_set(textbox, i18n[STR_MIN]);
 
 ///////////////////////////////////////////////////////////////////////////////
@@ -2460,10 +2460,11 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_location(textbox,30,397 + GUI_SCREEN_HEIGHT,100,50);
     compo_textbox_set(textbox, txt_buf);
     compo_setid(textbox,STEP_TXT_VALUE_ID2);
+    txt_leng = widget_text_get_area(textbox->txt);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_STEP]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,135,397 + GUI_SCREEN_HEIGHT,230,50);
+    compo_textbox_set_location(textbox,40+8+txt_leng.wid,403 + GUI_SCREEN_HEIGHT,230,50);
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, i18n[STR_STEP]);
 
@@ -2481,19 +2482,21 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, txt_buf);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_GOAL]));
+    textbox = compo_textbox_create(frm, 10);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_right_align(textbox,true);
     compo_textbox_set_location(textbox,125 - 150 / 2,181 + GUI_SCREEN_HEIGHT * 2,150,50);
     compo_textbox_set_alpha(textbox, 125);
-    compo_textbox_set(textbox, i18n[STR_GOAL]);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%s:",i18n[STR_GOAL]);///目标数据
+    compo_textbox_set(textbox, txt_buf);
 
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",target_step);///目标数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_32_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,203,181 + GUI_SCREEN_HEIGHT * 2,100,50);
+    compo_textbox_set_location(textbox,203,184 + GUI_SCREEN_HEIGHT * 2,100,50);
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, txt_buf);
 
@@ -2537,10 +2540,11 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_location(textbox,30,397 + GUI_SCREEN_HEIGHT + STEP_Y,100,50);
     compo_textbox_set(textbox, txt_buf);
     compo_setid(textbox,KCAL_TXT_VALUE_ID2);
+    txt_leng = widget_text_get_area(textbox->txt);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_KCAL]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,135,397 + GUI_SCREEN_HEIGHT + STEP_Y,230,50);
+    compo_textbox_set_location(textbox,40+8+txt_leng.wid,403 + GUI_SCREEN_HEIGHT + STEP_Y,230,50);
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, i18n[STR_KCAL]);
 
@@ -2558,19 +2562,21 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, txt_buf);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_GOAL]));
+    textbox = compo_textbox_create(frm, 10);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_right_align(textbox,true);
     compo_textbox_set_location(textbox,125 - 150 / 2,181 + GUI_SCREEN_HEIGHT * 2 + STEP_Y,150,50);
     compo_textbox_set_alpha(textbox, 125);
-    compo_textbox_set(textbox, i18n[STR_GOAL]);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%s:",i18n[STR_GOAL]);///目标数据
+    compo_textbox_set(textbox, txt_buf);
 
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",target_kcal);///目标数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_32_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,203,181 + GUI_SCREEN_HEIGHT * 2 + STEP_Y,100,50);
+    compo_textbox_set_location(textbox,203,184 + GUI_SCREEN_HEIGHT * 2 + STEP_Y,100,50);
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, txt_buf);
 
@@ -2616,10 +2622,11 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_location(textbox,30,397 + GUI_SCREEN_HEIGHT + STEP_Y*2,100,50);
     compo_textbox_set(textbox, txt_buf);
     compo_setid(textbox,TIME_TXT_VALUE_ID2);
+    txt_leng = widget_text_get_area(textbox->txt);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_MIN]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,135,397 + GUI_SCREEN_HEIGHT + STEP_Y*2,230,50);
+    compo_textbox_set_location(textbox,40+8+txt_leng.wid,403 + GUI_SCREEN_HEIGHT + STEP_Y * 2,230,50);
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, i18n[STR_MIN]);
 
@@ -2637,19 +2644,21 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, txt_buf);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_GOAL]));
+    textbox = compo_textbox_create(frm, 10);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_right_align(textbox,true);
     compo_textbox_set_location(textbox,125 - 150 / 2,181 + GUI_SCREEN_HEIGHT * 2 + STEP_Y*2,150,50);
     compo_textbox_set_alpha(textbox, 125);
-    compo_textbox_set(textbox, i18n[STR_GOAL]);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%s:",i18n[STR_GOAL]);///目标数据
+    compo_textbox_set(textbox, txt_buf);
 
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",tag_time);///目标数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_32_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,203,181 + GUI_SCREEN_HEIGHT * 2 + STEP_Y*2,100,50);
+    compo_textbox_set_location(textbox,203,184 + GUI_SCREEN_HEIGHT * 2 + STEP_Y*2,100,50);
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, txt_buf);
 
