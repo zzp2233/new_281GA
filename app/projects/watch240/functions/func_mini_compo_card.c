@@ -9,6 +9,7 @@
 #include "ute_module_sleep.h"
 #include "ute_module_heart.h"
 #include "ute_module_emotionPressure.h"
+#include "ute_module_menstrualcycle.h"
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
 #else
@@ -961,8 +962,10 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
             case FUNC_WOMEN_HEALTH:
             {
+                ute_menstrual_cycle_param_t periodParam;
+                uteModuleMenstrualCycleGetParam(&periodParam);
 
-                u16 women_state = 0;
+                u8 women_state = uteModuleMenstrualCycleGetStatusByTime(time.year,time.month,time.day);
 
                 card = (is_create == true) ? compo_cardbox_create(frm, 1, 0, 3, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
 //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
@@ -974,31 +977,42 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set(card, 0, i18n[STR_WOMEN_HEALTH]);
 
                 memset(tmp, 0, sizeof(tmp));
-                if (women_state)
+                snprintf(tmp, sizeof(tmp), "%s", i18n[STR_CURRENT_CYCLE]);
+                compo_cardbox_text_set_align_center(card, 2, false);
+                compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set(card, 2, tmp);
+                compo_cardbox_text_set_forecolor(card, 2,make_color(0x55,0x55,0x55));
+
+                memset(tmp, 0, sizeof(tmp));
+                if (periodParam.keepDays == 0 || periodParam.lastTimestamp[3] == 0 || periodParam.cycleDays < 28)
                 {
-                    snprintf(tmp, sizeof(tmp), "%s", i18n[STR_MENSTRUAL_CYCLE]);
+                    snprintf(tmp, sizeof(tmp), i18n[STR_NO_RECORDS]);
+                    compo_cardbox_text_set_visible(card, 2, false);
+                    compo_cardbox_icon_set_visible(card, 0,false);
                 }
                 else
                 {
-                    snprintf(tmp, sizeof(tmp), i18n[STR_NO_RECORDS]);
+                    compo_cardbox_icon_set_visible(card, 0,true);
+                    compo_cardbox_text_set_visible(card, 2, true);
+                    switch(women_state)
+                    {
+                        case 1:
+                            snprintf(tmp, sizeof(tmp), "%s", i18n[STR_MENSTRUAL_CYCLE]);
+                            break;
+                        case 2:
+                        case 3:
+                            snprintf(tmp, sizeof(tmp), "%s", i18n[STR_PREGNANCY]);
+                            break;
+                        case 4:
+                        case 5:
+                            snprintf(tmp, sizeof(tmp), "%s", i18n[STR_SAFE_PERIOD]);
+                            break;
+                    }
                 }
                 compo_cardbox_text_set_align_center(card, 1, false);
                 compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (women_state ? 74 : 58)-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 1, tmp);
 
-                memset(tmp, 0, sizeof(tmp));
-                if (women_state)
-                {
-                    snprintf(tmp, sizeof(tmp), "%s", i18n[STR_CURRENT_CYCLE]);
-                    compo_cardbox_text_set_visible(card, 2, true);
-                }
-                else
-                {
-                    compo_cardbox_text_set_visible(card, 2, false);
-                }
-                compo_cardbox_text_set_align_center(card, 2, false);
-                compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-                compo_cardbox_text_set(card, 2, tmp);
 
             }
             break;
