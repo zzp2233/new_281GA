@@ -105,7 +105,7 @@ static const compo_listbox_item_t tbl_call_list[] =
     {STR_SOS_CONT,         UI_BUF_I341001_11_CALL_ICON_SOS_BIN,              .func_sta = FUNC_SOS_BOOK},    //SOS联系人
     {STR_CALL_RECENT,      UI_BUF_I341001_11_CALL_ICON_RECORD_BIN,           .func_sta = FUNC_CALL_SUB_RECORD},    //通话记录
     {STR_CALL_DIAL,        UI_BUF_I341001_11_CALL_ICON_DIAL_BIN,             .func_sta = FUNC_CALL_SUB_DIAL},     //拨号盘
-    {STR_SETTING_ABOUT,    UI_BUF_I341001_11_CALL_ICON_ABOUT_BIN,            .func_sta = FUNC_CALL_ABOUT},    //关于
+    {STR_ABOUT_CALL,    UI_BUF_I341001_11_CALL_ICON_ABOUT_BIN,            .func_sta = FUNC_CALL_ABOUT},    //关于
 };
 
 static const compo_listbox_item_t tbl_call_list1[] =
@@ -129,15 +129,21 @@ compo_form_t *func_call_form_create(void)
     compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_TITLE_NORMAL);
     compo_listbox_set(listbox, uteModuleCallBtIsPowerOn() ? tbl_call_list : tbl_call_list1, uteModuleCallBtIsPowerOn() ? CALL_LIST_CNT : CALL_LIST_CNT1);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
-    compo_listbox_set_item_width(listbox, 320);
+    compo_listbox_set_item_height(listbox, 114);
     compo_setid(listbox, COMPO_ID_LISTBOX);
 
     compo_picturebox_t *pic = compo_picturebox_create_for_page(frm, listbox->page, uteModuleCallBtIsPowerOn() ? UI_BUF_I341001_28_SET_SWITCH_OPEN_BUTTON_BIN : UI_BUF_I341001_28_SET_SWITCH_CLOSE_BUTTON_BIN);
-    compo_picturebox_set_pos(pic, 324, 104/2);
+    compo_picturebox_set_pos(pic, 329, 110/2);
+
+    compo_shape_t *shape;
     for(int i = 1; i < (uteModuleCallBtIsPowerOn() ? CALL_LIST_CNT : CALL_LIST_CNT1); i++)
     {
         pic = compo_picturebox_create_for_page(frm, listbox->page, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
-        compo_picturebox_set_pos(pic, 330, 104/2 + i*118);
+        compo_picturebox_set_pos(pic, 340, 110/2 + i*128);
+
+        shape = compo_shape_create_for_page(frm, listbox->page, COMPO_SHAPE_TYPE_RECTANGLE); //画线
+        compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, listbox->line_height_total * i - listbox->line_space / 2, 320, 1);
+        compo_shape_set_color(shape, make_color(0x29, 0x29, 0x29));
     }
 
     if (menu_idx < 1)

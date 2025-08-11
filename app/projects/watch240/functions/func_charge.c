@@ -1019,8 +1019,8 @@ static uint8_t func_convert_to_12hour(uint8_t time)
 //电量更新
 void func_charge_update(void)
 {
-//    compo_textbox_t *txt_val   = compo_getobj_byid(COMPO_ID_NUM_BAT_VALUE);
-    compo_textbox_t *txt_title = compo_getobj_byid(COMPO_ID_TTXT);
+    compo_picturebox_t *picbox   = compo_getobj_byid(COMPO_ID_BAT_PIC);
+    compo_textbox_t *txt_title   = compo_getobj_byid(COMPO_ID_TTXT);
     compo_animation_t *animation = compo_getobj_byid(COMPO_ID_GIF_PIC);
     compo_textbox_t *txt_time    = compo_getobj_byid(COMPO_ID_TEXT_TIME);
 
@@ -1052,12 +1052,9 @@ void func_charge_update(void)
 //    compo_picturebox_set_visible(pic, bsp_charge_sta_get()==1);
     if (bsp_charge_sta_get() == 2)
     {
-        compo_animation_set_index(animation, 23);
         compo_animation_set_interval(animation, 0);
-        if (uteModuleSystemtimeReadLanguage() != CHINESE_LANGUAGE_ID)
-            compo_textbox_set(txt_title, (char *)"Charging completed");
-        else
-            compo_textbox_set(txt_title, (char *)"充电完成");
+        compo_picturebox_set_visible(picbox, true);
+        compo_textbox_set(txt_title, i18n[STR_CHARGING_COMPLETED]);
     }
 }
 
@@ -1074,8 +1071,12 @@ compo_form_t *func_charge_form_create(void)
     compo_animation_set_radix(animation, 24);
     compo_animation_set_interval(animation, 15);
     compo_setid(animation, COMPO_ID_GIF_PIC);
-    /*compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_CHARGE_LOW_BIN);
-    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 365/2+75);*/
+
+    compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_CHARGE_000_BIN);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 208);
+    compo_picturebox_cut(picbox, 23, 24);
+    compo_picturebox_set_visible(picbox, false);
+    compo_setid(picbox, COMPO_ID_BAT_PIC);
 
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
@@ -1085,11 +1086,11 @@ compo_form_t *func_charge_form_create(void)
     {
         if (time.hour >= 12)
         {
-            snprintf(txt_buf, sizeof(txt_buf), "PM   %02d:%02d", func_convert_to_12hour(time.hour), time.min);
+            snprintf(txt_buf, sizeof(txt_buf), "%s   %02d:%02d", i18n[STR_PM], func_convert_to_12hour(time.hour), time.min);
         }
         else
         {
-            snprintf(txt_buf, sizeof(txt_buf), "AM   %02d:%02d", func_convert_to_12hour(time.hour), time.min);
+            snprintf(txt_buf, sizeof(txt_buf), "%s   %02d:%02d", i18n[STR_AM], func_convert_to_12hour(time.hour), time.min);
         }
     }
     else
@@ -1109,13 +1110,10 @@ compo_form_t *func_charge_form_create(void)
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_NUM_BAT_VALUE);*/
 
-    textbox = compo_textbox_create(frm, 20);
+    textbox = compo_textbox_create(frm, 50);
     compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT - 70, 320, 50);
     compo_textbox_set_forecolor(textbox, COLOR_GREEN);
-    if (uteModuleSystemtimeReadLanguage() != CHINESE_LANGUAGE_ID)
-        compo_textbox_set(textbox, (char *)"Charging in progress");
-    else
-        compo_textbox_set(textbox, (char *)"充电中");
+    compo_textbox_set(textbox, i18n[STR_CHARGING]);
     compo_setid(textbox, COMPO_ID_TTXT);
 
     return frm;

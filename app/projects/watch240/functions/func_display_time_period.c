@@ -65,7 +65,7 @@ compo_form_t *func_display_time_period_form_create(void)
 
     //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, (char *)"生效时段");
+    compo_form_set_title(frm, i18n[STR_EFFECT]);
 
     //开始时间
     compo_cardbox_t *cardbox = compo_cardbox_create(frm, 1, 1, 2, 320, 148);
@@ -109,7 +109,7 @@ compo_form_t *func_display_time_period_form_create(void)
     compo_cardbox_text_set_location(cardbox, 1, -GUI_SCREEN_CENTER_X+24, 0+24, 240, 48);
     compo_cardbox_text_set(cardbox, 1, aclock_str);
     compo_cardbox_text_set_align_center(cardbox, 1, false);
-
+    compo_cardbox_text_set_forecolor(cardbox, 1, make_color(148,148,148));
 
     //结束时间
     cardbox = compo_cardbox_create(frm, 1, 1, 2, 320, 148);
@@ -145,6 +145,7 @@ compo_form_t *func_display_time_period_form_create(void)
     compo_cardbox_text_set_location(cardbox, 1, -GUI_SCREEN_CENTER_X+24, 0+24, 240, 48);
     compo_cardbox_text_set(cardbox, 1, aclock_str);
     compo_cardbox_text_set_align_center(cardbox, 1, false);
+    compo_cardbox_text_set_forecolor(cardbox, 1, make_color(148,148,148));
 
     return frm;
 }

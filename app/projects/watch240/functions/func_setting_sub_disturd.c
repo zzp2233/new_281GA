@@ -2563,7 +2563,7 @@ static const ui_handle_t ui_handle =
 
             [2] = {
                 .idx    = 2,
-                .x      = 0 - 232/2 + 90,
+                .x      = 0 - 320/2 + 90,
                 .y      = 85 - 146/2,
                 .w      = 100,
                 .h      = 40,
@@ -2773,7 +2773,7 @@ compo_form_t *func_set_sub_disturd_form_create(void)
         memset(aclock_str, '\0', sizeof(aclock_str));
         sprintf(aclock_str, "%02d:%02d", hour, min);
 
-        printf("pm_flag:%d\n",am_pm);
+        //printf("pm_flag:%d\n",am_pm);
         if (ui_handle.disturd_start_time.text[i].idx == 2)
         {
             if(am_pm == 2)      //AM

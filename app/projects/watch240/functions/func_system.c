@@ -70,8 +70,8 @@ typedef struct f_set_list_t_
 
 static const compo_listbox_item_t tbl_system_list[] =
 {
-    {STR_SETTING_RESTART,          UI_BUF_I341001_28_SET_MENU_00_BIN,       .func_sta = FUNC_RESTART},    //重启
     {STR_SETTING_OFF,              UI_BUF_I341001_28_SET_MENU_01_BIN,       .func_sta = FUNC_OFF},        //关机
+    {STR_SETTING_RESTART,          UI_BUF_I341001_28_SET_MENU_00_BIN,       .func_sta = FUNC_RESTART},    //重启
     {STR_SETTING_RSTFY,            UI_BUF_I341001_28_SET_MENU_02_BIN,       .func_sta = FUNC_RSTFY},    //恢复出厂
 };
 
@@ -99,10 +99,10 @@ compo_form_t *func_system_sub_system_form_create(void)
     compo_setid(listbox, COMPO_ID_SYSTEM);
     //划线
     compo_shape_t *shape = compo_shape_create_for_page(frm, listbox->page, COMPO_SHAPE_TYPE_RECTANGLE);
-    compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, 104, 320, 1);
+    compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, 110, 320, 1);
     compo_shape_set_color(shape,make_color(0x29,0x29,0x29));
     shape = compo_shape_create_for_page(frm, listbox->page, COMPO_SHAPE_TYPE_RECTANGLE);
-    compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, 104+118, 320, 1);
+    compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, 110+118, 320, 1);
     compo_shape_set_color(shape,make_color(0x29,0x29,0x29));
 
     compo_listbox_set_focus_byidx(listbox, 1);
