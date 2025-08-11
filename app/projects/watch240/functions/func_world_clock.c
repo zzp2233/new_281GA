@@ -16,7 +16,10 @@
 #define WCLOCK_DEBUG //
 #endif
 #if UTE_MODULE_SCREENS_WORLD_CLOCK_SUPPORT
-
+enum
+{
+    COMPO_ID_CARD_START = 1,
+};
 
 typedef struct f_world_time_t_
 {
@@ -229,11 +232,10 @@ compo_form_t *func_world_clock_date_create(void)
     compo_form_set_title(frm, i18n[STR_WORLD_CLOCK]);
     for(u8 i = 0; i < worldClockListTotalNumeber; i++)
     {
-        compo_cardbox_t *cardbox = compo_cardbox_create(frm,1,0,5,318,112);
+        compo_cardbox_t *cardbox = compo_cardbox_create(frm,1,0,3,318,112);
         compo_cardbox_set_pos(cardbox,GUI_SCREEN_CENTER_X,CARD_Y + CARD_H / 2 + (i*CARD_H));
         uint8_t txt[100] = {};
         int txt_len = 100;
-        uteModuleCharencodeUtf8ConversionUnicode(&txt,&txt_len,&worldClockData.info[i].countryNameU8[0],worldClockData.info[i].countryNameLen);
         compo_cardbox_text_set_location(cardbox,0,PRO_X(24),PRO_Y(90),200,46);
         compo_cardbox_text_set_align_center(cardbox,0, false);
         compo_cardbox_text_set(cardbox,0,worldClockData.info[i].countryNameU8);
@@ -273,6 +275,8 @@ compo_form_t *func_world_clock_date_create(void)
         }
         compo_cardbox_text_set(cardbox,3,str_buff);
         compo_cardbox_text_set_forecolor(cardbox,3, COLOR_GRAY);
+
+        compo_setid(cardbox, COMPO_ID_CARD_START+i);
     }
 
     compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_APP_ADD]));
@@ -310,6 +314,14 @@ static void func_world_clock_process(void)
     ute_module_timezonesetting_data_t worldClockData;
     uteModuleTimeZoneSettingGetData(&worldClockData);
     static uint8_t crc = 0;
+    if(worldClockData.number)
+    {
+        for (int i=0; i<worldClockData.number; i++)
+        {
+            compo_cardbox_t *card = compo_getobj_byid(COMPO_ID_CARD_START + i);
+            compo_cardbox_text_scroll_process(card, true);
+        }
+    }
     if (f_world_time->ptm)
     {
         compo_page_move_process(f_world_time->ptm);
