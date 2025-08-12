@@ -1326,6 +1326,21 @@ static uint16_t label[5]=
     STR_APPOINTMENT,    //约会
     STR_DINNER_PARTY,    //聚餐
 };
+static compo_form_t* alarm_remdind_later(u8 index)
+{
+    compo_form_t *frm = compo_form_create(true);
+
+    compo_shape_t *masklayer = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    compo_shape_set_color(masklayer, COLOR_BLACK);
+    compo_shape_set_location(masklayer, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT);
+    compo_shape_set_alpha(masklayer, 255);
+
+    compo_textbox_t *textbox;
+    textbox = compo_textbox_create(frm, 40);
+    compo_textbox_set(textbox, (index == MSGBOX_RES_ALARM_REMIND_DELAY) ? i18n[STR_RING] : i18n[STR_CLOSED]);
+    compo_textbox_set_pos(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y);
+    return frm;
+}
 //创建对话框窗体
 static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int mode, char msg_type)
 {
@@ -4130,20 +4145,20 @@ static void msgbox_button_click(void)
             break;
 
         case COMPO_ID_BTN_ALARM_DELETE:
-            msg_cb->res = MSGBOX_RES_DELETE;
-            msg_cb->flag_animation = true;
-            msg_cb->flag_entering = false;
-
+            msg_cb->res = MSGBOX_RES_ALARM_DELECT;
+            compo_form_destroy(msg_cb->frm);
+            msg_cb->frm = alarm_remdind_later(msg_cb->res);
+            msg_cb->alarm_ticks = tick_get();
             //func_cb.msgbox_enter_sta = 0;
             //msgbox_check_force_exit();
             //msgbox_exit();                      //这里释放到msg_cb结构体
             //msgbox("已关闭", NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_NONE);
             break;
         case COMPO_ID_BTN_ALARM_LATER:
-            msg_cb->res = MSGBOX_RES_REMIND_LATER;
-            msg_cb->flag_animation = true;
-            msg_cb->flag_entering = false;
-
+            msg_cb->res = MSGBOX_RES_ALARM_REMIND_DELAY;
+            compo_form_destroy(msg_cb->frm);
+            msg_cb->frm = alarm_remdind_later(msg_cb->res);
+            msg_cb->alarm_ticks = tick_get();
             //func_cb.msgbox_enter_sta = 0;
             //msgbox_check_force_exit();
             //msgbox_exit();                      //这里释放到msg_cb结构体
@@ -4319,6 +4334,16 @@ static void msgbox_process(void)
         if (msg_cb->msg_type == MSGBOX_MSG_TYPE_REMIND_COVER && sys_cb.cover_index == REMIND_COVER_ALARM)          //闹钟覆盖界面
         {
             msgbox_exit_time = UTE_LOCAL_ALARM_DEFAULT_RING_TIMES * 1000;
+            if(msg_cb->res == MSGBOX_RES_ALARM_REMIND_DELAY || msg_cb->res == MSGBOX_RES_ALARM_DELECT)
+            {
+                if (tick_check_expire(msg_cb->alarm_ticks, 1000))
+                {
+                    msg_cb->alarm_ticks = tick_get();
+                    msg_cb->flag_animation = true;
+                    msg_cb->flag_entering = false;
+                }
+                goto __exit;
+            }
         }
         else if (msg_cb->msg_type == MSGBOX_MSG_TYPE_BINDING)
         {
