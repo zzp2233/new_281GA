@@ -1495,13 +1495,9 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
     u8 data_len = uteModuleSystemtimeGetAlarmLableDataLen(sys_cb.alarm_edit_idx);
     char* data = ab_zalloc(sizeof(char) * data_len);
     uteModuleSystemtimeGetAlarmLableData(data,sys_cb.alarm_edit_idx);
-    if(data_len && data != NULL && data_len <= 14)
+    if(data_len && data != NULL)
     {
-        snprintf(str_buff, sizeof(str_buff), "%s",data);
-    }
-    else if(data_len > 14 && data != NULL)
-    {
-        snprintf(str_buff, 14, "%s...",data);
+        snprintf(str_buff, sizeof(str_buff), "%s\0",data);
     }
     else
     {
@@ -1509,7 +1505,7 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
     }
     ab_free(data);
 
-    compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,20,250,34);
+    compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,20,300,34);
     compo_cardbox_text_set_align_center(cardbox,0, false);
     compo_cardbox_text_set(cardbox,0,str_buff);
 
@@ -2884,7 +2880,7 @@ static void func_alarm_clock_sub_edit_card_click(void)
 //闹钟功能事件处理
 static void func_alarm_clock_sub_edit_process(void)
 {
-#if GUI_SCREEN_SIZE_240RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT
+#if GUI_SCREEN_SIZE_240RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     for(u8 i=0; i<CARD_ID_END-CARD_ID_START-1; i++)      //文本滚动
     {
         u16 id = CARD_ID_START + 1 + i;
