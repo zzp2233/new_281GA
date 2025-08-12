@@ -34,7 +34,7 @@
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 static const compo_listbox_item_t tbl_weeks_list[] =
 {
-    {.str_idx = STR_EVERY_DAY,  .item_mode = COMPO_LISTBOX_ITEM_MODE_NORMAL,},
+    {.str_idx = STR_SELECT_ALL,  .item_mode = COMPO_LISTBOX_ITEM_MODE_NORMAL,},
     {.str_idx = STR_SUNDAY,     .item_mode = COMPO_LISTBOX_ITEM_MODE_SWITCH, .vidx = SYS_CTL_ACLOCK_SUN},
     {.str_idx = STR_MONDAY,     .item_mode = COMPO_LISTBOX_ITEM_MODE_SWITCH, .vidx = SYS_CTL_ACLOCK_MON},
     {.str_idx = STR_TUESDAY,    .item_mode = COMPO_LISTBOX_ITEM_MODE_SWITCH, .vidx = SYS_CTL_ACLOCK_TUE},
