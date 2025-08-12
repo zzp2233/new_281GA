@@ -2195,7 +2195,14 @@ uint8_t uteModuleSystemtimeGetAlarmLableDataLen(uint8_t index)
 */
 void uteModuleSystemtimeGetAlarmLableData(char *labe, uint8_t index)
 {
-    memcpy(&labe[0], &systemAlarms.alarmParam[index].label[0], systemAlarms.alarmParam[index].labelLenth);
+    uteModulePlatformTakeMutex(uteModuleSystemtimeMute);
+    char* data = ab_zalloc(sizeof(char) * systemAlarms.alarmParam[index].labelLenth);
+    uint8_t data_len = 0;
+    uteModuleCharencodeUnicodeConversionUtf8(&systemAlarms.alarmParam[index].label[0],systemAlarms.alarmParam[index].labelLenth,\
+            data,&data_len,systemAlarms.alarmParam[index].labelLenth);
+    memcpy(&labe[0], data, data_len);
+    ab_free(data);
+    uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
 }
 
 /**
