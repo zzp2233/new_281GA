@@ -1853,16 +1853,27 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             break;
 
         case MSGBOX_MODE_BTN_YESNO:         //确定与取消按钮2
+        {
+
             btn = compo_button_create_by_image(frm, UI_BUF_I341001_20_ALARM_CLOCK_CENCEL_BIN);
             compo_setid(btn, COMPO_ID_BTN_CANCEL);
             compo_button_set_pos(btn, GUI_SCREEN_WIDTH/4+5,
                                  GUI_SCREEN_HEIGHT - gui_image_get_size(UI_BUF_I341001_20_ALARM_CLOCK_CENCEL_BIN).hei/2 - 20);
-
-            btn = compo_button_create_by_image(frm, UI_BUF_I341001_28_SET_CONFIRM_2_BIN);
+            u32 index = 0;
+            if(func_cb.sta == FUNC_ALARM_CLOCK_SUB_EDIT)
+            {
+                index = UI_BUF_I341001_20_ALARM_CLOCK_CONFRIM2_BIN;
+            }
+            else
+            {
+                index = UI_BUF_I341001_28_SET_CONFIRM_2_BIN;
+            }
+            btn = compo_button_create_by_image(frm, index);
             compo_setid(btn, COMPO_ID_BTN_OK);
             compo_button_set_pos(btn, GUI_SCREEN_WIDTH*3/4-5,
                                  GUI_SCREEN_HEIGHT - gui_image_get_size(UI_BUF_I341001_28_SET_CONFIRM_2_BIN).hei/2 - 20);
-            break;
+        }
+        break;
 
         case MSGBOX_MODE_BTN_DELETE:        //删除按钮
             if (msg_type == MSGBOX_MSG_TYPE_DETAIL)
