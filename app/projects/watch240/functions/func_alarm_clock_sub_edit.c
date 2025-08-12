@@ -1389,7 +1389,7 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
     compo_cardbox_text_set_align_center(cardbox,1, false);
     compo_cardbox_text_set(cardbox,1,i18n[STR_CUSTOM_TIME]);
 
-    compo_cardbox_icon_set_pos(cardbox,0,150,-25);
+    compo_cardbox_icon_set_pos(cardbox,0,150,-16);
     compo_cardbox_icon_set(cardbox, 0,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
 
     compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1400,7 +1400,7 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
     compo_cardbox_set_pos(cardbox,GUI_SCREEN_CENTER_X,84+58+116);
     compo_setid(cardbox, COMPO_ID_CARD_SET_DAY);
 
-    compo_cardbox_icon_set_pos(cardbox,0,150,-25);
+    compo_cardbox_icon_set_pos(cardbox,0,150,-16);
     compo_cardbox_icon_set(cardbox, 0,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
 
     compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,-30,180,34);
@@ -1461,7 +1461,7 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
     compo_cardbox_set_pos(cardbox,GUI_SCREEN_CENTER_X,84+58+116 + MOVE_Y);
     compo_setid(cardbox, COMPO_ID_CARD_SET_LABEL);
 
-    compo_cardbox_icon_set_pos(cardbox,0,150,-25);
+    compo_cardbox_icon_set_pos(cardbox,0,150,-16);
     compo_cardbox_icon_set(cardbox, 0,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
 
     compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,-30,180,34);
