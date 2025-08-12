@@ -385,7 +385,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
     area_t txt_leng = widget_text_get_area(textbox->txt);
 
     textbox = compo_textbox_create_for_page(frm,widget_page, 20);
-    uteModuleHeartGetLastTestTime(&time);
+    uteModuleBloodoxygenGetLastTestTime(&time);
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
     compo_textbox_set_visible(textbox,oxygen_val ? true :false);
@@ -421,7 +421,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
 
 
     textbox = compo_textbox_create(frm, 30);
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,390 + 40 / 2,150,46);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,390 + 40 / 2,300,46);
     compo_textbox_set(textbox,i18n[STR_START_MEAR]);
     compo_textbox_set_forecolor(textbox,make_color(0xff,0x45,0x1f));
     compo_setid(textbox,COMPO_ID_TXT_START);
