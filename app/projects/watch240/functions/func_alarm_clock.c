@@ -379,18 +379,21 @@ compo_form_t *func_alarm_clock_form_create(void)
 
             memset(str_buff,0,sizeof(str_buff));
             u8 data_len = uteModuleSystemtimeGetAlarmLableDataLen(i);
-            char* data = ab_zalloc(sizeof(char) * data_len);
+            char data[50] = {0};
             uteModuleSystemtimeGetAlarmLableData(data,i);
 
-            if(data_len && data != NULL)
+            if(data_len && data_len <= sizeof(str_buff))
             {
                 snprintf(str_buff, sizeof(str_buff), "%s:%s",i18n[STR_EVENT_DESCRIPTION],data);
+            }
+            else if(data_len > sizeof(str_buff))
+            {
+                snprintf(str_buff, sizeof(str_buff), "%s:%s...",i18n[STR_EVENT_DESCRIPTION],data);
             }
             else
             {
                 snprintf(str_buff, sizeof(str_buff), "%s:...",i18n[STR_EVENT_DESCRIPTION]);
             }
-            ab_free(data);
             compo_cardbox_text_set_location(cardbox,2,PRO_X(24),PRO_Y(174),300,35);
             compo_cardbox_text_set_align_center(cardbox,2, false);
             compo_cardbox_text_set_forecolor(cardbox,2, MAKE_GRAY(128));
