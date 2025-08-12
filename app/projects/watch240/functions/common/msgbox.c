@@ -1830,7 +1830,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                     res_ok = UI_BUF_I341001_6_HEART_REFRESH_BIN;
                     break;
                 default:
-                    res_ok = UI_BUF_I341001_20_ALARM_CLOCK_CONFIRM_BIN;
+                    res_ok = UI_BUF_I341001_6_HEART_REFRESH_BIN;
                     break;
             }
             btn = compo_button_create_by_image(frm, res_ok);
