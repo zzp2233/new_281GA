@@ -1495,10 +1495,13 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
     u8 data_len = uteModuleSystemtimeGetAlarmLableDataLen(sys_cb.alarm_edit_idx);
     char* data = ab_zalloc(sizeof(char) * data_len);
     uteModuleSystemtimeGetAlarmLableData(data,sys_cb.alarm_edit_idx);
-    printf("data_len %d\n",data_len);
-    if(data_len && data != NULL)
+    if(data_len && data != NULL && data_len <= 14)
     {
         snprintf(str_buff, sizeof(str_buff), "%s",data);
+    }
+    else if(data_len > 14 && data != NULL)
+    {
+        snprintf(str_buff, 14, "%s...",data);
     }
     else
     {
@@ -1506,7 +1509,7 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
     }
     ab_free(data);
 
-    compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,20,180,34);
+    compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,20,250,34);
     compo_cardbox_text_set_align_center(cardbox,0, false);
     compo_cardbox_text_set(cardbox,0,str_buff);
 
@@ -1577,7 +1580,21 @@ static void func_alarm_clock_sub_edit_card_click(void)
                 }
                 else if(compo_id == COMPO_ID_CARD_SET_CONFIRE)
                 {
-                    func_cb.sta = FUNC_ALARM_CLOCK_SUB_DECLARE;
+                    char str_buff[100];
+                    memset(str_buff,0,sizeof(str_buff));
+                    u8 data_len = uteModuleSystemtimeGetAlarmLableDataLen(sys_cb.alarm_edit_idx);
+                    char* data = ab_zalloc(sizeof(char) * data_len);
+                    uteModuleSystemtimeGetAlarmLableData(data,sys_cb.alarm_edit_idx);
+                    if(data_len && data != NULL)
+                    {
+                        snprintf(str_buff, sizeof(str_buff), "%s",data);
+                    }
+                    else
+                    {
+                        snprintf(str_buff, sizeof(str_buff), "...");
+                    }
+                    ab_free(data);
+                    msgbox(str_buff, NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_NONE);
                 }
             }
         }
