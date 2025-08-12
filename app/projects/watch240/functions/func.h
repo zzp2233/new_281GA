@@ -47,6 +47,7 @@ enum
     FUNC_ALARM_CLOCK_SUB_EDIT,          //闹钟--编辑
     FUNC_ALARM_CLOCK_SUB_POP,           //闹钟--弹出
     FUNC_ALARM_CLOCK_SUB_LABEL,         //闹钟--标签
+    FUNC_ALARM_CLOCK_SUB_DECLARE,          //闹钟--说明详情
     FUNC_BLOOD_OXYGEN,                  //血氧
 #if UTE_MODULE_SCREENS_PRESSURE_SUPPORT
     FUNC_PRESSURE,                      //压力
