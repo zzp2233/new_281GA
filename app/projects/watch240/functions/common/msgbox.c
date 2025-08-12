@@ -1388,7 +1388,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             {
                 compo_textbox_t *txt_time = compo_textbox_create(frm, 20);
                 compo_textbox_set_align_center(txt_time, true);
-                compo_textbox_set_font(txt_time, UI_BUF_0FONT_FONT_NUM_28_BIN);
+                //compo_textbox_set_font(txt_time, UI_BUF_0FONT_FONT_NUM_28_BIN);
                 compo_textbox_set_pos(txt_time, 295,
                                       40);              //调整文本位置
                 widget_text_set_color(txt_time->txt, make_color(128,128,128));
