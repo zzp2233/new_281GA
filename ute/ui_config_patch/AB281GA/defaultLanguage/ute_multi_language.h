@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-12 11:10:46
+*@date   2025-08-12 17:01:04
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -537,6 +537,7 @@ enum
     STR_BRIGHTNESS, // 亮度
     STR_MEDIA_SWITCH, // 开启该功能并与手机配对后，手机媒体音频会在手表播出。
     STR_SELECT_ALL, // 全选
+    STR_EVENT_DESCRIPTION, // 事件说明
 };
 
 extern const char * const *i18n;
