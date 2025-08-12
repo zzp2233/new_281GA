@@ -3554,6 +3554,11 @@ compo_form_t *func_alarm_clock_sub_set_form_create(void)
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_ALARM_CLOCK_SET]);
 
+    compo_picturebox_t * picbox = compo_picturebox_create(frm, UI_BUF_I341001_20_ALARM_CLOCK_LINE_BIN);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 160);
+
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_20_ALARM_CLOCK_LINE_BIN);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 160 + TXT_SPACING);
 
     u8 hour ;
     u8 min  ;

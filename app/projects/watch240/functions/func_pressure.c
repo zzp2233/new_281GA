@@ -1,7 +1,7 @@
 #include "include.h"
 #include "func.h"
 #include "ute_module_emotionPressure.h"
-
+#include "ute_module_heart.h"
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
 #else
@@ -395,31 +395,35 @@ compo_form_t *func_pressure_form_create(void)
     compo_setid(picbox,COMPO_ID_PIC_BG);
 
     compo_textbox_t *textbox;
+    widget_page_t *widget_page = widget_page_create(frm->page_body);
+    widget_set_location(widget_page, GUI_SCREEN_CENTER_X,146,GUI_SCREEN_WIDTH,70);
+    widget_page_scale_to(widget_page,GUI_SCREEN_WIDTH * 0.8,70 * 0.8);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_LAST_UPDATED]));///
-    compo_textbox_set_location(textbox,28,146,133,46);
+    textbox = compo_textbox_create_for_page(frm,widget_page, 30);
+    compo_textbox_set_location(textbox,20,30,230,46);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_visible(textbox,press_vaule_flage);
+    compo_textbox_set_visible(textbox,press_vaule_flage ? true :false);
     compo_textbox_set_alpha(textbox,180);
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%s:",i18n[STR_LAST_UPDATED]);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_TXT_TMEE_TIP);
+    area_t txt_leng = widget_text_get_area(textbox->txt);
 
-    textbox = compo_textbox_create(frm, 20);
-    uteModuleSystemtimeGetTime(&time);
+    textbox = compo_textbox_create_for_page(frm,widget_page, 20);
+    uteModuleEmotionPressureGetLastTestTime(&time);
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
-    compo_textbox_set_visible(textbox,press_vaule_flage);
+    compo_textbox_set_visible(textbox,press_vaule_flage ? true :false);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,165,146,133,46);
+    compo_textbox_set_location(textbox,30 + txt_leng.wid,30,133,46);
     compo_textbox_set_alpha(textbox,180);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_TXT_TMEE);
 
     textbox = compo_textbox_create(frm, 3);/// 数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_64_BIN);
-    compo_textbox_set_pos(textbox,92,64);
+    compo_textbox_set_pos(textbox,92,60);
     compo_textbox_set_align_center(textbox, false);
     if(press_vaule_flage)
     {
@@ -434,13 +438,13 @@ compo_form_t *func_pressure_form_create(void)
 
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_START_MEAR]));
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,390 + 40 / 2,150,46);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,390 + 40 / 2,300,46);
     compo_textbox_set(textbox,i18n[STR_START_MEAR]);
     compo_textbox_set_forecolor(textbox,make_color(0xff,0x45,0x1f));
     compo_setid(textbox,COMPO_ID_TXT_START);
 
     compo_button_t *btn = compo_button_create(frm);///重新/测量按钮
-    compo_button_set_location(btn,GUI_SCREEN_CENTER_X,390 + 40 / 2, 150, 80);
+    compo_button_set_location(btn,GUI_SCREEN_CENTER_X,390 + 40 / 2, 300, 80);
     compo_setid(btn,COMPO_ID_BTN_START);
 
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_ABOUT_BIN);//////关于
@@ -464,7 +468,7 @@ compo_form_t *func_pressure_form_create(void)
     textbox = compo_textbox_create(frm, 10);///最高数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,75,350,100,56);
+    compo_textbox_set_location(textbox,75,344,100,56);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_MAX_VLA);
 
@@ -481,7 +485,7 @@ compo_form_t *func_pressure_form_create(void)
     textbox = compo_textbox_create(frm, 10);///最低数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,240,350,100,56);
+    compo_textbox_set_location(textbox,240,344,100,56);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_MIN_VLA);
 
@@ -510,8 +514,8 @@ compo_form_t *func_pressure_form_create(void)
     {
         crc = crc + test_date[i];
     }
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_NO_DATA]));///
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,210 + 40 / 2,300,46);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_NO_DATA]));
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,230 + 40 / 2,300,46);
     compo_textbox_set_visible(textbox,crc ? false :true);
     compo_textbox_set_alpha(textbox,180);
     compo_textbox_set(textbox,i18n[STR_NO_DATA]);
@@ -611,11 +615,11 @@ static void func_press_date_refresh(void)
 
     char txt_buf[20];
     ute_module_systemtime_time_t time;
-    uteModuleSystemtimeGetTime(&time);//暂无接口
+    uteModuleEmotionPressureGetLastTestTime(&time);
 
     if(press_vaule_flage)
     {
-        snprintf(txt_buf,sizeof(txt_buf),"%d",press_vaule_flage);
+        snprintf(txt_buf,sizeof(txt_buf),"%d",Pressure_val);
     }
     else
     {
@@ -624,7 +628,6 @@ static void func_press_date_refresh(void)
     compo_textbox_set(text_value,txt_buf);
     compo_textbox_set_visible(text_tip,press_vaule_flage ? true : false);
 
-    uteModuleSystemtimeGetTime(&time);
     snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
     compo_textbox_set(text_time,txt_buf);
     compo_textbox_set_visible(text_time,press_vaule_flage ? true : false);
@@ -734,7 +737,7 @@ static void func_press_layout_init(u8 state)
             compo_textbox_set_visible(text_tip,true);
             compo_textbox_set_visible(text_time,true);
             compo_textbox_set_visible(text_value,true);
-            compo_textbox_set(text_start,"开始测量");
+            compo_textbox_set(text_start,i18n[STR_START_MEAR]);
             compo_textbox_set_visible(text_start,true);
             compo_button_set_visible(btn_start, true);
             compo_picturebox_set_visible(picbox_about,true);
@@ -785,7 +788,7 @@ static void func_press_layout_init(u8 state)
             compo_textbox_set_visible(text_tip,true);
             compo_textbox_set_visible(text_time,true);
             compo_textbox_set_visible(text_value,true);
-            compo_textbox_set(text_start,"重新测量");
+            compo_textbox_set(text_start,i18n[STR_AGAIN]);
             compo_textbox_set_visible(text_start,true);
             compo_button_set_visible(btn_start, true);
             compo_picturebox_set_visible(picbox_about,true);
@@ -881,7 +884,7 @@ static void func_pressure_button_click(void)
     }
 
 }
-#define TIME_OUT (20)
+#define TIME_OUT (30)
 //刷新压力数据
 static void func_pressure_refresh(void)
 {
@@ -891,6 +894,8 @@ static void func_pressure_refresh(void)
     {
         time_count++;
         f_pressure->tick = tick_get();
+        int heart_value = (uteModuleHeartGetHeartValue() == 255) ? 0 : uteModuleHeartGetHeartValue();
+
         if(f_pressure->press_state == PRESS_STA_TESTING)
         {
             if(!uteModuleEmotionPressureIsWear() && !uteModuleEmotionPressureIsTesting())
@@ -905,18 +910,18 @@ static void func_pressure_refresh(void)
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
                 func_press_layout_init(f_pressure->press_state);
             }
-            //else if (uteModuleEmotionPressureIsWear() && (time_count / 10 > (TIME_OUT / 2)))
-            //{
-            //    time_count = 0;
-            //    f_pressure->press_state = PRESS_STA_FAIL;
-            //    uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
-            //    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
-            //    func_press_layout_init(f_pressure->press_state);
-            //}
-            else if(uteModuleEmotionPressureIsTesting() && uteModuleEmotionPressureIsWear() && time_count / 10 >= TIME_OUT)
+            else if (time_count / 10 > TIME_OUT * 2 && !heart_value)
             {
                 time_count = 0;
+                f_pressure->press_state = PRESS_STA_FAIL;
                 uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+                func_press_layout_init(f_pressure->press_state);
+            }
+            else if(time_count / 10 >= TIME_OUT && heart_value)
+            {
+                time_count = 0;
+                uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_SUCCESS);
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
                 f_pressure->press_state = PRESS_STA_SUCCSEE;
                 func_press_layout_init(f_pressure->press_state);

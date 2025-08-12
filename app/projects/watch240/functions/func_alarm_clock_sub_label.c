@@ -86,25 +86,28 @@ compo_form_t *func_alarm_clock_sub_label_form_create(void)
     compo_button_set_pos(btn_ok,53 + 58 / 2 + MOVE_X + MOVE_X / 2,84 + 58 / 2 + MOVE_Y);
     compo_setid(btn_ok,COMD_PIC_LABEL_DINNER);
 
+    widget_page_t *widget_page = widget_page_create(frm->page_body);
+    widget_set_location(widget_page, GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,GUI_SCREEN_WIDTH,GUI_SCREEN_HEIGHT);
+    widget_page_scale_to(widget_page,GUI_SCREEN_WIDTH * 0.8,GUI_SCREEN_HEIGHT * 0.8);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_ALARM_CLOCK]));
-    compo_textbox_set_location(textbox,58 + 48 / 2, 141 + 34 /2,100,40);
+    textbox = compo_textbox_create_for_page(frm,widget_page, strlen(i18n[STR_ALARM_CLOCK]));
+    compo_textbox_set_location(textbox,33 + 48 / 2, 141 + 34 /2 - 13,100,40);
     compo_textbox_set(textbox, i18n[STR_ALARM_CLOCK]);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_GETUP]));
-    compo_textbox_set_location(textbox,58 + 48 / 2 + MOVE_X, 141 + 34 /2,100,40);
+    textbox = compo_textbox_create_for_page(frm,widget_page, strlen(i18n[STR_GETUP]));
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X, 141 + 34 /2 - 13,100,40);
     compo_textbox_set(textbox, i18n[STR_GETUP]);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_METTING]));
-    compo_textbox_set_location(textbox,58 + 48 / 2 + MOVE_X * 2, 141 + 34 /2,100,40);
+    textbox = compo_textbox_create_for_page(frm,widget_page, strlen(i18n[STR_METTING]));
+    compo_textbox_set_location(textbox,84 + 48 / 2 + MOVE_X * 2, 141 + 34 /2 - 13,100,40);
     compo_textbox_set(textbox, i18n[STR_METTING]);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_APPOINTMENT]));
-    compo_textbox_set_location(textbox,58 + 48 / 2 + MOVE_X / 2, 141 + 34 /2 + MOVE_Y,100,40);
+    textbox = compo_textbox_create_for_page(frm,widget_page, strlen(i18n[STR_APPOINTMENT]));
+    compo_textbox_set_location(textbox,45 + 48 / 2 + MOVE_X / 2, 141 + 34 /2 + MOVE_Y + 15,100,40);
     compo_textbox_set(textbox, i18n[STR_APPOINTMENT]);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_DINNER_PARTY]));
-    compo_textbox_set_location(textbox,58 + 48 / 2 + MOVE_X / 2 + MOVE_X, 141 + 34 /2 + MOVE_Y,100,40);
+    textbox = compo_textbox_create_for_page(frm,widget_page, strlen(i18n[STR_DINNER_PARTY]));
+    compo_textbox_set_location(textbox,74 + 48 / 2 + MOVE_X / 2 + MOVE_X, 141 + 34 /2 + MOVE_Y + 15,100,40);
     compo_textbox_set(textbox, i18n[STR_DINNER_PARTY]);
 
 
