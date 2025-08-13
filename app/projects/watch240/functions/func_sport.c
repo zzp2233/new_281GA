@@ -1027,7 +1027,7 @@ static void get_sport_taget_text(compo_listbox_item_t *list)
 {
     for(u8 i; i < SPORT_MAIN_NUM; i++)
     {
-        uteModuleSportTargetMoreGetMoreFromIndex(tbl_sport_list_sort[i].vidx);
+        uteModuleSportTargetMoreGetMoreFromIndex(i + 1);
         if(uteModuleSportTargetGetIsNoTarget())
         {
             list[i].str_idx1 = STR_SET_GOAL;
