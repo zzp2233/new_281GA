@@ -2472,7 +2472,7 @@ compo_form_t *func_sport_sub_run_form_create(void)
 
     //设置标题栏
     compo_form_set_title(frm,NULL);
-    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
+    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TIME);
     compo_textbox_t* txt = NULL;
     compo_picturebox_t* pic = NULL;
     area_t txt_leng;
@@ -2881,7 +2881,7 @@ compo_form_t *func_sport_sub_run_form_create(void)
 
     //标题图标
     compo_shape_t* shape = compo_shape_create_for_page(frm, frm->page, COMPO_SHAPE_TYPE_RECTANGLE);
-    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,60 / 2, GUI_SCREEN_WIDTH,110,0,0XFF,make_color(0x00,0x00,0x00));
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X / 2,60 / 2, GUI_SCREEN_WIDTH / 2,110,0,0XFF,make_color(0x00,0x00,0x00));
 
     pic = compo_picturebox_create_for_page(frm,frm->page, func_sport_get_ui(uteModuleSportTargetGetShowIndex()));
     compo_picturebox_set_pos(pic,20 + 60 / 2,18 + 60 / 2);
@@ -2939,7 +2939,7 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
     compo_textbox_get_right_align(txt,true);
     compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
     compo_textbox_set_location(txt,300,110, 180, 46);
-    compo_textbox_set(txt, "0-80");
+    compo_textbox_set(txt, "0-84");
 
     txt = compo_textbox_create(frm,strlen(i18n[STR_FAT_BURNING]));
     compo_textbox_set_align_center(txt, false);
@@ -7915,27 +7915,33 @@ static void func_sport_sub_run_process(void)
             if (sport_flag)
             {
                 res = msgbox(i18n[STR_SPORT_EXIT_MSG2], NULL, NULL, MSGBOX_MODE_BTN_YESNO, MSGBOX_MSG_TYPE_SPORT);
+                if (res == MSGBOX_RES_OK)
+                {
+                    uteModuleSportStopMoreSports();                             //通知APP退出运动
+                    func_cb.sta = FUNC_SPORT;
+                    sport_start_flag = false;
+                }
             }
             else
             {
                 res = msgbox(i18n[STR_SPORT_EXIT_MSG1], NULL, NULL, MSGBOX_MODE_BTN_YESNO, MSGBOX_MSG_TYPE_NONE);
+                if (res == MSGBOX_RES_OK)
+                {
+                    uteModuleSportStopMoreSports();                             //通知APP退出运动
+                    //if (!sport_flag)
+                    {
+                        extern bool sport_history_page;
+                        sport_history_page = false;
+                        func_cb.sta = FUNC_SPORT_FINISH;
+                    }
+                    sport_start_flag = false;
+                    if (task_stack_get_top() == FUNC_SPORT_SUB_RUN)
+                    {
+                        task_stack_pop();
+                    }
+                }
             }
 
-            if (res == MSGBOX_RES_OK)
-            {
-                uteModuleSportStopMoreSports();                             //通知APP退出运动
-                //if (!sport_flag)
-                {
-                    extern bool sport_history_page;
-                    sport_history_page = false;
-                    func_cb.sta = FUNC_SPORT_FINISH;
-                }
-                sport_start_flag = false;
-                if (task_stack_get_top() == FUNC_SPORT_SUB_RUN)
-                {
-                    task_stack_pop();
-                }
-            }
             compo_arc_set_value(arc,pecent);
             compo_arc_set_visible(arc,false);
         }
