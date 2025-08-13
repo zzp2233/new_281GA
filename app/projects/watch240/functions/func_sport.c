@@ -2689,7 +2689,7 @@ static void func_sport_message(size_msg_t msg)
                 listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
                 compo_listbox_move_init(listbox);
                 compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, 8-1) + 100);
-                break;
+                return;
             }
             if (func_cb.flag_sort)
             {
@@ -2701,11 +2701,27 @@ static void func_sport_message(size_msg_t msg)
             }
             sys_cb.sport_idx = 0;
             break;
-
         case KU_DELAY_BACK:
-//        if (tick_check_expire(func_cb.enter_tick, TICK_IGNORE_KEY)) {
-//            func_menu_sub_list_switch_to_clock();       //返回时钟表盘界面
-//        }
+        case KU_BACK:
+            if(f_sport->page == SPORT_MORE_PAGE)
+            {
+                func_free(listbox->mcb);
+                func_sport_list_reorder(tbl_sport_list_sort);
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = func_sport_form_create();
+                f_sport->page = SPORT_MAIN_PAGE;
+                f_sport->listbox = compo_getobj_byid(COMPO_ID_LISTBOX);
+                listbox = f_sport->listbox;
+                listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
+                compo_listbox_move_init(listbox);
+                compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, 8-1) + 100);
+                return;
+            }
+            else
+            {
+                func_message(msg);
+                return;
+            }
             break;
 
         default:
