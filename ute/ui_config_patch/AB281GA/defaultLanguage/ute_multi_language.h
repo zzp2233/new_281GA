@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-12 17:01:04
+*@date   2025-08-12 20:27:11
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -177,7 +177,7 @@ enum
     STR_CALL_ME, // 来电
     STR_VOICE_SPEAKER, // 倾听中...
     STR_VOICE_BT_NOT_CONNECT, // 未连接
-    STR_VOICE_SIRI_START, // 点击屏幕开始对话
+    STR_VOICE_SIRI_START, // 请点击屏幕说话
     STR_ADDRESS_BOOK_SYNC, // 请前往APP设置SOS号码
     STR_AM, // 上午
     STR_PM, // 下午
@@ -274,7 +274,7 @@ enum
     STR_STEP_DETAILS, // 步数详情
     STR_WEEK_STEP, // 本周步数
     STR_SYSTEM_SET, // 系统设置
-    STR_UV, // 紫外线
+    STR_UV, // 紫外线(UV)
     STR_UV_VERY_WEAK, // 很弱
     STR_UV_WEAK, // 弱
     STR_UV_MODERATE, // 中等
@@ -289,7 +289,7 @@ enum
     STR_MALAYSIA, // Melayu
     STR_VIETNAMESE, // Tiếng Việt
     STR_LOW_BATTERY_MODE, // 电量低于##%
-    STR_SILENT_MODE_PROMAT, // 在静音模式下，来电无铃声提醒（闹钟除外）。
+    STR_SILENT_MODE_PROMAT, // 在静音模式,来电、闹钟无铃声提醒。
     STR_BREATHE_EXPLAIN, // 请保持静止，将注意力集中在呼吸上。
     STR_MOOD_EXPLAIN1, // 压力在心理学上指精神上束缚和紧张的感受，适当压力有助于提高工作和学习的效率，压力过大则会影响到身心健康。压力指标是通过心率变异性(HRV)的数值变化进行计算，用来评定身体状态改变的指标。
     STR_POSITIVE, // 积极
@@ -538,6 +538,8 @@ enum
     STR_MEDIA_SWITCH, // 开启该功能并与手机配对后，手机媒体音频会在手表播出。
     STR_SELECT_ALL, // 全选
     STR_EVENT_DESCRIPTION, // 事件说明
+    STR_VOICE_SIRI_UNDIS, // 通话蓝牙未连接，请先前往手机“设置”>“蓝牙”进行连接。
+    STR_SLEEP_NOTIFY, // 暂无数据请佩戴手表监测睡眠
 };
 
 extern const char * const *i18n;
