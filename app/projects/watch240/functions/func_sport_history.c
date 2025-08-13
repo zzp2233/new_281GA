@@ -91,8 +91,9 @@ static void sport_history_upadata(sport_history_item_t *sport_history_list)
     for(u8 i = 0; i < uteModuleSportsHistoryGetRecordTotalCnt(); i++)
     {
         u8 mode = sportsHistoryRecordData.oneHistoryRecordData[i].sportsType;
+        u8 index = uteModuleSportFindHundredSportIndexByMode(mode);
         func_sport_list_reorder(tbl_sport_list_sort);
-        sport_history_list[i].res_addr = func_sport_get_ui(mode);
+        sport_history_list[i].res_addr = func_sport_get_ui(index);
         if(sport_data_type(mode)!= LESS_DATA)
         {
             memset(txt_buf,0,sizeof(txt_buf));
@@ -263,7 +264,7 @@ compo_form_t *func_sport_history_data_form_create(void)
 compo_form_t *func_sport_history_summary_form_create(void)
 {
     compo_form_t *frm = compo_form_create(true);
-    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
+    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE & 0xFD);
     compo_form_set_title(frm, i18n[STR_SUMMARY]);
 
     compo_picturebox_t *picbox = NULL;
@@ -283,7 +284,7 @@ compo_form_t *func_sport_history_summary_form_create(void)
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_CUSTOM_TIME]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,113,82,130,40);
+    compo_textbox_set_location(textbox,113,86,130,40);
     compo_textbox_set(textbox, i18n[STR_CUSTOM_TIME]);
 
     /*运动时长->数据*/
@@ -292,11 +293,11 @@ compo_form_t *func_sport_history_summary_form_create(void)
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_pos(textbox,113,121);
+    compo_textbox_set_pos(textbox,113,125);
     compo_textbox_set(textbox, txt_buf);
 
     compo_shape_t * shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
-    compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,191,320,1);
+    compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,182,320,1);
     compo_shape_set_color(shape, make_color(0x33,0x33,0x33));
 
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_5_EXERCISING_ICON_KCAL_BIN);
@@ -304,7 +305,7 @@ compo_form_t *func_sport_history_summary_form_create(void)
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_CALORIE]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,113,82 + SPACE_Y,130,40);
+    compo_textbox_set_location(textbox,113,86 + SPACE_Y,130,40);
     compo_textbox_set(textbox, i18n[STR_CALORIE]);
 
     /*运动时长->数据*/
@@ -313,7 +314,7 @@ compo_form_t *func_sport_history_summary_form_create(void)
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_pos(textbox,113,121 + SPACE_Y);
+    compo_textbox_set_pos(textbox,113,125 + SPACE_Y);
     compo_textbox_set(textbox, txt_buf);
 
     page_type = PAGE_SUMMARY;
