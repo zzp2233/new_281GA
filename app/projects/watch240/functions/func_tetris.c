@@ -90,6 +90,8 @@ enum
     COMPO_ID_BTN_YES,
     COMPO_ID_BTN_OVER_NO,
     COMPO_ID_BTN_OVER_YES,
+
+    COMPO_ID_BTN_STAR,
 };
 enum
 {
@@ -180,6 +182,7 @@ enum
     GAME_RUNNING_PAGE,
     GAME_COME_BACK_PAGE,
     GAME_SCORE_PAGE,
+    GAME_COME_STOP_PAGE,
 };
 static u8 page_type = 0;
 //一维是方块种类，二维是方块旋转角度，三维是一个方块有四个小块 ，四维是每个方块的x，y坐标, 第四维中的第三个成员只是为了让方块产生位置不要超出地图第一列，需要具体调试,第四、五个成员是为了让nextblock的x、y保持在方框内
@@ -579,6 +582,25 @@ static compo_form_t *func_tetris_come_back_form_create(void)
 
 
     page_type = GAME_COME_BACK_PAGE;
+    return frm;
+}
+
+static compo_form_t *func_tetris_stop_form_create(void)
+{
+    compo_form_t *frm = compo_form_create(true);
+
+    compo_shape_t * shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,GUI_SCREEN_WIDTH,GUI_SCREEN_HEIGHT,25,0x80,make_color(0x00,0x00,0x00));
+
+    compo_textbox_t* textbox = compo_textbox_create(frm, 30);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,347 - 30,300,46);
+    compo_textbox_set(textbox,i18n[STR_PERSONAL_BEST]);
+
+    compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_17_GAME_TETRIS_PAUSE_BIN);
+    compo_setid(btn, COMPO_ID_BTN_STAR);
+    compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, 347+80/2);
+
+    page_type = GAME_COME_STOP_PAGE;
     return frm;
 }
 
@@ -1035,6 +1057,7 @@ static void func_tetris_click(void)
             f_tetris->issuspend = 1;
             compo_button_set_visible(compo_suspend_button, false);
             compo_button_set_visible(compo_start_button, true);
+            func_cb.frm_main = func_tetris_stop_form_create();
         }
         else if(COMPO_ID_GAME_START_BUTTON == btn_id && f_tetris->isexit == 0)
         {
@@ -1074,7 +1097,6 @@ static void func_tetris_click(void)
             f_tetris->issuspend = 1;
             compo_button_set_visible(compo_suspend_button, false);
             compo_button_set_visible(compo_start_button, true);
-            //compo_form_destroy(func_cb.frm_main);
             func_cb.frm_main = func_tetris_come_back_form_create();
             return;
 
@@ -1260,14 +1282,20 @@ static void func_tetris_click(void)
 }
 static void func_tetris_come_back_click(void)
 {
+    compo_button_t *compo_suspend_button = compo_getobj_byid(COMPO_ID_GAME_SUSPEND_BUTTON);
+    compo_button_t *compo_start_button = compo_getobj_byid(COMPO_ID_GAME_START_BUTTON);
     int btn_id = compo_get_button_id();
+    f_tetris_t *f_tetris = (f_tetris_t *)func_cb.f_cb;
     switch(btn_id)
     {
         case COMPO_ID_BTN_NO:
             compo_form_destroy(func_cb.frm_main);
             page_type = GAME_RUNNING_PAGE;
             func_cb.frm_main = __this;
-
+            f_tetris->isstart = 1;
+            f_tetris->issuspend = 0;
+            compo_button_set_visible(compo_suspend_button, true);
+            compo_button_set_visible(compo_start_button, false);
             break;
         case COMPO_ID_BTN_YES:
             compo_form_destroy(func_cb.frm_main);
@@ -1279,6 +1307,9 @@ static void func_tetris_come_back_click(void)
 
 static void func_tetris_message(size_msg_t msg)
 {
+    compo_button_t *compo_suspend_button = compo_getobj_byid(COMPO_ID_GAME_SUSPEND_BUTTON);
+    compo_button_t *compo_start_button = compo_getobj_byid(COMPO_ID_GAME_START_BUTTON);
+    int btn_id = compo_get_button_id();
     f_tetris_t *f_tetris = (f_tetris_t *)func_cb.f_cb;
     int x_left[4],y_left[4];
     int x_right[4],y_right[4];
@@ -1325,6 +1356,17 @@ static void func_tetris_message(size_msg_t msg)
                     break;
                 case GAME_COME_BACK_PAGE:
                     func_tetris_come_back_click();
+                    break;
+                case GAME_COME_STOP_PAGE:
+                    if(COMPO_ID_BTN_STAR == btn_id)
+                    {
+                        compo_form_destroy(func_cb.frm_main);
+                        page_type = GAME_RUNNING_PAGE;
+                        func_cb.frm_main = __this;
+                        f_tetris->isstart = 1;
+                        f_tetris->issuspend = 0;
+                    }
+                    return;
             }
 
             break;
@@ -1413,12 +1455,24 @@ static void func_tetris_message(size_msg_t msg)
             break;
         case KU_BACK:
         case KU_DELAY_BACK:
-            if(page_type == GAME_COME_BACK_PAGE)
+            if(page_type == GAME_COME_BACK_PAGE || page_type == GAME_COME_STOP_PAGE)
             {
                 compo_form_destroy(func_cb.frm_main);
                 page_type = GAME_RUNNING_PAGE;
                 func_cb.frm_main = __this;
+                f_tetris->isstart = 1;
+                f_tetris->issuspend = 0;
+                compo_button_set_visible(compo_suspend_button, true);
+                compo_button_set_visible(compo_start_button, false);
                 return;
+            }
+            else if(page_type == GAME_RUNNING_PAGE)
+            {
+                f_tetris->isstart = 0;
+                f_tetris->issuspend = 1;
+                compo_button_set_visible(compo_suspend_button, false);
+                compo_button_set_visible(compo_start_button, true);
+                func_cb.frm_main = func_tetris_come_back_form_create();
             }
             else
             {
