@@ -1365,6 +1365,8 @@ static void func_tetris_message(size_msg_t msg)
                         func_cb.frm_main = __this;
                         f_tetris->isstart = 1;
                         f_tetris->issuspend = 0;
+                        compo_button_set_visible(compo_suspend_button, true);
+                        compo_button_set_visible(compo_start_button, false);
                     }
                     return;
             }
