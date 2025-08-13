@@ -19,6 +19,7 @@ enum
     COMPO_ID_LISTBOX = 1,
     COMPO_ID_SHAPE_MORE,
     COMPO_ID_PIC_MORE,
+    COMPO_ID_TXT_MORE,
 };
 
 typedef struct f_sport_list_t_
@@ -1058,6 +1059,15 @@ compo_form_t *func_sport_form_create(void)
     get_sport_taget_text(tbl_sport_main_list);
 #if UTE_MODULE_SPORT_HUNDRED_SUPPORT
     compo_listbox_set(listbox, tbl_sport_main_list, SPORT_MAIN_NUM);
+    printf("line %d listbox->icon_area = %d\n",__LINE__,listbox->icon_area.wid);
+    //listbox->icon_area.wid = 84;
+    area_t area = {84,84};
+    compo_listbox_set_icon_area(listbox,area);
+    for(u8 i =0; i < SPORT_MAIN_NUM; i++)
+    {
+        widget_set_size(listbox->item_icon[i],84, 84);
+    }
+    printf("line %d listbox->icon_area = %d\n",__LINE__,listbox->icon_area.wid);
 #else
     compo_listbox_set(listbox, tbl_sport_list_sort, UTE_MODULE_SPORT_MAX_SPORT_NUM);
 #endif
@@ -1076,6 +1086,10 @@ compo_form_t *func_sport_form_create(void)
 
     compo_picturebox_t * pic = compo_picturebox_create(frm,UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_ICON_MORE_BIN);
     compo_setid(pic,COMPO_ID_PIC_MORE);
+
+    compo_textbox_t* textbox = compo_textbox_create(frm,strlen(i18n[STR_ADD_CLOCK]));
+    compo_textbox_set(textbox,"更多运动");
+    compo_setid(textbox,COMPO_ID_TXT_MORE);
     if(compo_listbox_gety_byidx(listbox,SPORT_MAIN_NUM - 1) > GUI_SCREEN_HEIGHT)
     {
         compo_picturebox_set_visible(pic,false);
@@ -2604,9 +2618,15 @@ static void func_sport_process(void)
 #endif
     if(f_sport->page == SPORT_MAIN_PAGE)
     {
+        for(u8 i =0; i < SPORT_MAIN_NUM; i++)
+        {
+            widget_set_size(f_sport->listbox->item_icon[i],84, 84);
+        }
         compo_listbox_move(f_sport->listbox);
         compo_shape_t* shape  = ute_compo_getobj_byid_for_btn(COMPO_ID_SHAPE_MORE);
         compo_picturebox_t* pic = compo_getobj_byid(COMPO_ID_PIC_MORE);
+        compo_textbox_t* textbox =  compo_getobj_byid(COMPO_ID_TXT_MORE);
+        area_t textbox_css = widget_text_get_area(textbox->txt);
 
         if(compo_listbox_gety_byidx(f_sport->listbox,SPORT_MAIN_NUM - 1) - 100  < f_sport->listbox->ofs_y)
         {
@@ -2614,8 +2634,9 @@ static void func_sport_process(void)
             move_y = move_y - f_sport->listbox->ofs_y - 50;
             compo_shape_set_pos(shape, GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT + move_y);
             compo_shape_set_visible(shape,true);
-            compo_picturebox_set_pos(pic,GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT + move_y);
+            compo_picturebox_set_pos(pic,GUI_SCREEN_CENTER_X - 10 - textbox_css.wid / 2,GUI_SCREEN_HEIGHT + move_y);
             compo_picturebox_set_visible(pic,true);
+            compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X + 20,GUI_SCREEN_HEIGHT + move_y,200,46);
         }
         else
         {
