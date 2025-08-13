@@ -180,7 +180,7 @@ compo_form_t *func_sport_history_data_form_create(void)
 
     compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_LAST_SUMMARY]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,26,84,300,46);
+    compo_textbox_set_location(textbox,26,84,290,46);
     compo_textbox_set(textbox, i18n[STR_LAST_SUMMARY]);
 
     compo_picturebox_t * pic = compo_picturebox_create(frm, UI_BUF_I341001_4_SPORTS_RECORD_NEXT_BIN);
@@ -282,10 +282,10 @@ compo_form_t *func_sport_history_summary_form_create(void)
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_TIMES_BIN);
     compo_picturebox_set_pos(picbox, 20 + 66 / 2, 90 + 66 / 2);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_CUSTOM_TIME]));
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_TOAL_DURATION]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,113,86,130,40);
-    compo_textbox_set(textbox, i18n[STR_CUSTOM_TIME]);
+    compo_textbox_set_location(textbox,113,86,240,40);
+    compo_textbox_set(textbox, i18n[STR_TOAL_DURATION]);
 
     /*运动时长->数据*/
     memset(txt_buf,0,sizeof(txt_buf));
@@ -303,10 +303,10 @@ compo_form_t *func_sport_history_summary_form_create(void)
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_5_EXERCISING_ICON_KCAL_BIN);
     compo_picturebox_set_location(picbox, 20 + 66 / 2, 90 + 66 / 2 + SPACE_Y,66,66);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_CALORIE]));
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_TOAL_CALORIES]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,113,86 + SPACE_Y,130,40);
-    compo_textbox_set(textbox, i18n[STR_CALORIE]);
+    compo_textbox_set_location(textbox,113,86 + SPACE_Y,240,40);
+    compo_textbox_set(textbox, i18n[STR_TOAL_CALORIES]);
 
     /*运动时长->数据*/
     memset(txt_buf,0,sizeof(txt_buf));

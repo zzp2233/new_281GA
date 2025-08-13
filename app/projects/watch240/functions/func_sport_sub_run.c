@@ -2870,9 +2870,9 @@ compo_form_t *func_sport_sub_run_form_create(void)
     compo_arc_set_visible(arc,false);
     compo_setid(arc,COMPO_ID_ARC_FINISH);
 
-    txt = compo_textbox_create_for_page(frm,frm->page, strlen(i18n[STR_PAUSE]));
+    txt = compo_textbox_create_for_page(frm,frm->page, strlen(i18n[STR_SPORT_BEED_PAUSED]));
     compo_textbox_set_location(txt,-GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT/4+10, 200, 40);
-    compo_textbox_set(txt, i18n[STR_PAUSE]);
+    compo_textbox_set(txt, i18n[STR_SPORT_BEED_PAUSED]);
     compo_textbox_set_forecolor(txt,make_color(0x00,0xff,0xda));
     compo_setid(txt,COMPO_ID_TXT_SPORT_STOP);
     compo_textbox_set_visible(txt,false);

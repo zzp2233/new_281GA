@@ -442,9 +442,9 @@ compo_form_t *func_alarm_clock_form_create(void)
         compo_button_set_pos(btn, GUI_SCREEN_CENTER_X,84 + 40 +(ALARM_ENABLE_CNT()*132));
         compo_setid(btn,COMPO_ID_BTN_ADD);
 
-        compo_textbox_t* textbox = compo_textbox_create(frm,strlen(i18n[STR_ADD_CLOCK]));
+        compo_textbox_t* textbox = compo_textbox_create(frm,strlen(i18n[STR_ONLY_SET]));
         compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,84 + 40 +(ALARM_ENABLE_CNT()*132),320,46);
-        compo_textbox_set(textbox,"只能设置10个闹钟");
+        compo_textbox_set(textbox,i18n[STR_ONLY_SET]);
         compo_textbox_set_forecolor(textbox,MAKE_GRAY(128));
         compo_textbox_set_visible(textbox,false);
         compo_setid(textbox,COMPO_ID_TXT_MAX);
@@ -455,10 +455,17 @@ compo_form_t *func_alarm_clock_form_create(void)
         compo_button_set_pos(btn, GUI_SCREEN_CENTER_X,346 + 80 / 2);
         compo_setid(btn,COMPO_ID_BTN_ADD);
 
+        compo_textbox_t* textbox = compo_textbox_create(frm,strlen(i18n[STR_ONLY_SET]));
+        compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,84 + 40 +(ALARM_ENABLE_CNT()*132),320,46);
+        compo_textbox_set(textbox,i18n[STR_ONLY_SET]);
+        compo_textbox_set_forecolor(textbox,MAKE_GRAY(128));
+        compo_textbox_set_visible(textbox,false);
+        compo_setid(textbox,COMPO_ID_TXT_MAX);
+
         compo_picturebox_t *picbox = compo_picturebox_create(frm,UI_BUF_I341001_20_ALARM_CLOCK_NO_ALARM_CLOCK_BIN);
         compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 114 + 130 / 2);
 
-        compo_textbox_t *textbox = compo_textbox_create(frm,strlen(i18n[STR_ADD_CLOCK]));
+        textbox = compo_textbox_create(frm,strlen(i18n[STR_ADD_CLOCK]));
         compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,266 + 48 / 2,330,48);
         compo_textbox_set(textbox,i18n[STR_NO_CLOCK]);
     }

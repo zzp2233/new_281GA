@@ -1087,8 +1087,8 @@ compo_form_t *func_sport_form_create(void)
     compo_picturebox_t * pic = compo_picturebox_create(frm,UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_ICON_MORE_BIN);
     compo_setid(pic,COMPO_ID_PIC_MORE);
 
-    compo_textbox_t* textbox = compo_textbox_create(frm,strlen(i18n[STR_ADD_CLOCK]));
-    compo_textbox_set(textbox,"更多运动");
+    compo_textbox_t* textbox = compo_textbox_create(frm,strlen(i18n[STR_MORE_SPORT]));
+    compo_textbox_set(textbox,i18n[STR_MORE_SPORT]);
     compo_setid(textbox,COMPO_ID_TXT_MORE);
     if(compo_listbox_gety_byidx(listbox,SPORT_MAIN_NUM - 1) > GUI_SCREEN_HEIGHT)
     {
@@ -1105,7 +1105,7 @@ compo_form_t *func_sport_more_form_create(void)
     compo_form_t *frm = compo_form_create(true);
     ///设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, i18n[STR_SPORTS]);
+    compo_form_set_title(frm, i18n[STR_MORE_SPORT]);
     int count = (uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM) > 12 ? 12 :(uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM);
     for(u8 i =0; i < count; i++)
     {
@@ -2634,7 +2634,8 @@ static void func_sport_process(void)
             move_y = move_y - f_sport->listbox->ofs_y - 50;
             compo_shape_set_pos(shape, GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT + move_y);
             compo_shape_set_visible(shape,true);
-            compo_picturebox_set_pos(pic,GUI_SCREEN_CENTER_X - 10 - textbox_css.wid / 2,GUI_SCREEN_HEIGHT + move_y);
+            int x = (GUI_SCREEN_CENTER_X - 10 - textbox_css.wid / 2 > 60) ? (GUI_SCREEN_CENTER_X - 10 - textbox_css.wid / 2 > 60) : 60;
+            compo_picturebox_set_pos(pic,x,GUI_SCREEN_HEIGHT + move_y);
             compo_picturebox_set_visible(pic,true);
             compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X + 20,GUI_SCREEN_HEIGHT + move_y,200,46);
         }
