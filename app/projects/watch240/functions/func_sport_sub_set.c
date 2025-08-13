@@ -156,7 +156,7 @@ compo_form_t *func_sport_sub_set_form_create(void)
     txt_leng = widget_text_get_area(textbox->txt);
 
     pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_2_MOTION_TARGET_NEXT_BIN);
-    compo_picturebox_set_pos(pic, 134 + txt_leng.wid, 204);
+    compo_picturebox_set_pos(pic, 134 + txt_leng.wid, 208);
 
 
     button = compo_button_create(frm);
