@@ -1,7 +1,7 @@
 #include "include.h"
 #include "func.h"
 #include "ute_module_heart.h"
-
+#include "ute_module_menstrualcycle.h"
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
 #else
@@ -708,8 +708,22 @@ compo_form_t *func_heartrate_form_create(void)
     compo_setid(textbox,COMPO_ID_HEART_STATIC_BPM_TXT);
 //////////////////////////////////////////////////////////////////////////////////
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_RESTING_HEART_RATE_BG_BIN);
-    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X,550 + 170 / 2);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X,550 + 146 / 2);
     compo_setid(picbox,COMPO_ID_PIC_STAC_BG);
+    ute_module_systemtime_time_t sys_time = {0};
+    uteModuleSystemtimeGetTime(&sys_time);
+    for(u8 i = 0; i < 7; i++)
+    {
+        textbox = compo_textbox_create(frm,2);///7天平均静态心率
+        compo_textbox_set_location(textbox,GUI_SCREEN_WIDTH / 8 * (i + 1),550 + 170,44,44);
+        memset(txt_buf,0,sizeof(txt_buf));
+        compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_24_BIN);
+        uint16_t mon_day_count = uteModuleMenstrualCycleJudgeMonthDay(sys_time.year, sys_time.month) + 1;
+        int day = ((sys_time.day - 6 + i) % mon_day_count > 0) ? (sys_time.day - 6 + i) % mon_day_count : (mon_day_count - 1 + sys_time.day - 6 + i) % mon_day_count;
+        snprintf(txt_buf,sizeof(txt_buf),"%d",day);
+        compo_textbox_set(textbox,txt_buf);
+        compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    }
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_WEEK7_HEART]) );///7天平均静态心率
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,747 + 46 / 2,300, widget_text_get_max_height());
