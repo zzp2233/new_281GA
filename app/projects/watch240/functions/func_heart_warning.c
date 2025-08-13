@@ -413,13 +413,13 @@ compo_form_t *func_heart_warning_form_create(void)
     compo_animation_set_radix(animation,3);
     compo_animation_set_interval(animation,30);
 
-    char txt_buf[10];
+    char txt_buf[30];
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleHeartGetHeartValue());
     compo_textbox_t *textbox = compo_textbox_create(frm, 3);
-    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_64_BIN);
     compo_textbox_set_align_center(textbox,false);
-    compo_textbox_set_location(textbox,100,281 + 76 / 2, 180, 46);
+    compo_textbox_set_location(textbox,100,196 + 76 / 2, 180, 90);
     compo_textbox_set(textbox,txt_buf);
     compo_textbox_set_align_center(textbox, false);
     compo_setid(textbox,COMPO_ID_TEXT_HEART_VALUE);
@@ -427,22 +427,25 @@ compo_form_t *func_heart_warning_form_create(void)
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]));
     compo_textbox_set_align_center(textbox,false);
-    compo_textbox_set_location(textbox,123 +leng_size.wid,281 + 76 / 2, 130, 40);
+    compo_textbox_set_location(textbox,123 +leng_size.wid,238 + 76 / 2, 130, 40);
     compo_textbox_set(textbox,i18n[STR_PER_MINUTE]);
     compo_setid(textbox,COMPO_ID_TEXT_UINT);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_HEART_HIGHT])+strlen(i18n[STR_HEART_LOW]));
+    textbox = compo_textbox_create(frm, 20);
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,357 + 48 / 2, 340, 48);
     compo_textbox_set_forecolor(textbox,make_color(255,69,46));
     if(uteModuleHeartGetHeartValue() >= uteModuleHeartGetHeartWaringMaxValue())
     {
-        compo_textbox_set(textbox,i18n[STR_HEART_HIGHT]);
+        memset(txt_buf,0,sizeof(txt_buf));
+        snprintf(txt_buf,sizeof(txt_buf),"%s!",i18n[STR_HEART_HIGHT]);
+
     }
     else if (uteModuleHeartGetHeartValue() < uteModuleHeartGetMinHeartValue())
     {
-        compo_textbox_set(textbox,i18n[STR_HEART_LOW]);
+        memset(txt_buf,0,sizeof(txt_buf));
+        snprintf(txt_buf,sizeof(txt_buf),"%s!",i18n[STR_HEART_LOW]);
     }
-
+    compo_textbox_set(textbox,txt_buf);
     return frm;
 }
 
