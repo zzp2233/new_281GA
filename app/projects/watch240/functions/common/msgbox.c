@@ -1599,9 +1599,9 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 }
 
                 //title
-                compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本
+                compo_textbox_t *txt_title = compo_textbox_create(frm, 10);   //创建文本
                 compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X,122 + 84 / 2);
-                compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_48_BIN);
+                compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_64_BIN);
                 compo_textbox_set(txt_title, title);
             }
 #if APP_CUSTOM_REMIND_SETTING_SUPPORT
