@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-12 20:27:11
+*@date   2025-08-13 17:06:40
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -540,6 +540,12 @@ enum
     STR_EVENT_DESCRIPTION, // 事件说明
     STR_VOICE_SIRI_UNDIS, // 通话蓝牙未连接，请先前往手机“设置”>“蓝牙”进行连接。
     STR_SLEEP_NOTIFY, // 暂无数据请佩戴手表监测睡眠
+    STR_MORE_SPORT, // 更多运动
+    STR_ONLY_SET, // 只能设置10个闹钟
+    STR_SPORT_BEED_PAUSED, // 运动已暂停
+    STR_SPORT_END_TIP, // 本次运动时间过少，不会记录数据，是否结束？
+    STR_TOAL_DURATION, // 总时长
+    STR_TOAL_CALORIES, // 总热量
 };
 
 extern const char * const *i18n;
