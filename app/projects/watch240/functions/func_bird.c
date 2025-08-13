@@ -40,6 +40,9 @@ enum
 
     COMPO_ID_BIRD_BG2_PIC,
     COMPO_ID_COUNT_SCORE,
+
+    COMPO_ID_BTN_NO,
+    COMPO_ID_BTN_YES,
 };
 
 enum
@@ -361,7 +364,14 @@ static void func_bird_fail(void)
 #define CAL_PIPE_UP_Y_POS(pipe_down_y_pos, pipe_down_cut)    ((pipe_down_y_pos) - (PIPE_PIC_HEIGHT / (pipe_down_cut) / 2) - (PIPE_PIC0_HEIGHT / 2) - PIPE_Y_GAP)
 //计算下管道y坐标(中心参考点)
 #define CAL_PIPE_DOWM_Y_POS(pipe_down_cut)                   (BIRD_VALID_HEIGHT - (PIPE_PIC1_HEIGHT / (pipe_down_cut)) / 2)
-
+enum
+{
+    GAME_RUNNING_PAGE,
+    GAME_COME_BACK_PAGE,
+    GAME_SCORE_PAGE,
+};
+static u8 page_type = 0;
+static compo_form_t* __this = NULL;
 //创建游戏界面
 compo_form_t *func_bird_form_create(void)
 {
@@ -436,10 +446,33 @@ compo_form_t *func_bird_form_create(void)
     compo_setid(compo, COMPO_ID_BIRD_STOP_BTN);
     compo_button_set_location((compo_button_t *)compo, 209 + 90 / 2, 271 + 90 / 2, 90, 90);
     compo_button_set_visible((compo_button_t *)compo, false);
-
+    page_type = GAME_RUNNING_PAGE;
+    __this = frm;
     return frm;
 }
 
+static compo_form_t *func_tetris_come_back_form_create(void)
+{
+    compo_form_t *frm = compo_form_create(true);
+
+    compo_shape_t * shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,GUI_SCREEN_WIDTH,GUI_SCREEN_HEIGHT,25,0x80,make_color(0x00,0x00,0x00));
+
+    compo_textbox_t* textbox = compo_textbox_create(frm, strlen(i18n[STR_EIXT]));
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y - 30,300,46);
+    compo_textbox_set(textbox,i18n[STR_EIXT]);
+
+    compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_17_GAME_TETRIS_FAILURE_BIN);
+    compo_setid(btn, COMPO_ID_BTN_NO);
+    compo_button_set_pos(btn, 24+156/2, 347+80/2);
+
+    btn = compo_button_create_by_image(frm, UI_BUF_I341001_17_GAME_TETRIS_SUCCESSFUL_BIN);
+    compo_setid(btn, COMPO_ID_BTN_YES);
+    compo_button_set_pos(btn, 188 + 156 / 2, 347+80/2);
+
+    page_type = GAME_COME_BACK_PAGE;
+    return frm;
+}
 
 //游戏初始化
 static void func_bird_init(void)
@@ -1600,6 +1633,20 @@ static void func_bird_click(void)
         }
         bird->status = BIRD_STATUS_RUNING;
 
+        if (COMPO_ID_BTN_NO == btn_id)
+        {
+            compo_form_destroy(func_cb.frm_main);
+            page_type = GAME_RUNNING_PAGE;
+            func_cb.frm_main = __this;
+            bird->status = BIRD_STATUS_RUNING;
+        }
+        else if (COMPO_ID_BTN_YES == btn_id)
+        {
+            compo_form_destroy(func_cb.frm_main);
+            func_cb.frm_main = __this;
+            func_back_to();
+        }
+
     }
     else if (BIRD_STATUS_RUNING == bird->status)
     {
@@ -1751,6 +1798,7 @@ static void func_bird_click(void)
 //消息处理
 static void func_bird_message(size_msg_t msg)
 {
+    f_bird_t *bird = (f_bird_t *)func_cb.f_cb;
     switch (msg)
     {
         case MSG_CTP_CLICK:
@@ -1768,7 +1816,29 @@ static void func_bird_message(size_msg_t msg)
             }
             break;
 
-
+        case MSG_CTP_SHORT_RIGHT:
+            if(bird->status == BIRD_STATUS_RUNING)
+            {
+                return;
+            }
+            else
+            {
+                func_message(msg);
+            }
+            break;
+        case KU_BACK:
+        case KU_DELAY_BACK:
+            if(bird->status == BIRD_STATUS_RUNING)
+            {
+                bird->status = BIRD_STATUS_WAIT_RUN;
+                func_cb.frm_main = func_tetris_come_back_form_create();
+                return;
+            }
+            else
+            {
+                func_message(msg);
+            }
+            break;
         case MSG_CTP_LONG:
             break;
 
