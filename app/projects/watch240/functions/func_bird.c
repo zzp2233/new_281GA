@@ -393,7 +393,8 @@ compo_form_t *func_bird_form_create(void)
     compo_picturebox_set_pos((compo_picturebox_t *)compo, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
 
     //bird pic
-    compo = (component_t *)compo_picturebox_create(frm, UI_BUF_I341001_17_GAME_BIRD_BIRD01_BIN);
+    u32 index = get_random(2) ? UI_BUF_I341001_17_GAME_BIRD_BIRD01_BIN : UI_BUF_I341001_17_GAME_BIRD_BIRD03_BIN;
+    compo = (component_t *)compo_picturebox_create(frm, index);
     compo_setid(compo, COMPO_ID_BIRD_BIRD_PIC);
     compo_picturebox_cut((compo_picturebox_t *)compo, 0, 3);
     compo_picturebox_set_pos((compo_picturebox_t *)compo, BIRD_X_POS, GUI_SCREEN_CENTER_Y);
@@ -502,6 +503,8 @@ static void func_bird_init(void)
     compo = compo_getobj_byid(COMPO_ID_BIRD_BIRD_PIC);
     if(compo)
     {
+        u32 index = get_random(2) ? UI_BUF_I341001_17_GAME_BIRD_BIRD01_BIN : UI_BUF_I341001_17_GAME_BIRD_BIRD03_BIN;
+        compo_picturebox_set(compo,index);
         compo_picturebox_set_visible(compo, false);
         compo_picturebox_set_pos((compo_picturebox_t *)compo, GUI_SCREEN_CENTER_X / 2, GUI_SCREEN_CENTER_Y);
     }
