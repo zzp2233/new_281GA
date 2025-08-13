@@ -48,7 +48,7 @@ enum
 {
     //按键
     COMPO_ID_BTN_ADD = 1,
-
+    COMPO_ID_TXT_MAX,
     //图像
     COMPO_ID_PIC_ADD_CLICK,
 
@@ -442,6 +442,12 @@ compo_form_t *func_alarm_clock_form_create(void)
         compo_button_set_pos(btn, GUI_SCREEN_CENTER_X,84 + 40 +(ALARM_ENABLE_CNT()*132));
         compo_setid(btn,COMPO_ID_BTN_ADD);
 
+        compo_textbox_t* textbox = compo_textbox_create(frm,strlen(i18n[STR_ADD_CLOCK]));
+        compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,84 + 40 +(ALARM_ENABLE_CNT()*132),320,46);
+        compo_textbox_set(textbox,"只能设置10个闹钟");
+        compo_textbox_set_forecolor(textbox,MAKE_GRAY(128));
+        compo_textbox_set_visible(textbox,false);
+        compo_setid(textbox,COMPO_ID_TXT_MAX);
     }
     else
     {
@@ -1923,6 +1929,20 @@ static void func_alarm_clock_process(void)
     {
         compo_page_move_process(f_aclock->ptm);
     }
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    compo_button_t *btn  = compo_getobj_byid(COMPO_ID_BTN_ADD);
+    compo_textbox_t *textbox  = compo_getobj_byid(COMPO_ID_TXT_MAX);
+    if(ALARM_ENABLE_CNT() >= 10)
+    {
+        compo_textbox_set_visible(textbox,true);
+        compo_button_set_visible(btn,false);
+    }
+    else
+    {
+        compo_textbox_set_visible(textbox,false);
+        compo_button_set_visible(btn,true);
+    }
+#endif
     //处理在当前界面时单次闹钟响铃后，闹钟开关状态不更新问题
 #if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
     func_alarm_clock_disp_handle();
