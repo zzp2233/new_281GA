@@ -1218,8 +1218,9 @@ compo_form_t *func_sport_finish_form_create(void)
         uteModuleSportsHistoryRecordSetIsHistoryRecordData(false);
         u8 index = sportsHistoryRecordData.displayIndex;
         u8 mode = sportsHistoryRecordData.oneHistoryRecordData[index].sportsType;
-        str_id = func_sport_get_str(mode);
-        icon_addr = func_sport_get_ui(mode);
+        u8 add = uteModuleSportFindHundredSportIndexByMode(mode);
+        str_id = func_sport_get_str(add);
+        icon_addr = func_sport_get_ui(add);
         memcpy(&sport_data.saveData,&sportsHistoryRecordData.oneHistoryRecordData[index],sizeof(ute_sports_save_data_t));
     }
     else
