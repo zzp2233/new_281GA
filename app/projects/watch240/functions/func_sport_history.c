@@ -182,6 +182,9 @@ compo_form_t *func_sport_history_data_form_create(void)
     compo_textbox_set_location(textbox,26,84,300,46);
     compo_textbox_set(textbox, i18n[STR_LAST_SUMMARY]);
 
+    compo_picturebox_t * pic = compo_picturebox_create(frm, UI_BUF_I341001_4_SPORTS_RECORD_NEXT_BIN);
+    compo_picturebox_set_pos(pic, 330, 71 + 62 / 2);
+
     //新建菜单列表
     sport_history_upadata(sport_history_list);
     printf("uteModuleSportsHistoryGetRecordTotalCnt() = %d\n",uteModuleSportsHistoryGetRecordTotalCnt());
@@ -189,13 +192,13 @@ compo_form_t *func_sport_history_data_form_create(void)
     for(u8 i=0; i<count; i++)
     {
         u8 mode = sportsHistoryRecordData.oneHistoryRecordData[i].sportsType;
-        compo_cardbox_t *cardbox = compo_cardbox_create(frm,0,2,4,CARD_W,CARD_H);
+        compo_cardbox_t *cardbox = compo_cardbox_create(frm,0,2,3,CARD_W,CARD_H);
         compo_cardbox_set_pos(cardbox,GUI_SCREEN_CENTER_X,CARD_Y + CARD_H / 2 + (i * CARD_SPACE));
         compo_setid(cardbox, COMPO_ID_CARD_0 + i);
 
         compo_cardbox_icon_set_pos(cardbox,0,PRO_X(23) + 66 / 2,PRO_Y(166) + 66 / 2);
         compo_cardbox_icon_set(cardbox, 0, sport_history_list[i].res_addr);
-        compo_cardbox_icon_set_pos(cardbox,1,PRO_X(322) + 14 / 2,PRO_Y(166) + 66 / 2);
+        compo_cardbox_icon_set_pos(cardbox,1,PRO_X(335) + 14 / 2,PRO_Y(166) + 66 / 2);
         compo_cardbox_icon_set(cardbox, 1, UI_BUF_I341001_4_SPORTS_RECORD_NEXT_BIN);
 
         compo_cardbox_text_set_location(cardbox,0,PRO_X(109),PRO_Y(160),180,55);
@@ -219,7 +222,7 @@ compo_form_t *func_sport_history_data_form_create(void)
         compo_cardbox_text_set(cardbox,1,i18n[index]);
 
 
-        compo_cardbox_text_set_location(cardbox,2,PRO_X(109),PRO_Y(220),180,55);
+        compo_cardbox_text_set_location(cardbox,2,PRO_X(109),PRO_Y(210),180,55);
         compo_cardbox_text_set_font(cardbox,2, UI_BUF_0FONT_FONT_NUM_28_BIN);
         compo_cardbox_text_set_align_center(cardbox,2, false);
         compo_cardbox_text_set(cardbox,2,sport_history_list[i].time);
@@ -239,13 +242,18 @@ compo_form_t *func_sport_history_data_form_create(void)
                 sportsDateHour = 12;
             }
 
-            compo_cardbox_text_set_location(cardbox,3,PRO_X(129 + txt_wid.wid),PRO_Y(220),180,55);
-            compo_cardbox_text_set_align_center(cardbox,3, false);
-            compo_cardbox_text_set(cardbox,3,i18n[index]);
+            widget_page_t *widget_page = widget_page_create(frm->page_body);
+            widget_set_location(widget_page, GUI_SCREEN_CENTER_X,210 + (i * CARD_SPACE),GUI_SCREEN_WIDTH,70);
+            widget_page_scale_to(widget_page,GUI_SCREEN_WIDTH * 0.8,70 * 0.8);
+
+            compo_textbox_t* textbox = compo_textbox_create_for_page(frm,widget_page, 6);
+            compo_textbox_set_align_center(textbox, false);
+            compo_textbox_set_location(textbox,109 + txt_wid.wid,35,230,46);
+            compo_textbox_set(textbox,i18n[index]);
         }
 
         shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
-        ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,CARD_Y + CARD_H + 1 + (i * CARD_SPACE),320,1,0,0XFF,make_color(0x25,0x25,0x25));
+        ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,CARD_Y + CARD_H + 10 + (i * CARD_SPACE),320,1,0,0XFF,make_color(0x25,0x25,0x25));
 
     }
     page_type = PAGE_DATA;
