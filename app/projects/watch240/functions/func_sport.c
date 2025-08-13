@@ -2634,7 +2634,7 @@ static void func_sport_process(void)
             move_y = move_y - f_sport->listbox->ofs_y - 50;
             compo_shape_set_pos(shape, GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT + move_y);
             compo_shape_set_visible(shape,true);
-            int x = (GUI_SCREEN_CENTER_X - 10 - textbox_css.wid / 2 > 60) ? (GUI_SCREEN_CENTER_X - 10 - textbox_css.wid / 2 > 60) : 60;
+            int x = (GUI_SCREEN_CENTER_X - 10 - textbox_css.wid / 2 > 60) ? (GUI_SCREEN_CENTER_X - 10 - textbox_css.wid / 2) : 60;
             compo_picturebox_set_pos(pic,x,GUI_SCREEN_HEIGHT + move_y);
             compo_picturebox_set_visible(pic,true);
             compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X + 20,GUI_SCREEN_HEIGHT + move_y,200,46);
