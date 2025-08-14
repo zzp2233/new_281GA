@@ -188,7 +188,6 @@ compo_form_t *func_message_detail_form_create(void)
         compo_cardbox_icon_set(cardbox, 1, func_message_detail_card_get_icon(ute_msg->historyNotify[msgtype_show[u]].type));
 
         compo_cardbox_text_set_location(cardbox, 0, message_card[0].time_x, message_card[0].time_y, message_card[0].time_w, message_card[0].time_h);
-        // compo_cardbox_text_set_location(cardbox,0,0,0,100,100);
         widget_set_align_center(cardbox->text[0], false);
         widget_text_set_color(cardbox->text[0], make_color(0x94, 0x94, 0x94));
         compo_cardbox_text_set(cardbox, 0, time_buf);
@@ -200,16 +199,10 @@ compo_form_t *func_message_detail_form_create(void)
         widget_text_set_wordwrap(cardbox->text[1], true);
         widget_text_set_ellipsis(cardbox->text[1], true);
     }
-    // printf("create->year:%d mon:%d day:%d hour:%d min:%d\n",
-    //        ute_msg->historyNotify[0].year,
-    //        ute_msg->historyNotify[0].month,
-    //        ute_msg->historyNotify[0].day,
-    //        ute_msg->historyNotify[0].hour,
-    //        ute_msg->historyNotify[0].min
-    //       );
+
     //创建按钮
     compo_button_t* btn = compo_button_create_by_image(frm, UI_BUF_I341001_14_INFORMATION_DEL_BIN);
-    compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, 92 + 40 + 179*(count_rev));
+    compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, 88 + 40 + 179*(count_rev));
     compo_setid(btn, COMPO_ID_ALL_DEL_BTN);
 
     ab_free(ute_msg);
@@ -227,7 +220,7 @@ static void func_message_detail_card_init()
     u8 msg_num = uteModuleNotifyGetTotalNotifyCnt();
     f_message_detail->msg_num = msg_num;
 
-    uint16_t page_height = sametype_count*179 + 72 + 80;
+    uint16_t page_height = sametype_count*179 + 62 + 80;
     if(page_height < GUI_SCREEN_HEIGHT)
     {
         page_height = GUI_SCREEN_HEIGHT;
