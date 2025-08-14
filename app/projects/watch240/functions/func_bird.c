@@ -1634,20 +1634,27 @@ static void func_bird_click(void)
         {
             compo_textbox_set_visible(textbox,true);
         }
-        bird->status = BIRD_STATUS_RUNING;
-
-        if (COMPO_ID_BTN_NO == btn_id)
+        if(page_type == GAME_RUNNING_PAGE)
         {
-            compo_form_destroy(func_cb.frm_main);
-            page_type = GAME_RUNNING_PAGE;
-            func_cb.frm_main = __this;
             bird->status = BIRD_STATUS_RUNING;
         }
-        else if (COMPO_ID_BTN_YES == btn_id)
+        else if(page_type == GAME_COME_BACK_PAGE)
         {
-            compo_form_destroy(func_cb.frm_main);
-            func_cb.frm_main = __this;
-            func_back_to();
+            if (COMPO_ID_BTN_NO == btn_id)
+            {
+                compo_form_destroy(func_cb.frm_main);
+                page_type = GAME_RUNNING_PAGE;
+                func_cb.frm_main = __this;
+                bird->status = BIRD_STATUS_RUNING;
+                return;
+            }
+            else if (COMPO_ID_BTN_YES == btn_id)
+            {
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = __this;
+                func_back_to();
+                return;
+            }
         }
 
     }
