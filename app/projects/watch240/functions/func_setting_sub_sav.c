@@ -275,7 +275,7 @@ compo_form_t *func_set_sub_sav_form_create(void)
     compo_textbox_set_multiline(textbox, true);
     widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
     compo_textbox_set(textbox, i18n[STR_SILENT_MODE_PROMAT]);
-    compo_textbox_set_forecolor(textbox,make_color(102, 102, 102));
+    compo_textbox_set_forecolor(textbox, make_color(102, 102, 102));
 
     compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
     compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, 388+60+110/2-3, 320, 1);
@@ -296,6 +296,13 @@ compo_form_t *func_set_sub_sav_form_create(void)
     compo_cardbox_icon_set_location(cardbox, 0, 320-62/2-160, 0, 62, 32);
     compo_cardbox_icon_set(cardbox,0,uteModuleCallIsEntertranmentVoiceOn() ? ON_PIC : OFF_PIC);
     compo_cardbox_text_scroll_process(cardbox, true);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_MEDIA_SWITCH]));
+    compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, 560+88, 320, 110);
+    compo_textbox_set_multiline(textbox, true);
+    widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
+    compo_textbox_set(textbox, i18n[STR_MEDIA_SWITCH]);
+    compo_textbox_set_forecolor(textbox,make_color(102, 102, 102));
 
     return frm;
 }
@@ -674,7 +681,7 @@ static void func_sav_button_click(void)
             {
                 uteModuleLocalRingtoneSetMuteStatus(true,true);
             }
-#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+#if 0//UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
             if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_MUTE))
             {
                 uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_MUTE);
@@ -755,9 +762,9 @@ static void func_set_sub_sav_enter(void)
     page_move_info_t info =
     {
         .title_used = true,
-        .page_size =  622,
+        .page_size =  702,
         .page_count = 1,
-        .quick_jump_perc =10,
+        .quick_jump_perc = 10,
     };
     compo_page_move_init(f_sav->ptm, func_cb.frm_main->page_body, &info);
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT

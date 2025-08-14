@@ -1326,6 +1326,21 @@ static uint16_t label[5]=
     STR_APPOINTMENT,    //约会
     STR_DINNER_PARTY,    //聚餐
 };
+static compo_form_t* alarm_remdind_later(u8 index)
+{
+    compo_form_t *frm = compo_form_create(true);
+
+    compo_shape_t *masklayer = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    compo_shape_set_color(masklayer, COLOR_BLACK);
+    compo_shape_set_location(masklayer, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT);
+    compo_shape_set_alpha(masklayer, 255);
+
+    compo_textbox_t *textbox;
+    textbox = compo_textbox_create(frm, 40);
+    compo_textbox_set(textbox, (index == MSGBOX_RES_ALARM_REMIND_DELAY) ? i18n[STR_RING] : i18n[STR_CLOSED]);
+    compo_textbox_set_pos(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y);
+    return frm;
+}
 //创建对话框窗体
 static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int mode, char msg_type)
 {
@@ -1375,7 +1390,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_textbox_set_align_center_top(txt_msg, true);
                 compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
                                            func_cover_get_txt_y(msg_type),
-                                           GUI_SCREEN_WIDTH-10, 128-20);              //调整文本位置
+                                           GUI_SCREEN_WIDTH-10, 216);              //调整文本位置
                 compo_textbox_set_multiline(txt_msg, true);
                 compo_textbox_set_multiline_drag(txt_msg, true);
 //                compo_textbox_set_align_center_top(txt_msg, true);
@@ -1388,7 +1403,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             {
                 compo_textbox_t *txt_time = compo_textbox_create(frm, 20);
                 compo_textbox_set_align_center(txt_time, true);
-                compo_textbox_set_font(txt_time, UI_BUF_0FONT_FONT_NUM_28_BIN);
+                //compo_textbox_set_font(txt_time, UI_BUF_0FONT_FONT_NUM_28_BIN);
                 compo_textbox_set_pos(txt_time, 295,
                                       40);              //调整文本位置
                 widget_text_set_color(txt_time->txt, make_color(128,128,128));
@@ -1437,7 +1452,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             {
                 compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
                 compo_textbox_set_align_center(txt_msg, false);
-                compo_textbox_set_location(txt_msg, gui_image_get_size(func_cover_get_pic_res_addr(msg_type)).wid/2 + 52,
+                compo_textbox_set_location(txt_msg, gui_image_get_size(func_cover_get_pic_res_addr(msg_type)).wid/2 + 62,
                                            GUI_SCREEN_CENTER_Y/3.5-widget_text_get_height()-2,
                                            145,widget_text_get_height()+3);              //调整文本位置
                 compo_textbox_set_multiline(txt_msg, true);
@@ -1449,7 +1464,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             {
                 compo_textbox_t *txt_time = compo_textbox_create(frm, 20);
                 compo_textbox_set_align_center(txt_time, false);
-                compo_textbox_set_pos(txt_time, gui_image_get_size(func_cover_get_pic_res_addr(msg_type)).wid/2 + 52,GUI_SCREEN_CENTER_Y/3.5+3);//调整文本位置
+                compo_textbox_set_pos(txt_time, gui_image_get_size(func_cover_get_pic_res_addr(msg_type)).wid/2 + 62,GUI_SCREEN_CENTER_Y/3.5+3);//调整文本位置
                 compo_textbox_set(txt_time, time);
                 compo_textbox_set_forecolor(txt_time, COLOR_GRAY);
             }
@@ -1584,9 +1599,9 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 }
 
                 //title
-                compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本
+                compo_textbox_t *txt_title = compo_textbox_create(frm, 10);   //创建文本
                 compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X,122 + 84 / 2);
-                compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_48_BIN);
+                compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_64_BIN);
                 compo_textbox_set(txt_title, title);
             }
 #if APP_CUSTOM_REMIND_SETTING_SUPPORT
@@ -1830,7 +1845,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                     res_ok = UI_BUF_I341001_6_HEART_REFRESH_BIN;
                     break;
                 default:
-                    res_ok = UI_BUF_I341001_20_ALARM_CLOCK_CONFIRM_BIN;
+                    res_ok = UI_BUF_I341001_6_HEART_REFRESH_BIN;
                     break;
             }
             btn = compo_button_create_by_image(frm, res_ok);
@@ -1853,21 +1868,32 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             break;
 
         case MSGBOX_MODE_BTN_YESNO:         //确定与取消按钮2
+        {
+
             btn = compo_button_create_by_image(frm, UI_BUF_I341001_20_ALARM_CLOCK_CENCEL_BIN);
             compo_setid(btn, COMPO_ID_BTN_CANCEL);
             compo_button_set_pos(btn, GUI_SCREEN_WIDTH/4+5,
                                  GUI_SCREEN_HEIGHT - gui_image_get_size(UI_BUF_I341001_20_ALARM_CLOCK_CENCEL_BIN).hei/2 - 20);
-
-            btn = compo_button_create_by_image(frm, UI_BUF_I341001_28_SET_CONFIRM_2_BIN);
+            u32 index = 0;
+            if(func_cb.sta == FUNC_ALARM_CLOCK_SUB_EDIT)
+            {
+                index = UI_BUF_I341001_20_ALARM_CLOCK_CONFRIM2_BIN;
+            }
+            else
+            {
+                index = UI_BUF_I341001_28_SET_CONFIRM_2_BIN;
+            }
+            btn = compo_button_create_by_image(frm, index);
             compo_setid(btn, COMPO_ID_BTN_OK);
             compo_button_set_pos(btn, GUI_SCREEN_WIDTH*3/4-5,
                                  GUI_SCREEN_HEIGHT - gui_image_get_size(UI_BUF_I341001_28_SET_CONFIRM_2_BIN).hei/2 - 20);
-            break;
+        }
+        break;
 
         case MSGBOX_MODE_BTN_DELETE:        //删除按钮
             if (msg_type == MSGBOX_MSG_TYPE_DETAIL)
             {
-                btn = compo_button_create_by_image(frm, UI_BUF_I341001_14_INFORMATION_DELETE_BIN);  //需更替为删除图标
+                btn = compo_button_create_by_image(frm, UI_BUF_I341001_14_INFORMATION_DEL_BIN);  //需更替为删除图标
                 // compo_textbox_t* text = compo_textbox_create(frm, strlen(i18n[STR_CLEAR]));
                 // compo_textbox_set_location(text, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT - gui_image_get_size(0).hei/2 - 20,
                 //                            gui_image_get_size(0).wid - gui_image_get_size(0).hei, gui_image_get_size(0).hei);
@@ -1875,7 +1901,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             }
             else
             {
-                btn = compo_button_create_by_image(frm, 0);  //需更替为删除图标
+                btn = compo_button_create_by_image(frm, UI_BUF_I341001_14_INFORMATION_DELETE_BIN);  //需更替为删除图标
 
             }
             compo_button_set_pos(btn, GUI_SCREEN_CENTER_X,
@@ -4119,20 +4145,20 @@ static void msgbox_button_click(void)
             break;
 
         case COMPO_ID_BTN_ALARM_DELETE:
-            msg_cb->res = MSGBOX_RES_DELETE;
-            msg_cb->flag_animation = true;
-            msg_cb->flag_entering = false;
-
+            msg_cb->res = MSGBOX_RES_ALARM_DELECT;
+            compo_form_destroy(msg_cb->frm);
+            msg_cb->frm = alarm_remdind_later(msg_cb->res);
+            msg_cb->alarm_ticks = tick_get();
             //func_cb.msgbox_enter_sta = 0;
             //msgbox_check_force_exit();
             //msgbox_exit();                      //这里释放到msg_cb结构体
             //msgbox("已关闭", NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_NONE);
             break;
         case COMPO_ID_BTN_ALARM_LATER:
-            msg_cb->res = MSGBOX_RES_REMIND_LATER;
-            msg_cb->flag_animation = true;
-            msg_cb->flag_entering = false;
-
+            msg_cb->res = MSGBOX_RES_ALARM_REMIND_DELAY;
+            compo_form_destroy(msg_cb->frm);
+            msg_cb->frm = alarm_remdind_later(msg_cb->res);
+            msg_cb->alarm_ticks = tick_get();
             //func_cb.msgbox_enter_sta = 0;
             //msgbox_check_force_exit();
             //msgbox_exit();                      //这里释放到msg_cb结构体
@@ -4308,6 +4334,16 @@ static void msgbox_process(void)
         if (msg_cb->msg_type == MSGBOX_MSG_TYPE_REMIND_COVER && sys_cb.cover_index == REMIND_COVER_ALARM)          //闹钟覆盖界面
         {
             msgbox_exit_time = UTE_LOCAL_ALARM_DEFAULT_RING_TIMES * 1000;
+            if(msg_cb->res == MSGBOX_RES_ALARM_REMIND_DELAY || msg_cb->res == MSGBOX_RES_ALARM_DELECT)
+            {
+                if (tick_check_expire(msg_cb->alarm_ticks, 1000))
+                {
+                    msg_cb->alarm_ticks = tick_get();
+                    msg_cb->flag_animation = true;
+                    msg_cb->flag_entering = false;
+                }
+                goto __exit;
+            }
         }
         else if (msg_cb->msg_type == MSGBOX_MSG_TYPE_BINDING)
         {

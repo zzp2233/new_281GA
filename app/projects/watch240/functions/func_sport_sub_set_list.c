@@ -171,6 +171,12 @@ static compo_form_t* set_time_list_creat(void)
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_CUSTOM_TIME]);
 
+    compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X, 156,320, 1,0,0xff,make_color(47,47,47));
+
+    shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X, 156 + TXT_SPACING,320, 1,0,0xff,make_color(47,47,47));
+
     func_sport_taget_get_timer(&set_time,txt_data,0);///获取时间
     //创建一个页面用于限制滚动的时间文本
     widget_page_t* page = widget_page_create(frm->page_body);
@@ -224,6 +230,12 @@ static compo_form_t* set_kcal_list_creat(void)
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_CALORIE]);
 
+    compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X, 156,320, 1,0,0xff,make_color(47,47,47));
+
+    shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X, 156 + TXT_SPACING,320, 1,0,0xff,make_color(47,47,47));
+
     func_sport_taget_get_kcal(&taget_kcal,txt_data,0);///获取时间
     //创建一个页面用于限制滚动的时间文本
     widget_page_t* page = widget_page_create(frm->page_body);
@@ -242,7 +254,7 @@ static compo_form_t* set_kcal_list_creat(void)
 
     compo_textbox_t *txt = compo_textbox_create_for_page(frm,page,strlen(i18n[STR_CALORIE]));
     compo_textbox_set_align_center(txt,false);
-    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X+42,SPORT_TIME_TXT_Y[2]);
+    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X+52,SPORT_TIME_TXT_Y[2]);
     compo_textbox_set(txt,i18n[STR_CALORIE]);
 
     compo_button_t * btn_min = compo_button_create(frm);///分钟滑动按钮
@@ -278,6 +290,12 @@ static compo_form_t* set_dans_list_creat(void)
     ///设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_DISTANCE]);
+
+    compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X, 156,320, 1,0,0xff,make_color(47,47,47));
+
+    shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X, 156 + TXT_SPACING,320, 1,0,0xff,make_color(47,47,47));
 
     func_sport_taget_get_dans_t(&dans_t,txt_data,0);///获取时间
 

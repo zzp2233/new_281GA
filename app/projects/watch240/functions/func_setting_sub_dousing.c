@@ -549,7 +549,7 @@ compo_form_t *func_set_sub_dousing_form_create(void)
 
     ///设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, i18n[STR_ALARM_CLOCK_SET]);
+    compo_form_set_title(frm, i18n[STR_SETTING_DOUSING]);
 
     func_set_sub_dousing_get_timer(&set_time,txt_data,0);///获取时间
     //创建一个页面用于限制滚动的时间文本
@@ -567,16 +567,23 @@ compo_form_t *func_set_sub_dousing_form_create(void)
         compo_textbox_set_forecolor(txt,idx==COMPO_ID_TXT_3 ? COLOR_WHITE : COLOR_GRAY);
     }
 
+    compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE); //画线
+    compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, 152, 320, 1);
+    compo_shape_set_color(shape, make_color(0x29, 0x29, 0x29));
+    shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE); //画线
+    compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, 244, 320, 1);
+    compo_shape_set_color(shape, make_color(0x29, 0x29, 0x29));
+
     compo_textbox_t *txt = compo_textbox_create_for_page(frm,page,strlen(i18n[STR_SEC]));
     compo_textbox_set_align_center(txt,false);
     compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X+42,DOUSING_TIME_TXT_Y[2]);
     compo_textbox_set(txt,i18n[STR_SEC]);
 
-    compo_button_t * btn_min = compo_button_create(frm);///分钟滑动按钮
+    compo_button_t *btn_min = compo_button_create(frm);///分钟滑动按钮
     compo_button_set_location(btn_min,GUI_SCREEN_CENTER_X,75+252/2,200,252);
     compo_setid(btn_min,COMPO_ID_BTN_MIN_BG);
 
-    compo_button_t * btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_28_SET_CONFIRM_BIN);///确定按钮
+    compo_button_t *btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_28_SET_CONFIRM_BIN);///确定按钮
     compo_button_set_pos(btn_ok,GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT-gui_image_get_size(UI_BUF_I341001_28_SET_CONFIRM_BIN).hei/2-20);
     compo_setid(btn_ok,COMPO_ID_BTN_SURE);
 

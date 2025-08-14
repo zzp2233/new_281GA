@@ -326,7 +326,7 @@ compo_form_t *func_message_form_create(void)
         compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 139+58);
 
         compo_textbox_t* txt = compo_textbox_create(frm, strlen(i18n[STR_NO_MSG]));
-        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 294 + 20, 300, 30);
+        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 294 + 20, 300, 40);
         compo_textbox_set(txt, i18n[STR_NO_MSG]);
 
         return frm;
@@ -454,12 +454,8 @@ compo_form_t *func_message_form_create(void)
     //       );
     //创建按钮
     compo_button_t* btn = compo_button_create_by_image(frm, UI_BUF_I341001_14_INFORMATION_DEL_BIN);
-    compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, 72 + 40 + 179*(count_rev) + 10*count);
+    compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, (count_rev == 1) ? 388 : (88 + 40 + 179*(count_rev) + 14*count));
     compo_setid(btn, COMPO_ID_ALL_DEL_BTN);
-    // //创建删除按钮文本
-    // compo_textbox_t* text = compo_textbox_create(frm, strlen(i18n[STR_CLEAR_ALL]));
-    // compo_textbox_set_location(text, GUI_SCREEN_CENTER_X,149-(107-44)+(149*msg_num),200,62);
-    // compo_textbox_set(text, i18n[STR_CLEAR_ALL]);
 
     ab_free(ute_msg);
 

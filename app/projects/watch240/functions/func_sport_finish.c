@@ -1218,8 +1218,9 @@ compo_form_t *func_sport_finish_form_create(void)
         uteModuleSportsHistoryRecordSetIsHistoryRecordData(false);
         u8 index = sportsHistoryRecordData.displayIndex;
         u8 mode = sportsHistoryRecordData.oneHistoryRecordData[index].sportsType;
-        str_id = func_sport_get_str(mode);
-        icon_addr = func_sport_get_ui(mode);
+        u8 add = uteModuleSportFindHundredSportIndexByMode(mode);
+        str_id = func_sport_get_str(add);
+        icon_addr = func_sport_get_ui(add);
         memcpy(&sport_data.saveData,&sportsHistoryRecordData.oneHistoryRecordData[index],sizeof(ute_sports_save_data_t));
     }
     else
@@ -1252,11 +1253,11 @@ compo_form_t *func_sport_finish_form_create(void)
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_TIMES_BIN);
     compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 66 / 2);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_CUSTOM_TIME]));
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_DURATION]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_forecolor(textbox, COLOR_GRAY);
     compo_textbox_set_location(textbox,113,207,130,40);
-    compo_textbox_set(textbox, i18n[STR_CUSTOM_TIME]);
+    compo_textbox_set(textbox, i18n[STR_DURATION]);
 
     /*运动时长->数据*/
     memset(txt_buf,0,sizeof(txt_buf));

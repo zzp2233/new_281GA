@@ -134,6 +134,7 @@ enum
     COMPO_ID_CARD_SET_TIME,
     COMPO_ID_CARD_SET_DAY,
     COMPO_ID_CARD_SET_LABEL,
+    COMPO_ID_CARD_SET_CONFIRE,
     CARD_ID_END,
 
     //文本
@@ -1389,7 +1390,7 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
     compo_cardbox_text_set_align_center(cardbox,1, false);
     compo_cardbox_text_set(cardbox,1,i18n[STR_CUSTOM_TIME]);
 
-    compo_cardbox_icon_set_pos(cardbox,0,150,-25);
+    compo_cardbox_icon_set_pos(cardbox,0,150,-16);
     compo_cardbox_icon_set(cardbox, 0,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
 
     compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1400,7 +1401,7 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
     compo_cardbox_set_pos(cardbox,GUI_SCREEN_CENTER_X,84+58+116);
     compo_setid(cardbox, COMPO_ID_CARD_SET_DAY);
 
-    compo_cardbox_icon_set_pos(cardbox,0,150,-25);
+    compo_cardbox_icon_set_pos(cardbox,0,150,-16);
     compo_cardbox_icon_set(cardbox, 0,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
 
     compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,-30,180,34);
@@ -1450,7 +1451,7 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
     }
 #define MOVE_Y 130
     compo_button_t * btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_DETELE_BIN);///删除按钮
-    compo_button_set_pos(btn_ok,GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT-gui_image_get_size(UI_BUF_I341001_20_ALARM_CLOCK_DETELE_BIN).hei/2-20 + MOVE_Y);
+    compo_button_set_pos(btn_ok,GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT-gui_image_get_size(UI_BUF_I341001_20_ALARM_CLOCK_DETELE_BIN).hei/2-20 + MOVE_Y * 2);
     compo_setid(btn_ok,COMPO_ID_BTN_DEL);
 
     shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1461,12 +1462,12 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
     compo_cardbox_set_pos(cardbox,GUI_SCREEN_CENTER_X,84+58+116 + MOVE_Y);
     compo_setid(cardbox, COMPO_ID_CARD_SET_LABEL);
 
-    compo_cardbox_icon_set_pos(cardbox,0,150,-25);
+    compo_cardbox_icon_set_pos(cardbox,0,150,-16);
     compo_cardbox_icon_set(cardbox, 0,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
 
-    compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,-30,180,34);
-    compo_cardbox_text_set_align_center(cardbox,0, false);
-    compo_cardbox_text_set(cardbox,1,i18n[STR_MORE]);
+    shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,203 + MOVE_Y * 2,320,2);
+    compo_shape_set_color(shape,make_color(50,50,50));
 
     compo_textbox_t* textbox = compo_textbox_create_for_page(frm,cardbox->page,strlen(i18n[STR_TAG]));
     compo_textbox_set_pos(textbox, WEEK_LOCATION_X-8, -30);
@@ -1477,6 +1478,37 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
     compo_cardbox_text_set_align_center(cardbox,0, false);
     u8 index = ute_moduleSystemtimeAlarmGetLabel(sys_cb.alarm_edit_idx);//标签接口
     compo_cardbox_text_set(cardbox,0,i18n[label[index]]);
+
+    cardbox = compo_cardbox_create(frm,0,1,1,320,116);
+    compo_cardbox_set_pos(cardbox,GUI_SCREEN_CENTER_X,84+58+116 + MOVE_Y * 2);
+    compo_setid(cardbox, COMPO_ID_CARD_SET_CONFIRE);
+
+    compo_cardbox_icon_set_pos(cardbox,0,150,-16);
+    compo_cardbox_icon_set(cardbox, 0,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
+
+    textbox = compo_textbox_create_for_page(frm,cardbox->page,strlen(i18n[STR_DECLARE]));
+    compo_textbox_set_pos(textbox, WEEK_LOCATION_X-8, -30);
+    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set(textbox,i18n[STR_DECLARE]);
+
+    memset(str_buff,0,sizeof(str_buff));
+    u8 data_len = uteModuleSystemtimeGetAlarmLableDataLen(sys_cb.alarm_edit_idx);
+    char* data = ab_zalloc(sizeof(char) * data_len);
+    uteModuleSystemtimeGetAlarmLableData(data,sys_cb.alarm_edit_idx);
+    if(data_len && data != NULL)
+    {
+        snprintf(str_buff, sizeof(str_buff), "%s\0",data);
+    }
+    else
+    {
+        snprintf(str_buff, sizeof(str_buff), "...");
+    }
+    ab_free(data);
+
+    compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,20,300,34);
+    compo_cardbox_text_set_align_center(cardbox,0, false);
+    compo_cardbox_text_set(cardbox,0,str_buff);
+
     return frm;
 }
 
@@ -1541,6 +1573,24 @@ static void func_alarm_clock_sub_edit_card_click(void)
                 else if(compo_id == COMPO_ID_CARD_SET_LABEL)
                 {
                     func_cb.sta = FUNC_ALARM_CLOCK_SUB_LABEL;
+                }
+                else if(compo_id == COMPO_ID_CARD_SET_CONFIRE)
+                {
+                    char str_buff[100];
+                    memset(str_buff,0,sizeof(str_buff));
+                    u8 data_len = uteModuleSystemtimeGetAlarmLableDataLen(sys_cb.alarm_edit_idx);
+                    char* data = ab_zalloc(sizeof(char) * data_len);
+                    uteModuleSystemtimeGetAlarmLableData(data,sys_cb.alarm_edit_idx);
+                    if(data_len && data != NULL)
+                    {
+                        snprintf(str_buff, sizeof(str_buff), "%s",data);
+                    }
+                    else
+                    {
+                        snprintf(str_buff, sizeof(str_buff), "...");
+                    }
+                    ab_free(data);
+                    msgbox(str_buff, NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_NONE);
                 }
             }
         }
@@ -2830,7 +2880,7 @@ static void func_alarm_clock_sub_edit_card_click(void)
 //闹钟功能事件处理
 static void func_alarm_clock_sub_edit_process(void)
 {
-#if GUI_SCREEN_SIZE_240RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT
+#if GUI_SCREEN_SIZE_240RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     for(u8 i=0; i<CARD_ID_END-CARD_ID_START-1; i++)      //文本滚动
     {
         u16 id = CARD_ID_START + 1 + i;
@@ -2918,7 +2968,7 @@ static void func_alarm_clock_sub_edit_enter(void)
     page_move_info_t info =
     {
         .title_used = true,
-        .page_size = 570,
+        .page_size = 650,
         .page_count = 1,
         .up_over_perc = 5,
         .down_over_perc = 5,

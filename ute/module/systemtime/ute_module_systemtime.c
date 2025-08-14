@@ -2175,6 +2175,37 @@ uint8_t uteModuleSystemtimeGetAlarmIsFree(uint8_t index)
 }
 
 /**
+*@brief  获取闹钟标签说明内容长度
+*@details
+*@param[in] uint8_t index 所需要设置的闹钟序号，从0开始
+*@author        zhenhua.cai
+*@date        2025-08-12
+*/
+uint8_t uteModuleSystemtimeGetAlarmLableDataLen(uint8_t index)
+{
+    return systemAlarms.alarmParam[index].labelLenth;
+}
+/**
+*@brief  获取闹钟标签说明内容
+*@details
+*@param[in] labe *set  传入要设置标签数组的指针
+*@param[in] uint8_t index 所需要设置的闹钟序号，从0开始
+*@author        zhenhua.cai
+*@date        2025-08-12
+*/
+void uteModuleSystemtimeGetAlarmLableData(char *labe, uint8_t index)
+{
+    uteModulePlatformTakeMutex(uteModuleSystemtimeMute);
+    char* data = ab_zalloc(sizeof(char) * systemAlarms.alarmParam[index].labelLenth);
+    uint8_t data_len = 0;
+    uteModuleCharencodeUnicodeConversionUtf8(&systemAlarms.alarmParam[index].label[0],systemAlarms.alarmParam[index].labelLenth,\
+            data,&data_len,systemAlarms.alarmParam[index].labelLenth);
+    memcpy(&labe[0], data, data_len);
+    ab_free(data);
+    uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
+}
+
+/**
 *@brief  编辑闹钟
 *@details
 *@param[in] ute_module_systemtime_one_alarm_t *set  传入要设置闹钟参数的指针

@@ -914,7 +914,8 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 if (sport_type)
                 {
                     func_sport_list_reorder(tbl_sport_list_sort);
-                    snprintf(tmp, sizeof(tmp), "%s", i18n[func_sport_get_str(sport_type)]);
+                    u8 index = uteModuleSportFindHundredSportIndexByMode(sport_type);
+                    snprintf(tmp, sizeof(tmp), "%s", i18n[func_sport_get_str(index)]);
                 }
                 else
                 {

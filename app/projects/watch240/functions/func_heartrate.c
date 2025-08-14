@@ -1,7 +1,7 @@
 #include "include.h"
 #include "func.h"
 #include "ute_module_heart.h"
-
+#include "ute_module_menstrualcycle.h"
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
 #else
@@ -500,8 +500,11 @@ compo_form_t *func_heartrate_form_create(void)
     compo_setid(picbox,COMPO_ID_PIC_BG);
     compo_textbox_t *textbox;
 
-    textbox = compo_textbox_create(frm, 30);
-    compo_textbox_set_location(textbox,28,146,133,46);
+    widget_page_t *widget_page = widget_page_create(frm->page_body);
+    widget_set_location(widget_page, GUI_SCREEN_CENTER_X,146,GUI_SCREEN_WIDTH,70);
+    widget_page_scale_to(widget_page,GUI_SCREEN_WIDTH * 0.8,70 * 0.8);
+    textbox = compo_textbox_create_for_page(frm,widget_page, 30);
+    compo_textbox_set_location(textbox,20,30,230,46);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_visible(textbox,heart_value ? true :false);
     compo_textbox_set_alpha(textbox,180);
@@ -509,17 +512,19 @@ compo_form_t *func_heartrate_form_create(void)
     snprintf(txt_buf,sizeof(txt_buf),"%s:",i18n[STR_LAST_UPDATED]);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_TXT_TMEE_TIP);
+    area_t txt_leng = widget_text_get_area(textbox->txt);
 
-    textbox = compo_textbox_create(frm, 20);
+    textbox = compo_textbox_create_for_page(frm,widget_page, 20);
     uteModuleHeartGetLastTestTime(&time);
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
     compo_textbox_set_visible(textbox,heart_value ? true :false);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,165,146,133,46);
+    compo_textbox_set_location(textbox,30 + txt_leng.wid,30,133,46);
     compo_textbox_set_alpha(textbox,180);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_TXT_TMEE);
+
     textbox = compo_textbox_create(frm, 3);/// 数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_64_BIN);
     compo_textbox_set_pos(textbox,92,64);
@@ -534,7 +539,7 @@ compo_form_t *func_heartrate_form_create(void)
     }
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_TXT_VALUE);
-    area_t txt_leng = widget_text_get_area(textbox->txt);
+    txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,102+txt_leng.wid,106,100, widget_text_get_max_height());
@@ -543,13 +548,13 @@ compo_form_t *func_heartrate_form_create(void)
     compo_setid(textbox,COMPO_ID_PIC_UNIT);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_START_MEAR]));
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,390 + 40 / 2,150,46);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,392 + 44 / 2,300,46);
     compo_textbox_set(textbox,i18n[STR_START_MEAR]);
     compo_textbox_set_forecolor(textbox,make_color(0xff,0x74,0x00));
     compo_setid(textbox,COMPO_ID_TXT_START);
 
     compo_button_t *btn = compo_button_create(frm);///重新/测量按钮
-    compo_button_set_location(btn,GUI_SCREEN_CENTER_X,390 + 40 / 2, 150, 80);
+    compo_button_set_location(btn,GUI_SCREEN_CENTER_X,390 + 40 / 2, 300, 80);
     compo_setid(btn,COMPO_ID_BTN_START);
 
     memset(txt_buf,0,sizeof(txt_buf));
@@ -564,7 +569,7 @@ compo_form_t *func_heartrate_form_create(void)
     textbox = compo_textbox_create(frm, 10);///最高数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,75,350,100,56);
+    compo_textbox_set_location(textbox,75,344,100,56);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_MAX_VLA);
 
@@ -581,7 +586,7 @@ compo_form_t *func_heartrate_form_create(void)
     textbox = compo_textbox_create(frm, 10);///最低数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,240,350,100,56);
+    compo_textbox_set_location(textbox,240,344,100,56);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_MIN_VLA);
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_ICON_MAX_1_BIN);
@@ -617,7 +622,7 @@ compo_form_t *func_heartrate_form_create(void)
     compo_textbox_set_alpha(textbox,180);
     compo_textbox_set(textbox,i18n[STR_NO_DATA]);
     compo_setid(textbox,COMPO_ID_TXT_NODATE);
-    compo_chartbox_t* chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 24);///图表内的柱形图
+    compo_chartbox_t* chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC_U, 24);///图表内的柱形图
     compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X,193 + 125 / 2,312,125);
     compo_chartbox_set_pixel(chart, 1);
     compo_setid(chart,COMPO_ID_CHART_VALUE);
@@ -674,14 +679,21 @@ compo_form_t *func_heartrate_form_create(void)
     //第二页
 ////////////////////////////////////////////////////////////////
     textbox = compo_textbox_create(frm, strlen(i18n[STR_RESTING_HEART]) );///静态心率
-    compo_textbox_set_location(textbox,24,455,245, widget_text_get_max_height());
+    compo_textbox_set_location(textbox,24,455,320, widget_text_get_max_height());
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_forecolor(textbox,make_color(0xff,0x74,0x00));
     compo_textbox_set(textbox,i18n[STR_RESTING_HEART]);
     compo_setid(textbox,COMPO_ID_TXT_REST);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleHeartrGetCurrDayStaticHeartData());
+    if( uteModuleHeartrGetCurrDayStaticHeartData() > 0 && uteModuleHeartrGetCurrDayStaticHeartData() != 255)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleHeartrGetCurrDayStaticHeartData());
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"--");
+    }
     textbox = compo_textbox_create(frm, 3 );///次/分 数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_54_BIN);
     compo_textbox_set_pos(textbox,24,481);
@@ -696,8 +708,22 @@ compo_form_t *func_heartrate_form_create(void)
     compo_setid(textbox,COMPO_ID_HEART_STATIC_BPM_TXT);
 //////////////////////////////////////////////////////////////////////////////////
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_RESTING_HEART_RATE_BG_BIN);
-    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X,550 + 170 / 2);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X,550 + 146 / 2);
     compo_setid(picbox,COMPO_ID_PIC_STAC_BG);
+    ute_module_systemtime_time_t sys_time = {0};
+    uteModuleSystemtimeGetTime(&sys_time);
+    for(u8 i = 0; i < 7; i++)
+    {
+        textbox = compo_textbox_create(frm,2);///7天平均静态心率
+        compo_textbox_set_location(textbox,GUI_SCREEN_WIDTH / 8 * (i + 1),550 + 170,44,44);
+        memset(txt_buf,0,sizeof(txt_buf));
+        compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_24_BIN);
+        uint16_t mon_day_count = uteModuleMenstrualCycleJudgeMonthDay(sys_time.year, sys_time.month) + 1;
+        int day = ((sys_time.day - 6 + i) % mon_day_count > 0) ? (sys_time.day - 6 + i) % mon_day_count : (mon_day_count - 1 + sys_time.day - 6 + i) % mon_day_count;
+        snprintf(txt_buf,sizeof(txt_buf),"%d",day);
+        compo_textbox_set(textbox,txt_buf);
+        compo_textbox_set_forecolor(textbox, COLOR_GRAY);
+    }
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_WEEK7_HEART]) );///7天平均静态心率
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,747 + 46 / 2,300, widget_text_get_max_height());
@@ -730,7 +756,7 @@ compo_form_t *func_heartrate_form_create(void)
 
     uint8_t heart_week_date[7];
     uteModuleHeartrGetWeekDayStaticHeartData(heart_week_date);///获取心率
-    chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC_U, 7);///图表内的柱形图
+    chart = compo_chartbox_create(frm, CHART_TYPE_BAR, 7);///图表内的柱形图
     compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X,570 + 126 / 2,318,126);
     compo_chartbox_set_pixel(chart, 1);
     compo_setid(chart,COMPO_ID_TXT_CHART);
@@ -844,7 +870,14 @@ static void func_blood_heart_date_refresh(void)
         compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x74,0x00));
     }
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleHeartrGetCurrDayStaticHeartData());
+    if( uteModuleHeartrGetCurrDayStaticHeartData() > 0 && uteModuleHeartrGetCurrDayStaticHeartData() != 255)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleHeartrGetCurrDayStaticHeartData());
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"--");
+    }
     compo_textbox_set_visible(text_sta_value, true);
     compo_textbox_set(text_sta_value,txt_buf);
     memset(txt_buf,0,sizeof(txt_buf));
@@ -971,6 +1004,7 @@ static void func_heart_layout_init(u8 state)
             compo_textbox_set_visible(txt_tip,true);
             break;
         case HEART_STA_SUCCSEE:
+            func_blood_heart_date_refresh();
             compo_picturebox_set_visible(picbox,true);
             compo_textbox_set_visible(text_tip,true);
             compo_textbox_set_visible(text_time,true);
@@ -1005,7 +1039,6 @@ static void func_heart_layout_init(u8 state)
             compo_picturebox_set_visible(picbox_gif,false);
             compo_textbox_set_visible(txt_test,false);
             compo_textbox_set_visible(txt_tip,false);
-            func_blood_heart_date_refresh();
             break;
         case HEART_STA_FAIL:
             compo_picturebox_set_visible(picbox,false);
@@ -1033,7 +1066,7 @@ static void func_heart_layout_init(u8 state)
             widget_set_visible(chart_sta->chart,false);
 
             compo_textbox_set_visible(txt_fail,true);
-            compo_textbox_set_visible(txt_w_fail,true);
+            compo_textbox_set_visible(txt_w_fail,false);
             compo_button_set_visible(btn_rstart, true);
 
             compo_picturebox_set_visible(picbox_gif,false);
@@ -1065,7 +1098,7 @@ static void func_heart_layout_init(u8 state)
             compo_textbox_set_visible(txt_uint1,false);
             widget_set_visible(chart_sta->chart,false);
 
-            compo_textbox_set_visible(txt_fail,true);
+            compo_textbox_set_visible(txt_fail,false);
             compo_textbox_set_visible(txt_w_fail,true);
             compo_button_set_visible(btn_rstart, true);
 

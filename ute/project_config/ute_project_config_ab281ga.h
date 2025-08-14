@@ -303,9 +303,9 @@
 #define UTE_MENU_STYLE_CUM_RING2_FUNCTION 1
 #define UTE_MENU_STYLE_DOUBLE_NEXT_ENABLE   1  //双击切换菜单
 #define UTE_CUI_SCREEN_MENU_STYLE { \
+    MENU_STYLE_HONEYCOMB,/* 蜂窝状菜单 */ \
     MENU_STYLE_LIST,     /* 列表式菜单 */ \
     MENU_STYLE_SUDOKU,   /* 九宫格式菜单 */ \
-    MENU_STYLE_HONEYCOMB,/* 蜂窝状菜单 */ \
     MENU_STYLE_KALE,     /* 环形光晕菜单 */ \
     MENU_STYLE_CUM_RING2,/* 环形2定制菜单 */ \
     MENU_STYLE_CUM_RING1,/* 环形1定制菜单 */ \

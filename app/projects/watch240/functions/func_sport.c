@@ -19,6 +19,7 @@ enum
     COMPO_ID_LISTBOX = 1,
     COMPO_ID_SHAPE_MORE,
     COMPO_ID_PIC_MORE,
+    COMPO_ID_TXT_MORE,
 };
 
 typedef struct f_sport_list_t_
@@ -697,7 +698,7 @@ static const compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM]
     {.vidx = SPORT_TYPE_TENNIS,                 .str_idx = STR_SPORT_TENNIS,                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_007TENNIS_BIN},
 #endif
 #if UTE_MODULE_SPORT_WALKING_SUPPORT
-    {.vidx = SPORT_TYPE_WALKING,                .str_idx = STR_SPORT_TENNIS,                 .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_009HIKING_BIN},
+    {.vidx = SPORT_TYPE_WALKING,                .str_idx = STR_HIKING,                 .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_009HIKING_BIN},
 #endif
 #if UTE_MODULE_SPORT_BASEBALL_SUPPORT
     {.vidx = SPORT_TYPE_BASEBALL,               .str_idx = STR_BASEBALL,                             .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_012BASEBALL_BIN},
@@ -1026,7 +1027,7 @@ static void get_sport_taget_text(compo_listbox_item_t *list)
 {
     for(u8 i; i < SPORT_MAIN_NUM; i++)
     {
-        uteModuleSportTargetMoreGetMoreFromIndex(tbl_sport_list_sort[i].vidx);
+        uteModuleSportTargetMoreGetMoreFromIndex(i + 1);
         if(uteModuleSportTargetGetIsNoTarget())
         {
             list[i].str_idx1 = STR_SET_GOAL;
@@ -1058,6 +1059,15 @@ compo_form_t *func_sport_form_create(void)
     get_sport_taget_text(tbl_sport_main_list);
 #if UTE_MODULE_SPORT_HUNDRED_SUPPORT
     compo_listbox_set(listbox, tbl_sport_main_list, SPORT_MAIN_NUM);
+    printf("line %d listbox->icon_area = %d\n",__LINE__,listbox->icon_area.wid);
+    //listbox->icon_area.wid = 84;
+    area_t area = {84,84};
+    compo_listbox_set_icon_area(listbox,area);
+    for(u8 i =0; i < SPORT_MAIN_NUM; i++)
+    {
+        widget_set_size(listbox->item_icon[i],84, 84);
+    }
+    printf("line %d listbox->icon_area = %d\n",__LINE__,listbox->icon_area.wid);
 #else
     compo_listbox_set(listbox, tbl_sport_list_sort, UTE_MODULE_SPORT_MAX_SPORT_NUM);
 #endif
@@ -1076,6 +1086,10 @@ compo_form_t *func_sport_form_create(void)
 
     compo_picturebox_t * pic = compo_picturebox_create(frm,UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_ICON_MORE_BIN);
     compo_setid(pic,COMPO_ID_PIC_MORE);
+
+    compo_textbox_t* textbox = compo_textbox_create(frm,strlen(i18n[STR_MORE_SPORT]));
+    compo_textbox_set(textbox,i18n[STR_MORE_SPORT]);
+    compo_setid(textbox,COMPO_ID_TXT_MORE);
     if(compo_listbox_gety_byidx(listbox,SPORT_MAIN_NUM - 1) > GUI_SCREEN_HEIGHT)
     {
         compo_picturebox_set_visible(pic,false);
@@ -1091,7 +1105,7 @@ compo_form_t *func_sport_more_form_create(void)
     compo_form_t *frm = compo_form_create(true);
     ///设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, i18n[STR_SPORTS]);
+    compo_form_set_title(frm, i18n[STR_MORE_SPORT]);
     int count = (uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM) > 12 ? 12 :(uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM);
     for(u8 i =0; i < count; i++)
     {
@@ -2604,9 +2618,15 @@ static void func_sport_process(void)
 #endif
     if(f_sport->page == SPORT_MAIN_PAGE)
     {
+        for(u8 i =0; i < SPORT_MAIN_NUM; i++)
+        {
+            widget_set_size(f_sport->listbox->item_icon[i],84, 84);
+        }
         compo_listbox_move(f_sport->listbox);
         compo_shape_t* shape  = ute_compo_getobj_byid_for_btn(COMPO_ID_SHAPE_MORE);
         compo_picturebox_t* pic = compo_getobj_byid(COMPO_ID_PIC_MORE);
+        compo_textbox_t* textbox =  compo_getobj_byid(COMPO_ID_TXT_MORE);
+        area_t textbox_css = widget_text_get_area(textbox->txt);
 
         if(compo_listbox_gety_byidx(f_sport->listbox,SPORT_MAIN_NUM - 1) - 100  < f_sport->listbox->ofs_y)
         {
@@ -2614,8 +2634,10 @@ static void func_sport_process(void)
             move_y = move_y - f_sport->listbox->ofs_y - 50;
             compo_shape_set_pos(shape, GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT + move_y);
             compo_shape_set_visible(shape,true);
-            compo_picturebox_set_pos(pic,GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT + move_y);
+            int x = (GUI_SCREEN_CENTER_X - 10 - textbox_css.wid / 2 > 60) ? (GUI_SCREEN_CENTER_X - 10 - textbox_css.wid / 2) : 60;
+            compo_picturebox_set_pos(pic,x,GUI_SCREEN_HEIGHT + move_y);
             compo_picturebox_set_visible(pic,true);
+            compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X + 20,GUI_SCREEN_HEIGHT + move_y,200,46);
         }
         else
         {
@@ -2668,7 +2690,7 @@ static void func_sport_message(size_msg_t msg)
                 listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
                 compo_listbox_move_init(listbox);
                 compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, 8-1) + 100);
-                break;
+                return;
             }
             if (func_cb.flag_sort)
             {
@@ -2680,11 +2702,27 @@ static void func_sport_message(size_msg_t msg)
             }
             sys_cb.sport_idx = 0;
             break;
-
         case KU_DELAY_BACK:
-//        if (tick_check_expire(func_cb.enter_tick, TICK_IGNORE_KEY)) {
-//            func_menu_sub_list_switch_to_clock();       //返回时钟表盘界面
-//        }
+        case KU_BACK:
+            if(f_sport->page == SPORT_MORE_PAGE)
+            {
+                func_free(listbox->mcb);
+                func_sport_list_reorder(tbl_sport_list_sort);
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = func_sport_form_create();
+                f_sport->page = SPORT_MAIN_PAGE;
+                f_sport->listbox = compo_getobj_byid(COMPO_ID_LISTBOX);
+                listbox = f_sport->listbox;
+                listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
+                compo_listbox_move_init(listbox);
+                compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, 8-1) + 100);
+                return;
+            }
+            else
+            {
+                func_message(msg);
+                return;
+            }
             break;
 
         default:

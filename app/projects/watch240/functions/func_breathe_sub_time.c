@@ -1094,7 +1094,7 @@ compo_form_t *func_breathe_sub_time_form_create(void)
 
     ///设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, i18n[STR_ALARM_CLOCK_SET]);
+    compo_form_set_title(frm, i18n[STR_DURATION]);
 
     func_breathe_sub_time_get_timer(&breathe_time,txt_data,0);///获取时间
     //创建一个页面用于限制滚动的时间文本

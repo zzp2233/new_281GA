@@ -1247,13 +1247,17 @@ static void func_call_sub_record_icon_click(void)
     int icon_idx;
     f_call_list_t *f_call = (f_call_list_t *)func_cb.f_cb;
     compo_listbox_t *listbox = f_call->listbox;
-    compo_button_t *btn =compo_getobj_byid(COMPO_ID_BTN_DELAY);
+    compo_button_t *btn = compo_getobj_byid(COMPO_ID_BTN_DELAY);
+    compo_picturebox_t *picbox = compo_getobj_byid(COMPO_ID_COVER_PIC);
+    compo_textbox_t *txt = compo_getobj_byid(COMPO_ID_COVER_TXT);
 
     if(compo_get_button_id() == COMPO_ID_BTN_DELAY)
     {
         uteModuleCallDeleteCallRecords();
         compo_button_set_visible(btn,false);
         compo_listbox_set_visible(f_call->listbox, false);
+        compo_picturebox_set_visible(picbox, true);
+        compo_textbox_set_visible(txt, true);
         return;
     }
 

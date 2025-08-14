@@ -48,7 +48,7 @@ enum
 {
     //按键
     COMPO_ID_BTN_ADD = 1,
-
+    COMPO_ID_TXT_MAX,
     //图像
     COMPO_ID_PIC_ADD_CLICK,
 
@@ -346,7 +346,7 @@ compo_form_t *func_alarm_clock_form_create(void)
     {
         for(u8 i=0; i<ALARM_ENABLE_CNT(); i++)
         {
-            compo_cardbox_t *cardbox = compo_cardbox_create(frm,0,3,2,318,112);
+            compo_cardbox_t *cardbox = compo_cardbox_create(frm,0,3,3,318,112);
             compo_cardbox_set_pos(cardbox,GUI_SCREEN_CENTER_X,94+56+(i*132));
             compo_setid(cardbox, COMPO_ID_CARD_0 + i);
 
@@ -377,19 +377,39 @@ compo_form_t *func_alarm_clock_form_create(void)
             compo_cardbox_text_set_align_center(cardbox,1, false);
             compo_cardbox_text_set(cardbox,1,str_buff);
 
+            memset(str_buff,0,sizeof(str_buff));
+            u8 data_len = uteModuleSystemtimeGetAlarmLableDataLen(i);
+            char data[50] = {0};
+            uteModuleSystemtimeGetAlarmLableData(data,i);
+
+            if(data_len && data_len <= sizeof(str_buff))
+            {
+                snprintf(str_buff, sizeof(str_buff), "%s:%s",i18n[STR_EVENT_DESCRIPTION],data);
+            }
+            else if(data_len > sizeof(str_buff))
+            {
+                snprintf(str_buff, sizeof(str_buff), "%s:%s...",i18n[STR_EVENT_DESCRIPTION],data);
+            }
+            else
+            {
+                snprintf(str_buff, sizeof(str_buff), "%s:...",i18n[STR_EVENT_DESCRIPTION]);
+            }
+            compo_cardbox_text_set_location(cardbox,2,PRO_X(24),PRO_Y(174),300,35);
+            compo_cardbox_text_set_align_center(cardbox,2, false);
+            compo_cardbox_text_set_forecolor(cardbox,2, MAKE_GRAY(128));
+            compo_cardbox_text_set(cardbox,2,str_buff);
+
             if (ALARM_GET_CYCLE(i) & BIT(7))
             {
                 compo_textbox_t *textbox = compo_textbox_create_for_page(frm,cardbox->page,strlen(i18n[STR_ONCE]));
-                compo_textbox_set_pos(textbox, PRO_X(96),PRO_Y(153));
-                compo_textbox_set_forecolor(textbox, MAKE_GRAY(128));
+                compo_textbox_set_pos(textbox, PRO_X(96),PRO_Y(133));
                 compo_textbox_set_align_center(textbox, false);
                 compo_textbox_set(textbox,i18n[STR_ONCE]);
             }
             else if (ALARM_GET_CYCLE(i) == 0x7f)
             {
                 compo_textbox_t *textbox = compo_textbox_create_for_page(frm,cardbox->page,strlen(i18n[STR_EVERY_DAY]));
-                compo_textbox_set_forecolor(textbox, MAKE_GRAY(128));
-                compo_textbox_set_pos(textbox, PRO_X(96),PRO_Y(153));
+                compo_textbox_set_pos(textbox, PRO_X(96),PRO_Y(133));
                 compo_textbox_set_align_center(textbox, false);
                 compo_textbox_set(textbox,i18n[STR_EVERY_DAY]);
             }
@@ -422,6 +442,12 @@ compo_form_t *func_alarm_clock_form_create(void)
         compo_button_set_pos(btn, GUI_SCREEN_CENTER_X,84 + 40 +(ALARM_ENABLE_CNT()*132));
         compo_setid(btn,COMPO_ID_BTN_ADD);
 
+        compo_textbox_t* textbox = compo_textbox_create(frm,strlen(i18n[STR_ONLY_SET]));
+        compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,84 + 40 +(ALARM_ENABLE_CNT()*132),320,46);
+        compo_textbox_set(textbox,i18n[STR_ONLY_SET]);
+        compo_textbox_set_forecolor(textbox,MAKE_GRAY(128));
+        compo_textbox_set_visible(textbox,false);
+        compo_setid(textbox,COMPO_ID_TXT_MAX);
     }
     else
     {
@@ -429,10 +455,17 @@ compo_form_t *func_alarm_clock_form_create(void)
         compo_button_set_pos(btn, GUI_SCREEN_CENTER_X,346 + 80 / 2);
         compo_setid(btn,COMPO_ID_BTN_ADD);
 
+        compo_textbox_t* textbox = compo_textbox_create(frm,strlen(i18n[STR_ONLY_SET]));
+        compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,84 + 40 +(ALARM_ENABLE_CNT()*132),320,46);
+        compo_textbox_set(textbox,i18n[STR_ONLY_SET]);
+        compo_textbox_set_forecolor(textbox,MAKE_GRAY(128));
+        compo_textbox_set_visible(textbox,false);
+        compo_setid(textbox,COMPO_ID_TXT_MAX);
+
         compo_picturebox_t *picbox = compo_picturebox_create(frm,UI_BUF_I341001_20_ALARM_CLOCK_NO_ALARM_CLOCK_BIN);
         compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 114 + 130 / 2);
 
-        compo_textbox_t *textbox = compo_textbox_create(frm,strlen(i18n[STR_ADD_CLOCK]));
+        textbox = compo_textbox_create(frm,strlen(i18n[STR_ADD_CLOCK]));
         compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,266 + 48 / 2,330,48);
         compo_textbox_set(textbox,i18n[STR_NO_CLOCK]);
     }
@@ -1903,13 +1936,27 @@ static void func_alarm_clock_process(void)
     {
         compo_page_move_process(f_aclock->ptm);
     }
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    compo_button_t *btn  = compo_getobj_byid(COMPO_ID_BTN_ADD);
+    compo_textbox_t *textbox  = compo_getobj_byid(COMPO_ID_TXT_MAX);
+    if(ALARM_ENABLE_CNT() >= 10)
+    {
+        compo_textbox_set_visible(textbox,true);
+        compo_button_set_visible(btn,false);
+    }
+    else
+    {
+        compo_textbox_set_visible(textbox,false);
+        compo_button_set_visible(btn,true);
+    }
+#endif
     //处理在当前界面时单次闹钟响铃后，闹钟开关状态不更新问题
 #if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
     func_alarm_clock_disp_handle();
 #endif // GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
     func_process();
 
-#if  GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
+#if  GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     for(u8 i=0; i<ALARM_ENABLE_CNT(); i++)      //文本滚动
     {
         compo_cardbox_t* cardbox = compo_getobj_byid(COMPO_ID_CARD_0 + i);

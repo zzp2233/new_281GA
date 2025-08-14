@@ -60,12 +60,22 @@ compo_form_t *func_switch_designor_form_create(void)
     compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_SELECT);
     compo_listbox_set(listbox, tbl_style_list, SET_LIST_CNT);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
+    compo_listbox_set_item_height(listbox, 114);
     compo_listbox_set_sta_icon(listbox, UI_BUF_I341001_28_SET_CHECKED_BIN, UI_BUF_I341001_28_SET_UNCHECKED_BIN);
     compo_listbox_set_bithook(listbox, func_sel_switch_bit);
     compo_setid(listbox, COMPO_ID_LISTBOX);
 
     compo_listbox_set_focus_byidx(listbox, 1);
     compo_listbox_update(listbox);
+
+    compo_shape_t *shape;
+    for (uint8_t i = 1; i < SET_LIST_CNT; i++)
+    {
+        shape = compo_shape_create_for_page(frm, listbox->page, COMPO_SHAPE_TYPE_RECTANGLE); //画线
+        compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, listbox->line_height_total * i - listbox->line_space / 2, 320, 1);
+        compo_shape_set_color(shape, make_color(0x29, 0x29, 0x29));
+    }
+
     return frm;
 }
 

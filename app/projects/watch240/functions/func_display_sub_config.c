@@ -1,6 +1,7 @@
 #include "include.h"
 #include "func.h"
 #include "ute_module_systemtime.h"
+#include "ute_module_gui_common.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -123,7 +124,7 @@ compo_form_t *func_display_sub_set_form_create(void)
     compo_form_t *frm = compo_form_create(true);
     //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
-    compo_form_set_title(frm, i18n[STR_ALARM_CLOCK_SET]);
+    compo_form_set_title(frm, uteModuleGuiCommonCurrSetTimeBucketTypeIsStart() ? i18n[STR_DISTURD_TIM_START] : i18n[STR_DISTURD_TIM_END]);
 
     u8 hour ;
     u8 min  ;
@@ -150,49 +151,49 @@ compo_form_t *func_display_sub_set_form_create(void)
     if(uteModuleSystemtime12HOn())///12小时制
     {
         compo_button_t * btn_am = compo_button_create_page_by_image(frm,page,0);///12小时制按钮 上午 下午
-        compo_button_set_location(btn_am,40+34,90,78,180);
-        compo_setid(btn_am,COMPO_ID_BTN_PM_AM);
+        compo_button_set_location(btn_am, 40+34, 90, 78, 180);
+        compo_setid(btn_am, COMPO_ID_BTN_PM_AM);
 
         compo_textbox_t *txt_am = compo_textbox_create_for_page(frm,page,strlen(i18n[STR_AM]));///12小时制文本 上午
-        compo_textbox_set_location(txt_am,50+34,0,68,34);
-        compo_textbox_set(txt_am,i18n[STR_AM]);
-        compo_setid(txt_am,COMPO_ID_TXT_AM_BG);
+        compo_textbox_set_location(txt_am, 50+34, 0, 68, 40);
+        compo_textbox_set(txt_am, i18n[STR_AM]);
+        compo_setid(txt_am, COMPO_ID_TXT_AM_BG);
 
         compo_textbox_t *txt_pm = compo_textbox_create_for_page(frm,page,strlen(i18n[STR_PM]));///12小时制文本 下午
-        compo_textbox_set_location(txt_am,50+34,0,68,34);
-        compo_textbox_set(txt_pm,i18n[STR_PM]);
-        compo_setid(txt_pm,COMPO_ID_TXT_PM_BG);
+        compo_textbox_set_location(txt_am, 50+34, 0, 68, 40);
+        compo_textbox_set(txt_pm, i18n[STR_PM]);
+        compo_setid(txt_pm, COMPO_ID_TXT_PM_BG);
 
-        compo_textbox_set_pos(txt_am,50+34,(hour && hour<=12) ? DISPLAY_TXT_Y[2] : DISPLAY_TXT_Y[3]);
-        compo_textbox_set_pos(txt_pm,50+34,(hour && hour<=12) ? DISPLAY_TXT_Y[1] : DISPLAY_TXT_Y[2]);
-        compo_textbox_set_forecolor(txt_am,(hour && hour<=12) ? COLOR_WHITE : COLOR_GRAY);
-        compo_textbox_set_forecolor(txt_pm,!(hour && hour<=12) ? COLOR_WHITE : COLOR_GRAY);
+        compo_textbox_set_pos(txt_am, 50+34, ((hour && hour<=12) ? DISPLAY_TXT_Y[2] : DISPLAY_TXT_Y[3]) + 10);
+        compo_textbox_set_pos(txt_pm, 50+34, ((hour && hour<=12) ? DISPLAY_TXT_Y[1] : DISPLAY_TXT_Y[2]) + 10);
+        compo_textbox_set_forecolor(txt_am, (hour && hour<=12) ? COLOR_WHITE : COLOR_GRAY);
+        compo_textbox_set_forecolor(txt_pm, !(hour && hour<=12) ? COLOR_WHITE : COLOR_GRAY);
 
-        func_display_sub_get_timer(1,0,hour,hour_data);///获取时间
-        func_display_sub_get_timer(1,1,min,min_data);
+        func_display_sub_get_timer(1, 0, hour, hour_data);///获取时间
+        func_display_sub_get_timer(1, 1, min, min_data);
         for(int idx=COMPO_ID_TXT_HOUR_1; idx<=COMPO_ID_TXT_MIN_5; idx++) ///创建滑动文本
         {
             memset(txt_buf,0,sizeof(txt_buf));
             compo_textbox_t *txt = compo_textbox_create_for_page(frm,page,2);
-            compo_textbox_set_font(txt,UI_BUF_0FONT_FONT_NUM_54_BIN);
-            if(idx<=COMPO_ID_TXT_HOUR_5)
+            compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_54_BIN);
+            if(idx <= COMPO_ID_TXT_HOUR_5)
             {
-                compo_textbox_set_pos(txt,TXT_12_HOUR_X,DISPLAY_TXT_Y[idx-COMPO_ID_TXT_HOUR_1]);
-                snprintf(txt_buf,sizeof(txt_buf),"%02d",hour_data[idx-COMPO_ID_TXT_HOUR_1]);
+                compo_textbox_set_pos(txt, TXT_12_HOUR_X, DISPLAY_TXT_Y[idx-COMPO_ID_TXT_HOUR_1]);
+                snprintf(txt_buf,sizeof(txt_buf), "%02d", hour_data[idx-COMPO_ID_TXT_HOUR_1]);
             }
             else
             {
-                compo_textbox_set_pos(txt,TXT_12_MIN_X,DISPLAY_TXT_Y[idx-COMPO_ID_TXT_MIN_1]);
-                snprintf(txt_buf,sizeof(txt_buf),"%02d",min_data[idx-COMPO_ID_TXT_MIN_1]);
+                compo_textbox_set_pos(txt, TXT_12_MIN_X, DISPLAY_TXT_Y[idx-COMPO_ID_TXT_MIN_1]);
+                snprintf(txt_buf,sizeof(txt_buf), "%02d", min_data[idx-COMPO_ID_TXT_MIN_1]);
             }
-            compo_setid(txt,idx);
-            compo_textbox_set(txt,txt_buf);
-            compo_textbox_set_forecolor(txt,(idx==COMPO_ID_TXT_HOUR_3 || idx==COMPO_ID_TXT_MIN_3) ? COLOR_WHITE : COLOR_GRAY);
+            compo_setid(txt, idx);
+            compo_textbox_set(txt, txt_buf);
+            compo_textbox_set_forecolor(txt, (idx==COMPO_ID_TXT_HOUR_3 || idx==COMPO_ID_TXT_MIN_3) ? COLOR_WHITE : COLOR_GRAY);
         }
-        // compo_textbox_t *txt_colon = compo_textbox_create_for_page(frm,page,1);
-        // compo_textbox_set_font(txt_colon,UI_BUF_0FONT_FONT_NUM_28_BIN);
-        // compo_textbox_set_pos(txt_colon,32/2+141,CENTER_TXT_Y);
-        // compo_textbox_set(txt_colon,":");
+        compo_textbox_t *txt_colon = compo_textbox_create_for_page(frm, page, 1);
+        compo_textbox_set_font(txt_colon, UI_BUF_0FONT_FONT_NUM_54_BIN);
+        compo_textbox_set_pos(txt_colon, 228, CENTER_TXT_Y);
+        compo_textbox_set(txt_colon, ":");
     }
     else
     {
@@ -217,21 +218,28 @@ compo_form_t *func_display_sub_set_form_create(void)
             compo_textbox_set(txt,txt_buf);
             compo_textbox_set_forecolor(txt,(idx==COMPO_ID_TXT_HOUR_3 || idx==COMPO_ID_TXT_MIN_3) ? COLOR_WHITE : COLOR_GRAY);
         }
-        // compo_textbox_t *txt_colon = compo_textbox_create_for_page(frm,page,1);
-        // compo_textbox_set_font(txt_colon,UI_BUF_0FONT_FONT_NUM_28_BIN);
-        // compo_textbox_set_pos(txt_colon,32/2+103,CENTER_TXT_Y);
-        // compo_textbox_set(txt_colon,":");
+        compo_textbox_t *txt_colon = compo_textbox_create_for_page(frm, page, 1);
+        compo_textbox_set_font(txt_colon, UI_BUF_0FONT_FONT_NUM_54_BIN);
+        compo_textbox_set_pos(txt_colon, GUI_SCREEN_CENTER_X, CENTER_TXT_Y);
+        compo_textbox_set(txt_colon, ":");
     }
 
-    compo_button_t * btn_hour = compo_button_create(frm);///小时滑动按钮 UI_BUF_I330001_PUBLIC_KUANG_BLUE_BIN
+    compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE); //画线
+    compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, 152, 320, 1);
+    compo_shape_set_color(shape, make_color(0x29, 0x29, 0x29));
+    shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE); //画线
+    compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, 244, 320, 1);
+    compo_shape_set_color(shape, make_color(0x29, 0x29, 0x29));
+
+    compo_button_t *btn_hour = compo_button_create(frm);///小时滑动按钮
     compo_button_set_location(btn_hour,uteModuleSystemtime12HOn() ? TXT_12_HOUR_X : TXT_24_HOUR_X, 58+CENTER_TXT_Y, 80, CENTER_TXT_Y/2*5);
     compo_setid(btn_hour,COMPO_ID_BTN_HOUR_BG);
 
-    compo_button_t * btn_min = compo_button_create(frm);///分钟滑动按钮 UI_BUF_I330001_PUBLIC_KUANG_BLUE_BIN
+    compo_button_t *btn_min = compo_button_create(frm);///分钟滑动按钮
     compo_button_set_location(btn_min,uteModuleSystemtime12HOn() ? TXT_12_MIN_X : TXT_24_MIN_X, 58+CENTER_TXT_Y, 80, CENTER_TXT_Y/2*5);
     compo_setid(btn_min,COMPO_ID_BTN_MIN_BG);
 
-    compo_button_t * btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_28_SET_CONFIRM_BIN);///确定按钮
+    compo_button_t *btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_28_SET_CONFIRM_BIN);///确定按钮
     compo_button_set_pos(btn_ok,GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT-gui_image_get_size(UI_BUF_I341001_20_ALARM_CLOCK_CONFIRM_BIN).hei/2-20);
     compo_setid(btn_ok,COMPO_ID_BTN_SURE);
 
@@ -400,7 +408,7 @@ static void func_display_sub_move(void)
                 for(int i=1,idx=COMPO_ID_TXT_PM_BG; idx>=COMPO_ID_TXT_AM_BG; idx--,i++) ///创建滑动文本
                 {
                     compo_textbox_t *txt = compo_getobj_byid(idx);
-                    compo_textbox_set_pos(txt,50+34,DISPLAY_TXT_Y[i+(1-f_display_set->am_pm_flag)]+f_display_set->move_am_pm_dy);
+                    compo_textbox_set_pos(txt, 50+34, (DISPLAY_TXT_Y[i+(1-f_display_set->am_pm_flag)]) + 10 + f_display_set->move_am_pm_dy);
                 }
             }
         }
@@ -460,10 +468,10 @@ static void func_display_sub_move(void)
                 compo_textbox_t *txt_am = compo_getobj_byid(COMPO_ID_TXT_AM_BG);
                 compo_textbox_t *txt_pm = compo_getobj_byid(COMPO_ID_TXT_PM_BG);
 
-                compo_textbox_set_pos(txt_am,16+48/2,f_display_set->am_pm_flag ? DISPLAY_TXT_Y[2] : DISPLAY_TXT_Y[3]);
-                compo_textbox_set_pos(txt_pm,16+48/2,f_display_set->am_pm_flag ? DISPLAY_TXT_Y[1] : DISPLAY_TXT_Y[2]);
-                compo_textbox_set_forecolor(txt_am,f_display_set->am_pm_flag ? COLOR_WHITE : COLOR_GRAY);
-                compo_textbox_set_forecolor(txt_pm,!f_display_set->am_pm_flag ? COLOR_WHITE : COLOR_GRAY);
+                compo_textbox_set_pos(txt_am, 50+34, (f_display_set->am_pm_flag ? DISPLAY_TXT_Y[2] : DISPLAY_TXT_Y[3]) + 10);
+                compo_textbox_set_pos(txt_pm, 50+34, (f_display_set->am_pm_flag ? DISPLAY_TXT_Y[1] : DISPLAY_TXT_Y[2]) + 10);
+                compo_textbox_set_forecolor(txt_am, f_display_set->am_pm_flag ? COLOR_WHITE : COLOR_GRAY);
+                compo_textbox_set_forecolor(txt_pm, !f_display_set->am_pm_flag ? COLOR_WHITE : COLOR_GRAY);
             }
         }
 

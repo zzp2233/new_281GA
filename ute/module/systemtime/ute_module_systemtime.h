@@ -309,6 +309,8 @@ void ute_moduleSystemtimeAlarmRepeatRemindHandle(ute_module_systemtime_one_alarm
 void ute_moduleSystemtimeAlarmSetLabel(uint8_t index, uint16_t label);
 uint16_t ute_moduleSystemtimeAlarmGetLabel(uint8_t index);
 #endif
+uint8_t uteModuleSystemtimeGetAlarmLableDataLen(uint8_t index);
+void uteModuleSystemtimeGetAlarmLableData(char *labe, uint8_t index);
 
 #endif //_UTE_MODULE_SYSTEMTIME_H_
 
