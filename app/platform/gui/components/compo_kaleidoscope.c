@@ -145,6 +145,8 @@ void compo_kaleidoscope_icon_add(compo_kaleidoscope_t *kale, menu_kale_item_t co
     kale->dcir[kale->ctl.oidx].lay  = (total_icons_needed - 1) / KALE_CIR_ICON_NUM;
     kale->dcir[kale->ctl.iidx].lay  = KALE_FUNC_LAY_0;
 
+    kale->real_item_cnt = item_cnt;
+
     for (int i = 0; i < total_icons_needed; i++)
     {
         // 使用循环方式获取图标，当图标不足时重复使用前面的图标
@@ -529,6 +531,13 @@ void compo_kale_update(compo_kaleidoscope_t *kale)
 
 }
 
+static s16 kale_map_index(s16 idx, s16 item_cnt)
+{
+    if (item_cnt == 0)
+        return 0;
+    return idx % item_cnt;
+}
+
 /**
  * @brief 按坐标选择图标
  * @param[in] kale : 图标集指针
@@ -555,7 +564,7 @@ int compo_kale_select(compo_kaleidoscope_t *kale, int x, int y)
             {
                 rect_t rect = widget_get_absolute(p->fsub.widget);
                 select = rect.wid > kale->ctl.isize && abs_s(x - rect.x) * 2 <= rect.wid && abs_s(y - rect.y) * 2 <= rect.hei;
-                idx = kale->dcir[k].lay * KALE_CIR_ICON_NUM + i;
+                idx = kale_map_index(kale->dcir[k].lay * KALE_CIR_ICON_NUM + i, kale->real_item_cnt);
                 if (select)
                 {
                     kale->sel_icon = p->fsub.widget;
@@ -578,33 +587,21 @@ int compo_kale_select(compo_kaleidoscope_t *kale, int x, int y)
  **/
 widget_icon_t *compo_kale_select_byidx(compo_kaleidoscope_t *kale, int idx)
 {
-    if (kale == NULL)
+    if (kale == NULL || idx < 0 || idx >= KALE_FUNC_LAYER * KALE_CIR_ICON_NUM)
     {
-        halt(HALT_GUI_COMPO_LISTBOX_SELECT);
+        kale->sel_icon = NULL;
+        kale->sel_idx = -1;
+        return NULL;
     }
 
-    compo_kale_icon_t *p = NULL;
-    int byidx;
-    for (u8 k = 0; k < KALE_CIR_MAX; k++)
-    {
-        for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++)
-        {
-            p = &kale->dcir[k].icon[i];
-            if (p->fsub.widget)
-            {
-                byidx = kale->dcir[k].lay * KALE_CIR_ICON_NUM + i;
-                if (byidx == idx)
-                {
-                    kale->sel_icon = p->fsub.widget;
-                    kale->sel_idx = idx;
-                    return kale->sel_icon;
-                }
-            }
-        }
-    }
-    kale->sel_icon = NULL;
-    kale->sel_idx = -1;
-    return NULL;
+    int real_idx = kale_map_index(idx, kale->real_item_cnt); // 需要保存原始item_cnt
+    int idx_cir = real_idx / KALE_CIR_ICON_NUM;
+    int idx_icon = real_idx % KALE_CIR_ICON_NUM;
+
+    compo_kale_func_t *fp = &kale->ofunc[idx_cir].fsub[idx_icon];
+    kale->sel_icon = fp->widget;
+    kale->sel_idx = idx;
+    return kale->sel_icon;
 }
 
 /**
