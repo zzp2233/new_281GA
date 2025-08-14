@@ -69,6 +69,7 @@ typedef enum
     TYPE_FACTORY0,
     TYPE_FACTORY1,
     TYPE_WEAR,
+    TYPE_HR_SPO2,
 } ute_module_heart_type_t;
 
 typedef struct

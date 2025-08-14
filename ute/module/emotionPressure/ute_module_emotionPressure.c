@@ -20,6 +20,9 @@
 #include "ute_module_crc.h"
 #include "ute_module_factoryTest.h"
 #include "ute_module_newFactoryTest.h"
+#if UTE_MODULE_ONE_CLICK_MEASURE_SUPPORT
+#include "ute_module_one_click_measure.h"
+#endif
 
 #if UTE_MODULE_EMOTION_PRESSURE_SUPPORT
 ute_module_emotion_pressure_data_t uteModuleEmotionPressureData;
@@ -353,6 +356,9 @@ void uteModuleEmotionPressureEverySecond(void)
             (!uteModuleHeartIsAutoTestFlag())
 #if UTE_MODULE_BLOODOXYGEN_SUPPORT
             && (!uteModuleBloodoxygenIsTesting())
+#endif
+#if UTE_MODULE_ONE_CLICK_MEASURE_SUPPORT
+            && (!uteModuleOneClickMeasureIsTesting())
 #endif
            )
         {

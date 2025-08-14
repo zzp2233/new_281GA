@@ -7,65 +7,79 @@
 #define KALE_CIR_ANGLE_DEV                       225                                                     //内外圈角度偏差
 #define KALE_CIR_ANGLE_COM                       (KALE_CIR_ANGLE_DEV_OI - KALE_CIR_ANGLE_DEV)            //互补角
 
-enum KALE_CIR_IDX{
+enum KALE_CIR_IDX
+{
     KALE_CIR_0,
     KALE_CIR_1,
     KALE_CIR_MAX,
 };
 
-enum KALE_CTL {
+enum KALE_CTL
+{
     KALE_CTL_NULL,
     KALE_CTL_SWITCH,
     KALE_CTL_ROTATE,
     KALE_CTL_SWAP,
 };
 
-enum KALE_SWAP {
+enum KALE_SWAP
+{
     KALE_SWAP_NULL,
     KALE_SWAP_LAST,
     KALE_SWAP_NEXT,
 };
 
-enum KALE_FUNC_LAY {
+enum KALE_FUNC_LAY
+{
     KALE_FUNC_LAY_0,
     KALE_FUNC_LAY_1,
     KALE_FUNC_LAY_2,
     KALE_FUNC_LAY_MAX,
 };
 
-typedef struct  compo_kale_axis_t_ {
+typedef struct  compo_kale_axis_t_
+{
     int16_t x;
     int16_t y;
-}compo_kale_axis_t;
+} compo_kale_axis_t;
 
-typedef struct  compo_kale_func_t_ {
+typedef struct  compo_kale_func_t_
+{
     widget_icon_t *widget;
     u8 func_sta;
-}compo_kale_func_t;
+} compo_kale_func_t;
 
-typedef struct  compo_kale_icon_t_ {
+typedef struct  compo_kale_icon_t_
+{
     compo_kale_func_t fsub;
     int16_t angle;
-}compo_kale_icon_t;
+} compo_kale_icon_t;
 
-typedef struct  compo_kale_cir_t_ {
+typedef struct  compo_kale_cir_t_
+{
     compo_kale_icon_t icon[KALE_CIR_ICON_NUM];
-    union {
-      struct {
-        u32 r       : 10;
-        u32 size    : 10;
-        u32 lay     : 2;
-      };
+    union
+    {
+        struct
+        {
+            u32 r       : 10;
+            u32 size    : 10;
+            u32 lay     : 2;
+        };
     };
-}compo_kale_cir_t;
+} compo_kale_cir_t;
 
-typedef struct  compo_kale_org_func_t_ {
+typedef struct  compo_kale_org_func_t_
+{
     compo_kale_func_t fsub[KALE_CIR_ICON_NUM];
-}compo_kale_org_func_t;
+} compo_kale_org_func_t;
 
-typedef struct  compo_kale_ctl_t_ {
-    union {
-        struct {
+typedef struct  compo_kale_ctl_t_
+{
+    union
+    {
+        struct
+        {
             u32 adm         : 1;            //入场动画
             u32 sta         : 3;            //状态
             u32 swap        : 3;            //切换
@@ -77,9 +91,10 @@ typedef struct  compo_kale_ctl_t_ {
             u32 isize       : 10;           //内圈图标尺寸
         };
     };
-}compo_kale_ctl_t;
+} compo_kale_ctl_t;
 
-typedef struct  compo_kaleidoscope_t_ {
+typedef struct  compo_kaleidoscope_t_
+{
     COMPO_STRUCT_COMMON;
     widget_page_t *page;
     widget_icon_t *sel_icon;                            //选择的ICON
@@ -91,16 +106,18 @@ typedef struct  compo_kaleidoscope_t_ {
     compo_kale_cir_t dcir[KALE_CIR_MAX];                //显示图标集合
     compo_kale_org_func_t ofunc[KALE_FUNC_LAYER];       //任务图标集合
 
-	u8 idx_time;				//加入时分秒针元素
-	widget_page_t *page_time;
-	widget_icon_t *time_bg;
-	widget_image_t *hour;
-	widget_image_t *min;
-	widget_image_t *sec;
-	s16 start_angle;
-}compo_kaleidoscope_t;
+    u8 idx_time;                //加入时分秒针元素
+    widget_page_t *page_time;
+    widget_icon_t *time_bg;
+    widget_image_t *hour;
+    widget_image_t *min;
+    widget_image_t *sec;
+    s16 start_angle;
+    s16 real_item_cnt;
+} compo_kaleidoscope_t;
 
-typedef struct menu_kale_item_t_ {
+typedef struct menu_kale_item_t_
+{
     u32 res_addr;
     u8 func_sta;
 } menu_kale_item_t;

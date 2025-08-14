@@ -108,6 +108,7 @@
 			<Add directory="../../../ute/module/quickReply" />
 			<Add directory="../../../ute/module/settingRemind" />
 			<Add directory="../../../ute/module/shipMode" />
+			<Add directory="../../../ute/module/oneClickMeasure" />
 		</Compiler>
 		<Linker>
 			<Add option="-T$(TARGET_OBJECT_DIR)ram.o" />
@@ -328,6 +329,10 @@
 			<Option compilerVar="CC" />
 		</Unit>
 		<Unit filename="../../../ute/module/notify/ute_module_notify.h" />
+		<Unit filename="../../../ute/module/oneClickMeasure/ute_module_one_click_measure.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="../../../ute/module/oneClickMeasure/ute_module_one_click_measure.h" />
 		<Unit filename="../../../ute/module/platform/ute_module_platform.c">
 			<Option compilerVar="CC" />
 		</Unit>
