@@ -307,10 +307,18 @@ compo_form_t *func_message_form_create(void)
     //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_MESSAGE]);
-    compo_textbox_t *title = compo_textbox_create_for_page(frm,frm->page,strlen(i18n[STR_MESSAGE]));
+    compo_textbox_t *title = compo_textbox_create_for_page(frm, frm->page, strlen(i18n[STR_MESSAGE]));
     compo_textbox_set_align_center(title, false);
-    compo_textbox_set_location(title, 24, 20, 210, FORM_TITLE_HEIGHT);
-    compo_textbox_set(title,i18n[STR_MESSAGE]);
+    compo_textbox_set_location(title, FORM_TITLE_LEFT, GUI_SCREEN_HEIGHT / 8 - FORM_TITLE_HEIGHT, GUI_SCREEN_CENTER_X + GUI_SCREEN_CENTER_X / 4 - FORM_TITLE_LEFT, 50);
+    compo_textbox_set(title, i18n[STR_MESSAGE]);
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);  //获取系统时间
+    char str_buff[10] = {0};
+    snprintf(str_buff, sizeof(str_buff), "%02d:%02d", time.hour, time.min);
+    title = compo_textbox_create_for_page(frm, frm->page, 10);
+    compo_textbox_set_location(title, FORM_TITLE_RIGHT + 20, GUI_SCREEN_HEIGHT / 8 - FORM_TITLE_HEIGHT, GUI_SCREEN_WIDTH - FORM_TITLE_RIGHT - GUI_SCREEN_WIDTH/12, FORM_TITLE_HEIGHT);
+    compo_textbox_set(title, str_buff);
+    compo_textbox_set_align_center(title, false);
 
     u8 msgtype_num[UTE_MODULE_NOTIFY_SAVE_CNT] = {0};
     u8 msgtype_show[UTE_MODULE_NOTIFY_SAVE_CNT] = {0};

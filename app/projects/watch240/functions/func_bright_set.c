@@ -138,6 +138,7 @@ compo_form_t *func_bright_set_form_create(void)
     uteModuleCharencodeReplaceSubString(i18n[STR_SECOND_JOINT], str_buf, "##", second);
     compo_cardbox_text_set_location(cardbox, 1, -GUI_SCREEN_CENTER_X+24, 4, 240, 48);
     compo_cardbox_text_set(cardbox, 1, str_buf);
+    compo_cardbox_text_set_forecolor(cardbox, 1, make_color(102, 102, 102));
     compo_cardbox_text_set_align_center(cardbox, 1, false);
     compo_cardbox_text_scroll_process(cardbox, true);
 
@@ -163,7 +164,7 @@ compo_form_t *func_bright_set_form_create(void)
     compo_textbox_set_multiline(textbox, true);
     widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
     compo_textbox_set(textbox, i18n[STR_BATTER_REMIND]);
-    compo_textbox_set_forecolor(textbox,make_color(102, 102, 102));
+    compo_textbox_set_forecolor(textbox, make_color(102, 102, 102));
     compo_textbox_set_visible(textbox, uteModuleGuiCommonIsScreenSaverSetOn() ? false : true);
     compo_setid(textbox, COMPO_ID_TEXT);
 
