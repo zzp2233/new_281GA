@@ -297,9 +297,18 @@ void bsp_fot_exit(void)
 
     FOT_DEBUG("fot exit\n");
 
-    if(fot_var.sys_clk)
+#if (!GUI_AUTO_POWER_EN && UTE_DRV_DYNAMIC_FREQUENCY_SWITCH_SUPPORT)
+    if (!sys_cb.gui_sleep_sta)
     {
-        sys_clk_set(fot_var.sys_clk);
+        sys_clk_set(SYS_192M);
+    }
+    else
+#endif
+    {
+        if (fot_var.sys_clk)
+        {
+            sys_clk_set(fot_var.sys_clk);
+        }
     }
 
     unlock_code_fota();
