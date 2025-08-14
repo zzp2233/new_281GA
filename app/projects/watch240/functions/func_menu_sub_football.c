@@ -324,7 +324,7 @@ static compo_football_item_t tbl_menu_football[20] =
     {UI_BUF_I338001_28_SET_MENU_FOOTBALL_FEMALE_BIN,           FUNC_WOMEN_HEALTH},
 };
 
-#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+#elif 0//GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 #define FOOTBALL_RADIUS                          (GUI_SCREEN_WIDTH/2.5)
 #define MENU_FOOTBALL_ITEM_CNT                   ((int)(sizeof(tbl_menu_football) / sizeof(tbl_menu_football[0])))
 // #define KALE_EDGE_SPACE                          2                                                              //边缘距离
@@ -702,7 +702,7 @@ compo_form_t *func_menu_sub_football_form_create(void)
         tbl_menu_football[MENU_FOOTBALL_ITEM_CNT-1].func_sta = FUNC_FLASHLIGHT;
         tbl_menu_football[MENU_FOOTBALL_ITEM_CNT-1].res_addr = UI_BUF_I338001_28_SET_MENU_FOOTBALL_FLASHLIGHT_BIN;
     }
-#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+#elif 0//GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     if(uteModuleMenstrualCycleIsOpen())
     {
         tbl_menu_football[MENU_FOOTBALL_ITEM_CNT-1].func_sta = FUNC_WOMEN_HEALTH;

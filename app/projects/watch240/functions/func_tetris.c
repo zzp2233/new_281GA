@@ -7,7 +7,7 @@
 static co_timer_t timer;
 
 #define BLOCK_BEGIN_X                   (18 + TETRIS_BLOCK_SIZE * 5 + TETRIS_BLOCK_SIZE / 2)
-#define BLOCK_BEGIN_Y                   (14)
+#define BLOCK_BEGIN_Y                   (0)
 #define LOWER_BEGIN_Y                   (BLOCK_BEGIN_Y + TETRIS_BLOCK_SIZE)
 #define HIGHER_BEGIN_Y                  (BLOCK_BEGIN_Y - TETRIS_BLOCK_SIZE)
 
@@ -18,7 +18,7 @@ static co_timer_t timer;
 #define TETRIS_NEXTBLOCK_SIZE           22
 
 //边界
-#define BOTTOM_Y                        (372 - TETRIS_BLOCK_SIZE)
+#define BOTTOM_Y                        (368 - TETRIS_BLOCK_SIZE)
 #define LEFT_BORDER                     (18 + TETRIS_BLOCK_SIZE)
 #define RIGHT_BORDER                    (238 - TETRIS_BLOCK_SIZE)
 #define RIGHT_BORDER_ROTATE             (RIGHT_BORDER + TETRIS_BLOCK_SIZE)
@@ -136,10 +136,8 @@ typedef struct game_object_t
 
 typedef struct f_tetris_t_
 {
-    widget_image_t*      background_img;
     widget_image_t*      gameover_img;
     widget_image_t*      gameexit_img;
-    widget_image_t*      background_run_img;
     u8                   random_color;
     u8                   random_shape;
     u8                   random_status;
@@ -160,8 +158,8 @@ typedef struct f_tetris_t_
     u8                   status;                        //游戏状态
     bool                 isbottom;                      //方块是否到达底部或者是否与其他方块重叠标志位
     bool                 isstart;                       //游戏进行标志位
-    int                  map[16][10];                   //地图数组
-    widget_image_t*      line_block_address[16][10];    //存放已存在方块的数组
+    int                  map[15][10];                   //地图数组
+    widget_image_t*      line_block_address[15][10];    //存放已存在方块的数组
     int                  next_free_index;               //方块回收index，表示回收数组里存放了几个方块待使用
     bool                 canMove;                       //移动标志位
     u16                  total_score;                   //总分
@@ -491,14 +489,19 @@ compo_form_t *func_tetris_form_create(void)
 
 
     //背景图
-    f_tetris->background_img = widget_image_create(frm->page_body, UI_BUF_I341001_17_GAME_TETRIS_BG_BIN);
-    widget_set_location(f_tetris->background_img, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, 368, 448);
-    widget_set_visible(f_tetris->background_img, true);
+    widget_image_t* bg = widget_image_create(frm->page_body, UI_BUF_I341001_17_GAME_TETRIS_BG_BIN);
+    widget_set_location(bg, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, 368, 448);
+
+    f_tetris->next_free_index = 0;
+
+    f_tetris->random_color = get_random(6) ;   //0 - 5
+    f_tetris->random_shape = get_random(7) ;   //0 - 6
+    f_tetris->random_status = get_random(4) ;   //0 - 3
+    create_start_block(frm, f_tetris);
 
     //开始背景图
-    f_tetris->background_run_img = widget_image_create(frm->page_body, UI_BUF_I341001_17_GAME_TETRIS_BG_BIN);
-    widget_set_location(f_tetris->background_run_img, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, 368, 448);
-    widget_set_visible(f_tetris->background_run_img, false);
+    bg = widget_image_create(frm->page_body, UI_BUF_I341001_17_GAME_TETRIS_BG_TOP_BIN);
+    widget_set_location(bg, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, 368, 448);
 
     //suspend button
     compo = (component_t *)compo_button_create_by_image(frm, UI_BUF_I341001_17_GAME_TETRIS_SUSPEND_BIN);
@@ -511,13 +514,6 @@ compo_form_t *func_tetris_form_create(void)
     compo_setid(compo, COMPO_ID_GAME_START_BUTTON);
     compo_button_set_pos((compo_button_t *)compo, 263 + 80 / 2, 78 + 60 / 2);
     compo_button_set_visible((compo_button_t *)compo, false);
-
-    f_tetris->next_free_index = 0;
-
-    f_tetris->random_color = get_random(6) ;   //0 - 5
-    f_tetris->random_shape = get_random(7) ;   //0 - 6
-    f_tetris->random_status = get_random(4) ;   //0 - 3
-    create_start_block(frm, f_tetris);
 
     for(int i=0; i<4; i++)
     {
@@ -683,8 +679,6 @@ static void func_tetris_process(void)
     char str_buff[25];
 
 
-    widget_set_visible(f_tetris->background_img, false);
-    widget_set_visible(f_tetris->background_run_img, true);
     if(f_tetris->issuspend == 0)
     {
         compo_button_set_visible(compo_suspend_button, true);
@@ -713,7 +707,7 @@ static void func_tetris_process(void)
                 for (int i = 0; i < 4; i++)
                 {
                     //这里|| 后面的不是固定的，随着屏幕大小不同而不同，需要实际调试
-                    if (f_tetris->block[i].y  > BOTTOM_Y || f_tetris->map[((f_tetris->reverse_x[i] + TETRIS_BLOCK_SIZE)/ TETRIS_BLOCK_SIZE)][((f_tetris->reverse_y[i] - TETRIS_BLOCK_SIZE) / TETRIS_BLOCK_SIZE)] == 1)
+                    if (f_tetris->block[i].y  >= BOTTOM_Y || f_tetris->map[((f_tetris->reverse_x[i])/ TETRIS_BLOCK_SIZE)][((f_tetris->reverse_y[i] - TETRIS_BLOCK_SIZE) / TETRIS_BLOCK_SIZE)] == 1)
                     {
                         f_tetris->canMove = 0;
                         break;
@@ -734,7 +728,7 @@ static void func_tetris_process(void)
                     f_tetris->isbottom = 1;
                     for (int i = 0; i < 4; i++)
                     {
-                        f_tetris->map_x = f_tetris->reverse_x[i] / TETRIS_BLOCK_SIZE;
+                        f_tetris->map_x = (f_tetris->reverse_x[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE > 14 ? 14 : (f_tetris->reverse_x[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE;
                         f_tetris->map_y = f_tetris->reverse_y[i] / TETRIS_BLOCK_SIZE - 1;    //后面这个-1不是固定的，随着不同屏幕尺寸大小图像大小不一样会导致不同，需要实际调试
                         f_tetris->map[f_tetris->map_x][f_tetris->map_y] = 1;
 
@@ -742,7 +736,7 @@ static void func_tetris_process(void)
                 }
 
                 // 遍历二维数组
-                //for (int i = 0; i < 16; i++)
+                //for (int i = 0; i < 15; i++)
                 //{
                 //    for (int j = 0; j < 10; j++)
                 //    {
@@ -755,7 +749,7 @@ static void func_tetris_process(void)
                 if(f_tetris->canMove == 0)
                 {
                     int chosenblock = 0;
-                    for (int i = 0; i < 16; i++)
+                    for (int i = 0; i < 15; i++)
                     {
                         for (int j = 0; j < 10; j++)
                         {
@@ -770,7 +764,7 @@ static void func_tetris_process(void)
                 }
 
                 //打印已存在方块的地址
-                for (int i = 0; i < 16; i++)
+                for (int i = 0; i < 15; i++)
                 {
                     for (int j = 0; j < 10; j++)
                     {
@@ -804,7 +798,7 @@ static void func_tetris_process(void)
                     if(f_tetris->isfail_clear == 0)
                     {
                         f_tetris->isfail_clear = 1;
-                        for(int i=0; i<16; i++)
+                        for(int i=0; i<15; i++)
                         {
                             for(int j=0; j<10; j++)
                             {
@@ -851,7 +845,7 @@ static void func_tetris_process(void)
         }
 
 //消行检测之判断哪一行满了
-        for (int i = 15; i >= 0; i--)
+        for (int i = 14; i >= 0; i--)
         {
             int allOnes = 1;
             for (int j = 0; j < 10; j++)
@@ -889,7 +883,7 @@ static void func_tetris_process(void)
                             rect_t rect = widget_get_location(f_tetris->line_block_address[t][y]);
                             int fall_step = 0;
 
-                            while (t + fall_step + 1 < 16 && f_tetris->line_block_address[t + fall_step + 1][y] == NULL) //t = 12
+                            while (t + fall_step + 1 < 15 && f_tetris->line_block_address[t + fall_step + 1][y] == NULL) //t = 12
                             {
                                 fall_step++; // 增加下落步数
                             }
@@ -1068,7 +1062,7 @@ static void func_tetris_click(void)
             compo_picturebox_set_visible(icon_exit, false);
             compo_cardbox_set_visible(compo_gameover_score, 0);
             f_tetris->status = GAME_STATUS_RUNING;
-            for(int i=0; i<16; i++)
+            for(int i=0; i<15; i++)
             {
                 for(int j=0; j<10; j++)
                 {
@@ -1157,7 +1151,7 @@ static void func_tetris_click(void)
             widget_set_visible(f_tetris->gameover_img, 0);
             compo_picturebox_set_visible(icon_cancle, false);
             compo_picturebox_set_visible(icon_exit, false);
-            for(int i=0; i<16; i++)
+            for(int i=0; i<15; i++)
             {
                 for(int j=0; j<10; j++)
                 {
@@ -1184,8 +1178,6 @@ static void func_tetris_click(void)
             compo_cardbox_text_set(compo_total_score, 0, str_buff);
 
             widget_set_visible(f_tetris->gameexit_img, 0);
-            widget_set_visible(f_tetris->background_img, true);
-            widget_set_visible(f_tetris->background_run_img, false);
             compo_button_set_visible(compo_suspend_button, false);
             compo_button_set_visible(compo_start_button, false);
             compo_cardbox_set_visible(compo_total_score, false);
@@ -1195,7 +1187,7 @@ static void func_tetris_click(void)
                 sys_cb.max_score = f_tetris->total_score;
             }
 
-            for(int i=0; i<16; i++)
+            for(int i=0; i<15; i++)
             {
                 for(int j=0; j<10; j++)
                 {
