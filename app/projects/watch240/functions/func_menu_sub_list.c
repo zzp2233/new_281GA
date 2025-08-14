@@ -126,7 +126,7 @@ static compo_listbox_item_t tbl_menu_list[] =
 #endif
 #if UTE_MODULE_SPORTS_HSTORY_RECORD_SUPPORT
     {.func_sta=FUNC_SPORT_HISTORY,              .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SPORTS_RECORD_BIN,     .str_idx=STR_EXERCISE_RECODE},                //运动记录
-#endif
+#endif//UTE_MODULE_SPORTS_HSTORY_RECORD_SUPPORT
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
     {.func_sta=FUNC_BLOOD_OXYGEN,               .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SPO2_BIN,              .str_idx=STR_BLOOD_OXYGEN},          //血氧
 #endif
@@ -177,6 +177,27 @@ static compo_listbox_item_t tbl_menu_list[] =
 #endif
 #if APP_CUSTOM_REMIND_SETTING_SUPPORT
     {.func_sta = FUNC_REMIND_PRAYER,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PRAY_BIN,              .str_idx=STR_PRAYER_REMIND},         //祈祷
+#endif
+#if UTE_MODULE_SCREENS_STOPWATCH_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
+    { .func_sta = FUNC_STOPWATCH,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_STOPWATCH_BIN,      .str_idx=STR_STOP_WATCH},  //秒表
+#endif
+#if UTE_MODULE_SCREENS_TIMER_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
+    { .func_sta = FUNC_TIMER,                 .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_TIMER_BIN,          .str_idx= STR_TIMER},     //计时器
+#endif
+#if UTE_MODULE_SCREENS_FIND_PHNOE_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
+    { .func_sta = FUNC_FINDPHONE,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FINDPHONE_BIN,        .str_idx=STR_FIND_PHONE},  //找手机
+#endif
+#if UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
+    { .func_sta = FUNC_FLASHLIGHT,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FLASHLIGHT_BIN,      .str_idx= STR_FLASHLIGHT}, //手电筒
+#endif
+#if UTE_MODULE_SCREENS_CAMERA_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
+    { .func_sta = FUNC_CAMERA,                .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PHOTO_BIN,          .str_idx=STR_CAMERA},     //遥控拍照
+#endif
+#if UTE_MODULE_SCREENS_CALCULATOR_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
+    { .func_sta = FUNC_CALCULATOR,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_CALCULATOR_BIN,      .str_idx= STR_CALCULATOR}, //计算器
+#endif
+#if UTE_MODULE_SCREENS_CALENDAER_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
+    { .func_sta = FUNC_STYLE,                 .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PHOTO_BIN,           .str_idx= STR_STYLE}, //日历
 #endif
 };
 
