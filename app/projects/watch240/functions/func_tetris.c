@@ -240,6 +240,17 @@ static int tetris_offsets[7][4][4][5] =
 
 };
 
+static int score_max = 0;
+int tetris_get_score_max()
+{
+    return score_max;
+}
+
+void  tetris_set_score_max(int score)
+{
+    score_max = (score_max < score) ? score : score_max;
+}
+
 void block_pos_init(f_tetris_t *f_tetris)
 {
     u8 shape_index = f_tetris->random_shape;
@@ -515,17 +526,20 @@ compo_form_t *func_tetris_form_create(void)
     f_tetris->total_score = 0;
     cardbox = compo_cardbox_create(frm, 0, 2, 4, 130, 30);
     compo_setid(cardbox, COMPO_ID_CARDBOX_TOTAL_SCORE);
-    sprintf(str_buff,"%d",f_tetris->total_score);
+    memset(str_buff,0,sizeof(str_buff));
+    snprintf(str_buff,sizeof(str_buff),"%d",f_tetris->total_score);
     compo_cardbox_text_set(cardbox, 0, str_buff);
     compo_cardbox_text_set_location(cardbox, 0, 0, 0, 80, 46);
     compo_cardbox_set_pos(cardbox, 262 + 100 / 2, 235 + 66 / 2);
     compo_cardbox_set_visible(cardbox,1);
+    tetris_set_score_max(sys_cb.max_score);
 
     //消行加分
     f_tetris->clear_line_score_once = 0;
     cardbox = compo_cardbox_create(frm, 0, 2, 4, 130, 30);
     compo_setid(cardbox, COMPO_ID_CARDBOX_LINE_SCORE);
-    sprintf(str_buff,"+%d",f_tetris->clear_line_score_once);
+    memset(str_buff,0,sizeof(str_buff));
+    snprintf(str_buff,sizeof(str_buff),"+%d",f_tetris->clear_line_score_once);
     compo_cardbox_text_set(cardbox, 0, str_buff);
     compo_cardbox_text_set_location(cardbox, 0, 0, 0, 80, 46);
     compo_cardbox_set_pos(cardbox, 262 + 100 / 2, 309 + 66 / 2);
@@ -548,13 +562,19 @@ compo_form_t *func_tetris_form_create(void)
 
 
     //结束界面当前得分
-    cardbox = compo_cardbox_create(frm, 0, 2, 4, 250, 50);
-    compo_cardbox_set_location(cardbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y - 30,250, 85);
+    cardbox = compo_cardbox_create(frm, 0, 0, 2, 250, 100);
+    compo_cardbox_set_location(cardbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y - 30,200, 80);
     compo_setid(cardbox, COMPO_ID_CARDBOX_GAMEOVER_SCORE);
-    sprintf(str_buff,"%d",f_tetris->total_score);
+    memset(str_buff,0,sizeof(str_buff));
+    snprintf(str_buff,sizeof(str_buff),"%d%s",f_tetris->total_score,i18n[STR_POINT]);
     compo_cardbox_text_set(cardbox, 0, str_buff);
-    compo_cardbox_text_set_location(cardbox, 0, 0, 0, 250, 60);
+    compo_cardbox_text_set_location(cardbox, 0, 0, 15, 250, 60);
     widget_text_set_color(cardbox->text[0], COLOR_RED);
+
+    compo_cardbox_text_set(cardbox, 1, i18n[STR_SCORE]);
+    compo_cardbox_text_set_location(cardbox, 1, 0, - 20, 250, 60);
+    widget_text_set_color(cardbox->text[1], make_color(0x2d,0x9b,0xf6));
+
     compo_cardbox_set_visible(cardbox,0);
     page_type = GAME_RUNNING_PAGE;
     __this = frm;
@@ -587,14 +607,31 @@ static compo_form_t *func_tetris_come_back_form_create(void)
 
 static compo_form_t *func_tetris_stop_form_create(void)
 {
+    char str_buff[25];
     compo_form_t *frm = compo_form_create(true);
 
     compo_shape_t * shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
     ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,GUI_SCREEN_WIDTH,GUI_SCREEN_HEIGHT,25,0x80,make_color(0x00,0x00,0x00));
 
-    compo_textbox_t* textbox = compo_textbox_create(frm, 30);
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,347 - 30,300,46);
+    compo_textbox_t* textbox = compo_textbox_create(frm, strlen(i18n[STR_PERSONAL_BEST]));
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X - 120,330 - 30,300,46);
     compo_textbox_set(textbox,i18n[STR_PERSONAL_BEST]);
+    compo_textbox_set_align_center(textbox,false);
+
+    area_t txt_css = widget_text_get_area(textbox->txt);
+    memset(str_buff,0,sizeof(str_buff));
+    snprintf(str_buff,sizeof(str_buff),"%d",tetris_get_score_max());
+    textbox = compo_textbox_create(frm, 10);
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_align_center(textbox,false);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X - 100 + txt_css.wid,330 - 30,300,46);
+    compo_textbox_set(textbox,str_buff);
+    area_t txt_area = widget_text_get_area(textbox->txt);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_POINT]));
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X - 90 + txt_css.wid + txt_area.wid,330 - 30,300,46);
+    compo_textbox_set_align_center(textbox,false);
+    compo_textbox_set(textbox,i18n[STR_POINT]);
 
     compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_17_GAME_TETRIS_PAUSE_BIN);
     compo_setid(btn, COMPO_ID_BTN_STAR);
@@ -751,7 +788,8 @@ static void func_tetris_process(void)
                     compo_picturebox_set_visible(icon_cancle, true);
                     compo_picturebox_set_visible(icon_exit, true);
                     //游戏结束，页面切换，方块回收
-                    snprintf(str_buff,sizeof(str_buff),"%d",f_tetris->total_score);
+                    memset(str_buff,0,sizeof(str_buff));
+                    snprintf(str_buff,sizeof(str_buff),"%d%s",f_tetris->total_score,i18n[STR_POINT]);
                     compo_cardbox_text_set(compo_gameover_score, 0, str_buff);
                     compo_cardbox_set_visible(compo_gameover_score, 1);
                     if(f_tetris->isfail_clear == 0)
@@ -777,6 +815,7 @@ static void func_tetris_process(void)
                     if(sys_cb.max_score < f_tetris->total_score)
                     {
                         sys_cb.max_score = f_tetris->total_score;
+                        tetris_set_score_max(sys_cb.max_score);
                     }
                     sprintf(str_buff,"%s %d",i18n[STR_HIGHT_RECORD],sys_cb.max_score);
 
