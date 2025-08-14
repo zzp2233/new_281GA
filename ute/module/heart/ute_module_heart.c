@@ -27,6 +27,9 @@
 #if UTE_MODULE_EMOTION_PRESSURE_SUPPORT
 #include "ute_module_emotionPressure.h"
 #endif
+#if UTE_MODULE_ONE_CLICK_MEASURE_SUPPORT
+#include "ute_module_one_click_measure.h"
+#endif
 
 #if UTE_MODULE_HEART_SUPPORT
 // #include "ute_module_sleep.h"
@@ -234,6 +237,9 @@ void uteModuleHeartEverySecond(void)
 #endif
 #if UTE_MODULE_EMOTION_PRESSURE_SUPPORT
             && (!uteModuleEmotionPressureIsTesting())
+#endif
+#if UTE_MODULE_ONE_CLICK_MEASURE_SUPPORT
+            && (!uteModuleOneClickMeasureIsTesting())
 #endif
             && (uteModuleHeartGetWorkMode() != HR_WORK_MODE_HR || !bsp_sensor_hr_work_status())
         )
@@ -604,6 +610,10 @@ void uteModuleHeartStartSingleTestingMsgHandler(uint32_t param)
     {
         bsp_sensor_hr_init(HR_WORK_MODE_WEAR);
     }
+    else if (uteModuleHeartData.type == TYPE_HR_SPO2)
+    {
+        bsp_sensor_hr_init(HR_WORK_MODE_HRSPO2);
+    }
     else
     {
         if(uteModuleHeartData.type==TYPE_BREATHRATE)
@@ -700,6 +710,17 @@ void uteModuleHeartStopSingleTestingMsgHandler(uint32_t param)
         }
     }
 #endif
+    else if (uteModuleHeartData.type == TYPE_HR_SPO2)
+    {
+        uteModuleHeartData.type = TYPE_HEART;
+        uteModuleHeartData.isSingleTesting = false;
+#if UTE_DRV_HEART_VCXX_SUPPORT
+        uteDrvHeartVcxxStopSample();
+#else
+        // bsp_sensor_hr_init(WORK_MODE_HR);
+        bsp_sensor_hr_stop();
+#endif
+    }
     else
     {
         if(uteModuleHeartData.type==TYPE_BREATHRATE)

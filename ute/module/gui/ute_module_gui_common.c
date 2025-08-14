@@ -578,8 +578,15 @@ void uteModuleGuiCommonDisplayDepthClearTop(bool isAllClear)
 #if UTE_USER_ID_FOR_BINDING_SUPPORT
         else if (uteModuleAppBindingGetHasBindingBefore() != HAS_BEEN_CONNECTED)
         {
-            UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,return FUNC_POWER_ON_SCAN, HasBindingBefore=0x%x", __func__, uteModuleAppBindingGetHasBindingBefore());
+
+            ute_module_systemtime_time_t time;
+            uteModuleSystemtimeGetTime(&time);
+            UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,Not bound, HasBindingBefore=0x%x, isWatchSetLangage=%d", __func__, uteModuleAppBindingGetHasBindingBefore(), time.isWatchSetLangage);
             screenId = FUNC_POWER_ON_SCAN;
+            if (!time.isWatchSetLangage)
+            {
+                screenId = FUNC_POWER_ON_LANGUAGE;
+            }
         }
 #endif
         else
@@ -617,6 +624,7 @@ void uteModuleGuiCommonDisplayDepthClearTop(bool isAllClear)
         func_cb.sta = screenId;
         task_stack_push(func_cb.sta);
     }
+    UTE_MODULE_LOG(UTE_LOG_GUI_LVL, "%s,screenId = %d", __func__, screenId);
 }
 
 #if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT

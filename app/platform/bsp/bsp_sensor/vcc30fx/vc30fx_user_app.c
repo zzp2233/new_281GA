@@ -25,6 +25,7 @@
 #if UTE_MODULE_EMOTION_PRESSURE_SUPPORT
 #include "ute_module_emotionPressure.h"
 #endif
+#include "ute_module_one_click_measure.h"
 #include "ute_drv_led.h"
 #include "ute_module_compass.h"
 #if UTE_MODULE_BREATHRATE_SUPPORT
@@ -532,6 +533,71 @@ static int vc30fx_spo2_calculate(vcare_ppg_device_t *pdev)
     return spo2Value;
 }
 
+#if UTE_MODULE_ONE_CLICK_MEASURE_SUPPORT
+static int vc30fx_spo2_hr_calculate(vcare_ppg_device_t *pdev)
+{
+    AlgoInputData_t algoInputData_t = {0};
+    AlgoOutputData_t algoOutputData = {0};
+    StressOutputData_t StressData;
+
+    vc30fx_sample_info_t *result_info = NULL;
+    vc30fx_sample_slot_t *result_ir = NULL, *result_red = NULL;
+    int spo2CalValue = -1;
+    int spo2Value = 0;
+    unsigned char sportFlag = 0;
+    if (!pdev)
+    {
+        return -1;
+    }
+    spo2Value = pdev->spo2;
+    result_info = (vc30fx_sample_info_t *)pdev->result;
+    result_ir = &result_info->slot_result[0];  /* 驱动中初始化slot0为红外ppg */
+    result_red = &result_info->slot_result[1]; /* 驱动中初始化slot1为红光ppg */
+    for (int i = 0; i < result_ir->ppg_num; i++)
+    {
+        spo2CalValue = spo2Algo_16bit(result_red->ppg_buffer[i], result_ir->ppg_buffer[i], vc30fx_dev.spo2_algo_mode);
+#if UTE_DRV_HEART_VCXX_ARM_XY_EXCHANGE||SC7A20H_ROLLOVER_HAND_SCREEN_XY_EXCHANGE_SUPPORT
+        // sportFlag = vcSportMotionCalculate( vc30fx_gsensor_data.yData[i], vc30fx_gsensor_data.xData[i],vc30fx_gsensor_data.zData[i]);
+#else
+        // sportFlag = vcSportMotionCalculate(vc30fx_gsensor_data.xData[i], vc30fx_gsensor_data.yData[i], vc30fx_gsensor_data.zData[i]);
+#endif
+        if (-1 != (int)spo2CalValue && spo2CalValue <= 100 && 0 == sportFlag)
+        {
+            spo2Value = (int)spo2CalValue;
+
+            algoInputData_t.axes.x = vc30fx_gsensor_data.xData[i];
+            algoInputData_t.axes.y = vc30fx_gsensor_data.yData[i];
+            algoInputData_t.axes.z = vc30fx_gsensor_data.zData[i];
+            algoInputData_t.envSample = result_red->env_data;
+            algoInputData_t.ppgSample = result_ir->ppg_buffer[i];
+            /*跟手表重量相关，手表重量超过36g，才写1.Casen modify 23-04-27*/
+            Algo_Input( &algoInputData_t, 1000/25, 0, 0, 0);
+
+        }
+        VCARE_DBG_LOG("[%d] ppg_ir=%d, ppg_red=%d, x=%d, y=%d, z=%d", i, result_ir->ppg_buffer[i], result_red->ppg_buffer[i],
+                      vc30fx_gsensor_data.xData[i], vc30fx_gsensor_data.yData[i], vc30fx_gsensor_data.zData[i]);
+    }
+    /************************************添加一键测量功能起始位置 2/2**************************************/
+
+    //if(vc921x_dev.workmode != WORK_MODE_SPO2_TIMER) //此处if语句可修改为，当模式为 一键测量模式 时，才进入
+    //{
+    Algo_Output( &algoOutputData );
+    vc30fx_dev.heart_rate = algoOutputData.hrData;  //这是你要的一键测量的心率值
+    printf("heart_rate = %d\n",vc30fx_dev.heart_rate);
+    //===================STRESS============//
+    StressEst_Input(algoOutputData.hrData, algoOutputData.reliability, algoInputData_t.axes.x, algoInputData_t.ppgSample);
+    StressEst_Output(&StressData);
+    printf("StressData.errType = %d\n",StressData.errType);
+    if(StressData.errType == 0)
+    {
+        vc30fx_dev.stress = StressData.strData;  //这是你要的一键测量的压力值
+    }
+
+    VCARE_DBG_LOG("ALGO-SPO2[%d][%d]", (unsigned short int)spo2Value, spo2CalValue);
+    return spo2Value;
+}
+#endif
+
 /********************************************************************************************************
  * 温度功能部分，需要进行对数运算，必须包含math库
  ********************************************************************************************************/
@@ -700,6 +766,32 @@ void vc30fx_usr_device_handler( unsigned char heart_algo_mode, unsigned char spo
                 }
                 //disp_data.spo2_val = vc30fx_dev.spo2;
                 bsp_sensor_spo2_data_save(vc30fx_dev.spo2);
+            }
+            break;
+        case WORK_MODE_HRSPO2:
+            if (vc30fx_drv_is_fifo_event(&vc30fx_dev))
+            {
+                ppg_num = sample_result_info_ptr->slot_result[1].ppg_num;
+                if (ppg_num > 40)
+                    break;
+                vc30fx_get_board_gsensor_data(&gsensor_num, ppg_num);
+                if (WEAR_STA_HOLD == vc30fx_dev.wear)
+                {
+#if UTE_MODULE_ONE_CLICK_MEASURE_SUPPORT
+                    vc30fx_dev.spo2 = vc30fx_spo2_hr_calculate(&vc30fx_dev);
+                    uteModuleOneClickMeasureSetTestValue(vc30fx_dev.heart_rate, vc30fx_dev.spo2, vc30fx_dev.stress);
+#endif
+                    uteModuleSportInputDataBeforeAlgo();
+                }
+                else
+                {
+                    vc30fx_dev.spo2 = 0;
+                    vc30fx_dev.heart_rate = 0;
+                    vc30fx_dev.stress = 0;
+                    spo2AlgoInit_16bit();
+                    Algo_Init();
+                    StressEst_Init(-1);
+                }
             }
             break;
         case WORK_MODE_HRV:
@@ -906,6 +998,7 @@ u8 vc30fx_usr_device_init( InitParamTypeDef *pinitconfig )
             bsp_sensor_hrs_data_save(0);
         case WORK_MODE_SPO2:
             bsp_sensor_spo2_data_save(0);
+        case WORK_MODE_HRSPO2:
         case WORK_MODE_WEAR:
         case WORK_MODE_FACTORY0:
         case WORK_MODE_FACTORY1:

@@ -162,7 +162,7 @@ void uteDrvBatteryCommonChargerChangeCb(uint8_t state)
         if(0)
         {}
 #if UTE_MODULE_BATTERY_LINEAR_CONSUME_SUPPORT
-        else if(uteDrvBatteryCommonData.lvl == 100)
+        else if(uteDrvBatteryCommonData.lastLvl == 100)
         {
             uteDrvBatteryCommonData.chargerStatus = BAT_STATUS_CHARGED;
         }
@@ -178,7 +178,7 @@ void uteDrvBatteryCommonChargerChangeCb(uint8_t state)
     }
     else
     {
-        if(uteDrvBatteryCommonData.lvl < 100 && uteDrvBatteryCommonData.chargerTimeSecond < 30)
+        if(uteDrvBatteryCommonData.lastLvl < 100 && uteDrvBatteryCommonData.chargerTimeSecond < 30)
         {
             uteDrvBatteryCommonData.chargerStatus = BAT_STATUS_CHARGING;
         }

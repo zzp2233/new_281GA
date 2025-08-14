@@ -4,6 +4,7 @@
 #include "ute_module_emotionPressure.h"
 #include "ute_module_bloodoxygen.h"
 #include "ute_drv_motor.h"
+#include "ute_module_one_click_measure.h"
 
 enum
 {
@@ -85,9 +86,10 @@ compo_form_t *func_succeess_form_create(void)
 {
     char txt_buf[20];
 #define MOVE_Y 104
-    uint8_t oxygen_val = uteModuleBloodoxygenGetValue();
-    u8 Pressure_val = uteModuleEmotionPressureGetPressureValue();
-    int heart_value = uteModuleHeartGetHeartValue();
+    uint8_t oxygen_val = 0;
+    uint8_t Pressure_val = 0;
+    uint8_t heart_value = 0;
+    uteModuleOneClickMeasureGetTestValue(&heart_value, &oxygen_val, &Pressure_val);
     compo_form_t *frm = compo_form_create(true);
     compo_picturebox_t* pic = compo_picturebox_create(frm,UI_BUF_I341001_6_HEART_00_BIN);
     compo_picturebox_set_pos(pic,38 + 60 / 2,44 + 60 / 2);
@@ -177,16 +179,18 @@ compo_form_t *func_measure_form_create(void)
 
 static void func_measure_start()
 {
-    uteModuleHeartStartSingleTesting(TYPE_HEART);
-    uteModuleHeartStartSingleTesting(TYPE_BLOODOXYGEN);
-    uteModuleEmotionPressureStartSingleTesting(false);
+    if(!uteModuleOneClickMeasureIsTesting())
+    {
+        uteModuleOneClickMeasureStartSingleTesting();
+    }
 }
 
 static void func_measure_stop()
 {
-    uteModuleHeartStopSingleTesting(TYPE_HEART);
-    uteModuleBloodoxygenStopSingleTesting();
-    uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
+    if(uteModuleOneClickMeasureIsTesting())
+    {
+        uteModuleOneClickMeasureStopSingleTesting();
+    }
 }
 
 static void func_measure_updata()
@@ -203,29 +207,29 @@ static void func_measure_updata()
         case READY_PAGE:
             break;
         case MEASURING_PAGE:
-            if(!uteModuleHeartIsWear() || (f_measure->time < 30 && ((oxygen_val == 0 || oxygen_val == 0xff) || (heart_value == 0 || heart_value == 0xff))))
-            {
-                printf("wear %d,f_measure->time =  %d\n",uteModuleHeartIsWear(),f_measure->time);
-                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
-                func_measure_stop();
-                compo_form_destroy(func_cb.frm_main);
-                func_cb.frm_main = func_fail_form_create();
-                return;
-            }
             reset_guioff_delay();
-            index = index + 1 > 7 ? 0 : index + 1;
-            printf("line %d, index = %d\n",__LINE__,index);
-            //compo_picturebox_cut(pic,index,8);
-            f_measure->time = f_measure->time - index % 2;
-            memset(txt_buf,0,sizeof(txt_buf));
-            snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",f_measure->time);
-            compo_textbox_set(textbox,txt_buf);
-            if(f_measure->time == 0)
+            if (!uteModuleOneClickMeasureIsTesting())
             {
-                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
-                compo_form_destroy(func_cb.frm_main);
-                func_cb.frm_main = func_succeess_form_create();
-                return;
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+                if (uteModuleOneClickMeasureGetTestResult() == MEASURE_RESULT_SUCCESS)
+                {
+                    compo_form_destroy(func_cb.frm_main);
+                    func_cb.frm_main = func_succeess_form_create();
+                    return;
+                }
+                else
+                {
+                    compo_form_destroy(func_cb.frm_main);
+                    func_cb.frm_main = func_fail_form_create();
+                    return;
+                }
+            }
+            else
+            {
+                f_measure->time = (uteModuleOneClickMeasureGetTestingSecond() <= UTE_MODULE_ONE_CLICK_MEASURE_TEST_SECOND) ? UTE_MODULE_ONE_CLICK_MEASURE_TEST_SECOND - uteModuleOneClickMeasureGetTestingSecond() : 0;
+                memset(txt_buf, 0, sizeof(txt_buf));
+                snprintf((char *)txt_buf, sizeof(txt_buf), "%ld", f_measure->time);
+                compo_textbox_set(textbox, txt_buf);
             }
             break;
         case SUCCESS_PAGE:
@@ -317,12 +321,13 @@ static void func_measure_enter(void)
     func_cb.f_cb = func_zalloc(sizeof(f_measure_t));
     f_measure_t *f_measure = (f_measure_t *)func_cb.f_cb;
     func_cb.frm_main = func_measure_form_create();
-    f_measure->time = 60;
+    f_measure->time = UTE_MODULE_ONE_CLICK_MEASURE_TEST_SECOND;
 }
 
 static void func_measure_exit(void)
 {
-
+    func_measure_stop();
+    func_cb.last = FUNC_MEASURE;
 }
 
 //一键测量功能

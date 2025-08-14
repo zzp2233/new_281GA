@@ -22,7 +22,9 @@
 #if UTE_MODULE_EMOTION_PRESSURE_SUPPORT
 #include "ute_module_emotionPressure.h"
 #endif
-// #include "ute_drv_heart_vcxx_common.h"
+#if UTE_MODULE_ONE_CLICK_MEASURE_SUPPORT
+#include "ute_module_one_click_measure.h"
+#endif
 
 #if UTE_MODULE_BLOODOXYGEN_SUPPORT
 /*! 血压数据结构zn.zeng, 2021-07-23  */
@@ -184,6 +186,9 @@ void uteModuleBloodoxygenEverySecond(void)
             (!uteModuleHeartIsAutoTestFlag())
 #if UTE_MODULE_EMOTION_PRESSURE_SUPPORT
             && (!uteModuleEmotionPressureIsTesting())
+#endif
+#if UTE_MODULE_ONE_CLICK_MEASURE_SUPPORT
+            && (!uteModuleOneClickMeasureIsTesting())
 #endif
         )
         {
