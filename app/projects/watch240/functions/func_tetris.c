@@ -270,6 +270,7 @@ void block_pos_init(f_tetris_t *f_tetris)
 
 void block_pos_rotate_update(f_tetris_t *f_tetris)
 {
+    f_tetris_t f_tetris_temp = {0};
     u8 shape_index = f_tetris->cur_random_shape;
     u8 status_index = f_tetris->cur_random_status;
 
@@ -295,13 +296,21 @@ void block_pos_rotate_update(f_tetris_t *f_tetris)
     {
         for (int i = 0; i < 4; i++)
         {
-            f_tetris->block[i].x = f_tetris->rotate_x + tetris_offsets[shape_index][status_index][i][0] * TETRIS_BLOCK_SIZE;
-            f_tetris->block[i].y = f_tetris->rotate_y + tetris_offsets[shape_index][status_index][i][1] * TETRIS_BLOCK_SIZE;
+            f_tetris_temp.block[i].x = f_tetris->rotate_x + tetris_offsets[shape_index][status_index][i][0] * TETRIS_BLOCK_SIZE;
+            f_tetris_temp.block[i].y = f_tetris->rotate_y + tetris_offsets[shape_index][status_index][i][1] * TETRIS_BLOCK_SIZE;
+            if (f_tetris->map[(f_tetris_temp.block[i].y/ TETRIS_BLOCK_SIZE)][(f_tetris_temp.block[i].x / TETRIS_BLOCK_SIZE - 1)] == 1)
+            {
+                printf("error !!!\n");
+                is_rotate_allow = false;
+                return;
+            }
         }
     }
 
     for (int i = 0; i < 4; ++i)
     {
+        f_tetris->block[i].x = f_tetris_temp.block[i].x;
+        f_tetris->block[i].y = f_tetris_temp.block[i].y;
         widget_set_location(f_tetris->cur_image_block[i], f_tetris->block[i].x, f_tetris->block[i].y, TETRIS_BLOCK_SIZE, TETRIS_BLOCK_SIZE);
     }
 }
@@ -699,7 +708,7 @@ static void func_tetris_process(void)
                 {
                     f_tetris->reverse_x[i] = f_tetris->block[i].y;
                     f_tetris->reverse_y[i] = f_tetris->block[i].x;
-                    printf("i = %d , reverse_x[i] = %d , reverse_y[i] = %d\n",i, f_tetris->reverse_x[i], f_tetris->reverse_y[i]);
+                    //printf("i = %d , reverse_x[i] = %d , reverse_y[i] = %d\n",i, f_tetris->reverse_x[i], f_tetris->reverse_y[i]);
                 }
                 for (int i = 0; i < 4; i++)
                 {
@@ -733,15 +742,15 @@ static void func_tetris_process(void)
                 }
 
                 // 遍历二维数组
-                for (int i = 0; i < 16; i++)
-                {
-                    for (int j = 0; j < 10; j++)
-                    {
-                        printf("%d\t", f_tetris->map[i][j]);
-                    }
-                    printf("\n");
-                }
-                printf("\n");
+                //for (int i = 0; i < 16; i++)
+                //{
+                //    for (int j = 0; j < 10; j++)
+                //    {
+                //        printf("%d\t", f_tetris->map[i][j]);
+                //    }
+                //    printf("\n");
+                //}
+                //printf("\n");
 
                 if(f_tetris->canMove == 0)
                 {
@@ -766,7 +775,7 @@ static void func_tetris_process(void)
                     for (int j = 0; j < 10; j++)
                     {
                         if(f_tetris->line_block_address[i][j] != NULL)
-                            printf("f_tetris->line_block_address[%d][%d] = %p\n", i,j, f_tetris->line_block_address[i][j]);
+                            ;//printf("f_tetris->line_block_address[%d][%d] = %p\n", i,j, f_tetris->line_block_address[i][j]);
 
                     }
                 }
