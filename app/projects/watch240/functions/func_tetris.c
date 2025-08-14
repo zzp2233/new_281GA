@@ -1468,7 +1468,7 @@ static void func_tetris_message(size_msg_t msg)
                 compo_button_set_visible(compo_start_button, false);
                 return;
             }
-            else if(page_type == GAME_RUNNING_PAGE)
+            else if(page_type == GAME_RUNNING_PAGE && GAME_STATUS_RUNING == f_tetris->status)
             {
                 f_tetris->isstart = 0;
                 f_tetris->issuspend = 1;
