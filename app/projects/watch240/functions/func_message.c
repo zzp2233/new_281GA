@@ -270,7 +270,7 @@ void removeDuplicates(uint8_t *srcArray, uint8_t srcSize, uint8_t *dstArray, uin
     {
         bool isDuplicate = false;
 
-        for (uint8_t j = 0; j < *dstSize; j++)
+        for (uint8_t j = 0; j < i; j++)
         {
             if (srcArray[i] == comArray[j])
             {
@@ -282,8 +282,8 @@ void removeDuplicates(uint8_t *srcArray, uint8_t srcSize, uint8_t *dstArray, uin
 
         if (!isDuplicate)
         {
-            comArray[*dstSize] = srcArray[i];
-            dstArray[*dstSize] = i;//srcArray[i];
+            comArray[i] = srcArray[i]; //消息类型不一样 新增arr
+            dstArray[i] = i;//srcArray[i];
             (*dstSize)++;
         }
     }
@@ -292,7 +292,7 @@ void removeDuplicates(uint8_t *srcArray, uint8_t srcSize, uint8_t *dstArray, uin
 uint8_t repArray[UTE_MODULE_NOTIFY_SAVE_CNT] = {0};
 uint8_t comArray[UTE_MODULE_NOTIFY_SAVE_CNT] = {0};
 uint8_t comArray_val;
-u8 sametype_cnt = 0;
+u8 sametype_cnt;
 
 //创建消息窗体
 compo_form_t *func_message_form_create(void)
@@ -316,8 +316,6 @@ compo_form_t *func_message_form_create(void)
     u8 msgtype_show[UTE_MODULE_NOTIFY_SAVE_CNT] = {0};
     char time_buf[30];
     u8 msg_num = uteModuleNotifyGetTotalNotifyCnt();
-
-    sametype_cnt = 0;       //用于计算界面长度
 
     if(msg_num == 0)
     {
@@ -344,27 +342,23 @@ compo_form_t *func_message_form_create(void)
 
     for(int i=0; i<msg_num; i++)
     {
-        for (u8 k = 0; k < i; k++)
-        {
-            if (ute_msg->historyNotify[k].type == ute_msg->historyNotify[i].type)
-            {
-                sametype_cnt++;      //页面长度计算
-                break;
-            }
-        }
-
         msgtype_num[i] = ute_msg->historyNotify[i].type;
     }
 
     u8 count = 0;
-    u8 count_rev = 0;
+    uint8_t orderSet = 0;
+
     memset(repArray, 0, sizeof(repArray));
+    memset(comArray, 0, sizeof(comArray));
+    removeDuplicates(&msgtype_num[0], msg_num, msgtype_show, &sametype_cnt, comArray, repArray);
 
-    removeDuplicates(&msgtype_num[0], msg_num, msgtype_show, &count_rev, comArray, repArray);
-
-
-    for (u8 u = 0; u < count_rev; u++)
+    for (u8 u = 0; u < msg_num; u++)
     {
+        if (comArray[u] == 0)
+        {
+            continue;
+        }
+
         uint8_t hour=ute_msg->historyNotify[msgtype_show[u]].hour;/*!系统时间，24小时格式的小时格式，数值为0~23 */
         uint8_t min =ute_msg->historyNotify[msgtype_show[u]].min ;/*!系统时间，分钟，数值为0~59 */
         uint8_t str_am[30];
@@ -409,12 +403,12 @@ compo_form_t *func_message_form_create(void)
         char* msg = (char*)ute_msg->historyNotify[msgtype_show[u]].content;
         compo_cardbox_t *cardbox;
         uint8_t y_offer = 10;
-        if (repArray[u] > 0)
+        if (repArray[msgtype_show[u]] > 0)
         {
             count++;
             cardbox = compo_cardbox_create(frm, 0, 2, 2, 342, 186);
             compo_setid(cardbox, COMPO_ID_CARD_FIRST + msgtype_show[u]);
-            compo_cardbox_set_pos(cardbox, GUI_SCREEN_CENTER_X, 72 + 83 + 180*u + count*10);
+            compo_cardbox_set_pos(cardbox, GUI_SCREEN_CENTER_X, 72 + 83 + 180*orderSet + count*10 + (count-1)*10);
 
             compo_cardbox_icon_set_pos(cardbox, 0, 0, 0);
             compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_14_INFORMATION_BG1_BIN);
@@ -423,8 +417,8 @@ compo_form_t *func_message_form_create(void)
         else
         {
             cardbox = compo_cardbox_create(frm, 0, 2, 2, 342, 166);
-            compo_setid(cardbox, COMPO_ID_CARD_FIRST + msgtype_show[u]);
-            compo_cardbox_set_pos(cardbox, GUI_SCREEN_CENTER_X, 72 + 83 + 180*u + count*10);
+            compo_setid(cardbox, COMPO_ID_CARD_FIRST +  msgtype_show[u]);
+            compo_cardbox_set_pos(cardbox, GUI_SCREEN_CENTER_X, 72 + 83 + 180*orderSet + count*20);
 
             compo_cardbox_icon_set_pos(cardbox, 0, 0, 0);
             compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_14_INFORMATION_BG_BIN);
@@ -444,17 +438,13 @@ compo_form_t *func_message_form_create(void)
         compo_cardbox_text_set(cardbox, 1, msg);
         widget_text_set_wordwrap(cardbox->text[1], true);
         widget_text_set_ellipsis(cardbox->text[1], true);
+
+        orderSet += 1;
     }
-    // printf("create->year:%d mon:%d day:%d hour:%d min:%d\n",
-    //        ute_msg->historyNotify[0].year,
-    //        ute_msg->historyNotify[0].month,
-    //        ute_msg->historyNotify[0].day,
-    //        ute_msg->historyNotify[0].hour,
-    //        ute_msg->historyNotify[0].min
-    //       );
+
     //创建按钮
     compo_button_t* btn = compo_button_create_by_image(frm, UI_BUF_I341001_14_INFORMATION_DEL_BIN);
-    compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, (count_rev == 1) ? 388 : (88 + 40 + 179*(count_rev) + 14*count));
+    compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, (sametype_cnt == 1) ? 388 : (88 + 40 + 180*(sametype_cnt) + 20*count));
     compo_setid(btn, COMPO_ID_ALL_DEL_BTN);
 
     ab_free(ute_msg);
@@ -469,10 +459,18 @@ static void func_message_card_init()
 
     f_message->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
 
+    u8 multiNum = 0;
     u8 msg_num = uteModuleNotifyGetTotalNotifyCnt();
     f_message->msg_num = msg_num;
 
-    uint16_t page_height = (msg_num - sametype_cnt)*179 + 72 + 80;
+    for(u8 i = 0; i < msg_num; i++)
+    {
+        if (repArray[i] > 0)
+        {
+            multiNum++;
+        }
+    }
+    uint16_t page_height = sametype_cnt * 179 + 72 + 80 + multiNum * 20;
     if(page_height < GUI_SCREEN_HEIGHT)
     {
         page_height = GUI_SCREEN_HEIGHT;
