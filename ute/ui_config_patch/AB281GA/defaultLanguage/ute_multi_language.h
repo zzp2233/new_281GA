@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-13 17:06:40
+*@date   2025-08-14 10:05:46
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -546,6 +546,7 @@ enum
     STR_SPORT_END_TIP, // 本次运动时间过少，不会记录数据，是否结束？
     STR_TOAL_DURATION, // 总时长
     STR_TOAL_CALORIES, // 总热量
+    STR_POINT, // 分（得分，不是时间）
 };
 
 extern const char * const *i18n;
