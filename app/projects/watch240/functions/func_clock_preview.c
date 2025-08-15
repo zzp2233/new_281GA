@@ -250,6 +250,17 @@ enum
     // 列表(横向)
     COMPO_ID_ROWBOX = 1,
     COMPO_ID_PIC_LOCK,
+    COMPO_ID_PIC_DOT_0,
+    COMPO_ID_PIC_DOT_1,
+    COMPO_ID_PIC_DOT_2,
+    COMPO_ID_PIC_DOT_3,
+    COMPO_ID_PIC_DOT_4,
+    COMPO_ID_PIC_DOT_5,
+    COMPO_ID_PIC_DOT_6,
+    COMPO_ID_PIC_DOT_7,
+    COMPO_ID_PIC_DOT_8,
+    COMPO_ID_PIC_DOT_9,
+    COMPO_ID_PIC_DOT_10,
 };
 
 typedef struct f_clock_preview_t_
@@ -264,9 +275,9 @@ compo_form_t *func_clock_preview_form_create(void)
     compo_form_t *frm = compo_form_create(true);
 
     // 创建背景
-    compo_shape_t *rect = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
-    compo_shape_set_color(rect, make_color(24, 24, 32));
-    compo_shape_set_location(rect, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT);
+    // compo_shape_t *rect = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+    // compo_shape_set_color(rect, make_color(24, 24, 32));
+    // compo_shape_set_location(rect, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT);
 
     // 设置标题栏
     //  compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE);
@@ -283,7 +294,30 @@ compo_form_t *func_clock_preview_form_create(void)
     compo_rowbox_cycle_en(rowbox, true); // 循环滚动
 
     compo_rowbox_set_focus_byidx(rowbox, sys_cb.dialplate_index);
+    compo_rowbox_set_margin(rowbox, 1, 6, (UTE_MODULE_WATCHONLINNE_R_VALUE / 2 - 1), make_color(0x22, 0x22, 0x22));
     compo_rowbox_update(rowbox);
+
+#ifdef UI_BUF_DIALPLATE_DOT_GREY_BIN
+    area_t img_area;
+    img_area = gui_image_get_size(UI_BUF_DIALPLATE_DOT_GREY_BIN);
+    uint16_t total_width = img_area.wid * dialplate_max_num;
+    uint16_t start_center_x = (GUI_SCREEN_WIDTH - total_width) / 2 + img_area.wid / 2;
+    compo_picturebox_t *picbox = NULL;
+    uint8_t dot_img_id = COMPO_ID_PIC_DOT_0;
+    for (uint8_t i = 0; i < dialplate_max_num; i++)
+    {
+        if (i == sys_cb.dialplate_index)
+        {
+            picbox = compo_picturebox_create(frm, UI_BUF_DIALPLATE_DOT_WHITE_BIN);
+        }
+        else
+        {
+            picbox = compo_picturebox_create(frm, UI_BUF_DIALPLATE_DOT_GREY_BIN);
+        }
+        compo_picturebox_set_pos(picbox, start_center_x + i * img_area.wid, GUI_SCREEN_HEIGHT - img_area.hei / 2);
+        compo_setid(picbox, dot_img_id++);
+    }
+#endif
 
 #if UTE_MODULE_ENCODER_SWITCH_WATCHMAIN_LOCK_SUPPORT && UI_BUF_DIALPLATE_LOCK_LOCK_BIN
     area_t img_area;
@@ -306,6 +340,25 @@ static void func_clock_preview_process(void)
 {
     compo_rowbox_t *rowbox = compo_getobj_byid(COMPO_ID_ROWBOX);
     compo_rowbox_move(rowbox);
+
+#ifdef UI_BUF_DIALPLATE_DOT_WHITE_BIN
+    u8 dialplate_max_num = func_clock_get_max_dialplate_num();
+    compo_picturebox_t *picbox = NULL;
+    for (uint8_t i = 0; i < dialplate_max_num; i++)
+    {
+        picbox = compo_getobj_byid(COMPO_ID_PIC_DOT_0 + i);
+        if (picbox)
+        {
+            compo_picturebox_set(picbox, UI_BUF_DIALPLATE_DOT_GREY_BIN);
+        }
+    }
+    picbox = compo_getobj_byid(COMPO_ID_PIC_DOT_0 + rowbox->img_idx[IMG_MAX / 2]);
+    if (picbox)
+    {
+        compo_picturebox_set(picbox, UI_BUF_DIALPLATE_DOT_WHITE_BIN);
+    }
+#endif
+
     func_process();
 }
 
