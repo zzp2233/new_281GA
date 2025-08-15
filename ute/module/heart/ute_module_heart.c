@@ -1708,8 +1708,13 @@ static bool uteModuleHeartLoadTodayHistoryData(uint8_t *heartHistoryGraph, uint8
     }
     memcpy(heartHistoryGraph, tempHeartHistoryData, heartHistoryGraphCount);
 #else
+#if APP_SAVE_HR_OXYGEN_EVERY_FIVE_MINUTES_SUPPORT
+    uint8_t tempHeartHistoryData[288];
+    uint8_t m = 288 / heartHistoryGraphCount;
+#else
     uint8_t tempHeartHistoryData[144];
     uint8_t m = 144 / heartHistoryGraphCount;
+#endif
     memset(tempHeartHistoryData, 0, sizeof(tempHeartHistoryData));
     for (uint8_t i = 0; i < heartHistoryGraphCount; i++)
     {

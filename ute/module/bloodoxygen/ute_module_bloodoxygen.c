@@ -965,8 +965,13 @@ bool uteModuleBloodoxygenSetBloodoxygenHistoryGraph(uint8_t *Bloodoxygen, uint8_
         BloodoxygenHistoryData[i] = 80 + rand() % 20;
     }
 #endif
+#if APP_SAVE_HR_OXYGEN_EVERY_FIVE_MINUTES_SUPPORT
+    uint8_t tempBloodxygenHistoryData[288];
+    uint8_t m = 288 / BloodoxygenCount;
+#else
     uint8_t tempBloodxygenHistoryData[144];
     uint8_t m = 144 / BloodoxygenCount;
+#endif
     memset(tempBloodxygenHistoryData, 0, sizeof(tempBloodxygenHistoryData));
 #if !UTE_MODULE_BLOODGXYGEN_REAL_TIME_MAX_AND_MIN_VAULE_SUPPORT
     uteModuleBloodoxygenData.dayMaxValue = 0;
