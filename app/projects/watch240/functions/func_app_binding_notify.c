@@ -14,8 +14,11 @@ typedef struct f_binding_notify_t_
     u32 tick;
 } f_binding_notify_t;
 
+enum
+{
+    COMPO_ID_RETURN = 1,
+};
 
-#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 compo_form_t *func_binding_notify_form_create(void)
 {
     //新建窗体
@@ -34,6 +37,12 @@ compo_form_t *func_binding_notify_form_create(void)
     }
     else
     {
+        picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_RETURN_BIN);
+        compo_picturebox_set_pos(picbox, 50, 36);
+        compo_button_t *btn = compo_button_create(frm);
+        compo_button_set_location(btn, 50, 36, 70, 60);
+        compo_setid(btn, COMPO_ID_RETURN);
+
         picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_FAIL_BIN);
         compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 104+72);
 
@@ -45,17 +54,28 @@ compo_form_t *func_binding_notify_form_create(void)
     return frm;
 }
 
+void func_binding_notify_click_handler(void)
+{
+    int id = compo_get_button_id();
+    switch (id)
+    {
+        case COMPO_ID_RETURN:
+            func_switch_to(FUNC_POWER_ON_SCAN, FUNC_SWITCH_LR_RIGHT | FUNC_SWITCH_AUTO);
+            break;
+
+        default:
+            break;
+    }
+}
+
 static void func_binding_notify_message(size_msg_t msg)
 {
     switch (msg)
     {
-        case MSG_CTP_TOUCH:
+        case MSG_CTP_CLICK:
+            func_binding_notify_click_handler();
             break;
-
-        case KU_BACK:
-        case KU_DELAY_BACK:
-        case MSG_CTP_SHORT_RIGHT:
-            ///func_switch_to(FUNC_POWER_ON_SCAN, FUNC_SWITCH_LR_RIGHT | FUNC_SWITCH_AUTO);
+        default:
             break;
     }
 }
@@ -78,7 +98,6 @@ static void func_binding_notify_process(void)
         }
     }
 }
-#endif
 
 //创建界面
 static void func_binding_notify_enter(void)

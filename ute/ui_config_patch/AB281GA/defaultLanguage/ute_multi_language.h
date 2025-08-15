@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-14 10:05:46
+*@date   2025-08-14 21:29:49
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -178,10 +178,10 @@ enum
     STR_VOICE_SPEAKER, // 倾听中...
     STR_VOICE_BT_NOT_CONNECT, // 未连接
     STR_VOICE_SIRI_START, // 请点击屏幕说话
-    STR_ADDRESS_BOOK_SYNC, // 请前往APP设置SOS号码
+    STR_ADDRESS_BOOK_SYNC, // 请前往APP设置紧急联系人
     STR_AM, // 上午
     STR_PM, // 下午
-    STR_NO_CALL_RECORD, // 没有通话记录
+    STR_NO_CALL_RECORD, // 无通话记录
     STR_HIGHEST, // 最高
     STR_LOWSET, // 最低
     STR_SLIDE_REST, // 滑动重启
@@ -238,7 +238,7 @@ enum
     STR_APP_AGIAN, // 请连接App重试
     STR_WATCH_RESTART, // 手表即将进入重启
     STR_UP_WATCHING, // 表盘正在传输中，请保持APP和设备连接
-    STR_NO_CONTACTS, // 没有联系人
+    STR_NO_CONTACTS, // 无联系人
     STR_BREATHE_FINISH, // 训练完成
     STR_BREATHE_TIME, // 训练时长
     STR_LOW_BATTERY, // 电量过低
