@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-14 21:29:49
+*@date   2025-08-15 17:15:46
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -54,7 +54,7 @@ enum
     STR_BREATHE_TRAIN, // 呼吸训练
     STR_BREATHE_INHALE, // 吸气
     STR_BREATHE_EXHALE, // 呼气
-    STR_EVREY_DAY_ACTIVITY, // 每日活动
+    STR_EVREY_DAY_ACTIVITY, // 活动记录
     STR_CALCULATOR, // 计算器
     STR_ALARM_CLOCK, // 闹钟
     STR_ALARM_CLOCK_EDIT, // 编辑闹钟
@@ -65,7 +65,7 @@ enum
     STR_STOP_WATCH_RECORD, // 秒表记录
     STR_CAMERA, // 遥控拍照
     STR_VOICE_ASSISTANT, // 语音助手
-    STR_FIND_PHONE, // 找手机
+    STR_FIND_PHONE, // 查找手机
     STR_GAME, // 游戏
     STR_SETTING, // 设置
     STR_SETTING_LIGHT, // 显示与亮度
@@ -219,7 +219,7 @@ enum
     STR_ALTITUDE, // 海拔
     STR_SOOTHING, // 舒缓
     STR_PLEASE_WEAR, // 请佩戴手表测量
-    STR_CLICK_START_PIC, // 点击开始拍照
+    STR_CLICK_START_PIC, // 点击拍照
     STR_SPORT_FINISH_APP, // 更多详情请前往APP查看
     STR_SPORT_ORDER, // 次
     STR_PAUSE, // 暂停
@@ -546,7 +546,12 @@ enum
     STR_SPORT_END_TIP, // 本次运动时间过少，不会记录数据，是否结束？
     STR_TOAL_DURATION, // 总时长
     STR_TOAL_CALORIES, // 总热量
-    STR_POINT, // 分（得分，不是时间）
+    STR_POINT, // 分
+    STR_RING_START, // 正在响铃
+    STR_RING_STOP, // 响铃已停止
+    STR_CAMERA_OPEN, // 请前往“oraimo health App”打开相机
+    STR_QUICK_SUCC, // 快捷回复成功
+    STR_QUICK_FAIL, // 无法发送快捷回复
 };
 
 extern const char * const *i18n;

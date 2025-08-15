@@ -6,6 +6,7 @@
 #include "ute_module_quickReply.h"
 #include "ute_module_localRingtone.h"
 #include "ute_module_notdisturb.h"
+#include "func_cover.h"
 
 #define TXT_X_MIN 20
 enum
@@ -161,6 +162,18 @@ static void func_bt_call_quick_click_handle(void)
             if (compo_cardbox_get_visible(quick_card) && compo_cardbox_btn_is(quick_card, pt) == true)
             {
                 uteModuleQuickReplySendContentData(i);
+                if (uteModuleQuickReplyGetIsSendSuccess())
+                {
+                    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+                    sys_cb.cover_index = REMIND_COVER_SUCC;
+                    msgbox((char*)i18n[STR_QUICK_SUCC], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_REMIND_COVER);
+                }
+                else
+                {
+                    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+                    sys_cb.cover_index = STR_QUICK_FAIL;
+                    msgbox((char*)i18n[STR_CONNECT_BLUETOOTH], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_REMIND_COVER);
+                }
             }
         }
     }
@@ -245,17 +258,17 @@ compo_form_t *func_bt_ring_form_create(void)
     uteModuleQuickReplyGetContentData(quick_data);
     for (int i=0; i<uteModuleQuickReplyGetTotalContentCnt(); i++)
     {
-
         compo_cardbox_t* quick_card = compo_cardbox_create(frm, 1, 1, 1, GUI_SCREEN_WIDTH, 80);
         compo_cardbox_set_location(quick_card, GUI_SCREEN_CENTER_X, 20+80/2+90*i, GUI_SCREEN_WIDTH, 80);
         compo_cardbox_rect_set_color(quick_card, 0, COLOR_GRAY);
-        compo_cardbox_rect_set_location(quick_card, 0, 0, 35, 320, 5, 0);
+        compo_cardbox_rect_set_location(quick_card, 0, 0, 35, 320, 1, 0);
         compo_cardbox_icon_set(quick_card, 0, UI_BUF_I341001_QUICK_MESSAGE_SEND_BIN);
         compo_cardbox_icon_set_location(quick_card, 0, 140, -15, 34, 34);
         compo_cardbox_text_set_location(quick_card, 0, -30, 0, 253, 70);
         compo_cardbox_text_set(quick_card, 0, quick_data[i].receiveContent);
         compo_cardbox_set_visible(quick_card, false);
         compo_setid(quick_card, COMPO_ID_TEXT_QUICK_START + i);
+        compo_cardbox_text_scroll_process(quick_card, true);
     }
 
     return frm;

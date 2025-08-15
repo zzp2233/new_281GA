@@ -57,7 +57,7 @@ static const card_info_t card_info_raw =
     .card_str_sta = {
         [0] = {STR_EVREY_DAY_ACTIVITY,  FUNC_ACTIVITY},
         [1] = {STR_HEART_RATE,          FUNC_HEARTRATE},
-        [2] = {STR_BLOOD_OXYGEN_UINT,   FUNC_BLOOD_OXYGEN},
+        [2] = {STR_BLOOD_OXYGEN,        FUNC_BLOOD_OXYGEN},
         [3] = {STR_STRESS,              FUNC_PRESSURE},
         [4] = {STR_SLEEP,               FUNC_SLEEP},
         [5] = {STR_WEATHER,             FUNC_WEATHER},
@@ -123,6 +123,7 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
                 compo_textbox_set_align_center(text_added, false);
                 compo_textbox_set_location(text_added, CARD_ADD_TEXT_POS_X, CARD_ADD_TEXT_POS_Y, CARD_ADD_TEXT_WID, CARD_ADD_TEXT_HEI);
                 compo_textbox_set(text_added, CARD_ADD_TEXT);
+                compo_textbox_set_forecolor(text_added, make_color(102, 102, 102));
                 if (is_create)
                 {
                     compo_setid(text_added, COMPO_ID_TXT_ADDED);
@@ -156,6 +157,7 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
                 compo_textbox_set_align_center(text_added, false);
                 compo_textbox_set_location(text_added, CARD_ADD_TEXT_POS_X, 15+CARD_ADD_TEXT_POS_Y+CARD_ADD_TEXT_HEI+CARD_HEIGHT*i, CARD_ADD_TEXT_WID, CARD_ADD_TEXT_HEI);
                 compo_textbox_set(text_added, CARD_UNADD_TEXT);
+                compo_textbox_set_forecolor(text_added, make_color(102, 102, 102));
                 compo_textbox_set_visible(text_added, (card_info_tmp.unadd_cnt > 0) ? true : false);
                 if (is_create || unadd_text_is_create == false)
                 {

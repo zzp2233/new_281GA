@@ -1227,6 +1227,17 @@ compo_form_t *func_call_sub_record_form_create(void)
     compo_listbox_update_with_text_scroll_rst(listbox);
     compo_listbox_update(listbox);
 
+    compo_shape_t *shape;
+    for(int i=0; i<=record_cnt; i++)
+    {
+        if (i > 0)
+        {
+            shape = compo_shape_create_for_page(frm, listbox->page, COMPO_SHAPE_TYPE_RECTANGLE); //画线
+            compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, listbox->line_height_total * i - listbox->line_space / 2, 320, 1);
+            compo_shape_set_color(shape, make_color(0x29, 0x29, 0x29));
+        }
+    }
+
     s32 last_y = compo_listbox_gety_byidx(listbox, (record_cnt < 2) ? 2 : record_cnt );
     //新建按钮
     compo_button_t *btn;

@@ -1067,12 +1067,12 @@ compo_form_t *func_bt_call_form_create(void)
     //静音按钮
     btn = compo_button_create_by_image(frm, UI_BUF_I341001_11_CALL_BUTT_MICROPHONE00_BIN);
     compo_setid(btn, COMPO_ID_BTN_MIC);
-    compo_button_set_pos(btn, 252+48, 310+48);
+    compo_button_set_pos(btn, 20+48, 310+48);
 
     //音量按钮
     btn = compo_button_create_by_image(frm, UI_BUF_I341001_11_CALL_BUTT_SOUND_BIN);
     compo_setid(btn, COMPO_ID_BTN_VOLUME);
-    compo_button_set_pos(btn, 20+48, 310+48);
+    compo_button_set_pos(btn, 252+48, 310+48);
 
     //刷黑
     compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1134,14 +1134,14 @@ compo_form_t *func_bt_outgoing_form_create(void)
     compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, 310+48);
 
     //静音按钮
-    btn = compo_button_create_by_image(frm, UI_BUF_I341001_11_CALL_BUTT_MICROPHONE00_BIN);
-    compo_setid(btn, COMPO_ID_BTN_MIC);
-    compo_button_set_pos(btn, 252+48, 310+48);
+    //btn = compo_button_create_by_image(frm, UI_BUF_I341001_11_CALL_BUTT_MICROPHONE00_BIN);
+    //compo_setid(btn, COMPO_ID_BTN_MIC);
+    //compo_button_set_pos(btn, 252+48, 310+48);
 
     //音量按钮
-    btn = compo_button_create_by_image(frm, UI_BUF_I341001_11_CALL_BUTT_SOUND_BIN);
+    //btn = compo_button_create_by_image(frm, UI_BUF_I341001_11_CALL_BUTT_SOUND_BIN);
     // compo_setid(btn, COMPO_ID_BTN_VOLUME);
-    compo_button_set_pos(btn, 20+48, 310+48);
+    //compo_button_set_pos(btn, 20+48, 310+48);
 
 
     return frm;

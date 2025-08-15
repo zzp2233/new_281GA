@@ -19,6 +19,8 @@ enum
 
     COMPO_ID_COVER_PIC,
     COMPO_ID_COVER_TXT,
+    COMPO_ID_TIME,
+    COMPO_ID_TILTE,
 
 };
 
@@ -112,8 +114,8 @@ static u8 func_sos_book_update(void)
         {
             uteModuleCallGetSosContact(address_book_tbl);
             //uteModuleCallGetAllAddressBookContactContent(address_book_cnt, address_book_tbl);
-            return true;
         }
+        return true;
     }
 
     return false;
@@ -128,17 +130,21 @@ compo_form_t *func_sos_book_form_create(void)
     //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_SOS_CONT]);
+    compo_setid(frm->time, COMPO_ID_TIME);
+    compo_setid(frm->title, COMPO_ID_TILTE);
 
     //创建无消息界面
-    compo_picturebox_t* pic = compo_picturebox_create(frm, UI_BUF_I341001_11_CALL_NO_CONTACTS_BIN);
-    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 127+135/2);
+    compo_picturebox_t* pic = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_PHONE_BIN);
+    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 107+124/2);
     compo_picturebox_set_visible(pic, false);
     compo_setid(pic, COMPO_ID_COVER_PIC);
 
-    compo_textbox_t* txt = compo_textbox_create(frm, strlen(i18n[STR_NO_CONTACTS]));
-    compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT*3/4, GUI_SCREEN_WIDTH/1.2, widget_text_get_max_height());
+    compo_textbox_t* txt = compo_textbox_create(frm, strlen(i18n[STR_ADDRESS_BOOK_SYNC]));
+    compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT*3/4, 320, 110);
     compo_textbox_set_visible(txt, false);
-    compo_textbox_set(txt, i18n[STR_NO_CONTACTS]);
+    compo_textbox_set_multiline(txt, true);
+    widget_text_set_ellipsis(txt->txt, false);      //避免既有滚动又有省略号的情况
+    compo_textbox_set(txt, i18n[STR_ADDRESS_BOOK_SYNC]);
     compo_setid(txt, COMPO_ID_COVER_TXT);
 
     //新建列表
@@ -159,6 +165,8 @@ compo_form_t *func_sos_book_form_create(void)
 
     compo_textbox_set_visible(txt, address_book_cnt > 0 ? false : true);
     compo_picturebox_set_visible(pic, address_book_cnt > 0 ? false : true);
+    compo_textbox_set_visible(frm->time, address_book_cnt > 0 ? true : false);
+    compo_textbox_set_visible(frm->title, address_book_cnt > 0 ? true : false);
 
     return frm;
 }
@@ -217,6 +225,8 @@ static void func_sos_book_process(void)
         {
             compo_textbox_t* txt = compo_getobj_byid(COMPO_ID_COVER_TXT);
             compo_picturebox_t* pic = compo_getobj_byid(COMPO_ID_COVER_PIC);
+            compo_textbox_t* txtTime = compo_getobj_byid(COMPO_ID_TIME);
+            compo_textbox_t* txtTitle = compo_getobj_byid(COMPO_ID_TILTE);
             if (address_book_cnt)
             {
                 compo_listbox_set_visible(f_book->listbox, true);
@@ -235,6 +245,8 @@ static void func_sos_book_process(void)
             }
             compo_textbox_set_visible(txt, address_book_cnt > 0 ? false : true);
             compo_picturebox_set_visible(pic, address_book_cnt > 0 ? false : true);
+            compo_textbox_set_visible(txtTime, address_book_cnt > 0 ? true : false);
+            compo_textbox_set_visible(txtTitle, address_book_cnt > 0 ? true : false);
         }
     }
 
@@ -339,7 +351,7 @@ static void func_sos_book_exit(void)
 {
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     f_sos_book_list_t *f_book = (f_sos_book_list_t *)func_cb.f_cb;
-    compo_listbox_t *listbox = f_book->listbox;
+    //compo_listbox_t *listbox = f_book->listbox;
 
     if (address_book_tbl != NULL)
     {

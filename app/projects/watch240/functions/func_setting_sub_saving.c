@@ -78,7 +78,7 @@ compo_form_t *func_set_sub_saving_form_create(void)
     compo_textbox_set_multiline(textbox, true);
     widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
     compo_textbox_set(textbox, i18n[STR_SAVING_TIP]);
-    compo_textbox_set_forecolor(textbox,make_color(102, 102, 102));
+    compo_textbox_set_forecolor(textbox, make_color(102, 102, 102));
 
     return frm;
 }

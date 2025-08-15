@@ -379,7 +379,7 @@ void uteModuleQuickReplyCmd(uint8_t*receive,uint8_t length)
 void uteModuleQuickReplySendSuccess(void)
 {
     uteModuleQuickReplyData.isSendSuccess=true;
-    uteTaskGuiStartScreenWithoutHistory(UTE_MOUDLE_SCREENS_QUICK_MESSAGE_SEND_RESAULT_ID, true);
+    //uteTaskGuiStartScreenWithoutHistory(UTE_MOUDLE_SCREENS_QUICK_MESSAGE_SEND_RESAULT_ID, true);
 }
 /**
 *@brief        快捷回复失败
@@ -390,7 +390,7 @@ void uteModuleQuickReplySendSuccess(void)
 void uteModuleQuickReplySendFail(void)
 {
     uteModuleQuickReplyData.isSendSuccess=false;
-    uteTaskGuiStartScreenWithoutHistory(UTE_MOUDLE_SCREENS_QUICK_MESSAGE_SEND_RESAULT_ID, true);
+    //uteTaskGuiStartScreenWithoutHistory(UTE_MOUDLE_SCREENS_QUICK_MESSAGE_SEND_RESAULT_ID, true);
 }
 /**
 *@brief        获取快捷回复是否成功

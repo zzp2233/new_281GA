@@ -427,75 +427,53 @@ compo_form_t *func_findphone_form_create(void)
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_FIND_PHONE]);
 
-    //新建图像
+    //按钮上的文本
+    compo_textbox_t *txt = compo_textbox_create(frm, MAX(strlen(i18n[STR_RING_STOP]),strlen(i18n[STR_RING_START])));
+    compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X, 42/2+324);
+    compo_textbox_set(txt, i18n[STR_RING_STOP]);
+    compo_textbox_set_visible(txt, false);
+    compo_setid(txt, COMPO_ID_TEXT_FIND);
+
     compo_picturebox_t *pic;
-    pic = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_RING_PHONE_BIN);
-    compo_setid(pic, COMPO_ID_PIC_FIND_BG);
-    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 132+154/2);
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_GIF_BIN);
+    compo_picturebox_set_location(pic, GUI_SCREEN_CENTER_X, 132+154/2, 240, 240);
+    compo_picturebox_cut(pic, 0, 12);
+    compo_setid(pic, COMPO_ID_PIC_GIF);
 
     //图像按钮
-    compo_button_t * btn;
+    compo_button_t *btn;
     btn = compo_button_create_by_image(frm, UI_BUF_I341001_27_MORE_RING_PHONE_BIN);
     compo_setid(btn, COMPO_ID_BUTTON_FIND);
     compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, 132+154/2);
-
-    //按钮上的文本
-    compo_textbox_t * txt = compo_textbox_create(frm, strlen(i18n[STR_START]));
-    compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X, 42/2+324);
-    compo_textbox_set(txt, i18n[STR_START]);
-    compo_setid(txt, COMPO_ID_TEXT_FIND);
-
-    pic = compo_picturebox_create(frm,UI_BUF_I341001_27_MORE_GIF_BIN);
-    compo_picturebox_set_location(pic,GUI_SCREEN_CENTER_X, 132+154/2,240,240);
-    compo_picturebox_cut(pic,0,12);
-    compo_setid(pic, COMPO_ID_PIC_GIF);
-    if(uteModuleFindPhoneGetStatus() == FIND_PHONE_RING)
-    {
-        compo_picturebox_set_visible(pic,true);
-        compo_button_set_bgimg(btn, NULL);
-        compo_textbox_set(txt, i18n[STR_STOP]);
-    }
-    else
-    {
-        compo_picturebox_set_visible(pic,false);
-        compo_button_set_bgimg(btn, UI_BUF_I341001_27_MORE_RING_PHONE_BIN);
-        compo_textbox_set(txt, i18n[STR_START]);
-    }
 
     return frm;
 }
 //查找手机按键事件处理
 static void func_findphone_button_touch_handle(void)
 {
-
     int id = compo_get_button_id();
     if (COMPO_ID_BUTTON_FIND == id)
     {
         compo_textbox_t *txt = compo_getobj_byid(COMPO_ID_TEXT_FIND);
-        compo_button_t * btn = compo_getobj_byid(COMPO_ID_BUTTON_FIND);
         compo_picturebox_t *picbox = compo_getobj_byid(COMPO_ID_PIC_GIF);
 
+        compo_textbox_set_visible(txt, true);
         if(uteModuleFindPhoneGetStatus() == FIND_PHONE_STOP)
         {
             if(bt_a2dp_profile_completely_connected())
             {
                 // bt_a2dp_profile_dis();
             }
-
-            compo_picturebox_set_visible(picbox,true);
-            compo_picturebox_cut(picbox,0,12);
-            compo_button_set_bgimg(btn, NULL);
+            compo_picturebox_cut(picbox, 0, 12);
             uteModuleFindPhoneStartRing();
-            compo_textbox_set(txt, i18n[STR_STOP]);
+            compo_textbox_set(txt, i18n[STR_RING_START]);
         }
         else
         {
             // bt_a2dp_profile_en();
             compo_picturebox_cut(picbox,0,12);
-            compo_picturebox_set_visible(picbox,false);
-            compo_button_set_bgimg(btn, UI_BUF_I341001_27_MORE_RING_PHONE_BIN);
             uteModuleFindPhoneStopRing();
-            compo_textbox_set(txt, i18n[STR_START]);
+            compo_textbox_set(txt, i18n[STR_RING_STOP]);
         }
 
     }
@@ -963,12 +941,7 @@ static void func_findphone_process(void)
         }
     }
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-    compo_picturebox_t *pic = compo_getobj_byid(COMPO_ID_PIC_FIND_BG);
-    compo_button_t * btn = compo_getobj_byid(COMPO_ID_BUTTON_FIND);
-    compo_textbox_t *txt = compo_getobj_byid(COMPO_ID_TEXT_FIND);
     compo_picturebox_t *picbox = compo_getobj_byid(COMPO_ID_PIC_GIF);
-    f_findphone_t *f_findphone = (f_findphone_t *)func_cb.f_cb;
-    static u32 ticks = 0;
     static u32 ticks1 = 0;
     static u8 index = 0;
     if (ble_is_connect())
@@ -980,32 +953,23 @@ static void func_findphone_process(void)
                 sys_cb.gui_need_wakeup = 1;
             }
             reset_sleep_delay_all();
-            if (tick_check_expire(ticks, 50))
-            {
-                ticks = tick_get();
 
-                compo_picturebox_set_rotation(pic,f_findphone->angle*10);
-                if(++f_findphone->angle == 360) f_findphone->angle = 0;
-            }
-            if (tick_check_expire(ticks1, 150))
+            if (tick_check_expire(ticks1, 100))
             {
                 ticks1 = tick_get();
                 index++;
                 index = index > 11 ? 0 : index;
                 compo_picturebox_cut(picbox,index,12);
             }
-            compo_button_set_bgimg(btn, NULL);
 
-            compo_textbox_set(txt, i18n[STR_STOP]);
+            //compo_textbox_set(txt, i18n[STR_RING_START]);
         }
         else
         {
             index = 0;
             compo_picturebox_cut(picbox,index,12);
-            compo_picturebox_set_visible(picbox,false);
-            compo_picturebox_set_visible(pic,false);
-            compo_button_set_bgimg(btn, UI_BUF_I341001_27_MORE_RING_PHONE_BIN);
-            compo_textbox_set(txt, i18n[STR_START]);
+
+            //compo_textbox_set(txt, i18n[STR_RING_STOP]);
         }
     }
     else
@@ -1014,10 +978,7 @@ static void func_findphone_process(void)
         {
             index = 0;
             compo_picturebox_cut(picbox,index,12);
-            compo_picturebox_set_visible(picbox,false);
-            // compo_button_set_bgimg(btn, UI_BUF_I335001_27_MORE_4_FIND_MY_PHONE_3_BLUETOOTH_NOCONNECTED_ICON_BLE_70X74_X86_Y76_BIN);
             uteModuleFindPhoneSetStatus(FIND_PHONE_STOP);
-            compo_textbox_set(txt, i18n[STR_START]);
             uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
             sys_cb.cover_index = REMIND_GCOVER_BT_NOT_CONNECT;
             msgbox((char*)i18n[STR_CONNECT_BLUETOOTH], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_REMIND_COVER);
