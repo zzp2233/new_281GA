@@ -564,16 +564,14 @@ static int vc30fx_spo2_hr_calculate(vcare_ppg_device_t *pdev)
         if (-1 != (int)spo2CalValue && spo2CalValue <= 100 && 0 == sportFlag)
         {
             spo2Value = (int)spo2CalValue;
-
-            algoInputData_t.axes.x = vc30fx_gsensor_data.xData[i];
-            algoInputData_t.axes.y = vc30fx_gsensor_data.yData[i];
-            algoInputData_t.axes.z = vc30fx_gsensor_data.zData[i];
-            algoInputData_t.envSample = result_red->env_data;
-            algoInputData_t.ppgSample = result_ir->ppg_buffer[i];
-            /*跟手表重量相关，手表重量超过36g，才写1.Casen modify 23-04-27*/
-            Algo_Input( &algoInputData_t, 1000/25, 0, 0, 0);
-
         }
+        algoInputData_t.axes.x = vc30fx_gsensor_data.xData[i];
+        algoInputData_t.axes.y = vc30fx_gsensor_data.yData[i];
+        algoInputData_t.axes.z = vc30fx_gsensor_data.zData[i];
+        algoInputData_t.envSample = result_red->env_data;
+        algoInputData_t.ppgSample = result_ir->ppg_buffer[i];
+        /*跟手表重量相关，手表重量超过36g，才写1.Casen modify 23-04-27*/
+        Algo_Input( &algoInputData_t, 1000/25, 0, 0, 0);
         VCARE_DBG_LOG("[%d] ppg_ir=%d, ppg_red=%d, x=%d, y=%d, z=%d", i, result_ir->ppg_buffer[i], result_red->ppg_buffer[i],
                       vc30fx_gsensor_data.xData[i], vc30fx_gsensor_data.yData[i], vc30fx_gsensor_data.zData[i]);
     }
@@ -903,6 +901,7 @@ void vc30fx_usr_device_handler( unsigned char heart_algo_mode, unsigned char spo
             }
             // printf("pre_data;%d,slot_current:%d,ps_data:%d\n",sample_result_info_ptr->slot_result[0].u.pre_data,sample_result_info_ptr->slot_result[0].slot_current,sample_result_info_ptr->slot_result[2].u.ps_data);
 
+            // sample_result_info_ptr->extra_result.bioext_data; //实时活体值 标定是用 对空状态 - 导电布状态
             break;
         case WORK_MODE_FACTORY1:
             //disp_data.iImx = sample_result_info_ptr->slot_result[0].slot_current;
@@ -1072,6 +1071,9 @@ u8 vc30fx_usr_device_init( InitParamTypeDef *pinitconfig )
     vc30fx_dev.blood_pressure=0;
     Algo_Init();
     spo2AlgoInit_16bit();
+#if UTE_MODULE_EMOTION_PRESSURE_SUPPORT
+    StressEst_Init(-1);
+#endif
 #if UTE_MODULE_BREATHRATE_SUPPORT
     RespRate_Init();
 #endif

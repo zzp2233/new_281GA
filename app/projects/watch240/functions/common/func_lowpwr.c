@@ -19,7 +19,11 @@ void lowpwr_tout_ticks(void)
 {
     //当屏幕初始化SPI等待不到pending，就重新断电再初始化一次屏幕
     u8 get_tft_spi_timeout(void);
-    if (uteDrvScreenCommonIsInit() && get_tft_spi_timeout())
+    if (uteDrvScreenCommonIsInit() && get_tft_spi_timeout()
+#if UTE_DRV_SCREEN_ESD_TE_INT_ERROR_RESET_SUPPORT
+        && !uteDrvScreenEsdTeIntErrorCheckIsErrorState()
+#endif
+       )
     {
         printf(tft_restore_printf);
         reset_sleep_delay_all();

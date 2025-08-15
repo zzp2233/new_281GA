@@ -553,7 +553,6 @@ void uteDrvScreenCommonSt7789p3DspiWriteCmdParam(uint8_t cmd,uint8_t data)
 #endif
 /*! ESD测试屏幕TE中断异常复位处理,wang.luo 2023-03-21 */
 #if UTE_DRV_SCREEN_ESD_TE_INT_ERROR_RESET_SUPPORT
-void *screenEsdTeIntErrorCheckTimerPointer = NULL;
 uint8_t screenEsdTeIntErrorCheckCnt = 0;
 /**
 *@brief        延时初始化处理函数
@@ -568,88 +567,49 @@ void uteDrvScreenEsdTeIntErrorCheckHandlerMsg(void)
     {
         if (!sys_cb.gui_sleep_sta)
         {
-            tft_exit();
-            ctp_exit();
-            power_gate_3v3_off();
-            sys_cb.gui_sleep_sta = 1;
-            tft_cb.tft_bglight_first_set = false;
+            reset_sleep_delay_all();
+            gui_sleep();
             delay_5ms(10);
             gui_wakeup();
-            uteDrvScreenEsdTeIntErrorCheckTimerStart(1000);
-        }
-        else
-        {
-            uteDrvScreenEsdTeIntErrorCheckTimerStop();
         }
     }
-    else
-    {
-        uteDrvScreenEsdTeIntErrorCheckTimerStop();
-    }
-    screenEsdTeIntErrorCheckCnt = 0;
 }
+
 /**
 *@brief        延时初始化回调函数
 *@details
 *@author       xjc
 *@date       2022-05-17
 */
-void uteDrvScreenEsdTeIntErrorCheckTimerCallback(void *pxTimer)
+__SCREEN_COMMON void uteDrvScreenEsdTeIntErrorCheckTimerCallback(void)
 {
-    if(screenEsdTeIntErrorCheckCnt >= 3)
+    if (sys_cb.gui_sleep_sta)
+    {
+        return;
+    }
+    if(uteDrvScreenEsdTeIntErrorCheckIsErrorState())
     {
         uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_SCREEN_ESD_TE_INT_ERROR_RESET,0);
     }
-    else
-    {
-        uteDrvScreenEsdTeIntErrorCheckTimerStart(1000);
-    }
+
     screenEsdTeIntErrorCheckCnt ++;
 }
 
-AT(.com_text.tft_spi)
-void uteDrvScreenEsdTeIntErrorCheckCntReset(void)
+__SCREEN_COMMON void uteDrvScreenEsdTeIntErrorCheckCntReset(void)
 {
     screenEsdTeIntErrorCheckCnt = 0;
 }
 
-/**
-*@brief        延时初始化定时器创建函数
-*@details
-*@author       xjc
-*@date       2022-05-17
-*/
-void uteDrvScreenEsdTeIntErrorCheckTimerCreate(void)
+__SCREEN_COMMON bool uteDrvScreenEsdTeIntErrorCheckIsErrorState(void)
 {
-    if(screenEsdTeIntErrorCheckTimerPointer == NULL)
+    if(screenEsdTeIntErrorCheckCnt >= 3)
     {
-        uteModulePlatformCreateTimer(&screenEsdTeIntErrorCheckTimerPointer, "spd2010ErrorCheckTimer",1, 1000, false, uteDrvScreenEsdTeIntErrorCheckTimerCallback);
+        return true;
+    }
+    else
+    {
+        return false;
     }
 }
-/**
-*@brief   启动初始化定时器创建函数
-*@details
-*@author       xjc
-*@date       2022-05-17
-*/
-void uteDrvScreenEsdTeIntErrorCheckTimerStart(uint16_t ms)
-{
-    UTE_MODULE_LOG(UTE_LOG_DRV_SCREEN_LVL, "%s,%d ms", __func__,ms);
-    uteDrvScreenEsdTeIntErrorCheckTimerCreate();
-    uteModulePlatformRestartTimer(&screenEsdTeIntErrorCheckTimerPointer, ms);
-}
-/**
-*@brief   停止初始化定时器创建函数
-*@details
-*@author       xjc
-*@date       2022-05-17
-*/
-void uteDrvScreenEsdTeIntErrorCheckTimerStop(void)
-{
-    UTE_MODULE_LOG(UTE_LOG_DRV_SCREEN_LVL, "%s", __func__);
-    uteModulePlatformStopTimer(&screenEsdTeIntErrorCheckTimerPointer);
-    uteModulePlatformDeleteTimer(&screenEsdTeIntErrorCheckTimerPointer);
-    screenEsdTeIntErrorCheckTimerPointer = NULL;
-}
-#endif
 
+#endif

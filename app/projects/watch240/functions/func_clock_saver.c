@@ -35,9 +35,9 @@ u32 func_clock_saver_get_saver_info_addr(u32 index)
     return dialplate_saver_info[index];
 }
 
-void func_clock_saver_get_saver_info_array(u32 *info)
+u32 *func_clock_saver_get_saver_info_array(void)
 {
-    memcpy(info, dialplate_saver_info, sizeof(dialplate_saver_info));
+    return (u32 *)dialplate_saver_info;
 }
 
 compo_form_t *func_clock_saver_form_create(void)

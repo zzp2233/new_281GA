@@ -6,6 +6,6 @@
 //表盘预览类型
 
 u32 func_clock_saver_get_saver_info_addr(u32 index);
-void func_clock_saver_get_saver_info_array(u32 *info);
+u32 *func_clock_saver_get_saver_info_array(void);
 
 #endif
