@@ -5,6 +5,7 @@
 #include "ute_drv_gsensor_common.h"
 #include "ute_module_message.h"
 #include "ute_module_sport.h"
+#include "ute_drv_screen_common.h"
 
 #define TRACE_EN                0
 
@@ -315,9 +316,9 @@ void usr_tmr5ms_isr(void)
         msg_enqueue(MSG_SYS_500MS);
         sys_cb.cm_times++;
 #if UTE_MODULE_ALL_SPORT_STEP_ALGORITHMS_ELLIPSIS_TIMER_SUPPORT
-        if(uteModuleSportAlgoTimerIsRunning())
+        if (uteModuleSportAlgoTimerIsRunning())
         {
-            uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_DRV_SPORT_ALGO_INPUT_DATA_TIMER,0);
+            uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_DRV_SPORT_ALGO_INPUT_DATA_TIMER, 0);
         }
 #endif
     }
@@ -330,6 +331,9 @@ void usr_tmr5ms_isr(void)
         sys_cb.lpwr_warning_cnt++;
 #if !UTE_MODULE_CREATE_SYS_1S_TIMER_SUPPORT
         uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_SYSTEM_TIME_SEC_BASE, 0);
+#endif
+#if UTE_DRV_SCREEN_ESD_TE_INT_ERROR_RESET_SUPPORT
+        uteDrvScreenEsdTeIntErrorCheckTimerCallback();
 #endif
     }
 

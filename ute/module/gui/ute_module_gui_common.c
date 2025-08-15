@@ -674,9 +674,6 @@ void uteModuleGuiCommonDisplayOff(bool isPowerOff)
         {
             uteModulePlatformRestartTimer(&clearDepthAfterOffTimerPointer,UTE_MODULE_GUI_CLEAR_DEPTH_AFTER_TIME_SECOND*1000);
         }
-#if UTE_DRV_SCREEN_ESD_TE_INT_ERROR_RESET_SUPPORT
-        uteDrvScreenEsdTeIntErrorCheckTimerStop();
-#endif
         // uteDrvScreenCommonDisplayOff();
         // uteDrvTpCommonSleep();
         uteModuleGuiCommonData.isDisplayOn = false;
@@ -687,9 +684,6 @@ void uteModuleGuiCommonDisplayOff(bool isPowerOff)
     {
         uteModulePlatformStopTimer(&clearDepthAfterOffTimerPointer);
         uteModuleGuiCommonData.isDisplayOn = true;
-#if UTE_DRV_SCREEN_ESD_TE_INT_ERROR_RESET_SUPPORT
-        uteDrvScreenEsdTeIntErrorCheckTimerStart(1000);
-#endif
     }
 }
 

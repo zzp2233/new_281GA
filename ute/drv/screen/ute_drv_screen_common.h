@@ -86,11 +86,12 @@ void uteDrvScreenCommonSt7789p3DspiWriteCmdParam(uint8_t cmd,uint8_t data);
 #if UTE_DRV_SCREEN_ESD_TE_INT_ERROR_RESET_SUPPORT
 extern uint8_t  EsdTeIntErrorCheckCnt;
 void uteDrvScreenEsdTeIntErrorCheckHandlerMsg(void);
-void uteDrvScreenEsdTeIntErrorCheckTimerCallback(void *pxTimer);
+void uteDrvScreenEsdTeIntErrorCheckTimerCallback(void);
 void uteDrvScreenEsdTeIntErrorCheckTimerCreate(void);
 void uteDrvScreenEsdTeIntErrorCheckTimerStart(uint16_t ms);
 void uteDrvScreenEsdTeIntErrorCheckTimerStop(void);
 void uteDrvScreenEsdTeIntErrorCheckCntReset(void);
+bool uteDrvScreenEsdTeIntErrorCheckIsErrorState(void);
 #endif
 #endif //_UTE_DRV_SCREEN_COMMON_H_
 
