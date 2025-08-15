@@ -92,6 +92,8 @@ enum
     COMPO_ID_BTN_OVER_YES,
 
     COMPO_ID_BTN_STAR,
+    COMP_ID_BLOCK0,
+    COMP_ID_BLOCK1 = COMP_ID_BLOCK0 + 3,
 };
 enum
 {
@@ -144,6 +146,7 @@ typedef struct f_tetris_t_
     u8                   cur_random_shape;
     u8                   cur_random_status;
     widget_image_t*      cur_image_block[4];            //下落的方块
+    u32                  block_picx;
     widget_image_t*      next_image_block[4];           //显示的下一方块
     widget_image_t*      recovery_block[300];           //方块回收数组
     oneblock_t           block[4];
@@ -160,6 +163,7 @@ typedef struct f_tetris_t_
     bool                 isstart;                       //游戏进行标志位
     int                  map[15][10];                   //地图数组
     widget_image_t*      line_block_address[15][10];    //存放已存在方块的数组
+    u32                  line_block_pic[15][10];        //存放数组UI
     int                  next_free_index;               //方块回收index，表示回收数组里存放了几个方块待使用
     bool                 canMove;                       //移动标志位
     u16                  total_score;                   //总分
@@ -417,7 +421,7 @@ void display_nextblock(f_tetris_t *f_tetris)
     next_block_pos_init(f_tetris);
 }
 
-void create_start_block(compo_form_t *frm, f_tetris_t *f_tetris)
+void create_start_block(compo_form_t *frm, f_tetris_t *f_tetris,bool is_creat)
 {
     f_tetris->cur_random_shape = f_tetris->random_shape;
     f_tetris->cur_random_status = f_tetris->random_status;
@@ -446,14 +450,24 @@ void create_start_block(compo_form_t *frm, f_tetris_t *f_tetris)
     {
         res_addr = UI_BUF_I341001_17_GAME_TETRIS_BLOCKS03_BIN;
     }
-
+    f_tetris->block_picx = res_addr;
     if(f_tetris->next_free_index <= 4)
     {
         for(int i=0; i<4; i++)
         {
-            widget_image_t *img = widget_image_create(frm->page_body, res_addr);
-            widget_set_visible(img, true);
-            f_tetris->cur_image_block[i] = img;
+            compo_picturebox_t *pic = NULL;
+            if(is_creat)
+            {
+                pic = compo_picturebox_create(frm, res_addr);
+                compo_setid(pic, COMP_ID_BLOCK0 + i);
+            }
+            else
+            {
+                pic = compo_getobj_byid(COMP_ID_BLOCK0 + i);
+                widget_image_set(pic->img,res_addr);
+            }
+            widget_set_visible(pic->img, true);
+            f_tetris->cur_image_block[i] = pic->img;
             widget_set_visible(f_tetris->cur_image_block[i], true);
         }
     }
@@ -477,6 +491,7 @@ void create_start_block(compo_form_t *frm, f_tetris_t *f_tetris)
     block_pos_init(f_tetris);
 }
 static compo_form_t* __this = NULL;
+static widget_page_t* widget_page = NULL;
 compo_form_t *func_tetris_form_create(void)
 {
     f_tetris_t *f_tetris = (f_tetris_t *)func_cb.f_cb;
@@ -492,15 +507,26 @@ compo_form_t *func_tetris_form_create(void)
     widget_image_t* bg = widget_image_create(frm->page_body, UI_BUF_I341001_17_GAME_TETRIS_BG_BIN);
     widget_set_location(bg, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, 368, 448);
 
-    f_tetris->next_free_index = 0;
 
     f_tetris->random_color = get_random(6) ;   //0 - 5
     f_tetris->random_shape = get_random(7) ;   //0 - 6
     f_tetris->random_status = get_random(4) ;   //0 - 3
-    create_start_block(frm, f_tetris);
+    for (int i = 0; i < 15; i++)
+    {
+        for (int j = 0; j < 10; j++)
+        {
+            int x = 18 + TETRIS_NEXTBLOCK_SIZE / 2 + TETRIS_BLOCK_SIZE * j;
+            int y = BLOCK_BEGIN_Y + TETRIS_BLOCK_SIZE + TETRIS_BLOCK_SIZE * i;
+            f_tetris->line_block_address[i][j] = widget_image_create(frm->page_body,NULL);
+            widget_set_pos(f_tetris->line_block_address[i][j],x,y);
+        }
+    }
+    create_start_block(frm, f_tetris,true);
 
+    widget_page = widget_page_create(frm->page_body);
+    widget_set_location(widget_page, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT);
     //开始背景图
-    bg = widget_image_create(frm->page_body, UI_BUF_I341001_17_GAME_TETRIS_BG_TOP_BIN);
+    bg = widget_image_create(widget_page, UI_BUF_I341001_17_GAME_TETRIS_BG_TOP_BIN);
     widget_set_location(bg, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, 368, 448);
 
     //suspend button
@@ -731,6 +757,10 @@ static void func_tetris_process(void)
                         f_tetris->map_x = (f_tetris->reverse_x[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE > 14 ? 14 : (f_tetris->reverse_x[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE;
                         f_tetris->map_y = f_tetris->reverse_y[i] / TETRIS_BLOCK_SIZE - 1;    //后面这个-1不是固定的，随着不同屏幕尺寸大小图像大小不一样会导致不同，需要实际调试
                         f_tetris->map[f_tetris->map_x][f_tetris->map_y] = 1;
+                        f_tetris->line_block_pic[f_tetris->map_x][f_tetris->map_y] = f_tetris->block_picx;
+                        widget_image_set(f_tetris->line_block_address[f_tetris->map_x ][f_tetris->map_y],f_tetris->line_block_pic[f_tetris->map_x][f_tetris->map_y]);
+                        widget_set_visible(f_tetris->line_block_address[f_tetris->map_x ][f_tetris->map_y], true);
+
 
                     }
                 }
@@ -753,9 +783,8 @@ static void func_tetris_process(void)
                     {
                         for (int j = 0; j < 10; j++)
                         {
-                            if (0 != f_tetris->map[i][j] && NULL == f_tetris->line_block_address[i][j])
+                            if (0 != f_tetris->map[i][j])
                             {
-                                f_tetris->line_block_address[i][j] = f_tetris->cur_image_block[chosenblock];
                                 if(chosenblock <= 2) chosenblock++;
                             }
                         }
@@ -768,8 +797,7 @@ static void func_tetris_process(void)
                 {
                     for (int j = 0; j < 10; j++)
                     {
-                        if(f_tetris->line_block_address[i][j] != NULL)
-                            ;//printf("f_tetris->line_block_address[%d][%d] = %p\n", i,j, f_tetris->line_block_address[i][j]);
+                        //if(f_tetris->line_block_address[i][j] != NULL)
 
                     }
                 }
@@ -802,10 +830,7 @@ static void func_tetris_process(void)
                         {
                             for(int j=0; j<10; j++)
                             {
-                                if(f_tetris->line_block_address[i][j] != NULL)
-                                {
-                                    widget_set_visible(f_tetris->line_block_address[i][j], FALSE);
-                                }
+                                widget_image_set(f_tetris->line_block_address[i][j],NULL);
 
                             }
                         }
@@ -837,7 +862,7 @@ static void func_tetris_process(void)
                 compo_cardbox_text_set(compo_total_score, 0, str_buff);
 
                 // 到达底部产生新的block
-                create_start_block(frm, f_tetris);
+                create_start_block(frm, f_tetris,false);
                 f_tetris->isbottom = 0;
 
                 display_nextblock(f_tetris);
@@ -862,41 +887,16 @@ static void func_tetris_process(void)
                 f_tetris->clear_line_count_once++;
                 for(int j=0; j<10; j++)
                 {
-                    widget_set_pos(f_tetris->line_block_address[i][j], -150,-150);
-                    widget_set_visible(f_tetris->line_block_address[i][j], true);
-                    if (f_tetris->recovery_block[f_tetris->next_free_index] == NULL)
-                    {
-                        f_tetris->recovery_block[f_tetris->next_free_index] = f_tetris->line_block_address[i][j];
-                        f_tetris->next_free_index++;
-                    }
-                    f_tetris->line_block_address[i][j] = NULL;
+                    f_tetris->line_block_pic[i][j] = NULL;
+                    widget_image_set(f_tetris->line_block_address[i][j],f_tetris->line_block_pic[i][j]);
                 }
-
-                int dropSteps[10] = {0};
-
                 for(int t=i-1; t>=0; t--)
                 {
                     for(int y=0; y<10; y++)
                     {
-                        if (f_tetris->line_block_address[t][y] != NULL)
-                        {
-                            rect_t rect = widget_get_location(f_tetris->line_block_address[t][y]);
-                            int fall_step = 0;
-
-                            while (t + fall_step + 1 < 15 && f_tetris->line_block_address[t + fall_step + 1][y] == NULL) //t = 12
-                            {
-                                fall_step++; // 增加下落步数
-                            }
-
-                            // 只有当 step > 0 时，才进行下落
-                            if (fall_step > 0)
-                            {
-                                widget_set_pos(f_tetris->line_block_address[t][y], rect.x, rect.y + TETRIS_BLOCK_SIZE);
-                                f_tetris->line_block_address[t + 1][y] = f_tetris->line_block_address[t][y];
-                                f_tetris->line_block_address[t][y] = NULL;
-                                dropSteps[y] = MAX(dropSteps[y], fall_step);
-                            }
-                        }
+                        f_tetris->line_block_pic[t + 1][y] = NULL;
+                        f_tetris->line_block_pic[t + 1][y] = f_tetris->line_block_pic[t][y];
+                        widget_image_set(f_tetris->line_block_address[t + 1][y],f_tetris->line_block_pic[t][y]);
                     }
                 }
 
@@ -1066,16 +1066,14 @@ static void func_tetris_click(void)
             {
                 for(int j=0; j<10; j++)
                 {
-                    if(f_tetris->line_block_address[i][j] != NULL)
+                    if(f_tetris->map[i][j] != 0)
                     {
-                        widget_set_visible(f_tetris->line_block_address[i][j], true);
-                        widget_set_pos(f_tetris->line_block_address[i][j], -150, -150);
+                        widget_image_set(f_tetris->line_block_address[i][j],NULL);
                         if (f_tetris->recovery_block[f_tetris->next_free_index] == NULL)
                         {
                             f_tetris->recovery_block[f_tetris->next_free_index] = f_tetris->line_block_address[i][j];
                             f_tetris->next_free_index++;
                         }
-                        f_tetris->line_block_address[i][j] = NULL;
                         f_tetris->map[i][j] = 0;
                     }
 
@@ -1155,9 +1153,8 @@ static void func_tetris_click(void)
             {
                 for(int j=0; j<10; j++)
                 {
-                    if(f_tetris->line_block_address[i][j] != NULL)
+                    if(f_tetris->map[i][j] != 0)
                     {
-                        widget_set_visible(f_tetris->line_block_address[i][j], true);
                     }
 
                 }
@@ -1191,16 +1188,14 @@ static void func_tetris_click(void)
             {
                 for(int j=0; j<10; j++)
                 {
-                    if(f_tetris->line_block_address[i][j] != NULL)
+                    if(f_tetris->map[i][j] != 0)
                     {
-                        widget_set_visible(f_tetris->line_block_address[i][j], true);
-                        widget_set_pos(f_tetris->line_block_address[i][j], -150, -150);
                         if (f_tetris->recovery_block[f_tetris->next_free_index] == NULL)
                         {
                             f_tetris->recovery_block[f_tetris->next_free_index] = f_tetris->line_block_address[i][j];
                             f_tetris->next_free_index++;
                         }
-                        f_tetris->line_block_address[i][j] = NULL;
+                        widget_image_set(f_tetris->line_block_address[i][j],NULL);
                         f_tetris->map[i][j] = 0;
                     }
 
