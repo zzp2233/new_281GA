@@ -591,8 +591,8 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set(card, 1, tmp);
 
                 compo_cardbox_text_set_align_center(card, 2, false);
-                compo_cardbox_text_set_location(card, 2, (18 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 73-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-                u8 index = (pressure_value < 80) ? pressure_value % 30 : 3;
+                compo_cardbox_text_set_location(card, 2, (28 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 68-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                u8 index = (pressure_value < 80) ? pressure_value / 30 : 3;
                 compo_cardbox_text_set(card, 2, i18n[press_str[index]]);
 
                 if (pressure_max > 0)
@@ -608,7 +608,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_align_center(card, 3, false);
                 compo_cardbox_text_set_location(card, 3, 41 - CARD_WIDTH/2, 111-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 3, tmp);
-
+                printf("czh line %d\n",__LINE__);
                 if (pressure_min > 0)
                 {
                     memset(tmp, 0, sizeof(tmp));
@@ -622,13 +622,13 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_align_center(card, 4, false);
                 compo_cardbox_text_set_location(card, 4, 125-CARD_WIDTH/2, 111-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 4, tmp);
-
+                printf("czh line %d\n",__LINE__);
                 compo_cardbox_icon_set_location(card, 0, 19+18/2-CARD_WIDTH/2, 116+18/2-CARD_HEIGHT/2, 18, 18);
                 compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_MAX_BIN);
 
                 compo_cardbox_icon_set_location(card, 1, 103+18/2-CARD_WIDTH/2, 116+18/2-CARD_HEIGHT/2, 18, 18);
                 compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_MIN_BIN);
-
+                printf("czh line %d\n",__LINE__);
                 compo_cardbox_icon_set_location(card, 2, 261+68/2-CARD_WIDTH/2, 71+68/2-CARD_HEIGHT/2, 68, 68);
                 compo_cardbox_icon_set(card, 2, UI_BUF_I341001_23_WIDGETS_RETRY_BIN);
             }
