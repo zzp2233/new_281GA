@@ -238,7 +238,7 @@
         <add key="uosci_cap" value="38" />
         <add key="uosco_cap" value="38" />
         <add key="ft_osc_cap_en" value="True" />
-        <add key="rf_pa_gain" value="7" />
+        <add key="rf_pa_gain" value="4" />
         <add key="rf_captune_vl" value="7" />
         <add key="rf_captune_vh" value="6" />
         <add key="serial_2" value="ABAB" />
