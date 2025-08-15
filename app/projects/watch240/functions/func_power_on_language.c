@@ -488,6 +488,7 @@ static void func_power_on_language_exit(void)
         func_free(listbox->mcb);                                            //释放移动控制块
     }
     func_cb.last = FUNC_POWER_ON_LANGUAGE;
+    uteModuleGuiCommonDisplayOffAllowGoBack(true);
 }
 
 //语言设置功能

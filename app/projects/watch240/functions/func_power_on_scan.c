@@ -435,9 +435,9 @@ static void func_power_on_scan_message(size_msg_t msg)
 #endif
             break;
         case MSG_CTP_LONG:
-            task_stack_init();  // 任务堆栈
-            latest_task_init(); // 最近任务
-            func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
+            // task_stack_init();  // 任务堆栈
+            // latest_task_init(); // 最近任务
+            // func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
             // sys_cb.power_on_state = true;
             break;
         case KU_BACK:
@@ -468,13 +468,14 @@ static void func_power_on_scan_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_power_on_scan_t));
     func_cb.frm_main = func_power_on_scan_form_create();
+    uteModuleGuiCommonDisplayOffAllowGoBack(false);
 }
 
 //退出扫一扫功能
 static void func_power_on_scan_exit(void)
 {
     func_cb.last = FUNC_POWER_ON_SCAN;
-    //uteModuleGuiCommonDisplayOffAllowGoBack(true);
+    uteModuleGuiCommonDisplayOffAllowGoBack(true);
 }
 
 //扫一扫功能

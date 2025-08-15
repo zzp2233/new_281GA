@@ -3,6 +3,7 @@
 #include "ute_module_factorytest.h"
 #include "ute_module_newFactoryTest.h"
 #include "ute_application_common.h"
+#include "ute_module_ship_mode.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -18,7 +19,7 @@ enum
     MODE_TITLE_ID = 1,
     MODE_FACTORY_TESTING_ID,
     MODE_AGING_TESTING_ID,
-    // MODE_SHIPPING_ID,
+    MODE_SHIPPING_ID,
     // MODE_AUDIO_ID,
 };
 
@@ -192,7 +193,16 @@ compo_form_t *func_test_mode_form_create(void)
     compo_button_set_location(btn, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y/6+SPACING_Y*(3-1), widget_text_get_area(textbox->txt).wid, widget_text_get_area(textbox->txt).hei*2);
     compo_setid(btn,MODE_AGING_TESTING_ID);
 
+#if UTE_MODULE_SHIP_MODE_SUPPORT
+    textbox = compo_textbox_create(frm, strlen("船运模式"));
+    compo_textbox_set(textbox, "船运模式");
+    compo_textbox_set_pos(textbox,GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y/6+SPACING_Y*(4-1));
+    compo_textbox_set_forecolor(textbox,COLOR_GREEN);
 
+    btn = compo_button_create(frm);///透明按钮
+    compo_button_set_location(btn, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y/6+SPACING_Y*(4-1), widget_text_get_area(textbox->txt).wid, widget_text_get_area(textbox->txt).hei*2);
+    compo_setid(btn,MODE_SHIPPING_ID);
+#endif
     return frm;
 }
 
@@ -246,14 +256,15 @@ static void func_test_mode_click(void)
             }
 #endif
             break;
-//        case MODE_SHIPPING_ID:///船运测试
-//            snprintf(buf_txt,BUF_TXT_LEN,"%s%s?",i18n[STR_DO_WANT_IN],i18n[f_test_mode_list[MODE_SHIPPING_ID-1].txt_num]);
-//            ret = msgbox(buf_txt, NULL, NULL, MSGBOX_MODE_BTN_OKCANCEL, MSGBOX_MSG_TYPE_NONE);
-//            if(ret == MSGBOX_RES_OK)
-//            {
-////                func_switch_to(FUNC_PRESSURE_EXPLAIN, 0);//跳转压力说明界面
-//            }
-//            break;
+#if UTE_MODULE_SHIP_MODE_SUPPORT
+        case MODE_SHIPPING_ID: /// 船运测试
+            ret = msgbox("是否进入船运模式", NULL, NULL, MSGBOX_MODE_BTN_OKCANCEL, MSGBOX_MSG_TYPE_NONE);
+            if (ret == MSGBOX_RES_OK)
+            {
+                uteModuleShipModeEnter();
+            }
+            break;
+#endif
 //        case MODE_AUDIO_ID:///音频测试
 //            printf("%s2\n", __func__);
 //            snprintf(buf_txt,BUF_TXT_LEN,"%s%s?",i18n[STR_DO_WANT_IN],i18n[f_test_mode_list[MODE_AUDIO_ID-1].txt_num]);
