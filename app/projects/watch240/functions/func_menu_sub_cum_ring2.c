@@ -259,10 +259,10 @@ compo_form_t *func_menu_sub_cum_ring2_form_create(void)
 
     compo_textbox_t* text = compo_textbox_create(frm, 50);
     compo_setid(text, COMPO_ID_APP_TXT);
-#if UTE_MENU_STYLE_CUM_RING2_TRIANGLE_PIC
-    compo_picturebox_t *picbox = compo_picturebox_create(frm, UTE_MENU_STYLE_CUM_RING2_TRIANGLE_PIC);
-    compo_picturebox_set_pos(frm,GUI_SCREEN_WIDTH * 0.25, GUI_SCREEN_CENTER_Y);
-    compo_picturebox_set_visible(picbox,false);
+#if 1//UTE_MENU_STYLE_CUM_RING2_TRIANGLE_PIC
+    compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_POINT_BIN);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_WIDTH * 0.25, GUI_SCREEN_CENTER_Y);
+    compo_picturebox_set_visible(picbox, false);
     compo_setid(picbox, COMPO_ID_SHAPE_POINT);
 #else
     compo_shape_t* point = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -621,9 +621,9 @@ static void func_menu_sub_skyrer_process(void)
 
     if (!func_cb.flag_animation)
     {
-#if UTE_MENU_STYLE_CUM_RING2_TRIANGLE_PIC
+#if 1//UTE_MENU_STYLE_CUM_RING2_TRIANGLE_PIC
         compo_picturebox_t *picbox = compo_getobj_byid(COMPO_ID_SHAPE_POINT);
-        compo_picturebox_set_visible(picbox,true);
+        compo_picturebox_set_visible(picbox, true);
 #else
         compo_shape_t* point = compo_getobj_byid(COMPO_ID_SHAPE_POINT);
         compo_shape_set_visible(point, true);

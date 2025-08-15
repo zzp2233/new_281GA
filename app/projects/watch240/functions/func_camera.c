@@ -833,10 +833,12 @@ compo_form_t *func_camera_form_create(void)
         compo_picturebox_set_pos(icon, GUI_SCREEN_CENTER_X, 109+142/2);
 
         // 创建提示文本
-        compo_textbox_t *txt = compo_textbox_create(frm, strlen(i18n[STR_PLEASE_APP_DATA]));
+        compo_textbox_t *txt = compo_textbox_create(frm, strlen(i18n[STR_CAMERA_OPEN]));
         compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 350, GUI_SCREEN_WIDTH / 1.2, widget_text_get_max_height()*2);
         compo_textbox_set_align_center(txt, true);
-        compo_textbox_set(txt, i18n[STR_PLEASE_APP_DATA]);
+        compo_textbox_set_multiline(txt, true);
+        widget_text_set_ellipsis(txt->txt, false);      //避免既有滚动又有省略号的情况
+        compo_textbox_set(txt, i18n[STR_CAMERA_OPEN]);
     }
     else
     {
@@ -856,7 +858,7 @@ compo_form_t *func_camera_form_create(void)
 
         //创建提示文本
         compo_textbox_t *txt_start = compo_textbox_create(frm, strlen(i18n[STR_CLICK_START_PIC]));
-        compo_textbox_set_location(txt_start, GUI_SCREEN_CENTER_X, 350, 180, 88);
+        compo_textbox_set_location(txt_start, GUI_SCREEN_CENTER_X, 350, 320, 88);
         compo_textbox_set_align_center(txt_start, true);
         compo_textbox_set(txt_start, i18n[STR_CLICK_START_PIC]);
     }

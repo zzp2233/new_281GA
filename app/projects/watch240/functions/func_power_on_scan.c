@@ -222,7 +222,6 @@ compo_form_t *func_power_on_scan_form_create(void)
     compo_form_t *frm = compo_form_create(true);
 
     //设置标题栏
-    //compo_form_add_image(frm, UI_BUF_I341001_1_START_RETURN_BIN, 40, 33);
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TIME | COMPO_FORM_MODE_SHOW_ICON);
     compo_form_set_title_icon(frm, UI_BUF_I341001_1_START_RETURN_BIN);
 
