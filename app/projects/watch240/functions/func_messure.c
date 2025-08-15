@@ -210,17 +210,18 @@ static void func_measure_updata()
             reset_guioff_delay();
             if (!uteModuleOneClickMeasureIsTesting())
             {
-                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
-                if (uteModuleOneClickMeasureGetTestResult() == MEASURE_RESULT_SUCCESS)
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 1);
+                if (uteModuleOneClickMeasureGetTestResult() > MEASURE_RESULT_SUCCESS)
                 {
+
                     compo_form_destroy(func_cb.frm_main);
-                    func_cb.frm_main = func_succeess_form_create();
+                    func_cb.frm_main = func_fail_form_create();
                     return;
                 }
                 else
                 {
                     compo_form_destroy(func_cb.frm_main);
-                    func_cb.frm_main = func_fail_form_create();
+                    func_cb.frm_main = func_succeess_form_create();
                     return;
                 }
             }

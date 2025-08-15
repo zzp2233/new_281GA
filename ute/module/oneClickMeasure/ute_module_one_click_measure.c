@@ -104,13 +104,15 @@ void uteModuleOneClickMeasureStartSingleTesting(void)
  */
 void uteModuleOneClickMeasureStopSingleTesting(void)
 {
-    if(uteModuleHeartGetWorkMode() != HR_WORK_MODE_HRSPO2 || !bsp_sensor_hr_work_status())
+    if (uteModuleHeartGetWorkMode() != HR_WORK_MODE_HRSPO2 || !bsp_sensor_hr_work_status())
     {
         uteModuleOneClickMeasureData.isSingleTesting = false;
         return;
     }
 
-    if(uteModuleOneClickMeasureData.result == MEASURE_RESULT_NONE)
+    uteModuleOneClickMeasureData.isSingleTesting = false;
+
+    if (uteModuleOneClickMeasureData.result == MEASURE_RESULT_NONE)
     {
         if (uteModuleOneClickMeasureData.testingSecond >= UTE_MODULE_ONE_CLICK_MEASURE_TEST_SECOND && uteModuleOneClickMeasureData.value.heartRate > 0 && uteModuleOneClickMeasureData.value.bloodOxygen > 0 && uteModuleOneClickMeasureData.value.pressure > 0)
         {
@@ -125,7 +127,7 @@ void uteModuleOneClickMeasureStopSingleTesting(void)
         }
     }
 
-    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"%s,result=%d",__func__,uteModuleOneClickMeasureData.result);
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,result=%d", __func__, uteModuleOneClickMeasureData.result);
 
     uteModuleHeartStopSingleTesting(TYPE_HR_SPO2);
 }
@@ -142,15 +144,15 @@ void uteModuleOneClickMeasureStopSingleTesting(void)
  */
 void uteModuleOneClickMeasureGetTestValue(uint8_t *heartRate, uint8_t *bloodOxygen, uint8_t *pressure)
 {
-    if (*heartRate)
+    if (heartRate)
     {
         *heartRate = uteModuleOneClickMeasureData.value.heartRate;
     }
-    if (*bloodOxygen)
+    if (bloodOxygen)
     {
         *bloodOxygen = uteModuleOneClickMeasureData.value.bloodOxygen;
     }
-    if (*pressure)
+    if (pressure)
     {
         *pressure = uteModuleOneClickMeasureData.value.pressure;
     }
