@@ -766,15 +766,15 @@ static void func_tetris_process(void)
                 }
 
                 // 遍历二维数组
-                //for (int i = 0; i < 15; i++)
-                //{
-                //    for (int j = 0; j < 10; j++)
-                //    {
-                //        printf("%d\t", f_tetris->map[i][j]);
-                //    }
-                //    printf("\n");
-                //}
-                //printf("\n");
+                for (int i = 0; i < 15; i++)
+                {
+                    for (int j = 0; j < 10; j++)
+                    {
+                        printf("%d\t", f_tetris->map[i][j]);
+                    }
+                    printf("\n");
+                }
+                printf("\n");
                 sprintf(str_buff,"+0");
                 compo_cardbox_text_set(compo_line_score, 0, str_buff);
             }
@@ -834,10 +834,8 @@ static void func_tetris_process(void)
                 sprintf(str_buff,"%d",f_tetris->total_score);
                 compo_cardbox_text_set(compo_total_score, 0, str_buff);
                 // 到达底部产生新的block
-                printf("czh line %d\n",__LINE__);
                 create_start_block(frm, f_tetris,false);
                 f_tetris->isbottom = 0;
-                printf("czh line %d\n",__LINE__);
                 display_nextblock(f_tetris);
             }
         }
@@ -857,7 +855,6 @@ static void func_tetris_process(void)
             }
             if (allOnes)
             {
-                printf("czh line %d\n",__LINE__);
                 f_tetris->clear_line_count_once++;
                 for(int j=0; j<10; j++)
                 {
@@ -952,17 +949,17 @@ static void func_tetris_click(void)
         f_tetris->reverse_x[i] = f_tetris->block[i].y;
         f_tetris->reverse_y[i] = f_tetris->block[i].x;
 
-        x_left[i] = f_tetris->reverse_x[i] / TETRIS_BLOCK_SIZE;
-        y_left[i] = f_tetris->reverse_y[i] / TETRIS_BLOCK_SIZE - 2 ;
+        x_left[i] = (f_tetris->reverse_x[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE;
+        y_left[i] = (f_tetris->reverse_y[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE - 1 ;
 
-        x_right[i] = (f_tetris->reverse_x[i] / TETRIS_BLOCK_SIZE) + 2;
-        y_right[i] = (f_tetris->reverse_y[i] / TETRIS_BLOCK_SIZE) - 3;
+        x_right[i] = (f_tetris->reverse_x[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE;
+        y_right[i] = (f_tetris->reverse_y[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE + 1;
 
-        x_rotate[i] = f_tetris->reverse_x[i] / TETRIS_BLOCK_SIZE + 1;
-        y_rotate[i] = f_tetris->reverse_y[i] / TETRIS_BLOCK_SIZE - 1;
+        x_rotate[i] = (f_tetris->reverse_x[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE - 1;
+        y_rotate[i] = (f_tetris->reverse_y[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE;
 
-        x_down[i] = f_tetris->reverse_x[i] / TETRIS_BLOCK_SIZE + 1;
-        y_down[i] = f_tetris->reverse_y[i] / TETRIS_BLOCK_SIZE - 1;
+        x_down[i] = (f_tetris->reverse_x[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE + 1;
+        y_down[i] = (f_tetris->reverse_y[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE;
 
         if(x_left[i] < 0) x_left[i] = 0;
         if(y_left[i] < 0) y_left[i] = 0;
@@ -1311,17 +1308,17 @@ static void func_tetris_message(size_msg_t msg)
         f_tetris->reverse_x[i] = f_tetris->block[i].y;
         f_tetris->reverse_y[i] = f_tetris->block[i].x;
 
-        x_left[i] = f_tetris->reverse_x[i] / TETRIS_BLOCK_SIZE;
-        y_left[i] = f_tetris->reverse_y[i] / TETRIS_BLOCK_SIZE - 2 ;
+        x_left[i] = (f_tetris->reverse_x[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE;
+        y_left[i] = (f_tetris->reverse_y[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE - 1 ;
 
-        x_right[i] = (f_tetris->reverse_x[i] / TETRIS_BLOCK_SIZE) + 2;
-        y_right[i] = (f_tetris->reverse_y[i] / TETRIS_BLOCK_SIZE) - 3;
+        x_right[i] = (f_tetris->reverse_x[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE;
+        y_right[i] = (f_tetris->reverse_y[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE + 1;
 
-        x_rotate[i] = f_tetris->reverse_x[i] / TETRIS_BLOCK_SIZE + 1;
-        y_rotate[i] = f_tetris->reverse_y[i] / TETRIS_BLOCK_SIZE - 1;
+        x_rotate[i] = (f_tetris->reverse_x[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE - 1;
+        y_rotate[i] = (f_tetris->reverse_y[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE;
 
-        x_down[i] = f_tetris->reverse_x[i] / TETRIS_BLOCK_SIZE + 1;
-        y_down[i] = f_tetris->reverse_y[i] / TETRIS_BLOCK_SIZE - 1;
+        x_down[i] = (f_tetris->reverse_x[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE + 1;
+        y_down[i] = (f_tetris->reverse_y[i] - TETRIS_BLOCK_SIZE)  / TETRIS_BLOCK_SIZE;
 
         if(x_left[i] < 0) x_left[i] = 0;
         if(y_left[i] < 0) y_left[i] = 0;
