@@ -33,7 +33,7 @@
 #define UI_ADD_DIS_BIN                  0//UI_BUF_I341001_28_SET_CARD_SETTINGS_ADD_BIN
 
 #define UI_DEL_EN_BIN                   UI_BUF_I341001_28_SET_CARD_SETTINGS_REDUCE_BIN
-#define UI_DEL_DIS_BIN                  UI_BUF_I341001_28_SET_CARD_SETTINGS_REDUCE_BIN
+//#define UI_DEL_DIS_BIN                  UI_BUF_I341001_28_SET_CARD_SETTINGS_REDUCE_BIN
 
 #define TEXT_COLOR_EN                   COLOR_WHITE
 #define TEXT_COLOR_DIS                  COLOR_WHITE//COLOR_GRAY
@@ -129,6 +129,7 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
                 compo_textbox_t* text_added = (is_create == true)? compo_textbox_create(frm, 20) : compo_getobj_byid(COMPO_ID_TXT_ADDED);
                 compo_textbox_set_align_center(text_added, false);
                 compo_textbox_set_location(text_added, CARD_ADD_TEXT_POS_X, CARD_ADD_TEXT_POS_Y, CARD_ADD_TEXT_WID, CARD_ADD_TEXT_HEI);
+                compo_textbox_set_forecolor(text_added,make_color(0x55,0x55,0x55));
                 compo_textbox_set(text_added, CARD_ADD_TEXT);
                 if (is_create)
                 {
@@ -148,7 +149,8 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
             compo_cardbox_icon_set(card, 0, (i == 0)? UI_UP_DIS_BIN : UI_UP_EN_BIN);
             compo_cardbox_icon_set_visible(card, 0, true);
             compo_cardbox_icon_set_location(card, 1, CO_ELEM_POS_MAP(311+38/2, CARD_HEIGHT/2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 38, 38);
-            compo_cardbox_icon_set(card, 1, (i == 0)? UI_DEL_DIS_BIN : UI_DEL_EN_BIN);
+            widget_set_alpha(card->icon[1], (card_info.added_cnt == 1)? 180 : 0xff);
+            compo_cardbox_icon_set(card, 1,UI_DEL_EN_BIN);
             compo_cardbox_text_set_align_center(card, 0, false);
             compo_cardbox_text_set_location(card, 0, CO_ELEM_POS_MAP(71, CARD_HEIGHT/2-46/2+2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 180, 46);
             compo_cardbox_text_set_forecolor(card, 0, (i == 0)? TEXT_COLOR_DIS : TEXT_COLOR_EN);
@@ -162,6 +164,7 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
                 compo_textbox_t* text_added = (is_create == true || unadd_text_is_create == false)? compo_textbox_create(frm, 20) : compo_getobj_byid(COMPO_ID_TXT_UNADD);
                 compo_textbox_set_align_center(text_added, false);
                 compo_textbox_set_location(text_added, CARD_ADD_TEXT_POS_X, 15+CARD_ADD_TEXT_POS_Y+CARD_ADD_TEXT_HEI+CARD_HEIGHT*i, CARD_ADD_TEXT_WID, CARD_ADD_TEXT_HEI);
+                compo_textbox_set_forecolor(text_added,make_color(0x66,0x66,0x66));
                 compo_textbox_set(text_added, CARD_UNADD_TEXT);
                 compo_textbox_set_visible(text_added, (card_info_tmp.unadd_cnt > 0) ? true : false);
                 if (is_create || unadd_text_is_create == false)
