@@ -1104,7 +1104,7 @@ compo_form_t *func_sport_more_form_create(void)
 {
     compo_form_t *frm = compo_form_create(true);
     ///设置标题栏
-    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
+    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE & 0xFD);
     compo_form_set_title(frm, i18n[STR_MORE_SPORT]);
     int count = (uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM) > 12 ? 12 :(uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM);
     for(u8 i =0; i < count; i++)

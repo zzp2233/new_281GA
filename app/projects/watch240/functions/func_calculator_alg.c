@@ -1,5 +1,6 @@
 #include "include.h"
 #include "func_calculator_alg.h"
+#include "ute_module_systemtime.h"
 
 #define TRACE_EN    1
 
@@ -1442,7 +1443,14 @@ void equal_operation(char *num1, char *num2, char *result)
 
     if (gcal_cb->calc_error)
     {
-        sprintf(result, "%s", "Error");
+        if (uteModuleSystemtimeReadLanguage() != CHINESE_LANGUAGE_ID)
+        {
+            sprintf(result, "%s", "Error");
+        }
+        else
+        {
+            sprintf(result, "%s", "错误");
+        }
     }
     else
     {
