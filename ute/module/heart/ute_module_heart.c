@@ -1772,9 +1772,9 @@ bool uteModuleHeartGetTodayHistoryData(uint8_t *heartHistoryGraph, uint8_t heart
     void *file;
     uint8_t path[40];
     bool result = false;
-    uint8_t *heartHistoryData = (uint8_t *)uteModulePlatformMemoryAlloc(144); // 一天24h的数据，十分钟一条，一共144条
+    uint8_t *heartHistoryData = (uint8_t *)uteModulePlatformMemoryAlloc(288); // 一天24h的数据，十分钟一条，一共144条
     ute_module_systemtime_time_t time;
-    memset(heartHistoryData, 0, 144);
+    memset(heartHistoryData, 0, 288);
     memset(heartHistoryGraph, 0, heartHistoryGraphCount);
     uteModuleSystemtimeGetTime(&time);
     sprintf((char *)&path[0], "%s/%04d%02d%02d", UTE_MODULE_FILESYSTEM_HEART_AUTO_DATA_DIR, time.year, time.month, time.day);
@@ -1782,9 +1782,9 @@ bool uteModuleHeartGetTodayHistoryData(uint8_t *heartHistoryGraph, uint8_t heart
     if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_RDONLY))
     {
         uteModuleFilesystemSeek(file, 4, FS_SEEK_SET);
-        uteModuleFilesystemReadData(file, heartHistoryData, 144);
+        uteModuleFilesystemReadData(file, heartHistoryData, 288);
         uteModuleFilesystemCloseFile(file);
-        uteModuleHeartLoadTodayHistoryData(heartHistoryGraph, heartHistoryGraphCount, heartHistoryData, 144);
+        uteModuleHeartLoadTodayHistoryData(heartHistoryGraph, heartHistoryGraphCount, heartHistoryData, 288);
         result = true;
     }
     else
