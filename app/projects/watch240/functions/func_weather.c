@@ -3678,7 +3678,6 @@ static void func_weather_enter(void)
     compo_page_move_init(f_weather->ptm, func_cb.frm_main->page_body, &info);
     weather_data_Init();
     f_weather->touch_flag = true;
-    f_weather->exit_flag = false;
 #elif GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT || GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
     f_weather->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
     page_move_info_t info =
