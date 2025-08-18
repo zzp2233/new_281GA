@@ -620,6 +620,8 @@ static void func_blood_oxygen_date_refresh(void)
         snprintf(txt_buf,sizeof(txt_buf),"--");
     }
     compo_textbox_set(text_value,txt_buf);
+    area_t txt_leng = widget_text_get_area(text_value->txt);
+    compo_textbox_set_location(text_uint,92+txt_leng.wid,94,100, widget_text_get_max_height());
     compo_textbox_set_visible(text_uint,oxygen_val ? true : false);
     compo_textbox_set_visible(text_tip,oxygen_val ? true : false);
 
@@ -2282,12 +2284,12 @@ static void func_blood_oxygen_button_click(void)
 #endif // GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
-#define TIME_OUT (30)
+#define TIME_OUT (60)
+static int time_count = 0;
 //血氧界面刷新、事件处理
 static void func_blood_oxygen_process(void)
 {
     f_blood_oxygen_t *f_bo = (f_blood_oxygen_t *)func_cb.f_cb;
-    static int time_count = 0;
     if(f_bo == NULL)
     {
         return;
@@ -2302,7 +2304,7 @@ static void func_blood_oxygen_process(void)
         }
         if(f_bo->blood_oxygen_state == BO_STA_TESTING)
         {
-            if (!uteModuleBloodoxygenIsWear() && !uteModuleBloodoxygenIsTesting() &&(time_count / 10 > TIME_OUT / 10))
+            if (!uteModuleBloodoxygenIsWear() && !uteModuleBloodoxygenIsTesting())
             {
                 time_count = 0;
                 //f_bo->blood_oxygen_state = BO_STA_UNWEAR;
@@ -2313,23 +2315,22 @@ static void func_blood_oxygen_process(void)
                 func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
                 return;
             }
-            else if (uteModuleBloodoxygenIsWear() && (time_count / 10 > (TIME_OUT / 2)) && (!bsp_sensor_spo2_data_get()))
-            {
-                time_count = 0;
-                //f_bo->blood_oxygen_state = BO_STA_FAIL;
-                uteModuleBloodoxygenStopSingleTesting();
-                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
-                u8 msg_flag = msgbox(i18n[STR_WEAR_CHECK], NULL, NULL, MSGBOX_MODE_BTN_OK, MSGBOX_MSG_TYPE_NONE);
-                f_bo->blood_oxygen_state = BO_STA_IDLE;
-                func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
-                return;
-            }
-            else if(uteModuleBloodoxygenIsTesting() && uteModuleBloodoxygenIsWear() && bsp_sensor_spo2_data_get() && time_count / 10 >= TIME_OUT)
+            else if (uteModuleBloodoxygenIsWear() && (time_count / 10 > (TIME_OUT / 2)) && bsp_sensor_spo2_data_get())
             {
                 time_count = 0;
                 f_bo->blood_oxygen_state = BO_STA_SUCCSEE;
                 uteModuleBloodoxygenStopSingleTesting();
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+                func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
+                return;
+            }
+            else if(uteModuleBloodoxygenIsTesting() && time_count / 10 >= TIME_OUT&& !bsp_sensor_spo2_data_get())
+            {
+                time_count = 0;
+                uteModuleBloodoxygenStopSingleTesting();
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+                u8 msg_flag = msgbox(i18n[STR_WEAR_CHECK], NULL, NULL, MSGBOX_MODE_BTN_OK, MSGBOX_MSG_TYPE_NONE);
+                f_bo->blood_oxygen_state = BO_STA_IDLE;
                 func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
             }
         }
