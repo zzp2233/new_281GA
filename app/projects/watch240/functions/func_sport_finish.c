@@ -1430,7 +1430,7 @@ compo_form_t *func_sport_finish_form_create(void)
         area_t leng_size = widget_text_get_area(textbox->txt);
 
         memset(txt_buf,0,sizeof(txt_buf));
-        snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KILOMETRE]);
+        snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KM]);
         textbox = compo_textbox_create(frm, strlen(txt_buf));///配速文本
         compo_textbox_set_align_center(textbox, false);
         compo_textbox_set_location(textbox,123 + txt_leng.wid + leng_size.wid,246 + TXT_SPACING * index_space, 130, 40);
@@ -1486,7 +1486,7 @@ compo_form_t *func_sport_finish_form_create(void)
         leng_size = widget_text_get_area(textbox->txt);
 
         memset(txt_buf,0,sizeof(txt_buf));
-        snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KILOMETRE]);
+        snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KM]);
         textbox = compo_textbox_create(frm, strlen(txt_buf));///配速文本
         compo_textbox_set_align_center(textbox, false);
         compo_textbox_set_location(textbox,123 + txt_leng.wid + leng_size.wid,246 + TXT_SPACING * index_space, 130, 40);
@@ -1543,7 +1543,7 @@ compo_form_t *func_sport_finish_form_create(void)
         leng_size = widget_text_get_area(textbox->txt);
 
         memset(txt_buf,0,sizeof(txt_buf));
-        snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KILOMETRE]);
+        snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KM]);
         textbox = compo_textbox_create(frm, strlen(txt_buf));///配速文本
         compo_textbox_set_align_center(textbox, false);
         compo_textbox_set_location(textbox,123 + txt_leng.wid + leng_size.wid,246 + TXT_SPACING * index_space, 130, 40);
