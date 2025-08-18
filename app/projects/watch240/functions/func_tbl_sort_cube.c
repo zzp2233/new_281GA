@@ -139,11 +139,6 @@ static void func_tbl_sort_cube_process(void)
 
 static void func_tbl_sort_cube_icon_click(void)
 {
-    if (sys_cb.dialplate_index != UTE_WATCHS_DIALPLATE_CUBE_INDEX)
-    {
-        return;
-    }
-
     compo_cube_t *cube = compo_getobj_byid(COMPO_ID_CUBE);
     if (cube == NULL)
         return;
