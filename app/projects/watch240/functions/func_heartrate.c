@@ -633,7 +633,7 @@ compo_form_t *func_heartrate_form_create(void)
     for (int i=0; i<24; i++)
     {
         chart_info.x = i*chart_info.width + i*7;
-        chart_info.height = heart_date[i]*1.52;///心率数据转换为柱形条显示数据
+        chart_info.height = heart_date[i]*0.625f;///心率数据转换为柱形条显示数据
         compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x74,0x00));
     }
 
@@ -797,6 +797,7 @@ static void func_blood_heart_date_refresh(void)
     compo_chartbox_t* chart = compo_getobj_byid(COMPO_ID_CHART_VALUE);
     compo_textbox_t *text_tip = compo_getobj_byid(COMPO_ID_TXT_TMEE_TIP);
     compo_textbox_t *text_time = compo_getobj_byid(COMPO_ID_TXT_TMEE);
+    compo_textbox_t *text_uint = compo_getobj_byid(COMPO_ID_PIC_UNIT);
 
     compo_textbox_t *text_sta_value = compo_getobj_byid(COMPO_ID_HEART_STATIC_VALUE_TXT);
     compo_textbox_t *text_static_value = compo_getobj_byid(COMPO_ID_TXT_DATE);
@@ -815,6 +816,10 @@ static void func_blood_heart_date_refresh(void)
         snprintf(txt_buf,sizeof(txt_buf),"--");
     }
     compo_textbox_set(text_value,txt_buf);
+    area_t txt_leng = widget_text_get_area(text_value->txt);
+    compo_textbox_set_location(text_uint,102+txt_leng.wid,106,100, widget_text_get_max_height());
+    compo_textbox_set_visible(text_uint,heart_val ? true : false);
+
     compo_textbox_set_visible(text_tip,heart_val ? true : false);
     memset(txt_buf,0,sizeof(txt_buf));
     uteModuleHeartGetLastTestTime(&time);
@@ -1004,7 +1009,6 @@ static void func_heart_layout_init(u8 state)
             compo_textbox_set_visible(txt_tip,true);
             break;
         case HEART_STA_SUCCSEE:
-            func_blood_heart_date_refresh();
             compo_picturebox_set_visible(picbox,true);
             compo_textbox_set_visible(text_tip,true);
             compo_textbox_set_visible(text_time,true);
@@ -1039,6 +1043,7 @@ static void func_heart_layout_init(u8 state)
             compo_picturebox_set_visible(picbox_gif,false);
             compo_textbox_set_visible(txt_test,false);
             compo_textbox_set_visible(txt_tip,false);
+            func_blood_heart_date_refresh();
             break;
         case HEART_STA_FAIL:
             compo_picturebox_set_visible(picbox,false);
