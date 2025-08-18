@@ -137,7 +137,7 @@
 
 /*! 多击超时时间,wang.luo 2025-08-01 */
 #ifndef UTE_DRV_TOUCH_MULTI_CLICK_TIMEOUT_MS
-#define UTE_DRV_TOUCH_MULTI_CLICK_TIMEOUT_MS 150
+#define UTE_DRV_TOUCH_MULTI_CLICK_TIMEOUT_MS 200
 #endif
 
 /*! 心率sensor选择,wang.luo 2025-04-16 */
