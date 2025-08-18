@@ -338,7 +338,7 @@ static compo_form_t* set_dans_list_creat(void)
     compo_setid(txt,COMPO_ID_TXT_POINT);
 
     compo_button_t * btn_min = compo_button_create(frm);///分钟滑动按钮
-    compo_button_set_location(btn_min,GUI_SCREEN_CENTER_X / 2,75+252/2,GUI_SCREEN_CENTER_X + 30,252);
+    compo_button_set_location(btn_min,is_num ? GUI_SCREEN_CENTER_X / 2 : GUI_SCREEN_CENTER_X,75+252/2,is_num ? (GUI_SCREEN_CENTER_X + 30) : (GUI_SCREEN_WIDTH - 100),252);
     compo_setid(btn_min,COMPO_ID_BTN_MIN_BG);
 
     compo_button_t * btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_28_SET_CONFIRM_BIN);///确定按钮
@@ -374,7 +374,7 @@ static compo_form_t* set_dans_list_creat(void)
         compo_textbox_set_visible(txt,temp);
     }
     btn_min = compo_button_create(frm);///分钟滑动按钮
-    compo_button_set_location(btn_min,GUI_SCREEN_CENTER_X / 2 + GUI_SCREEN_CENTER_X,75+252/2,GUI_SCREEN_CENTER_X,252);
+    compo_button_set_location(btn_min,GUI_SCREEN_CENTER_X / 2 + GUI_SCREEN_CENTER_X,75+252/2,is_num ?GUI_SCREEN_CENTER_X:0,252);
     compo_setid(btn_min,COMPO_ID_BTN_DEC_BG);
 
     if(func_cb.sta == FUNC_SPORT_SUB_SET_LIST)
@@ -456,19 +456,19 @@ static void func_sport_set_time_move(void)
                     if(f_sport_sub_set_list->breathe_min[idx-COMPO_ID_TXT_1] == 21)
                     {
                         compo_textbox_set_font(txt,0);
-                        compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1] + 10);
+                        compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1] + 10+f_sport_sub_set_list->move_dy);
                         snprintf(txt_buf,sizeof(txt_buf),"%s","半马");
                     }
                     else if(f_sport_sub_set_list->breathe_min[idx-COMPO_ID_TXT_1] == 22)
                     {
                         compo_textbox_set_font(txt,0);
-                        compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1] + 10);
+                        compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1] + 10+f_sport_sub_set_list->move_dy);
                         snprintf(txt_buf,sizeof(txt_buf),"%s","全马");
                     }
                     else
                     {
                         compo_textbox_set_font(txt,UI_BUF_0FONT_FONT_NUM_54_BIN);
-                        compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X / 2 + 60,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1]);
+                        compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X / 2 + 60,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1] + f_sport_sub_set_list->move_dy);
                         snprintf(txt_buf,sizeof(txt_buf),"%02d",f_sport_sub_set_list->breathe_min[idx-COMPO_ID_TXT_1]);
                     }
                     is_num = (f_sport_sub_set_list->breathe_min[idx-COMPO_ID_TXT_1] > 20) ? false : true;
@@ -479,6 +479,10 @@ static void func_sport_set_time_move(void)
                     compo_textbox_set_visible(txtbox,is_num);
                     txtbox = compo_getobj_byid(COMPO_ID_TXT_POINT);
                     compo_textbox_set_visible(txtbox,is_num);
+                    compo_button_t * btn_min = compo_getobj_byid(COMPO_ID_BTN_MIN_BG);
+                    compo_button_set_location(btn_min,is_num ? GUI_SCREEN_CENTER_X / 2 : GUI_SCREEN_CENTER_X,75+252/2,is_num ? (GUI_SCREEN_CENTER_X + 30) : (GUI_SCREEN_WIDTH - 100),252);
+                    btn_min = compo_getobj_byid(COMPO_ID_BTN_DEC_BG);
+                    compo_button_set_location(btn_min,GUI_SCREEN_CENTER_X / 2 + GUI_SCREEN_CENTER_X,75+252/2,is_num ?GUI_SCREEN_CENTER_X:0,252);
                 }
                 else
                 {

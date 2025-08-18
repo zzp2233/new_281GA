@@ -36,7 +36,7 @@ compo_form_t *func_measure_ready_form_create(void)
     compo_form_t *frm = compo_form_create(true);
     compo_textbox_t *textbox;
     textbox = compo_textbox_create(frm, strlen(i18n[STR_WEAR_CHECK]));
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,300,180);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y - 102 / 2,300,180);
     compo_textbox_set_multiline(textbox,true);
     compo_textbox_set(textbox, i18n[STR_WEAR_CHECK]);
 
@@ -59,6 +59,9 @@ compo_form_t *func_measuring_form_create(void)
     compo_picturebox_set_pos(pic,GUI_SCREEN_CENTER_X,188/2+57);
     compo_picturebox_cut(pic,0,8);
     compo_setid(pic,COMPO_ID_MEASURING_ARC);
+
+    pic = compo_picturebox_create(frm,UI_BUF_I341001_21_KEY_MEASURE_MEASUREMENT_BIN);
+    compo_picturebox_set_pos(pic,GUI_SCREEN_CENTER_X,188/2+57);
 
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",60);
@@ -159,7 +162,7 @@ compo_form_t *func_fail_form_create(void)
     compo_form_t *frm = compo_form_create(true);
     compo_textbox_t *textbox;
     textbox = compo_textbox_create(frm, strlen(i18n[STR_WEAR_CHECK]));
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,300,180);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y - 102 / 2,300,180);
     compo_textbox_set_multiline(textbox,true);
     compo_textbox_set(textbox, i18n[STR_WEAR_CHECK]);
 
