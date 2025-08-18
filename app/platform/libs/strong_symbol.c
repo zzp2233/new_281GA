@@ -709,7 +709,11 @@ AT(.text.gui)
 WEAK bool os_gui_draw_w4_done_hook(void)
 {
     u32 ticks = tick_get();
-    if (tick_check_expire(ticks, 1000) || uteDrvScreenEsdTeIntErrorCheckIsErrorState())
+    if (tick_check_expire(ticks, 1000)
+#if UTE_DRV_SCREEN_ESD_TE_INT_ERROR_RESET_SUPPORT
+        || uteDrvScreenEsdTeIntErrorCheckIsErrorState()
+#endif
+       )
     {
         return false;
     }

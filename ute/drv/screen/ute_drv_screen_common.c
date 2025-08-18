@@ -602,7 +602,7 @@ __SCREEN_COMMON void uteDrvScreenEsdTeIntErrorCheckCntReset(void)
 
 __SCREEN_COMMON bool uteDrvScreenEsdTeIntErrorCheckIsErrorState(void)
 {
-    if(screenEsdTeIntErrorCheckCnt >= 3)
+    if(screenEsdTeIntErrorCheckCnt >= 2)
     {
         return true;
     }
