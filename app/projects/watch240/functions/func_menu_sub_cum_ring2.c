@@ -180,7 +180,7 @@ static const compo_rings_item_t tbl_menu_skyrer[] =
     { .func_sta = FUNC_FLASHLIGHT,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FLASHLIGHT_BIN,      .str_id= STR_FLASHLIGHT}, //手电筒
 #endif
 #if UTE_MODULE_SCREENS_CAMERA_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
-    { .func_sta = FUNC_CAMERA,                .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PHOTO_BIN,          .str_id=STR_CAMERA},     //遥控拍照
+    { .func_sta = FUNC_CAMERA,                .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PHOTO_BIN,           .str_id=STR_CAMERA},     //遥控拍照
 #endif
 #if UTE_MODULE_SCREENS_CALCULATOR_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
     { .func_sta = FUNC_CALCULATOR,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_CALCULATOR_BIN,      .str_id= STR_CALCULATOR}, //计算器
@@ -261,7 +261,7 @@ compo_form_t *func_menu_sub_cum_ring2_form_create(void)
     compo_setid(text, COMPO_ID_APP_TXT);
 #if 1//UTE_MENU_STYLE_CUM_RING2_TRIANGLE_PIC
     compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_POINT_BIN);
-    compo_picturebox_set_pos(picbox, GUI_SCREEN_WIDTH * 0.25, GUI_SCREEN_CENTER_Y);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_WIDTH * 0.25 + 6, GUI_SCREEN_CENTER_Y);
     compo_picturebox_set_visible(picbox, false);
     compo_setid(picbox, COMPO_ID_SHAPE_POINT);
 #else
@@ -541,7 +541,7 @@ static void func_menu_sub_skyrer_icon_party_update(compo_rings_t *rings)
         {
             if (abs(angle - tbl_party_angle[k]) <= 50)
             {
-                s16 x = SKYRER_CENX * 2 * tal_party[0].sgnx / 10;
+                s16 x = SKYRER_CENX * 2 * tal_party[0].sgnx / 10 + 8;
                 s16 y = SKYRER_CENY * 2 * tal_party[0].sgny / 10;
                 if (func_cb.sta == FUNC_MENU && func_cb.menu_style == MENU_STYLE_CUM_RING2)
                 {

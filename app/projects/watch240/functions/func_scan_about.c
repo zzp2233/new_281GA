@@ -3,17 +3,16 @@
 
 #if UTE_MODULE_SCREENS_SCAN_ABOUT_SUPPORT
 
-#if TRACE_EN
-#define TRACE(...)              printf(__VA_ARGS__)
-#else
-#define TRACE(...)
-#endif
 typedef struct f_scan_about_t_
 {
     page_tp_move_t *ptm;
     u16 hei_page;
 } f_scan_about_t;
 
+enum
+{
+    COMPO_ID_BTN_SKIP = 1,
+};
 
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 compo_form_t *func_scan_about_form_create(void)
@@ -21,8 +20,17 @@ compo_form_t *func_scan_about_form_create(void)
     compo_form_t *frm = compo_form_create(true);
 
     //设置标题栏
-    compo_form_set_title(frm, i18n[STR_DECLARE]);
-    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
+    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_ICON);
+    compo_form_set_title_icon(frm, UI_BUF_I341001_1_START_RETURN_BIN);
+    compo_textbox_t *title = compo_textbox_create_for_page(frm, frm->page, strlen(i18n[STR_DECLARE]));
+    compo_textbox_set_align_center(title, false);
+    compo_textbox_set_location(title, FORM_TITLE_LEFT + 21, GUI_SCREEN_HEIGHT / 8 - FORM_TITLE_HEIGHT, GUI_SCREEN_CENTER_X + GUI_SCREEN_CENTER_X / 4 - FORM_TITLE_LEFT, 50);
+    compo_textbox_set(title, i18n[STR_DECLARE]);
+
+    compo_button_t *btn = compo_button_create(frm);
+    compo_button_set_location(btn, 35, 33, 70, 66);
+    compo_setid(btn, COMPO_ID_BTN_SKIP);
+
     compo_textbox_t *textbox;
     u16 hei = 0;
     char buff[500] = {0};
@@ -57,6 +65,21 @@ compo_form_t *func_scan_about_form_create(void)
 
     return frm;
 }
+#endif
+
+static void func_scan_about_click_handler(void)
+{
+    int id = compo_get_button_id();
+    switch (id)
+    {
+        case COMPO_ID_BTN_SKIP:
+            uteTaskGuiStartScreen(FUNC_POWER_ON_SCAN, 0, __func__);
+            break;
+
+        default:
+            break;
+    }
+}
 
 static void func_scan_about_message(size_msg_t msg)
 {
@@ -64,6 +87,9 @@ static void func_scan_about_message(size_msg_t msg)
 
     switch (msg)
     {
+        case MSG_CTP_CLICK:
+            func_scan_about_click_handler();
+            break;
         case MSG_CTP_TOUCH:
             if(f_scan_about->ptm)
             {
@@ -88,7 +114,6 @@ static void func_scan_about_process(void)
     }
     func_process();
 }
-#endif
 
 //创建界面
 static void func_scan_about_enter(void)
