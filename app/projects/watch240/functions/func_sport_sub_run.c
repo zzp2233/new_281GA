@@ -2418,6 +2418,7 @@ typedef struct f_sport_sub_run_t_
     bool        sport_run_state_updata_flag;
     bool        ble_state;
     u16         count_time;
+    bool        sport_less_time;
 } f_sport_sub_run_t;
 
 enum
@@ -3445,6 +3446,7 @@ static void func_sport_sub_run_updata(void)
 
         if(txt_time != NULL)
         {
+            f_sleep->sport_less_time = (data->totalSportTime < 60) ? true : false;
             memset(txt_buf,0,sizeof(txt_buf));
             snprintf(txt_buf,sizeof(txt_buf),"%02d:%02d:%02d",(uint16_t)data->totalSportTime / 3600,(uint16_t)((data->totalSportTime) % 3600) / 60,(uint16_t)(data->totalSportTime) % 60);
             compo_textbox_set(txt_time, txt_buf);
@@ -7919,7 +7921,17 @@ static void func_sport_sub_run_process(void)
             int res=0;
             bool sport_flag = uteModuleSportMoreSportsIsLessData();
             // sport_flag ^= 1;
-            if (sport_flag)
+            if(f_sport_sub_run->sport_less_time)
+            {
+                res = msgbox(i18n[STR_SPORT_END_TIP], NULL, NULL, MSGBOX_MODE_BTN_YESNO, MSGBOX_MSG_TYPE_SPORT);
+                if (res == MSGBOX_RES_OK)
+                {
+                    uteModuleSportStopMoreSports();                             //通知APP退出运动
+                    func_cb.sta = FUNC_SPORT;
+                    sport_start_flag = false;
+                }
+            }
+            else if (sport_flag)
             {
                 res = msgbox(i18n[STR_SPORT_EXIT_MSG2], NULL, NULL, MSGBOX_MODE_BTN_YESNO, MSGBOX_MSG_TYPE_SPORT);
                 if (res == MSGBOX_RES_OK)
