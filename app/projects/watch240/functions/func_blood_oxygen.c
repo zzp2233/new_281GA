@@ -370,7 +370,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
 
     compo_textbox_t *textbox;
     widget_page_t *widget_page = widget_page_create(frm->page_body);
-    widget_set_location(widget_page, GUI_SCREEN_CENTER_X,146,GUI_SCREEN_WIDTH,70);
+    widget_set_location(widget_page, GUI_SCREEN_CENTER_X,154,GUI_SCREEN_WIDTH,70);
     widget_page_scale_to(widget_page,GUI_SCREEN_WIDTH * 0.8,70 * 0.8);
 
     textbox = compo_textbox_create_for_page(frm,widget_page, 30);
