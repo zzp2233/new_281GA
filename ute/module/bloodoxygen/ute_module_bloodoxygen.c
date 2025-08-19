@@ -1048,12 +1048,12 @@ bool uteModuleBloodoxygenGetTodayHistoryData(uint8_t *Bloodoxygen, uint8_t Blood
     UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s", __func__);
     void *file;
     uint8_t path[40];
-    uint8_t BloodoxygenHistoryData[144]; //一天24h的数据，十分钟一条，一共144条
-    uint8_t tempBloodoxygenHistoryData[6 * 24 + 4];
+    uint8_t BloodoxygenHistoryData[288]; //一天24h的数据，十分钟一条，一共144条
+    uint8_t tempBloodoxygenHistoryData[12 * 24 + 4];
     uint16_t buffSize = 6 * 24 + 4;
     ute_module_systemtime_time_t time;
     memset(&Bloodoxygen[0], 0, BloodoxygenCount);
-    memset(BloodoxygenHistoryData, 0, 144);
+    memset(BloodoxygenHistoryData, 0, 288);
     uteModuleSystemtimeGetTime(&time);
     sprintf((char *)&path[0], "%s/%04d%02d%02d", UTE_MODULE_FILESYSTEM_BLOODOXYGEN_AUTO_DATA_DIR, time.year, time.month, time.day);
     UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,read file=%s", __func__, &path[0]);
@@ -1061,8 +1061,8 @@ bool uteModuleBloodoxygenGetTodayHistoryData(uint8_t *Bloodoxygen, uint8_t Blood
     {
         uteModuleFilesystemReadData(file, tempBloodoxygenHistoryData, buffSize);
         uteModuleFilesystemCloseFile(file);
-        memcpy(BloodoxygenHistoryData, &tempBloodoxygenHistoryData[4], 144);
-        uteModuleBloodoxygenSetBloodoxygenHistoryGraph(Bloodoxygen, BloodoxygenCount, BloodoxygenHistoryData, 144);
+        memcpy(BloodoxygenHistoryData, &tempBloodoxygenHistoryData[4], 288);
+        uteModuleBloodoxygenSetBloodoxygenHistoryGraph(Bloodoxygen, BloodoxygenCount, BloodoxygenHistoryData, 288);
         return true;
     }
     else
