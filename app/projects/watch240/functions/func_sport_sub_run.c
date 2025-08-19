@@ -2927,7 +2927,7 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
     compo_form_t *frm = compo_form_create(true);
     //设置标题栏
     compo_form_set_title(frm,i18n[STR_HEART_RATE_RANGE]);
-    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
+    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE & 0xFD);
     compo_picturebox_t* pic = NULL;
     for(u8 i = 0; i < 5; i++)
     {
