@@ -1023,21 +1023,42 @@ u32 func_sport_get_ui(u8 sport_idx)
     return 0;
 }
 
-static void get_sport_taget_text(compo_listbox_item_t *list)
+void get_sport_taget_txt(compo_listbox_t *list,u8 i,char *txt)
 {
-    for(u8 i; i < SPORT_MAIN_NUM; i++)
+    char txt_buf[30];
+    uteModuleSportTargetMoreGetMoreFromIndex(i);
+    u8 state = uteModuleSportTargetGetIsNoTarget();
+    memset(txt_buf,0,sizeof(txt_buf));
+    switch(state)
     {
-        uteModuleSportTargetMoreGetMoreFromIndex(i + 1);
-        if(uteModuleSportTargetGetIsNoTarget())
+        case SPORT_TARGET_DISTANCE_SET:
         {
-            list[i].str_idx1 = STR_SET_GOAL;
+            int dans_t = uteModuleSportTargetGetDistanceGoal() / 1000;
+            int dans_s = (uteModuleSportTargetGetDistanceGoal() % 1000 / 100);
+            snprintf(txt_buf,sizeof(txt_buf),"%d.%d%s",dans_t,dans_s,i18n[STR_KM]);
         }
-        else
+        break;
+        case SPORT_TARGET_TIME_SET:
         {
-            list[i].str_idx1 = STR_NO_GOAL;//无目标
+            int time = uteModuleSportTargetGetTimeGoal() / 60;
+            snprintf(txt_buf,sizeof(txt_buf),"%d%s",time,i18n[STR_MINUTE]);
         }
+        break;
+        case SPORT_TARGET_KCAL_SET:
+        {
+            int kcal = uteModuleSportTargetGetKcalGoal();
+            snprintf(txt_buf,sizeof(txt_buf),"%d%s",kcal,i18n[STR_KCAL]);
+        }
+        break;
+        default:
+        {
+            snprintf(txt_buf,sizeof(txt_buf),"%s",i18n[STR_NO_GOAL]);
+        }
+        break;
     }
+    memcpy(txt,txt_buf,sizeof(txt_buf));
 }
+
 static compo_form_t* __this = NULL;
 compo_listbox_item_t tbl_sport_main_list[SPORT_MAIN_NUM];
 //创建运动窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
@@ -1056,7 +1077,6 @@ compo_form_t *func_sport_form_create(void)
     compo_form_set_title(frm, i18n[STR_SPORTS]);
     //新建菜单列表
     compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN);
-    get_sport_taget_text(tbl_sport_main_list);
 #if UTE_MODULE_SPORT_HUNDRED_SUPPORT
     compo_listbox_set(listbox, tbl_sport_main_list, SPORT_MAIN_NUM);
     printf("line %d listbox->icon_area = %d\n",__LINE__,listbox->icon_area.wid);

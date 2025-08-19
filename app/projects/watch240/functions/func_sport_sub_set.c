@@ -152,7 +152,7 @@ compo_form_t *func_sport_sub_set_form_create(void)
     textbox = compo_textbox_create(frm, 20);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,120,190,150, widget_text_get_max_height());
-    compo_textbox_set(textbox,uteModuleSportTargetGetIsNoTarget() ? i18n[STR_SET_GOAL]:i18n[STR_NO_GOAL]);
+    compo_textbox_set(textbox,i18n[STR_SET_GOAL]);
     txt_leng = widget_text_get_area(textbox->txt);
 
     pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_2_MOTION_TARGET_NEXT_BIN);

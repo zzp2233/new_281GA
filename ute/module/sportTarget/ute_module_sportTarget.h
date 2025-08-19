@@ -1,6 +1,6 @@
 /**
 *@file
-*@brief        ÔË¶¯Ä¿±êÉèÖÃ´¦ÀíÄ£¿é
+*@brief        ï¿½Ë¶ï¿½Ä¿ï¿½ï¿½ï¿½ï¿½ï¿½Ã´ï¿½ï¿½ï¿½Ä£ï¿½ï¿½
 *@details
 *@author       dengli.lu
 *@date       2022-03-08
@@ -12,7 +12,7 @@
 #include "ute_project_config.h"
 #include "ute_module_platform.h"
 
-/*ÔË¶¯Ä¿±êÉèÖÃ±£´æ*/
+/*ï¿½Ë¶ï¿½Ä¿ï¿½ï¿½ï¿½ï¿½ï¿½Ã±ï¿½ï¿½ï¿½*/
 #define UTE_MODULE_FILESYSTEM_MORE_SPORTS_TARGET_DATA "systemparam/moreSportTarget"
 #if APP_MODULE_SCREENS_TARGET_MORE_SUPPORT
 #define UTE_MODULE_FILESYSTEM_MORE_SPORTS_TARGET_SET_DATA "systemparam/SportTargetSet"
@@ -20,20 +20,20 @@
 
 typedef struct
 {
-    uint32_t sportDistanceTargeCnt;//Ã×
-    bool isSportDistanceTargetNotify;//Ä¿±ê¾àÀëÌáÐÑ
-    bool isSportDistanceTargetHasNotify;//Ä¿±êÊ±¾àÀëÒÑ¾­ÌáÐÑ¹ý
+    uint32_t sportDistanceTargeCnt;//ï¿½ï¿½
+    bool isSportDistanceTargetNotify;//Ä¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    bool isSportDistanceTargetHasNotify;//Ä¿ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Ñ¾ï¿½ï¿½ï¿½ï¿½Ñ¹ï¿½
     uint32_t sportTimeTargetSec;
-    bool isSportTimeTargetNotify;//Ä¿±êÊ±¼äÌáÐÑ
-    bool isSportTimeTargetHasNotify;//Ä¿±êÊ±¼äÒÑ¾­ÌáÐÑ¹ý
+    bool isSportTimeTargetNotify;//Ä¿ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    bool isSportTimeTargetHasNotify;//Ä¿ï¿½ï¿½Ê±ï¿½ï¿½ï¿½Ñ¾ï¿½ï¿½ï¿½ï¿½Ñ¹ï¿½
     uint16_t sportKcalTarget;
     bool isSportKcalTargetNotify;
     bool isSportKcalTargetHasNotify;
-    bool isSportOneHourNotify;//ÔË¶¯Ò»Ð¡Ê±ÌáÐÑ
+    bool isSportOneHourNotify;//ï¿½Ë¶ï¿½Ò»Ð¡Ê±ï¿½ï¿½ï¿½ï¿½
     bool isSportOneHourHasNotify;
-    bool isSportOneKmNotify;//ÔË¶¯Ò»Ç§Ã×ÌáÐÑ
+    bool isSportOneKmNotify;//ï¿½Ë¶ï¿½Ò»Ç§ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
     bool isSportOneKmHasNotify;
-    bool isNoTarget;//ÎÞÄ¿±ê
+    uint8_t isNoTarget;//ï¿½ï¿½Ä¿ï¿½ï¿½
     uint8_t editStatus;
     uint8_t showType;
     uint8_t showIndex;
@@ -42,24 +42,24 @@ typedef struct
 #if APP_MODULE_SCREENS_TARGET_MORE_SUPPORT
 typedef struct
 {
-    uint32_t sportDistanceTargeCnt;//Ã×
+    uint32_t sportDistanceTargeCnt;//ï¿½ï¿½
     uint32_t sportTimeTargetSec;
     uint16_t sportKcalTarget;
-    bool isNoTarget;//ÎÞÄ¿±ê
+    uint8_t isNoTarget;//ï¿½ï¿½Ä¿ï¿½ï¿½
     uint8_t showType;
 } ute_module_sport_target_set_data_t;
 #endif
 
 typedef enum
 {
-    SPORT_TARGET_IDLE = 0,    //ÏÔÊ¾ÔË¶¯Ä¿±ê¿ªÊ¼½çÃæ
-    SPORT_TARGET_SELECT = 1,            //ÏÔÊ¾ÔË¶¯Ä¿±êÑ¡Ôñ½çÃæ
-    SPORT_TARGET_DISTANCE_SET = 2,      //ÏÔÊ¾ÔË¶¯Ä¿±ê¾àÀëÉèÖÃ½çÃæ
-    SPORT_TARGET_TIME_SET = 3,          //ÏÔÊ¾ÔË¶¯Ä¿±êÊ±¼äÉèÖÃ½çÃæ
-    SPORT_TARGET_KCAL_SET = 4,          //ÏÔÊ¾ÔË¶¯Ä¿±ê¿¨Â·ÀïÉèÖÃ½çÃæ
-    SPORT_TARGET_HEART_INFO = 5,          //ÏÔÊ¾Åå´÷²âÊÔÐÄÂÊ
-    SPORT_TARGET_START = 6,          //¿ªÊ¼ÔË¶¯
-} sport_target_edit_status; //ÓÃÓÚÅÐ¶ÏÄ¿Ç°ÏÔÊ¾ÄÄ¸ö×´Ì¬
+    SPORT_TARGET_IDLE = 0,    //ï¿½ï¿½Ê¾ï¿½Ë¶ï¿½Ä¿ï¿½ê¿ªÊ¼ï¿½ï¿½ï¿½ï¿½
+    SPORT_TARGET_SELECT = 1,            //ï¿½ï¿½Ê¾ï¿½Ë¶ï¿½Ä¿ï¿½ï¿½Ñ¡ï¿½ï¿½ï¿½ï¿½ï¿½
+    SPORT_TARGET_DISTANCE_SET = 2,      //ï¿½ï¿½Ê¾ï¿½Ë¶ï¿½Ä¿ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Ã½ï¿½ï¿½ï¿½
+    SPORT_TARGET_TIME_SET = 3,          //ï¿½ï¿½Ê¾ï¿½Ë¶ï¿½Ä¿ï¿½ï¿½Ê±ï¿½ï¿½ï¿½ï¿½ï¿½Ã½ï¿½ï¿½ï¿½
+    SPORT_TARGET_KCAL_SET = 4,          //ï¿½ï¿½Ê¾ï¿½Ë¶ï¿½Ä¿ï¿½ê¿¨Â·ï¿½ï¿½ï¿½ï¿½ï¿½Ã½ï¿½ï¿½ï¿½
+    SPORT_TARGET_HEART_INFO = 5,          //ï¿½ï¿½Ê¾ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+    SPORT_TARGET_START = 6,          //ï¿½ï¿½Ê¼ï¿½Ë¶ï¿½
+} sport_target_edit_status; //ï¿½ï¿½ï¿½ï¿½ï¿½Ð¶ï¿½Ä¿Ç°ï¿½ï¿½Ê¾ï¿½Ä¸ï¿½×´Ì¬
 
 void uteModuleSportTargetInit(void);
 void uteModuleSportTargetReadConfig(void);
@@ -93,8 +93,8 @@ void uteModuleSportTargetSetOneKmNotify(bool isSportOneKmNotify);
 bool uteModuleSportTargetGetOneKmNotify(void);
 void uteModuleSportTargetSetOneKmHasNotify(bool isSportOneKmHasNotify);
 bool uteModuleSportTargetGetOneKmHasNotify(void);
-void uteModuleSportTargetSetIsNoTarget(bool isNoTarget);
-bool uteModuleSportTargetGetIsNoTarget(void);
+void uteModuleSportTargetSetIsNoTarget(uint8_t isNoTarget);
+uint8_t uteModuleSportTargetGetIsNoTarget(void);
 void uteModuleSportTargetSetEditStatus(uint8_t status);
 uint8_t uteModuleSportTargetGetEditStatus(void);
 void uteModuleSportTargetSetShowType(uint8_t type);

@@ -396,7 +396,7 @@ static compo_form_t* set_dans_list_creat(void)
 compo_form_t *func_sport_sub_set_list_form_create(void)
 {
     compo_form_t *frm;
-    uteModuleSportTargetMoreGetMoreFromIndex(uteModuleSportTargetGetShowIndex());
+    uteModuleSportTargetMoreGetMoreFromIndex(uteModuleSportTargetGetShowIndex() - 1);
     switch(sport_get_mode())
     {
         case SET_TIME_MODE:
@@ -638,7 +638,6 @@ static void func_sport_sub_set_list_message(size_msg_t msg)
             if(id == COMPO_ID_BTN_SURE)
             {
                 func_sport_set_icon_click();                //单击图标
-                uteModuleSportTargetSetIsNoTarget(true);
             }
             break;
         default:
