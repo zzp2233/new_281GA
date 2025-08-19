@@ -526,7 +526,18 @@ void compo_listbox_update(compo_listbox_t *listbox)
         if (listbox->flag_text_modify == 0)         //默认用i18n里的文本内容
         {
             widget_text_set(listbox->item_text[i], i18n[item->str_idx]);
-            widget_text_set(listbox->item_text2[i], i18n[item->str_idx1]);
+            if(listbox->style == COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN)
+            {
+                char text_box[30];
+                memset(text_box,0,sizeof(text_box));
+                extern void get_sport_taget_txt(compo_listbox_t *list,u8 i,char *txt);
+                get_sport_taget_txt(listbox,listbox->item_idx[i],text_box);
+                widget_text_set(listbox->item_text2[i],text_box);
+            }
+            else
+            {
+                widget_text_set(listbox->item_text2[i], i18n[item->str_idx1]);
+            }
         }
         else if (listbox->flag_text_modify == 1)
         {

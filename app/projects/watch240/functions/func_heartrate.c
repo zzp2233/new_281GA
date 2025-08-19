@@ -1141,7 +1141,7 @@ static void func_heartrate_refresh(void)
                 index_pic > 19 ? (index_pic = 0) : index_pic;
                 compo_picturebox_cut(picbox_gif, index_pic, 20);
                 time_count++;
-                if (!uteModuleHeartIsWear())
+                if (!uteModuleHeartIsWear()&& (time_count / 10 > 0))
                 {
                     time_count = 0;
                     f_heartrate->heart_state = HEART_STA_UNWEAR;

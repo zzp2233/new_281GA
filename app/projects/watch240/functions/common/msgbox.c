@@ -1477,7 +1477,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_animation_set_pos(animation, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);  //需要更替为弹窗图标
                 compo_animation_set_radix(animation, 12);
                 compo_animation_set_interval(animation, 100);
-                compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_RING_PHONE_BIN);
+                compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_ICON_WATCH_BIN);
                 compo_picturebox_set_pos(picbox,GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
 
 
@@ -4216,6 +4216,15 @@ static void msgbox_message(size_msg_t msg)
                     msg_cb->flag_animation = true;
                     msg_cb->flag_entering = false;
                 }
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+                else if(sys_cb.cover_index == REMIND_COVER_FIND_WATCH && msg_cb->msg_type == MSGBOX_MSG_TYPE_REMIND_COVER)
+                {
+                    uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_DRV_MOTOR_STOP, 1);
+                    msg_cb->flag_animation = true;
+                    msg_cb->flag_entering = false;
+                    msg_cb->res = MSGBOX_RES_TIMEOUT_EXIT;
+                }
+#endif
                 else
                 {
                     msgbox_button_click();                         //单击按钮

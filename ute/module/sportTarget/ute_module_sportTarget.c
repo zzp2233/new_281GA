@@ -86,7 +86,7 @@ void uteModuleSportTargetReadConfig(void)
 void uteModuleSportTargetSaveData(void)
 {
 #if APP_MODULE_SCREENS_TARGET_MORE_SUPPORT
-    uteModuleSportTargetMoreSetMoreFromIndex(uteModuleSportTargetData.showIndex);
+    uteModuleSportTargetMoreSetMoreFromIndex(uteModuleSportTargetData.showIndex - 1);
 #else
     /*! 保存到文件，dengli.lu, 2022-04-24*/
     void *file;
@@ -320,7 +320,7 @@ uint8_t uteModuleSportTargetGetShowIndex(void)
 void uteModuleSportTargetSetDistanceGoal(uint32_t sportDistanceTargeCnt)
 {
     uteModuleSportTargetData.sportDistanceTargeCnt = sportDistanceTargeCnt;
-    uteModuleSportTargetData.isNoTarget = false;
+    uteModuleSportTargetData.isNoTarget = SPORT_TARGET_DISTANCE_SET;
     uteModuleSportTargetSaveData();
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,portDistanceTargetMi = %d", __func__,uteModuleSportTargetData.sportDistanceTargeCnt);
 }
@@ -388,7 +388,7 @@ bool uteModuleSportTargetGetDistanceGoalHasNotify(void)
 void uteModuleSportTargetSetTimeGoal(uint32_t sportTimeTargetSec)
 {
     uteModuleSportTargetData.sportTimeTargetSec = sportTimeTargetSec;
-    uteModuleSportTargetData.isNoTarget = false;
+    uteModuleSportTargetData.isNoTarget = SPORT_TARGET_TIME_SET;
     uteModuleSportTargetSaveData();
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,sportTimeTargetSec = %d", __func__,uteModuleSportTargetData.sportTimeTargetSec);
 }
@@ -453,7 +453,7 @@ bool uteModuleSportTargetGetTimeGoalHasNotify(void)
 void uteModuleSportTargetSetKcalGoal(uint16_t sportKcalTarget)
 {
     uteModuleSportTargetData.sportKcalTarget = sportKcalTarget;
-    uteModuleSportTargetData.isNoTarget = false;
+    uteModuleSportTargetData.isNoTarget = SPORT_TARGET_KCAL_SET;
     uteModuleSportTargetSaveData();
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,sportKcalTarget = %d", __func__,uteModuleSportTargetData.sportKcalTarget);
 }
@@ -594,7 +594,7 @@ bool uteModuleSportTargetGetOneKmHasNotify(void)
 *@author      dengli.lu
 *@date       2022-03-08
 */
-void uteModuleSportTargetSetIsNoTarget(bool isNoTarget)
+void uteModuleSportTargetSetIsNoTarget(uint8_t isNoTarget)
 {
     uteModuleSportTargetData.isNoTarget = isNoTarget;
     uteModuleSportTargetSaveData();
@@ -605,7 +605,7 @@ void uteModuleSportTargetSetIsNoTarget(bool isNoTarget)
 *@author      dengli.lu
 *@date       2022-03-08
 */
-bool uteModuleSportTargetGetIsNoTarget(void)
+uint8_t uteModuleSportTargetGetIsNoTarget(void)
 {
     return uteModuleSportTargetData.isNoTarget;
 }

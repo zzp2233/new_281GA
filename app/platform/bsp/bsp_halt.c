@@ -63,7 +63,14 @@ void halt(u32 halt_no)
 
     halt_err_set(halt_no);
 #if UTE_HARDFAULT_SILENT_RESTART_SUPPORT
-    gui_sleep();
+    if(halt_do(halt_no))
+    {
+        gui_halt(halt_no);
+    }
+    else
+    {
+        gui_sleep();
+    }
 #else
     gui_halt(halt_no);
 #endif
