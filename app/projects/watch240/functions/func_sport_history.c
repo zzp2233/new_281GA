@@ -303,10 +303,12 @@ compo_form_t *func_sport_history_summary_form_create(void)
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_5_EXERCISING_ICON_KCAL_BIN);
     compo_picturebox_set_location(picbox, 20 + 66 / 2, 90 + 66 / 2 + SPACE_Y,66,66);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_TOAL_CALORIES]));
+    textbox = compo_textbox_create(frm, 30);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,113,86 + SPACE_Y,240,40);
-    compo_textbox_set(textbox, i18n[STR_TOAL_CALORIES]);
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%s(%s)",i18n[STR_TOAL_CALORIES],i18n[STR_KCAL]);
+    compo_textbox_set(textbox, txt_buf);
 
     /*运动时长->数据*/
     memset(txt_buf,0,sizeof(txt_buf));
