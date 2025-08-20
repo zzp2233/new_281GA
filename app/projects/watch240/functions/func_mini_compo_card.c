@@ -22,7 +22,7 @@
 #define CARD_HEIGHT     158
 #define CARD_GAP        14
 
-#define CARD_SCALE_START_POS            (CARD_START_POS_Y+CARD_HEIGHT)//350                                                                     //卡片开始缩小位置
+#define CARD_SCALE_START_POS            (CARD_START_POS_Y+CARD_HEIGHT + 40)//350                                                                     //卡片开始缩小位置
 #define CARD_SCALE_STOP_POS             (CARD_SCALE_START_POS+70)//400                                                                     //卡片停止缩小位置
 #define CARD_SCALE_STOP_Y               (CARD_SCALE_STOP_POS + 156 * 2)                                         //卡片停止缩小实际位置（越大缩小越慢，可见叠加越多）
 #define CARD_WIDTH_MIN                  200                                                                     //卡片缩小的最小宽度
