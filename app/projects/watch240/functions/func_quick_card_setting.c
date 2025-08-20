@@ -61,7 +61,7 @@ static const card_info_t card_info_raw =
         [0]  = {STR_EVREY_DAY_ACTIVITY,  FUNC_ACTIVITY},
         [1]  = {STR_MUSIC,               FUNC_BT},
         [2]  = {STR_HEART_RATE,          FUNC_HEARTRATE},
-        [3]  = {STR_BLOOD_OXYGEN_UINT,   FUNC_BLOOD_OXYGEN},
+        [3]  = {STR_BLOOD_OXYGEN,   FUNC_BLOOD_OXYGEN},
         [4]  = {STR_STRESS,              FUNC_PRESSURE},
         [5]  = {STR_ALARM_CLOCK,         FUNC_ALARM_CLOCK},
         [6]  = {STR_WEATHER,             FUNC_WEATHER},
@@ -149,7 +149,7 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
             compo_cardbox_icon_set(card, 0, (i == 0)? UI_UP_DIS_BIN : UI_UP_EN_BIN);
             compo_cardbox_icon_set_visible(card, 0, true);
             compo_cardbox_icon_set_location(card, 1, CO_ELEM_POS_MAP(311+38/2, CARD_HEIGHT/2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 38, 38);
-            widget_set_alpha(card->icon[1], (card_info.added_cnt == 1)? 180 : 0xff);
+            widget_set_alpha(card->icon[1], (card_info.added_cnt == 1)? 120 : 0xff);
             compo_cardbox_icon_set(card, 1,UI_DEL_EN_BIN);
             compo_cardbox_text_set_align_center(card, 0, false);
             compo_cardbox_text_set_location(card, 0, CO_ELEM_POS_MAP(71, CARD_HEIGHT/2-46/2+2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 180, 46);
@@ -188,7 +188,8 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
             compo_cardbox_icon_set(card, 0, (i == 0)? UI_UP_DIS_BIN : UI_UP_EN_BIN);
             compo_cardbox_icon_set_visible(card, 0, false);
             compo_cardbox_icon_set_location(card, 1, CO_ELEM_POS_MAP(311+38/2, CARD_HEIGHT/2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 38, 38);
-            compo_cardbox_icon_set(card, 1, (card_info.added_cnt >= MAX_SHOW_CNT)? UI_ADD_DIS_BIN : UI_ADD_EN_BIN);
+            compo_cardbox_icon_set(card, 1, UI_ADD_EN_BIN);
+            widget_set_alpha(card->icon[1], (card_info.added_cnt >= MAX_SHOW_CNT)? 120 : 0xff);
             compo_cardbox_text_set_align_center(card, 0, false);
             compo_cardbox_text_set_location(card, 0, CO_ELEM_POS_MAP(19, CARD_HEIGHT/2-46/2+2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 180, 46);
             compo_cardbox_text_set_forecolor(card, 0, (i == 0)? TEXT_COLOR_DIS : TEXT_COLOR_EN);
