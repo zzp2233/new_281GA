@@ -2748,7 +2748,7 @@ static void func_activity_disp_handle(void)
             }
         }
         u8 pic_dis = totalStepCnt_handle!=0 ? (100/(totalStepCnt_handle)/10 ) : 0;
-        compo_picturebox_cut(arc_time,pic_dis,11);
+        compo_picturebox_cut(arc_step,pic_dis,11);
 
         pic_dis = (targetNotifyData.todayKcalTarget!=0 )? \
                   (uteModuleSportGetCurrDayKcalData() * 100 /targetNotifyData.todayKcalTarget /10) : 0;
@@ -2758,7 +2758,7 @@ static void func_activity_disp_handle(void)
         pic_dis = (targetNotifyData.exerciseTimeTargetSetMin!=0 )? \
                   (currDayExerciseSec / 60 * 100 /targetNotifyData.exerciseTimeTargetSetMin /10) : 0;
         if(pic_dis>10)pic_dis=10;
-        compo_picturebox_cut(arc_step,pic_dis,11);
+        compo_picturebox_cut(arc_time,pic_dis,11);
 
 
         memset(txt_buf,'\0',sizeof(txt_buf));
