@@ -465,7 +465,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_align_center(card, 3, false);
                 compo_cardbox_text_set_location(card, 3, 41 - CARD_WIDTH/2, 109-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 3, tmp);
-
+                compo_cardbox_text_set_forecolor(card, 3,make_color(0x66,0x66,0x66));
                 if (heart_rate_min > 0)
                 {
                     memset(tmp, 0, sizeof(tmp));
@@ -479,6 +479,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_align_center(card, 4, false);
                 compo_cardbox_text_set_location(card, 4, 125-CARD_WIDTH/2, 109-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 4, tmp);
+                compo_cardbox_text_set_forecolor(card, 4,make_color(0x66,0x66,0x66));
 
                 compo_cardbox_icon_set_location(card, 0, 19+18/2-CARD_WIDTH/2, 116+18/2-CARD_HEIGHT/2, 18, 18);
                 compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_MAX_BIN);
@@ -542,6 +543,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_align_center(card, 3, false);
                 compo_cardbox_text_set_location(card, 3, 41 - CARD_WIDTH/2, 109-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 3, tmp);
+                compo_cardbox_text_set_forecolor(card, 3,make_color(0x66,0x66,0x66));
 
                 if (oxy_min > 0)
                 {
@@ -556,6 +558,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_align_center(card, 4, false);
                 compo_cardbox_text_set_location(card, 4, 125-CARD_WIDTH/2, 109-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 4, tmp);
+                compo_cardbox_text_set_forecolor(card, 4,make_color(0x66,0x66,0x66));
 
                 compo_cardbox_icon_set_location(card, 0, 19+18/2-CARD_WIDTH/2, 116+18/2-CARD_HEIGHT/2, 18, 18);
                 compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_MAX_BIN);
@@ -618,6 +621,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_align_center(card, 3, false);
                 compo_cardbox_text_set_location(card, 3, 41 - CARD_WIDTH/2, 109-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 3, tmp);
+                compo_cardbox_text_set_forecolor(card, 3,make_color(0x66,0x66,0x66));
                 if (pressure_min > 0)
                 {
                     memset(tmp, 0, sizeof(tmp));
@@ -631,6 +635,8 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_align_center(card, 4, false);
                 compo_cardbox_text_set_location(card, 4, 125-CARD_WIDTH/2, 109-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 4, tmp);
+                compo_cardbox_text_set_forecolor(card, 4,make_color(0x66,0x66,0x66));
+
                 compo_cardbox_icon_set_location(card, 0, 19+18/2-CARD_WIDTH/2, 116+18/2-CARD_HEIGHT/2, 18, 18);
                 compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_MAX_BIN);
 
@@ -690,6 +696,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     UI_BUF_I341001_20_ALARM_CLOCK_STATE_06_BIN,
                 };
                 compo_cardbox_text_set_align_center(card, 2, false);
+                compo_cardbox_text_set_forecolor(card, 2,make_color(0x66,0x66,0x66));
                 compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 if (uteModuleSystemtimeGetAlarmTotalCnt() > 0)
                 {
@@ -758,6 +765,26 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 {
                     snprintf(tmp, sizeof(tmp), "--");
                 }
+                u8 index = weater_data.DayWeather[0] >> 8;
+                if(uteModuleSystemtimeIsNight()) //是否为夜间
+                {
+                    switch(index)
+                    {
+                        case WEATHER_TYPE_SUNNY:
+                            index = WEATHER_TYPE_NIGHT;
+                            break;
+                        case WEATHER_TYPE_CLOUDY:
+                            index = 14;
+                            break;
+                        case WEATHER_TYPE_SHOWER_RAIN:
+                        case WEATHER_TYPE_THUNDERSHOWER_RAIN:
+                        case WEATHER_TYPE_RAIN_SNOW:         //雨夹雪
+                        case WEATHER_TYPE_LIGHT_RAIN:        //小雨
+                        case WEATHER_TYPE_HEAVY_RAIN:        //大雨
+                            index = 15;
+                            break;
+                    }
+                }
                 compo_cardbox_text_set_align_center(card, 1, false);
                 compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_48_BIN);
                 compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 60-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
@@ -779,7 +806,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_align_center(card, 3, false);
                 compo_cardbox_text_set_location(card, 3, 18 - CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 3, tmp);
-
+                compo_cardbox_text_set_forecolor(card, 3,make_color(0x66,0x66,0x66));
 
                 const u8 weather_list[] =
                 {
@@ -801,9 +828,11 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     STR_RAINY_SHOWERS,     //15  },                //阵雨夜
                     STR_RAINY_SHOWERS,     //16  },                //阵雨夜
                 };
-                compo_cardbox_text_set_align_center(card, 4, false);
-                compo_cardbox_text_set_location(card, 4, 274 - CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-                compo_cardbox_text_set(card, 4, i18n[weather_list[weater_data.DayWeather[0]]]);
+                //compo_cardbox_text_set_align_center(card, 4, false);
+                compo_cardbox_text_set_location(card, 4, 250 - CARD_WIDTH/2, 122-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_forecolor(card, 4,make_color(0x66,0x66,0x66));
+                widget_text_set_right_align(card->text[4],true);
+                compo_cardbox_text_set(card, 4, i18n[weather_list[index]]);
 
 
                 const u32 future_weather_icon[16] =
@@ -826,7 +855,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     UI_BUF_I341001_12_WEATHER_WEATHER_15_NIGHT_RAIN_BIN,
                 };
                 compo_cardbox_icon_set_location(card, 0, 288+40/2-CARD_WIDTH/2, 61+40/2-CARD_HEIGHT/2, 40, 40);
-                compo_cardbox_icon_set(card, 0, future_weather_icon[weater_data.DayWeather[0]]);
+                compo_cardbox_icon_set(card, 0, future_weather_icon[index]);
 
             }
             break;
@@ -929,7 +958,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     snprintf(tmp, sizeof(tmp), i18n[STR_NO_DATA]);
                 }
                 compo_cardbox_text_set_align_center(card, 1, false);
-                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (sport_type ? 74 : 58)-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (sport_type ? 70 : 80)-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 1, tmp);
                 memset(tmp, 0, sizeof(tmp));
                 if (sport_type)
@@ -964,6 +993,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_align_center(card, 2, false);
                 compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 2, tmp);
+                compo_cardbox_text_set_forecolor(card, 2,make_color(0x66,0x66,0x66));
 
             }
             break;
@@ -989,7 +1019,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_align_center(card, 2, false);
                 compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 2, tmp);
-                compo_cardbox_text_set_forecolor(card, 2,make_color(0x55,0x55,0x55));
+                compo_cardbox_text_set_forecolor(card, 2,make_color(0x66,0x66,0x66));
 
                 memset(tmp, 0, sizeof(tmp));
                 if (periodParam.keepDays == 0 || periodParam.lastTimestamp[3] == 0 || periodParam.cycleDays < 28)
@@ -1018,7 +1048,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     }
                 }
                 compo_cardbox_text_set_align_center(card, 1, false);
-                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (women_state ? 74 : 58)-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (women_state ? 70 : 80)-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 1, tmp);
 
 
