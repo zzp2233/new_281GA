@@ -1165,7 +1165,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
             break;
 
             case FUNC_WORLD_CLOCK:
-                card = (is_create == true) ? compo_cardbox_create(frm, 1, 0, 5, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+                card = (is_create == true) ? compo_cardbox_create(frm, 1, 1, 5, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
 //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
                 compo_cardbox_text_set_align_center(card, 0, false);
@@ -1189,16 +1189,16 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     uteModuleCharencodeUtf8ConversionUnicode(&txt,&txt_len,&worldClockData.info[0].countryNameU8[0],worldClockData.info[0].countryNameLen);
                     if(worldClockData.number == 1)
                     {
-                        compo_cardbox_text_set_location(card,2,PRO_X(18),26,250,46);
+                        compo_cardbox_text_set_location(card,2,PRO_X(18),26,250,widget_text_get_height());
                         compo_cardbox_text_set_align_center(card,2, false);
 
                     }
                     else
                     {
-                        compo_cardbox_text_set_location(card,2,PRO_X(90),46,150,46);
+                        compo_cardbox_text_set_location(card,2,PRO_X(90),46,150,widget_text_get_height());
                     }
                     compo_cardbox_text_set(card,2,worldClockData.info[0].countryNameU8);
-
+                    compo_cardbox_text_set_forecolor(card, 2,make_color(0x66,0x66,0x66));
                     if(worldClockData.number > 1)
                     {
                         memset(&get_time,0,sizeof(ute_module_systemtime_time_t));
@@ -1211,8 +1211,12 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                         compo_cardbox_text_set(card,3,tmp);
 
                         uteModuleCharencodeUtf8ConversionUnicode(&txt,&txt_len,&worldClockData.info[1].countryNameU8[0],worldClockData.info[1].countryNameLen);
-                        compo_cardbox_text_set_location(card,4,PRO_X(268),46,150,46);
+                        compo_cardbox_text_set_location(card,4,PRO_X(268),46,150,widget_text_get_height());
                         compo_cardbox_text_set(card,4,worldClockData.info[1].countryNameU8);
+                        compo_cardbox_text_set_forecolor(card, 4,make_color(0x66,0x66,0x66));
+
+                        compo_cardbox_icon_set_location(card, 0, 0, 20, 2, 64);
+                        compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_LINE_WORLD_CLOCK_BIN);
                     }
                 }
                 else
