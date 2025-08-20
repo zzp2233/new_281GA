@@ -604,7 +604,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_location(card, 2, (28 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 68-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 u8 index = (pressure_value < 80) ? pressure_value / 30 : 3;
                 compo_cardbox_text_set(card, 2, i18n[press_str[index]]);
-
+                compo_cardbox_text_set_visible(card, 2,pressure_value ? true : false);
                 if (pressure_max > 0)
                 {
                     memset(tmp, 0, sizeof(tmp));
