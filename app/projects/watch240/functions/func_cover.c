@@ -232,7 +232,7 @@ const f_cover_remind_item_t tbl_cover_remind_item[] =
 #define COVER_BRIEF_MSG_ITEM_CNT            ((int)(sizeof(tbl_cover_brief_msg_item) / sizeof(tbl_cover_brief_msg_item[0])))
 const f_cover_brief_msg_item_t tbl_cover_brief_msg_item[] =
 {
-    /*id                       res_addr,                                                        pic_y,                txt_y,                title_y                  time_txt_y   */
+    /*id                       res_addr,                                                        pic_y,                              txt_y,                title_y                  time_txt_y   */
     [MSG_QQ]                = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_QQ_BIN,                 GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_QQ
     [MSG_WECHAT]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_WECHAT_BIN,             GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_WECHAT
     [MSG_MMS]               = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_MESSAGE_BIN,            GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_MMS
