@@ -2335,8 +2335,12 @@ compo_form_t *func_activity_form_create(void)
     compo_arc_set_angles(arc,0,2700);
     compo_arc_set_color(arc,make_color(0xff,0x48,0x6b),0);
     compo_arc_set_value(arc,pic_dis);
+    compo_arc_set_visible(arc,pic_dis ? true : false);
     compo_arc_set_edge_circle(arc,true,true);
     compo_setid(arc,KCAL_ARC_ID);
+
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_ICON_KCAL_BIN);
+    compo_picturebox_set_location(pic, GUI_SCREEN_CENTER_X, 326/2 + 146 /2 + 84 - 44 / 2,30,30);
 
     pic_dis = (targetNotifyData.exerciseTimeTargetSetMin!=0 )? \
               (currDayExerciseSec / 60 * 1000 /targetNotifyData.exerciseTimeTargetSetMin) : 0;
@@ -2360,8 +2364,12 @@ compo_form_t *func_activity_form_create(void)
     compo_arc_set_angles(arc,0,2700);
     compo_arc_set_color(arc,make_color(0x48,0x72,0xff),0);
     compo_arc_set_value(arc,pic_dis);
+    compo_arc_set_visible(arc,pic_dis ? true : false);
     compo_arc_set_edge_circle(arc,true,true);
     compo_setid(arc,ACT_TIME_ARC);
+
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_ICON_DURATION_BIN);
+    compo_picturebox_set_location(pic, GUI_SCREEN_CENTER_X, 326 + 84 - 44 / 2,30,30);
 
     pic_dis = totalStepCnt_handle!=0 ? (1000/(totalStepCnt_handle)) : 0;
     if(pic_dis>1000)pic_dis=1000;
@@ -2384,8 +2392,12 @@ compo_form_t *func_activity_form_create(void)
     compo_arc_set_angles(arc,0,2700);
     compo_arc_set_color(arc,make_color(0x00,0xfd,0x9e),0);
     compo_arc_set_value(arc,pic_dis);
+    compo_arc_set_visible(arc,pic_dis ? true : false);
     compo_arc_set_edge_circle(arc,true,true);
     compo_setid(arc,STEP_ARC_ID);
+
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_ICON_STEP_BIN);
+    compo_picturebox_set_location(pic, GUI_SCREEN_CENTER_X,326/2 + 236 / 2 + 84 - 44 / 2,30,30);
 
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleSportGetCurrDayKcalData());
@@ -2799,17 +2811,20 @@ static void func_activity_disp_handle(void)
         }
         int pic_dis = totalStepCnt_handle!=0 ? (1000/(totalStepCnt_handle) ) : 0;
         if(pic_dis>1000)pic_dis=1000;
+        compo_arc_set_visible(arc_step,pic_dis ? true : false);
         compo_arc_set_value(arc_step,pic_dis);
 
         pic_dis = (targetNotifyData.todayKcalTarget!=0 )? \
                   (totalKcal * 1000 /targetNotifyData.todayKcalTarget) : 0;
         if(pic_dis>1000)pic_dis=1000;
         compo_arc_set_value(arc_kcal,pic_dis);
+        compo_arc_set_visible(arc_kcal,pic_dis ? true : false);
 
         pic_dis = (targetNotifyData.exerciseTimeTargetSetMin!=0 )? \
                   (currDayExerciseSec / 60 * 1000 /targetNotifyData.exerciseTimeTargetSetMin) : 0;
         if(pic_dis>1000)pic_dis=1000;
         compo_arc_set_value(arc_time,pic_dis);
+        compo_arc_set_visible(arc_time,pic_dis ? true : false);
 
         memset(txt_buf,0,sizeof(txt_buf));
         snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",totalStepCnt);
