@@ -290,6 +290,8 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 uint32_t step_value = 0;         //步数
                 u16 timer_value = uteModuleSportGetCurrDayExerciseData() / 60;        //运动时间
                 uteModuleSportGetCurrDayStepCnt(&step_value,NULL,NULL);
+                ute_module_target_notify_data_t targetNotifyData;
+                uteModuleSportGetTodayTargetNotifyData(&targetNotifyData);
                 card = (is_create == true) ? compo_cardbox_create(frm, 1, 7, 3, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
 //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
@@ -306,16 +308,24 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_icon_set_location(card, 3, 191+140/2-CARD_WIDTH/2, 7+140/2-CARD_HEIGHT/2, 140, 140);
                 compo_cardbox_icon_set(card, 3, UI_BUF_I341001_23_WIDGETS_ACTIVITY_BG_BIN);
 
+                u8 pic_dis = (targetNotifyData.todayKcalTarget!=0 )? \
+                             (kcal_value * 100 /targetNotifyData.todayKcalTarget /10) : 0;
+                if(pic_dis>10)pic_dis=10;
                 compo_cardbox_icon_set(card, 4, UI_BUF_I341001_23_WIDGETS_ACTIVITY_KCAL_GIF_BIN);
-                compo_cardbox_icon_cut(card, 4, 1, 11);
+                compo_cardbox_icon_cut(card, 4, pic_dis, 11);
                 compo_cardbox_icon_set_pos(card, 4, 191+140/2-CARD_WIDTH/2, 7+140/2-CARD_HEIGHT/2);
 
+                pic_dis = uteModuleSportGetStepsTargetCnt()!=0 ? (step_value *100/(uteModuleSportGetStepsTargetCnt())/10 ) : 0;
+                if(pic_dis>10)pic_dis=10;
                 compo_cardbox_icon_set(card, 5, UI_BUF_I341001_23_WIDGETS_ACTIVITY_STEPS_GIF_BIN);
-                compo_cardbox_icon_cut(card, 5, 1, 11);
+                compo_cardbox_icon_cut(card, 5, pic_dis, 11);
                 compo_cardbox_icon_set_pos(card, 5, 191+140/2-CARD_WIDTH/2, 7+140/2-CARD_HEIGHT/2);
 
+                pic_dis = (targetNotifyData.exerciseTimeTargetSetMin!=0 )? \
+                          (timer_value * 100 /targetNotifyData.exerciseTimeTargetSetMin /10) : 0;
+                if(pic_dis>10)pic_dis=10;
                 compo_cardbox_icon_set(card, 6, UI_BUF_I341001_23_WIDGETS_ACTIVITY_TIMES_GIF_BIN);
-                compo_cardbox_icon_cut(card, 6, 1, 11);
+                compo_cardbox_icon_cut(card, 6, pic_dis, 11);
                 compo_cardbox_icon_set_pos(card, 6, 191+140/2-CARD_WIDTH/2, 7+140/2-CARD_HEIGHT/2);
 
                 if (kcal_value > 0)
