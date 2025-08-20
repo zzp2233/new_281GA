@@ -1218,7 +1218,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 else
                 {
                     compo_cardbox_text_set_align_center(card, 1, false);
-                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 56-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
+                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 80-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
                     compo_cardbox_text_set(card, 1, i18n[STR_APP_ADD]);
                 }
 
