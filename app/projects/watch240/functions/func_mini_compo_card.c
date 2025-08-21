@@ -910,21 +910,21 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     compo_cardbox_text_set(card, 4,  i18n[STR_MINUTE]);
 
                     u8 deep = sleep_data->deepSleepMin * 100 / sleep_data->totalSleepMin;
-                    u8 wake = sleep_data->wakeSleepMin * 100 / sleep_data->totalSleepMin;
-                    u8 rem = sleep_data->RemSleepMin * 100 / sleep_data->totalSleepMin;
                     u8 light = sleep_data->lightSleepMin * 100 / sleep_data->totalSleepMin;
+                    u8 rem = sleep_data->RemSleepMin * 100 / sleep_data->totalSleepMin;
+                    u8 wake = sleep_data->wakeSleepMin * 100 / sleep_data->totalSleepMin;
                     u8 crc = deep + wake + rem + light;
 
                     compo_cardbox_icon_set_location(card, 0, PRO_X(30 + 316 * deep / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * deep / crc, 20);
                     compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_SLEEP_00_BIN);
 
-                    compo_cardbox_icon_set_location(card, 1, PRO_X(30 + 316 * deep / crc + 2 + 316 * wake / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * wake / crc, 20);
+                    compo_cardbox_icon_set_location(card, 1, PRO_X(30 + 316 * deep / crc + 2 + 316 * light / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * light / crc, 20);
                     compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_SLEEP_01_BIN);
 
-                    compo_cardbox_icon_set_location(card, 2, PRO_X(30 + 316 * (deep + wake) / crc + 4 + 316 * rem / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * rem / crc, 20);
+                    compo_cardbox_icon_set_location(card, 2, PRO_X(30 + 316 * (deep + light) / crc + 4 + 316 * rem / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * rem / crc, 20);
                     compo_cardbox_icon_set(card, 2, UI_BUF_I341001_23_WIDGETS_SLEEP_02_BIN);
 
-                    compo_cardbox_icon_set_location(card, 3, PRO_X(30 + 316 * (deep + wake + rem) / crc + 6 + 316 * light / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * light / crc, 20);
+                    compo_cardbox_icon_set_location(card, 3, PRO_X(30 + 316 * (deep + light + rem) / crc + 6 + 316 * wake / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * wake / crc, 20);
                     compo_cardbox_icon_set(card, 3, UI_BUF_I341001_23_WIDGETS_SLEEP_03_BIN);
                 }
                 ab_free(sleep_data);
@@ -1068,7 +1068,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 }
                 else
                 {
-                    stopmin = ((sys_cb.stopwatch_total_msec / 1000) % 60) / 100;
+                    stopmin = ((sys_cb.stopwatch_total_msec / 1000) / 60) % 100;
                     stopsec = (sys_cb.stopwatch_total_msec / 1000) % 60;
                     stopmsec = sys_cb.stopwatch_total_msec % 1000;
                 }
