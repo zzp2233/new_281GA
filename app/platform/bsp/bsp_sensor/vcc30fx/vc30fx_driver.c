@@ -10,6 +10,7 @@
 #include "vc30fx_driver_config.h"
 #include "vc30fx_driver.h"
 #include "ute_module_platform.h"
+#include "ute_application_common.h"
 
 #if (VC30Fx_CFG_WEAR_BIOALGO_EN==VC30Fx_FUNC_ENABLE)
 #include "BIODetect_V14_1.h"
@@ -71,6 +72,7 @@ static vc30fx_adjust_info *adjust_info_handle[2] = {&adjust_info[0], &adjust_inf
 static vc30fx_wear_info *wear_info_handle = &wear_info;
 static vc30fx_clk_info *clk_info_handle = &clk_info;
 static vc30fx_drv_info *drv_info_handle = &drv_info;
+unsigned short VC30Fx_WEAR_PARAM_BIO_DELTA = 0;
 #elif VC30Fx_USE_MEMORY_SELECT == VC30Fx_USE_FIXDYNC_MEMORY
 static vc30fx_sample_info_t *sample_info_handle = NULL;
 static vc30fx_adjust_info *adjust_info_handle[2] = {NULL, NULL};
@@ -358,6 +360,24 @@ static void drv_infomation_param_init(vcare_ppg_device_t *pdev)
     if (wear_info_handle->bio_wear_result == VC30Fx_BIO_STA_NONE)
     {
 #if (VC30Fx_CFG_WEAR_BIOALGO_EN==VC30Fx_FUNC_ENABLE)
+
+        ute_application_sn_data_t snData;
+        uteModulePlatformFlashNorRead(&snData, UTE_USER_PARAM_ADDRESS, sizeof(ute_application_sn_data_t));
+
+        uint16_t min_bio = DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT * DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MIN;
+        uint16_t max_bio = DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT * DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MAX;
+
+        if (snData.bioDiff >= min_bio && snData.bioDiff <= max_bio)
+        {
+            VC30Fx_WEAR_PARAM_BIO_DELTA = snData.bioDiff;
+        }
+        else
+        {
+            VC30Fx_WEAR_PARAM_BIO_DELTA = DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT;
+        }
+
+        VC30Fx_WEAR_PARAM_BIO_DELTA = VC30Fx_WEAR_PARAM_BIO_DELTA * 0.45f;
+
         f_BIOInit( VC30Fx_WEAR_PARAM_BIO_DELTA, VC30Fx_WEAR_PARAM_PS_DELTA );
         VCARE_DBG_LOG("f_BIOedgeinit(%d, %d, %d)", VC30Fx_WEAR_PARAM_BIO_DELTA, VC30Fx_WEAR_PARAM_PS_DELTA );
 #endif

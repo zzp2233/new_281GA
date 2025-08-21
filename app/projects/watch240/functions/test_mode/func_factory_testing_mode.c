@@ -40,6 +40,9 @@ compo_form_t * func_factory_testing_blood_oxygen(void);
 #if UTE_MODULE_NEW_FACTORY_MODULE_HEART_CHECK_LIGHT_SUPPORT
 compo_form_t *func_factory_testing_heart_light(void);
 #endif
+#if UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
+compo_form_t *func_factory_testing_heart_bio(void);
+#endif
 compo_form_t * func_factory_testing_gsensor(void);
 compo_form_t * func_factory_testing_key(void);
 compo_form_t * func_factory_testing_motor(void);
@@ -83,6 +86,7 @@ enum
     LEAKAGE_TXT_4_ID,
     LEAKAGE_TXT_5_ID,
     LEAKAGE_TXT_6_ID,
+    BTN_SWITCH_ID,
     ///*心率测试*/
     HEART_TXT_1_ID,
     HEART_TXT_2_ID,
@@ -139,6 +143,7 @@ typedef struct f_factory_testing_t_
     u32 tick;      ///测试喇叭标音频播放时间
     bool touch_flag;///九宫格触摸测试标志位
     bool no_touch_flag;///九宫格触摸测试标志位
+    bool refresh_500ms_flag;
 } f_factory_testing_t;
 
 #if !SCREEN_TITLE_MULTIPLE_CHINESE_LANGUAGE_SUPPORT
@@ -180,6 +185,9 @@ const char result_txt[UTE_MODULE_NEW_FACTORY_MODULE_MAX][30]=
 #if UTE_MODULE_NEW_FACTORY_MODULE_HEART_CHECK_LIGHT_SUPPORT
     "漏光测试",
 #endif
+#if UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
+    "活体检测",
+#endif
     "心率测试",
 #if UTE_MODULE_BLOODOXYGEN_SUPPORT && !UTE_MODULE_BLOODOXYGEN_RANDOM_SUPPORT
     "血氧测试",
@@ -196,7 +204,9 @@ const char result_txt[UTE_MODULE_NEW_FACTORY_MODULE_MAX][30]=
 #if UTE_MODULE_NEW_FACTORY_TEST_GM_SUPPORT
     "地磁测试",
 #endif
+#if !UTE_MODULE_NEW_FACTORY_MODULE_REDUCE_KEY_FUNCTION
     "按键测试",
+#endif
 };
 #endif
 
@@ -830,14 +840,18 @@ compo_form_t * func_factory_testing_charging(void)
 ///创建咪喇叭测试窗体   模式十二*/
 compo_form_t * func_factory_testing_mic_speaker(void)
 {
+#if UTE_MODULE_MIC_RECORD_FACTORY_DIRECT_OUT_SUPPORT
+    uteModuleMicRecordFactoryDirectOut();
+#else
     uteModuleMicRecordFactoryEnter();
+#endif
     ///新建窗体
     compo_form_t *frm = compo_form_create(true);
 
     compo_textbox_t *textbox = compo_textbox_create(frm, strlen("Mic Head Speaker Test"));
     compo_textbox_set(textbox, "Mic Head Speaker Test");
     compo_textbox_set_pos(textbox,GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y-MODE_ONE_SPACING_Y);
-
+#if !UTE_MODULE_MIC_RECORD_FACTORY_DIRECT_OUT_SUPPORT
     textbox = compo_textbox_create(frm, strlen("Click recording")+10);
     compo_textbox_set_pos(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y+MODE_ONE_SPACING_Y);
     compo_textbox_set(textbox, "Click recording");
@@ -847,7 +861,7 @@ compo_form_t * func_factory_testing_mic_speaker(void)
     compo_button_t *btn = compo_button_create(frm); // 录音
     compo_button_set_location(btn, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y+MODE_ONE_SPACING_Y, (GUI_SCREEN_WIDTH / 2), widget_text_get_area(textbox->txt).hei * 2);
     compo_setid(btn, RECORDING_BTN_ID);
-
+#endif
     func_factory_testing_pass_fail_bnt_create(frm);
 
     return frm;
@@ -966,7 +980,20 @@ static void func_mode_tp_click(void)
 
     if (click_num > 8)
     {
+#if UTE_MODULE_NEW_FACTORY_MODULE_TP_NOPASS_FUNCTION
+        test_data->moduleResult[test_data->moduleType] = MODULE_TEST_RESULT_PASS;
+        test_data->moduleType ++;//切换下一个模式
+
+        compo_form_t *frm = func_cb.frm_main;
+        if (frm != NULL)
+        {
+            compo_form_destroy(frm);
+            frm = NULL;
+        }
+        func_cb.frm_main = func_factory_testing_create();
+#else
         func_factory_testing_pass_fail_pop_click();
+#endif
         return;
     }
 
@@ -1152,12 +1179,14 @@ static void func_mode_mic_speaker_click(void)
             uteModuleMicRecordFactoryExit();
         }
         break;
+#if !UTE_MODULE_MIC_RECORD_FACTORY_DIRECT_OUT_SUPPORT
         case RECORDING_BTN_ID:
             if(uteModuleMicRecordFactoryGetRecordState() == FACTORY_TEST_RECORD_IDLE)
             {
                 uteModuleMicRecordFactoryStart();
             }
             break;
+#endif
     }
 }
 
@@ -1499,6 +1528,7 @@ static void func_mode_charging_process(void)
 
 static void func_mode_mic_speaker_process(void)
 {
+#if !UTE_MODULE_MIC_RECORD_FACTORY_DIRECT_OUT_SUPPORT
     compo_textbox_t *textbox = compo_getobj_byid(TAPE_TXT_ID);
     static bool isNeedPlay = false;
     if (textbox == NULL)
@@ -1531,6 +1561,9 @@ static void func_mode_mic_speaker_process(void)
             isNeedPlay = false;
         }
     }
+#else
+    return;
+#endif
 }
 
 #if UTE_MODULE_NEW_FACTORY_TEST_RING_SUPPORT
@@ -1626,6 +1659,9 @@ compo_form_t *func_factory_testing_create(void)
     if(f_factory_testing->motor_flag)
     {
         f_factory_testing->motor_flag = false;
+#if UTE_MODULE_FACTORY_TEST_MOTOR_LEVEL
+        uteDrvMotorSetTempVibrationLevel(UTE_MODULE_FACTORY_TEST_MOTOR_LEVEL);
+#endif
         uteDrvMotorDisable();
     }
 
@@ -1661,6 +1697,12 @@ compo_form_t *func_factory_testing_create(void)
         frm = func_factory_testing_heart_light();
     }
 #endif
+#if UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
+    else if (test_data->moduleType == FACTORY_MODULE_HEART_CHECK_BIO)
+    {
+        frm = func_factory_testing_heart_bio();
+    }
+#endif
 #if UTE_MODULE_BLOODOXYGEN_SUPPORT && !UTE_MODULE_BLOODOXYGEN_RANDOM_SUPPORT
     else if (test_data->moduleType == FACTORY_MODULE_SPO2)
     {
@@ -1673,6 +1715,9 @@ compo_form_t *func_factory_testing_create(void)
     }
     else if (test_data->moduleType == FACTORY_MODULE_MOTOR)
     {
+#if UTE_MODULE_FACTORY_TEST_MOTOR_LEVEL
+        uteDrvMotorSetTempVibrationLevel(UTE_MODULE_FACTORY_TEST_MOTOR_LEVEL);
+#endif
         frm = func_factory_testing_motor();
     }
     else if (test_data->moduleType == FACTORY_MODULE_MIC_SPEAKER)
@@ -1749,6 +1794,27 @@ static void func_factory_testing_pass_fail_bnt_click(void)
     {
         if(id == PASS_ID)
         {
+#if UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
+            if (test_data->moduleType == FACTORY_MODULE_HEART_CHECK_BIO)
+            {
+                uint16_t bio_max = DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT * DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MAX;
+                uint16_t bio_min = DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT * DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MIN;
+                uint16_t bioA, bioB, diff;
+                uteModuleNewFactoryTestGetCheckLightBioValue(&bioA, &bioB, &diff);
+                if (bioA == 0 || bioB == 0 || diff > bio_max || diff < bio_min || uteModuleNewFactoryTestGetCheckLightMode() == NEW_FACTORY_VCXX_TEST_MODE_BIO_A)
+                {
+                    return;
+                }
+                else
+                {
+                    ute_application_sn_data_t snData;
+                    uteModulePlatformFlashNorRead(&snData, UTE_USER_PARAM_ADDRESS, sizeof(ute_application_sn_data_t));
+                    snData.bioDiff = diff;
+                    uteModulePlatformFlashNorErase(UTE_USER_PARAM_ADDRESS);
+                    uteModulePlatformFlashNorWrite(&snData, UTE_USER_PARAM_ADDRESS, sizeof(ute_application_sn_data_t));
+                }
+            }
+#endif
             test_data->moduleResult[test_data->moduleType] = MODULE_TEST_RESULT_PASS;
         }
         else
@@ -2002,6 +2068,65 @@ compo_form_t *func_factory_testing_heart_light(void)
 }
 #endif
 
+#if UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
+compo_form_t *func_factory_testing_heart_bio(void)
+{
+    uteModuleNewFactoryTestSetCheckLightMode(NEW_FACTORY_VCXX_TEST_MODE_BIO_A);
+    // 新建窗体
+    compo_form_t *frm = compo_form_create(true);
+    char txt_buf[50];
+    compo_textbox_t *textbox = NULL;
+
+    memset(txt_buf, '\0', sizeof(txt_buf));
+    snprintf((char *)txt_buf, sizeof(txt_buf), "活体标定:对空");
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set(textbox, txt_buf);
+    compo_textbox_set_pos(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT * 1 / 7);
+    compo_setid(textbox, LEAKAGE_TXT_1_ID);
+
+    uint16_t bio_max = DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT * DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MAX;
+    uint16_t bio_min = DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT * DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MIN;
+
+    memset(txt_buf, '\0', sizeof(txt_buf));
+    snprintf((char *)txt_buf, sizeof(txt_buf), "%d>b0-b1<%d", bio_max, bio_min);
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set(textbox, txt_buf);
+    compo_textbox_set_pos(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT * 2 / 7);
+    compo_setid(textbox, LEAKAGE_TXT_2_ID);
+
+    memset(txt_buf, '\0', sizeof(txt_buf));
+    snprintf((char *)txt_buf, sizeof(txt_buf), "Bio0:00000");
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set(textbox, txt_buf);
+    compo_textbox_set_pos(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT * 4 / 7);
+    compo_setid(textbox, LEAKAGE_TXT_3_ID);
+
+    memset(txt_buf, '\0', sizeof(txt_buf));
+    snprintf((char *)txt_buf, sizeof(txt_buf), "Bio1:00000");
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set(textbox, txt_buf);
+    compo_textbox_set_pos(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT * 5 / 7);
+    compo_setid(textbox, LEAKAGE_TXT_4_ID);
+
+    memset(txt_buf, '\0', sizeof(txt_buf));
+    snprintf((char *)txt_buf, sizeof(txt_buf), "点击采样");
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set(textbox, txt_buf);
+    compo_textbox_set_pos(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT * 3 / 7);
+    compo_textbox_set_forecolor(textbox, COLOR_GREEN);
+    area_t txt_data = widget_text_get_area(textbox->txt);
+    compo_setid(textbox, LEAKAGE_TXT_5_ID);
+
+    compo_button_t *btn = compo_button_create(frm); // 按钮FALL
+    compo_button_set_location(btn, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT * 3 / 7, GUI_SCREEN_WIDTH, txt_data.hei * 2);
+    compo_setid(btn, BTN_SWITCH_ID);
+
+    func_factory_testing_pass_fail_bnt_create(frm);
+
+    return frm;
+}
+#endif
+
 ///创建心率测试窗体   模式六/
 compo_form_t * func_factory_testing_heart(void)
 {
@@ -2011,13 +2136,18 @@ compo_form_t * func_factory_testing_heart(void)
     char txt_buf[50];
     compo_textbox_t *textbox = NULL;
 
-#if 0//UTE_MODULE_NEW_FACTORY_MODULE_HEART_CHECK_LIGHT_SUPPORT
+#if UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
     memset(txt_buf, '\0', sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf), "dif:---,Max:---");
-    textbox = compo_textbox_create(frm, strlen(txt_buf));///dif___, Max___
+    ute_application_sn_data_t snData;
+    uteModulePlatformFlashNorRead(&snData, UTE_USER_PARAM_ADDRESS, sizeof(ute_application_sn_data_t));
+    snprintf((char *)txt_buf, sizeof(txt_buf), "dif:-----,Max:-----,Min:-----");
+    textbox = compo_textbox_create(frm, strlen(txt_buf)); /// dif___, Max___
+    uint16_t bio_max = DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT * DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MAX;
+    uint16_t bio_min = DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT * DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MIN;
+    snprintf((char *)txt_buf, sizeof(txt_buf), "dif:%d,Max:%d,Min:%d", snData.bioDiff, bio_max, bio_min);
+    compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y / 2, GUI_SCREEN_WIDTH - 40 * 2, GUI_SCREEN_HEIGHT / 5);
     compo_textbox_set(textbox, txt_buf);
-    compo_textbox_set_pos(textbox,GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y/2);
-    compo_setid(textbox,HEART_TXT_1_ID);
+    compo_setid(textbox, HEART_TXT_1_ID);
 #endif
 
     memset(txt_buf, '\0', sizeof(txt_buf));
@@ -2156,14 +2286,14 @@ compo_form_t * func_factory_testing_key(void)
     compo_textbox_set_multiline(textbox, true);
     compo_textbox_set(textbox, "编码器: 上旋");
     compo_textbox_set_forecolor(textbox, COLOR_RED);
-    compo_setid(textbox,QDEC_BACKWARD_TXT_ID);
+    compo_setid(textbox,(UTE_DRV_QDEC_Y_PHB_GPIO_PIN==IO_PB1) ? QDEC_BACKWARD_TXT_ID : QDEC_FORWARD_TXT_ID);
 
     textbox = compo_textbox_create(frm, 20);
     compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT * 6 / 8, GUI_SCREEN_WIDTH/2, GUI_SCREEN_HEIGHT/5);
     compo_textbox_set_multiline(textbox, true);
     compo_textbox_set(textbox, "编码器: 下旋");
     compo_textbox_set_forecolor(textbox, COLOR_RED);
-    compo_setid(textbox,QDEC_FORWARD_TXT_ID);
+    compo_setid(textbox,(UTE_DRV_QDEC_Y_PHB_GPIO_PIN!=IO_PB1) ? QDEC_BACKWARD_TXT_ID : QDEC_FORWARD_TXT_ID);
 #endif
 
     func_factory_testing_pass_fail_bnt_create(frm);
@@ -2230,14 +2360,18 @@ compo_form_t * func_factory_testing_charging(void)
 ///创建咪喇叭测试窗体   模式十二*/
 compo_form_t * func_factory_testing_mic_speaker(void)
 {
+#if UTE_MODULE_MIC_RECORD_FACTORY_DIRECT_OUT_SUPPORT
+    uteModuleMicRecordFactoryDirectOut();
+#else
     uteModuleMicRecordFactoryEnter();
+#endif
     ///新建窗体
     compo_form_t *frm = compo_form_create(true);
 
     compo_textbox_t *textbox = compo_textbox_create(frm, strlen("咪头喇叭测试"));
     compo_textbox_set(textbox, "咪头喇叭测试");
     compo_textbox_set_pos(textbox,GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y-MODE_ONE_SPACING_Y);
-
+#if !UTE_MODULE_MIC_RECORD_FACTORY_DIRECT_OUT_SUPPORT
     textbox = compo_textbox_create(frm, strlen("点击开始录音"));
     compo_textbox_set_pos(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y+MODE_ONE_SPACING_Y);
     compo_textbox_set(textbox, "点击开始录音");
@@ -2247,7 +2381,7 @@ compo_form_t * func_factory_testing_mic_speaker(void)
     compo_button_t *btn = compo_button_create(frm); // 录音
     compo_button_set_location(btn, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y+MODE_ONE_SPACING_Y, (GUI_SCREEN_WIDTH / 2), widget_text_get_area(textbox->txt).hei * 2);
     compo_setid(btn, RECORDING_BTN_ID);
-
+#endif
     func_factory_testing_pass_fail_bnt_create(frm);
 
     return frm;
@@ -2411,7 +2545,20 @@ static void func_mode_tp_click(void)
 
     if (click_num > 8)
     {
+#if UTE_MODULE_NEW_FACTORY_MODULE_TP_NOPASS_FUNCTION
+        test_data->moduleResult[test_data->moduleType] = MODULE_TEST_RESULT_PASS;
+        test_data->moduleType ++;//切换下一个模式
+
+        compo_form_t *frm = func_cb.frm_main;
+        if (frm != NULL)
+        {
+            compo_form_destroy(frm);
+            frm = NULL;
+        }
+        func_cb.frm_main = func_factory_testing_create();
+#else
         func_factory_testing_pass_fail_pop_click();
+#endif
         return;
     }
 
@@ -2594,12 +2741,14 @@ static void func_mode_mic_speaker_click(void)
             uteModuleMicRecordFactoryExit();
         }
         break;
+#if !UTE_MODULE_MIC_RECORD_FACTORY_DIRECT_OUT_SUPPORT
         case RECORDING_BTN_ID:
             if(uteModuleMicRecordFactoryGetRecordState() == FACTORY_TEST_RECORD_IDLE)
             {
                 uteModuleMicRecordFactoryStart();
             }
             break;
+#endif
     }
 }
 
@@ -2608,7 +2757,7 @@ static void func_factory_testing_heart_light_click(void)
 {
     int id = compo_get_button_id();
     f_factory_testing_t *f_factory_testing = (f_factory_testing_t *)func_cb.f_cb;
-    switch(id)
+    switch (id)
     {
         case FALL_ID:
         {
@@ -2617,7 +2766,9 @@ static void func_factory_testing_heart_light_click(void)
         break;
         case PASS_ID:
         {
+#if !UTE_MODULE_NEW_FACTORY_MODULE_HEART_CHECK_LIGHT_SUPPORT
             uteModuleHeartStopSingleTesting(TYPE_FACTORY0);
+#endif
         }
         break;
         default:
@@ -2629,6 +2780,46 @@ static void func_factory_testing_heart_light_click(void)
             else
             {
                 uteModuleNewFactoryTestSetCheckLightMode(NEW_FACTORY_VCXX_TEST_MODE_CROSSTALK);
+            }
+        }
+        break;
+    }
+}
+#endif
+
+#if UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
+static void func_factory_testing_heart_bio_click(void)
+{
+    int id = compo_get_button_id();
+    f_factory_testing_t *f_factory_testing = (f_factory_testing_t *)func_cb.f_cb;
+    switch(id)
+    {
+        case FALL_ID:
+        {
+            uteModuleHeartStartSingleTesting(TYPE_FACTORY0);
+        }
+        break;
+        case PASS_ID:
+        {
+            uint16_t bio_max = DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT * DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MAX;
+            uint16_t bio_min = DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT * DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MIN;
+            uint16_t bioA, bioB, diff;
+            uteModuleNewFactoryTestGetCheckLightBioValue(&bioA, &bioB, &diff);
+            if (bioA == 0 || bioB == 0 || diff > bio_max || diff < bio_min || uteModuleNewFactoryTestGetCheckLightMode() == NEW_FACTORY_VCXX_TEST_MODE_BIO_A)
+            {
+                return;
+            }
+            else
+            {
+                uteModuleHeartStartSingleTesting(TYPE_FACTORY0);
+            }
+        }
+        break;
+        case BTN_SWITCH_ID:
+        {
+            if (uteModuleNewFactoryTestGetCheckLightMode() == NEW_FACTORY_VCXX_TEST_MODE_BIO_A)
+            {
+                uteModuleNewFactoryTestSetCheckLightMode(NEW_FACTORY_VCXX_TEST_MODE_BIO_B);
             }
         }
         break;
@@ -2676,6 +2867,12 @@ static void func_factory_testing_message(size_msg_t msg)
             else if (test_data->moduleType == FACTORY_MODULE_HEART_CHECK_LIGHT)
             {
                 func_factory_testing_heart_light_click();
+            }
+#endif
+#if UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
+            else if (test_data->moduleType == FACTORY_MODULE_HEART_CHECK_BIO)
+            {
+                func_factory_testing_heart_bio_click();
             }
 #endif
             func_factory_testing_pass_fail_bnt_click();
@@ -2766,6 +2963,9 @@ static void func_factory_testing_message(size_msg_t msg)
             }
         }
         break;
+        case MSG_SYS_500MS:
+            f_factory_testing->refresh_500ms_flag = true;
+            break;
 
         default:
             evt_message(msg);
@@ -2875,14 +3075,74 @@ static void func_factory_testing_heart_light_process(void)
 }
 #endif
 
+#if UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
+static void func_factory_testing_heart_bio_process(void)
+{
+    compo_textbox_t *TextTitle = compo_getobj_byid(LEAKAGE_TXT_1_ID);
+    compo_textbox_t *TextBio0 = compo_getobj_byid(LEAKAGE_TXT_3_ID);
+    compo_textbox_t *TextBio1 = compo_getobj_byid(LEAKAGE_TXT_4_ID);
+    compo_textbox_t *TextPass = compo_getobj_byid(LEAKAGE_TXT_5_ID);
+
+    char txt_buf[50];
+
+    uint16_t bioA, bioB, diff;
+    uteModuleNewFactoryTestGetCheckLightBioValue(&bioA, &bioB, &diff);
+
+    memset(txt_buf, '\0', sizeof(txt_buf));
+    snprintf((char *)txt_buf, sizeof(txt_buf), "Bio0:%d",bioA);
+    compo_textbox_set(TextBio0, txt_buf);
+
+    memset(txt_buf, '\0', sizeof(txt_buf));
+    snprintf((char *)txt_buf, sizeof(txt_buf), "Bio1:%d",bioB);
+    compo_textbox_set(TextBio1, txt_buf);
+
+    if (uteModuleNewFactoryTestGetCheckLightMode() == NEW_FACTORY_VCXX_TEST_MODE_BIO_B)
+    {
+        memset(txt_buf, '\0', sizeof(txt_buf));
+        snprintf((char *)txt_buf, sizeof(txt_buf), "%s", "活体标定:活体");
+        compo_textbox_set(TextTitle, txt_buf);
+
+        uint16_t bio_max = DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT * DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MAX;
+        uint16_t bio_min = DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT * DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MIN;
+
+        if(diff > bio_max || diff < bio_min)
+        {
+            memset(txt_buf, '\0', sizeof(txt_buf));
+            snprintf((char *)txt_buf, sizeof(txt_buf), "%s","FAIL");
+            compo_textbox_set(TextPass, txt_buf);
+            compo_textbox_set_forecolor(TextPass, COLOR_RED);
+        }
+        else
+        {
+            memset(txt_buf, '\0', sizeof(txt_buf));
+            snprintf((char *)txt_buf, sizeof(txt_buf), "%s","PASS");
+            compo_textbox_set(TextPass, txt_buf);
+            compo_textbox_set_forecolor(TextPass, COLOR_GREEN);
+        }
+    }
+    else
+    {
+        memset(txt_buf, '\0', sizeof(txt_buf));
+        snprintf((char *)txt_buf, sizeof(txt_buf), "%s", "活体标定:对空");
+        compo_textbox_set(TextTitle, txt_buf);
+
+        memset(txt_buf, '\0', sizeof(txt_buf));
+        snprintf((char *)txt_buf, sizeof(txt_buf), "%s","点击采样");
+        compo_textbox_set(TextPass, txt_buf);
+        compo_textbox_set_forecolor(TextPass, COLOR_GREEN);
+    }
+}
+#endif
+
 static void func_mode_gsensor_process(void)
 {
-    char txt_buf[50];
-    uint32_t totalStepCnt = 0;
-    uteModuleSportGetCurrDayStepCnt(&totalStepCnt, NULL, NULL); /// 获取步数
-
-    if (tick_get() % 500 == 0)
+    f_factory_testing_t *f_factory_testing = (f_factory_testing_t *)func_cb.f_cb;
+    if (f_factory_testing->refresh_500ms_flag)
     {
+        f_factory_testing->refresh_500ms_flag = false;
+        char txt_buf[50];
+        uint32_t totalStepCnt = 0;
+        uteModuleSportGetCurrDayStepCnt(&totalStepCnt, NULL, NULL); /// 获取步数
         ute_drv_gsensor_common_axis_data_t *data = NULL;
         uteDrvGsensorCommonReadFifo(&data);
 
@@ -2917,7 +3177,7 @@ static void func_mode_gsensor_process(void)
             compo_textbox_set(textbox1, txt_buf);
             snprintf(txt_buf, sizeof(txt_buf), "X:%d", *axisBitChange.outputXaxis);
             compo_textbox_set(textbox2, txt_buf);
-            snprintf(txt_buf, sizeof(txt_buf), "Y:%d", *axisBitChange.inputYaxis);
+            snprintf(txt_buf, sizeof(txt_buf), "Y:%d", *axisBitChange.outputYaxis);
             compo_textbox_set(textbox3, txt_buf);
             snprintf(txt_buf, sizeof(txt_buf), "Z:%d", *axisBitChange.outputZaxis);
             compo_textbox_set(textbox4, txt_buf);
@@ -2954,6 +3214,7 @@ static void func_mode_charging_process(void)
 
 static void func_mode_mic_speaker_process(void)
 {
+#if !UTE_MODULE_MIC_RECORD_FACTORY_DIRECT_OUT_SUPPORT
     compo_textbox_t *textbox = compo_getobj_byid(TAPE_TXT_ID);
     static bool isNeedPlay = false;
     if (textbox == NULL)
@@ -2986,6 +3247,9 @@ static void func_mode_mic_speaker_process(void)
             isNeedPlay = false;
         }
     }
+#else
+    return;
+#endif
 }
 
 ///地磁显示刷新 /
@@ -3081,6 +3345,11 @@ static void func_factory_testing_process(void)
 #if UTE_MODULE_NEW_FACTORY_MODULE_HEART_CHECK_LIGHT_SUPPORT
         case FACTORY_MODULE_HEART_CHECK_LIGHT:
             func_factory_testing_heart_light_process();
+            break;
+#endif
+#if UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
+        case FACTORY_MODULE_HEART_CHECK_BIO:
+            func_factory_testing_heart_bio_process();
             break;
 #endif
         case FACTORY_MODULE_HEART:

@@ -1,6 +1,6 @@
 /**
 *@file
-*@brief        ¹¤³§²âÊÔÄ£¿é
+*@brief        å·¥åŽ‚æµ‹è¯•æ¨¡å—
 *@details
 *@author       zn.zeng
 *@date       2021-11-23
@@ -27,7 +27,7 @@
 ute_module_factory_test_data_t uteModuleFactoryTestData;
 
 /**
-*@brief  ¹¤³§²âÊÔÃ¿Ãë´¦Àíº¯Êý
+*@brief  å·¥åŽ‚æµ‹è¯•æ¯ç§’å¤„ç†å‡½æ•°
 *@details
 *@author        zn.zeng
 *@date        2021-11-23
@@ -42,16 +42,16 @@ void uteModuleFactoryTestEverySecond(void)
     {
         if (uteModuleFactoryTestData.u.vcxx.testMode == FACTORY_VCXX_TEST_MODE_BIO_B)
         {
-            // uteDrvHeartVcxxGetCrosstalktestValue(&uteModuleFactoryTestData.u.vcxx.pre, &uteModuleFactoryTestData.u.vcxx.current, &uteModuleFactoryTestData.u.vcxx.ps, &uteModuleFactoryTestData.u.vcxx.bioB, &uteModuleFactoryTestData.u.vcxx.isPass);
-            // uteModuleFactoryTestData.u.vcxx.bioDiff = abs(uteModuleFactoryTestData.u.vcxx.bioB - uteModuleFactoryTestData.u.vcxx.bioA);
-            // if (uteModuleFactoryTestData.u.vcxx.bioDiff >= DRV_HEART_VCXX_BIO_PASS_VALUE)
-            // {
-            //     uteModuleFactoryTestData.u.vcxx.isPass = true;
-            // }
-            // else
-            // {
-            //     uteModuleFactoryTestData.u.vcxx.isPass = false;
-            // }
+#if UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
+            uteModuleFactoryTestData.u.vcxx.bioDiff = abs(uteModuleFactoryTestData.u.vcxx.bioB - uteModuleFactoryTestData.u.vcxx.bioA);
+            uint16_t bio_max = DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT * DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MAX;
+            uint16_t bio_min = DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT * DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MIN;
+            uteModuleFactoryTestData.u.vcxx.isPass = false;
+            if (uteModuleFactoryTestData.u.vcxx.bioDiff >= bio_min && uteModuleFactoryTestData.u.vcxx.bioDiff <= bio_max)
+            {
+                uteModuleFactoryTestData.u.vcxx.isPass = true;
+            }
+#endif
         }
         else
         {
@@ -126,7 +126,7 @@ void uteModuleFactoryTestEverySecond(void)
 }
 
 /**
-*@brief  ¹¤³§²âÊÔ³õÊ¼»¯
+*@brief  å·¥åŽ‚æµ‹è¯•åˆå§‹åŒ–
 *@details
 *@author        zn.zeng
 *@date        2021-11-23
@@ -138,7 +138,7 @@ void uteModuleFactoryTestInit(void)
 }
 
 /**
-*@brief  Ìî³äÖ§³Ö²âÊÔÏî0
+*@brief  å¡«å……æ”¯æŒæµ‹è¯•é¡¹0
 *@details
 *@author        zn.zeng
 *@date        2021-11-23
@@ -151,14 +151,14 @@ void uteModuleFactoryTestFillSupportFuntion0(uint8_t *funtion)
 #endif
     funtion[0] |= 0x04;
     funtion[0] |= 0x08;
-    // funtion[0] |= 0x10; //macµØÖ·ÐÞ¸Ä
+    // funtion[0] |= 0x10; //macåœ°å€ä¿®æ”¹
 #if UTE_FACTORY_TEST_AUDIO_RF_MODE_SUPPORT
     funtion[0] |= 0x20;
 #endif
 }
 
 /**
-*@brief  Ìî³äÖ§³Ö²âÊÔÏî1
+*@brief  å¡«å……æ”¯æŒæµ‹è¯•é¡¹1
 *@details
 *@author        zn.zeng
 *@date        2021-11-23
@@ -193,7 +193,7 @@ void uteModuleFactoryTestFillSupportFuntion1(uint8_t *funtion)
 #if UTE_BT30_CALL_SUPPORT
     funtion[1] |= 0x04;
 #endif
-//Âí´ï
+//é©¬è¾¾
     funtion[1] |= 0x08;
 //gsensor
     funtion[1] |= 0x10;
@@ -208,10 +208,10 @@ void uteModuleFactoryTestFillSupportFuntion1(uint8_t *funtion)
 }
 
 /**
-*@brief  ¿ªÊ¼²âÊÔÏî
+*@brief  å¼€å§‹æµ‹è¯•é¡¹
 *@details
-*@param[in] uint8_t item,²âÊÔÏî
-*@param[in] bool isOpen£¬´ò¿ª»¹ÊÇ¹Ø±Õ
+*@param[in] uint8_t item,æµ‹è¯•é¡¹
+*@param[in] bool isOpenï¼Œæ‰“å¼€è¿˜æ˜¯å…³é—­
 *@author        zn.zeng
 *@date        2021-11-23
 */
@@ -320,7 +320,7 @@ void uteModuleFactoryTestStartTestItem(ute_module_factory_test_item_t item,bool 
 }
 
 /**
-*@brief  »ñÈ¡²âÊÔÊý¾Ý
+*@brief  èŽ·å–æµ‹è¯•æ•°æ®
 *@details
 *@author        zn.zeng
 *@date        2021-11-23
@@ -331,7 +331,7 @@ void uteModuleFactoryTestGetData(ute_module_factory_test_data_t *testData)
 }
 
 /**
-*@brief  ÉèÖÃ²âÊÔÊý¾Ý
+*@brief  è®¾ç½®æµ‹è¯•æ•°æ®
 *@details
 *@author        zn.zeng
 *@date        2022-02-16
@@ -342,7 +342,7 @@ void uteModuleFactoryTestSetData(ute_module_factory_test_data_t testData)
 }
 
 /**
-*@brief  »ñÈ¡µ±Ç°²âÊÔÏîÄ¿
+*@brief  èŽ·å–å½“å‰æµ‹è¯•é¡¹ç›®
 *@details
 *@author        zn.zeng
 *@date        2022-02-16
@@ -353,7 +353,7 @@ uint8_t uteModuleFactoryTestGetCurrTestItem(void)
 }
 
 /**
-*@brief  Ð­Òé×ªµ½µ±Ç°ÎÄ¼þ´¦Àí
+*@brief  åè®®è½¬åˆ°å½“å‰æ–‡ä»¶å¤„ç†
 *@details
 *@author        casen
 *@date        2022-02-23
@@ -647,7 +647,7 @@ void uteModuleFactoryTestProtocol(uint8_t*receive,uint8_t length)
 }
 
 /**
-*@brief  °´¼ü²âÊÔ´¦Àí
+*@brief  æŒ‰é”®æµ‹è¯•å¤„ç†
 *@details
 *@author        zn.zeng
 *@date        2021-11-24
@@ -690,7 +690,7 @@ void uteModuleFactoryTestKeysHandler(uint16_t keycode)
 }
 
 /**
-*@brief  ¹¤³§²âÊÔ¶Ï¿ªÁ¬½Ó´¦Àí
+*@brief  å·¥åŽ‚æµ‹è¯•æ–­å¼€è¿žæŽ¥å¤„ç†
 *@details
 *@author        zn.zeng
 *@date        2021-11-24
@@ -706,7 +706,7 @@ void uteModuleFactoryTestDisconnectHandler(void)
 }
 
 /**
-*@brief  ¹¤³§²âÊÔÍË³öËùÓÐÄ£Ê½
+*@brief  å·¥åŽ‚æµ‹è¯•é€€å‡ºæ‰€æœ‰æ¨¡å¼
 *@details
 *@author        zn.zeng
 *@date        2021-11-24
@@ -748,7 +748,7 @@ uint8_t uteModuleFactoryTestGetCheckLightMode(void)
 }
 
 /**
-*@brief  »ñÈ¡²âÊÔÎ¬¿ÍÊý¾Ý
+*@brief  èŽ·å–æµ‹è¯•ç»´å®¢æ•°æ®
 *@details
 *@author     casen
 *@date       2022-02-25
@@ -768,3 +768,34 @@ void uteModuleFactoryTestSetVkData(uint16_t  preV,uint16_t  curV, uint16_t  psV)
     uteModuleFactoryTestData.u.vcxx.ps = psV;
 }
 
+#if UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
+/**
+ * @brief        è®¾ç½®VKå¿ƒçŽ‡æ´»ä½“bioÖµ
+ * @details
+ * @param[in]    bioData bioÖµ
+ * @param[in]    isAir æ˜¯å¦å¯¹ç©º trueå¯¹ç©º falseå¯¹å¯¼ç”µå¸ƒ
+ * @return       void*
+ * @author       Wang.Luo
+ * @date         2025-08-19
+ */
+void uteModuleFactoryTestSetVkBioData(uint16_t bioData, bool isAir)
+{
+    if (isAir)
+    {
+        uteModuleFactoryTestData.u.vcxx.bioA = bioData;
+    }
+    else
+    {
+        uteModuleFactoryTestData.u.vcxx.bioB = bioData;
+    }
+}
+
+void uteModuleFactoryTestGetVkBioData(uint16_t *bioA, uint16_t *bioB, uint16_t *bioDiff)
+{
+    uteModuleFactoryTestData.u.vcxx.bioDiff = abs(uteModuleFactoryTestData.u.vcxx.bioA - uteModuleFactoryTestData.u.vcxx.bioB);
+    (*bioDiff) = uteModuleFactoryTestData.u.vcxx.bioDiff;
+    (*bioA) = uteModuleFactoryTestData.u.vcxx.bioA;
+    (*bioB) = uteModuleFactoryTestData.u.vcxx.bioB;
+}
+
+#endif

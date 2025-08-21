@@ -895,6 +895,16 @@ void vc30fx_usr_device_handler( unsigned char heart_algo_mode, unsigned char spo
             {
                 uteModuleFactoryTestSetVkData(sample_result_info_ptr->slot_result[1].u.pre_data, sample_result_info_ptr->slot_result[1].slot_current, sample_result_info_ptr->slot_result[2].u.ps_data);
             }
+#if UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
+            else if (uteModuleFactoryTestGetCheckLightMode() == FACTORY_VCXX_TEST_MODE_BIO_A)
+            {
+                uteModuleFactoryTestSetVkBioData(sample_result_info_ptr->extra_result.bioext_data, true);
+            }
+            else if (uteModuleFactoryTestGetCheckLightMode() == FACTORY_VCXX_TEST_MODE_BIO_B)
+            {
+                uteModuleFactoryTestSetVkBioData(sample_result_info_ptr->extra_result.bioext_data, false);
+            }
+#endif
             else
             {
                 uteModuleFactoryTestSetVkData(sample_result_info_ptr->slot_result[0].u.pre_data, sample_result_info_ptr->slot_result[0].slot_current, sample_result_info_ptr->slot_result[2].u.ps_data);

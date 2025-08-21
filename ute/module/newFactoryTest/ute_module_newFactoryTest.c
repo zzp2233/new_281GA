@@ -158,19 +158,6 @@ void uteModuleNewFactoryTestEverySecond(void)
             // uteDrvHeartVcxxStartSpo2MaxTest();
             // }
         }
-        else if(uteModuleNewFactoryTestData.u.vcxx.testMode==NEW_FACTORY_VCXX_TEST_MODE_BIO_B)
-        {
-            // uteDrvHeartNewFactoryVcxxGetCrosstalktestValue(&uteModuleNewFactoryTestData.u.vcxx.pre,&uteModuleNewFactoryTestData.u.vcxx.current,&uteModuleNewFactoryTestData.u.vcxx.ps,&uteModuleNewFactoryTestData.u.vcxx.bioB,&uteModuleNewFactoryTestData.u.vcxx.isPass);
-            uteModuleNewFactoryTestData.u.vcxx.bioDiff = abs(uteModuleNewFactoryTestData.u.vcxx.bioB-uteModuleNewFactoryTestData.u.vcxx.bioA);
-            // if(uteModuleNewFactoryTestData.u.vcxx.bioDiff>=DRV_HEART_VCXX_BIO_PASS_VALUE)
-            // {
-            //     uteModuleNewFactoryTestData.u.vcxx.isPass = true;
-            // }
-            // else
-            // {
-            //     uteModuleNewFactoryTestData.u.vcxx.isPass = false;
-            // }
-        }
         else
         {
             uteModuleFactoryTestGetVkData(&uteModuleNewFactoryTestData.u.vcxx.pre,&uteModuleNewFactoryTestData.u.vcxx.current,&uteModuleNewFactoryTestData.u.vcxx.ps,&uteModuleNewFactoryTestData.u.vcxx.isPass);
@@ -197,6 +184,22 @@ void uteModuleNewFactoryTestEverySecond(void)
                 }
             }
             // uteDrvHeartNewFactoryVcxxGetCrosstalktestValue(&uteModuleNewFactoryTestData.u.vcxx.pre,&uteModuleNewFactoryTestData.u.vcxx.current,&uteModuleNewFactoryTestData.u.vcxx.ps,&uteModuleNewFactoryTestData.u.vcxx.bioA,&uteModuleNewFactoryTestData.u.vcxx.isPass);
+        }
+    }
+#endif
+#if UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
+    else if (uteModuleNewFactoryTestData.moduleType == FACTORY_MODULE_HEART_CHECK_BIO)
+    {
+        uteModuleFactoryTestGetVkBioData(&uteModuleNewFactoryTestData.u.vcxx.bioA, &uteModuleNewFactoryTestData.u.vcxx.bioB, &uteModuleNewFactoryTestData.u.vcxx.bioDiff);
+        uint16_t bio_max = DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT * DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MAX;
+        uint16_t bio_min = DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT * DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MIN;
+        uteModuleNewFactoryTestData.u.vcxx.isPass = false;
+        if (uteModuleNewFactoryTestData.u.vcxx.testMode == NEW_FACTORY_VCXX_TEST_MODE_BIO_B)
+        {
+            if (uteModuleNewFactoryTestData.u.vcxx.bioDiff <= bio_max || uteModuleNewFactoryTestData.u.vcxx.bioDiff >= bio_min)
+            {
+                uteModuleNewFactoryTestData.u.vcxx.isPass = true;
+            }
         }
     }
 #endif
@@ -444,12 +447,7 @@ void uteModuleNewFactoryTestSetCheckLightMode(uint8_t mode)
         //uteDrvHeartVcxxStartCrosstalktest();
         uteModuleHeartStartSingleTesting(TYPE_FACTORY0);
     }
-#if !UTE_DRV_HEART_VC9202_VP60A2_SUPPORT
-    if(mode == NEW_FACTORY_VCXX_TEST_MODE_BIO_A)
-    {
-        uteModuleNewFactoryTestData.u.vcxx.testMode = NEW_FACTORY_VCXX_TEST_MODE_CROSSTALK;
-    }
-#endif
+    uteModuleFactoryTestSetCheckLightMode(mode);
 }
 /**
 *@brief  获取心率检测模式
