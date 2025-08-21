@@ -176,6 +176,7 @@ void uteModuleCallBtPowerOff(UTE_BT_POWER_OFF_REASON reason)
 
     uteModuleCallData.isPowerOn = false;
     uteModuleCallData.callData.isAutoWakupFromBle = false;
+    uteModulePlatformDlpsEnable(UTE_MODULE_PLATFORM_DLPS_BIT_ONE_PAIR);
 }
 
 /**
