@@ -311,6 +311,6 @@ uint16_t ute_moduleSystemtimeAlarmGetLabel(uint8_t index);
 #endif
 uint8_t uteModuleSystemtimeGetAlarmLableDataLen(uint8_t index);
 void uteModuleSystemtimeGetAlarmLableData(char *labe, uint8_t index);
-
+int uteModuleSystemtimeAlarmGetNextIndex(void);
 #endif //_UTE_MODULE_SYSTEMTIME_H_
 

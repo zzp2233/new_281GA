@@ -1274,6 +1274,116 @@ uint8_t uteModuleSystemtimeAlarmGetRemindingIndex(void)
 }
 
 /**
+*@brief
+*@details  获取最近将要响铃的闹钟
+*@author        dengli.lu
+*@date        2022.04.24
+*/
+int uteModuleSystemtimeAlarmGetNextIndex(void)
+{
+
+    ute_module_systemtime_one_alarm_t* alarm = ab_zalloc(sizeof(ute_module_systemtime_one_alarm_t));
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
+    int cur_hour = time.hour;
+    int cur_minute = time.min;
+    int cur_weekday = uteModuleSystemtimeGetWeek(time.year,time.month,time.day);
+    cur_weekday = (cur_weekday == 0 ) ? 7 : cur_weekday;
+    cur_weekday = cur_weekday - 1;
+    int current_time = cur_hour * 60 + cur_minute;
+    int min_time = INT_MAX;
+    int result = -1;
+    int N = uteModuleSystemtimeGetAlarmMaxCnt();
+    for (int i = 0; i < N; i++)
+    {
+        uteModuleSystemtimeGetAlarm(alarm, i);
+        if(alarm->alarmRepeat.isRepeatRemindOpen == 0)
+        {
+            continue;
+        }
+
+        int alarm_time = alarm->alarmRepeat.repeatRemindHour * 60 + alarm->alarmRepeat.repeatRemindHour;
+        int next_time = -1;
+        uint8_t cycle = uteModuleSystemtimeGetAlarmCycle(i);
+        if (cycle == 0x80)   // 单次响铃
+        {
+            if (alarm_time >= current_time)
+            {
+                next_time = alarm_time;
+            }
+        }
+        else if (cycle == 0x7F)     // 每天响铃
+        {
+            if (alarm_time >= current_time)
+            {
+                next_time = alarm_time;
+            }
+            else
+            {
+                next_time = alarm_time + 24 * 60;
+            }
+        }
+        else     // 每周特定天数
+        {
+            int current_week = cur_weekday; // 假设cur_weekday为0-6（周一到周日）
+            int today_valid = (cycle & (1 << current_week)) != 0;
+
+            if (alarm_time >= current_time && today_valid)
+            {
+                next_time = alarm_time;
+            }
+            else
+            {
+                int min_days = 7;
+                for (int s = 0; s < 7; s++)
+                {
+                    if (cycle & (1 << s))
+                    {
+                        int days_diff;
+                        if (s > current_week)
+                        {
+                            days_diff = s - current_week;
+                        }
+                        else if (s < current_week)
+                        {
+                            days_diff = (7 - current_week) + s;
+                        }
+                        else
+                        {
+                            days_diff = alarm_time >= current_time ? 0 : 7;
+                        }
+                        if (days_diff < min_days)
+                        {
+                            min_days = days_diff;
+                        }
+                    }
+                }
+                if (min_days != 7)
+                {
+                    next_time = alarm_time + min_days * 24 * 60;
+                }
+            }
+        }
+
+        // 更新最小时间和结果
+        if (next_time != -1)
+        {
+            if (next_time < min_time)
+            {
+                min_time = next_time;
+                result = i;
+            }
+            else if (next_time == min_time && i < result)
+            {
+                result = i;
+            }
+        }
+    }
+    ab_free(alarm);
+    return result;
+}
+
+/**
 *@brief  系统时间每秒处理函数
 *@details  系统时间每秒处理总入口
 *@author        zn.zeng
