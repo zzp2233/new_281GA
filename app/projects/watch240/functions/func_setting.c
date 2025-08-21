@@ -736,12 +736,12 @@ static void func_set_sub_list_message(size_msg_t msg)
         case MSG_CTP_CLICK:
             func_set_sub_list_icon_click();                //单击图标
             break;
-        case KU_DELAY_BACK:
-            if (tick_check_expire(func_cb.enter_tick, TICK_IGNORE_KEY))
-            {
-                func_set_sub_list_switch_to_clock();       //返回设置界面
-            }
-            break;
+//        case KU_DELAY_BACK:
+//            if (tick_check_expire(func_cb.enter_tick, TICK_IGNORE_KEY))
+//            {
+//                func_set_sub_list_switch_to_clock();       //返回设置界面
+//            }
+//            break;
 
         default:
             func_message(msg);

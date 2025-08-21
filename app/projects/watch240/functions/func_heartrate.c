@@ -781,6 +781,7 @@ compo_form_t *func_heartrate_form_create(void)
     compo_setid(scroll, COMPO_ID_SCROLLBAR);
     compo_scroll_set_w_r(scroll, 10);
     compo_scroll_set_range(scroll, 96);
+    compo_scroll_set_color(scroll, COLOR_WHITE, make_color(51, 51, 51));
     compo_scroll_set_pos(scroll, 352, 78);
     compo_scroll_set_value(scroll, 0);
     compo_scroll_set_edge_circle(scroll, true);
@@ -3409,6 +3410,7 @@ static void func_heartrate_enter(void)
         .quick_jump_perc = 80,
     };
     compo_page_move_init(f_heartrate->ptm, func_cb.frm_main->page_body, &info);
+    f_heartrate->touch_flag = true;
     func_cb.flag_animation = false;
     f_heartrate->heart_state = HEART_STA_IDLE;
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT

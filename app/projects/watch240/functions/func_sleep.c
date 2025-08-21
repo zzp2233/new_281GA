@@ -474,7 +474,7 @@ compo_form_t *func_sleep_form_create(void)
     }
     txt = compo_textbox_create(frm,strlen(i18n[STR_HOUR]));
     compo_textbox_set_align_center(txt, false);
-    compo_textbox_set_location(txt, 141+14, 177+28/2, 50, 50);
+    compo_textbox_set_location(txt, 141+12, 177+28/2, 50, 50);
     compo_textbox_set_autoroll_mode(txt, 0);
     compo_textbox_set(txt, i18n[STR_HOUR]);
 
@@ -491,7 +491,7 @@ compo_form_t *func_sleep_form_create(void)
     {
         //snprintf(buf, sizeof(buf), "--");///* 总睡眠分钟*/
         pic = compo_picturebox_create(frm, UI_BUF_I341001_9_SLEEP_NO_DATE00_BIN);
-        compo_picturebox_set_pos(pic, 203+35, 205);
+        compo_picturebox_set_pos(pic, 203+38, 205);
     }
     txt = compo_textbox_create(frm,strlen(i18n[STR_MIN]));
     compo_textbox_set_align_center(txt, false);
@@ -758,6 +758,7 @@ compo_form_t *func_sleep_form_create(void)
     compo_scroll_set_w_r(scroll, 10);
     compo_scroll_set_range(scroll, 96);
     compo_scroll_set_pos(scroll, 352, 78);
+    compo_scroll_set_color(scroll, COLOR_WHITE, make_color(51, 51, 51));
     compo_scroll_set_value(scroll, 0);
     compo_scroll_set_edge_circle(scroll, true);
 

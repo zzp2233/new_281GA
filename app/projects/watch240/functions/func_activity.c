@@ -2759,6 +2759,7 @@ compo_form_t *func_activity_form_create(void)
     compo_scroll_set_w_r(scroll, 10);
     compo_scroll_set_range(scroll, 96);
     compo_scroll_set_pos(scroll, 356, 78);
+    compo_scroll_set_color(scroll, COLOR_WHITE, make_color(51, 51, 51));
     compo_scroll_set_value(scroll, 0);
     compo_scroll_set_edge_circle(scroll, true);
 
