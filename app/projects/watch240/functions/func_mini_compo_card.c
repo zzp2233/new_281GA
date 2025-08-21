@@ -1084,7 +1084,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 {
                     compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_38_BIN);
                     compo_cardbox_text_set_align_center(card, 1, false);
-                    compo_cardbox_text_set_location(card, 1, 84-CARD_WIDTH/2, 92-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
+                    compo_cardbox_text_set_location(card, 1, 91-CARD_WIDTH/2, 92-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
 
                     compo_cardbox_icon_set_location(card, 1, 18 + 68/2-CARD_WIDTH/2, 72+68/2-CARD_HEIGHT/2, 68, 68);
                     compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_STOPWATCH_CANCEL_BIN);
@@ -1127,8 +1127,9 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     char temp[4] = {1,2,5,10};
                     for(int i=1; i<5; i++)
                     {
-                        compo_cardbox_text_set_location(card, i, 17+68/2+80*(i-1)-CARD_WIDTH/2, 71+68/2-CARD_HEIGHT/2, 68, widget_text_get_height());
-                        snprintf(tmp, sizeof(tmp), "%d%s", temp[i - 1],i18n[STR_MIN]);
+                        memset(tmp, 0, sizeof(tmp));
+                        compo_cardbox_text_set_location(card, i, 17+68/2+80*(i-1)-CARD_WIDTH/2, 71+68/2-CARD_HEIGHT/2, 68, widget_text_get_height() * 2);
+                        snprintf(tmp, sizeof(tmp), " %d \n%s\0", temp[i - 1],i18n[STR_MIN]);
                         compo_cardbox_text_set(card, i, tmp);
                     }
                 }
@@ -1154,7 +1155,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     snprintf(tmp, sizeof(tmp), "%02d:%02d:%02d",hour,min,sec);
                     compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_38_BIN);
                     compo_cardbox_text_set_align_center(card, 1, false);
-                    compo_cardbox_text_set_location(card, 1, 84-CARD_WIDTH/2, 92-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
+                    compo_cardbox_text_set_location(card, 1, 91-CARD_WIDTH/2, 92-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
                     compo_cardbox_text_set(card, 1, tmp);
                     u32 res_addr = sys_cb.timer_sta == TIMER_STA_WORKING ? UI_BUF_I341001_23_WIDGETS_STOPWATCH_PLAY_BIN: UI_BUF_I341001_23_WIDGETS_STOPWATCH_PAUSE_BIN;
 
