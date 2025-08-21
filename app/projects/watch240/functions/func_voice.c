@@ -590,7 +590,7 @@ static const ui_handle_t ui_handle =
         .x  = 24+320/2,
         .y  = 375,
         .w  = 320,
-        .h  = 40,
+        .h  = 50,
         .res= UI_BUF_0FONT_FONT_BIN,
         .center = true,
         .str_id1 = STR_VOICE_SIRI_START,
@@ -604,16 +604,28 @@ compo_form_t *func_voice_form_create(void)
     //新建窗体
     compo_form_t *frm = compo_form_create(true);
 
+    compo_textbox_t *txtStr = compo_textbox_create(frm, strlen(i18n[STR_VOICE_SIRI_UNDIS]));
+    compo_textbox_set_align_center(txtStr, false);
+    compo_textbox_set_multiline(txtStr, true);
+    widget_text_set_ellipsis(txtStr->txt, false);
+    compo_textbox_set_location(txtStr, 20, GUI_SCREEN_CENTER_Y, GUI_SCREEN_WIDTH - 40, 380);
+    compo_textbox_set(txtStr, i18n[STR_VOICE_SIRI_UNDIS]);
+    compo_textbox_set_location(txtStr, 20, GUI_SCREEN_CENTER_Y - widget_text_get_area(txtStr->txt).hei/2, GUI_SCREEN_WIDTH - 40, 380);
+    compo_setid(txtStr, COMPO_ID_DISCONNECT);
+    compo_textbox_set_visible(txtStr, false);
+
+
+    //创建TEXT
+    compo_textbox_t *txt = compo_textbox_create(frm, MAX(strlen(i18n[ui_handle.text.str_id1]), strlen(i18n[ui_handle.text.str_id2])));
+    compo_textbox_set_font(txt, ui_handle.text.res);
+    compo_textbox_set_align_center(txt, ui_handle.text.center);
+    compo_textbox_set_location(txt, ui_handle.text.x, ui_handle.text.y, ui_handle.text.w, ui_handle.text.h);
+    compo_setid(txt, ui_handle.text.id);
+    compo_textbox_set_visible(txt, false);
+
     if (bt_is_connected() == false)
     {
-        compo_textbox_t* txt = compo_textbox_create(frm, strlen(i18n[STR_VOICE_SIRI_UNDIS]));
-        compo_textbox_set_align_center(txt, false);
-        compo_textbox_set_multiline(txt, true);
-        widget_text_set_ellipsis(txt->txt, false);
-        compo_textbox_set_location(txt, 20, GUI_SCREEN_CENTER_Y, GUI_SCREEN_WIDTH - 40, 380);
-        compo_textbox_set(txt, i18n[STR_VOICE_SIRI_UNDIS]);
-        compo_textbox_set_location(txt, 20, GUI_SCREEN_CENTER_Y - widget_text_get_area(txt->txt).hei/2, GUI_SCREEN_WIDTH - 40, 380);
-        compo_setid(txt, COMPO_ID_DISCONNECT);
+        compo_textbox_set_visible(txtStr, true);
     }
     else
     {
@@ -627,12 +639,7 @@ compo_form_t *func_voice_form_create(void)
         compo_animation_set_radix(animation, ui_handle.animation.radix);
         compo_setid(animation, ui_handle.animation.id);
 
-        //创建TEXT
-        compo_textbox_t* txt = compo_textbox_create(frm, MAX(strlen(i18n[ui_handle.text.str_id1]), strlen(i18n[ui_handle.text.str_id2])));
-        compo_textbox_set_font(txt, ui_handle.text.res);
-        compo_textbox_set_align_center(txt, ui_handle.text.center);
-        compo_textbox_set_location(txt, ui_handle.text.x, ui_handle.text.y, ui_handle.text.w, ui_handle.text.h);
-        compo_setid(txt, ui_handle.text.id);
+        compo_textbox_set_visible(txt, true);
     }
     return frm;
 }
@@ -652,6 +659,7 @@ static void func_voice_animation_playing(bool en)
             if (f_voice->siri_Countdown)
             {
                 snprintf(buf, sizeof(buf), "%d", f_voice->siri_Countdown);
+                compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_48_BIN);
                 compo_textbox_set(txt, (char *)buf);
                 f_voice->siri_Countdown--;
             }
@@ -666,6 +674,8 @@ static void func_voice_animation_playing(bool en)
 
 static void func_voice_frist_check(void)
 {
+    compo_form_destroy(func_cb.frm_main);
+    func_cb.frm_main = func_voice_form_create();
 //    f_voice_t *f_voice = (f_voice_t*)func_cb.f_cb;
 //    if (bt_is_connected() == false)
 //    {
@@ -1150,6 +1160,12 @@ static void func_voice_process(void)
     compo_textbox_t* txt = compo_getobj_byid(ui_handle.text.id);
     compo_textbox_t* txtdis = compo_getobj_byid(COMPO_ID_DISCONNECT);
 
+    if (bt_connect_status != bt_is_connected())
+    {
+        func_voice_frist_check();
+        bt_connect_status = bt_is_connected();
+    }
+
     if (!bt_is_connected())
     {
         f_voice->siri_en = false;
@@ -1186,23 +1202,23 @@ static void func_voice_process(void)
     }
 
     //BT变化弹窗
-    if (bt_is_connected())
-    {
-        if (bt_connect_status == false)
-        {
-            //printf("bt_connect_status true\n");
-            bt_connect_status = true;
-        }
-    }
-    else
-    {
-        if (bt_connect_status == true)
-        {
-            //printf("bt_connect_status false\n");
-            func_voice_frist_check();
-            bt_connect_status = false;
-        }
-    }
+//    if (bt_is_connected())
+//    {
+//        if (bt_connect_status == false)
+//        {
+//            //printf("bt_connect_status true\n");
+//            bt_connect_status = true;
+//        }
+//    }
+//    else
+//    {
+//        if (bt_connect_status == true)
+//        {
+//            //printf("bt_connect_status false\n");
+//            func_voice_frist_check();
+//            bt_connect_status = false;
+//        }
+//    }
 
 
 //    printf("siri_en = %d\n",  f_voice->siri_en);
@@ -1233,6 +1249,7 @@ static void func_voice_process(void)
             {
                 func_voice_animation_playing(false);
                 f_voice->siri_status = FUNC_SIRI_STATUS_CLICK;
+                compo_textbox_set_font(txt, ui_handle.text.res);
                 compo_textbox_set(txt, i18n[ui_handle.text.str_id1]);
             }
         }

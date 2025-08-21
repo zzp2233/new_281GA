@@ -100,17 +100,17 @@ void func_call_icon_click(void)
 
 static const compo_listbox_item_t tbl_call_list[] =
 {
-    {STR_PHONE,            UI_BUF_I341001_11_CALL_ICON_CALL_SWITCH_BIN,      .func_sta = FUNC_NULL},  //开关
+    {STR_PHONE_SWITCH,     UI_BUF_I341001_11_CALL_ICON_CALL_SWITCH_BIN,      .func_sta = FUNC_NULL},  //开关
     {STR_CALL_LINK,        UI_BUF_I341001_11_CALL_ICON_CONTACT_PERSON_BIN,   .func_sta = FUNC_ADDRESS_BOOK},  //联系人
     {STR_SOS_CONT,         UI_BUF_I341001_11_CALL_ICON_SOS_BIN,              .func_sta = FUNC_SOS_BOOK},    //SOS联系人
     {STR_CALL_RECENT,      UI_BUF_I341001_11_CALL_ICON_RECORD_BIN,           .func_sta = FUNC_CALL_SUB_RECORD},    //通话记录
     {STR_CALL_DIAL,        UI_BUF_I341001_11_CALL_ICON_DIAL_BIN,             .func_sta = FUNC_CALL_SUB_DIAL},     //拨号盘
-    {STR_ABOUT_CALL,    UI_BUF_I341001_11_CALL_ICON_ABOUT_BIN,            .func_sta = FUNC_CALL_ABOUT},    //关于
+    {STR_ABOUT_CALL,       UI_BUF_I341001_11_CALL_ICON_ABOUT_BIN,            .func_sta = FUNC_CALL_ABOUT},    //关于
 };
 
 static const compo_listbox_item_t tbl_call_list1[] =
 {
-    {STR_PHONE,            UI_BUF_I341001_11_CALL_ICON_CALL_SWITCH_BIN,      .func_sta = FUNC_NULL},  //开关
+    {STR_PHONE_SWITCH,     UI_BUF_I341001_11_CALL_ICON_CALL_SWITCH_BIN,      .func_sta = FUNC_NULL},  //开关
     {STR_ABOUT_CALL,       UI_BUF_I341001_11_CALL_ICON_ABOUT_BIN,            .func_sta = FUNC_CALL_ABOUT},    //关于
 };
 
@@ -130,6 +130,7 @@ compo_form_t *func_call_form_create(void)
     compo_listbox_set(listbox, uteModuleCallBtIsPowerOn() ? tbl_call_list : tbl_call_list1, uteModuleCallBtIsPowerOn() ? CALL_LIST_CNT : CALL_LIST_CNT1);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
     compo_listbox_set_item_height(listbox, 114);
+    compo_listbox_set_item_text(listbox, 72, 114/2-18, 196, 48, false);
     compo_setid(listbox, COMPO_ID_LISTBOX);
 
     compo_picturebox_t *pic = compo_picturebox_create_for_page(frm, listbox->page, uteModuleCallBtIsPowerOn() ? UI_BUF_I341001_28_SET_SWITCH_OPEN_BUTTON_BIN : UI_BUF_I341001_28_SET_SWITCH_CLOSE_BUTTON_BIN);
@@ -139,7 +140,7 @@ compo_form_t *func_call_form_create(void)
     for(int i = 1; i < (uteModuleCallBtIsPowerOn() ? CALL_LIST_CNT : CALL_LIST_CNT1); i++)
     {
         pic = compo_picturebox_create_for_page(frm, listbox->page, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
-        compo_picturebox_set_pos(pic, 340, 110/2 + i*128);
+        compo_picturebox_set_pos(pic, 333, 110/2 + i*128);
 
         shape = compo_shape_create_for_page(frm, listbox->page, COMPO_SHAPE_TYPE_RECTANGLE); //画线
         compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, listbox->line_height_total * i - listbox->line_space / 2, 320, 1);

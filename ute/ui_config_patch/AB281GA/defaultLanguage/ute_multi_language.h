@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-15 17:15:46
+*@date   2025-08-20 11:38:40
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -303,7 +303,7 @@ enum
     STR_MEDIUM, // 中等
     STR_HIGH, // 偏高
     STR_VBRATION, // 震动强度
-    STR_SOUND_AND_VIBRATION, // 声音和震动
+    STR_SOUND_AND_VIBRATION, // 声音与震动
     STR_HIGH_1, // 高
     STR_MIDDLE, // 中
     STR_LOW, // 低
@@ -552,6 +552,7 @@ enum
     STR_CAMERA_OPEN, // 请前往“oraimo health App”打开相机
     STR_QUICK_SUCC, // 快捷回复成功
     STR_QUICK_FAIL, // 无法发送快捷回复
+    STR_PHONE_SWITCH, // 通话开关
 };
 
 extern const char * const *i18n;

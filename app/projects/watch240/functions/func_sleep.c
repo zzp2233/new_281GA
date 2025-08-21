@@ -510,12 +510,16 @@ compo_form_t *func_sleep_form_create(void)
     else
     {
         txt = compo_textbox_create(frm, strlen(i18n[STR_SLEEP_NOTIFY]));///* 无数据*/
-        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 312, 300, 106);
+        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 326, 300, 106);
         compo_textbox_set_forecolor(txt, COLOR_GRAY);
         compo_textbox_set_align_center(txt, true);
         compo_textbox_set_multiline(txt, true);
         widget_text_set_ellipsis(txt->txt, false);      //避免既有滚动又有省略号的情况
         compo_textbox_set(txt, i18n[STR_SLEEP_NOTIFY]);
+        if (widget_text_get_area(txt->txt).hei > 106)
+        {
+            compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 310, 300, 108);
+        }
 
         snprintf(buf, sizeof(buf), "--:--");
     }
