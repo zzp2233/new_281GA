@@ -2285,7 +2285,6 @@ static void func_blood_oxygen_button_click(void)
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 #define TIME_OUT (60)
-static int time_count = 0;
 //血氧界面刷新、事件处理
 static void func_blood_oxygen_process(void)
 {
@@ -2296,7 +2295,6 @@ static void func_blood_oxygen_process(void)
     }
     if(tick_check_expire(f_bo->tick, 100))
     {
-        time_count++;
         f_bo->tick = tick_get();
         if(uteModuleBloodoxygenIsWear() && uteModuleBloodoxygenIsTesting())
         {
@@ -2304,9 +2302,8 @@ static void func_blood_oxygen_process(void)
         }
         if(f_bo->blood_oxygen_state == BO_STA_TESTING)
         {
-            if (!uteModuleBloodoxygenIsWear() && !uteModuleBloodoxygenIsTesting())
+            if (!uteModuleBloodoxygenIsWear() && !uteModuleBloodoxygenIsTesting() &&uteModuleBloodoxygenGetTestingSecond() > 1)
             {
-                time_count = 0;
                 //f_bo->blood_oxygen_state = BO_STA_UNWEAR;
                 uteModuleBloodoxygenStopSingleTesting();
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
@@ -2315,18 +2312,16 @@ static void func_blood_oxygen_process(void)
                 func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
                 return;
             }
-            else if (uteModuleBloodoxygenIsWear() && (time_count / 10 > (TIME_OUT / 2)) && bsp_sensor_spo2_data_get())
+            else if (uteModuleBloodoxygenIsWear() && (uteModuleBloodoxygenGetTestingSecond() > (TIME_OUT / 2)) && bsp_sensor_spo2_data_get())
             {
-                time_count = 0;
                 f_bo->blood_oxygen_state = BO_STA_SUCCSEE;
                 uteModuleBloodoxygenStopSingleTesting();
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
                 func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
                 return;
             }
-            else if(uteModuleBloodoxygenIsTesting() && time_count / 10 >= TIME_OUT&& !bsp_sensor_spo2_data_get())
+            else if(uteModuleBloodoxygenIsTesting() && uteModuleBloodoxygenGetTestingSecond() >= TIME_OUT&& !bsp_sensor_spo2_data_get())
             {
-                time_count = 0;
                 uteModuleBloodoxygenStopSingleTesting();
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
                 u8 msg_flag = msgbox(i18n[STR_WEAR_CHECK], NULL, NULL, MSGBOX_MODE_BTN_OK, MSGBOX_MSG_TYPE_NONE);

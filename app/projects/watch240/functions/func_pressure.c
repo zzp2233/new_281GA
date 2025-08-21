@@ -902,7 +902,7 @@ static void func_pressure_refresh(void)
             {
                 uteModuleEmotionPressureStartSingleTesting(false);
             }
-            if (!uteModuleEmotionPressureIsWear())
+            if (!uteModuleEmotionPressureIsWear() && time_count / 10 > 0)
             {
                 time_count = 0;
                 f_pressure->press_state = PRESS_STA_UNWEAR;
