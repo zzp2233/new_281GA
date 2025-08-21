@@ -1165,7 +1165,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
             break;
 
             case FUNC_WORLD_CLOCK:
-                card = (is_create == true) ? compo_cardbox_create(frm, 1, 0, 5, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+                card = (is_create == true) ? compo_cardbox_create(frm, 1, 1, 5, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
 //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
                 compo_cardbox_text_set_align_center(card, 0, false);
@@ -1189,16 +1189,16 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     uteModuleCharencodeUtf8ConversionUnicode(&txt,&txt_len,&worldClockData.info[0].countryNameU8[0],worldClockData.info[0].countryNameLen);
                     if(worldClockData.number == 1)
                     {
-                        compo_cardbox_text_set_location(card,2,PRO_X(18),26,250,46);
+                        compo_cardbox_text_set_location(card,2,PRO_X(18),26,250,widget_text_get_height());
                         compo_cardbox_text_set_align_center(card,2, false);
 
                     }
                     else
                     {
-                        compo_cardbox_text_set_location(card,2,PRO_X(90),46,150,46);
+                        compo_cardbox_text_set_location(card,2,PRO_X(90),46,150,widget_text_get_height());
                     }
                     compo_cardbox_text_set(card,2,worldClockData.info[0].countryNameU8);
-
+                    compo_cardbox_text_set_forecolor(card, 2,make_color(0x66,0x66,0x66));
                     if(worldClockData.number > 1)
                     {
                         memset(&get_time,0,sizeof(ute_module_systemtime_time_t));
@@ -1211,14 +1211,18 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                         compo_cardbox_text_set(card,3,tmp);
 
                         uteModuleCharencodeUtf8ConversionUnicode(&txt,&txt_len,&worldClockData.info[1].countryNameU8[0],worldClockData.info[1].countryNameLen);
-                        compo_cardbox_text_set_location(card,4,PRO_X(268),46,150,46);
+                        compo_cardbox_text_set_location(card,4,PRO_X(268),46,150,widget_text_get_height());
                         compo_cardbox_text_set(card,4,worldClockData.info[1].countryNameU8);
+                        compo_cardbox_text_set_forecolor(card, 4,make_color(0x66,0x66,0x66));
+
+                        compo_cardbox_icon_set_location(card, 0, 0, 20, 2, 64);
+                        compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_LINE_WORLD_CLOCK_BIN);
                     }
                 }
                 else
                 {
                     compo_cardbox_text_set_align_center(card, 1, false);
-                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 56-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
+                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 80-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
                     compo_cardbox_text_set(card, 1, i18n[STR_APP_ADD]);
                 }
 
@@ -1642,10 +1646,8 @@ static void func_mini_compo_card_click(void)
                 rect_t time5 = compo_cardbox_get_icon_absolute(card, 2);
                 rect_t time10 = compo_cardbox_get_icon_absolute(card, 3);
 
-                extern void timer_100ms_pro(co_timer_t *timer, void *param);
                 extern u32 rtccnt_tmp;
                 extern co_timer_t timer_timer;
-                static u8 count_100ms;  //100ms定时器计数，10次为1s，减小暂停误差
                 if (abs_s(pt.x - time_rect.x) * 2 <= (time_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - time_rect.y) * 2 <= (time_rect.hei + CLICK_ICON_AREA_SIZE))
                 {
 
@@ -1658,8 +1660,6 @@ static void func_mini_compo_card_click(void)
                         else if (sys_cb.timer_sta == TIMER_STA_DONE)
                         {
                             sys_cb.timer_start_rtc = compo_cb.rtc_cnt;
-                            count_100ms = 0;
-                            co_timer_set(&timer_timer, 100, TIMER_REPEAT, LEVEL_LOW_PRI, timer_100ms_pro, &count_100ms);
                             sys_cb.timer_sta = TIMER_STA_WORKING;
                         }
                         else
@@ -1667,9 +1667,6 @@ static void func_mini_compo_card_click(void)
                             if (sys_cb.timer_sta == TIMER_STA_RESET)
                             {
                                 sys_cb.timer_start_rtc = compo_cb.rtc_cnt;
-                                count_100ms = 0;
-                                co_timer_set(&timer_timer, 100, TIMER_REPEAT, LEVEL_LOW_PRI, timer_100ms_pro, &count_100ms);
-                                rtccnt_tmp =0;
                             }
                             sys_cb.timer_sta = TIMER_STA_WORKING;
                         }
@@ -1677,10 +1674,8 @@ static void func_mini_compo_card_click(void)
                     else
                     {
                         sys_cb.timer_custom_sec = sys_cb.timer_left_sec = sys_cb.timer_total_sec = 1 * 60;
-                        sys_cb.timer_start_rtc = compo_cb.rtc_cnt;
-                        count_100ms = 0;
-                        co_timer_set(&timer_timer, 100, TIMER_REPEAT, LEVEL_LOW_PRI, timer_100ms_pro, &count_100ms);
-                        sys_cb.timer_sta = TIMER_STA_WORKING;
+                        sys_cb.timer_sta = TIMER_STA_RESET;
+                        func_jump = FUNC_TIMER;
                     }
                 }
                 else if(abs_s(pt.x - time_rest.x) * 2 <= (time_rest.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - time_rest.y) * 2 <= (time_rest.hei + CLICK_ICON_AREA_SIZE))
@@ -1695,10 +1690,8 @@ static void func_mini_compo_card_click(void)
                     else
                     {
                         sys_cb.timer_custom_sec = sys_cb.timer_left_sec = sys_cb.timer_total_sec = 2 * 60;
-                        sys_cb.timer_start_rtc = compo_cb.rtc_cnt;
-                        count_100ms = 0;
-                        co_timer_set(&timer_timer, 100, TIMER_REPEAT, LEVEL_LOW_PRI, timer_100ms_pro, &count_100ms);
-                        sys_cb.timer_sta = TIMER_STA_WORKING;
+                        sys_cb.timer_sta = TIMER_STA_RESET;
+                        func_jump = FUNC_TIMER;
                     }
                 }
                 else if(abs_s(pt.x - time5.x) * 2 <= (time5.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - time5.y) * 2 <= (time5.hei + CLICK_ICON_AREA_SIZE))
@@ -1706,26 +1699,18 @@ static void func_mini_compo_card_click(void)
                     if(sys_cb.timer_sta == TIMER_STA_IDLE)
                     {
                         sys_cb.timer_custom_sec = sys_cb.timer_left_sec = sys_cb.timer_total_sec = 5 * 60;
-                        sys_cb.timer_start_rtc = compo_cb.rtc_cnt;
-                        count_100ms = 0;
-                        co_timer_set(&timer_timer, 100, TIMER_REPEAT, LEVEL_LOW_PRI, timer_100ms_pro, &count_100ms);
-                        sys_cb.timer_sta = TIMER_STA_WORKING;
+                        sys_cb.timer_sta = TIMER_STA_RESET;
                     }
-                    else
-                    {
-                        func_jump = FUNC_TIMER;
-                    }
+                    func_jump = FUNC_TIMER;
                 }
                 else if(abs_s(pt.x - time10.x) * 2 <= (time10.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - time10.y) * 2 <= (time10.hei + CLICK_ICON_AREA_SIZE))
                 {
                     if(sys_cb.timer_sta == TIMER_STA_IDLE)
                     {
                         sys_cb.timer_custom_sec = sys_cb.timer_left_sec = sys_cb.timer_total_sec = 10 * 60;
-                        sys_cb.timer_start_rtc = compo_cb.rtc_cnt;
-                        count_100ms = 0;
-                        co_timer_set(&timer_timer, 100, TIMER_REPEAT, LEVEL_LOW_PRI, timer_100ms_pro, &count_100ms);
-                        sys_cb.timer_sta = TIMER_STA_WORKING;
+                        sys_cb.timer_sta = TIMER_STA_RESET;
                     }
+                    func_jump = FUNC_TIMER;
                 }
                 else
                 {
