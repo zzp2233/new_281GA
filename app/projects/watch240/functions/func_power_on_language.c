@@ -58,6 +58,9 @@ static const compo_listbox_item_t tbl_power_on_language_list[] =
 #if SCREEN_TITLE_MULTIPLE_FARSI_LANGUAGE_SUPPORT //波斯语（伊朗）
     {STR_LANGUAGE_FA,    .vidx = PERSIAN_LANGUAGE_ID},
 #endif
+#if SCREEN_TITLE_MULTIPLE_INDONESUAN_LANGUAGE_SUPPORT //波斯语（伊朗）
+    {STR_INDONESUAN,    .vidx = INDONESUAN_LANGUAGE_ID},
+#endif
 #if SCREEN_TITLE_MULTIPLE_CHINESE_LANGUAGE_SUPPORT
     {STR_LANGUAGE_CN,   .vidx = CHINESE_LANGUAGE_ID},
 #endif

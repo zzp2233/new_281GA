@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-20 11:38:40
+*@date   2025-08-22 18:50:28
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -44,7 +44,7 @@ enum
     STR_SPORT_JUMPING_JACK, // 开合跳
     STR_SPORT_FREE_TRAINING, // 自由训练
     STR_SPORT_EXIT_MSG1, // 运动结束
-    STR_SPORT_EXIT_MSG2, // 本次运动数据过少，不会记录数据，是否结束？
+    STR_SPORT_EXIT_MSG2, // 本次运动数据过少，不会记录运动数据，是否结束？
     STR_STEP, // 步
     STR_SLEEP, // 睡眠
     STR_MUSIC, // 音乐
@@ -82,7 +82,7 @@ enum
     STR_SHK, // 振动
     STR_MEDIA_VOL, // 媒体音量
     STR_CALL_VOL, // 通话音量
-    STR_SETTING_LANGUAGE, // 语言选择
+    STR_SETTING_LANGUAGE, // 选择语言
     STR_LANGUAGE_CN, // 简体中文
     STR_LANGUAGE_ENG, // English
     STR_LANGUAGE_FN, // Français
@@ -155,10 +155,9 @@ enum
     STR_SLEET, // 雨夹雪
     STR_RAINY_SHOWERS, // 雷阵雨
     STR_NO_MSG, // 无通知
-    STR_SET_STEP_COUNT, // 步数
     STR_SET_DISTANCE, // 距离
     STR_GOAL_ACHIEVE, // 目标达成
-    STR_SEDENTARY_REMIND, // 起来活动一下吧!
+    STR_SEDENTARY_REMIND, // 起来活动一下吧
     STR_DEEP_SLEEP, // 深睡
     STR_LIGHT_SLEEP, // 浅睡
     STR_ALWAKE_SLEEP, // 清醒
@@ -166,7 +165,7 @@ enum
     STR_CONNECT_BLUETOOTH, // 蓝牙未连接
     STR_PER_MINUTE, // 次/分
     STR_CUSTOM, // 自定义
-    STR_ONCE, // 单次
+    STR_ONCE, // 仅一次
     STR_EVERY_DAY, // 每天
     STR_NO_CLOCK, // 无闹钟
     STR_SURE_OFF, // 是否关机?
@@ -178,7 +177,7 @@ enum
     STR_VOICE_SPEAKER, // 倾听中...
     STR_VOICE_BT_NOT_CONNECT, // 未连接
     STR_VOICE_SIRI_START, // 请点击屏幕说话
-    STR_ADDRESS_BOOK_SYNC, // 请前往APP设置紧急联系人
+    STR_ADDRESS_BOOK_SYNC, // 请前往“oraimo health App”设置紧急联系人
     STR_AM, // 上午
     STR_PM, // 下午
     STR_NO_CALL_RECORD, // 无通话记录
@@ -187,7 +186,7 @@ enum
     STR_SLIDE_REST, // 滑动重启
     STR_SLIDE_OFF, // 滑动关机
     STR_SLIDE_CALL, // 滑动呼叫
-    STR_NO_DATA, // 无数据
+    STR_NO_DATA, // 暂无数据
     STR_BLOOD_OXYGEN_UINT, // 血氧饱和度
     STR_GONG_GE, // 九宫格
     STR_SPHERE, // 球体
@@ -220,7 +219,7 @@ enum
     STR_SOOTHING, // 舒缓
     STR_PLEASE_WEAR, // 请佩戴手表测量
     STR_CLICK_START_PIC, // 点击拍照
-    STR_SPORT_FINISH_APP, // 更多详情请前往APP查看
+    STR_SPORT_FINISH_APP, // 更多详情请前往“oraimo health App”查看
     STR_SPORT_ORDER, // 次
     STR_PAUSE, // 暂停
     STR_CLOSE, // 关闭
@@ -235,7 +234,7 @@ enum
     STR_UPGRADING, // 升级中...
     STR_UPDATED, // 升级成功
     STR_UPDATE_FAILED, // 升级失败
-    STR_APP_AGIAN, // 请连接App重试
+    STR_APP_AGIAN, // 请连接“oraimo health App”重试
     STR_WATCH_RESTART, // 手表即将进入重启
     STR_UP_WATCHING, // 表盘正在传输中，请保持APP和设备连接
     STR_NO_CONTACTS, // 无联系人
@@ -252,7 +251,7 @@ enum
     STR_SPANISH, // Español
     STR_THAI, // ภาษาไทย
     STR_WOMEN_HEALTH, // 女性健康
-    STR_PLEASE_APP_DATA, // 请前往APP同步数据
+    STR_PLEASE_APP_DATA, // 请前往“oraimo health App”同步更新
     STR_MENSTRUAL_CYCLE, // 月经期
     STR_PREGNANCY, // 易孕期
     STR_SAFE_PERIOD, // 安全期
@@ -265,16 +264,16 @@ enum
     STR_TOOL_BOX, // 工具箱
     STR_SOS, // SOS
     STR_RESTING_HEART, // 静息心率
-    STR_WEEK7_HEART, // 最近7天平均静息心率
-    STR_HEART_ABOUT, // 静息心率是指在清醒、不活动的安静状态下，每分钟的心跳次数，是衡量心脏健康的重要指标之一。可选择在清晨清醒后安静状态下测量，理想的静息心率是50~80次/分钟。
-    STR_OXYGEN_ABOUT_1, // 血氧饱和度(SpO2)是血液中氧合血红蛋(HbO2)的百分比，即血液中氧气的浓度，是维持人体正常机能的重要生理参数。
-    STR_OXYGEN_ABOUT_2, // 测量须知:1.本设备支持测量范围为70%-100%2.请确保手表佩戴在距离腕骨一指处，不要太靠下，并系紧表带。3.测量过程中请尽可能保持静止，保持表盘朝上。4.佩戴方式错误、测量过程中的晃动、双臂垂在两侧、手臂毛发、纹身或处于寒冷环境等因素影响测量精准度可能会下降。5.测量结果仅供参考，不做为医疗诊断依据。
-    STR_DO_DELAY_CLOCK, // 是否删除闹钟？
+    STR_WEEK7_HEART, // 最近七天平均静息心率
+    STR_HEART_ABOUT, // 静息心率指在清醒、不活动的安静状态下，每分钟心跳次数，是衡量心脏健康的重要指标之一。可选择在清晨清醒后安静状态下测量，理想的静息心率是50~80次/分钟。静息心率不在理想范围内的人，发生心血管疾病的概率较高。可通过参加各种适宜强度的运动，使静息心率趋于理想。测量结果仅供参考，不作为医疗诊断依据。
+    STR_OXYGEN_ABOUT_1, // 血氧饱和度（SpO2）是血液中氧合血红蛋白（HbO2）的容量占全部血红蛋白的百分比，是维持人体正常机制的重要生理参数。
+    STR_OXYGEN_ABOUT_2, // 1.本设备支持血氧测量范围为70%—100%。2.请在穿戴设备上启动血氧测量。为确保测量数据准确，须按佩戴指引进行测量。3.受某些外界因素（血流灌注低、手臂毛发多、有纹身、低温等）影响，测量精度可能下降。4.测量结果仅供参考，不作为医疗诊断依据。
+    STR_DO_DELAY_CLOCK, // 是否删除闹钟
     STR_ADD_CLOCK_NO_MORE, // 当前添加闹钟个数已达上限
     STR_STEP_DETAILS, // 步数详情
     STR_WEEK_STEP, // 本周步数
     STR_SYSTEM_SET, // 系统设置
-    STR_UV, // 紫外线(UV)
+    STR_UV, // 紫外线指数
     STR_UV_VERY_WEAK, // 很弱
     STR_UV_WEAK, // 弱
     STR_UV_MODERATE, // 中等
@@ -297,8 +296,8 @@ enum
     STR_NEGATIVE, // 消极
     STR_MOOD_EXPLAIN2, // 测量通知 1. 设备支持的测量范围:正静和负。
     STR_PRESSURE_EXPLAIN1, // 压力在心理学上指精神上束缚和紧张的感受，适当压力有助于提高工作和学习的效率，压力过大则会影响到身心健康。压力指标是通过心率变异性(HRV)的数值变化进行计算，用来评定身体状态改变的指标。
-    STR_PRESSURE_EXPLAIN2, // 1.本设备支持测量范围为1-1002.请确保手环佩戴在距离腕骨一指处，不要太靠下，并系紧表带。3.测量过程中请尽可能保持静止，保持表盘朝上。4.处于运动状态和佩戴部位频繁活动时，会影响测量的准确性。5.测量结果仅供参考，不作为医疗诊断依据。
-    STR_RELAXED, // 轻松
+    STR_PRESSURE_EXPLAIN2, // 1.本设备支持测量范围为1-99。2.请确保手环佩戴在距离腕骨一指处，不要太靠下，并系紧表带。3.测量过程中请尽可能保持静止，保持表盘朝上。4.处于运动状态和佩戴部位频繁活动时，会影响测量的准确性。5.测量结果仅供参考，不作为医疗诊断依据。
+    STR_RELAXED, // 放松
     STR_NORMAL, // 正常
     STR_MEDIUM, // 中等
     STR_HIGH, // 偏高
@@ -310,7 +309,7 @@ enum
     STR_ACTIVITY_DURATION, // 活动时长
     STR_MINUTE, // 分钟
     STR_NO_CONTACTS_1, // 无联系人
-    STR_RING, // 十分钟之后再响
+    STR_RING, // 十分钟后再响
     STR_CLOSED, // 已关闭
     STR_START_MEAR, // 开始测量
     STR_AGAIN, // 重新测量
@@ -337,7 +336,7 @@ enum
     STR_SINGLE_SCAL, // 单边缩放
     STR_DOUBLE_SCAL, // 双边缩放
     STR_COVER_SCREEN, // 覆盖息屏
-    STR_COVER_TIP, // 开启后，用手掌覆盖并接触屏幕，屏幕会熄灭。
+    STR_COVER_TIP, // 开启后，手表将不再获取通知消息且手表亮度会为最低显示
     STR_SAVING_TIP, // 开启后，手表将不再获取通知消息且手表亮度会为最低显示。
     STR_WETH_BINDING, // 是否绑定？
     STR_BINDING_SUCC, // 绑定成功
@@ -359,8 +358,8 @@ enum
     STR_MIN_CADENCE, // 最低步频
     STR_MAX_SPEED, // 最大速度
     STR_MIN_SPEED, // 最低速度
-    STR_FAST_PACE, // 最快配速
-    STR_SLOW_PACE, // 最慢配速
+    STR_FAST_PACE, // 最大配速
+    STR_SLOW_PACE, // 最低配速
     STR_REAL_SPEED, // 实时速度
     STR_REAL_TIME_CADENCE, // 实时步频
     STR_REAL_TIME_PACE, // 实时配速
@@ -485,7 +484,7 @@ enum
     STR_SCORE, // 得分
     STR_HOUR1, // 小时
     STR_TETIRIS, // 俄罗斯方块
-    STR_EXTRACTOR, // 拔轮
+    STR_EXTRACTOR, // 拨轮
     STR_STAR_TRAILS, // 星轨
     STR_NO_PROMPT, // 不再提示
     STR_WRIST_ON, // 抬腕亮屏已开启
@@ -494,7 +493,7 @@ enum
     STR_SILENT_OFF, // 静音模式已关闭
     STR_POWER_SAVE_TIP, // 开启省电模式，手表将不再获取通知消息且手表亮度会为最低显示
     STR_POWER_SAVE_OFF, // 省电模式已关闭
-    STR_MIN_HEART, // 最小心率
+    STR_MIN_HEART, // 最低心率
     STR_MAX_HEART, // 最大心率
     STR_LAST_SUMMARY, // 近7日总结
     STR_SUMMARY, // 总结
@@ -511,13 +510,13 @@ enum
     STR_PLAYING, // 播放中
     STR_NOT_PLAYED, // 未播放
     STR_GO_ADD, // 去添加
-    STR_NO_RECORDS, // 无记录
+    STR_NO_RECORDS, // 暂无记录
     STR_CURRENT_CYCLE, // 当前周期
     STR_ADDED, // 已添加
     STR_CAN_ADD, // 可添加
     STR_LANGUAGE_FA, // فارسی
     STR_DINNER_PARTY, // 聚餐
-    STR_DRINK_TIP, // 该喝水了！
+    STR_DRINK_TIP, // 该喝水啦！
     STR_DECLARE, // 说明
     STR_BT_NAME, // 蓝牙名称
     STR_DEV_VERSION, // 设备版本
@@ -538,12 +537,12 @@ enum
     STR_MEDIA_SWITCH, // 开启该功能并与手机配对后，手机媒体音频会在手表播出。
     STR_SELECT_ALL, // 全选
     STR_EVENT_DESCRIPTION, // 事件说明
-    STR_VOICE_SIRI_UNDIS, // 通话蓝牙未连接，请先前往手机“设置”>“蓝牙”进行连接。
+    STR_VOICE_SIRI_UNDIS, // 通话蓝牙未连接,请先前往手机“设置”>“蓝牙”进行连接。
     STR_SLEEP_NOTIFY, // 暂无数据请佩戴手表监测睡眠
     STR_MORE_SPORT, // 更多运动
     STR_ONLY_SET, // 只能设置10个闹钟
     STR_SPORT_BEED_PAUSED, // 运动已暂停
-    STR_SPORT_END_TIP, // 本次运动时间过少，不会记录数据，是否结束？
+    STR_SPORT_END_TIP, // 本次运动时间过短，不会记录数据，是否结束？
     STR_TOAL_DURATION, // 总时长
     STR_TOAL_CALORIES, // 总热量
     STR_POINT, // 分
@@ -553,6 +552,9 @@ enum
     STR_QUICK_SUCC, // 快捷回复成功
     STR_QUICK_FAIL, // 无法发送快捷回复
     STR_PHONE_SWITCH, // 通话开关
+    STR_MEASURE_INSTURCT, // 测量须知
+    STR_MARATHON, // 半马
+    STR_HALF_MARATHON, // 全马
 };
 
 extern const char * const *i18n;
@@ -563,6 +565,7 @@ extern const char * const i18n_ru_rru[];
 extern const char * const i18n_de_rde[];
 extern const char * const i18n_es_res[];
 extern const char * const i18n_fr_rfr[];
+extern const char * const i18n_in_rid[];
 extern const char * const i18n_it_rit[];
 extern const char * const i18n_pt_rpt[];
 extern const char * const i18n_th_rth[];

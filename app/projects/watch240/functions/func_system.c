@@ -396,14 +396,12 @@ static void func_system_sub_system_message(size_msg_t msg)
         case MSG_CTP_CLICK:
             func_system_sub_system_icon_click();                //单击图标
             break;
-
-        case KU_DELAY_BACK:
-            if (tick_check_expire(func_cb.enter_tick, TICK_IGNORE_KEY))
-            {
-                func_system_sub_system_switch_to_clock();       //返回设置界面
-            }
-            break;
-
+//        case KU_DELAY_BACK:
+//            if (tick_check_expire(func_cb.enter_tick, TICK_IGNORE_KEY))
+//            {
+//                func_system_sub_system_switch_to_clock();       //返回设置界面
+//            }
+//            break;
         default:
             func_message(msg);
             break;
