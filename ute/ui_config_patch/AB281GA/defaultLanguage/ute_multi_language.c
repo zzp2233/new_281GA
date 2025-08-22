@@ -14,6 +14,8 @@
 
 #include "ute_multi_language_fr_rfr.h"
 
+#include "ute_multi_language_in_rid.h"
+
 #include "ute_multi_language_it_rit.h"
 
 #include "ute_multi_language_pt_rpt.h"
