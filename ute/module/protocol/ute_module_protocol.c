@@ -3130,32 +3130,6 @@ void uteModuleProtocolAlarmCtrl(uint8_t *receive, uint8_t length)
 }
 
 /**
-*@brief       获取活动时长数据
-*@details
-*@param[in] uint8_t*receive
-*@param[in] uint8_t length
-*@author       wuhuowang
-*@date       2022-11-18
-*/
-void uteModuleProtocolGetExerciseData(uint8_t *receive, uint8_t length)
-{
-#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
-    ute_module_systemtime_time_t time;
-
-    memset(&time, 0, sizeof(ute_module_systemtime_time_t));
-    if (length > 2)
-    {
-        time.year = receive[2] << 8 | receive[3];
-        time.month = receive[4];
-        time.day = receive[5];
-        time.hour = receive[6];
-        time.min = receive[7];
-    }
-    uteModuleSportStartSendExerciseTimeHistoryData(time);
-#endif
-}
-
-/**
 *@brief       祈祷提醒设置
 *@details
 *@param[in] uint8_t*receive

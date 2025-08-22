@@ -588,7 +588,7 @@ static int vc30fx_spo2_hr_calculate(vcare_ppg_device_t *pdev)
     printf("StressData.errType = %d\n",StressData.errType);
     if(StressData.errType == 0)
     {
-        vc30fx_dev.stress = StressData.strData;  //这是你要的一键测量的压力值
+        vc30fx_dev.stress = StressData.strData + (vc30fx_dev.heart_rate / 3);  //这是你要的一键测量的压力值
     }
 
     VCARE_DBG_LOG("ALGO-SPO2[%d][%d]", (unsigned short int)spo2Value, spo2CalValue);

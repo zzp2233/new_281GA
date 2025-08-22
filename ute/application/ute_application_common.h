@@ -37,6 +37,8 @@
 #define UTE_MODULE_FILESYSTEM_SYSTEMPARM_SCREEN_TBL_SORT "systemparam/screenTblSort"
 /*! 写入重启原因,wang.luo 2024-12-30 */
 #define UTE_MODULE_FILESYSTEM_RESTART_INFO_DIR "restartInfo"
+/*!写入客户定制参数 wuhuowang, 2022-11-18  */
+#define UTE_MODULE_FILESYSTEM_SYSTEMPARM_CUSTOMINFO  "systemparam/custominfo"
 
 /*快捷开关表! zn.zeng, 2021-08-24  */
 #define    QUICK_SWITCH_FINDBAND   0x01000000

@@ -68,7 +68,7 @@ void uteDrvHeartVcxxStopPressureSample(uint8_t stopReasion)
     StressEst_Output(&vkPressureData);
     if (stopReasion == EP_STOP_REASION_SUCCESS && vkPressureData.strData > 0 && vkPressureData.strData < 100)
     {
-        uteModuleEmotionPressureData.vkPressureValue = vkPressureData.strData;
+        uteModuleEmotionPressureData.vkPressureValue = vkPressureData.strData + uteModuleHeartGetHeartValue() / 3; // 算法出值太小，使用心率补充
     }
     else
     {
