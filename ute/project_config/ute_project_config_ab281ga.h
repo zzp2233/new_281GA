@@ -529,7 +529,7 @@
 #define SCREEN_TITLE_MULTIPLE_TURKISH_LANGUAGE_SUPPORT              0 //土耳其语  10
 #define SCREEN_TITLE_MULTIPLE_BENGALI_LANGUAGE_SUPPORT              0 //孟加拉语  11  Bengali
 #define SCREEN_TITLE_MULTIPLE_URDU_LANGUAGE_SUPPORT                 0 //乌尔都语   12  Urdu
-#define SCREEN_TITLE_MULTIPLE_INDONESUAN_LANGUAGE_SUPPORT           0 //印度尼西亚语（爪哇语）  13  Indonesian
+#define SCREEN_TITLE_MULTIPLE_INDONESUAN_LANGUAGE_SUPPORT           1 //印度尼西亚语（爪哇语）  13  Indonesian
 #define SCREEN_TITLE_MULTIPLE_PUNJABI_LANGUAGE_SUPPORT              0 //旁遮普语  14   Punjabi
 #define SCREEN_TITLE_MULTIPLE_THAI_LANGUAGE_SUPPORT                 1 //泰文  15   Thai
 #define SCREEN_TITLE_MULTIPLE_CZECH_LANGUAGE_SUPPORT                0 //捷克语  16  Czech
