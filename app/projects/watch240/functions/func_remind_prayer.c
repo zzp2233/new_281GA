@@ -3,6 +3,7 @@
 #include "ute_module_systemtime.h"
 #include "ute_module_gui_common.h"
 #include "ctp.h"
+#include "func_cover.h"
 
 #if APP_CUSTOM_REMIND_SETTING_SUPPORT
 
@@ -62,12 +63,13 @@ compo_form_t *func_remind_prayer_form_create(void)
         ute_module_systemtime_custom_remind_t RemindData;
         uteModuleSystemtimeGetRemindData(&RemindData);
 
+        bool hoursOpt;
         char str_buff[20] = {0};
         uint8_t hour_num = 0;
         compo_cardbox_t *cardbox;
         for (uint8_t i = 0; i < APP_CUSTOM_REMIND_SETTING_DAY_CNT; i++)
         {
-            cardbox = compo_cardbox_create(frm, 1, 1, 2, 320, 130);
+            cardbox = compo_cardbox_create(frm, 1, 1, 3, 320, 130);
             compo_cardbox_set_location(cardbox, GUI_SCREEN_CENTER_X, 60 + 130/2 + 130*i, 320, 130);
             compo_setid(cardbox, COMPO_ID_CARD1 + i);
             if (i < APP_CUSTOM_REMIND_SETTING_DAY_CNT - 1)
@@ -84,14 +86,14 @@ compo_form_t *func_remind_prayer_form_create(void)
             {
                 compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_10_PRAY_CLOSE_BIN);
             }
-            compo_cardbox_text_scroll_process(cardbox, true);
             memset(str_buff, 0, 20);
             hour_num = RemindData.remindParam[RemindIndex].oneDayRemind[i].hour;
             if (uteModuleSystemtime12HOn())
             {
                 if(hour_num < 12)
                 {
-                    snprintf(str_buff, 20, "%02d:%02d AM", hour_num, RemindData.remindParam[RemindIndex].oneDayRemind[i].min);//, i18n[STR_AM]);
+                    snprintf(str_buff, 20, "%02d:%02d", hour_num, RemindData.remindParam[RemindIndex].oneDayRemind[i].min);//, i18n[STR_AM]);
+                    hoursOpt = true;
                 }
                 else
                 {
@@ -100,29 +102,37 @@ compo_form_t *func_remind_prayer_form_create(void)
                     {
                         hour_num = 12;
                     }
-                    snprintf(str_buff, 20, "%02d:%02d PM", hour_num, RemindData.remindParam[RemindIndex].oneDayRemind[i].min);//, i18n[STR_PM]);
+                    snprintf(str_buff, 20, "%02d:%02d", hour_num, RemindData.remindParam[RemindIndex].oneDayRemind[i].min);//, i18n[STR_PM]);
+                    hoursOpt = false;
                 }
             }
             else
             {
                 snprintf(str_buff, 20, "%02d:%02d", hour_num, RemindData.remindParam[RemindIndex].oneDayRemind[i].min);
             }
-            compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-44, 200, 48);
+            compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-44, 240, 48);
             compo_cardbox_text_set_font(cardbox, 0, UI_BUF_0FONT_FONT_NUM_48_BIN);
             compo_cardbox_text_set(cardbox, 0, str_buff);
             compo_cardbox_text_set_align_center(cardbox, 0, false);
+            if (uteModuleSystemtime12HOn())
+            {
+                compo_cardbox_text_set_location(cardbox, 2, -GUI_SCREEN_CENTER_X+34 + widget_text_get_area(cardbox->text[0]).wid, 0-36, 120, 48);
+                compo_cardbox_text_set(cardbox, 2, hoursOpt ? i18n[STR_AM] : i18n[STR_PM]);
+                compo_cardbox_text_set_align_center(cardbox, 2, false);
+            }
             //memset(str_buff, 0, 20);
             //snprintf(str_buff, 20, "%d", RemindData.remindParam[RemindIndex].oneDayRemind[i].type);
-            compo_cardbox_text_set_location(cardbox, 1, -GUI_SCREEN_CENTER_X+24, 0+11, 200, 48);
+            compo_cardbox_text_set_location(cardbox, 1, -GUI_SCREEN_CENTER_X+24, 0+11, 240, 48);
             compo_cardbox_text_set(cardbox, 1, i18n[str_pray_buff[RemindData.remindParam[RemindIndex].oneDayRemind[i].type]]);
             compo_cardbox_text_set_align_center(cardbox, 1, false);
+            compo_cardbox_text_scroll_process(cardbox, true);
         }
     }
     else
     {
         //无数据
         compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_10_PRAY_ICON_NODATE_BIN);
-        compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 108 + 132/2);
+        compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 98 + 132/2);
 
         compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_PRAYER_FAILED]));
         compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, 270 + 80, 338, 193);
@@ -236,7 +246,7 @@ static void func_remind_prayer_enter(void)
     page_move_info_t info =
     {
         .title_used = true,
-        .page_size =  699,
+        .page_size =  uteModuleScreenGetRemindSettingIndex() != 0xff ? 699 : 0,
         .page_count = 1,
         .quick_jump_perc = 10,
     };

@@ -1601,6 +1601,14 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 uint8_t hour_num = 0, min_num = 0, type = 0;
                 ute_module_systemtime_time_t time;
                 uteModuleSystemtimeGetTime(&time);
+
+                u16 width = 0;
+
+                //msg1
+                compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
+                compo_textbox_set_pos(txt_msg, GUI_SCREEN_CENTER_X, 303);  //调整文本位置
+                compo_textbox_set_font(txt_msg, UI_BUF_0FONT_FONT_NUM_64_BIN);
+
                 for (uint8_t i = 0; i < APP_CUSTOM_REMIND_SETTING_DAY_CNT; i++)
                 {
                     if ((RemindData.remindParam[RemindIndex].oneDayRemind[i].hour == time.hour) \
@@ -1615,9 +1623,14 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
 
                 if (uteModuleSystemtime12HOn())
                 {
+                    compo_textbox_t *txt_beind = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
+                    compo_textbox_set_pos(txt_beind, GUI_SCREEN_CENTER_X,
+                                          303+18);
+                    compo_textbox_set_align_center(txt_beind, false);
                     if(hour_num < 12)
                     {
-                        snprintf(str_buff, 20, "%02d:%02d AM", hour_num, min_num);//, i18n[STR_AM]);
+                        snprintf(str_buff, 20, "%02d:%02d", hour_num, min_num);//, i18n[STR_AM]);
+                        compo_textbox_set(txt_beind, i18n[STR_AM]);
                     }
                     else
                     {
@@ -1626,26 +1639,29 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                         {
                             hour_num = 12;
                         }
-                        snprintf(str_buff, 20, "%02d:%02d PM", hour_num, min_num);//, i18n[STR_PM]);
+                        snprintf(str_buff, 20, "%02d:%02d", hour_num, min_num);//, i18n[STR_PM]);
+                        compo_textbox_set(txt_beind, i18n[STR_PM]);
                     }
+                    compo_textbox_set_align_center(txt_msg, false);
+                    compo_textbox_set(txt_msg, str_buff);
+                    width = widget_text_get_area(txt_beind->txt).wid + widget_text_get_area(txt_msg->txt).wid;
+                    compo_textbox_set_pos(txt_msg, GUI_SCREEN_CENTER_X - width/2 - 6,
+                                          303-32);
+                    compo_textbox_set_pos(txt_beind, GUI_SCREEN_CENTER_X - width/2 + widget_text_get_area(txt_msg->txt).wid + 6,
+                                          303 + 8);
                 }
                 else
                 {
                     snprintf(str_buff, 20, "%02d:%02d", hour_num, min_num);
+                    compo_textbox_set(txt_msg, str_buff);
                 }
 
                 compo_form_add_image(frm, func_cover_get_pic_res_addr(msg_type),
                                      GUI_SCREEN_CENTER_X,
                                      func_cover_get_pic_y(msg_type)-6);  //需要更替为弹窗图标
-                //msg1
-                compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
-                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, 303, 300, 80);  //调整文本位置
-                compo_textbox_set_font(txt_msg, UI_BUF_0FONT_FONT_NUM_64_BIN);
-                compo_textbox_set(txt_msg, str_buff);
-
                 //title
                 compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本
-                compo_textbox_set_location(txt_title, GUI_SCREEN_CENTER_X, 380, 300, 50);  //调整文本位置
+                compo_textbox_set_location(txt_title, GUI_SCREEN_CENTER_X, 390, 348, 50);  //调整文本位置
                 compo_textbox_set(txt_title, i18n[str_pray_buff[type]]);
             }
 #endif
