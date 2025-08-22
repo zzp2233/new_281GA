@@ -118,7 +118,7 @@ typedef struct
 
 typedef struct
 {
-    // 新增变量必须加在最后面
+    // 新增变量必须加在最后面,不能加宏控制
     uint32_t userId;
     gsensor_offset_data_t gSensorCalibrationData; // g-sensor 校验数据
     uint8_t sc7a20hRetReadValue;
@@ -127,6 +127,7 @@ typedef struct
     uint8_t beforeFactoryBatLvl;
     uint8_t bleDevNameLen;
     uint8_t bleDevName[32];
+    uint16_t bioDiff;
 } ute_application_sn_data_t;
 
 typedef void (*ute_module_sync_data_reg_func_t)(void);

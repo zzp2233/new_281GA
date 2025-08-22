@@ -32,6 +32,12 @@
 /*! 心率sensor选择,wang.luo 2025-04-16 */
 #define UTE_DRV_HR_SENSOR_SELECT       SENSOR_HR_VC30FX
 
+/*! 心率活体检测,wang.luo 2025-08-19 */
+#define UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT  1
+
+/*! 活体默认Bio,打开活体功能必须采5个以上最终整机的bio值，取平均值填写默认bio,wang.luo 2025-08-19 */
+#define DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT  350
+
 #define UTE_CHIP_PACKAGE_SELECT        CHIP_5691G   //芯片选择
 
 #define UTE_DRV_DSPI_FOR_SCREEN_SUPPORT 0

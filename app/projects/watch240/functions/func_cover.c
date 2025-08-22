@@ -1816,19 +1816,19 @@ void gui_set_cover_index(uint8_t index)
             uteModuleSportGetTodayTargetNotifyData(&todayTarget);
             if (todayTarget.todayTargetNotifyType.isTodayDistanceTargetNotify)
             {
-                snprintf(title, sizeof(title), "%d%s", todayTarget.todayDistanceTarget, uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KM]);
+                snprintf(title, sizeof(title), "%d", todayTarget.todayDistanceTarget);
             }
             else if (todayTarget.todayTargetNotifyType.isTodayExerciseTimeTargetNotify)
             {
-                snprintf(title, sizeof(title), "%d%s", todayTarget.exerciseTimeTargetSetMin, i18n[STR_MIN]);
+                snprintf(title, sizeof(title), "%d", todayTarget.exerciseTimeTargetSetMin);
             }
             else if (todayTarget.todayTargetNotifyType.isTodayKcalTargetNotify)
             {
-                snprintf(title, sizeof(title), "%d%s", todayTarget.todayKcalTarget, i18n[STR_KCAL]);
+                snprintf(title, sizeof(title), "%d", todayTarget.todayKcalTarget);
             }
             else
             {
-                snprintf(title, sizeof(title), "%d%s", uteModuleSportGetStepsTargetCnt(), i18n[STR_STEP]);
+                snprintf(title, sizeof(title), "%d", uteModuleSportGetStepsTargetCnt());
             }
         }
 #endif

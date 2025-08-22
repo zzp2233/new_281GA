@@ -5,7 +5,7 @@ typedef u8 size_msg_t;                      //定义MSG的SIZE
 
 #define KEY_SCAN_TIMES          6           //按键防抖的扫描次数
 #define KEY_UP_TIMES            6           //抬键防抖的扫描次数
-#define KEY_LONG_TIMES          150         //长按键的次数
+#define KEY_LONG_TIMES          450         //长按键的次数
 #define KEY_HOLD_TIMES          35          //连按的频率次数
 #define KEY_LONG_HOLD_TIMES     (KEY_LONG_TIMES + KEY_HOLD_TIMES)
 

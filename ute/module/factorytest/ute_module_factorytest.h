@@ -146,5 +146,13 @@ void uteModuleFactoryTestProtocol(uint8_t*receive,uint8_t length);
 
 void uteModuleFactoryTestSetCheckLightMode(uint8_t mode);
 uint8_t uteModuleFactoryTestGetCheckLightMode(void);
+
+
+#if UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
+void uteModuleFactoryTestSetVkBioData(uint16_t bioData, bool isAir);
+void uteModuleFactoryTestGetVkBioData(uint16_t *bioA, uint16_t *bioB, uint16_t *bioDiff);
+#endif
+
+
 #endif //_UTE_MODULE_FACTORYTEST_H_
 

@@ -230,7 +230,7 @@ compo_form_t *func_power_on_scan_form_create(void)
     compo_setid(btn, COMPO_ID_BTN_SKIP);
 
     compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_ABOUT_BIN);
-    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 311);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 314);
     btn = compo_button_create(frm);
     compo_button_set_location(btn, GUI_SCREEN_CENTER_X, 316, 50, 50);
     compo_setid(btn, COMPO_ID_BTN_ABOUT);

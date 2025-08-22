@@ -1264,6 +1264,24 @@
 #define UTE_MODULE_HEART_WEAR_DETECTION_TIMEOUT_SECOND 10
 #endif
 
+/*! 心率活体检测,wang.luo 2025-08-19 */
+#ifndef UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
+#define UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT  0
+#endif
+
+#if UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
+/*! 活体默认Bio,打开活体功能必须采5个以上最终整机的bio值，取平均值填写默认bio,wang.luo 2025-08-19 */
+#ifndef DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT
+// #define DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT  200
+#error "未填写默认bio"
+#endif
+/*! 活体默认检测默认PASS范围,wang.luo 2025-08-19 */
+#ifndef DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MIN
+#define DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MIN (0.5f)
+#define DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT_MAX (2.0f)
+#endif
+#endif
+
 //二维码链接内容
 #ifndef UTE_BINDING_QRENCODE_LINK
 #define UTE_BINDING_QRENCODE_LINK "https://app.uteasy.com/gloryme/download/index.html"

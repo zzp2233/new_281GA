@@ -9,6 +9,8 @@
 #ifndef __VC30Fx_DRIVER_CONFIG_H__
 #define __VC30Fx_DRIVER_CONFIG_H__
 
+#include "ute_project_config.h"
+
 #define VC30Fx_FIFO_BUFFER_CHECK (0)   /* LW-Hisilicon, operation fifo(I2C) error. 1:enable-check */
 /* wear default status select */
 #define VC30Fx_WEAR_DFT_NONE (0)
@@ -27,10 +29,10 @@
 #define VC30Fx_BIO_PDSEL  (VC30Fx_BIO_PDSEL_INNAB)
 
 /* HARDWARE IRQ PIN CONFIGURATION */
-#define VC30Fx_CFG_IRQPIN_PULSE_TIM (VC30Fx_IO_PULSE_TIM_400US)	/* vc30fx_core_com.h@VC30Fx_IO_PULSE_TIM */
-#define VC30Fx_CFG_IRQPIN_PUSHPULL_3V3UP   (0) 	/* 3.3v,push-pull, up-edge */
-#define VC30Fx_CFG_IRQPIN_PUSHPULL_3V3DOWN (1) 	/* 3.3v,push-pull, down-edge */
-#define VC30Fx_CFG_IRQPIN_OPENDRAIN_1V8DOWN (2)	/* 1.8v,open-drain, down-edge */
+#define VC30Fx_CFG_IRQPIN_PULSE_TIM (VC30Fx_IO_PULSE_TIM_400US) /* vc30fx_core_com.h@VC30Fx_IO_PULSE_TIM */
+#define VC30Fx_CFG_IRQPIN_PUSHPULL_3V3UP   (0)  /* 3.3v,push-pull, up-edge */
+#define VC30Fx_CFG_IRQPIN_PUSHPULL_3V3DOWN (1)  /* 3.3v,push-pull, down-edge */
+#define VC30Fx_CFG_IRQPIN_OPENDRAIN_1V8DOWN (2) /* 1.8v,open-drain, down-edge */
 #define VC30Fx_CFG_IRQPIN_MODE ( VC30Fx_CFG_IRQPIN_PUSHPULL_3V3UP )
 
 /* set ps rate=fifo rate, while the dev is vc30fc */
@@ -62,13 +64,17 @@ extern unsigned short int VC30Fx_CFG_MCU_TICK_FREQUENCY; /* extern unsigned shor
 #define VC30Fx_CFG_WEAR_ACC_EN (VC30Fx_FUNC_DISABLE)
 #define VC30Fx_CFG_WEAR_HOLD_CNT (1)
 #define VC30Fx_CFG_WEAR_DROP_CNT (3)
+#if UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
+#define VC30Fx_CFG_WEAR_BIOALGO_EN (VC30Fx_FUNC_ENABLE) /* enable-30FS调用算法的活体识别方式,disable-驱动的绝对阈值（需要标定） */
+#else
 #define VC30Fx_CFG_WEAR_BIOALGO_EN (VC30Fx_FUNC_DISABLE) /* enable-30FS调用算法的活体识别方式,disable-驱动的绝对阈值（需要标定） */
+#endif
 /* sensor serial default wear param */
 #define VC30Fx_WEAR_PARAM_ENVMIN 0xff
 #define VC30Fx_WEAR_PARAM_ENVMAX 0xff
 #define VC30Fx_WEAR_PARAM_PSTH 0xB400     /* 16bit:0xB400~46080 , 8bit:0xB4~180 */
 #define VC30Fx_WEAR_PARAM_PS_DELTA 0x3000 /* 16bit:0x3000~12288 , 8bit:0x30~48 */
-#define VC30Fx_WEAR_PARAM_BIO_DELTA 200   /* bio0/1,建议取测试变化量的45%作为参数设置 */
+// #define VC30Fx_WEAR_PARAM_BIO_DELTA 200   /* bio0/1,建议取测试变化量的45%作为参数设置 */
 //unsigned short VC30Fx_WEAR_PARAM_PS_DELTA = 0x5000;
 //unsigned short VC30Fx_WEAR_PARAM_BIO_DELTA = 200;
 

@@ -78,11 +78,15 @@ enum
 
     COMPO_ID_CARD_START,
     COMPO_ID_CARD_END = COMPO_ID_CARD_START+CARD_SETTING_ITEM_CNT,
+
+    COMPO_ID_SCROLLBAR = 20,
 };
 
 typedef struct f_card_setting_t_
 {
     page_tp_move_t *ptm;
+    u32 tick1;
+    bool touch_flag;
 } f_card_setting_t;
 
 
@@ -136,8 +140,8 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
                 compo_setid(card, COMPO_ID_CARD_START+i);
             }
             compo_cardbox_set_location(card, CO_CARD_POS_MAP(0, CARD_ADD_TEXT_POS_Y+CARD_ADD_TEXT_HEI+CARD_HEIGHT*i, GUI_SCREEN_WIDTH, CARD_HEIGHT));
-            compo_cardbox_rect_set_color(card, 0, make_color(85,85,85));
-            compo_cardbox_rect_set_location(card, 0, CO_ELEM_POS_MAP(GUI_SCREEN_WIDTH/2, CARD_HEIGHT/2, GUI_SCREEN_WIDTH, CARD_HEIGHT), GUI_SCREEN_WIDTH, CARD_HEIGHT-5, 10);
+            compo_cardbox_rect_set_color(card, 0, make_color(41,41,41));
+            compo_cardbox_rect_set_location(card, 0, 10, CARD_HEIGHT/2 - 1, 348, 1, 10);
             compo_cardbox_icon_set_location(card, 0, CO_ELEM_POS_MAP(19+38/2, CARD_HEIGHT/2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 38, 38);
             compo_cardbox_icon_set(card, 0, (i == 0)? UI_UP_DIS_BIN : UI_UP_EN_BIN);
             compo_cardbox_icon_set_visible(card, 0, true);
@@ -174,8 +178,8 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
                 compo_setid(card, COMPO_ID_CARD_START+i);
             }
             compo_cardbox_set_location(card, CO_CARD_POS_MAP(0, 15+CARD_ADD_TEXT_POS_Y+CARD_ADD_TEXT_HEI+CARD_ADD_TEXT_HEI+CARD_HEIGHT*i, GUI_SCREEN_WIDTH, CARD_HEIGHT));
-            compo_cardbox_rect_set_color(card, 0, make_color(85,85,85));
-            compo_cardbox_rect_set_location(card, 0, CO_ELEM_POS_MAP(GUI_SCREEN_WIDTH/2, CARD_HEIGHT/2, GUI_SCREEN_WIDTH, CARD_HEIGHT), GUI_SCREEN_WIDTH, CARD_HEIGHT-5, 10);
+            compo_cardbox_rect_set_color(card, 0, make_color(41,41,41));
+            compo_cardbox_rect_set_location(card, 0, 10, CARD_HEIGHT/2 - 1, 348, 1, 10);
             compo_cardbox_icon_set_location(card, 0, CO_ELEM_POS_MAP(19+38/2, CARD_HEIGHT/2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 38, 38);
             compo_cardbox_icon_set(card, 0, (i == 0)? UI_UP_DIS_BIN : UI_UP_EN_BIN);
             compo_cardbox_icon_set_visible(card, 0, false);
@@ -203,6 +207,16 @@ compo_form_t* func_card_setting_form_create(void)
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_SETTING_CARD]);
     func_card_setting_update_o_create(frm, true);
+
+    compo_scroll_t* scroll = compo_scroll_create(frm, SCROLL_TYPE_VERTICAL);
+    compo_setid(scroll, COMPO_ID_SCROLLBAR);
+    compo_scroll_set_w_r(scroll, 10);
+    compo_scroll_set_range(scroll, 96);
+    compo_scroll_set_color(scroll, COLOR_WHITE, make_color(51, 51, 51));
+    compo_scroll_set_pos(scroll, 356, 78);
+    compo_scroll_set_value(scroll, 0);
+    compo_scroll_set_edge_circle(scroll, true);
+
     return frm;
 }
 
@@ -223,6 +237,27 @@ static void func_card_setting_process(void)
     {
         compo_page_move_process(f_card_setting->ptm);
     }
+
+    s32 dx, dy;
+    s16 value = abs_s(f_card_setting->ptm->move_offset) * 1000 / abs_s(f_card_setting->ptm->down_spring_offset);
+    compo_scroll_t* scroll = compo_getobj_byid(COMPO_ID_SCROLLBAR);
+    compo_scroll_set_pos(scroll, 356, 78 - f_card_setting->ptm->move_offset);
+    compo_scroll_set_value(scroll, value);
+
+    if (f_card_setting->touch_flag)
+    {
+        f_card_setting->tick1 = tick_get();
+        widget_set_visible(scroll->scroll_bg, true);
+        widget_set_visible(scroll->scroll_fg, true);
+        f_card_setting->touch_flag = false;
+    }
+    f_card_setting->touch_flag = ctp_get_dxy(&dx, &dy);
+    if(tick_check_expire(f_card_setting->tick1, 3000))
+    {
+        widget_set_visible(scroll->scroll_bg, false);
+        widget_set_visible(scroll->scroll_fg, false);
+    }
+
     func_process();
 }
 
@@ -471,6 +506,7 @@ static void func_card_setting_enter(void)
         .quick_jump_perc = 80,
     };
     compo_page_move_init(f_card_setting->ptm, func_cb.frm_main->page_body, &info);
+    f_card_setting->touch_flag = true;
 
     card_str_t result[CARD_SETTING_ITEM_CNT];  // 栈分配，避免 malloc
     if (ui_init_flag == false)

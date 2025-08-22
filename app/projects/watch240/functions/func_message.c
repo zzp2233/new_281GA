@@ -226,6 +226,39 @@ static void func_message_card_init()
 }
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+
+typedef struct
+{
+    u8 hour;
+    u8 am_pm;
+} message_12hour_convert_t;
+
+message_12hour_convert_t message_convert_to_12hour(u8 time)
+{
+    u8 am_pm = (time >= 12) ? 2 : 1;    //2 PM, 1 AM
+    message_12hour_convert_t hour12;
+    if(uteModuleSystemtime12HOn())
+    {
+        if (time == 0)
+        {
+            hour12.hour = 12;
+        }
+        else if (time > 12)
+        {
+            hour12.hour = time - 12;
+        }
+        else
+        {
+            hour12.hour = time;
+        }
+        hour12.am_pm = am_pm;
+        return hour12;
+    }
+    hour12.hour = time;
+    hour12.am_pm = 0;
+    return hour12;
+}
+
 typedef struct f_message_card_t_
 {
     s32  pic_x;
@@ -313,11 +346,19 @@ compo_form_t *func_message_form_create(void)
     compo_textbox_set(title, i18n[STR_MESSAGE]);
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);  //获取系统时间
-    char str_buff[10] = {0};
-    snprintf(str_buff, sizeof(str_buff), "%02d:%02d", time.hour, time.min);
+    char time_buff[20] = {0};
+    message_12hour_convert_t timeHour = message_convert_to_12hour(time.hour);
+    if (timeHour.am_pm > 0)
+    {
+        snprintf(time_buff, sizeof(time_buff), "%02d:%02d %s", timeHour.hour, time.min, timeHour.am_pm == 2 ? i18n[STR_PM] : i18n[STR_AM]);
+    }
+    else
+    {
+        snprintf(time_buff, sizeof(time_buff), "%02d:%02d", timeHour.hour, time.min);
+    }
     title = compo_textbox_create_for_page(frm, frm->page, 10);
     compo_textbox_set_location(title, FORM_TITLE_RIGHT + 20, GUI_SCREEN_HEIGHT / 8 - FORM_TITLE_HEIGHT, GUI_SCREEN_WIDTH - FORM_TITLE_RIGHT - GUI_SCREEN_WIDTH/12, FORM_TITLE_HEIGHT);
-    compo_textbox_set(title, str_buff);
+    compo_textbox_set(title, time_buff);
     compo_textbox_set_align_center(title, false);
 
     u8 msgtype_num[UTE_MODULE_NOTIFY_SAVE_CNT] = {0};
