@@ -3268,6 +3268,111 @@ void uteModuleProtocolCustomRemindSetting(uint8_t *receive, uint8_t length)
 }
 #endif
 
+/**
+*@brief       设置蓝牙断开提醒
+*@details
+*@param[in] uint8_t*receive
+*@param[in] uint8_t length
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleProtocolGetExerciseData(uint8_t *receive, uint8_t length)
+{
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+    ute_module_systemtime_time_t time;
+
+    memset(&time, 0, sizeof(ute_module_systemtime_time_t));
+    if (length > 2)
+    {
+        time.year = receive[2] << 8 | receive[3];
+        time.month = receive[4];
+        time.day = receive[5];
+        time.hour = receive[6];
+        time.min = receive[7];
+    }
+    uteModuleSportStartSendExerciseTimeHistoryData(time);
+#endif
+}
+
+/**
+*@brief       设置蓝牙断开提醒
+*@details
+*@param[in] uint8_t*receive
+*@param[in] uint8_t length
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleProtocolSetBTDisconnectNotify(uint8_t *receive, uint8_t length)
+{
+#if APP_MODULE_BT_DISCONNECT_SWITCH_SUPPORT
+    uint8_t response[20];
+    ute_custom_setting_info_t cutsomSetting;
+
+    uteApplicationCommonGetCustomSettingInfo(&cutsomSetting);
+    memset(response, 0, 20);
+    response[0] = receive[0];
+    if (receive[1] == 0xAA)
+    {
+        response[1] = receive[1];
+        if (cutsomSetting.isBTDisconnectNotify)
+            response[2] = 0x01;
+        else
+            response[2] = 0x00;
+        uteModuleProfileBleSendToPhone((uint8_t *)&response[0], 3);
+    }
+    else
+    {
+        response[1] = receive[1];
+        cutsomSetting.isBTDisconnectNotify = receive[1];
+        uteApplicationCommonSetCustomSettingInfo(&cutsomSetting);
+        uteModuleProfileBleSendToPhone((uint8_t *)&response[0], 2);
+    }
+#endif
+}
+
+/**
+*@brief       客户自定义设置
+*@details
+*@param[in] uint8_t*receive
+*@param[in] uint8_t length
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteModuleProtocolCustomSetting(uint8_t *receive, uint8_t length)
+{
+#if APP_MODULE_FEMALE_SET_SUPPORT
+    uint8_t response[20];
+    ute_custom_setting_info_t cutsomSetting;
+
+    if (length < 3)
+        return;
+    uteApplicationCommonGetCustomSettingInfo(&cutsomSetting);
+    memset(response, 0, 20);
+    response[0] = receive[0];
+    response[1] = receive[1];
+    if (receive[1] == 0xAA)
+    {
+        response[2] = receive[2];
+        if (receive[2] == 0x01)//女性健康
+        {
+            if (cutsomSetting.femaleSet)
+                response[3] = 0x01;
+            else
+                response[3] = 0x00;
+            uteModuleProfileBleSendToPhone((uint8_t *)&response[0], 4);
+
+        }
+    }
+    else if (receive[1] == 0x01)//女性健康
+    {
+        response[2] = receive[2];
+        cutsomSetting.femaleSet = receive[2];
+        uteApplicationCommonSetCustomSettingInfo(&cutsomSetting);
+        uteModuleProfileBleSendToPhone((uint8_t *)&response[0], 3);
+    }
+#endif
+}
+
 /*!指令转化列表 zn.zeng, 2021-08-17  */
 const ute_module_protocol_cmd_list_t uteModuleProtocolCmdList[]=
 {
@@ -3343,6 +3448,9 @@ const ute_module_protocol_cmd_list_t uteModuleProtocolCmdList[]=
 #if APP_CUSTOM_REMIND_SETTING_SUPPORT
     {.privateCmd = CMD_CUSTOM_REIMIND_SETTING,.publicCmd=CMD_CUSTOM_REIMIND_SETTING,.function=uteModuleProtocolCustomRemindSetting},
 #endif
+    {.privateCmd = CMD_GET_EXERCISE_DATA,.publicCmd = CMD_GET_EXERCISE_DATA,.function = uteModuleProtocolGetExerciseData},
+    {.privateCmd = CMD_SET_BT_NOTIFY,.publicCmd = CMD_SET_BT_NOTIFY,.function = uteModuleProtocolSetBTDisconnectNotify},
+    {.privateCmd = CMD_CUSTOM_SETTING,.publicCmd=CMD_CUSTOM_SETTING,.function=uteModuleProtocolCustomSetting},
 };
 
 /**

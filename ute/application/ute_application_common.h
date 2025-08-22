@@ -145,6 +145,15 @@ typedef struct
     uint8_t custF6Send[108];
 } ute_custom_f6_cmd_t;
 #endif
+
+typedef struct
+{
+    bool isBTDisconnectNotify;//蓝牙断开提醒开关
+    bool isSOSDialEnable;//紧急呼叫开关
+    uint8_t isAutoStartSport;//自动运动识别开关
+    uint8_t femaleSet;//女性健康开关
+} ute_custom_setting_info_t;
+
 /*! app 公共数据结构zn.zeng, 2021-07-15  */
 typedef struct
 {
@@ -177,6 +186,7 @@ typedef struct
     int8_t VddPowerEnableCnt;
 #endif
     bool isAppClosed; /*! APP连接断开,wang.luo 2022-11-11 */
+    ute_custom_setting_info_t customSetting;
     bool isAncsConnected;
     bool nfcSwitchOpen;/*NFC开关，用于图标显示*/
 } ute_application_common_data_t;
@@ -239,6 +249,11 @@ void uteApplicationCommonVddPowerEverySecond(void);
 #endif
 void uteApplicationCommonSetAppClosed(bool isAppClosed);
 bool uteApplicationCommonIsAppClosed(void);
+void uteApplicationCommonSetCustomSettingInfo(ute_custom_setting_info_t *customSetting);
+void uteApplicationCommonGetCustomSettingInfo(ute_custom_setting_info_t *customSetting);
+bool uteApplicationCommonGetSosEnableStatus(void);
+bool uteApplicationCommonGetBTNotifyStatus(void);
+uint8_t uteApplicationCommonGetFemaleSetting(void);
 void uteApplicationCommonFactoryReset(void);
 void uteApplicationCommonPoweroff(void);
 void uteApplicationCommonRestart(void);

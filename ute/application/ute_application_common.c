@@ -1929,6 +1929,70 @@ uint8_t uteApplicationCommonGetDeviceQrCodeLink(char *qrBuff,uint8_t len)
 }
 
 /**
+*@brief  保存客户设置开关状态信息
+*@details
+*@author        wuhuowang
+*@date        2022-11-18
+*/
+void uteApplicationCommonSaveCustomSettingInfo(void)
+{
+    /*! 保存到文件wuhuowang, 2022-11-18*/
+    void *file;
+    uint8_t writebuff[4];
+    writebuff[0] = uteApplicationCommonData.customSetting.isBTDisconnectNotify;
+    writebuff[1] = uteApplicationCommonData.customSetting.isSOSDialEnable;
+    writebuff[2] = uteApplicationCommonData.customSetting.isAutoStartSport;
+    writebuff[3] = uteApplicationCommonData.customSetting.femaleSet;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_CUSTOMINFO, &file, FS_O_WRONLY | FS_O_CREAT | FS_O_TRUNC))
+    {
+        uteModuleFilesystemWriteData(file, &writebuff[0], 4);
+        uteModuleFilesystemCloseFile(file);
+    }
+}
+
+/**
+*@brief    获取客户设置开关状态指针
+*@details
+*@author        wuhuowang
+*@date        2022-11-18
+*/
+void uteApplicationCommonGetCustomSettingInfo(ute_custom_setting_info_t *customSetting)
+{
+    uteModulePlatformTakeMutex(uteApplicationCommonMute);
+    memcpy(customSetting, &uteApplicationCommonData.customSetting, sizeof(ute_custom_setting_info_t));
+    uteModulePlatformGiveMutex(uteApplicationCommonMute);
+}
+
+/**
+*@brief   设置客户设置开关状态
+*@details
+*@author       wuhuowang
+*@date       2022-11-18
+*/
+void uteApplicationCommonSetCustomSettingInfo(ute_custom_setting_info_t *customSetting)
+{
+    uteModulePlatformTakeMutex(uteApplicationCommonMute);
+    memcpy(&uteApplicationCommonData.customSetting, customSetting, sizeof(ute_custom_setting_info_t));
+    uteModulePlatformGiveMutex(uteApplicationCommonMute);
+    uteApplicationCommonSaveCustomSettingInfo();
+}
+
+bool uteApplicationCommonGetSosEnableStatus(void)
+{
+    return uteApplicationCommonData.customSetting.isSOSDialEnable;
+}
+
+bool uteApplicationCommonGetBTNotifyStatus(void)
+{
+    return uteApplicationCommonData.customSetting.isBTDisconnectNotify;
+}
+
+uint8_t uteApplicationCommonGetFemaleSetting(void)
+{
+    return uteApplicationCommonData.customSetting.femaleSet;
+}
+
+/**
 *@brief   获取精确到十位的浮点型结果
 *@details
 *@author  dengli.lu

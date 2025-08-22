@@ -124,10 +124,12 @@
 #define CMD_QUICK_REPLY_CTRL                0x52
 #define CMD_SET_BP_DN02_TEST                0x55
 #define CMD_GET_EXERCISE_DATA               0x58
+#define CMD_SET_BT_NOTIFY                   0x5A
 #define CMD_SET_BLOODSUGAR_TEST             0x5B
 #define CMD_SET_HRV_TEST                    0x5C
 #define CMD_SET_VARIOUS_MEASURE_TEST        0x5D
 #define CMD_ALIUPAY_CTRL                    0x60
+#define CMD_CUSTOM_SETTING                  0x63
 #define CMD_CUSTOM_REIMIND_SETTING          0x65
 #define CMD_METABOLISM_CTRL                 0x66
 #define CMD_GOTO_SCREEN                     0x9F
