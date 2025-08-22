@@ -3347,6 +3347,70 @@ void uteModuleProtocolCustomSetting(uint8_t *receive, uint8_t length)
 #endif
 }
 
+/**
+*@brief       本地表盘设置
+*@details
+*@param[in] uint8_t*receive
+*@param[in] uint8_t length
+*@author       wuhuowang
+*@date       2022-09-28
+*/
+void uteModuleProtocolWatchSetCtrl(uint8_t *receive, uint8_t length)
+{
+#if APP_MODULE_DIAL_SET_WATCH_SUPPORT
+    uint8_t response[20];
+    uint8_t set_watch_index = 0;
+    extern void func_clock_recreate_dial(void);
+    memset(response, 0, 20);
+    response[0] = receive[0];
+    response[1] = receive[1];
+    if (receive[1] == 0xFA)
+    {
+        uteModuleWatchOnlineSetInfo(&response[2]);
+        uteModuleProfileBleSendToPhone((uint8_t *)&response[0], 20);
+    }
+    else if (receive[1] == 0xFB)
+    {
+        set_watch_index = receive[2];
+        response[2] = receive[2];
+        if (set_watch_index > UTE_MODULE_SCREENS_WATCH_CNT_MAX)
+        {
+            if (uteModuleWatchOnlineGetVailWatchCnt())
+            {
+                uteModuleGuiCommonSetCurrWatchIndex(set_watch_index);
+            }
+            else
+            {
+                uteModuleGuiCommonSetCurrWatchIndex(DEFAULT_WATCH_INDEX);
+            }
+            // 如果当前在表盘界面并且处于亮屏状态，需要更新屏幕
+            if (uteModuleGuiCommonGetCurrentScreenId() == UTE_MOUDLE_SCREENS_WATCHMAIN_ID, 0, __func__)
+            {
+                func_clock_recreate_dial();
+            }
+            else
+            {
+                uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_WATCHMAIN_ID, 0, __func__);
+            }
+        }
+        else
+        {
+            uteModuleGuiCommonSetCurrWatchIndex(set_watch_index);
+            // 如果当前在表盘界面并且处于亮屏状态，需要更新屏幕
+            if (uteModuleGuiCommonGetCurrentScreenId() == UTE_MOUDLE_SCREENS_WATCHMAIN_ID, 0, __func__)
+            {
+                func_clock_recreate_dial();
+            }
+            else
+            {
+                uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_WATCHMAIN_ID, 0, __func__);
+            }
+        }
+        uteModuleProfileBleSendToPhone((uint8_t *)&response[0], 3);
+    }
+#endif
+}
+
 /*!指令转化列表 zn.zeng, 2021-08-17  */
 const ute_module_protocol_cmd_list_t uteModuleProtocolCmdList[]=
 {

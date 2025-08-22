@@ -1263,5 +1263,40 @@ void uteModuleWatchOnlineSetStartReceivePhoto(bool isStart)
 
 #endif
 
+/**
+*@brief       回复设置本地表盘
+*@details
+*@param[in] uint8_t *data
+*@author       wuhuowang
+*@date       2022-09-28
+*/
+void uteModuleWatchOnlineSetInfo(uint8_t *data)
+{
+    uint8_t index = 0;
+
+    uteModuleGuiCommonGetCurrWatchIndex(&index);
+    data[0] = (UTE_DRV_SCREEN_WIDTH >> 8) & 0xFF;
+    data[1] = UTE_DRV_SCREEN_WIDTH & 0xFF;
+    data[2] = (UTE_DRV_SCREEN_HEIGHT >> 8) & 0xff;
+    data[3] = UTE_DRV_SCREEN_HEIGHT & 0xFF;
+    if (uteModuleWatchOnlineData.multipleValidWatchCnt)
+    {
+        data[4] = (uteModuleWatchOnlineData.watchConfig.snNo >> 24) & 0xFF;
+        data[5] = (uteModuleWatchOnlineData.watchConfig.snNo >> 16) & 0xFF;
+        data[6] = (uteModuleWatchOnlineData.watchConfig.snNo >> 8) & 0xFF;
+        data[7] = uteModuleWatchOnlineData.watchConfig.snNo & 0xFF;
+    }
+    else
+    {
+        data[4] = 0xFF;
+        data[5] = 0xFF;
+        data[6] = 0xFF;
+        data[7] = 0xFF;
+    }
+
+    data[8] = UTE_MODULE_SCREENS_WATCH_CNT_MAX;
+    data[9] = index;
+}
+
 #endif //UTE_MODULE_WATCHONLINE_SUPPORT
 

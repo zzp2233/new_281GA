@@ -321,6 +321,10 @@
     MENU_STYLE_WATERFALL /* 瀑布流式菜单 */ \
 }
 
+/*! APP设置本地表盘,wuhuowang 2022-11-18*/
+#define APP_MODULE_DIAL_SET_WATCH_SUPPORT   1
+#define UTE_MODULE_APP_CONTROL_RESTART_SUPPORT  1//app控制重启
+
 /*! 本地铃声默认时长,根据铃声长度来定，超时之后重新开始播铃声 xjc, 2022-04-22  */
 #define UTE_MODULE_BT_LOCAL_RINGTONE_DURATION 6
 /*! 默认的本地铃声序号 xjc, 2022-04-19  */

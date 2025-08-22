@@ -26,6 +26,8 @@ extern u16 func_clock_preview_get_type(void);
 
 u32 dialplate_info[UTE_MODULE_SCREENS_WATCH_CNT_MAX + UTE_MODULE_WATCHONLINE_MULTIPLE_MAX_CNT] = UTE_MODULE_WATCHS_SORT_ADDRESS_ARRAYS;
 
+static bool recreate_dial_flag = false; // 重建表盘标志
+
 //表盘快捷按钮编号表 对应表盘工具
 const u8 quick_btn_tbl[] =
 {
@@ -255,26 +257,29 @@ void func_clock_sub_message(size_msg_t msg)
 //时钟表盘功能事件处理
 static void func_clock_process(void)
 {
+    if (!recreate_dial_flag)
+    {
 #if UTE_WATCHS_CUBE_DIAL_SUPPORT
-    func_clock_cube_process();
+        func_clock_cube_process();
 #endif
 #if UTE_WATCHS_LIGHT_CUBE_DIAL_SUPPORT
-    func_clock_light_cube_process();
+        func_clock_light_cube_process();
 #endif
 #if UTE_WATCHS_BUTTERFLY_DIAL_SUPPORT
-    func_clock_butterfly_process();
+        func_clock_butterfly_process();
 #endif
 #if UTE_MODULE_WATCH_PHOTO_SUPPORT
-    func_clock_photo_process();
+        func_clock_photo_process();
 #endif
-    func_process();                                  //刷新UI
+    }
+    func_process(); // 刷新UI
 }
-
 
 //重建表盘界面
 void func_clock_recreate_dial(void)
 {
     printf("dialplate index:%d\n", sys_cb.dialplate_index);
+    recreate_dial_flag = true;
     if(func_cb.sta == FUNC_CLOCK)
     {
         compo_form_destroy(func_cb.frm_main);
@@ -291,6 +296,7 @@ void func_clock_recreate_dial(void)
         }
 #endif
     }
+    recreate_dial_flag = false;
 }
 
 //时钟表盘功能消息处理

@@ -138,6 +138,7 @@ void uteModuleWatchOnlineGetCurrPhotoAddress(uint32_t *preview, uint32_t *photo)
 bool uteModuleWatchOnlineIsHasPhoto(void);
 void uteModuleWatchOnlineGetCurrPhotoWatchConfig(photoWatchConfig_t *config);
 #endif
+void uteModuleWatchOnlineSetInfo(uint8_t *data);
 #endif
 #endif //_UTE_MODULE_WATCHONLINE_H_
 
