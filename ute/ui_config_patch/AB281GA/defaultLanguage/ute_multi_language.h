@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-22 17:45:11
+*@date   2025-08-22 18:50:28
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -132,7 +132,7 @@ enum
     STR_KM, // 公里
     STR_MILE, // 英里
     STR_HOUR, // 时
-    STR_MINUTE, // 分
+    STR_MIN, // 分
     STR_SEC, // 秒
     STR_WEAR_CHECK, // 请系紧佩戴，确保手表背面紧贴手腕，并保持静止。
     STR_UNKNOWN, // 未知
