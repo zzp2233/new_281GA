@@ -217,7 +217,7 @@ compo_form_t *func_flashlight_form_create(void)
     compo_shape_set_color(shape, COLOR_WHITE);
     compo_shape_set_radius(shape,102);
     compo_setid(shape,COMPO_ID_BG_SHAPE);
-    compo_shape_set_visible(shape, false);
+    compo_shape_set_visible(shape, true);
 
     return frm;
 }
@@ -518,6 +518,12 @@ static void func_flashlight_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_flashlight_t));
     func_cb.frm_main = func_flashlight_form_create();
+
+    f_flashlight_t *f_flashlight = (f_flashlight_t *)func_cb.f_cb;
+    f_flashlight->flashlight_flag = true;
+    f_flashlight ->light_level = sys_cb.light_level;
+    sys_cb.light_level = DEFAULT_BACK_LIGHT_PERCENT_MAX / BACK_LIGHT_PERCENT_INCREASE_OR_INCREASE;
+    tft_bglight_set_level(sys_cb.light_level,false);
 }
 
 //退出手电筒功能

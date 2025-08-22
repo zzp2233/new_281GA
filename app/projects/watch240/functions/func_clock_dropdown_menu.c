@@ -366,18 +366,13 @@ static void func_clock_sub_dropdown_bedside_mode_pic_update(void)
 static void func_clock_sub_dropdown_bluetooth_btn_pic_update(void)
 {
     compo_button_t *bluetooth_pic = compo_getobj_byid(COMPO_ID_BTN_CONNECT);
-    //compo_picturebox_t *bluetooth = compo_getobj_byid(COMPO_ID_TXT_BTETOOTH_STA_PIC);
-    printf("bt_get_scan: 0x%x,bt_get_status:%d\n", bt_get_scan(),bt_get_status());
     if(uteModuleCallBtIsPowerOn())
     {
         compo_button_set_bgimg(bluetooth_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_BLUE_CALL_BIN);
-        // compo_picturebox_set_visible(bluetooth, true);
     }
     else
     {
         compo_button_set_bgimg(bluetooth_pic,UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_CALL_BIN );
-        // compo_picturebox_set_visible(bluetooth, false);
-
     }
 }
 //下拉抬婉亮屏按钮状态切换
@@ -547,9 +542,7 @@ compo_form_t *func_clock_dropdown_menu_form_create(void)
 }
 static void func_clock_sub_dropdown_click_handler(void)
 {
-    //dropdown_disp_btn_item_t *dropdown_disp_btn_item = (dropdown_disp_btn_item_t *)func_cb.f_cb;
     int id = compo_get_button_id();
-
     switch(id)
     {
         case COMPO_ID_BTN_CONNECT:
@@ -889,142 +882,6 @@ static void func_message_down_to_clock(u8 auto_switch)
     compo_page_move_init(f_clock_dropdwon_menu->ptm,func_cb.frm_main->page_body,&info);
 #endif
 }
-//static void func_clock_sub_dropdown_click_handler(void)
-//{
-//    dropdown_disp_btn_item_t *dropdown_disp_btn_item = (dropdown_disp_btn_item_t *)func_cb.f_cb;
-//    int id = compo_get_button_id();
-//
-//    switch(id)
-//    {
-//        case COMPO_ID_BTN_CONNECT:
-//            if(uteModuleCallBtIsPowerOn())
-//            {
-//                uteModuleCallBtPowerOff(UTE_BT_POWER_OFF_BUTTON);
-//            }
-//            else
-//            {
-//                uteModuleCallBtPowerOn(UTE_BT_POWER_ON_NORMAL);
-//            }
-//            func_clock_sub_dropdown_bluetooth_btn_pic_update(compo_getobj_byid(COMPO_ID_BTN_CONNECT)); //Bt更新
-//            break;
-//        case COMPO_ID_BTN_DISCURD:
-//        {
-//#if UTE_MODULE_LOCAL_SET_NOT_DISTURB_SUPPORT
-//            ute_quick_switch_t quick;
-//            uteApplicationCommonGetQuickSwitchStatus(&quick);
-//            quick.isNotDisturb = !quick.isNotDisturb;
-//            if(quick.isNotDisturb)
-//            {
-//                uteModuleNotDisturbSetOpenStatus(NOT_DISTURB_ALLDAY_OPEN);
-//                uteModuleLiftWristRecordOpenStatus();
-//                if(uteModuleLiftWristGetOldOpenStatus())
-//                {
-//                    uteModuleLiftWristSetOpenStatus(false);
-//                }
-//                else if(uteModuleLiftWristGetOldScheduledOpenStatus())
-//                {
-//                    uteModuleLiftWristSetScheduled(false);
-//                }
-//                if(uteModuleNotDisturbIsOpenScheduled())
-//                {
-//                    uteModuleNotDisturbSetScheduled(false);
-//                }
-//            }
-//            else
-//            {
-//                uteModuleNotDisturbSetOpenStatus(NOT_DISTURB_CLOSE);
-//                if(uteModuleLiftWristGetOldOpenStatus())
-//                {
-//                    uteModuleLiftWristSetOpenStatus(true);
-//                }
-//                else if(uteModuleLiftWristGetOldScheduledOpenStatus())
-//                {
-//                    uteModuleLiftWristSetScheduled(true);
-//                }
-//            }
-//            uteApplicationCommonSetQuickSwitchStatus(&quick);
-//#else
-//            ute_module_not_disturb_data_t param;
-//            uteModuleNotDisturbGetParam(&param);
-//            param.isOpen = !param.isOpen;
-//            uteModuleNotDisturbSaveParam(param);
-//
-//            ute_quick_switch_t quick;
-//            uteApplicationCommonGetQuickSwitchStatus(&quick);
-//            quick.isNotDisturb = !quick.isNotDisturb;
-//            uteApplicationCommonSetQuickSwitchStatus(&quick);
-//#endif
-//            uteApplicationCommonSendQuickSwitchStatus();
-//            func_clock_sub_dropdown_disturb_pic_update(compo_getobj_byid(COMPO_ID_BTN_DISCURD));//勿扰更新
-//        }
-//        break;
-//        case COMPO_ID_BTN_MUTE:
-//            if(uteModuleLocalRingtoneGetMuteStatus())
-//            {
-//                uteModuleLocalRingtoneSetMuteStatus(false,true);
-//            }
-//            else
-//            {
-//                uteModuleLocalRingtoneSetMuteStatus(true,true);
-//            }
-//            func_clock_sub_dropdown_mute_pic_update(compo_getobj_byid(COMPO_ID_BTN_MUTE));         //静音更新
-//            break;
-//        case COMPO_ID_BTN_FLASHLIGHT:
-//#if UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT
-//            func_cb.sta = FUNC_FLASHLIGHT;
-//#endif
-//            break;
-//        case COMPO_ID_BTN_LIGHT:
-//#if UTE_MODULE_SCREENS_LIGHT_SUPPORT
-//            func_cb.sta = FUNC_LIGHT;
-//#endif
-//            break;
-//        case COMPO_ID_BTN_SETTING:
-//#if UTE_MODULE_SCREENS_SETTING_SUPPORT
-//            func_cb.sta = FUNC_SETTING;
-//#endif
-//            break;
-//        case COMPO_ID_BTN_ABOUT:
-//            func_cb.sta = FUNC_SET_SUB_ABOUT;
-//            break;
-//        case COMPO_ID_BTN_PHONE:
-//            func_cb.sta = FUNC_FINDPHONE;
-//            break;
-//        case COMPO_ID_BTN_WIRST:
-//            switch_set_sub_wrist();
-//            break;
-//        case COMPO_ID_BTN_MENU:
-//            for(u8 idx=0; idx<MENU_CNT; idx++)
-//            {
-//                if(dwon_tbl_style_list[idx].menu_style == func_cb.menu_style)
-//                {
-//                    idx = (idx+1)%MENU_CNT;
-//                    func_cb.menu_style = dwon_tbl_style_list[idx].menu_style;
-//                    if (func_cb.menu_style == MENU_STYLE_SKYRER)
-//                    {
-//                        u8 func_menu_sub_skyrer_get_first_idx(void);
-//                        func_cb.menu_idx = func_menu_sub_skyrer_get_first_idx();
-//                    }
-//                    else
-//                    {
-//                        func_cb.menu_idx = 0;
-//                    }
-//                    uteModuleGuiCommonSetThemeTypeId(func_cb.menu_style);
-//                    break;
-//                }
-//            }
-//            func_clock_sub_dropdown_menu_pic_update(compo_getobj_byid(COMPO_ID_BTN_MENU));//菜单样式按钮更新
-//            break;
-//#if UTE_MODULE_BEDSIDE_MODE_SUPPORT
-//        case COMPO_ID_BTN_BEDSIDE_MODE:
-//            uteModuleBedsideModeSwitch();
-//            func_clock_sub_dropdown_bedside_mode_pic_update(compo_getobj_byid(COMPO_ID_BTN_BEDSIDE_MODE));
-//            break;
-//#endif
-//        default:
-//            break;
-//    }
-//}
 
 //时钟表盘下拉菜单功能消息处理
 static void func_clock_sub_dropdown_message(size_msg_t msg)
@@ -1068,6 +925,9 @@ static void func_clock_sub_dropdown_message(size_msg_t msg)
             func_message_down_to_clock(false);//上下切换效果
         }
         break;
+        case MSG_SYS_1S:
+            func_clock_sub_dropdown_bluetooth_pic_update();
+            break;
         default:
             func_message(msg);
             break;
@@ -1123,105 +983,5 @@ void func_clock_dropdown_menu(void)
     func_clock_sub_dropdown_exit();
 }
 
-///               /                 *更新*                    /                 ///
-//下拉抬婉亮屏按钮状态切换
-//static void switch_set_sub_wrist(void)
-//{
-//    ute_quick_switch_t quick;
-//    uteApplicationCommonGetQuickSwitchStatus(&quick);
-//    quick.isTurnTheWrist = !quick.isTurnTheWrist;
-//    bool isHandOpen = quick.isTurnTheWrist;
-//    uteModuleSportSaveHandScreenOnStepsTargetCnt(isHandOpen,uteModuleSportGetStepsTargetCnt());
-//    uteApplicationCommonSetQuickSwitchStatus(&quick);
-//    uteApplicationCommonSendQuickSwitchStatus();
-//}
-//
-////下拉静音按钮更新
-//static void func_clock_sub_dropdown_mute_pic_update(compo_button_t *btn)
-//{
-//    if(uteModuleLocalRingtoneGetMuteStatus())
-//    {
-//        compo_button_set_bgimg(btn, IMG_ADDR_MUTE_ON);
-//    }
-//    else
-//    {
-//        compo_button_set_bgimg(btn, IMG_ADDR_MUTE_OFF);
-//    }
-//}
-//
-//#if UTE_MODULE_BEDSIDE_MODE_SUPPORT// 床头钟更新
-//// 下拉床头钟按钮更新
-//static void func_clock_sub_dropdown_bedside_mode_pic_update(compo_button_t *btn)
-//{
-//    if(uteModuleBedsideModeIsOpen())
-//    {
-//        compo_button_set_bgimg(btn, IMG_ADDR_BED_LAMP_ON);
-//    }
-//    else
-//    {
-//        compo_button_set_bgimg(btn, IMG_ADDR_BED_LAMP_OFF);
-//    }
-//}
-//#endif
-//
-//////蓝牙按钮更新
-//static void func_clock_sub_dropdown_bluetooth_btn_pic_update(compo_button_t *btn)
-//{
-//    if(uteModuleCallBtIsPowerOn())
-//    {
-//        compo_button_set_bgimg(btn, IMG_ADDR_BT_ON);
-//    }
-//    else
-//    {
-//        compo_button_set_bgimg(btn,IMG_ADDR_BT_OFF );
-//    }
-//}
-//
-////抬婉亮屏按钮更新
-//static void func_clock_sub_dropdown_wrist_pic_update(compo_button_t *btn)
-//{
-//    ute_quick_switch_t quick;
-//    uteApplicationCommonGetQuickSwitchStatus(&quick);
-//
-//    if(quick.isTurnTheWrist == true)
-//    {
-//        compo_button_set_bgimg(btn, IMG_ADDR_WRIST_ON);
-//    }
-//    else
-//    {
-//        compo_button_set_bgimg(btn, IMG_ADDR_WRIST_OFF);
-//    }
-//}
-////勿扰按钮更新
-//static void func_clock_sub_dropdown_disturb_pic_update(compo_button_t *btn)
-//{
-//    if(uteModuleNotDisturbGetOpenStatus())
-//    {
-//        compo_button_set_bgimg(btn, IMG_ADDR_DISTURD_ON);
-//    }
-//    else
-//    {
-//        compo_button_set_bgimg(btn, IMG_ADDR_DISTURD_OFF);
-//    }
-//
-//}
-////菜单样式按钮更新
-//static void func_clock_sub_dropdown_menu_pic_update(compo_button_t *btn)
-//{
-//    if(btn == NULL)
-//    {
-//        return;
-//    }
-//    for(u8 idx=0; idx<MENU_CNT; idx++)
-//    {
-//        if(dwon_tbl_style_list[idx].menu_style == func_cb.menu_style)
-//        {
-//            compo_button_set_bgimg(btn, dwon_tbl_style_list[idx].res_addr);
-//            return;
-//        }
-//    }
-//}
-
-///               /                 *更新*                    /                 ///
-
 #endif // UTE_MODULE_SCREENS_NEW_DWON_MENU_SUPPORT
+

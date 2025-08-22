@@ -2,6 +2,7 @@
 #include "func.h"
 #include "ute_application_common.h"
 #include "ute_module_appbinding.h"
+#include "ute_module_gui_common.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -10,7 +11,8 @@
 #endif
 typedef struct f_power_on_scan_t_
 {
-
+    bool screenOn;
+    u32 tick;
 } f_power_on_scan_t;
 enum
 {
@@ -408,6 +410,17 @@ compo_form_t *func_power_on_scan_form_create(void)
 //扫一扫功能事件处理
 static void func_power_on_scan_process(void)
 {
+    f_power_on_scan_t *f_power_on_scan = (f_power_on_scan_t *)func_cb.f_cb;
+    if (f_power_on_scan->screenOn)
+    {
+        reset_sleep_delay_all();
+    }
+
+    if (tick_check_expire(f_power_on_scan->tick, (60 - uteModuleGuiCommonGetDisplayOffTime()) * 1000))
+    {
+        f_power_on_scan->screenOn = false;
+    }
+
     func_process();
 }
 
@@ -421,11 +434,10 @@ static void func_power_on_scan_message(size_msg_t msg)
             func_power_on_click_handler();
 #endif
             break;
-
-#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
         case MSG_CTP_SHORT_RIGHT:
             func_switch_to(FUNC_POWER_ON_LANGUAGE, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);
             break;
+#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
         case MSG_CTP_SHORT_UP:
             func_switch_to(FUNC_SET_SUB_ABOUT, FUNC_SWITCH_UD_ZOOM_UP | FUNC_SWITCH_AUTO);
 #else
@@ -457,7 +469,6 @@ static void func_power_on_scan_message(size_msg_t msg)
                 task_stack_init();  // 任务堆栈
                 latest_task_init(); // 最近任务
                 func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
-                // sys_cb.power_on_state = true;
             }
             break;
     }
@@ -468,6 +479,10 @@ static void func_power_on_scan_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_power_on_scan_t));
     func_cb.frm_main = func_power_on_scan_form_create();
+
+    f_power_on_scan_t *f_power_on_scan = (f_power_on_scan_t *)func_cb.f_cb;
+    f_power_on_scan->screenOn = true;
+    f_power_on_scan->tick = tick_get();
     uteModuleGuiCommonDisplayOffAllowGoBack(false);
 }
 
