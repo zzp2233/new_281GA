@@ -187,6 +187,9 @@ typedef struct
 #if UTE_DRV_POWER_VDD_CTRL_SUPPORT
     int8_t VddPowerEnableCnt;
 #endif
+#if APP_MODULE_BT_DISCONNECT_NOTIFY_SUPPORT
+    uint8_t bleDisconnectCnt;
+#endif
     bool isAppClosed; /*! APP连接断开,wang.luo 2022-11-11 */
     ute_custom_setting_info_t customSetting;
     bool isAncsConnected;

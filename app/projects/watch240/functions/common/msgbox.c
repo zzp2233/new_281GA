@@ -1521,6 +1521,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_textbox_t *txt_msg = compo_textbox_create(frm, strlen(str_buf));
                 compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, 355, GUI_SCREEN_WIDTH/1.2, 80);//调整文本位置
                 compo_textbox_set(txt_msg, str_buf);
+                compo_textbox_set_forecolor(txt_msg, COLOR_RED);
                 compo_textbox_set_multiline(txt_msg,true);
                 widget_text_set_ellipsis(txt_msg->txt, false);
                 ab_free(str_buf);

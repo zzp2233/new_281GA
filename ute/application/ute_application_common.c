@@ -39,6 +39,7 @@
 #include "ute_module_keysetfunc.h"
 #include "ute_module_settingremind.h"
 #include "ute_drv_led.h"
+#include "func_cover.h"
 #if UTE_MODULE_MAGNETIC_SUPPORT
 #include "ute_module_compass.h"
 #endif
@@ -521,6 +522,13 @@ void uteApplicationCommonGetPersonalInfo(ute_personal_info_t *info)
 */
 void uteApplicationCommonSetBleConnectState(uint8_t connid,bool isConnected)
 {
+#if APP_MODULE_BT_DISCONNECT_NOTIFY_SUPPORT
+    bool canNotify = false;
+    if ((uteApplicationCommonData.bleConnectState.connectedSecond > 30)&&(uteApplicationCommonData.isPowerOn))//todo
+    {
+        canNotify = true;
+    }
+#endif
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,connectId=%d,isConnected=%d", __func__,connid,isConnected);
     uteApplicationCommonData.bleConnectState.connId = connid;
     uteApplicationCommonData.bleConnectState.isConnected = isConnected;
@@ -595,11 +603,20 @@ void uteApplicationCommonSetBleConnectState(uint8_t connid,bool isConnected)
     }
     else
     {
+#if APP_MODULE_BT_DISCONNECT_NOTIFY_SUPPORT
+        uteApplicationCommonData.bleDisconnectCnt = 0;
+#endif
         // uteModulePlatformSetFastAdvertisingTimeCnt(0);
         // uteModulePlaformUpdateConnectParam(12,36,55000);
         // ble_update_conn_param(12,0,500);
     }
     uteModuleCallBleConnectState(isConnected);
+#if APP_MODULE_BT_DISCONNECT_NOTIFY_SUPPORT
+    if (uteApplicationCommonGetBTNotifyStatus() && (isConnected == false) && (canNotify == true)  && (uteDrvBatteryCommonGetChargerStatus() == BAT_STATUS_NO_CHARGE))
+    {
+        uteApplicationCommonData.bleDisconnectCnt = 1;
+    }
+#endif
 }
 /**
 *@brief    更新ble配对状态
@@ -789,7 +806,22 @@ void uteApplicationCommonEverySecond(void)
 #if UTE_MODULE_LOCAL_SET_NOT_DISTURB_SUPPORT
     // uteModuleNotDisturbCleanHandOnStatus();
 #endif
+#if APP_MODULE_BT_DISCONNECT_NOTIFY_SUPPORT
+    if (uteApplicationCommonData.bleDisconnectCnt > 0 && !uteApplicationCommonData.bleConnectState.isConnected)
+    {
+        uteApplicationCommonData.bleDisconnectCnt ++;
+        if (uteApplicationCommonData.bleDisconnectCnt >= 4)
+        {
+            uteApplicationCommonData.bleDisconnectCnt = 0;
+            uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 3);
+            sys_cb.cover_index = REMIND_GCOVER_APP_CONNECT;
+            sys_cb.remind_tag = true;
+            //uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_BT_NOTIFY_ID);
+        }
+    }
+#endif
 }
+
 /**
 *@brief        获取ble连接状态
 *@details
