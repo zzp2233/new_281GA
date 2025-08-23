@@ -682,6 +682,76 @@ static void func_long_press_slide_disp_handle()
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
+#if 1
+
+typedef struct f_long_press_t_
+{
+} f_long_press_t;
+
+enum
+{
+    BTN_ID_OFF = 1,
+    BTN_ID_RES,
+};
+
+compo_form_t *func_long_press_form_create(void)
+{
+    compo_button_t  *btn;
+    compo_shape_t   *rect_cover;
+    compo_textbox_t *txt;
+
+    //新建窗体和背景
+    compo_form_t *frm = compo_form_create(true);
+
+    btn = compo_button_create(frm);
+    compo_button_set_location(btn, GUI_SCREEN_CENTER_X/2, GUI_SCREEN_HEIGHT, 100, 100);
+    compo_setid(btn, BTN_ID_OFF);
+
+    btn = compo_button_create(frm);
+    compo_button_set_location(btn, GUI_SCREEN_WIDTH - GUI_SCREEN_CENTER_X/2, GUI_SCREEN_CENTER_Y, 100, 100);
+    compo_setid(btn, BTN_ID_RES);
+
+    rect_cover = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
+    compo_shape_set_color(rect_cover, COLOR_RED);
+    compo_shape_set_location(rect_cover, GUI_SCREEN_CENTER_X/2, GUI_SCREEN_CENTER_Y, 120, 120);
+    compo_shape_set_radius(rect_cover, 60);
+
+    rect_cover = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
+    compo_shape_set_color(rect_cover, COLOR_GREEN);
+    compo_shape_set_location(rect_cover, GUI_SCREEN_WIDTH - GUI_SCREEN_CENTER_X/2, GUI_SCREEN_CENTER_Y, 120, 120);
+    compo_shape_set_radius(rect_cover, 60);
+
+    /*创建三个文本*/
+    txt = compo_textbox_create(frm, strlen(i18n[STR_SLIDE_OFF]));
+    compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X/2, GUI_SCREEN_CENTER_Y, 110, widget_text_get_max_height());
+    compo_textbox_set(txt, i18n[STR_SETTING_OFF]);
+    compo_textbox_set_forecolor(txt, COLOR_BLACK);
+
+    txt = compo_textbox_create(frm, strlen(i18n[STR_SLIDE_REST]));
+    compo_textbox_set_location(txt, GUI_SCREEN_WIDTH - GUI_SCREEN_CENTER_X/2, GUI_SCREEN_CENTER_Y, 110, widget_text_get_max_height());
+    compo_textbox_set(txt, i18n[STR_SETTING_RESTART]);
+    compo_textbox_set_forecolor(txt, COLOR_BLACK);
+
+    return frm;
+}
+
+
+static void func_long_press_click(void)
+{
+    int id = compo_get_button_id();
+
+    switch(id)
+    {
+        case BTN_ID_OFF:
+            uteApplicationCommonPoweroff();
+            break;
+        case BTN_ID_RES:
+            uteApplicationCommonRestart();
+            break;
+    }
+}
+
+#else
 //三个图标与矩形的Y轴
 #define RECT_Y_1 GUI_SCREEN_CENTER_Y-GUI_SCREEN_CENTER_Y*0.4
 #define RECT_Y_2 GUI_SCREEN_CENTER_Y+GUI_SCREEN_CENTER_Y*0.1
@@ -912,6 +982,7 @@ static void func_long_press_slide_disp_handle()
         compo_shape_set_location(rect_cover,distance/2+IMG_WIDTH/2-5,y,distance, IMG_WIDTH);
     }
 }
+#endif
 
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
 
@@ -1741,7 +1812,7 @@ static void func_long_press_slide_disp_handle()
 //长按滑动关机显示处理
 static void func_long_press_process(void)
 {
-#if !GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT
+#if !GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT && !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     func_long_press_slide_disp_handle();
 #endif
     func_process();
@@ -1754,13 +1825,13 @@ static void func_long_press_message(size_msg_t msg)
         case MSG_CTP_TOUCH:
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT \
     || GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT ||GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT \
-    || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT \
+    || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT \
     || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
             func_long_press_button();
 #endif
             break;
         case MSG_CTP_CLICK:
-#if GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT
+#if GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             func_long_press_click();
 #endif
             break;

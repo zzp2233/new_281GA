@@ -10,7 +10,7 @@
 #define _UTE_PROJECT_CONFIG_AB281GA_H_
 
 #define DEFAULT_BLE_DEV_NAME "oraimo Watch Nova 2N"
-#define UTE_SW_VERSION "AB281GAV000211"
+#define UTE_SW_VERSION "AB281GAV000222"
 /*! 指定资源路径,如果不定义则使用对应项目号的路径,wang.luo 2025-01-07 */
 #define UTE_UI_CONFIG_PATCH "AB281GA"
 /** Log模块控制开关*/
@@ -18,7 +18,7 @@
 #define UTE_MODULE_BLE_NAME_FORMET1_SUPPORT 1
 
 // 客制化关于界面
-#define UTE_SW_CUSTOM_VERSION "V1.0.1" // 客制化版本号
+#define UTE_SW_CUSTOM_VERSION "V1.0.2" // 客制化版本号
 #define UTE_CUSTOM_VERSION_LENTH 6     // 客制化版本号的长度
 #define UTE_CUSTOM_DEVICE_MODEL "OSW-815N"
 
@@ -336,6 +336,7 @@
 #define UTE_MODULE_LOCAL_RINGTONE_FIND_SUPPORT 1
 /*! 查找手环铃声时长,根据铃声长度来定，超时之后重新开始播铃声 xjc, 2022-05-12  */
 #define UTE_MODULE_LOCAL_RINGTONE_FIND_DURATION 4
+#define UTE_MODULE_LOCAL_RINGTONE_FIND_TIME 60
 /*! 查找手环铃声的序号 xjc, 2022-05-12  */
 #define UTE_MODULE_LOCAL_RINGTONE_FIND_INDEX 0x02
 
@@ -370,7 +371,6 @@
 #define UTE_MODULE_BEDSIDE_MODE_SUPPORT 0
 
 #define GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT      0    //屏分辨率选择
-#define GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT      0
 #define GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT      1
 
 #define UTE_FLASH_128MBIT_1280K_MAP_SUPPORT 0                //使用128M flash
@@ -403,6 +403,9 @@
 #define UTE_DRV_SCREEN_HEIGHT 448
 #define UTE_DRV_SCREEN_VCI_EN_GPIO_PIN IO_PE3//amoled 时必须定义
 #define UTE_DRV_SCREEN_VCI_EN_ACTIVE_LEVEL 1
+
+/*! 默认亮屏时间zn.zeng, 2021-08-20  */
+#define DEFAULT_SCREEN_ON_TIME_SECOND 5
 
 /*! 相同分辨率不同R角的在线表盘区分,R角范围0~255 xjc 2023-07-05 */
 #define UTE_MODULE_WATCHONLINNE_R_VALUE 102

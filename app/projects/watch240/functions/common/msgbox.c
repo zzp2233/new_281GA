@@ -1476,7 +1476,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_animation_t *animation = compo_animation_create(frm, UI_BUF_I341001_27_MORE_GIF_BIN);
                 compo_animation_set_pos(animation, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);  //需要更替为弹窗图标
                 compo_animation_set_radix(animation, 12);
-                compo_animation_set_interval(animation, 100);
+                compo_animation_set_interval(animation, 10);
                 compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_ICON_WATCH_BIN);
                 compo_picturebox_set_pos(picbox,GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
 

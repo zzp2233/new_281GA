@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-23 11:33:18
+*@date   2025-08-23 16:09:03
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -272,7 +272,7 @@ enum
     STR_ADD_CLOCK_NO_MORE, // 当前添加闹钟个数已达上限
     STR_STEP_DETAILS, // 步数详情
     STR_WEEK_STEP, // 本周步数
-    STR_SYSTEM_SET, // 系统设置
+    STR_SYSTEM_SET, // 系统菜单
     STR_UV, // 紫外线指数
     STR_UV_VERY_WEAK, // 很弱
     STR_UV_WEAK, // 弱

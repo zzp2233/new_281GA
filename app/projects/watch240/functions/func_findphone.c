@@ -429,10 +429,16 @@ compo_form_t *func_findphone_form_create(void)
 
     //按钮上的文本
     compo_textbox_t *txt = compo_textbox_create(frm, MAX(strlen(i18n[STR_RING_STOP]),strlen(i18n[STR_RING_START])));
-    compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X, 42/2+324);
+    compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X, 50+324);
     compo_textbox_set(txt, i18n[STR_RING_STOP]);
     compo_textbox_set_visible(txt, false);
     compo_setid(txt, COMPO_ID_TEXT_FIND);
+
+    //按钮
+    compo_button_t *btn;
+    btn = compo_button_create(frm);
+    compo_setid(btn, COMPO_ID_BUTTON_FIND);
+    compo_button_set_location(btn, GUI_SCREEN_CENTER_X, 132+154/2, 240, 240);
 
     compo_picturebox_t *pic;
     pic = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_GIF_BIN);
@@ -440,11 +446,8 @@ compo_form_t *func_findphone_form_create(void)
     compo_picturebox_cut(pic, 0, 12);
     compo_setid(pic, COMPO_ID_PIC_GIF);
 
-    //图像按钮
-    compo_button_t *btn;
-    btn = compo_button_create_by_image(frm, UI_BUF_I341001_27_MORE_RING_PHONE_BIN);
-    compo_setid(btn, COMPO_ID_BUTTON_FIND);
-    compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, 132+154/2);
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_RING_PHONE_BIN);
+    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 132+154/2);
 
     return frm;
 }
@@ -454,10 +457,10 @@ static void func_findphone_button_touch_handle(void)
     int id = compo_get_button_id();
     if (COMPO_ID_BUTTON_FIND == id)
     {
-        compo_textbox_t *txt = compo_getobj_byid(COMPO_ID_TEXT_FIND);
+        //compo_textbox_t *txt = compo_getobj_byid(COMPO_ID_TEXT_FIND);
         compo_picturebox_t *picbox = compo_getobj_byid(COMPO_ID_PIC_GIF);
 
-        compo_textbox_set_visible(txt, true);
+        //compo_textbox_set_visible(txt, true);
         if(uteModuleFindPhoneGetStatus() == FIND_PHONE_STOP)
         {
             if(bt_a2dp_profile_completely_connected())
@@ -466,14 +469,14 @@ static void func_findphone_button_touch_handle(void)
             }
             compo_picturebox_cut(picbox, 0, 12);
             uteModuleFindPhoneStartRing();
-            compo_textbox_set(txt, i18n[STR_RING_START]);
+            //compo_textbox_set(txt, i18n[STR_RING_START]);
         }
         else
         {
             // bt_a2dp_profile_en();
             compo_picturebox_cut(picbox,0,12);
             uteModuleFindPhoneStopRing();
-            compo_textbox_set(txt, i18n[STR_RING_STOP]);
+            //compo_textbox_set(txt, i18n[STR_RING_STOP]);
         }
 
     }
@@ -942,10 +945,12 @@ static void func_findphone_process(void)
     }
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     compo_picturebox_t *picbox = compo_getobj_byid(COMPO_ID_PIC_GIF);
+    compo_textbox_t *txt = compo_getobj_byid(COMPO_ID_TEXT_FIND);
     static u32 ticks1 = 0;
     static u8 index = 0;
     if (ble_is_connect())
     {
+        compo_textbox_set_visible(txt, true);
         if(uteModuleFindPhoneGetStatus() == FIND_PHONE_RING)
         {
             if (sys_cb.gui_sleep_sta)
@@ -962,14 +967,14 @@ static void func_findphone_process(void)
                 compo_picturebox_cut(picbox,index,12);
             }
 
-            //compo_textbox_set(txt, i18n[STR_RING_START]);
+            compo_textbox_set(txt, i18n[STR_RING_START]);
         }
         else
         {
             index = 0;
             compo_picturebox_cut(picbox,index,12);
 
-            //compo_textbox_set(txt, i18n[STR_RING_STOP]);
+            compo_textbox_set(txt, i18n[STR_RING_STOP]);
         }
     }
     else
@@ -982,6 +987,7 @@ static void func_findphone_process(void)
             uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
             sys_cb.cover_index = REMIND_GCOVER_BT_NOT_CONNECT;
             msgbox((char*)i18n[STR_CONNECT_BLUETOOTH], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_REMIND_COVER);
+            compo_textbox_set_visible(txt, false);
         }
     }
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
@@ -1322,6 +1328,7 @@ static void func_findphone_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_findphone_t));
     func_cb.frm_main = func_findphone_form_create();
+    uteModuleFindPhoneStartRing();
 }
 
 //退出查找手机功能
