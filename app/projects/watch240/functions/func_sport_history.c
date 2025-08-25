@@ -245,8 +245,22 @@ compo_form_t *func_sport_history_data_form_create(void)
         u8 len = (uteModuleSportGetCurrSportShowDataType(mode) == NO_DATA) ? strlen(txt_buf) :(strlen(txt_buf) + 2);
         compo_textbox_t *txt = compo_textbox_create_for_page(frm, listbox->page,strlen(i18n[txt_index]));
         compo_textbox_set_align_center(txt, false);
-        compo_textbox_set_location(txt,144 + 20 * len,40 + i*listbox->line_height_total, 180, 46);
+        compo_textbox_set_location(txt,144 + 20 * len,38 + i*listbox->line_height_total, 180, 46);
         compo_textbox_set(txt, i18n[txt_index]);
+
+        widget_page_t *widget_page = widget_page_create(listbox->page);
+        widget_set_location(widget_page, 270,98 + i*listbox->line_height_total, 180, 46);
+        widget_page_scale_to(widget_page,180 * 0.8, 46 *0.8);
+        txt = compo_textbox_create_for_page(frm, widget_page,6);
+        if(sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.day == time.day)
+        {
+            u8 sportsDateHour = sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.hour;
+            memset(txt_buf,0,sizeof(txt_buf));
+            sprintf(txt_buf, "%s", sportsDateHour,time.is12HourTime ? ((sportsDateHour > 11) ? i18n[STR_PM]:i18n[STR_AM]) : " ");
+            compo_textbox_set_align_center(txt, false);
+            compo_textbox_set_location(txt,0,0,180, 46);
+            compo_textbox_set(txt, txt_buf);
+        }
     }
 
     //compo_listbox_set_focus_byidx(listbox, 0);
