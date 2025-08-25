@@ -221,7 +221,7 @@ static void compo_listbox_init_update(compo_listbox_t *listbox)
                 font_x = listbox->item_width - 60;
                 font_y = listbox->line_height / 2;
                 widget_set_pos(listbox->item_icon2[i], font_x, listbox->line_height / 3);
-                font_x = icon_x + listbox->icon_area.wid/2;
+                font_x = icon_x + listbox->icon_area.wid/2 + 20;
                 font_y = listbox->line_height / 2 - 30;
                 widget_set_location(listbox->item_text[i], font_x, font_y, font_w, listbox->line_height/2);//    widget_set_location(listbox->item_text[i], icon_x/2, listbox->line_height - font_height, font_w, listbox->line_height);
                 font_y = listbox->line_height / 2 + 20;
