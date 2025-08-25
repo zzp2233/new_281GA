@@ -118,7 +118,7 @@ static void compo_listbox_init_update(compo_listbox_t *listbox)
             else
             {
                 rect_t location = widget_get_location(listbox->item_bgimg[i]);
-                if (listbox->style == COMPO_LISTBOX_STYLE_TITLE_TWO_TEXT || listbox->style == COMPO_LISTBOX_STYLE_TITLE_TWO_TEXT_CIRCLE || listbox->style ==COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN)
+                if (listbox->style == COMPO_LISTBOX_STYLE_TITLE_TWO_TEXT || listbox->style == COMPO_LISTBOX_STYLE_TITLE_TWO_TEXT_CIRCLE || listbox->style ==COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN ||listbox->style == COMPO_LISTBOX_STYLE_SPORT_HISTORY_LIST)
                 {
                     listbox->line_height = max(max(max(font_height*2, listbox->item_height), listbox->icon_area.hei), location.hei);
                 }
@@ -204,7 +204,7 @@ static void compo_listbox_init_update(compo_listbox_t *listbox)
             else if(listbox->style == COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN)
             {
 
-                widget_set_pos(listbox->item_icon[i], icon_x, listbox->line_height / 3);
+                widget_set_location(listbox->item_icon[i], icon_x, listbox->line_height / 3,84,84);
                 font_x = listbox->item_width - 60;
                 font_y = listbox->line_height / 4;
                 widget_set_pos(listbox->item_icon2[i], font_x, listbox->line_height / 3);
@@ -215,6 +215,18 @@ static void compo_listbox_init_update(compo_listbox_t *listbox)
                 widget_set_location(listbox->item_text2[i], font_x, font_y, font_w, listbox->line_height/2);//    widget_set_location(listbox->item_text[i], icon_x/2, listbox->line_height - font_height, font_w, listbox->line_height);
                 widget_text_set_color(listbox->item_text2[i],make_color(0x97,0xff,0x00));
             }
+            else if(listbox->style == COMPO_LISTBOX_STYLE_SPORT_HISTORY_LIST)
+            {
+                widget_set_location(listbox->item_icon[i], icon_x, listbox->line_height / 2,84,84);
+                font_x = listbox->item_width - 60;
+                font_y = listbox->line_height / 2;
+                widget_set_pos(listbox->item_icon2[i], font_x, listbox->line_height / 3);
+                font_x = icon_x + listbox->icon_area.wid/2;
+                font_y = listbox->line_height / 2 - 30;
+                widget_set_location(listbox->item_text[i], font_x, font_y, font_w, listbox->line_height/2);//    widget_set_location(listbox->item_text[i], icon_x/2, listbox->line_height - font_height, font_w, listbox->line_height);
+                font_y = listbox->line_height / 2 + 20;
+                widget_set_location(listbox->item_text2[i], font_x, font_y, font_w, listbox->line_height/2);//    widget_set_location(listbox->item_text[i], icon_x/2, listbox->line_height - font_height, font_w, listbox->line_height);
+            }
             else
             {
                 widget_set_location(listbox->item_text[i], font_x, font_y, font_w, listbox->line_height);//    widget_set_location(listbox->item_text[i], icon_x/2, listbox->line_height - font_height, font_w, listbox->line_height);
@@ -223,7 +235,7 @@ static void compo_listbox_init_update(compo_listbox_t *listbox)
     }
     //listbox->sidx = INT_MIN;
     listbox->sidx = -listbox->item_cnt;
-    if (listbox->style == COMPO_LISTBOX_STYLE_TITLE_TWO_TEXT || listbox->style == COMPO_LISTBOX_STYLE_TITLE_TWO_TEXT_CIRCLE || listbox->style ==COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN)
+    if (listbox->style == COMPO_LISTBOX_STYLE_TITLE_TWO_TEXT || listbox->style == COMPO_LISTBOX_STYLE_TITLE_TWO_TEXT_CIRCLE || listbox->style ==COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN || listbox->style == COMPO_LISTBOX_STYLE_SPORT_HISTORY_LIST)
     {
         listbox->sidx2 = -listbox->item_cnt;
     }
@@ -534,6 +546,22 @@ void compo_listbox_update(compo_listbox_t *listbox)
                 get_sport_taget_txt(listbox,listbox->item_idx[i],text_box);
                 widget_text_set(listbox->item_text2[i],text_box);
             }
+            else if(listbox->style == COMPO_LISTBOX_STYLE_SPORT_HISTORY_LIST)
+            {
+                char text_box[30];
+                memset(text_box,0,sizeof(text_box));
+                extern void get_sport_history_txt(u8 i,char *txt);
+                get_sport_history_txt(listbox->item_idx[i],text_box);
+                widget_text_set_font(listbox->item_text[i], UI_BUF_0FONT_FONT_NUM_48_BIN);
+                widget_text_set(listbox->item_text[i],text_box);
+
+                memset(text_box,0,sizeof(text_box));
+                extern void get_sport_history_time(u8 i,char *txt);
+                get_sport_history_time(listbox->item_idx[i],text_box);
+                widget_text_set_font(listbox->item_text2[i], UI_BUF_0FONT_FONT_NUM_28_BIN);
+                widget_text_set(listbox->item_text2[i],text_box);
+
+            }
             else
             {
                 widget_text_set(listbox->item_text2[i], i18n[item->str_idx1]);
@@ -613,7 +641,7 @@ void compo_listbox_update(compo_listbox_t *listbox)
         }
         widget_set_align_center(listbox->item_text[i], listbox->flag_text_center);
         widget_set_align_center(listbox->item_text2[i], listbox->flag_text_center);
-        if (listbox->style != COMPO_LISTBOX_STYLE_SELECT && listbox->style != COMPO_LISTBOX_STYLE_LANGUAGE&&listbox->style != COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN)
+        if (listbox->style != COMPO_LISTBOX_STYLE_SELECT && listbox->style != COMPO_LISTBOX_STYLE_LANGUAGE&&listbox->style != COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN || listbox->style != COMPO_LISTBOX_STYLE_SPORT_HISTORY_LIST)
         {
             switch (item->item_mode)
             {
@@ -710,7 +738,9 @@ void compo_listbox_update(compo_listbox_t *listbox)
             case COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN:
                 flag_scale = (udy > udy_th);
                 break;
-
+            case COMPO_LISTBOX_STYLE_SPORT_HISTORY_LIST:
+                flag_scale = false;
+                break;
             default:
                 halt(HALT_GUI_COMPO_LISTBOX_STYLE);
                 break;
@@ -862,7 +892,7 @@ void compo_listbox_update(compo_listbox_t *listbox)
         listbox->txt_roll_need_rst = false;
     }
 
-    if (listbox->style == COMPO_LISTBOX_STYLE_TITLE_TWO_TEXT || listbox->style == COMPO_LISTBOX_STYLE_TITLE_TWO_TEXT_CIRCLE || COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN)
+    if (listbox->style == COMPO_LISTBOX_STYLE_TITLE_TWO_TEXT || listbox->style == COMPO_LISTBOX_STYLE_TITLE_TWO_TEXT_CIRCLE || listbox->style == COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN || listbox->style == COMPO_LISTBOX_STYLE_SPORT_HISTORY_LIST)
     {
         ////text 2
         //滚动控制器
@@ -959,7 +989,7 @@ void compo_listbox_update(compo_listbox_t *listbox)
 void compo_listbox_update_with_text_scroll_rst(compo_listbox_t *listbox)
 {
     listbox->txt_roll_need_rst = true;
-    if (listbox->style == COMPO_LISTBOX_STYLE_TITLE_TWO_TEXT || listbox->style == COMPO_LISTBOX_STYLE_TITLE_TWO_TEXT_CIRCLE || listbox->style ==COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN)
+    if (listbox->style == COMPO_LISTBOX_STYLE_TITLE_TWO_TEXT || listbox->style == COMPO_LISTBOX_STYLE_TITLE_TWO_TEXT_CIRCLE || listbox->style ==COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN||listbox->style ==COMPO_LISTBOX_STYLE_SPORT_HISTORY_LIST)
     {
         listbox->txt2_roll_need_rst = true;
     }
