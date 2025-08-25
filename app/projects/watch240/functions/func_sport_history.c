@@ -20,7 +20,7 @@ static ute_module_sports_record_data_t sportsHistoryRecordData;
 bool sport_history_page = false;
 typedef struct sport_history_t_
 {
-    page_tp_move_t *ptm;
+    compo_listbox_t *listbox;
 } sport_history_t;
 
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
@@ -34,52 +34,35 @@ enum
 
 enum//对应运动中显示运动数据种类->不同项目可自行添加
 {
-    MULTIPLE_DATA=0,//多数据
-    MID_DATA,       //中数据
-    LESS_DATA,      //少数据
+    NO_DATA = 0,        //无数据 //心率、消耗、时长
+    MULTIPLE_DATA,  //多数据 //支持实时配速、步频、心率、实时速度、步数、消耗、平均配速、时长、距离
+    MID_DATA,       //中数据 //支持实时配速、步频、心率、步数、消耗、平均配速、时长、距离
+    LESS_DATA,      //少数据 //实时速度、距离、心率、实时配速、时长
 };
 
 //组件ID
 enum
 {
     //卡片
-    COMPO_ID_CARD_0 = 1,
-    COMPO_ID_CARD_19 = 19,
-    COMPO_ID_BTN_SHAPE,
-
+    COMPO_ID_BTN_SHAPE = 1,
+    COMPO_ID_TXT,
+    COMPO_ID_PIC_MORE,
+    COMPO_ID_LISTBOX,
 };
 
-static u8 sport_data_type(int type)
-{
-    switch(type)
-    {
-        case SPORT_TYPE_RUNNING:
-        case SPORT_TYPE_CLIMBING:
-        case SPORT_TYPE_WALKING:
-        case SPORT_TYPE_TREADMILL:
-#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
-        case SPORT_TYPE_INDOOR_WALK:
-        case SPORT_TYPE_TRAIL_RUNNING:
-        case SPORT_TYPE_OUTDOOR_WALK:
-        case SPORT_TYPE_HIKING:
-        case SPORT_TYPE_MARATHON:
-#endif
-            return MULTIPLE_DATA;
-        case SPORT_TYPE_JUMP_ROPE://跳绳
-        case SPORT_TYPE_SWIMMING://游泳
-            return MID_DATA;
-        default:
-            return LESS_DATA;
-    }
-}
 typedef struct sport_history_item_t_
 {
     u32 res_addr;
     char  txt[20];
     char  time[20];
 } sport_history_item_t;
+
+static compo_listbox_item_t tbl_sport_history_list[40] =
+{
+
+};
 #define HISTORY_MAX 7
-static sport_history_item_t sport_history_list[HISTORY_MAX];
+//static sport_history_item_t sport_history_list[HISTORY_MAX];
 extern u32 func_sport_get_ui(u8 sport_idx);
 extern compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM];
 extern void func_sport_list_reorder(compo_listbox_item_t *sportList);
@@ -94,7 +77,7 @@ static void sport_history_upadata(sport_history_item_t *sport_history_list)
         u8 index = uteModuleSportFindHundredSportIndexByMode(mode);
         func_sport_list_reorder(tbl_sport_list_sort);
         sport_history_list[i].res_addr = func_sport_get_ui(index);
-        if(sport_data_type(mode)!= LESS_DATA)
+        if(uteModuleSportGetCurrSportShowDataType(mode)!= NO_DATA)
         {
             memset(txt_buf,0,sizeof(txt_buf));
             snprintf(txt_buf,sizeof(txt_buf),"%d.%02d",sportsHistoryRecordData.oneHistoryRecordData[i].sportDistanceInteger,\
@@ -161,11 +144,75 @@ compo_form_t *func_sport_history_nodata_form_create(void)
 #define CARD_SPACE (118)
 #define PRO_X(a)    ((a) - CARD_X - CARD_W / 2)
 #define PRO_Y(a)    ((a) - CARD_Y - CARD_H / 2)
-compo_form_t *func_sport_history_data_form_create(void)
+//菜单项定义
+
+static void sport_history_init(compo_listbox_item_t *list)
+{
+    for(u8 i = 0; i < uteModuleSportsHistoryGetRecordTotalCnt(); i++)
+    {
+        u8 mode = sportsHistoryRecordData.oneHistoryRecordData[i].sportsType;
+        u8 index = uteModuleSportFindHundredSportIndexByMode(mode);
+        func_sport_list_reorder(tbl_sport_list_sort);
+        list[i].res_addr = func_sport_get_ui(index);
+    }
+}
+
+void get_sport_history_txt(u8 i,char *txt)
 {
     char txt_buf[20];
+    u8 mode = sportsHistoryRecordData.oneHistoryRecordData[i].sportsType;
+    u8 index = uteModuleSportFindHundredSportIndexByMode(mode);
+    if(uteModuleSportGetCurrSportShowDataType(mode)!= NO_DATA)
+    {
+        memset(txt_buf,0,sizeof(txt_buf));
+        snprintf(txt_buf,sizeof(txt_buf),"%d.%02d",sportsHistoryRecordData.oneHistoryRecordData[i].sportDistanceInteger,\
+                 sportsHistoryRecordData.oneHistoryRecordData[i].sportDistanceDecimals);
+    }
+    else
+    {
+        memset(txt_buf,0,sizeof(txt_buf));
+        snprintf(txt_buf,sizeof(txt_buf),"%d",sportsHistoryRecordData.oneHistoryRecordData[i].sportCaloire);
+
+    }
+    memcpy(txt,txt_buf,sizeof(txt_buf));
+}
+
+void get_sport_history_time(u8 i,char *txt)
+{
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
+    char txt_buf[20];
+    if(sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.day == time.day)
+    {
+        u8 sportsDateHour = sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.hour;
+        if (time.is12HourTime)
+        {
+            if (sportsDateHour > 12)
+            {
+                sportsDateHour = sportsDateHour - 12;
+            }
+            if (sportsDateHour == 0)
+            {
+                sportsDateHour = 12;
+            }
+        }
+        memset(txt_buf,0,sizeof(txt_buf));
+        sprintf(txt_buf, "%02d:%02d", sportsDateHour, sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.min);
+    }
+    else
+    {
+        memset(txt_buf,0,sizeof(txt_buf));
+        sprintf(txt_buf, "%02d/%02d", sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.month, sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.day);
+    }
+    memcpy(txt,txt_buf,sizeof(txt_buf));
+}
+
+
+compo_form_t *func_sport_history_data_form_create(void)
+{
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
+    char txt_buf[20];
     //新建窗体和背景
     compo_form_t *frm = compo_form_create(true);
     ///设置标题栏
@@ -173,90 +220,54 @@ compo_form_t *func_sport_history_data_form_create(void)
     compo_form_set_title(frm, i18n[STR_EXERCISE_RECODE]);
     uteModuleSportsHistoryRecordSetIsHistoryRecordData(true);
     uteModuleSportsHistoryRecordGetData(&sportsHistoryRecordData);
+    u8 COUNT = uteModuleSportsHistoryGetRecordTotalCnt();
+    sport_history_init(tbl_sport_history_list);
 
+    compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_SPORT_HISTORY_LIST);
+    compo_listbox_set(listbox, tbl_sport_history_list, COUNT);
+
+    compo_listbox_set_bgimg(listbox, UI_BUF_I341001_20_ALARM_CLOCK_LINE_BIN);
+    compo_listbox_set_item_height(listbox,118);
+
+    area_t area = {70,70};
+    compo_listbox_set_icon_area(listbox,area);
+    for(u8 i =0; i < COUNT; i++)
+    {
+        widget_set_size(listbox->item_icon[i],70, 70);
+        u8 mode = sportsHistoryRecordData.oneHistoryRecordData[i].sportsType;
+        u8 index = uteModuleSportFindHundredSportIndexByMode(mode);
+        int txt_index = (uteModuleSportGetCurrSportShowDataType(mode)!= NO_DATA) ? STR_KM :STR_KCAL;
+        int value = (uteModuleSportGetCurrSportShowDataType(mode) == NO_DATA) \
+                    ? sportsHistoryRecordData.oneHistoryRecordData[i].sportCaloire : \
+                    sportsHistoryRecordData.oneHistoryRecordData[i].sportDistanceInteger;
+        memset(txt_buf,0,sizeof(txt_buf));
+        sprintf(txt_buf, "%d", value);
+        u8 len = (uteModuleSportGetCurrSportShowDataType(mode) == NO_DATA) ? strlen(txt_buf) :(strlen(txt_buf) + 2);
+        compo_textbox_t *txt = compo_textbox_create_for_page(frm, listbox->page,strlen(i18n[txt_index]));
+        compo_textbox_set_align_center(txt, false);
+        compo_textbox_set_location(txt,144 + 20 * len,40 + i*listbox->line_height_total, 180, 46);
+        compo_textbox_set(txt, i18n[txt_index]);
+    }
+
+    //compo_listbox_set_focus_byidx(listbox, 0);
+    int y = compo_listbox_gety_byidx(listbox, 0);
+    compo_listbox_set_focus(listbox,y + 40);
+    compo_setid(listbox, COMPO_ID_LISTBOX);
+
+    compo_listbox_update(listbox);
+
+    int move_y = 100;
     compo_shape_t * shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
-    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,71 + 62 / 2,342,62,12,0XFF,make_color(0x33,0x33,0x33));
+    ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,move_y,342,62,12,0XFF,make_color(0x33,0x33,0x33));
     ute_compo_setid_for_btn(shape,COMPO_ID_BTN_SHAPE);
-
     compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_LAST_SUMMARY]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,26,84,290,46);
+    compo_textbox_set_location(textbox,26,move_y - 18,290,46);
     compo_textbox_set(textbox, i18n[STR_LAST_SUMMARY]);
-
+    compo_setid(textbox,COMPO_ID_TXT);
     compo_picturebox_t * pic = compo_picturebox_create(frm, UI_BUF_I341001_4_SPORTS_RECORD_NEXT_BIN);
-    compo_picturebox_set_pos(pic, 330, 71 + 62 / 2);
-
-    //新建菜单列表
-    sport_history_upadata(sport_history_list);
-    printf("uteModuleSportsHistoryGetRecordTotalCnt() = %d\n",uteModuleSportsHistoryGetRecordTotalCnt());
-    uint8_t count = uteModuleSportsHistoryGetRecordTotalCnt() > HISTORY_MAX ? HISTORY_MAX :uteModuleSportsHistoryGetRecordTotalCnt(); //最大七条，否则ram不够
-    for(u8 i=0; i<count; i++)
-    {
-        u8 mode = sportsHistoryRecordData.oneHistoryRecordData[i].sportsType;
-        compo_cardbox_t *cardbox = compo_cardbox_create(frm,0,2,3,CARD_W,CARD_H);
-        compo_cardbox_set_pos(cardbox,GUI_SCREEN_CENTER_X,CARD_Y + CARD_H / 2 + (i * CARD_SPACE));
-        compo_setid(cardbox, COMPO_ID_CARD_0 + i);
-
-        compo_cardbox_icon_set_pos(cardbox,0,PRO_X(23) + 66 / 2,PRO_Y(166) + 66 / 2);
-        compo_cardbox_icon_set(cardbox, 0, sport_history_list[i].res_addr);
-        compo_cardbox_icon_set_pos(cardbox,1,PRO_X(335) + 14 / 2,PRO_Y(166) + 66 / 2);
-        compo_cardbox_icon_set(cardbox, 1, UI_BUF_I341001_4_SPORTS_RECORD_NEXT_BIN);
-
-        compo_cardbox_text_set_location(cardbox,0,PRO_X(109),PRO_Y(160),180,55);
-        compo_cardbox_text_set_font(cardbox,0, UI_BUF_0FONT_FONT_NUM_48_BIN);
-        compo_cardbox_text_set_align_center(cardbox,0, false);
-        compo_cardbox_text_set(cardbox,0,sport_history_list[i].txt);
-
-        area_t txt_wid = widget_text_get_area(cardbox->text[0]);
-
-        compo_cardbox_text_set_location(cardbox,1,PRO_X(129 + txt_wid.wid),PRO_Y(164),180,55);
-        compo_cardbox_text_set_align_center(cardbox,1, false);
-        int index = 0;
-        if(sport_data_type(mode)!= LESS_DATA)
-        {
-            index = uteModuleSystemtimeGetDistanceMiType() ? STR_MILE : STR_KILOMETRE;
-        }
-        else
-        {
-            index = STR_KCAL;
-        }
-        compo_cardbox_text_set(cardbox,1,i18n[index]);
-
-
-        compo_cardbox_text_set_location(cardbox,2,PRO_X(109),PRO_Y(210),180,55);
-        compo_cardbox_text_set_font(cardbox,2, UI_BUF_0FONT_FONT_NUM_28_BIN);
-        compo_cardbox_text_set_align_center(cardbox,2, false);
-        compo_cardbox_text_set(cardbox,2,sport_history_list[i].time);
-        txt_wid = widget_text_get_area(cardbox->text[0]);
-
-        if(sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.day == time.day && time.is12HourTime)
-        {
-            u8 sportsDateHour = sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.hour;
-            index = STR_AM;
-            if (sportsDateHour >= 12)
-            {
-                sportsDateHour = sportsDateHour - 12;
-                index = STR_PM;
-            }
-            if (sportsDateHour == 0)
-            {
-                sportsDateHour = 12;
-            }
-
-            widget_page_t *widget_page = widget_page_create(frm->page_body);
-            widget_set_location(widget_page, GUI_SCREEN_CENTER_X,210 + (i * CARD_SPACE),GUI_SCREEN_WIDTH,70);
-            widget_page_scale_to(widget_page,GUI_SCREEN_WIDTH * 0.8,70 * 0.8);
-
-            compo_textbox_t* textbox = compo_textbox_create_for_page(frm,widget_page, 6);
-            compo_textbox_set_align_center(textbox, false);
-            compo_textbox_set_location(textbox,109 + txt_wid.wid,35,230,46);
-            compo_textbox_set(textbox,i18n[index]);
-        }
-
-        shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
-        ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,CARD_Y + CARD_H + 10 + (i * CARD_SPACE),320,1,0,0XFF,make_color(0x25,0x25,0x25));
-
-    }
+    compo_picturebox_set_pos(pic, 330, move_y);
+    compo_setid(pic,COMPO_ID_PIC_MORE);
     page_type = PAGE_DATA;
     return frm;
 }
@@ -336,23 +347,36 @@ compo_form_t *func_sport_history_form_create(void)
     {
         frm = func_sport_history_data_form_create();
     }
-
-
-
     return frm;
 }
 
 static void func_sport_history_process(void)
 {
     sport_history_t *sport_history = (sport_history_t *)func_cb.f_cb;
+    compo_shape_t* shape  = ute_compo_getobj_byid_for_btn(COMPO_ID_BTN_SHAPE);
+    compo_picturebox_t* pic = compo_getobj_byid(COMPO_ID_PIC_MORE);
+    compo_textbox_t* textbox =  compo_getobj_byid(COMPO_ID_TXT);
+
     switch(page_type)
     {
         case PAGE_DATA:
-            if(sport_history->ptm)
+        {
+            int move_y = compo_listbox_gety_byidx(sport_history->listbox,0);
+            move_y = move_y - sport_history->listbox->ofs_y + 140;
+            compo_shape_set_pos(shape, GUI_SCREEN_CENTER_X, move_y);
+            compo_picturebox_set_pos(pic,334,move_y);
+            compo_textbox_set_location(textbox,26,move_y - 18,280,46);
+
+            area_t area = {70,70};
+            u8 COUNT = uteModuleSportsHistoryGetRecordTotalCnt();
+            compo_listbox_set_icon_area(sport_history->listbox,area);
+            for(u8 i =0; i < COUNT; i++)
             {
-                compo_page_move_process(sport_history->ptm);
+                widget_set_size(sport_history->listbox->item_icon[i],70, 70);
             }
-            break;
+            compo_listbox_move(sport_history->listbox);
+        }
+        break;
         case PAGE_NO_DATA:
         case PAGE_SUMMARY:
             break;
@@ -362,60 +386,50 @@ static void func_sport_history_process(void)
 //单击按钮
 static void func_sport_history_button_click(void)
 {
-    rect_t rect;
-    point_t pt = ctp_get_sxy();
-    //编辑/开关闹钟
-    uint8_t count = uteModuleSportsHistoryGetRecordTotalCnt() > HISTORY_MAX ? HISTORY_MAX :uteModuleSportsHistoryGetRecordTotalCnt(); //最大七条，否则ram不够
-    for(u8 i=0; i<count; i++)
-    {
-        compo_cardbox_t *cardbox = compo_getobj_byid(COMPO_ID_CARD_0 + i);
-        if (compo_cardbox_btn_is(cardbox, pt))
-        {
-            rect_t rect = compo_cardbox_get_icon_absolute(cardbox, 0);
-            if (abs_s(pt.x - rect.x) <= rect.wid && abs_s(pt.y - rect.y)  <= rect.hei * 2)
-            {
-                ;//func_cb.sta = FUNC_SPORT_FINISH;
-            }
-            else
-            {
-                uteModuleSportsSetHistoryRecordDisplayIndex(i & 0xff);
-                sport_history_page = true;
-                func_cb.sta = FUNC_SPORT_FINISH;
-            }
-        }
-    }
+    sport_history_t *sport_history = (sport_history_t *)func_cb.f_cb;
+    compo_listbox_t *listbox = sport_history->listbox;
     u32 id = compo_get_button_id();
     switch(id)
     {
         case COMPO_ID_BTN_SHAPE:
+            if(listbox->mcb != NULL)
+            {
+                func_free(listbox->mcb);
+            }
             compo_form_destroy(func_cb.frm_main);
             func_cb.frm_main = func_sport_history_summary_form_create();
-            break;
+            return;
+    }
+
+    u8 icon_idx = compo_listbox_select(listbox, ctp_get_sxy());
+    if (icon_idx < 0 || icon_idx >= UTE_MODULE_SPORT_MAX_SPORT_NUM)
+    {
+        return;
+    }
+    else
+    {
+        uteModuleSportsSetHistoryRecordDisplayIndex(icon_idx & 0xff);
+        sport_history_page = true;
+        func_cb.sta = FUNC_SPORT_FINISH;
+
     }
 }
 
 static void func_sport_history_message(size_msg_t msg)
 {
     sport_history_t *sport_history = (sport_history_t *)func_cb.f_cb;
-
+    compo_listbox_t *listbox = sport_history->listbox;
+    if (compo_listbox_message(listbox, msg))
+    {
+        return;                                         //处理列表框信息
+    }
     switch (msg)
     {
-        case MSG_CTP_TOUCH:
-            if(sport_history->ptm)
-            {
-                compo_page_move_touch_handler(sport_history->ptm);
-            }
-            break;
         case MSG_CTP_CLICK:
-            switch(page_type)
-            {
-                case PAGE_DATA:
-                    func_sport_history_button_click();
-                    break;
-                case PAGE_NO_DATA:
-                    break;
-            }
+            func_sport_history_button_click();                //单击图标
             break;
+        case KU_BACK:
+        case KU_DELAY_BACK:
         case MSG_CTP_SHORT_RIGHT:
             switch(page_type)
             {
@@ -430,6 +444,7 @@ static void func_sport_history_message(size_msg_t msg)
                     break;
             }
             break;
+
         default:
             func_message(msg);
             break;
@@ -442,18 +457,16 @@ static void func_sport_history_enter(void)
     func_cb.frm_main = func_sport_history_form_create();
     sport_history_t *sport_history = (sport_history_t *)func_cb.f_cb;
     u8 count = uteModuleSportsHistoryGetRecordTotalCnt();
-    sport_history->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
-    page_move_info_t info =
-    {
-        .title_used = true,
-        .page_size = ((count + 1) * 118)+ 100,
-        .page_count = 1,
-        .quick_jump_perc = 40,
-        .up_over_perc = count ? 1 : 0,
-        .down_over_perc = count ? 1 : 0,
-    };
-    compo_page_move_init(sport_history->ptm, func_cb.frm_main->page_body, &info);
     sport_history_page = false;
+    if(count)
+    {
+        sport_history->listbox = compo_getobj_byid(COMPO_ID_LISTBOX);
+        compo_listbox_t *listbox = sport_history->listbox;
+        listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
+        compo_listbox_move_init(listbox);
+        compo_listbox_move_init_modify(listbox, compo_listbox_gety_byidx(listbox,0) + 40, compo_listbox_gety_byidx(listbox, count - 1));
+        printf("sport_history->listbox->ofs_y %d\n",sport_history->listbox->ofs_y);
+    }
 }
 
 //退出运动功能
@@ -462,9 +475,9 @@ static void func_sport_history_exit(void)
     sport_history_t *sport_history = (sport_history_t *)func_cb.f_cb;
     func_cb.last = FUNC_SPORT_HISTORY;
     uteModuleSportsHistoryRecordSetIsHistoryRecordData(false);
-    if (sport_history->ptm)
+    if(sport_history->listbox->mcb != NULL)
     {
-        func_free(sport_history->ptm);
+        func_free(sport_history->listbox->mcb);
     }
 }
 #else
