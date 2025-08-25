@@ -153,4 +153,7 @@ void uteModuleGuiCommonHandScreenOffMsg(void);
 void uteModuleGuiCommonSavescreenTblSort(uint8_t *tblSort, uint8_t sortCnt);
 void uteModuleGuiCommonGetScreenTblSort(uint8_t *tblSort, uint8_t *sortCnt);
 void uteModuleGuiCommonWatchConfigInit(void);
+#if UTE_DRV_TOUCH_MULTI_CLICK_SPECIFY_SCREEN_SUPPORT
+bool uteModuleGuiCommonIsAllowTouchMultiClickScreen(void);
+#endif
 #endif //_UTE_MODULE_GUI_COMMON_H_

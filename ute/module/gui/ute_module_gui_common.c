@@ -1186,6 +1186,7 @@ bool uteModuleGuiCommonIsDisplayOn(void)
 *@author       xjc
 *@date       2022-01-11
 */
+AT(.com_text.ute_gui)
 int uteModuleGuiCommonGetCurrentScreenId(void)
 {
     return func_cb.sta;//gui_get_stack_top();
@@ -1635,3 +1636,24 @@ bool uteModuleGuiCommonIsAllowHandGestureDisplayOff(void)
     }
     return true;
 }
+
+#if UTE_DRV_TOUCH_MULTI_CLICK_SPECIFY_SCREEN_SUPPORT
+/**
+ * @brief        是否允许TP多击事件
+ * @details      只在特定界面使用双击，以免影响点击速度
+ * @return       true:允许 false:不允许
+ * @author       Wang.Luo
+ * @date         2025-08-25
+ */
+AT(.com_text.ctp)
+bool uteModuleGuiCommonIsAllowTouchMultiClickScreen(void)
+{
+    bool allowTouchMultiClick = false;
+    uint16_t id = uteModuleGuiCommonGetCurrentScreenId();
+    if(id == UTE_MOUDLE_SCREENS_WATCHMAIN_ID)
+    {
+        allowTouchMultiClick = true;
+    }
+    return allowTouchMultiClick;
+}
+#endif

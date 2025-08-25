@@ -256,11 +256,22 @@ void ctp_msg_deal(bool press)
         if (ctp_cb.sta == CTP_STA_PRESS)
         {
 #if UTE_DRV_TOUCH_MULTI_CLICK_SUPPORT
-            ctp_cb.click_count ++;
-            ctp_cb.multi_click_pending = true;
-            ctp_cb.click_time_cnt = 0;
+#if UTE_DRV_TOUCH_MULTI_CLICK_SPECIFY_SCREEN_SUPPORT
+            if (uteModuleGuiCommonIsAllowTouchMultiClickScreen())
+            {
+                ctp_cb.click_count ++;
+                ctp_cb.multi_click_pending = true;
+                ctp_cb.click_time_cnt = 0;
+            }
+            else
+#endif
+            {
+                ctp_cb.multi_click_pending = false;
+                ctp_cb.click_count = 0;
+                msg_enqueue(MSG_CTP_CLICK);
+            }
 #else
-            msg_enqueue(MSG_CTP_CLICK);                             //单击
+            msg_enqueue(MSG_CTP_CLICK); // 单击
 #endif
         }
         ctp_cb.cnt = 0;
@@ -277,17 +288,13 @@ void multi_click_5ms_handler(void)
     {
         if (ctp_cb.click_time_cnt >= (UTE_DRV_TOUCH_MULTI_CLICK_TIMEOUT_MS / 5))
         {
-            switch (ctp_cb.click_count)
+            if (ctp_cb.click_count == 2)
             {
-                case 1:
-                    msg_enqueue(MSG_CTP_CLICK);
-                    break;
-                case 2:
-                    msg_enqueue(MSG_CTP_DOUBLE_CLICK);
-                    break;
-                default:
-                    msg_enqueue(MSG_CTP_CLICK);
-                    break;
+                msg_enqueue(MSG_CTP_DOUBLE_CLICK);
+            }
+            else
+            {
+                msg_enqueue(MSG_CTP_CLICK);
             }
             ctp_cb.multi_click_pending = false;
             ctp_cb.click_count = 0;
