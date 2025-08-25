@@ -1940,7 +1940,20 @@ void gui_set_cover_index(uint8_t index)
                 extern co_timer_t timer_timer;
                 sys_cb.timer_start_rtc = compo_cb.rtc_cnt;
                 co_timer_set(&timer_timer, 100, TIMER_REPEAT, LEVEL_LOW_PRI, timer_100ms_pro, NULL);
-                sys_cb.timer_sta = 1;
+//                sys_cb.timer_sta = 4;
+            }
+        }
+        else if(res == MSGBOX_RES_DELETE)
+        {
+            if (cover_index_last == REMIND_COVER_TIMER_FINISH)
+            {
+                extern co_timer_t timer_timer;
+                co_timer_del(&timer_timer);
+                sys_cb.timer_sta = 0;
+                sys_cb.timer_left_sec = sys_cb.timer_total_sec = 0;
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = func_timer_form_create();
+//              msg_enqueue(MSG_CHECK_LANGUAGE);
             }
         }
         else

@@ -4398,6 +4398,24 @@ static void msgbox_process(void)
             }
             goto __exit;
         }
+        else if (msg_cb->msg_type == MSGBOX_MSG_TYPE_REMIND_COVER && sys_cb.cover_index == REMIND_COVER_TIMER_FINISH)
+        {
+            reset_sleep_delay_all();
+            if (tick_check_expire(msg_cb->exit_tick, 60*1000))
+            {
+                msg_cb->exit_tick = tick_get();
+                msg_cb->flag_animation = true;
+                msg_cb->flag_entering = false;
+                msg_cb->res = MSGBOX_RES_TIMEOUT_EXIT;
+                msg_cb->timer_flag = false;
+            }
+            if (msg_cb->timer_flag && tick_check_expire(msg_cb->timer_tick, 3000))
+            {
+                msg_cb->timer_tick = tick_get();
+                uteDrvMotorStart(250, 750, 2);
+            }
+            goto __exit;
+        }
         else if (msg_cb->msg_type == MSGBOX_MSG_TYPE_REMIND_COVER && sys_cb.cover_index == REMIND_GCOVER_BT_NOT_CONNECT)  //蓝牙未连接弹窗
         {
             if (bt_is_connected())              //蓝牙连接后立刻退出这个弹窗
@@ -4460,6 +4478,8 @@ static void msgbox_enter(compo_form_t *frm)
     msg_cb->flag_entering = true;
     msg_cb->tick = tick_get();
     msg_cb->exit_tick = tick_get();
+    msg_cb->timer_tick = tick_get();
+    msg_cb->timer_flag = true;
     compo_form_scale_to(msg_cb->frm, 1, 1);
 }
 

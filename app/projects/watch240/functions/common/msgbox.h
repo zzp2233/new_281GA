@@ -56,6 +56,8 @@ typedef struct msg_cb_t_
     bool exit_flag;
     char msg_type;
     u8 enter_msg_sta;
+    bool timer_flag;
+    u32 timer_tick;
 } msg_cb_t;
 
 int msgbox(char *msg, char *title, char* time, int mode, char msg_type);

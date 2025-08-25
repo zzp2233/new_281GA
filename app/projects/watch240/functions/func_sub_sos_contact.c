@@ -281,12 +281,12 @@ static void func_sos_book_message(size_msg_t msg)
         case MSG_CTP_LONG:
             break;
 
-        case KU_DELAY_BACK:
-            if (tick_check_expire(func_cb.enter_tick, TICK_IGNORE_KEY))
-            {
-
-            }
-            break;
+//        case KU_DELAY_BACK:
+//            if (tick_check_expire(func_cb.enter_tick, TICK_IGNORE_KEY))
+//            {
+//
+//            }
+//            break;
 
         case MSG_CTP_SHORT_RIGHT:
             if (func_cb.flag_sort)

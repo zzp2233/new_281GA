@@ -1022,7 +1022,8 @@ static void func_timer_button_click(void)
                     break;
 
                 case COMPO_ID_BTN_CUSTOM:
-                    f_timer->hour = SEC_TO_HOUR(sys_cb.timer_custom_sec);
+                    sys_cb.timer_custom_sec = f_timer->hour_buf[2] * 3600 + f_timer->min_buf[2] * 60 + f_timer->sec_buf[2]
+                                              f_timer->hour = SEC_TO_HOUR(sys_cb.timer_custom_sec);
                     f_timer->min = SEC_TO_MIN(sys_cb.timer_custom_sec);
                     f_timer->sec = SEC_TO_SEC(sys_cb.timer_custom_sec);
                     page_next = TIMER_PAGE_CUSTOM;
@@ -1199,9 +1200,9 @@ typedef struct f_timer_t_
     s8 hour;
     s8 min;
     s8 sec;
-    u8 sec_buf[5];
-    u8 min_buf[5];
-    u8 hour_buf[5];
+    char sec_buf[5];
+    char min_buf[5];
+    char hour_buf[5];
     u8 set_time_buf[5];
 } f_timer_t;
 
@@ -1261,14 +1262,18 @@ static const timer_btn_item_t tbl_timer_btn_item[] =
 static void func_timer_setting_date_init(void)
 {
     f_timer_t *f_timer = (f_timer_t*)func_cb.f_cb;
-    char time_setting[5]= {58,59,0,01,02};
-    char time_setting_hour[5]= {22,23,0,01,02};
+    char time_setting[5]= {(f_timer->sec-2+60)%60,(f_timer->sec-1+60)%60,f_timer->sec,(f_timer->sec+1+60)%60,(f_timer->sec+2+60)%60};
+    char time_setting_min[5]= {(f_timer->min-2+60)%60,(f_timer->min-1+60)%60,f_timer->min,(f_timer->min+1+60)%60,(f_timer->min+2+60)%60};
+    char time_setting_hour[5]= {(f_timer->hour-2+24)%24,(f_timer->hour-1+24)%24,f_timer->hour,(f_timer->hour+1+24)%24,(f_timer->hour+2+24)%24};
+//    char time_setting[5]= {58,59,0,01,02};
+//    char time_setting_hour[5]= {22,23,0,01,02};
+
     f_timer->old_y = 0;
     f_timer->sec = 0;
     for(int i=0; i<5; i++)
     {
         f_timer->sec_buf[i]=time_setting[i];
-        f_timer->min_buf[i]=time_setting[i];
+        f_timer->min_buf[i]=time_setting_min[i];
         f_timer->hour_buf[i]=time_setting_hour[i];
     }
 }
@@ -1496,7 +1501,7 @@ void timer_100ms_pro(co_timer_t *timer, void *param)
         }
         else
         {
-            uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+            uteDrvMotorStart(250, 750, 2);
             sys_cb.timer_left_sec = 0;
             rtccnt_tmp =0;
             if(func_cb.sta == FUNC_TIMER)
