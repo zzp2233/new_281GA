@@ -2972,9 +2972,9 @@ static void func_disturd_card_click(void)
                 sys_cb.disturd_tim = 0;
                 uteModuleNotDisturbScheduledSwitch();
                 uteModuleNotDisturbSetTimeStatus(NOT_DISTURB_START_TIME);
-                uteModuleNotDisturbSetTime(23*60);
+                uteModuleNotDisturbSetTime(22*60);
                 uteModuleNotDisturbSetTimeStatus(NOT_DISTURB_END_TIME);
-                uteModuleNotDisturbSetTime(7*60);
+                uteModuleNotDisturbSetTime(8*60);
                 sys_cb.disturd_start_time_sec = uteModuleNotDisturbGetTime(NOT_DISTURB_START_TIME) * 60;
                 sys_cb.disturd_end_time_sec = uteModuleNotDisturbGetTime(NOT_DISTURB_END_TIME) * 60;
                 msg_enqueue(MSG_CHECK_LANGUAGE);//使用切换语言中断，重新刷新数据
@@ -6213,9 +6213,9 @@ static void func_set_sub_disturd_enter(void)
     if (sys_cb.disturd_tim == 0)
     {
         uteModuleNotDisturbSetTimeStatus(NOT_DISTURB_START_TIME);
-        uteModuleNotDisturbSetTime(23*60);
+        uteModuleNotDisturbSetTime(22*60);
         uteModuleNotDisturbSetTimeStatus(NOT_DISTURB_END_TIME);
-        uteModuleNotDisturbSetTime(7*60);
+        uteModuleNotDisturbSetTime(8*60);
     }
     sys_cb.disturd_start_time_sec = uteModuleNotDisturbGetTime(NOT_DISTURB_START_TIME) * 60;
     sys_cb.disturd_end_time_sec = uteModuleNotDisturbGetTime(NOT_DISTURB_END_TIME) * 60;
