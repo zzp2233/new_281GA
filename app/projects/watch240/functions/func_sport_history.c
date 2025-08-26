@@ -245,7 +245,7 @@ compo_form_t *func_sport_history_data_form_create(void)
         u8 len = (uteModuleSportGetCurrSportShowDataType(mode) == NO_DATA) ? strlen(txt_buf) :(strlen(txt_buf) + 2);
         compo_textbox_t *txt = compo_textbox_create_for_page(frm, listbox->page,strlen(i18n[txt_index]));
         compo_textbox_set_align_center(txt, false);
-        compo_textbox_set_location(txt,144 + 20 * len,38 + i*listbox->line_height_total, 180, 46);
+        compo_textbox_set_location(txt,144 + 30 * len,38 + i*listbox->line_height_total, 180, 46);
         compo_textbox_set(txt, i18n[txt_index]);
 
         widget_page_t *widget_page = widget_page_create(listbox->page);

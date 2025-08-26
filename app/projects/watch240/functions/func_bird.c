@@ -352,14 +352,14 @@ static void func_bird_fail(void)
 #define BIRD_HEIGHT                             (144 / 3)
 #define PIPE_SPEED                              3                           //管道移动初始速度
 #define PIPE_X_GAP                              (GUI_SCREEN_CENTER_X + 80)  //管道水平间隔
-#define PIPE_Y_GAP                              120                         //管道纵向间隔
+#define PIPE_Y_GAP                              140                         //管道纵向间隔
 #define PIPE_PIC_WIDTH                          80                          //管道图片宽度
 #define PIPE_PIC_HEIGHT                         168                         //管道图片高度
 #define BIRD_VALID_HEIGHT                       412                         //有效界面高度
 #define PIPE_PIC0_HEIGHT                        180                         //上管道图片高度
-#define PIPE_PIC1_HEIGHT                        240                         //下管道图片高度
+#define PIPE_PIC1_HEIGHT                        220                         //下管道图片高度
 #define PIPE_BG_HEIGHT                          35                          //底图背景高度
-
+#define CRC_POINT                               4                           //碰撞容错像素点
 //计算上管道y坐标(中心参考点)
 #define CAL_PIPE_UP_Y_POS(pipe_down_y_pos, pipe_down_cut)    ((pipe_down_y_pos) - (PIPE_PIC_HEIGHT / (pipe_down_cut) / 2) - (PIPE_PIC0_HEIGHT / 2) - PIPE_Y_GAP)
 //计算下管道y坐标(中心参考点)
@@ -591,23 +591,23 @@ static void func_bird_runing(void)
         }
         if(bird->pipe_x_pos > (-PIPE_PIC_WIDTH / 2))
         {
-            if((bird->bird_y_pos + BIRD_HEIGHT / 2) > (bird->pipe_y_pos - PIPE_PIC1_HEIGHT / 2) || (bird->bird_y_pos - BIRD_HEIGHT / 2) < (bird->pipe_y_pos - PIPE_PIC1_HEIGHT / 2 - PIPE_Y_GAP)) // -+--|
+            if((bird->bird_y_pos + BIRD_HEIGHT / 2 - CRC_POINT) > (bird->pipe_y_pos - PIPE_PIC1_HEIGHT / 2) || (bird->bird_y_pos - BIRD_HEIGHT / 2 + CRC_POINT) < (bird->pipe_y_pos - PIPE_PIC1_HEIGHT / 2 - PIPE_Y_GAP)) // -+--|
             {
                 //碰撞检测
-                if ((bird->pipe_x_pos - PIPE_PIC_WIDTH / 2) >= (BIRD_X_POS - BIRD_WIDTH / 2) && (bird->pipe_x_pos - PIPE_PIC_WIDTH / 2) <= (BIRD_X_POS + BIRD_WIDTH / 2))
+                if ((bird->pipe_x_pos - PIPE_PIC_WIDTH / 2  - CRC_POINT) >= (BIRD_X_POS - BIRD_WIDTH / 2) && (bird->pipe_x_pos - PIPE_PIC_WIDTH / 2 + CRC_POINT) <= (BIRD_X_POS + BIRD_WIDTH / 2))
                 {
                     bird->status = BIRD_STATUS_BIRDOVER;
                 }
-                else if((bird->pipe_x_pos - PIPE_PIC_WIDTH / 2) <= (BIRD_X_POS - BIRD_WIDTH / 2) && (bird->pipe_x_pos + PIPE_PIC_WIDTH / 2) >= (BIRD_X_POS - BIRD_WIDTH / 2))
+                else if((bird->pipe_x_pos - PIPE_PIC_WIDTH / 2 + CRC_POINT) <= (BIRD_X_POS - BIRD_WIDTH / 2) && (bird->pipe_x_pos + PIPE_PIC_WIDTH / 2 - CRC_POINT) >= (BIRD_X_POS - BIRD_WIDTH / 2))
                 {
                     bird->status = BIRD_STATUS_BIRDOVER;
                 }
-                else if((bird->pipe_x_pos + PIPE_PIC_WIDTH / 2) >= (BIRD_X_POS - BIRD_WIDTH / 2) && (bird->pipe_x_pos + PIPE_PIC_WIDTH / 2) <= (BIRD_X_POS + BIRD_WIDTH / 2))
+                else if((bird->pipe_x_pos + PIPE_PIC_WIDTH / 2 - CRC_POINT) >= (BIRD_X_POS - BIRD_WIDTH / 2) && (bird->pipe_x_pos + PIPE_PIC_WIDTH / 2 + CRC_POINT) <= (BIRD_X_POS + BIRD_WIDTH / 2))
                 {
                     bird->status = BIRD_STATUS_BIRDOVER;
                 }
             }
-            if(bird->bird_y_pos + BIRD_HEIGHT / 2 >= GUI_SCREEN_HEIGHT - PIPE_BG_HEIGHT)
+            if(bird->bird_y_pos + BIRD_HEIGHT / 2 - CRC_POINT >= GUI_SCREEN_HEIGHT - PIPE_BG_HEIGHT)
             {
                 bird->status = BIRD_STATUS_BIRDOVER;
             }

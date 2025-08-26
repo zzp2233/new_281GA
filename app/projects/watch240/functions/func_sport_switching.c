@@ -729,6 +729,7 @@ static void func_sport_animation(void)
         {
             index = 0;
             count = 0;
+            rate = 0;
             func_cb.sta = FUNC_SPORT_SUB_RUN;
             task_stack_pop();
         }
