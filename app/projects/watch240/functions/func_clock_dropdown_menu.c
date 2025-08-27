@@ -564,6 +564,10 @@ static void func_clock_sub_dropdown_click_handler(void)
             quick.isNotDisturb = !quick.isNotDisturb;
             if(quick.isNotDisturb)
             {
+                if (uteModuleNotDisturbGetOpenStatus == NOT_DISTURB_SCHEDULED_OPEN)
+                {
+                    uteModuleNotDisturbSetOpenStatus(NOT_DISTURB_SCHEDULED_OPEN);
+                }
                 uteModuleNotDisturbSetOpenStatus(NOT_DISTURB_ALLDAY_OPEN);
                 uteModuleLiftWristRecordOpenStatus();
                 if(uteModuleLiftWristGetOldOpenStatus())

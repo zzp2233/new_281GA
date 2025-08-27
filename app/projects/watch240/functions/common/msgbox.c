@@ -1543,9 +1543,9 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_setid(btn, COMPO_ID_BTN_OK);
                 compo_button_set_pos(btn, GUI_SCREEN_CENTER_X + GUI_SCREEN_CENTER_X/2, 361);
                 //新建数字
-                hour = SEC_TO_HOUR(sys_cb.timer_custom_sec);
-                min = SEC_TO_MIN(sys_cb.timer_custom_sec);
-                sec = SEC_TO_SEC(sys_cb.timer_custom_sec);
+                hour = SEC_TO_HOUR(sys_cb.timer_total_sec);
+                min = SEC_TO_MIN(sys_cb.timer_total_sec);
+                sec = SEC_TO_SEC(sys_cb.timer_total_sec);
                 txt = compo_textbox_create(frm, 12);
                 compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X, 188);
                 compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_64_BIN);
@@ -1748,7 +1748,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本
                 compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X,
                                       func_cover_get_title_txt_y(msg_type));
-                compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_54_BIN);
+                compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_64_BIN);
                 compo_textbox_set_align_center(txt_title, false);
                 compo_textbox_set(txt_title, title);
 
@@ -1756,14 +1756,14 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 if (totalWid > 360)
                 {
                     compo_textbox_set_pos(txt_title, 15,
-                                          func_cover_get_title_txt_y(msg_type) - 35);
+                                          func_cover_get_title_txt_y(msg_type) - 46);
                     compo_textbox_set_location(txt_beind, GUI_SCREEN_CENTER_X - totalWid/2 + widget_text_get_area(txt_title->txt).wid + 4,
                                                func_cover_get_title_txt_y(msg_type) - 5, 330 - widget_text_get_area(txt_title->txt).wid, widget_text_get_max_height());
                 }
                 else
                 {
                     compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X - totalWid/2 - 4,
-                                          func_cover_get_title_txt_y(msg_type) - 35);
+                                          func_cover_get_title_txt_y(msg_type) - 46);
                     compo_textbox_set_pos(txt_beind, GUI_SCREEN_CENTER_X - totalWid/2 + widget_text_get_area(txt_title->txt).wid + 4,
                                           func_cover_get_title_txt_y(msg_type) - 5);
                 }

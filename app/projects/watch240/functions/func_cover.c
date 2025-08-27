@@ -1951,7 +1951,8 @@ void gui_set_cover_index(uint8_t index)
                 co_timer_del(&timer_timer);
                 sys_cb.timer_sta = 0;
                 sys_cb.timer_left_sec = sys_cb.timer_total_sec = 0;
-                msg_enqueue(MSG_CHECK_LANGUAGE);
+                if (func_cb.sta == FUNC_TIMER)
+                    msg_enqueue(MSG_CHECK_LANGUAGE);
             }
         }
         else

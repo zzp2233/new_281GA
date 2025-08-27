@@ -57,7 +57,7 @@ compo_form_t *func_switch_designor_form_create(void)
     compo_form_set_title(frm, i18n[STR_SWITCH_EFFECT]);
 
     //新建 选择列表
-    compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_SELECT);
+    compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_LANGUAGE);
     compo_listbox_set(listbox, tbl_style_list, SET_LIST_CNT);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
     compo_listbox_set_item_height(listbox, 114);

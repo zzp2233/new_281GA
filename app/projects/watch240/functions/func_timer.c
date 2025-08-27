@@ -4943,7 +4943,7 @@ static void func_timer_process(void)
             break;
 
         case TIMER_PAGE_COUNTDOWN:
-            reset_sleep_delay_all();
+            //reset_sleep_delay_all();
             hour = SEC_TO_HOUR(sys_cb.timer_left_sec);
             min = SEC_TO_MIN(sys_cb.timer_left_sec);
             sec = SEC_TO_SEC(sys_cb.timer_left_sec);
