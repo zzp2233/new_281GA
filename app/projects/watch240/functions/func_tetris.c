@@ -917,9 +917,9 @@ static void func_tetris_game_process(void)
     {
         sys_cb.gui_need_wakeup = 1;
     }
-    reset_sleep_delay_all();
     if(GAME_STATUS_RUNING == f_tetris->status)
     {
+        reset_sleep_delay_all();
         func_tetris_process();
     }
 
