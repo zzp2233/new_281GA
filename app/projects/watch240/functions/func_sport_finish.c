@@ -1382,6 +1382,9 @@ compo_form_t *func_sport_finish_form_create(void)
         shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
         compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,316 + TXT_SPACING * index_space,320,1);
         compo_shape_set_color(shape, make_color(0x33,0x33,0x33));
+    }
+    if(sport_type != NO_DATA)
+    {
 
         /**********************************************平均配速*******************************************************/
         index_space++;
@@ -2027,7 +2030,8 @@ static void func_sport_finish_init(void)
             page_size = 2600;
             break;
         case LESS_DATA:
-            page_size = 2300;
+            page_size = 2500;
+            break;
         case NO_DATA:
             page_size = 1500;
             break;
@@ -2037,9 +2041,10 @@ static void func_sport_finish_init(void)
     f_sport_finish->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
     page_move_info_t info =
     {
-        .title_used=false,
+        .title_used= true,
         .page_size = page_size-106,
         .page_count = 1,
+        .quick_jump_perc = 40,
     };
     compo_page_move_init(f_sport_finish->ptm, func_cb.frm_main->page_body, &info);
 
