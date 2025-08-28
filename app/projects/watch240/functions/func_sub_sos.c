@@ -593,10 +593,6 @@ static void func_sub_sos_message(size_msg_t msg)
             func_sos_button_click();                  //单击按钮
             break;
 #endif
-
-        case KU_DELAY_BACK:
-            break;
-
         case MSG_CTP_SHORT_RIGHT:
             if (!f_sos_press->touch_state)
             {
