@@ -344,6 +344,9 @@ compo_form_t *func_alarm_clock_form_create(void)
 
     if (ALARM_ENABLE_CNT())
     {
+        u8 data_len = 100;
+        char* data = ab_zalloc(sizeof(char) * data_len);
+
         for(u8 i=0; i<ALARM_ENABLE_CNT(); i++)
         {
             compo_cardbox_t *cardbox = compo_cardbox_create(frm,0,3,3,318,112);
@@ -378,9 +381,8 @@ compo_form_t *func_alarm_clock_form_create(void)
             compo_cardbox_text_set(cardbox,1,str_buff);
 
             memset(str_buff,0,sizeof(str_buff));
-            u8 data_len = uteModuleSystemtimeGetAlarmLableDataLen(i);
-            char data[50] = {0};
-            uteModuleSystemtimeGetAlarmLableData(data,i);
+            memset(data,0,sizeof(data_len));
+            uteModuleSystemtimeGetAlarmLableData(data,&data_len,i);
 
             if(data_len && data_len <= sizeof(str_buff))
             {
@@ -437,7 +439,7 @@ compo_form_t *func_alarm_clock_form_create(void)
                 }
             }
         }
-
+        ab_free(data);
         compo_button_t *btn = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_ADD_BIN);
         compo_button_set_pos(btn, GUI_SCREEN_CENTER_X,84 + 40 +(ALARM_ENABLE_CNT()*132));
         compo_setid(btn,COMPO_ID_BTN_ADD);

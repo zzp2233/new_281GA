@@ -1492,9 +1492,9 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
     compo_textbox_set(textbox,i18n[STR_DECLARE]);
 
     memset(str_buff,0,sizeof(str_buff));
-    u8 data_len = uteModuleSystemtimeGetAlarmLableDataLen(sys_cb.alarm_edit_idx);
+    u8 data_len = 200;
     char* data = ab_zalloc(sizeof(char) * data_len);
-    uteModuleSystemtimeGetAlarmLableData(data,sys_cb.alarm_edit_idx);
+    uteModuleSystemtimeGetAlarmLableData(data,&data_len,sys_cb.alarm_edit_idx);
     if(data_len && data != NULL)
     {
         snprintf(str_buff, sizeof(str_buff), "%s\0",data);
@@ -1578,9 +1578,9 @@ static void func_alarm_clock_sub_edit_card_click(void)
                 {
                     char str_buff[100];
                     memset(str_buff,0,sizeof(str_buff));
-                    u8 data_len = uteModuleSystemtimeGetAlarmLableDataLen(sys_cb.alarm_edit_idx);
+                    u8 data_len = 200 ;//uteModuleSystemtimeGetAlarmLableDataLen(sys_cb.alarm_edit_idx);
                     char* data = ab_zalloc(sizeof(char) * data_len);
-                    uteModuleSystemtimeGetAlarmLableData(data,sys_cb.alarm_edit_idx);
+                    uteModuleSystemtimeGetAlarmLableData(data,&data_len,sys_cb.alarm_edit_idx);
                     if(data_len && data != NULL)
                     {
                         snprintf(str_buff, sizeof(str_buff), "%s",data);
