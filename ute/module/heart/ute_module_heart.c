@@ -30,7 +30,7 @@
 #if UTE_MODULE_ONE_CLICK_MEASURE_SUPPORT
 #include "ute_module_one_click_measure.h"
 #endif
-
+#define HEART_COUNT 288 //144：10分钟自动测量一次; 288 : 5分钟测量一次
 #if UTE_MODULE_HEART_SUPPORT
 // #include "ute_module_sleep.h"
 /*! 心率模块数据zn.zeng, 2021-07-13  */
@@ -1085,7 +1085,7 @@ void uteModuleHeartAutoSaveHeartData(void)
     {
         return;
     }
-    uint16_t buffSize = 12 * 24 + 4;
+    uint16_t buffSize = HEART_COUNT + 4;
     uint8_t *readBuff = uteModulePlatformMemoryAlloc(buffSize);
     char path[30];
     memset(&readBuff[0], 0xff, buffSize);
@@ -1183,7 +1183,7 @@ void uteModuleHeartSendHistoryData(void)
             }
         }
         uint16_t invalidMin = 0;
-        for(uint16_t i = sendParam->currSendMinIndex; i < 288;)
+        for(uint16_t i = sendParam->currSendMinIndex; i < HEART_COUNT;)
         {
             if ((memcmp(&dataBuff[4 + i], "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00", 12) == 0) || (memcmp(&dataBuff[4+i], "\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff", 12) == 0))
             {
@@ -1217,7 +1217,7 @@ void uteModuleHeartSendHistoryData(void)
         }
         UTE_MODULE_LOG(UTE_LOG_HEART_LVL, "%s,invalidMin=%d", __func__,invalidMin);
         sendParam->currSendMinIndex += invalidMin;
-        if (sendParam->currSendMinIndex >= 288)
+        if (sendParam->currSendMinIndex >= HEART_COUNT)
         {
             sendParam->currSendFileIndex ++;
             if (sendParam->currSendFileIndex < sendParam->dirInfo.filesCnt)
@@ -1226,7 +1226,7 @@ void uteModuleHeartSendHistoryData(void)
             }
             else
             {
-                sendParam->currSendMinIndex = 288;
+                sendParam->currSendMinIndex = HEART_COUNT;
             }
         }
         if ((!isHasData) && (sendParam->currSendFileIndex < sendParam->dirInfo.filesCnt))
@@ -1236,11 +1236,11 @@ void uteModuleHeartSendHistoryData(void)
     }
     else
     {
-        sendParam->currSendMinIndex = 288;
+        sendParam->currSendMinIndex = HEART_COUNT;
     }
     UTE_MODULE_LOG(UTE_LOG_HEART_LVL, "%s,currSendFileIndex=%d,currSendHourIndex=%d,dirInfo.filesCnt=%d", __func__,sendParam->currSendFileIndex,sendParam->currSendHourIndex,sendParam->dirInfo.filesCnt);
     if ((sendParam->currSendFileIndex == sendParam->dirInfo.filesCnt)
-        && (sendParam->currSendMinIndex == 288))
+        && (sendParam->currSendMinIndex == HEART_COUNT))
     {
         sendSize = 3;
         response[1] = 0xfd;
@@ -1668,7 +1668,7 @@ void uteModuleHeartWaringOpenSwitch(void)
 *@author     xjc
 *@date       2021-12-22
 */
-static bool uteModuleHeartLoadTodayHistoryData(uint8_t *heartHistoryGraph, uint8_t heartHistoryGraphCount, uint8_t *heartHistoryData, uint8_t heartHistoryDataLen)
+static bool uteModuleHeartLoadTodayHistoryData(uint8_t *heartHistoryGraph, uint8_t heartHistoryGraphCount, uint8_t *heartHistoryData, int heartHistoryDataLen)
 {
     UTE_MODULE_LOG(UTE_LOG_HEART_LVL, "%s,heartHistoryGraphCount=%d", __func__, heartHistoryGraphCount);
 #if UTE_LOG_GUI_LVL // test
@@ -1712,8 +1712,8 @@ static bool uteModuleHeartLoadTodayHistoryData(uint8_t *heartHistoryGraph, uint8
     memcpy(heartHistoryGraph, tempHeartHistoryData, heartHistoryGraphCount);
 #else
 #if APP_SAVE_HR_OXYGEN_EVERY_FIVE_MINUTES_SUPPORT
-    uint8_t tempHeartHistoryData[288];
-    uint8_t m = 288 / heartHistoryGraphCount;
+    uint8_t tempHeartHistoryData[HEART_COUNT];
+    uint8_t m = HEART_COUNT / heartHistoryGraphCount;
 #else
     uint8_t tempHeartHistoryData[144];
     uint8_t m = 144 / heartHistoryGraphCount;
@@ -1775,9 +1775,9 @@ bool uteModuleHeartGetTodayHistoryData(uint8_t *heartHistoryGraph, uint8_t heart
     void *file;
     uint8_t path[40];
     bool result = false;
-    uint8_t *heartHistoryData = (uint8_t *)uteModulePlatformMemoryAlloc(288); // 一天24h的数据，十分钟一条，一共144条
+    uint8_t *heartHistoryData = (uint8_t *)uteModulePlatformMemoryAlloc(HEART_COUNT); // 一天24h的数据，十分钟一条，一共144条
     ute_module_systemtime_time_t time;
-    memset(heartHistoryData, 0, 288);
+    memset(heartHistoryData, 0, HEART_COUNT);
     memset(heartHistoryGraph, 0, heartHistoryGraphCount);
     uteModuleSystemtimeGetTime(&time);
     sprintf((char *)&path[0], "%s/%04d%02d%02d", UTE_MODULE_FILESYSTEM_HEART_AUTO_DATA_DIR, time.year, time.month, time.day);
@@ -1785,9 +1785,9 @@ bool uteModuleHeartGetTodayHistoryData(uint8_t *heartHistoryGraph, uint8_t heart
     if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_RDONLY))
     {
         uteModuleFilesystemSeek(file, 4, FS_SEEK_SET);
-        uteModuleFilesystemReadData(file, heartHistoryData, 288);
+        uteModuleFilesystemReadData(file, heartHistoryData, HEART_COUNT);
         uteModuleFilesystemCloseFile(file);
-        uteModuleHeartLoadTodayHistoryData(heartHistoryGraph, heartHistoryGraphCount, heartHistoryData, 288);
+        uteModuleHeartLoadTodayHistoryData(heartHistoryGraph, heartHistoryGraphCount, heartHistoryData, HEART_COUNT);
         result = true;
     }
     else

@@ -25,7 +25,7 @@
 #if UTE_MODULE_ONE_CLICK_MEASURE_SUPPORT
 #include "ute_module_one_click_measure.h"
 #endif
-
+#define BLOOD_OXYGEN_COUNT 288   //144：10分钟自动测量一次; 288 : 5分钟测量一次
 #if UTE_MODULE_BLOODOXYGEN_SUPPORT
 /*! 血压数据结构zn.zeng, 2021-07-23  */
 ute_module_bloodoxygen_data_t uteModuleBloodoxygenData;
@@ -537,7 +537,7 @@ void uteModuleBloodoxygenSendHistoryData(void)
             }
         }
         uint16_t invalidMin = 0;
-        for(uint16_t i = sendParam->currSendMinIndex; i < 288;)
+        for(uint16_t i = sendParam->currSendMinIndex; i < BLOOD_OXYGEN_COUNT;)
         {
             if ((memcmp(&dataBuff[4 + i], "\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00", 12) == 0) || (memcmp(&dataBuff[4 + i], "\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff\xff", 12) == 0))
             {
@@ -572,7 +572,7 @@ void uteModuleBloodoxygenSendHistoryData(void)
         }
         UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,invalidMin=%d", __func__,invalidMin);
         sendParam->currSendMinIndex += invalidMin;
-        if (sendParam->currSendMinIndex >= 288)
+        if (sendParam->currSendMinIndex >= BLOOD_OXYGEN_COUNT)
         {
             sendParam->currSendFileIndex ++;
             if (sendParam->currSendFileIndex < sendParam->dirInfo.filesCnt)
@@ -581,7 +581,7 @@ void uteModuleBloodoxygenSendHistoryData(void)
             }
             else
             {
-                sendParam->currSendMinIndex = 288;
+                sendParam->currSendMinIndex = BLOOD_OXYGEN_COUNT;
             }
         }
         if ((!isHasData) && (sendParam->currSendFileIndex < sendParam->dirInfo.filesCnt))
@@ -591,11 +591,11 @@ void uteModuleBloodoxygenSendHistoryData(void)
     }
     else
     {
-        sendParam->currSendMinIndex = 288;
+        sendParam->currSendMinIndex = BLOOD_OXYGEN_COUNT;
     }
     UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,currSendFileIndex=%d,currSendHourIndex=%d,dirInfo.filesCnt=%d", __func__,sendParam->currSendFileIndex,sendParam->currSendHourIndex,sendParam->dirInfo.filesCnt);
     if ((sendParam->currSendFileIndex == sendParam->dirInfo.filesCnt)
-        && (sendParam->currSendMinIndex == 288))
+        && (sendParam->currSendMinIndex == BLOOD_OXYGEN_COUNT))
     {
         sendSize = 4;
         response[1] = 0xfa;
@@ -953,7 +953,7 @@ uint8_t uteModuleBloodoxygenGetTestingSecond(void)
 *@author       hcj
 *@date       2022-04-19
 */
-bool uteModuleBloodoxygenSetBloodoxygenHistoryGraph(uint8_t *Bloodoxygen, uint8_t BloodoxygenCount, uint8_t *BloodoxygenHistoryData, uint8_t BloodoxygenHistoryDataLen)
+bool uteModuleBloodoxygenSetBloodoxygenHistoryGraph(uint8_t *Bloodoxygen, uint8_t BloodoxygenCount, uint8_t *BloodoxygenHistoryData, int BloodoxygenHistoryDataLen)
 {
     if (BloodoxygenCount > BloodoxygenHistoryDataLen)
     {
@@ -966,8 +966,8 @@ bool uteModuleBloodoxygenSetBloodoxygenHistoryGraph(uint8_t *Bloodoxygen, uint8_
     }
 #endif
 #if APP_SAVE_HR_OXYGEN_EVERY_FIVE_MINUTES_SUPPORT
-    uint8_t tempBloodxygenHistoryData[288];
-    uint8_t m = 288 / BloodoxygenCount;
+    uint8_t tempBloodxygenHistoryData[BLOOD_OXYGEN_COUNT];
+    uint8_t m = BLOOD_OXYGEN_COUNT / BloodoxygenCount;
 #else
     uint8_t tempBloodxygenHistoryData[144];
     uint8_t m = 144 / BloodoxygenCount;
@@ -1048,12 +1048,12 @@ bool uteModuleBloodoxygenGetTodayHistoryData(uint8_t *Bloodoxygen, uint8_t Blood
     UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s", __func__);
     void *file;
     uint8_t path[40];
-    uint8_t BloodoxygenHistoryData[288]; //一天24h的数据，十分钟一条，一共144条
-    uint8_t tempBloodoxygenHistoryData[12 * 24 + 4];
-    uint16_t buffSize = 6 * 24 + 4;
+    uint8_t BloodoxygenHistoryData[BLOOD_OXYGEN_COUNT]; //一天24h的数据，十分钟一条，一共144条
+    uint8_t tempBloodoxygenHistoryData[BLOOD_OXYGEN_COUNT + 4];
+    uint16_t buffSize = BLOOD_OXYGEN_COUNT + 4;
     ute_module_systemtime_time_t time;
     memset(&Bloodoxygen[0], 0, BloodoxygenCount);
-    memset(BloodoxygenHistoryData, 0, 288);
+    memset(BloodoxygenHistoryData, 0, BLOOD_OXYGEN_COUNT);
     uteModuleSystemtimeGetTime(&time);
     sprintf((char *)&path[0], "%s/%04d%02d%02d", UTE_MODULE_FILESYSTEM_BLOODOXYGEN_AUTO_DATA_DIR, time.year, time.month, time.day);
     UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL, "%s,read file=%s", __func__, &path[0]);
@@ -1061,8 +1061,8 @@ bool uteModuleBloodoxygenGetTodayHistoryData(uint8_t *Bloodoxygen, uint8_t Blood
     {
         uteModuleFilesystemReadData(file, tempBloodoxygenHistoryData, buffSize);
         uteModuleFilesystemCloseFile(file);
-        memcpy(BloodoxygenHistoryData, &tempBloodoxygenHistoryData[4], 288);
-        uteModuleBloodoxygenSetBloodoxygenHistoryGraph(Bloodoxygen, BloodoxygenCount, BloodoxygenHistoryData, 288);
+        memcpy(BloodoxygenHistoryData, &tempBloodoxygenHistoryData[4], BLOOD_OXYGEN_COUNT);
+        uteModuleBloodoxygenSetBloodoxygenHistoryGraph(Bloodoxygen, BloodoxygenCount, BloodoxygenHistoryData, BLOOD_OXYGEN_COUNT);
         return true;
     }
     else
