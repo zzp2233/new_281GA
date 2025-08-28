@@ -3740,7 +3740,7 @@ static void func_sport_sub_run_init(void)
             f_sport_sub_run->page_hei = (GUI_SCREEN_HEIGHT * 2 + GUI_SCREEN_HEIGHT / 4 + TITLE_BAR_HIGH) ;
             break;
         case NO_DATA:
-            f_sport_sub_run->page_hei = GUI_SCREEN_HEIGHT;
+            f_sport_sub_run->page_hei = 0;
             break;
     }
     f_sport_sub_run->direction=TOUCH_NULL;
