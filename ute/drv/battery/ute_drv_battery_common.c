@@ -668,7 +668,9 @@ void uteDrvBatteryCommonIsEnterLowBattery(void)
         if (!uteDrvBatteryCommonData.isHasLowPowerFirstNotify)
         {
             uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
-            uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_LOW_BATTERY_NOTIFY_ID);
+            sys_cb.cover_index = REMIND_COVER_LOW_BATTERY;
+            sys_cb.remind_tag = true;
+            //uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_LOW_BATTERY_NOTIFY_ID);
             uteDrvBatteryCommonData.isHasLowPowerFirstNotify = true;
         }
         return;

@@ -30,6 +30,7 @@
 #include "ute_module_menstrualcycle.h"
 #endif
 #include "func_cover.h"
+#include "ute_module_charencode.h"
 
 /*! 系统时间参数 */
 ute_module_systemtime_time_t systemTime;
@@ -618,6 +619,16 @@ static void uteModuleSystemtimeChange(ute_module_systemtime_time_t *time)
     time->hour = rtc_tm.hour;
     time->min = rtc_tm.min;
     time->sec = rtc_tm.sec;
+
+    if (lowpwr_sta && allow_calibration && uteApplicationCommonIsAppClosed())
+    {
+        uint32_t oneDaySec = time->hour * 3600 + time->min * 60 + time->sec;
+        if (oneDaySec % 325 == 0)
+        {
+            rtc_clock_calc_by_rc(0);
+            printf("[UTE] RTC calibration by RC\n");
+        }
+    }
 #endif
 }
 

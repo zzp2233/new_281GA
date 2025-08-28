@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-23 16:09:03
+*@date   2025-08-27 18:28:06
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -557,6 +557,9 @@ enum
     STR_HALF_MARATHON, // 全马
     STR_APP_DISCONNECT, // 蓝牙已断开
     STR_REPAIR, // 将断开已连接的手机，不同账号的新手机配对，设备将会恢复出厂设置。是否继续？
+    STR_DISTURD_OPEN, // 勿扰模式已开启
+    STR_DISTURD_CLOSE, // 勿扰模式已关闭
+    STR_EFFCT_TIME, // 生效时间
 };
 
 extern const char * const *i18n;

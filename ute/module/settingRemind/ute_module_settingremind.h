@@ -28,6 +28,7 @@ enum
     SETTING_REMIND_ID_SAVING = 0,
     SETTING_REMIND_ID_WRIST,
     SETTING_REMIND_ID_MUTE,
+    SETTING_REMIND_ID_DISTUB,
 };
 
 void uteModuleSettingRemindInit(void);

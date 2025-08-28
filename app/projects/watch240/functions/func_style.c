@@ -445,7 +445,7 @@ compo_form_t *func_style_form_create(void)
     compo_form_set_title(frm, i18n[STR_STYLE]);
 
     //新建菜单选择列表
-    compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_SELECT);
+    compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_LANGUAGE);
     compo_listbox_set(listbox, tbl_style_list, SET_LIST_CNT);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
     compo_listbox_set_sta_icon(listbox, UI_BUF_I341001_28_SET_CHECKED_BIN, UI_BUF_I341001_28_SET_UNCHECKED_BIN);
@@ -507,7 +507,7 @@ static void func_set_sub_list_icon_click(void)
 }
 
 //切换到设置时钟页面
-static void func_set_sub_list_switch_to_clock(void)
+/*static void func_set_sub_list_switch_to_clock(void)
 {
     u8 func_sta = FUNC_CLOCK;
     f_style_t *f_set = (f_style_t *)func_cb.f_cb;
@@ -518,7 +518,7 @@ static void func_set_sub_list_switch_to_clock(void)
     compo_form_destroy(frm);
     func_cb.sta = func_sta;
     // sys_cb.set_idx = 0;
-}
+}*/
 
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
 

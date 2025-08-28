@@ -271,7 +271,7 @@ compo_form_t *func_power_on_language_form_create(void)
     compo_form_set_title(frm, i18n[STR_SETTING_LANGUAGE]);
 
     //新建列表
-    compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_SELECT);
+    compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_LANGUAGE);
     compo_listbox_set(listbox, tbl_power_on_language_list, LANGUAGE_LIST_CNT);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_1_START_LANGUAGE_BG_BIN);
 

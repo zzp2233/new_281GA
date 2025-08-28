@@ -432,12 +432,12 @@ static void func_clock_preview_message(size_msg_t msg)
             }
             break;
 
-        case KU_BACK:
-        case KU_DELAY_BACK:
-            // sys_cb.dialplate_index = rowbox->img_idx[IMG_MAX/2];    //中间为焦点
-            uteModuleGuiCommonSetCurrWatchIndex(rowbox->img_idx[IMG_MAX / 2]);
-            func_switch_to(FUNC_CLOCK, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO);
-            break;
+        // case KU_BACK:
+        // case KU_DELAY_BACK:
+        //     // sys_cb.dialplate_index = rowbox->img_idx[IMG_MAX/2];    //中间为焦点
+        //     uteModuleGuiCommonSetCurrWatchIndex(rowbox->img_idx[IMG_MAX / 2]);
+        //     func_switch_to(FUNC_CLOCK, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO);
+        //     break;
 
         case MSG_CTP_LONG:
             break;

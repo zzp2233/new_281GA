@@ -493,7 +493,7 @@ bool uteModuleProfileBleSendToPhone(uint8_t *data,uint8_t size)
     {
         return false;
     }
-#if UTE_USER_ID_FOR_BINDING_SUPPORT
+#if UTE_USER_ID_FOR_BINDING_SUPPORT && !DUG_VCXX_HEART_SUPPORT
     if(!uteModuleAppBindingGetOurAppConnection())
     {
         if ((data[0] == CMD_USER_ID_FOR_BINDING) || (data[0] == PUBLIC_CMD_USER_ID_FOR_BINDING)
@@ -553,7 +553,7 @@ bool uteModuleProfileBle50SendToPhone(uint8_t *data,uint8_t size)
     {
         return false;
     }
-#if UTE_USER_ID_FOR_BINDING_SUPPORT
+#if UTE_USER_ID_FOR_BINDING_SUPPORT && !DUG_VCXX_HEART_SUPPORT
     if(!uteModuleAppBindingGetOurAppConnection())
     {
         if ((data[0] == CMD_USER_ID_FOR_BINDING) || (data[0] == PUBLIC_CMD_USER_ID_FOR_BINDING)

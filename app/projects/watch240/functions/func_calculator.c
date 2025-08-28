@@ -1312,7 +1312,7 @@ static void func_calculator_process(void)
     {
         sys_cb.gui_need_wakeup = 1;
     }
-    reset_sleep_delay_all();
+    //reset_sleep_delay_all();
     func_process();
 }
 

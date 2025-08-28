@@ -15,6 +15,7 @@
 typedef struct f_setting_remind_t_
 {
     bool click_state;
+    u32 tick;
 } f_setting_remind_t;
 
 enum
@@ -75,6 +76,39 @@ compo_form_t *func_setting_remind_form_create(void)
         else
         {
             compo_textbox_set(textbox,  i18n[STR_WRIST_OFF]);
+            if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_height())
+            {
+                compo_textbox_set_multiline(textbox, false);
+            }
+        }
+    }
+    else if (uteModuleSettingRemindGetRemindId() == SETTING_REMIND_ID_DISTUB)
+    {
+        textbox = compo_textbox_create(frm, 200);
+        compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT/5*2, 328, 240);
+        compo_textbox_set_multiline(textbox, true);
+        widget_text_set_ellipsis(textbox->txt, false);
+        if (uteModuleLiftWristIsOpenScheduled() || uteModuleLiftWristIsOpen())
+        {
+            if(uteModuleLiftWristGetOldScheduledOpenStatus())
+            {
+                snprintf(str_buff, 200, "%s%02d:%02d-%02d:%02d", i18n[STR_WRIST_AVETIME], \
+                         (uteModuleLiftWristGetTime(LIFT_WRIST_START_TIME) >> 8) & 0xff, uteModuleLiftWristGetTime(LIFT_WRIST_START_TIME) & 0xff, \
+                         (uteModuleLiftWristGetTime(LIFT_WRIST_END_TIME) >> 8) & 0xff, uteModuleLiftWristGetTime(LIFT_WRIST_END_TIME) & 0xff);
+                compo_textbox_set(textbox, str_buff);
+            }
+            else
+            {
+                compo_textbox_set(textbox, i18n[STR_DISTURD_OPEN]);
+                if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_height())
+                {
+                    compo_textbox_set_multiline(textbox, false);
+                }
+            }
+        }
+        else
+        {
+            compo_textbox_set(textbox,  i18n[STR_DISTURD_CLOSE]);
             if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_height())
             {
                 compo_textbox_set_multiline(textbox, false);
@@ -172,10 +206,13 @@ static void func_setting_remind_click(void)
 
 static void func_setting_remind_message(size_msg_t msg)
 {
-    //f_setting_remind_t *f_setting_remind = (f_setting_remind_t *)func_cb.f_cb;
+    f_setting_remind_t *f_setting_remind = (f_setting_remind_t *)func_cb.f_cb;
 
     switch (msg)
     {
+        case MSG_CTP_TOUCH:
+            f_setting_remind->tick = tick_get();
+            break;
         case MSG_CTP_CLICK:
             func_setting_remind_click();
             break;
@@ -192,8 +229,12 @@ static void func_setting_remind_message(size_msg_t msg)
 //下滑事件流程处理
 static void func_setting_remind_process(void)
 {
-    //f_setting_remind_t *f_setting_remind = (f_setting_remind_t *)func_cb.f_cb;
+    f_setting_remind_t *f_setting_remind = (f_setting_remind_t *)func_cb.f_cb;
 
+    if (tick_check_expire(f_setting_remind->tick, 5000))
+    {
+        func_backing_to();
+    }
     func_process();
 }
 #endif
@@ -205,6 +246,7 @@ static void func_setting_remind_enter(void)
     func_cb.frm_main = func_setting_remind_form_create();
     f_setting_remind_t *f_setting_remind = (f_setting_remind_t *)func_cb.f_cb;
     f_setting_remind->click_state = false;
+    f_setting_remind->tick = tick_get();
 }
 
 //退出任务

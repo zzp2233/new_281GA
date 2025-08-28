@@ -280,7 +280,7 @@ void compo_listbox_set_bgimg(compo_listbox_t *listbox, u32 res_addr)
     for (i=0; i<LISTBOX_ITEM_CNT; i++)
     {
         widget_icon_set(listbox->item_bgimg[i], res_addr);
-        widget_set_pos(listbox->item_bgimg[i],0, 0);
+        widget_set_pos(listbox->item_bgimg[i], 0, 0);
     }
     compo_listbox_init_update(listbox);
 }
