@@ -706,16 +706,32 @@ void clr_tft_spi_timeout(void)
 
 //os_gui_draw_w4_done 钩子函数 返回 false 直接退出等待
 AT(.text.gui)
-WEAK bool os_gui_draw_w4_done_hook(void)
+bool os_gui_draw_w4_done_hook(bool flag_gui_drawing)
 {
-    u32 ticks = tick_get();
-    if (tick_check_expire(ticks, 1000)
-#if UTE_DRV_SCREEN_ESD_TE_INT_ERROR_RESET_SUPPORT
-        || uteDrvScreenEsdTeIntErrorCheckIsErrorState()
-#endif
-       )
+    static u32 ticks = 0;
+    static bool init = false;
+    if (init == false) // 第一次初始化
     {
-        return false;
+        ticks = tick_get();
+        init = true;
+    }
+    if (flag_gui_drawing)
+    {
+        if (tick_check_expire(ticks, 1000)
+#if UTE_DRV_SCREEN_ESD_TE_INT_ERROR_RESET_SUPPORT
+            || uteDrvScreenEsdTeIntErrorCheckIsErrorState()
+#endif
+           )
+        {
+            ticks = tick_get();
+            init = false;
+            return false;
+        }
+    }
+    else
+    {
+        ticks = tick_get();
+        init = false;
     }
     return true;
 }
