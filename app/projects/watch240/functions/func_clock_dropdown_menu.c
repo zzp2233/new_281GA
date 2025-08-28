@@ -394,7 +394,7 @@ static void func_clock_sub_dropdown_wrist_pic_update(void)
     ute_quick_switch_t quick;
     uteApplicationCommonGetQuickSwitchStatus(&quick);
 
-    if(quick.isTurnTheWrist == true)
+    if(quick.isTurnTheWrist && (uteModuleLiftWristIsOpenScheduled() || uteModuleLiftWristIsOpen()))
     {
         compo_button_set_bgimg(wrist_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_BLUE_PHONE_VIBRATION_BIN);
     }
@@ -405,21 +405,30 @@ static void func_clock_sub_dropdown_wrist_pic_update(void)
 
 }
 //下拉勿扰按钮更新
+extern bool scheduleOldState;
 static void func_clock_sub_dropdown_disturb_pic_update(void)
 {
     compo_button_t *disturb_pic = compo_getobj_byid(COMPO_ID_BTN_DISCURD);
 
-    if(dropdown_disturb_sw)
+    if (dropdown_disturb_sw)
     {
-        sys_cb.disturd_adl = true;
+        if (scheduleOldState)
+        {
+            sys_cb.disturd_adl = 1;
+        }
+        else
+        {
+            sys_cb.disturd_tim = 1;
+        }
         compo_button_set_bgimg(disturb_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_BLUE_DO_NOT_DISTURB_BIN);
-        uteModuleNotDisturbSetOpenStatus(sys_cb.disturd_adl);
+        //uteModuleNotDisturbSetOpenStatus(sys_cb.disturd_adl);
     }
     else
     {
-        sys_cb.disturd_adl = false;
+        sys_cb.disturd_adl = 0;
+        sys_cb.disturd_tim = 0;
         compo_button_set_bgimg(disturb_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_DO_NOT_DISTURB_BIN);
-        uteModuleNotDisturbSetOpenStatus(sys_cb.disturd_adl);
+        //uteModuleNotDisturbSetOpenStatus(sys_cb.disturd_adl);
     }
 
 }
@@ -457,7 +466,7 @@ compo_form_t *func_clock_dropdown_menu_form_create(void)
     {
         dropdown_disturb_sw = 0;
     }
-#if UTE_MODULE_LOCAL_SET_NOT_DISTURB_SUPPORT
+#if 0//UTE_MODULE_LOCAL_SET_NOT_DISTURB_SUPPORT
     if(uteModuleNotDisturbIsOpenScheduled())
     {
         if(uteModuleNotDisturbIsTimeBucket())
@@ -561,41 +570,28 @@ static void func_clock_sub_dropdown_click_handler(void)
 #if UTE_MODULE_LOCAL_SET_NOT_DISTURB_SUPPORT
             ute_quick_switch_t quick;
             uteApplicationCommonGetQuickSwitchStatus(&quick);
-            quick.isNotDisturb = !quick.isNotDisturb;
-            if(quick.isNotDisturb)
+            if(!quick.isNotDisturb)
             {
-                if (uteModuleNotDisturbGetOpenStatus == NOT_DISTURB_SCHEDULED_OPEN)
+                if (scheduleOldState)
                 {
-                    uteModuleNotDisturbSetOpenStatus(NOT_DISTURB_SCHEDULED_OPEN);
+                    uteModuleNotDisturbScheduledSwitch();
                 }
-                uteModuleNotDisturbSetOpenStatus(NOT_DISTURB_ALLDAY_OPEN);
-                uteModuleLiftWristRecordOpenStatus();
-                if(uteModuleLiftWristGetOldOpenStatus())
+                else
                 {
-                    uteModuleLiftWristSetOpenStatus(false);
-                }
-                else if(uteModuleLiftWristGetOldScheduledOpenStatus())
-                {
-                    uteModuleLiftWristSetScheduled(false);
-                }
-                if(uteModuleNotDisturbIsOpenScheduled())
-                {
-                    uteModuleNotDisturbSetScheduled(false);
+                    uteModuleNotDisturbAllDaySwitch();
                 }
             }
             else
             {
-                uteModuleNotDisturbSetOpenStatus(NOT_DISTURB_CLOSE);
-                if(uteModuleLiftWristGetOldOpenStatus())
+                if (uteModuleNotDisturbGetOpenStatus() == NOT_DISTURB_ALLDAY_OPEN)
                 {
-                    uteModuleLiftWristSetOpenStatus(true);
+                    uteModuleNotDisturbAllDaySwitch();
                 }
-                else if(uteModuleLiftWristGetOldScheduledOpenStatus())
+                else
                 {
-                    uteModuleLiftWristSetScheduled(true);
+                    uteModuleNotDisturbScheduledSwitch();
                 }
             }
-            uteApplicationCommonSetQuickSwitchStatus(&quick);
 #else
             ute_module_not_disturb_data_t param;
             uteModuleNotDisturbGetParam(&param);
@@ -615,7 +611,7 @@ static void func_clock_sub_dropdown_click_handler(void)
             }
 #endif
             uteApplicationCommonSendQuickSwitchStatus();
-            dropdown_disturb_sw = quick.isNotDisturb;
+            dropdown_disturb_sw = !quick.isNotDisturb;
             func_clock_sub_dropdown_disturb_pic_update();
         }
         break;

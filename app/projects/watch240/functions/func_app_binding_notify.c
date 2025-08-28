@@ -84,13 +84,21 @@ static void func_binding_notify_process(void)
 {
     f_binding_notify_t *f_binding = (f_binding_notify_t *)func_cb.f_cb;
     func_process();
+    reset_sleep_delay_all();
     if (tick_check_expire(f_binding->tick, 5 * 1000))
     {
         if (uteModuleAppBindingGetOurAppConnection())
         {
-            task_stack_init();  // 任务堆栈
-            latest_task_init(); // 最近任务
-            func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_LEFT | FUNC_SWITCH_AUTO);
+            if (uteModuleAppBindingGetHasBindingBefore() == HAS_BEEN_CONNECTED)
+            {
+                func_backing_to();
+            }
+            else
+            {
+                task_stack_init();  // 任务堆栈
+                latest_task_init(); // 最近任务
+                func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_LEFT | FUNC_SWITCH_AUTO);
+            }
         }
         else
         {

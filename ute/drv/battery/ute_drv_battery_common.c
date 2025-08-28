@@ -1026,9 +1026,9 @@ uint8_t uteDrvBatteryCommonGetBatteryIndex(uint8_t totalIndex)
     chargerStatus = uteDrvBatteryCommonGetChargerStatus();
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
-    if(uteDrvBatteryCommonData.lastLvl%(100/(totalIndex-1)))
+    //if(uteDrvBatteryCommonData.lastLvl%(100/(totalIndex-1)))
     {
-        if((uteDrvBatteryCommonData.lastLvl<UTE_DRV_BATTERY_LOW_POWER_PERECNT)&&(chargerStatus==BAT_STATUS_NO_CHARGE))
+        if((uteDrvBatteryCommonData.lastLvl<UTE_DRV_BATTERY_LOW_POWER_PERECNT-1)&&(chargerStatus==BAT_STATUS_NO_CHARGE))
         {
             // 电池电量小于低电值，让电池显示感叹号
         }

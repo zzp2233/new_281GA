@@ -195,17 +195,17 @@ bool uteModuleNotDisturbIsAllowNotify(void)
     ute_quick_switch_t quick;
     uteApplicationCommonGetQuickSwitchStatus(&quick);
     bool isAllow = true;
-    if(uteModuleNotDisturbIsTimeBucket())
-    {
-        isAllow = false;
-    }
 #if UTE_MODULE_LOCAL_SET_NOT_DISTURB_SUPPORT
-    else if(quick.isNotDisturb)
+    if(quick.isNotDisturb)
     {
         isAllow = false;
+        if (!uteModuleNotDisturbIsTimeBucket() && uteModuleNotDisturbIsOpenScheduled())
+        {
+            isAllow = true;
+        }
     }
-#endif
     else
+#endif
     {
         isAllow = !uteModuleNotDisturbData.isNormalNotNotify;
     }
@@ -229,7 +229,7 @@ bool uteModuleNotDisturbIsAllowVibration(void)
     bool isAllow = true;
     ute_quick_switch_t quick;
     uteApplicationCommonGetQuickSwitchStatus(&quick);
-    if(uteModuleNotDisturbIsTimeBucket())
+    if(!uteDrvMotorGetIsAllowMotorVibration())
     {
         isAllow = false;
     }
@@ -237,12 +237,12 @@ bool uteModuleNotDisturbIsAllowVibration(void)
     else if(quick.isNotDisturb)
     {
         isAllow = false;
+        if (!uteModuleNotDisturbIsTimeBucket() && uteModuleNotDisturbIsOpenScheduled())
+        {
+            isAllow = true;
+        }
     }
 #endif
-    else if(!uteDrvMotorGetIsAllowMotorVibration())
-    {
-        isAllow = false;
-    }
     else
     {
         isAllow = !uteModuleNotDisturbData.isNormalNotVibration;
@@ -281,14 +281,14 @@ bool uteModuleNotDisturbIsAllowHandScreenOn(void)
     ute_quick_switch_t quick;
     uteApplicationCommonGetQuickSwitchStatus(&quick);
 #if (!UTE_NOTDISTURB_ALLOW_HAND_SCREEN_ON_SUPPORT)
-    if(uteModuleNotDisturbIsTimeBucket())
-    {
-        isAllow = false;
-    }
 #if UTE_MODULE_LOCAL_SET_NOT_DISTURB_SUPPORT
-    else if(quick.isNotDisturb)
+    if(quick.isNotDisturb)
     {
         isAllow = false;
+        if (!uteModuleNotDisturbIsTimeBucket() && uteModuleNotDisturbIsOpenScheduled())
+        {
+            isAllow = true;
+        }
     }
 #endif
 #endif
@@ -314,11 +314,7 @@ bool uteModuleNotDisturbIsAllowLocalRingtone(void)
     ute_quick_switch_t quick;
     uteApplicationCommonGetQuickSwitchStatus(&quick);
 #endif
-    if(uteModuleNotDisturbIsTimeBucket())
-    {
-        isAllow = false;
-    }
-    else if(uteModuleLocalRingtoneGetMuteStatus())
+    if(uteModuleLocalRingtoneGetMuteStatus())
     {
         isAllow = false;
     }
@@ -330,6 +326,10 @@ bool uteModuleNotDisturbIsAllowLocalRingtone(void)
     else if (quick.isNotDisturb)
     {
         isAllow = false;
+        if (!uteModuleNotDisturbIsTimeBucket() && uteModuleNotDisturbIsOpenScheduled())
+        {
+            isAllow = true;
+        }
     }
 #endif
 #if UTE_MODULE_POWER_SAVING_SUPPORT
@@ -520,21 +520,39 @@ void uteModuleNotDisturbScheduledSwitch(void)
     bool isopen = false;
     ute_quick_switch_t quick;
     uteApplicationCommonGetQuickSwitchStatus(&quick);
+    quick.isNotDisturb = !quick.isNotDisturb;
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"%s,isNotDisturb=%d,IsOpenScheduled=%d",__func__,quick.isNotDisturb,uteModuleNotDisturbIsOpenScheduled());
-    if (!uteModuleNotDisturbIsOpenScheduled())
+    if (!uteModuleNotDisturbIsOpenScheduled() && quick.isNotDisturb)
     {
         isopen = true;
         uteModuleNotDisturbSetOpenStatus(NOT_DISTURB_SCHEDULED_OPEN);
-        if (quick.isNotDisturb)
+        if (uteModuleNotDisturbIsTimeBucket())
         {
-            quick.isNotDisturb = false;
-            uteApplicationCommonSetQuickSwitchStatus(&quick);
+            quick.isTurnTheWrist = false;
+            uteModuleLiftWristRecordOpenStatus();
+            if(uteModuleLiftWristGetOldOpenStatus())
+            {
+                uteModuleLiftWristSetOpenStatus(false);
+            }
+            else if(uteModuleLiftWristGetOldScheduledOpenStatus())
+            {
+                uteModuleLiftWristSetScheduled(false);
+            }
         }
     }
     else
     {
         uteModuleNotDisturbSetOpenStatus(NOT_DISTURB_CLOSE);
+        if (uteModuleLiftWristGetOldOpenStatus())
+        {
+            uteModuleLiftWristSetOpenStatus(true);
+        }
+        else if (uteModuleLiftWristGetOldScheduledOpenStatus())
+        {
+            uteModuleLiftWristSetScheduled(true);
+        }
     }
+    uteApplicationCommonSetQuickSwitchStatus(&quick);
     uteModuleNotDisturbSetScheduled(isopen);
 }
 
@@ -550,9 +568,9 @@ void uteModuleNotDisturbAllDaySwitch(void)
     uteApplicationCommonGetQuickSwitchStatus(&quick);
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"%s,isNotDisturb=%d",__func__,quick.isNotDisturb);
     quick.isNotDisturb = !quick.isNotDisturb;
-    uteApplicationCommonSetQuickSwitchStatus(&quick);
     if (quick.isNotDisturb)
     {
+        quick.isTurnTheWrist = false;
         uteModuleNotDisturbSetOpenStatus(NOT_DISTURB_ALLDAY_OPEN);
         uteModuleLiftWristRecordOpenStatus();
         if (uteModuleLiftWristGetOldOpenStatus())
@@ -580,5 +598,6 @@ void uteModuleNotDisturbAllDaySwitch(void)
             uteModuleLiftWristSetScheduled(true);
         }
     }
+    uteApplicationCommonSetQuickSwitchStatus(&quick);
 }
 #endif

@@ -767,7 +767,7 @@ compo_form_t *func_motor_grade_form_create(void)
     compo_shape_set_color(shape,make_color(47,47,47));
 
     shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
-    compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, 225, 320, 1);
+    compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, 240, 320, 1);
     compo_shape_set_color(shape,make_color(47,47,47));
 
     if(func_cb.sta == FUNC_MOTOR_GRADE)
@@ -789,7 +789,7 @@ static void func_breathe_set_mode_sub_move(void)
 
     if(f_disturd_set->touch_flag == true)
     {
-        s8 txt_buf[20];
+//s8 txt_buf[20];
         s32 dx, dy;
         f_disturd_set->touch_flag = ctp_get_dxy(&dx, &dy);
         if(f_disturd_set->touch_flag == true)//触摸状态
@@ -799,7 +799,7 @@ static void func_breathe_set_mode_sub_move(void)
 
             f_disturd_set->offset = f_disturd_set->move_dy_data/TXT_SPACING;
 
-            if(f_disturd_set->offset != f_disturd_set->offset_old )
+            if(f_disturd_set->offset != f_disturd_set->offset_old)
             {
                 if(f_disturd_set->offset != 0)
                 {
@@ -1111,9 +1111,11 @@ static void func_motor_grade_process(void)
 //设置功能消息处理
 static void func_motor_grade_message(size_msg_t msg)
 {
+    f_motor_grade_t *f_motor_grade = (f_motor_grade_t*) func_cb.f_cb;
     switch (msg)
     {
         case MSG_CTP_TOUCH:
+            f_motor_grade->offset_old = 0;
             func_motor_grade_button_touch_handle();
             break;
 

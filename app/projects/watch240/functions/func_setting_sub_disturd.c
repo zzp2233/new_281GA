@@ -2284,6 +2284,7 @@ typedef struct f_disturd_t_
     u8 time_scale;
 } f_disturd_t;
 
+bool scheduleOldState;
 enum
 {
     CARD_ID_START = 1,
@@ -2630,11 +2631,11 @@ static void func_set_sub_disturd_state_update(void)
     }
     else
     {
-        if(uteModuleNotDisturbIsOpenScheduled())
-        {
-            sys_cb.disturd_tim = 1;
-        }
-        else
+//        if(uteModuleNotDisturbIsOpenScheduled())
+//        {
+//            sys_cb.disturd_tim = 1;
+//        }
+//        else
         {
             sys_cb.disturd_tim = 0;
         }
@@ -2940,9 +2941,17 @@ static void func_disturd_card_click(void)
             {
                 if (msgbox((char *)i18n[STR_DISTURD_TIM_CTT], NULL, NULL, MSGBOX_MODE_BTN_YESNO, MSGBOX_MSG_TYPE_NONE) == MSGBOX_RES_OK)
                 {
-                    if (sys_cb.disturd_adl == 0)
+                    if (sys_cb.disturd_tim)
+                    {
+                        ute_quick_switch_t quick;
+                        uteApplicationCommonGetQuickSwitchStatus(&quick);
+                        quick.isNotDisturb = !quick.isNotDisturb;
+                        uteApplicationCommonSetQuickSwitchStatus(&quick);
+                    }
+                    //if (sys_cb.disturd_adl == 0)
                     {
                         sys_cb.disturd_adl = 1;
+                        scheduleOldState = 0;
                         uteModuleNotDisturbAllDaySwitch();
                     }
                 }
@@ -2960,9 +2969,17 @@ static void func_disturd_card_click(void)
             {
                 if (msgbox((char *)i18n[STR_DISTURD_TIM_CTT], NULL, NULL, MSGBOX_MODE_BTN_YESNO, MSGBOX_MSG_TYPE_NONE) == MSGBOX_RES_OK)
                 {
-                    if(sys_cb.disturd_tim == 0)
+                    if (sys_cb.disturd_adl)
+                    {
+                        ute_quick_switch_t quick;
+                        uteApplicationCommonGetQuickSwitchStatus(&quick);
+                        quick.isNotDisturb = !quick.isNotDisturb;
+                        uteApplicationCommonSetQuickSwitchStatus(&quick);
+                    }
+                    //if(sys_cb.disturd_tim == 0)
                     {
                         sys_cb.disturd_tim = 1;
+                        scheduleOldState = 1;
                         uteModuleNotDisturbScheduledSwitch();
                     }
                 }
