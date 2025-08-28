@@ -4,7 +4,7 @@
 #include "ute_module_sport.h"
 #include "ute_module_heart.h"
 #include "func_cover.h"
-
+#include "ute_module_appbinding.h"
 #define TRACE_EN        0
 
 #if TRACE_EN
@@ -3789,6 +3789,7 @@ static void func_sport_sub_run_init(void)
     f_sport_sub_run->sport_run_state_updata_flag = SPORT_RUN_STOP;
     func_cb.frm_main = func_sport_sub_run_form_create();
     f_sport_sub_run->ble_is_connect = ble_is_connect();
+    uteModuleAppBindingSetBindingNotify(true);
     f_sport_sub_run->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
     page_move_info_t info =
     {
