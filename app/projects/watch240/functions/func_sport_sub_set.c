@@ -125,7 +125,7 @@ compo_form_t *func_sport_sub_set_form_create(void)
         f_sport_sub_set_list_t* f_sport_sub_set = (f_sport_sub_set_list_t *)func_cb.f_cb;
     }
     printf("sportType  = %d\n",sportType);
-    compo_button_t *button = compo_button_create_by_image(frm,UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_GO01_BIN);
+    compo_button_t *button = compo_button_create_by_image(frm,sportType ? UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_GO00_BIN : UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_GO01_BIN);
     compo_button_set_pos(button,GUI_SCREEN_CENTER_X,252 + 158 / 2);
     compo_setid(button,COMPO_ID_BTN_STAR);
 
