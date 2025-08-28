@@ -1,5 +1,6 @@
 #include "include.h"
 #include "func.h"
+#include "ute_drv_motor.h"
 
 #if UTE_MODULE_SCREENS_STOPWATCH_SUPPORT
 
@@ -745,6 +746,8 @@ typedef struct f_stopwatch_t_
     compo_listbox_t *listbox;
 } f_stopwatch_t;
 
+u32 destArr[STOPWATCH_REC_NUM_MAX];
+
 #define TO_BEGIN_MODE_PLAY_PIC       UI_BUF_I341001_27_MORE_STOPWATCH_STOPWATCH_START_BIN
 #define SART_MODE_PLAY_PIC           UI_BUF_I341001_27_MORE_STOPWATCH_YELLOW_START_BIN
 #define PAUSE_MODE_PAUSE_PIC         UI_BUF_I341001_27_MORE_STOPWATCH_YELLOW_STOP_BIN
@@ -754,7 +757,21 @@ typedef struct f_stopwatch_t_
 
 co_timer_t stopwatch_timer;
 
-static const compo_listbox_item_t tbl_stopwatch_list[STOPWATCH_REC_NUM_MAX+3];
+static const compo_listbox_item_t tbl_stopwatch_list[STOPWATCH_REC_NUM_MAX+5];
+
+void reverseArrayPtr(u32 *arr, u8 size)
+{
+    u32 *start = arr;
+    u32 *end = arr + size - 1;
+    while (start < end)
+    {
+        u32 temp = *start;
+        *start = *end;
+        *end = temp;
+        start++;
+        end--;
+    }
+}
 
 static u32 stopwatch_text1_callback(u32 index)
 {
@@ -770,13 +787,20 @@ static bool stopwatch_set_text_callback(u32 item_cnt, char* str_txt1, u16 str_tx
     u8 min = 0;
     u8 sec = 0;
     u16 msec = 0;
+
+    memcpy(destArr, sys_cb.stopwatch_rec_view, sizeof(destArr));
+    reverseArrayPtr(destArr, sys_cb.stopwatch_rec_cnt);
+
     if (index < item_cnt && index < sys_cb.stopwatch_rec_cnt)
     {
-        min = ((sys_cb.stopwatch_rec_view[index] / 1000) / 60) % 100;
-        sec = (sys_cb.stopwatch_rec_view[index] / 1000) % 60;
-        msec = sys_cb.stopwatch_rec_view[index] % 1000;
+        min = ((destArr[index] / 1000) / 60) % 100;
+        sec = (destArr[index] / 1000) % 60;
+        msec = destArr[index] % 1000;
+//        min = ((sys_cb.stopwatch_rec_view[index] / 1000) / 60) % 100;
+//        sec = (sys_cb.stopwatch_rec_view[index] / 1000) % 60;
+//        msec = sys_cb.stopwatch_rec_view[index] % 1000;
 
-        sprintf(str_txt1, "  %02d", index+1);
+        sprintf(str_txt1, "  %02d", sys_cb.stopwatch_rec_cnt - index);
         sprintf(str_txt2, "%02d:%02d.%02d  ", min, sec, msec / 10);
 
         return true;
@@ -801,28 +825,28 @@ compo_form_t *func_stopwatch_form_create(void)
     u16 msec;
     if(sys_cb.stopwatch_total_msec / 1000 / 60 >= 100)
     {
-        min = 99;
-        sec = 59;
-        msec = 99;
+        min  = 99;
+        sec  = 59;
+        msec = 999;
         end_flag = true;
     }
     else
     {
-        min = ((sys_cb.stopwatch_total_msec / 1000) % 6000) / 60;
-        sec = (sys_cb.stopwatch_total_msec / 1000) % 60;
+        min  = ((sys_cb.stopwatch_total_msec / 1000) % 6000) / 60;
+        sec  = (sys_cb.stopwatch_total_msec / 1000) % 60;
         msec = sys_cb.stopwatch_total_msec % 1000;
     }
 
     compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_TITLE_STOPWATCH_RECORD);
     compo_listbox_set_location(listbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y+20,GUI_SCREEN_WIDTH,148);
-    compo_listbox_set(listbox, tbl_stopwatch_list, sys_cb.stopwatch_rec_cnt+2);
+    compo_listbox_set(listbox, tbl_stopwatch_list, sys_cb.stopwatch_rec_cnt+4);
     compo_setid(listbox, COMPO_ID_LISTBOX);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_27_MORE_GROUP_BIN);
     compo_listbox_set_item_height(listbox, 50);
     compo_listbox_set_text_modify_by_idx_callback2(listbox, stopwatch_set_text_callback);
     compo_listbox_set_text1_color_callback(listbox, stopwatch_text1_callback);
     compo_listbox_set_text2_color_callback(listbox, stopwatch_text2_callback);
-    compo_listbox_set_focus_byidx(listbox, sys_cb.stopwatch_rec_cnt+1);
+    compo_listbox_set_focus_byidx(listbox, 4);//sys_cb.stopwatch_rec_cnt+1);
     compo_listbox_update(listbox);
 
     compo_shape_t *shape = compo_shape_create_for_page(frm, frm->page_body, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -901,17 +925,20 @@ static void func_stopwatch_button_click(u32 key_flag)
         case COMPO_ID_BTN_RECORD_REST://记录数/重新开始
             if(sys_cb.stopwatch_sta && (sys_cb.stopwatch_total_msec / 1000 / 60 <= 99)) //计次
             {
-                if(sys_cb.stopwatch_rec_cnt < STOPWATCH_REC_NUM_MAX)
+                if (sys_cb.stopwatch_rec_cnt < STOPWATCH_REC_NUM_MAX)
                 {
                     sys_cb.stopwatch_rec_cnt ++;
                     sys_cb.stopwatch_rec_view[sys_cb.stopwatch_rec_cnt-1] = sys_cb.stopwatch_total_msec;
-                    compo_listbox_set(listbox, tbl_stopwatch_list, sys_cb.stopwatch_rec_cnt+2);
+                    compo_listbox_set(listbox, tbl_stopwatch_list, sys_cb.stopwatch_rec_cnt+4);
                     compo_listbox_set_text_modify_by_idx_callback2(listbox, stopwatch_set_text_callback);
-                    compo_listbox_set_focus_byidx(listbox, sys_cb.stopwatch_rec_cnt+1);
-                    compo_listbox_move_init_modify(listbox, 130+56*2, compo_listbox_gety_byidx(listbox,sys_cb.stopwatch_rec_cnt+1));
+                    compo_listbox_set_focus_byidx(listbox, 4);//sys_cb.stopwatch_rec_cnt+1);
+                    compo_listbox_move_init_modify(listbox, 137+56*2, compo_listbox_gety_byidx(listbox,sys_cb.stopwatch_rec_cnt+1));
                     compo_listbox_update(listbox);
+                    printf("listbox->total = %d  listbox->ofx = %d  listbox->focus_icon_idx = %d\n", listbox->total_height, listbox->ofs_y, listbox->item_cnt);
+                    uteDrvMotorStart(300, 300, 1);
                 }
-                else
+
+                if (sys_cb.stopwatch_rec_cnt == STOPWATCH_REC_NUM_MAX)
                 {
                     compo_button_set_bgimg(btn_rest,UI_BUF_I341001_27_MORE_STOPWATCH_GRAY_STOPWATCH_BIN);
                 }
@@ -926,10 +953,10 @@ static void func_stopwatch_button_click(u32 key_flag)
                 compo_button_set_visible(btn_rest,false);
                 compo_button_set_pos(btn_play, GUI_SCREEN_WIDTH/2,GUI_SCREEN_HEIGHT - 40 - 24);
 
-                compo_listbox_set(listbox, tbl_stopwatch_list, sys_cb.stopwatch_rec_cnt+2);
+                compo_listbox_set(listbox, tbl_stopwatch_list, sys_cb.stopwatch_rec_cnt+4);
                 compo_listbox_set_text_modify_by_idx_callback2(listbox, stopwatch_set_text_callback);
-                compo_listbox_set_focus_byidx(listbox, sys_cb.stopwatch_rec_cnt+1);
-                compo_listbox_move_init_modify(listbox, 130+56*2, compo_listbox_gety_byidx(listbox,sys_cb.stopwatch_rec_cnt+1));
+                compo_listbox_set_focus_byidx(listbox, 4);//sys_cb.stopwatch_rec_cnt+1);
+                compo_listbox_move_init_modify(listbox, 137+56*2, compo_listbox_gety_byidx(listbox,sys_cb.stopwatch_rec_cnt+1));
                 compo_listbox_update(listbox);
 
             }
@@ -2219,6 +2246,7 @@ static void func_stopwatch_message(size_msg_t msg)
         case MSG_CTP_CLICK:
             func_stopwatch_button_click(0);
             break;
+#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
         case KU_BACK:
         case KU_DELAY_BACK:
 #if !GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT
@@ -2227,6 +2255,7 @@ static void func_stopwatch_message(size_msg_t msg)
             func_stopwatch_button_click(COMPO_ID_BTN_START_REC);
 #endif
             break;
+#endif
         default:
             func_message(msg);
             break;
@@ -2296,7 +2325,7 @@ static void func_stopwatch_enter(void)
     }
     listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
     // compo_listbox_move_init(listbox);
-    compo_listbox_move_init_modify(listbox, 130+56*2, compo_listbox_gety_byidx(listbox,sys_cb.stopwatch_rec_cnt+1));
+    compo_listbox_move_init_modify(listbox, 137+56*2, compo_listbox_gety_byidx(listbox,sys_cb.stopwatch_rec_cnt+1));
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
     f_stopwatch_t *f_stopwatch = (f_stopwatch_t *)func_cb.f_cb;
     f_stopwatch->listbox = compo_getobj_byid(COMPO_ID_LISTBOX);

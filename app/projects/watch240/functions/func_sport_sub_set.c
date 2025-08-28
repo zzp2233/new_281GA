@@ -149,39 +149,10 @@ compo_form_t *func_sport_sub_set_form_create(void)
     compo_textbox_set(textbox,i18n[STR_PER_MINUTE]);
     compo_setid(textbox,COMPO_ID_TXT_UNT);
 
-    u8 state = uteModuleSportTargetGetIsNoTarget();
-    memset(txt_buf,0,sizeof(txt_buf));
-    switch(state)
-    {
-        case SPORT_TARGET_DISTANCE_SET:
-        {
-            int dans_t = uteModuleSportTargetGetDistanceGoal() / 1000;
-            int dans_s = (uteModuleSportTargetGetDistanceGoal() % 1000 / 100);
-            snprintf(txt_buf,sizeof(txt_buf),"%d.%d%s",dans_t,dans_s,i18n[STR_KM]);
-        }
-        break;
-        case SPORT_TARGET_TIME_SET:
-        {
-            int time = uteModuleSportTargetGetTimeGoal() / 60;
-            snprintf(txt_buf,sizeof(txt_buf),"%d%s",time,i18n[STR_MINUTE]);
-        }
-        break;
-        case SPORT_TARGET_KCAL_SET:
-        {
-            int kcal = uteModuleSportTargetGetKcalGoal();
-            snprintf(txt_buf,sizeof(txt_buf),"%d%s",kcal,i18n[STR_KCAL]);
-        }
-        break;
-        default:
-        {
-            snprintf(txt_buf,sizeof(txt_buf),"%s",i18n[STR_NO_GOAL]);
-        }
-        break;
-    }
-    textbox = compo_textbox_create(frm, 20);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_SET_GOAL]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,120,190,150, widget_text_get_max_height());
-    compo_textbox_set(textbox,txt_buf);
+    compo_textbox_set(textbox,i18n[STR_SET_GOAL]);
     txt_leng = widget_text_get_area(textbox->txt);
 
     pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_2_MOTION_TARGET_NEXT_BIN);
@@ -350,6 +321,14 @@ static void func_sport_sub_set_process(void)
                 switch(f_sport_sub_set->sport_tip)
                 {
                     case BLE_NO_BACK:
+                        f_sport_sub_set->sport_gps_time++;
+                        if(f_sport_sub_set->sport_gps_time > 10)
+                        {
+                            f_sport_sub_set->sport_gps_time = 0;
+                            compo_form_destroy(__this);
+                            func_cb.frm_main = func_sport_sub_set_form_create();
+
+                        }
                         break;
                     case BLE_NO_ENTER:
                         break;
@@ -359,6 +338,7 @@ static void func_sport_sub_set_process(void)
                         f_sport_sub_set->sport_gps_time++;
                         if(f_sport_sub_set->sport_gps_time > 60)
                         {
+                            f_sport_sub_set->sport_gps_time = 0;
                             if(sportType == 2)
                             {
                                 compo_form_destroy(__this);

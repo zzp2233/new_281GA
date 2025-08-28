@@ -1366,7 +1366,7 @@ compo_form_t *func_sport_finish_form_create(void)
         compo_textbox_set(textbox, i18n[STR_STEPS]);
 
         memset(txt_buf,0,sizeof(txt_buf));
-        snprintf(txt_buf,sizeof(txt_buf),"%d",sport_data.saveData.sportCaloire);
+        snprintf(txt_buf,sizeof(txt_buf),"%d",sport_data.saveData.sportStep);
         textbox = compo_textbox_create(frm, strlen(txt_buf));
         compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
         compo_textbox_set_align_center(textbox, false);
@@ -2024,9 +2024,10 @@ static void func_sport_finish_init(void)
             page_size = 3000;
             break;
         case MID_DATA:
-        LESS_DATA:
             page_size = 2600;
             break;
+        case LESS_DATA:
+            page_size = 2300;
         case NO_DATA:
             page_size = 1500;
             break;

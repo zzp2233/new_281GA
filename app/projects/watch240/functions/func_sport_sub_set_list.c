@@ -303,13 +303,13 @@ static compo_form_t* set_dans_list_creat(void)
         {
             compo_textbox_set_font(txt,0);
             compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1]);
-            snprintf(txt_buf,sizeof(txt_buf),"%s","半马");
+            snprintf(txt_buf,sizeof(txt_buf),"%s",i18n[STR_MARATHON]);
         }
         else if(txt_data[idx-COMPO_ID_TXT_1] == 22)
         {
             compo_textbox_set_font(txt,0);
             compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1] + 10);
-            snprintf(txt_buf,sizeof(txt_buf),"%s","全马");
+            snprintf(txt_buf,sizeof(txt_buf),"%s",i18n[STR_HALF_MARATHON]);
         }
         else
         {
@@ -332,7 +332,7 @@ static compo_form_t* set_dans_list_creat(void)
 
     txt = compo_textbox_create(frm,1);
     compo_textbox_set_align_center(txt,false);
-    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X - 10,SPORT_TIME_TXT_Y[2] + 75);
+    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X - 6,SPORT_TIME_TXT_Y[2] + 75);
     compo_textbox_set(txt,".");
     compo_textbox_set_visible(txt,is_num);
     compo_setid(txt,COMPO_ID_TXT_POINT);
@@ -457,13 +457,13 @@ static void func_sport_set_time_move(void)
                     {
                         compo_textbox_set_font(txt,0);
                         compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1] + 10+f_sport_sub_set_list->move_dy);
-                        snprintf(txt_buf,sizeof(txt_buf),"%s","半马");
+                        snprintf(txt_buf,sizeof(txt_buf),"%s",i18n[STR_MARATHON]);
                     }
                     else if(f_sport_sub_set_list->breathe_min[idx-COMPO_ID_TXT_1] == 22)
                     {
                         compo_textbox_set_font(txt,0);
                         compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1] + 10+f_sport_sub_set_list->move_dy);
-                        snprintf(txt_buf,sizeof(txt_buf),"%s","全马");
+                        snprintf(txt_buf,sizeof(txt_buf),"%s",i18n[STR_HALF_MARATHON]);
                     }
                     else
                     {

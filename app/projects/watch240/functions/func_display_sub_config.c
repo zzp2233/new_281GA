@@ -132,17 +132,19 @@ compo_form_t *func_display_sub_set_form_create(void)
     s8 hour_data[5];
     s8 min_data[5];
 
-    /*if(uteModuleLiftWristGetTimeStatus() == LIFT_DISPLAY_END_TIME)
+    u16 startMin = 0;
+    u16 endMin = 0;
+    uteModuleGuiCommonGetScreenSaverTimeBucket(&startMin, &endMin);
+    if (uteModuleGuiCommonCurrSetTimeBucketTypeIsStart())
     {
-        hour = uteModuleLiftWristGetTime(LIFT_DISPLAY_END_TIME) >> 8 & 0xff;
-        min = uteModuleLiftWristGetTime(LIFT_DISPLAY_END_TIME) & 0xff;
-
+        hour = startMin / 60;
+        min  = startMin % 60;
     }
     else
     {
-        hour = uteModuleLiftWristGetTime(LIFT_DISPLAY_START_TIME) >> 8 & 0xff;
-        min = uteModuleLiftWristGetTime(LIFT_DISPLAY_START_TIME) & 0xff;
-    }*/
+        hour = endMin / 60;
+        min  = endMin % 60;
+    }
 
     //创建一个页面用于限制滚动的时间文本
     widget_page_t* page = widget_page_create(frm->page_body);

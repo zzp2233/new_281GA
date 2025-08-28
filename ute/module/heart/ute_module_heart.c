@@ -950,8 +950,11 @@ void uteModuleHeartMinMaxWarningValueProcess(void)
     }
 
     // UTE_MODULE_LOG(UTE_LOG_HEART_LVL, ".warning.isOpen = %d, isAutoTestFlag = %d, heart = %d, needRemind = %d", uteModuleHeartData.warning.isOpen, autoTestFlag, heart, needRemind);
-
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    if (uteModuleHeartIsWear() && (heart > 0) && uteModuleHeartData.warning.isOpen && (heart != 255) && (autoTestFlag || !uteModuleSportMoreSportIsRuning()))
+#else
     if (uteModuleHeartIsWear() && (heart > 0) && uteModuleHeartData.warning.isOpen && (heart != 255) && (autoTestFlag || uteModuleSportMoreSportIsRuning()))
+#endif
     {
         if ((heart < uteModuleHeartData.warning.setMinHeart) || (heart > uteModuleHeartData.warning.setMaxHeart))
         {

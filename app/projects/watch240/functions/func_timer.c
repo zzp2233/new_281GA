@@ -1022,8 +1022,7 @@ static void func_timer_button_click(void)
                     break;
 
                 case COMPO_ID_BTN_CUSTOM:
-                    sys_cb.timer_custom_sec = f_timer->hour_buf[2] * 3600 + f_timer->min_buf[2] * 60 + f_timer->sec_buf[2]
-                                              f_timer->hour = SEC_TO_HOUR(sys_cb.timer_custom_sec);
+                    f_timer->hour = SEC_TO_HOUR(sys_cb.timer_custom_sec);
                     f_timer->min = SEC_TO_MIN(sys_cb.timer_custom_sec);
                     f_timer->sec = SEC_TO_SEC(sys_cb.timer_custom_sec);
                     page_next = TIMER_PAGE_CUSTOM;
@@ -1360,9 +1359,28 @@ static compo_form_t *func_timer_form_create_by_type(u8 page_type)
                 compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_48_BIN);
                 if (tbl_timer_btn_item[i].y < GUI_SCREEN_CENTER_Y-TIME_SET_TXT_SPACING_SHIFT || tbl_timer_btn_item[i].y > GUI_SCREEN_CENTER_Y+TIME_SET_TXT_SPACING_SHIFT)
                     compo_textbox_set_forecolor(txt, COLOR_GRAY);
-                compo_textbox_set(txt,tbl_timer_btn_item[i].text );
-                compo_setid(txt,tbl_timer_btn_item[i].txt_id);
-                compo_textbox_set_pos(txt,tbl_timer_btn_item[i].x,tbl_timer_btn_item[i].y-TIME_SET_TXT_SPACING_SHIFT);
+                {
+                    memset(str_buff, 0, sizeof(str_buff));
+                    if (i < 5)
+                    {
+                        snprintf(str_buff, sizeof(str_buff), "%02d", f_timer->sec_buf[i]);
+                        compo_textbox_set(txt, str_buff);
+                    }
+                    else if (i < 10)
+                    {
+                        snprintf(str_buff, sizeof(str_buff), "%02d", f_timer->min_buf[i-5]);
+                        compo_textbox_set(txt, str_buff);
+                    }
+                    else
+                    {
+                        snprintf(str_buff, sizeof(str_buff), "%02d", f_timer->hour_buf[i-10]);
+                        compo_textbox_set(txt, str_buff);
+                    }
+                }
+//              else
+//                  compo_textbox_set(txt, tbl_timer_btn_item[i].text);
+                compo_setid(txt, tbl_timer_btn_item[i].txt_id);
+                compo_textbox_set_pos(txt, tbl_timer_btn_item[i].x,tbl_timer_btn_item[i].y-TIME_SET_TXT_SPACING_SHIFT);
             }
             btn = compo_button_create(frm);
             compo_button_set_location(btn,tbl_timer_btn_item[2].x,tbl_timer_btn_item[2].y -TIME_SET_TXT_SPACING_SHIFT,80,232);
@@ -1411,6 +1429,7 @@ static compo_form_t *func_timer_form_create_by_type(u8 page_type)
             compo_textbox_set_align_center(txt, false);     //左对齐显示
             compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X/2-32, 168);
             compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_64_BIN);
+            memset(str_buff, 0, sizeof(str_buff));
             snprintf(str_buff, sizeof(str_buff), "%02d:%02d:%02d", hour, min, sec);
             compo_textbox_set(txt, str_buff);
 
@@ -1542,7 +1561,7 @@ static void func_timer_button_click(void)
                 case COMPO_ID_BTN_10MIN:
                 case COMPO_ID_BTN_30MIN:
                 case COMPO_ID_BTN_60MIN:
-                    sys_cb.timer_custom_sec = sys_cb.timer_left_sec = sys_cb.timer_total_sec = id * 60;
+                    sys_cb.timer_left_sec = sys_cb.timer_total_sec = id * 60;
                     sys_cb.timer_sta = TIMER_STA_RESET;
                     page_next = TIMER_PAGE_COUNTDOWN;
                     rtccnt_tmp =0;
@@ -1550,8 +1569,8 @@ static void func_timer_button_click(void)
 
                 case COMPO_ID_BTN_CUSTOM:
                     f_timer->hour = SEC_TO_HOUR(sys_cb.timer_custom_sec);
-                    f_timer->min = SEC_TO_MIN(sys_cb.timer_custom_sec);
-                    f_timer->sec = SEC_TO_SEC(sys_cb.timer_custom_sec);
+                    f_timer->min  = SEC_TO_MIN(sys_cb.timer_custom_sec);
+                    f_timer->sec  = SEC_TO_SEC(sys_cb.timer_custom_sec);
                     page_next = TIMER_PAGE_CUSTOM;
                     break;
 
@@ -4924,7 +4943,7 @@ static void func_timer_process(void)
             break;
 
         case TIMER_PAGE_COUNTDOWN:
-            reset_sleep_delay_all();
+            //reset_sleep_delay_all();
             hour = SEC_TO_HOUR(sys_cb.timer_left_sec);
             min = SEC_TO_MIN(sys_cb.timer_left_sec);
             sec = SEC_TO_SEC(sys_cb.timer_left_sec);
@@ -5941,7 +5960,7 @@ static void func_timer_message(size_msg_t msg)
     }
 #elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT \
       || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
-    //f_timer_t *f_timer = (f_timer_t*)func_cb.f_cb;
+    f_timer_t *f_timer = (f_timer_t*)func_cb.f_cb;
     switch (msg)
     {
         case MSG_CTP_TOUCH:
@@ -5950,6 +5969,22 @@ static void func_timer_message(size_msg_t msg)
 
         case MSG_CTP_CLICK:
             func_timer_button_click();
+            break;
+        case MSG_CTP_SHORT_RIGHT:
+            if (f_timer->page_disp == TIMER_PAGE_CUSTOM)
+            {
+                f_timer->touch_flag = false;
+                func_timer_setting_date_init();
+                f_timer->old_y = 0;
+                f_timer->moveto.y = 0;
+                f_timer->page_disp = TIMER_PAGE_SELECT;
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = func_timer_form_create_by_type(f_timer->page_disp);
+            }
+            else
+            {
+                func_message(msg);
+            }
             break;
         default:
             func_message(msg);

@@ -564,6 +564,10 @@ static void func_clock_sub_dropdown_click_handler(void)
             quick.isNotDisturb = !quick.isNotDisturb;
             if(quick.isNotDisturb)
             {
+                if (uteModuleNotDisturbGetOpenStatus == NOT_DISTURB_SCHEDULED_OPEN)
+                {
+                    uteModuleNotDisturbSetOpenStatus(NOT_DISTURB_SCHEDULED_OPEN);
+                }
                 uteModuleNotDisturbSetOpenStatus(NOT_DISTURB_ALLDAY_OPEN);
                 uteModuleLiftWristRecordOpenStatus();
                 if(uteModuleLiftWristGetOldOpenStatus())
@@ -602,6 +606,13 @@ static void func_clock_sub_dropdown_click_handler(void)
             uteApplicationCommonGetQuickSwitchStatus(&quick);
             quick.isNotDisturb = !quick.isNotDisturb;
             uteApplicationCommonSetQuickSwitchStatus(&quick);
+#endif
+#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
+            if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_DISTUB))
+            {
+                uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_DISTUB);
+                uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
+            }
 #endif
             uteApplicationCommonSendQuickSwitchStatus();
             dropdown_disturb_sw = quick.isNotDisturb;

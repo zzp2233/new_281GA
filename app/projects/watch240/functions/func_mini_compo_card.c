@@ -1085,7 +1085,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 {
                     stopmin = 99;
                     stopsec = 59;
-                    stopmsec = 99;
+                    stopmsec = 999;
                 }
                 else
                 {
