@@ -2389,6 +2389,8 @@ enum
     COMPO_ID_TXT_SPORT_REAL_AVER_STEP,
     COMPO_ID_ARC_FINISH,
 
+    COMPO_ID_BTN_ENTER,
+
 };
 enum//对应运动中显示运动数据种类->不同项目可自行添加
 {
@@ -2419,6 +2421,8 @@ typedef struct f_sport_sub_run_t_
     bool        ble_state;
     u16         count_time;
     bool        sport_less_time;
+    bool        ble_is_connect;
+    int         ble_connect_count;
 } f_sport_sub_run_t;
 
 enum
@@ -2454,7 +2458,9 @@ enum
     MAIN_PAGE,
     HEART_ABOUT,
     TARGET_REMIND,
+    GPS_CONNECT,
 };
+static void func_sport_sub_run_updata(void);
 static bool sport_start_flag = false;
 extern u32 func_sport_get_str(u8 sport_idx);
 extern u32 func_sport_get_ui(u8 sport_idx);
@@ -3172,6 +3178,32 @@ static compo_form_t *func_sport_sub_target_remind_form_create(u8 index)
     return frm;
 }
 
+static compo_form_t *func_sport_sub_gps_connect_remind_form_create(u8 index)
+{
+    //新建窗体和背景
+    compo_form_t *frm = compo_form_create(true);
+
+    compo_button_t * btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_28_SET_CONFIRM_BIN);///确定按钮
+    compo_button_set_pos(btn_ok,GUI_SCREEN_CENTER_X,346 + 80 / 2);
+    compo_button_set_visible(btn_ok,true);
+    compo_setid(btn_ok,COMPO_ID_BTN_ENTER);
+
+    compo_textbox_t *txt_remind = compo_textbox_create(frm, 100);
+    compo_textbox_set_location(txt_remind,GUI_SCREEN_CENTER_X,200,320,180);
+    compo_textbox_set_multiline(txt_remind,true);
+    switch(index)
+    {
+        case 0: //ble断开
+            compo_textbox_set(txt_remind,"手机断连，运动轨迹将丢失");
+            break;
+        case 1: //ble连接
+            compo_textbox_set(txt_remind,"手机已连接（定位成功之前无法计算轨迹）");
+            break;
+    }
+
+    page_type = GPS_CONNECT;
+    return frm;
+}
 //滑动处理
 static void func_soprt_run_move(void)
 {
@@ -3339,11 +3371,20 @@ static void func_sport_sub_run_click_handler(void)
     f_sport_sub_run_t *f_sport_sub_run = (f_sport_sub_run_t*)func_cb.f_cb;
     compo_button_t * btn_play = compo_getobj_byid(COMPO_ID_BTN_SPORT_STOP);
     compo_textbox_t *textbox = compo_getobj_byid(COMPO_ID_TXT_SPORT_STOP);
-    if(page_type == HEART_ABOUT || page_type == TARGET_REMIND)
+    int id = compo_get_button_id();
+    if(page_type == GPS_CONNECT && (id == COMPO_ID_BTN_ENTER))
+    {
+        f_sport_sub_run->ble_connect_count = 0;
+        compo_form_destroy(func_cb.frm_main);
+        func_cb.frm_main = func_sport_sub_run_form_create();
+        func_sport_sub_run_updata();
+        return;
+    }
+
+    if(page_type == HEART_ABOUT || page_type == TARGET_REMIND || page_type == GPS_CONNECT)
     {
         return;
     }
-    int id = compo_get_button_id();
     switch (id)
     {
         case COMPO_ID_BTN_SPORT_STOP:
@@ -3381,7 +3422,7 @@ static void func_sport_sub_run_updata(void)
     herat_alarm = herat_alarm > 40 ? 0 : herat_alarm + 1;
     u8 sport_type = uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType());
 
-    if(page_type == HEART_ABOUT || page_type == TARGET_REMIND)
+    if(page_type == HEART_ABOUT || page_type == TARGET_REMIND || page_type == GPS_CONNECT)
     {
         return;
     }
@@ -3747,7 +3788,7 @@ static void func_sport_sub_run_init(void)
     f_sport_sub_run->sport_run_state = SPORT_RUN_STOP;
     f_sport_sub_run->sport_run_state_updata_flag = SPORT_RUN_STOP;
     func_cb.frm_main = func_sport_sub_run_form_create();
-
+    f_sport_sub_run->ble_is_connect = ble_is_connect();
     f_sport_sub_run->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
     page_move_info_t info =
     {
@@ -7933,7 +7974,7 @@ static void func_sport_sub_run_process(void)
     func_sport_sub_run_updata();
     func_sport_sub_run_move_handle();
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-    if(page_type == HEART_ABOUT || page_type == TARGET_REMIND)
+    if(page_type == HEART_ABOUT || page_type == TARGET_REMIND || page_type == GPS_CONNECT)
     {
         func_process();
         return;
@@ -8036,7 +8077,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
         case MSG_CTP_TOUCH:
             f_sport_sub_run->touch_flag = true;
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-            if(page_type == HEART_ABOUT ||page_type == TARGET_REMIND)
+            if(page_type == HEART_ABOUT ||page_type == TARGET_REMIND || page_type == GPS_CONNECT)
             {
                 f_sport_sub_run->touch_flag = false;
                 return;
@@ -8048,6 +8089,25 @@ static void func_sport_sub_run_message(size_msg_t msg)
 #endif
             break;
         case MSG_SYS_500MS:
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+            if(f_sport_sub_run->ble_is_connect != ble_is_connect())
+            {
+                f_sport_sub_run->ble_is_connect = ble_is_connect();
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = func_sport_sub_gps_connect_remind_form_create(f_sport_sub_run->ble_is_connect);
+                return;
+            }
+            if(page_type == GPS_CONNECT)
+            {
+                f_sport_sub_run->ble_connect_count++;
+                if(f_sport_sub_run->ble_connect_count > 10)
+                {
+                    f_sport_sub_run->ble_connect_count = 0;
+                    compo_form_destroy(func_cb.frm_main);
+                    func_cb.frm_main = func_sport_sub_run_form_create();
+                }
+            }
+#endif
             func_sport_sub_run_updata();
             break;
         case MSG_CTP_CLICK:
@@ -8089,7 +8149,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
         case MSG_CTP_SHORT_RIGHT:
         case MSG_CTP_LONG_RIGHT:
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-            if((msg == MSG_CTP_LONG_RIGHT ) &&(page_type == HEART_ABOUT || page_type == TARGET_REMIND))
+            if((msg == MSG_CTP_LONG_RIGHT ) &&(page_type == HEART_ABOUT || page_type == TARGET_REMIND || page_type == GPS_CONNECT))
             {
                 compo_form_destroy(func_cb.frm_main);
                 func_cb.frm_main = func_sport_sub_run_form_create();
@@ -8111,7 +8171,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
         case KU_BACK:
         case KU_DELAY_BACK:
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-            if(page_type == HEART_ABOUT || page_type == TARGET_REMIND)
+            if(page_type == HEART_ABOUT || page_type == TARGET_REMIND || page_type == GPS_CONNECT)
             {
                 compo_form_destroy(func_cb.frm_main);
                 func_cb.frm_main = func_sport_sub_run_form_create();
