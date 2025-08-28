@@ -50,73 +50,15 @@ enum
     COMPO_ID_LISTBOX,
 };
 
-typedef struct sport_history_item_t_
-{
-    u32 res_addr;
-    char  txt[20];
-    char  time[20];
-} sport_history_item_t;
-
 static compo_listbox_item_t tbl_sport_history_list[40] =
 {
 
 };
 #define HISTORY_MAX 7
-//static sport_history_item_t sport_history_list[HISTORY_MAX];
 extern u32 func_sport_get_ui(u8 sport_idx);
 extern compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM];
 extern void func_sport_list_reorder(compo_listbox_item_t *sportList);
-static void sport_history_upadata(sport_history_item_t *sport_history_list)
-{
-    ute_module_systemtime_time_t time;
-    uteModuleSystemtimeGetTime(&time);
-    char txt_buf[20];
-    for(u8 i = 0; i < uteModuleSportsHistoryGetRecordTotalCnt(); i++)
-    {
-        u8 mode = sportsHistoryRecordData.oneHistoryRecordData[i].sportsType;
-        u8 index = uteModuleSportFindHundredSportIndexByMode(mode);
-        func_sport_list_reorder(tbl_sport_list_sort);
-        sport_history_list[i].res_addr = func_sport_get_ui(index);
-        if(uteModuleSportGetCurrSportShowDataType(mode)!= NO_DATA)
-        {
-            memset(txt_buf,0,sizeof(txt_buf));
-            snprintf(txt_buf,sizeof(txt_buf),"%d.%02d",sportsHistoryRecordData.oneHistoryRecordData[i].sportDistanceInteger,\
-                     sportsHistoryRecordData.oneHistoryRecordData[i].sportDistanceDecimals);
-            memcpy(sport_history_list[i].txt,txt_buf,sizeof(txt_buf));
-        }
-        else
-        {
-            memset(txt_buf,0,sizeof(txt_buf));
-            snprintf(txt_buf,sizeof(txt_buf),"%d",sportsHistoryRecordData.oneHistoryRecordData[i].sportCaloire);
-            memcpy(sport_history_list[i].txt,txt_buf,sizeof(txt_buf));
 
-        }
-        if(sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.day == time.day)
-        {
-            u8 sportsDateHour = sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.hour;
-            if (time.is12HourTime)
-            {
-                if (sportsDateHour > 12)
-                {
-                    sportsDateHour = sportsDateHour - 12;
-                }
-                if (sportsDateHour == 0)
-                {
-                    sportsDateHour = 12;
-                }
-            }
-            memset(txt_buf,0,sizeof(txt_buf));
-            sprintf(txt_buf, "%02d:%02d", sportsDateHour, sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.min);
-            memcpy(sport_history_list[i].time,txt_buf,sizeof(txt_buf));
-        }
-        else
-        {
-            memset(txt_buf,0,sizeof(txt_buf));
-            sprintf(txt_buf, "%02d/%02d", sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.month, sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.day);
-            memcpy(sport_history_list[i].time,txt_buf,sizeof(txt_buf));
-        }
-    }
-}
 compo_form_t *func_sport_history_nodata_form_create(void)
 {
     //新建窗体和背景
@@ -231,6 +173,7 @@ compo_form_t *func_sport_history_data_form_create(void)
 
     area_t area = {70,70};
     compo_listbox_set_icon_area(listbox,area);
+    compo_listbox_set_sta_icon(listbox,UI_BUF_I341001_4_SPORTS_RECORD_NEXT_BIN,0);
     for(u8 i =0; i < COUNT; i++)
     {
         widget_set_size(listbox->item_icon[i],70, 70);
@@ -245,7 +188,7 @@ compo_form_t *func_sport_history_data_form_create(void)
         u8 len = (uteModuleSportGetCurrSportShowDataType(mode) == NO_DATA) ? strlen(txt_buf) :(strlen(txt_buf) + 2);
         compo_textbox_t *txt = compo_textbox_create_for_page(frm, listbox->page,strlen(i18n[txt_index]));
         compo_textbox_set_align_center(txt, false);
-        compo_textbox_set_location(txt,144 + 30 * len,38 + i*listbox->line_height_total, 180, 46);
+        compo_textbox_set_location(txt,134 + 30 * len,36 + i*listbox->line_height_total, 180, 46);
         compo_textbox_set(txt, i18n[txt_index]);
 
         widget_page_t *widget_page = widget_page_create(listbox->page);

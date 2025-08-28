@@ -609,8 +609,9 @@ static void func_blood_oxygen_date_refresh(void)
     uint8_t oxygen_min;
     uint8_t oxygen_val = (uteModuleBloodoxygenGetValue() == 255 ) ? 0 : uteModuleBloodoxygenGetValue();
     ute_module_bloodoxygen_test_time_t time;
+    uint8_t oxygen_date[24];
+    uteModuleBloodoxygenGetTodayHistoryData(oxygen_date,24);///获取一天的血氧
     uteModuleBloodoxygenGetMinMaxValue(&oxygen_min,&oxygen_max);
-
     if(oxygen_val)
     {
         snprintf(txt_buf,sizeof(txt_buf),"%d",oxygen_val);
@@ -652,8 +653,6 @@ static void func_blood_oxygen_date_refresh(void)
     }
     compo_textbox_set(min_value,txt_buf);
 
-    uint8_t oxygen_date[24];
-    uteModuleBloodoxygenGetTodayHistoryData(oxygen_date,24);///获取一天的血氧
 #if DATE_DEBUG
     for (int i=0; i<24; i++)
     {

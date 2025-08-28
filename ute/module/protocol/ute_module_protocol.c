@@ -3550,7 +3550,7 @@ void uteModuleProtocolFromPhone(uint8_t *receive,uint8_t length,bool isPublic)
     // uteModulePlaformUpdateConnectParam(12,36,10*1000);
     /*Casen 22-04-09*/
 
-#if UTE_USER_ID_FOR_BINDING_SUPPORT
+#if UTE_USER_ID_FOR_BINDING_SUPPORT && !DUG_VCXX_HEART_SUPPORT
     if (uteModuleAppBindingGetOurAppConnection())
     {
         // binding ok ,isOurAppApkConnection receive cmd

@@ -30,6 +30,7 @@
 #include "ute_module_menstrualcycle.h"
 #endif
 #include "func_cover.h"
+#include "ute_module_charencode.h"
 
 /*! 系统时间参数 */
 ute_module_systemtime_time_t systemTime;
@@ -618,6 +619,16 @@ static void uteModuleSystemtimeChange(ute_module_systemtime_time_t *time)
     time->hour = rtc_tm.hour;
     time->min = rtc_tm.min;
     time->sec = rtc_tm.sec;
+
+    if (lowpwr_sta && allow_calibration && uteApplicationCommonIsAppClosed())
+    {
+        uint32_t oneDaySec = time->hour * 3600 + time->min * 60 + time->sec;
+        if (oneDaySec % 325 == 0)
+        {
+            rtc_clock_calc_by_rc(0);
+            printf("[UTE] RTC calibration by RC\n");
+        }
+    }
 #endif
 }
 
@@ -2299,18 +2310,24 @@ uint8_t uteModuleSystemtimeGetAlarmLableDataLen(uint8_t index)
 *@brief  获取闹钟标签说明内容
 *@details
 *@param[in] labe *set  传入要设置标签数组的指针
+*@param[in] uint8_t *len 传入要设置标签数组的长度
 *@param[in] uint8_t index 所需要设置的闹钟序号，从0开始
+*@param[out] uint8_t *len 获取标签说明的长度
 *@author        zhenhua.cai
 *@date        2025-08-12
 */
-void uteModuleSystemtimeGetAlarmLableData(char *labe, uint8_t index)
+void uteModuleSystemtimeGetAlarmLableData(char *labe, uint8_t *len, uint8_t index)
 {
     uteModulePlatformTakeMutex(uteModuleSystemtimeMute);
-    char* data = ab_zalloc(sizeof(char) * systemAlarms.alarmParam[index].labelLenth);
+    if (*len == 0)
+    {
+        *len = sizeof(systemAlarms.alarmParam[index].label);
+    }
+    char *data = ab_zalloc(*len);
     uint8_t data_len = 0;
-    uteModuleCharencodeUnicodeConversionUtf8(&systemAlarms.alarmParam[index].label[0],systemAlarms.alarmParam[index].labelLenth,\
-            data,&data_len,systemAlarms.alarmParam[index].labelLenth);
+    uteModuleCharencodeUnicodeConversionUtf8(&systemAlarms.alarmParam[index].label[0], systemAlarms.alarmParam[index].labelLenth, data, &data_len, *len);
     memcpy(&labe[0], data, data_len);
+    *len = data_len;
     ab_free(data);
     uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
 }

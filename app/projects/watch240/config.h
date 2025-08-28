@@ -356,7 +356,7 @@
 #define QEDC_IO_B                       UTE_DRV_QDEC_Y_PHB_GPIO_PIN
 
 #define USER_MULTI_PRESS_EN             1           //按键多击检测使能
-#define USER_MULTI_KEY_TIME             2           //按键多击响应时间（单位100ms）
+#define USER_MULTI_KEY_TIME             3           //按键多击响应时间（单位100ms）
 
 #define USER_PWRON_KEY_SEL              0           //定义为开关机的PWRKEY按键编号, 范围: 0 ~ 2
 #define PWRON_PRESS_TIME                1500        //长按PWRKEY多长时间开机？

@@ -217,10 +217,10 @@ static void compo_listbox_init_update(compo_listbox_t *listbox)
             }
             else if(listbox->style == COMPO_LISTBOX_STYLE_SPORT_HISTORY_LIST)
             {
-                widget_set_location(listbox->item_icon[i], icon_x, listbox->line_height / 2,84,84);
+                widget_set_location(listbox->item_icon[i], icon_x, listbox->line_height_total / 2,84,84);
                 font_x = listbox->item_width - 60;
                 font_y = listbox->line_height / 2;
-                widget_set_pos(listbox->item_icon2[i], font_x, listbox->line_height / 3);
+                widget_set_pos(listbox->item_icon2[i], 310, listbox->line_height_total / 2);
                 font_x = icon_x + listbox->icon_area.wid/2 + 20;
                 font_y = listbox->line_height / 2 - 30;
                 widget_set_location(listbox->item_text[i], font_x, font_y, font_w, listbox->line_height/2);//    widget_set_location(listbox->item_text[i], icon_x/2, listbox->line_height - font_height, font_w, listbox->line_height);
@@ -739,6 +739,7 @@ void compo_listbox_update(compo_listbox_t *listbox)
                 flag_scale = (udy > udy_th);
                 break;
             case COMPO_LISTBOX_STYLE_SPORT_HISTORY_LIST:
+                widget_icon_set(listbox->item_icon2[i], listbox->res_sta_icon1);
                 flag_scale = false;
                 break;
             default:

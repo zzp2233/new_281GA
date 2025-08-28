@@ -6,12 +6,12 @@
 
 static co_timer_t timer;
 
-#define BLOCK_BEGIN_X                   (18 + TETRIS_BLOCK_SIZE * 5 + TETRIS_BLOCK_SIZE / 2)
+#define BLOCK_BEGIN_X                   (18 + TETRIS_BLOCK_SIZE * 4 + TETRIS_BLOCK_SIZE / 2)
 #define BLOCK_BEGIN_Y                   (0)
 #define LOWER_BEGIN_Y                   (BLOCK_BEGIN_Y + TETRIS_BLOCK_SIZE)
 #define HIGHER_BEGIN_Y                  (BLOCK_BEGIN_Y - TETRIS_BLOCK_SIZE)
 
-#define NEXT_BLOCK_BEGIN_X              (280 + TETRIS_BLOCK_SIZE / 2)
+#define NEXT_BLOCK_BEGIN_X              (285 + TETRIS_BLOCK_SIZE / 2)
 #define NEXT_BLOCK_BEGIN_Y              (165 + TETRIS_BLOCK_SIZE / 2)
 
 #define TETRIS_BLOCK_SIZE               23
@@ -321,16 +321,16 @@ void next_block_pos_init(f_tetris_t *f_tetris)
 {
     int shape_index = f_tetris->random_shape;
     int status_index = f_tetris->random_status;
-
+    float rate = 0.8;
     for (int i = 0; i < 4; i++)
     {
-        f_tetris->nextblock[i].x = NEXT_BLOCK_BEGIN_X + tetris_offsets[shape_index][status_index][i][0] * TETRIS_NEXTBLOCK_SIZE + tetris_offsets[shape_index][status_index][i][3];
-        f_tetris->nextblock[i].y = NEXT_BLOCK_BEGIN_Y + tetris_offsets[shape_index][status_index][i][1] * TETRIS_NEXTBLOCK_SIZE + tetris_offsets[shape_index][status_index][i][4];
+        f_tetris->nextblock[i].x = NEXT_BLOCK_BEGIN_X + tetris_offsets[shape_index][status_index][i][0] * TETRIS_NEXTBLOCK_SIZE * rate + tetris_offsets[shape_index][status_index][i][3];
+        f_tetris->nextblock[i].y = NEXT_BLOCK_BEGIN_Y + tetris_offsets[shape_index][status_index][i][1] * TETRIS_NEXTBLOCK_SIZE * rate + tetris_offsets[shape_index][status_index][i][4];
     }
 
     for (int i = 0; i < 4; ++i)
     {
-        widget_set_location(f_tetris->next_image_block[i], f_tetris->nextblock[i].x, f_tetris->nextblock[i].y, TETRIS_NEXTBLOCK_SIZE, TETRIS_NEXTBLOCK_SIZE);
+        widget_set_location(f_tetris->next_image_block[i], f_tetris->nextblock[i].x, f_tetris->nextblock[i].y, TETRIS_NEXTBLOCK_SIZE * rate, TETRIS_NEXTBLOCK_SIZE * rate);
     }
 }
 
@@ -917,9 +917,9 @@ static void func_tetris_game_process(void)
     {
         sys_cb.gui_need_wakeup = 1;
     }
-    reset_sleep_delay_all();
     if(GAME_STATUS_RUNING == f_tetris->status)
     {
+        reset_sleep_delay_all();
         func_tetris_process();
     }
 
@@ -1361,32 +1361,32 @@ static void func_tetris_message(size_msg_t msg)
 
             break;
 
-        case MSG_CTP_SHORT_UP:
-        case MSG_CTP_SHORT_DOWN:
-            if(f_tetris->status == GAME_STATUS_RUNING)
-            {
-                if(f_tetris->isstart)
-                {
-                    bool canMove = true;
-
-
-                    for (int i = 0; i < 4; i++)
-                    {
-                        if ((f_tetris->map[x_down[i]][y_down[i]] == 1))
-                        {
-                            canMove = false;
-                            break;
-                        }
-                    }
-
-                    if (canMove)
-                    {
-                        f_tetris->downtime_interval = 100;
-                    }
-                }
-            }
-            break;
-
+        //case MSG_CTP_SHORT_UP:
+        //case MSG_CTP_SHORT_DOWN:
+        //    if(f_tetris->status == GAME_STATUS_RUNING)
+        //    {
+        //        if(f_tetris->isstart)
+        //        {
+        //            bool canMove = true;
+//
+//
+        //            for (int i = 0; i < 4; i++)
+        //            {
+        //                if ((f_tetris->map[x_down[i]][y_down[i]] == 1))
+        //                {
+        //                    canMove = false;
+        //                    break;
+        //                }
+        //            }
+//
+        //            if (canMove)
+        //            {
+        //                f_tetris->downtime_interval = 100;
+        //            }
+        //        }
+        //    }
+        //    break;
+//
         case MSG_CTP_SHORT_LEFT:
             if(f_tetris->status == GAME_STATUS_RUNING)
             {
