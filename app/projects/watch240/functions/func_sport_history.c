@@ -383,7 +383,10 @@ static void func_sport_history_message(size_msg_t msg)
     switch (msg)
     {
         case MSG_CTP_CLICK:
-            func_sport_history_button_click();                //单击图标
+            if(page_type == PAGE_DATA)
+            {
+                func_sport_history_button_click();                //单击图标
+            }
             break;
         case KU_BACK:
         case KU_DELAY_BACK:
