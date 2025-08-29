@@ -1562,9 +1562,12 @@ static void func_timer_button_click(void)
                 case COMPO_ID_BTN_30MIN:
                 case COMPO_ID_BTN_60MIN:
                     sys_cb.timer_left_sec = sys_cb.timer_total_sec = id * 60;
-                    sys_cb.timer_sta = TIMER_STA_RESET;
+                    sys_cb.timer_start_rtc = compo_cb.rtc_cnt;
+                    rtccnt_tmp = 0;
+                    count_100ms = 0;
+                    co_timer_set(&timer_timer, 100, TIMER_REPEAT, LEVEL_LOW_PRI, timer_100ms_pro, &count_100ms);
+                    sys_cb.timer_sta = TIMER_STA_WORKING;
                     page_next = TIMER_PAGE_COUNTDOWN;
-                    rtccnt_tmp =0;
                     break;
 
                 case COMPO_ID_BTN_CUSTOM:
@@ -1589,9 +1592,12 @@ static void func_timer_button_click(void)
                     f_timer->sec  = f_timer->sec_buf[2];
 
                     sys_cb.timer_left_sec = sys_cb.timer_total_sec = sys_cb.timer_custom_sec = f_timer->hour * 3600 + f_timer->min * 60 + f_timer->sec;
-                    sys_cb.timer_sta = TIMER_STA_RESET;
+                    sys_cb.timer_start_rtc = compo_cb.rtc_cnt;
+                    rtccnt_tmp = 0;
+                    count_100ms = 0;
+                    co_timer_set(&timer_timer, 100, TIMER_REPEAT, LEVEL_LOW_PRI, timer_100ms_pro, &count_100ms);
+                    sys_cb.timer_sta = TIMER_STA_WORKING;
                     page_next = TIMER_PAGE_COUNTDOWN;
-                    rtccnt_tmp =0;
                     break;
 
                 default:

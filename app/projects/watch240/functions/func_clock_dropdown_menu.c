@@ -613,6 +613,7 @@ static void func_clock_sub_dropdown_click_handler(void)
             uteApplicationCommonSendQuickSwitchStatus();
             dropdown_disturb_sw = !quick.isNotDisturb;
             func_clock_sub_dropdown_disturb_pic_update();
+            func_clock_sub_dropdown_wrist_pic_update();
         }
         break;
 #if UTE_MODULE_POWER_SAVING_SUPPORT
@@ -851,10 +852,10 @@ static void func_clock_sub_dropdown_process(void)
 }
 
 //下拉返回表盘
-static void func_message_down_to_clock(u8 auto_switch)
+static void func_message_down_to_clock(bool auto_switch)
 {
     printf("%s\n", __func__);
-    u16 switch_mode = auto_switch == MSG_CTP_SHORT_DOWN ? FUNC_SWITCH_MENU_PULLUP_UP : FUNC_SWITCH_MENU_DROPDOWN_UP;
+    u16 switch_mode = FUNC_SWITCH_MENU_DROPDOWN_UP | (auto_switch ? FUNC_SWITCH_AUTO : 0);
     compo_form_destroy(func_cb.frm_main);
 #if UTE_MODULE_SCREENS_CLOCK_DWON_MENU_MOVE_MODE//是否使用滑动效果
     f_clock_dropdwon_menu_t *f_clock_dropdwon_menu =(f_clock_dropdwon_menu_t *)func_cb.f_cb;
@@ -932,6 +933,9 @@ static void func_clock_sub_dropdown_message(size_msg_t msg)
             func_message_down_to_clock(false);//上下切换效果
         }
         break;
+        case KU_DELAY_BACK:
+            func_message_down_to_clock(true);
+            break;
         case MSG_SYS_1S:
             func_clock_sub_dropdown_bluetooth_pic_update();
             break;
