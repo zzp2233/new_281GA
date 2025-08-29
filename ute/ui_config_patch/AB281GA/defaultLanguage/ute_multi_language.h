@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-27 18:28:06
+*@date   2025-08-29 14:50:55
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -324,8 +324,6 @@ enum
     STR_SOS_CONT, // SOS联系人
     STR_ABOUT_CALL, // 关于通话
     STR_SOS_SBXH, // 设备型号
-    STR_SOS_Z_ORAIMO_HEALTH, // 在“oraimo health”扫码连接设备，或搜索“设备名”进行绑定。
-    STR_SOS_WXZYY_SMEWMTZAPP, // 未下载应用，扫描二维码跳转App Store或GooglePlay应用商城下载应用。
     STR_TIP1, // 1.要在手表中使用通话功能，请打开通话开关并在手机中连接蓝牙注意：这样会减少手表的电池寿命2.要关闭蓝牙通话功能，请关闭通话开关
     STR_TIP2, // 天气获取失败，请确保蓝牙正常连接并授权GPS定位权限，并保证“oraimo health App”在后台运行。
     STR_WRIST_AVETIME, // 抬腕亮屏已开启生效时间：
@@ -560,6 +558,7 @@ enum
     STR_DISTURD_OPEN, // 勿扰模式已开启
     STR_DISTURD_CLOSE, // 勿扰模式已关闭
     STR_EFFCT_TIME, // 生效时间
+    STR_BINDING_ABOUT, // 1.在“oraimo Health”扫码连接设备, 或搜索“设备名”进行绑定。2.未下载应用，扫描二维码跳转App Store或Google Play应用商城下载应用。
 };
 
 extern const char * const *i18n;
