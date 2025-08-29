@@ -613,6 +613,7 @@ static void func_clock_sub_dropdown_click_handler(void)
             uteApplicationCommonSendQuickSwitchStatus();
             dropdown_disturb_sw = !quick.isNotDisturb;
             func_clock_sub_dropdown_disturb_pic_update();
+            func_clock_sub_dropdown_wrist_pic_update();
         }
         break;
 #if UTE_MODULE_POWER_SAVING_SUPPORT

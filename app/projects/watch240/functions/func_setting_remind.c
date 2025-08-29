@@ -31,7 +31,7 @@ compo_form_t *func_setting_remind_form_create(void)
 {
     compo_form_t *frm = compo_form_create(true);
 
-    char str_buff[50] = {0};
+    char str_buff[200] = {0};
     compo_textbox_t *textbox = NULL;
 
     compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_28_SET_CONFIRM_BIN);///确定按钮

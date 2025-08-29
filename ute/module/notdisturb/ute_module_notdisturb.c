@@ -546,10 +546,12 @@ void uteModuleNotDisturbScheduledSwitch(void)
         if (uteModuleLiftWristGetOldOpenStatus())
         {
             uteModuleLiftWristSetOpenStatus(true);
+            quick.isTurnTheWrist = true;
         }
         else if (uteModuleLiftWristGetOldScheduledOpenStatus())
         {
             uteModuleLiftWristSetScheduled(true);
+            quick.isTurnTheWrist = true;
         }
     }
     uteApplicationCommonSetQuickSwitchStatus(&quick);
@@ -592,10 +594,12 @@ void uteModuleNotDisturbAllDaySwitch(void)
         if (uteModuleLiftWristGetOldOpenStatus())
         {
             uteModuleLiftWristSetOpenStatus(true);
+            quick.isTurnTheWrist = true;
         }
         else if (uteModuleLiftWristGetOldScheduledOpenStatus())
         {
             uteModuleLiftWristSetScheduled(true);
+            quick.isTurnTheWrist = true;
         }
     }
     uteApplicationCommonSetQuickSwitchStatus(&quick);
