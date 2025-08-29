@@ -1211,7 +1211,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     uteModuleCharencodeUtf8ConversionUnicode(&txt,&txt_len,&worldClockData.info[worldClockData.number - 1].countryNameU8[0],worldClockData.info[worldClockData.number - 1].countryNameLen);
                     if(worldClockData.number == 1)
                     {
-                        compo_cardbox_text_set_location(card,2,PRO_X(18),26,250,widget_text_get_height());
+                        compo_cardbox_text_set_location(card,2,18-CARD_WIDTH/2,26,250,widget_text_get_height());
                         compo_cardbox_text_set_align_center(card,2, false);
 
                     }
