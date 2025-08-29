@@ -321,6 +321,7 @@ void uteDrvScreenCommonOpenBacklight(uint8_t percent)
 #endif
             if(uteDrvScreenCommonFunction->setBackLight!=NULL)
             {
+                os_gui_draw_w4_done();
                 uteDrvScreenCommonFunction->setBackLight(percent);
             }
             else
@@ -379,6 +380,7 @@ void uteDrvScreenCommonIdleMode(bool enable)
 {
     if (uteDrvScreenCommonFunction->idleMode)
     {
+        os_gui_draw_w4_done();
         uteDrvScreenCommonFunction->idleMode(enable);
     }
 }

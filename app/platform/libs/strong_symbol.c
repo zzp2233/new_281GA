@@ -705,6 +705,7 @@ void clr_tft_spi_timeout(void)
 }
 
 //os_gui_draw_w4_done 钩子函数 返回 false 直接退出等待
+#if 0
 AT(.text.gui)
 bool os_gui_draw_w4_done_hook(bool flag_gui_drawing)
 {
@@ -735,3 +736,15 @@ bool os_gui_draw_w4_done_hook(bool flag_gui_drawing)
     }
     return true;
 }
+#else
+AT(.text.gui)
+WEAK bool os_gui_draw_w4_done_hook(bool flag_gui_drawing)
+{
+    // u32 ticks = tick_get();
+    if (flag_gui_drawing && uteDrvScreenEsdTeIntErrorCheckIsErrorState())
+    {
+        return false;
+    }
+    return true;
+}
+#endif
