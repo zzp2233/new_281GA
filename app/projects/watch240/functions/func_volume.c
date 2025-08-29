@@ -194,7 +194,6 @@ static void func_set_sub_volume_disp(void)
             if(level_data != f_volume->level_value)
             {
                 f_volume->level_value = level_data;
-                os_gui_draw_w4_done();      //关tft前要等当前帧刷完
                 if (level_data == 0)
                 {
                     compo_picturebox_set(volume_pic, UI_BUF_I341001_28_SET_SOUND_SOUND_MUTE_BIN);

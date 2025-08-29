@@ -74,11 +74,11 @@ __STATIC_INLINE void drvScreenAmoledS368X448Ch13620193WY01012Init(void)
 
     uteDrvScreenCommonSetPowerEnable(true);
     uteDrvScreenCommonSetResetPin(true);
-    uteModulePlatformDelayUs(1000);
+    uteModulePlatformDelayMs(30);
     uteDrvScreenCommonSetResetPin(false);
-    uteModulePlatformDelayUs(5000);
+    uteModulePlatformDelayMs(50);
     uteDrvScreenCommonSetResetPin(true);
-    uteModulePlatformDelayUs(120000);
+    uteModulePlatformDelayMs(50);
 
     memcpy(tmp, "\x50", 1);
     uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0xF0, tmp, 1);
