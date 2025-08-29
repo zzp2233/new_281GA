@@ -232,10 +232,13 @@ compo_form_t *func_world_clock_date_create(void)
     compo_form_set_title(frm, i18n[STR_WORLD_CLOCK]);
     for(u8 i = 0; i < worldClockListTotalNumeber; i++)
     {
-        compo_cardbox_t *cardbox = compo_cardbox_create(frm,1,0,3,318,112);
+        compo_cardbox_t *cardbox = compo_cardbox_create(frm,0,1,4,318,112);
         compo_cardbox_set_pos(cardbox,GUI_SCREEN_CENTER_X,CARD_Y + CARD_H / 2 + (i*CARD_H));
         uint8_t txt[100] = {};
         int txt_len = 100;
+        compo_cardbox_icon_set(cardbox,0,UI_BUF_I341001_20_ALARM_CLOCK_LINE_BIN);
+        compo_cardbox_icon_set_pos(cardbox,0,0,112 / 2 - 10);
+
         compo_cardbox_text_set_location(cardbox,0,PRO_X(24),PRO_Y(90),200,46);
         compo_cardbox_text_set_align_center(cardbox,0, false);
         compo_cardbox_text_set(cardbox,0,worldClockData.info[i].countryNameU8);
@@ -249,7 +252,8 @@ compo_form_t *func_world_clock_date_create(void)
         compo_cardbox_text_set_align_center(cardbox,1, false);
         compo_cardbox_text_set(cardbox,1,str_buff);
 
-        compo_cardbox_text_set_location(cardbox,2,PRO_X(260),PRO_Y(90),100,46);
+        compo_cardbox_text_set_location(cardbox,2,PRO_X(240),PRO_Y(90),100,46);
+        widget_text_set_right_align(cardbox->text[2],true);
         compo_cardbox_text_set_align_center(cardbox,2, false);
         int txt_index = (get_time.day == time.day ) ? STR_TO_DAY : ((get_time.day > time.day) ? STR_TO_DAY :STR_FUTURE_WEATHER);
         compo_cardbox_text_set(cardbox,2,i18n[txt_index]);
@@ -262,7 +266,7 @@ compo_form_t *func_world_clock_date_create(void)
         hour_temp = ((temp * 24 * 60 + get_time.hour * 60 + get_time.min) - (time.hour *60 + time.min)) / 60;
         time_temp = ((temp * 24 * 60 + get_time.hour * 60 + get_time.min) - (time.hour *60 + time.min)) % 60;
         WCLOCK_DEBUG("line %d ,hour_temp = %d\n",__LINE__,hour_temp);
-        compo_cardbox_text_set_location(cardbox,3,PRO_X(150),PRO_Y(142),180,46);
+        compo_cardbox_text_set_location(cardbox,3,PRO_X(150),PRO_Y(142),190,46);
         compo_cardbox_text_set_align_center(cardbox,3, false);
         memset(str_buff,0,sizeof(str_buff));
         if(hour_temp >= 0 || (hour_temp == 0 && time_temp > 0))
@@ -274,6 +278,7 @@ compo_form_t *func_world_clock_date_create(void)
             snprintf(str_buff,sizeof(str_buff),"%d%s%d%s", hour_temp,i18n[STR_HOUR],time_temp,i18n[STR_MINUTE]);
         }
         compo_cardbox_text_set(cardbox,3,str_buff);
+        widget_text_set_right_align(cardbox->text[3],true);
         compo_cardbox_text_set_forecolor(cardbox,3, COLOR_GRAY);
 
         compo_setid(cardbox, COMPO_ID_CARD_START+i);
@@ -322,7 +327,7 @@ static void func_world_clock_process(void)
             compo_cardbox_text_scroll_process(card, true);
         }
     }
-    if (f_world_time->ptm)
+    if (f_world_time->ptm &&  page_type == DATA_PAGE)
     {
         compo_page_move_process(f_world_time->ptm);
     }

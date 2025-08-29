@@ -33,28 +33,15 @@ compo_form_t *func_scan_about_form_create(void)
 
     compo_textbox_t *textbox;
     u16 hei = 0;
-    char buff[500] = {0};
-    textbox = compo_textbox_create(frm, 500);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_BINDING_ABOUT]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox, 20, 67, 328, 300);
     compo_textbox_set_multiline(textbox, true);
     widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
-    snprintf(buff, 500, "1. %s", i18n[STR_SOS_Z_ORAIMO_HEALTH]);
-    compo_textbox_set(textbox, buff);
+    compo_textbox_set(textbox, i18n[STR_BINDING_ABOUT]);
     compo_textbox_set_location(textbox, 20, 67, 328, widget_text_get_area(textbox->txt).hei);
-    compo_textbox_set(textbox, buff);
+    compo_textbox_set(textbox, i18n[STR_BINDING_ABOUT]);
     hei += (70 + widget_text_get_area(textbox->txt).hei);
-    textbox = compo_textbox_create(frm, 500);
-    compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox, 20, hei, 328, 300);
-    compo_textbox_set_multiline(textbox, true);
-    widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
-    memset(buff, 0, 500);
-    snprintf(buff, 500, "2. %s", i18n[STR_SOS_WXZYY_SMEWMTZAPP]);
-    compo_textbox_set(textbox, buff);
-    compo_textbox_set_location(textbox, 20, hei, 328, widget_text_get_area(textbox->txt).hei);
-    compo_textbox_set(textbox, buff);
-    hei += (20 + widget_text_get_area(textbox->txt).hei);
 
     if(func_cb.sta == FUNC_SCAN_ABOUT)
     {
