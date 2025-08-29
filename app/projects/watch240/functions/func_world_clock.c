@@ -258,7 +258,7 @@ compo_form_t *func_world_clock_date_create(void)
         compo_cardbox_text_set_location(cardbox,2,PRO_X(240),PRO_Y(90),100,46);
         widget_text_set_right_align(cardbox->text[2],true);
         compo_cardbox_text_set_align_center(cardbox,2, false);
-        int txt_index = (get_time.day == time.day ) ? STR_TO_DAY : ((get_time.day > time.day) ? STR_TO_DAY :STR_FUTURE_WEATHER);
+        int txt_index = (get_time.day == time.day ) ? STR_TO_DAY : ((get_time.day > time.day) ? STR_TOMMOROW :STR_YESTERDAY);
         compo_cardbox_text_set(cardbox,2,i18n[txt_index]);
         compo_cardbox_text_set_forecolor(cardbox,2, COLOR_GRAY);
 
