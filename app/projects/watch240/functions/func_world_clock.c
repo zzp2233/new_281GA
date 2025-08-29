@@ -327,7 +327,7 @@ static void func_world_clock_process(void)
             compo_cardbox_text_scroll_process(card, true);
         }
     }
-    if (f_world_time->ptm)
+    if (f_world_time->ptm &&  page_type == DATA_PAGE)
     {
         compo_page_move_process(f_world_time->ptm);
     }
