@@ -409,6 +409,8 @@
 #define UTE_DRV_SCREEN_VCI_EN_GPIO_PIN IO_PE3//amoled 时必须定义
 #define UTE_DRV_SCREEN_VCI_EN_ACTIVE_LEVEL 1
 
+#define UTE_DRV_SCREEN_BACKLIGHT_PWM_SUPPORT 0  //amoled 时没有背光
+
 /*! 默认亮屏时间zn.zeng, 2021-08-20  */
 #define DEFAULT_SCREEN_ON_TIME_SECOND 5
 
