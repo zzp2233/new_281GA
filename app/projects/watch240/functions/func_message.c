@@ -1942,6 +1942,17 @@ static void func_message_message(size_msg_t msg)
                 }
                 break;
             }
+        case KU_DELAY_BACK:
+            if (func_cb.pullup_sta == FUNC_MESSAGE)
+            {
+                f_message->flag_drag = true;
+                func_message_pullup_to_clock(true);
+            }
+            else
+            {
+                func_message(msg);
+            }
+            break;
 
         case MSG_CTP_SHORT_RIGHT:
         case MSG_CTP_SHORT_LEFT:
