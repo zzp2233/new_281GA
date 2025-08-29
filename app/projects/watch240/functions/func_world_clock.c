@@ -152,18 +152,17 @@ void func_get_world_time(ute_module_systemtime_time_t *buffer,ute_module_timezon
     else//西
     {
         hour_temp = time.hour - (time.zone-worldClockData.info[index].timezone);
-        time.hour,time.zone,worldClockData.info[index].timezone);
         buffer->min = time.min - buffer->zone*60/100;
         if(buffer->min < 0)
-    {
-        hour_temp = hour_temp - 1;
-        buffer->min = buffer->min + 60;
-    }
-    if(hour_temp<0)  //判断是否小于0，看日期是否减1
-    {
-        hour_temp = hour_temp + 24;
-        buffer->day = time.day - 1;
-        if(uteModuleTimeZoneSettingIsLeapYear(time.year)) //判段平年还是闰年
+        {
+            hour_temp = hour_temp - 1;
+            buffer->min = buffer->min + 60;
+        }
+        if(hour_temp<0)  //判断是否小于0，看日期是否减1
+        {
+            hour_temp = hour_temp + 24;
+            buffer->day = time.day - 1;
+            if(uteModuleTimeZoneSettingIsLeapYear(time.year)) //判段平年还是闰年
             {
                 monday = &worldClockLeapMonthBuff[0];
             }
