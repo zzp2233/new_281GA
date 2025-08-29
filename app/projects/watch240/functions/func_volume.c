@@ -150,7 +150,7 @@ compo_form_t *func_volume_form_create(void)
     compo_picturebox_t *volume_pic = compo_picturebox_create(frm, UI_BUF_I341001_28_SET_SOUND_SOUND_BIN);
     compo_setid(volume_pic, COMPO_ID_PIC_VOLUME);
     compo_picturebox_set_pos(volume_pic, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y + 10);
-    if (uteModuleLocalRingtoneGetVolume() == 0)
+    if ((uteModuleLocalRingtoneGetVolume() == 0) || uteModuleLocalRingtoneGetMuteStatus())
         compo_picturebox_set(volume_pic, UI_BUF_I341001_28_SET_SOUND_SOUND_MUTE_BIN);
     else
         compo_picturebox_cut(volume_pic, uteModuleLocalRingtoneGetVolume()-1, 15);
@@ -161,6 +161,7 @@ compo_form_t *func_volume_form_create(void)
 static void func_set_sub_volume_disp(void)
 {
     f_volume_t *f_volume = (f_volume_t *)func_cb.f_cb;
+    bool muteState = false;
 
     if(f_volume->touch_flag)//触摸状态
     {
@@ -170,7 +171,17 @@ static void func_set_sub_volume_disp(void)
         compo_picturebox_t *volume_pic = compo_getobj_byid(COMPO_ID_PIC_VOLUME);
         if(f_volume->touch_flag && dy != 0)//触摸状态
         {
-            s8 level_data = dy/(-40) + uteModuleLocalRingtoneGetVolume();
+            s8 level_data;
+            if (uteModuleLocalRingtoneGetMuteStatus())
+            {
+                level_data = dy/(-40);
+                muteState = true;
+            }
+            else
+            {
+                level_data = dy/(-40) + uteModuleLocalRingtoneGetVolume();
+            }
+
             if(level_data < 0)
             {
                 level_data = 0;
@@ -187,11 +198,17 @@ static void func_set_sub_volume_disp(void)
                 if (level_data == 0)
                 {
                     compo_picturebox_set(volume_pic, UI_BUF_I341001_28_SET_SOUND_SOUND_MUTE_BIN);
+                    uteModuleLocalRingtoneSetMuteStatus(true, true);
                 }
                 else
                 {
                     compo_picturebox_set(volume_pic, UI_BUF_I341001_28_SET_SOUND_SOUND_BIN);
                     compo_picturebox_cut(volume_pic, (uint8_t)level_data-1, 15);
+                    if (muteState)
+                    {
+                        uteModuleLocalRingtoneSetMuteStatus(false, true);
+                        uteModuleLocalRingtoneSetVolume(f_volume->level_value);
+                    }
                 }
             }
         }
