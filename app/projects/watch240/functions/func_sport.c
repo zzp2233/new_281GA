@@ -1114,7 +1114,7 @@ compo_form_t *func_sport_form_create(void)
     {
         compo_picturebox_set_visible(pic,false);
         compo_shape_set_visible(shape,false);
-
+        compo_textbox_set_visible(textbox,false);
     }
     __this = frm;
     return frm;
@@ -2658,11 +2658,13 @@ static void func_sport_process(void)
             compo_picturebox_set_pos(pic,x,GUI_SCREEN_HEIGHT + move_y);
             compo_picturebox_set_visible(pic,true);
             compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X + 20,GUI_SCREEN_HEIGHT + move_y,200,46);
+            compo_textbox_set_visible(textbox,true);
         }
         else
         {
             compo_shape_set_visible(shape,false);
             compo_picturebox_set_visible(pic,false);
+            compo_textbox_set_visible(textbox,false);
         }
     }
     else
