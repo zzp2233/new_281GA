@@ -779,7 +779,7 @@ compo_form_t *func_heartrate_form_create(void)
     chart_info.width = 18;   ///像素点
     for (int i=0; i<7; i++)
     {
-        chart_info.x = i*chart_info.width + i*31+5;
+        chart_info.x = i*chart_info.width + i*28 + 14;
         chart_info.height = heart_week_date[i]*1.26;///心率数据转换为柱形条显示数据
         compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x74,0x00));
     }
