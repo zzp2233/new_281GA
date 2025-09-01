@@ -1264,7 +1264,14 @@ compo_form_t *func_sport_finish_form_create(void)
 
     /*运动时长->数据*/
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf(txt_buf,sizeof(txt_buf),"%02ld:%02ld:%02ld",sport_data.totalSportTime/60/60,sport_data.totalSportTime/60%60,sport_data.totalSportTime%60);
+    if(sport_history_page)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%02ld:%02ld:%02ld",sport_data.saveData.totalTime/60/60,sport_data.saveData.totalTime/60%60,sport_data.saveData.totalTime%60);
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%02ld:%02ld:%02ld",sport_data.totalSportTime/60/60,sport_data.totalSportTime/60%60,sport_data.totalSportTime%60);
+    }
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
     compo_textbox_set_align_center(textbox, false);
