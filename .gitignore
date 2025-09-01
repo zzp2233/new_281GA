@@ -27,3 +27,5 @@ app/projects/*/res.h
 app/projects/*/Output/bin/Downloader/DebugDatas/*
 app/projects/*/Output/bin/Downloader/Settings/*
 app/projects/*/Output/bin/Output/*
+AB5691_SDK.cppcheck
+AB5691_SDK-cppcheck-build-dir/*

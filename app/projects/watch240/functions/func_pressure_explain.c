@@ -497,9 +497,7 @@ static void func_pressure_explain_message(size_msg_t msg)
                 compo_page_move_touch_handler(f_pressure_explain->ptm);
             }
             break;
-        case MSG_CTP_SHORT_RIGHT:
-            func_switch_to(FUNC_PRESSURE,FUNC_SWITCH_LR_ZOOM_RIGHT);
-            break;
+
         case MSG_CTP_SHORT_LEFT:
             break;
 
