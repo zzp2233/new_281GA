@@ -40,7 +40,7 @@ static compo_form_t* __this = NULL;
 #define PRO_X(a)    ((a) - CARD_X - CARD_W / 2)
 #define PRO_Y(a)    ((a) - CARD_Y - CARD_H / 2)
 
-static void func_get_world_time(ute_module_systemtime_time_t *buffer,ute_module_timezonesetting_data_t worldClockData,uint8_t index)
+void func_get_world_time(ute_module_systemtime_time_t *buffer,ute_module_timezonesetting_data_t worldClockData,uint8_t index)
 {
 
     ute_module_systemtime_time_t time;
@@ -49,20 +49,21 @@ static void func_get_world_time(ute_module_systemtime_time_t *buffer,ute_module_
     static uint8_t worldClockLeapMonthBuff[13] = {0,31,29,31,30,31,30,31,31,30,31,30,31};
     static uint8_t *monday;
     buffer->zone = (worldClockData.info[index].timezone_dec != 0xff) ? worldClockData.info[index].timezone_dec : 0;
+    int hour_temp = 0;
     if(worldClockData.info[index].timezone > 0)//东
     {
         if((worldClockData.info[index].timezone*10 + buffer->zone - time.zone *10) >= 0)//设置的时区大于当前时区
         {
-            buffer->hour = time.hour + (worldClockData.info[index].timezone - time.zone);
+            hour_temp = time.hour + (worldClockData.info[index].timezone - time.zone);
             buffer->min = time.min + buffer->zone*60/10;
             if(buffer->min >= 60)
             {
-                buffer->hour = buffer->hour + 1;
+                hour_temp = hour_temp + 1;
                 buffer->min = buffer->min - 60;
             }
-            if(buffer->hour >= 24)  //判断是否大于24，看日期是否加1
+            if(hour_temp >= 24)  //判断是否大于24，看日期是否加1
             {
-                buffer->hour = buffer->hour - 24;
+                hour_temp = hour_temp - 24;
                 buffer->day = time.day + 1;
                 if(uteModuleTimeZoneSettingIsLeapYear(time.year)) //判段平年还是闰年
                 {
@@ -101,16 +102,16 @@ static void func_get_world_time(ute_module_systemtime_time_t *buffer,ute_module_
         }
         else//设置的时区小于当前时区
         {
-            buffer->hour = time.hour - (time.zone - worldClockData.info[index].timezone);
+            hour_temp = time.hour - (time.zone - worldClockData.info[index].timezone);
             buffer->min = time.min + buffer->zone*60/100;
             if(buffer->min >= 60)
             {
-                buffer->hour = buffer->hour + 1;
+                hour_temp = hour_temp + 1;
                 buffer->min = buffer->min - 60;
             }
-            if(buffer->hour<0)  //判断是否小于0，看日期是否减1
+            if(hour_temp<0)  //判断是否小于0，看日期是否减1
             {
-                buffer->hour = buffer->hour + 24;
+                hour_temp = hour_temp + 24;
                 buffer->day = time.day - 1;
                 if(uteModuleTimeZoneSettingIsLeapYear(time.year)) //判段平年还是闰年
                 {
@@ -150,16 +151,16 @@ static void func_get_world_time(ute_module_systemtime_time_t *buffer,ute_module_
     }
     else//西
     {
-        buffer->hour = time.hour - (time.zone-worldClockData.info[index].timezone);
+        hour_temp = time.hour - (time.zone-worldClockData.info[index].timezone);
         buffer->min = time.min - buffer->zone*60/100;
         if(buffer->min < 0)
         {
-            buffer->hour = buffer->hour - 1;
+            hour_temp = hour_temp - 1;
             buffer->min = buffer->min + 60;
         }
-        if(buffer->hour<0)  //判断是否小于0，看日期是否减1
+        if(hour_temp<0)  //判断是否小于0，看日期是否减1
         {
-            buffer->hour = buffer->hour + 24;
+            hour_temp = hour_temp + 24;
             buffer->day = time.day - 1;
             if(uteModuleTimeZoneSettingIsLeapYear(time.year)) //判段平年还是闰年
             {
@@ -196,6 +197,8 @@ static void func_get_world_time(ute_module_systemtime_time_t *buffer,ute_module_
             buffer->year = time.year;
         }
     }
+    buffer->hour = hour_temp;
+
 }
 
 enum
@@ -255,14 +258,14 @@ compo_form_t *func_world_clock_date_create(void)
         compo_cardbox_text_set_location(cardbox,2,PRO_X(240),PRO_Y(90),100,46);
         widget_text_set_right_align(cardbox->text[2],true);
         compo_cardbox_text_set_align_center(cardbox,2, false);
-        int txt_index = (get_time.day == time.day ) ? STR_TO_DAY : ((get_time.day > time.day) ? STR_TO_DAY :STR_FUTURE_WEATHER);
+        int txt_index = (get_time.day == time.day ) ? STR_TO_DAY : ((get_time.day > time.day) ? STR_TOMMOROW :STR_YESTERDAY);
         compo_cardbox_text_set(cardbox,2,i18n[txt_index]);
         compo_cardbox_text_set_forecolor(cardbox,2, COLOR_GRAY);
 
         memset(str_buff,0,sizeof(str_buff));
         int8_t hour_temp = 0;
         int8_t time_temp = 0;
-        u8 temp = (get_time.day - time.day) > 1 ? (-1) :((get_time.day - time.day) < -1 ? 1 : get_time.day - time.day);
+        int temp = (get_time.day - time.day) > 1 ? (-1) :((get_time.day - time.day) < -1 ? 1 : get_time.day - time.day);
         hour_temp = ((temp * 24 * 60 + get_time.hour * 60 + get_time.min) - (time.hour *60 + time.min)) / 60;
         time_temp = ((temp * 24 * 60 + get_time.hour * 60 + get_time.min) - (time.hour *60 + time.min)) % 60;
         WCLOCK_DEBUG("line %d ,hour_temp = %d\n",__LINE__,hour_temp);

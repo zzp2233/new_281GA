@@ -2,6 +2,7 @@
 #include "func.h"
 #include "ute_module_emotionPressure.h"
 #include "ute_module_heart.h"
+#include "ute_drv_motor.h"
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
 #else
@@ -380,7 +381,7 @@ compo_form_t *func_pressure_form_create(void)
     bool had_date = uteModuleEmotionPressureGetTodayPressureHistoryData(test_date, 24);
     u8 Pressure_val = uteModuleEmotionPressureGetPressureValue();
     bool press_vaule_flage = (Pressure_val!=255 && Pressure_val) ? true :false;
-    ute_module_systemtime_time_t time;
+    ute_module_systemtime_measure_time_t time;
 
     //新建窗体
     compo_form_t *frm = compo_form_create(true);
@@ -476,7 +477,7 @@ compo_form_t *func_pressure_form_create(void)
     memset(txt_buf,0,sizeof(txt_buf));
     if(min_val > 0 && min_val != 255)
     {
-        snprintf(txt_buf,sizeof(txt_buf),"%d%",min_val);
+        snprintf(txt_buf,sizeof(txt_buf),"%d",min_val);
     }
     else
     {
@@ -614,7 +615,7 @@ static void func_press_date_refresh(void)
     compo_textbox_t *text_time = compo_getobj_byid(COMPO_ID_TXT_TMEE);
 
     char txt_buf[20];
-    ute_module_systemtime_time_t time;
+    ute_module_systemtime_measure_time_t time;
     uteModuleEmotionPressureGetLastTestTime(&time);
 
     if(press_vaule_flage)
@@ -635,7 +636,7 @@ static void func_press_date_refresh(void)
     memset(txt_buf,0,sizeof(txt_buf));
     if(max_val > 0 && max_val != 255)
     {
-        snprintf(txt_buf,sizeof(txt_buf),"%d%",max_val);
+        snprintf(txt_buf,sizeof(txt_buf),"%d",max_val);
     }
     else
     {
@@ -646,7 +647,7 @@ static void func_press_date_refresh(void)
     memset(txt_buf,0,sizeof(txt_buf));
     if(min_val > 0 && min_val != 255)
     {
-        snprintf(txt_buf,sizeof(txt_buf),"%d%",min_val);
+        snprintf(txt_buf,sizeof(txt_buf),"%d",min_val);
     }
     else
     {
@@ -702,7 +703,7 @@ static void func_press_date_refresh(void)
 
 static void func_press_layout_init(u8 state)
 {
-    f_pressure_t *f_pressure = (f_pressure_t *)func_cb.f_cb;
+    //f_pressure_t *f_pressure = (f_pressure_t *)func_cb.f_cb;
     compo_picturebox_t * picbox = compo_getobj_byid(COMPO_ID_PIC_BG);
     compo_textbox_t *text_tip = compo_getobj_byid(COMPO_ID_TXT_TMEE_TIP);
     compo_textbox_t *text_time = compo_getobj_byid(COMPO_ID_TXT_TMEE);
@@ -2231,7 +2232,7 @@ static void func_pressure_process(void)
 
 static void func_pressure_message(size_msg_t msg)
 {
-    f_pressure_t *f_pressure = (f_pressure_t *)func_cb.f_cb;
+    //f_pressure_t *f_pressure = (f_pressure_t *)func_cb.f_cb;
 
     switch (msg)
     {
