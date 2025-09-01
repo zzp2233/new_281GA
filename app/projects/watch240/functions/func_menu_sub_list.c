@@ -175,9 +175,6 @@ static compo_listbox_item_t tbl_menu_list[] =
 #if UTE_MODULE_SCREENS_GAME_SUPPORT
     {.func_sta = FUNC_GAME,                     .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_GAME_BIN,              .str_idx=STR_GAME},          //游戏
 #endif
-#if APP_CUSTOM_REMIND_SETTING_SUPPORT
-    {.func_sta = FUNC_REMIND_PRAYER,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PRAY_BIN,              .str_idx=STR_PRAYER_REMIND},         //祈祷
-#endif
 #if UTE_MODULE_SCREENS_STOPWATCH_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
     { .func_sta = FUNC_STOPWATCH,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_STOPWATCH_BIN,      .str_idx=STR_STOP_WATCH},  //秒表
 #endif
@@ -198,6 +195,9 @@ static compo_listbox_item_t tbl_menu_list[] =
 #endif
 #if UTE_MODULE_SCREENS_CALENDAER_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
     { .func_sta = FUNC_STYLE,                 .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PHOTO_BIN,           .str_idx= STR_STYLE}, //日历
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
+    {.func_sta = FUNC_REMIND_PRAYER,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PRAY_BIN,              .str_idx=STR_PRAYER_REMIND},         //祈祷
+#endif
 #endif
 };
 

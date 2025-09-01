@@ -520,8 +520,8 @@ static void func_set_sub_restart_message(size_msg_t msg)
             func_restart_button_click();                  //单击按钮
             break;
 
-        case KU_DELAY_BACK:
-            break;
+//        case KU_DELAY_BACK:
+//            break;
 
         default:
             func_message(msg);

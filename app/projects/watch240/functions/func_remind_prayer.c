@@ -132,7 +132,7 @@ compo_form_t *func_remind_prayer_form_create(void)
     {
         //无数据
         compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_10_PRAY_ICON_NODATE_BIN);
-        compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 98 + 132/2);
+        compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 89 + 132/2);
 
         compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_PRAYER_FAILED]));
         compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, 270 + 80, 338, 193);
