@@ -243,7 +243,7 @@ static compo_form_t* set_kcal_list_creat(void)
 
     compo_textbox_t *txt = compo_textbox_create_for_page(frm,page,strlen(i18n[STR_KCAL]));
     compo_textbox_set_align_center(txt,false);
-    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X+52,SPORT_TIME_TXT_Y[2]);
+    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X+70,SPORT_TIME_TXT_Y[2]);
     compo_textbox_set(txt,i18n[STR_KCAL]);
 
     compo_button_t * btn_min = compo_button_create(frm);///分钟滑动按钮
@@ -315,7 +315,7 @@ static compo_form_t* set_dans_list_creat(void)
         {
             compo_textbox_set_font(txt,UI_BUF_0FONT_FONT_NUM_54_BIN);
             compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X / 2 + 60,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1]);
-            snprintf(txt_buf,sizeof(txt_buf),"%02d",txt_data[idx-COMPO_ID_TXT_1]);
+            snprintf(txt_buf,sizeof(txt_buf),"%d",txt_data[idx-COMPO_ID_TXT_1]);
         }
         is_num = (txt_data[2] > 20) ? false : true;
 
@@ -469,7 +469,7 @@ static void func_sport_set_time_move(void)
                     {
                         compo_textbox_set_font(txt,UI_BUF_0FONT_FONT_NUM_54_BIN);
                         compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X / 2 + 60,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1] + f_sport_sub_set_list->move_dy);
-                        snprintf(txt_buf,sizeof(txt_buf),"%02d",f_sport_sub_set_list->breathe_min[idx-COMPO_ID_TXT_1]);
+                        snprintf(txt_buf,sizeof(txt_buf),"%d",f_sport_sub_set_list->breathe_min[idx-COMPO_ID_TXT_1]);
                     }
                     is_num = (f_sport_sub_set_list->breathe_min[idx-COMPO_ID_TXT_1] > 20) ? false : true;
                     compo_textbox_t *txtbox = compo_getobj_byid(COMPO_ID_TXT_6 + (idx - COMPO_ID_TXT_1));
