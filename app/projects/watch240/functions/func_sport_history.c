@@ -376,9 +376,14 @@ static void func_sport_history_message(size_msg_t msg)
 {
     sport_history_t *sport_history = (sport_history_t *)func_cb.f_cb;
     compo_listbox_t *listbox = sport_history->listbox;
-    if (compo_listbox_message(listbox, msg))
+    u8 count = uteModuleSportsHistoryGetRecordTotalCnt();
+    if((page_type == PAGE_DATA))
     {
-        return;                                         //处理列表框信息
+        if (compo_listbox_message(listbox, msg))
+        {
+            return;                                         //处理列表框信息
+        }
+
     }
     switch (msg)
     {
@@ -398,10 +403,16 @@ static void func_sport_history_message(size_msg_t msg)
                     func_message(msg);
                     break;
                 case PAGE_SUMMARY:
+                {
                     compo_form_destroy(func_cb.frm_main);
                     func_cb.frm_main = func_sport_history_data_form_create();
-
-                    break;
+                    sport_history->listbox = compo_getobj_byid(COMPO_ID_LISTBOX);
+                    listbox = sport_history->listbox;
+                    listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
+                    compo_listbox_move_init(listbox);
+                    compo_listbox_move_init_modify(listbox, compo_listbox_gety_byidx(listbox,0) + 40, compo_listbox_gety_byidx(listbox, count - 1));
+                }
+                break;
             }
             break;
 
@@ -425,7 +436,6 @@ static void func_sport_history_enter(void)
         listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
         compo_listbox_move_init(listbox);
         compo_listbox_move_init_modify(listbox, compo_listbox_gety_byidx(listbox,0) + 40, compo_listbox_gety_byidx(listbox, count - 1));
-        printf("sport_history->listbox->ofs_y %d\n",sport_history->listbox->ofs_y);
     }
 }
 
