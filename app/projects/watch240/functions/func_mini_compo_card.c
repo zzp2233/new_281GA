@@ -230,9 +230,9 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_align_center(card, 0, true);
                 compo_cardbox_text_set_location(card, 0, 0, 40-CARD_HEIGHT/2, CARD_WIDTH - 20, widget_text_get_height());
 
-                if(ble_is_connect() || uteModuleCallBtIsConnected())
+                if(ble_is_connect() || bt_a2dp_profile_completely_connected())
                 {
-                    compo_cardbox_text_set(card, 0, bt_cb.music_playing ? i18n[STR_PLAYING] : i18n[STR_NOT_PLAYED]);
+                    compo_cardbox_text_set(card, 0, !uteModuleMusicGetPlayerPaused() ? i18n[STR_PLAYING] : i18n[STR_NOT_PLAYED]);
                 }
                 else
                 {
@@ -240,9 +240,9 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 }
 
                 compo_cardbox_icon_set_location(card, 1, 0, 74+72/2-CARD_HEIGHT/2, 72, 72);
-                if(ble_is_connect() || uteModuleCallBtIsConnected())
+                if(ble_is_connect() || bt_a2dp_profile_completely_connected())
                 {
-                    compo_cardbox_icon_set(card, 1, bt_cb.music_playing ? UI_BUF_I341001_23_WIDGETS_MUSIC_PLAY_BIN : UI_BUF_I341001_23_WIDGETS_MUSIC_PAUSE_BIN);
+                    compo_cardbox_icon_set(card, 1, !uteModuleMusicGetPlayerPaused() ? UI_BUF_I341001_23_WIDGETS_MUSIC_PLAY_BIN : UI_BUF_I341001_23_WIDGETS_MUSIC_PAUSE_BIN);
                 }
                 else
                 {
