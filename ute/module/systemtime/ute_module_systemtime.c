@@ -1304,15 +1304,9 @@ int uteModuleSystemtimeAlarmGetNextIndex(void)
     int current_time = cur_hour * 60 + cur_minute;
     int min_time = INT_MAX;
     int result = -1;
-    int N = uteModuleSystemtimeGetAlarmMaxCnt();
-    for (int i = 0; i < N; i++)
+    for (int i = 0; i < uteModuleSystemtimeGetAlarmTotalCnt(); i++)
     {
         uteModuleSystemtimeGetAlarm(alarm, i);
-        if(alarm->alarmRepeat.isRepeatRemindOpen == 0)
-        {
-            continue;
-        }
-
         int alarm_time = alarm->alarmRepeat.repeatRemindHour * 60 + alarm->alarmRepeat.repeatRemindHour;
         int next_time = -1;
         uint8_t cycle = uteModuleSystemtimeGetAlarmCycle(i);

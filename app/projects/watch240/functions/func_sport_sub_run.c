@@ -5,6 +5,7 @@
 #include "ute_module_heart.h"
 #include "func_cover.h"
 #include "ute_module_appbinding.h"
+#include "ute_application_common.h"
 #define TRACE_EN        0
 
 #if TRACE_EN
@@ -2987,55 +2988,76 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
     compo_textbox_set_location(txt,80,94, 180, 46);
     compo_textbox_set(txt, i18n[STR_WARN_UP]);
 
+    uint8_t range[5],maxHeat;
+    ute_personal_info_t info;
+    char txt_buf[50];
+    uteApplicationCommonGetPersonalInfo(&info);
+    maxHeat = 220-info.age;
+    range[0] = (uint8_t)(maxHeat*0.5f);
+    range[1] = (uint8_t)(maxHeat*0.6f);
+    range[2] = (uint8_t)(maxHeat*0.7f);
+    range[3] = (uint8_t)(maxHeat*0.8f);
+    range[4] = (uint8_t)(maxHeat*0.9f);
+
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"0-%d",range[0]);
     txt = compo_textbox_create(frm,10);
     compo_textbox_get_right_align(txt,true);
     compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
     compo_textbox_set_location(txt,300,110, 180, 46);
-    compo_textbox_set(txt, "0-84");
+    compo_textbox_set(txt, txt_buf);
 
     txt = compo_textbox_create(frm,strlen(i18n[STR_FAT_BURNING]));
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_location(txt,80,94 + 66, 180, 46);
     compo_textbox_set(txt, i18n[STR_FAT_BURNING]);
 
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d-%d",range[0],range[1]);
     txt = compo_textbox_create(frm,10);
     compo_textbox_get_right_align(txt,true);
     compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
     compo_textbox_set_location(txt,286,110 + 66, 180, 46);
-    compo_textbox_set(txt, "84-102");
+    compo_textbox_set(txt, txt_buf);
 
     txt = compo_textbox_create(frm,strlen(i18n[STR_AEROBIC_ENDURANCE]));
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_location(txt,80,94 + 66 * 2, 180, 46);
     compo_textbox_set(txt, i18n[STR_AEROBIC_ENDURANCE]);
 
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d-%d",range[1],range[2]);
     txt = compo_textbox_create(frm,10);
     compo_textbox_get_right_align(txt,true);
     compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
     compo_textbox_set_location(txt,280,110 + 66 * 2, 180, 46);
-    compo_textbox_set(txt, "102-120");
+    compo_textbox_set(txt, txt_buf);
 
     txt = compo_textbox_create(frm,strlen(i18n[STR_ANAEROBIC_ENDURANCE]));
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_location(txt,80,94 + 66 * 3, 180, 46);
     compo_textbox_set(txt, i18n[STR_ANAEROBIC_ENDURANCE]);
 
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d-%d",range[2],range[3]);
     txt = compo_textbox_create(frm,10);
     compo_textbox_get_right_align(txt,true);
     compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
     compo_textbox_set_location(txt,280,110 + 66 * 3, 180, 46);
-    compo_textbox_set(txt, "120-180");
+    compo_textbox_set(txt, txt_buf);
 
     txt = compo_textbox_create(frm,strlen(i18n[STR_LIMIT]));
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_location(txt,80,94 + 66 * 4, 180, 46);
     compo_textbox_set(txt, i18n[STR_LIMIT]);
 
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf),"%d-%d",range[3],range[4]);
     txt = compo_textbox_create(frm,10);
     compo_textbox_get_right_align(txt,true);
     compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_38_BIN);
     compo_textbox_set_location(txt,280,110 + 66 * 4, 180, 46);
-    compo_textbox_set(txt, "180-220");
+    compo_textbox_set(txt, txt_buf);
 
     return frm;
 }
