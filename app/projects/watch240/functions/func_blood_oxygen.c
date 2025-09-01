@@ -2311,7 +2311,7 @@ static void func_blood_oxygen_process(void)
                 func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
                 return;
             }
-            else if (uteModuleBloodoxygenIsWear() && (uteModuleBloodoxygenGetTestingSecond() > (TIME_OUT / 2)) && bsp_sensor_spo2_data_get())
+            else if (uteModuleBloodoxygenIsWear() && (uteModuleBloodoxygenGetTestingSecond() > 45) && bsp_sensor_spo2_data_get())
             {
                 f_bo->blood_oxygen_state = BO_STA_SUCCSEE;
                 uteModuleBloodoxygenStopSingleTesting();
