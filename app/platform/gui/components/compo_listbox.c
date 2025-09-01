@@ -1240,13 +1240,19 @@ void compo_listbox_move(compo_listbox_t *listbox)
             }
             else
             {
-                last_dy = ctp_get_last_dxy().y;
+                int temp = ctp_get_last_dxy().y;
+                temp = abs(temp) < UTE_DRV_SCREEN_HEIGHT / 20 ? temp / 2 : temp;
+                last_dy = abs(temp) < UTE_DRV_SCREEN_HEIGHT / 40 ? 0 : temp;
             }
             mcb->focus_y = listbox->ofs_y;
             mcb->flag_move_auto = true;
             if (listbox->style == COMPO_LISTBOX_STYLE_MENU_FOURGRID)
             {
                 mcb->moveto_idx = listbox->focus_icon_idx - (last_dy * DRAG_AUTO_SPEED / GUI_SCREEN_WIDTH);
+            }
+            else if(listbox->style == COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN)
+            {
+                mcb->moveto_idx = listbox->focus_icon_idx - (last_dy * DRAG_AUTO_SPEED / 2 / GUI_SCREEN_HEIGHT);
             }
             else
             {

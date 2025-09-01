@@ -2371,7 +2371,8 @@ compo_form_t *func_activity_form_create(void)
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_ICON_DURATION_BIN);
     compo_picturebox_set_location(pic, GUI_SCREEN_CENTER_X, 326 + 84 - 44 / 2,30,30);
 
-    pic_dis = totalStepCnt_handle!=0 ? (1000/(totalStepCnt_handle)) : 0;
+    pic_dis = (uteModuleSportGetStepsTargetCnt()!=0 )? \
+              (totalStepCnt * 1000 /uteModuleSportGetStepsTargetCnt()) : 0;
     if(pic_dis>1000)pic_dis=1000;
 
     arc = compo_arc_create(frm);
@@ -2810,7 +2811,8 @@ static void func_activity_disp_handle(void)
                 totalStepCnt_handle = 0;
             }
         }
-        int pic_dis = totalStepCnt_handle!=0 ? (1000/(totalStepCnt_handle) ) : 0;
+        int pic_dis = (uteModuleSportGetStepsTargetCnt()!=0 )? \
+                      (totalStepCnt * 1000 /uteModuleSportGetStepsTargetCnt()) : 0;
         if(pic_dis>1000)pic_dis=1000;
         compo_arc_set_visible(arc_step,pic_dis ? true : false);
         compo_arc_set_value(arc_step,pic_dis);
