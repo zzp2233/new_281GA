@@ -712,13 +712,20 @@ compo_form_t *func_heartrate_form_create(void)
     compo_setid(picbox,COMPO_ID_PIC_STAC_BG);
     ute_module_systemtime_time_t sys_time = {0};
     uteModuleSystemtimeGetTime(&sys_time);
+    uint8_t year = sys_time.year;
+    uint8_t month = sys_time.month;
+    if(sys_time.day < 7)
+    {
+        month = (sys_time.month + 12 - 1) % 13 + 1;
+        year = (sys_time.month < 1) ? (year - 1) : year;
+    }
+    uint16_t mon_day_count = uteModuleMenstrualCycleJudgeMonthDay(year, month) + 1;
     for(u8 i = 0; i < 7; i++)
     {
         textbox = compo_textbox_create(frm,2);///7天平均静态心率
         compo_textbox_set_location(textbox,GUI_SCREEN_WIDTH / 8 * (i + 1),550 + 170,44,44);
         memset(txt_buf,0,sizeof(txt_buf));
         compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_24_BIN);
-        uint16_t mon_day_count = uteModuleMenstrualCycleJudgeMonthDay(sys_time.year, sys_time.month) + 1;
         int day = ((sys_time.day - 6 + i) % mon_day_count > 0) ? (sys_time.day - 6 + i) % mon_day_count : (mon_day_count - 1 + sys_time.day - 6 + i) % mon_day_count;
         snprintf(txt_buf,sizeof(txt_buf),"%d",day);
         compo_textbox_set(textbox,txt_buf);
