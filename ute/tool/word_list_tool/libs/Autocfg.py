@@ -125,3 +125,43 @@ class Autocfg(QObject):
 
         with open(temp_yaml, 'w', encoding='utf-8') as file:
             yaml.dump(yaml_data, file, default_flow_style=False)
+
+    @pyqtSlot(str, result=str)
+    def query_language_id(self, language_name):
+        """
+        根据语言名称查询对应的语言ID
+        
+        Args:
+            language_name (str): 语言名称（如 'CHINESE', 'ENGLISH' 等）
+            
+        Returns:
+            str: 对应的语言ID，如果未找到则返回空字符串
+        """
+        language_id = language_id_map.get(language_name.upper(), "")
+        return language_id
+    
+    @pyqtSlot(result=str)
+    def get_all_language_map(self):
+        """
+        获取完整的语言映射字典
+        
+        Returns:
+            str: YAML格式的语言映射字典字符串
+        """
+        return yaml.dump(language_id_map, default_flow_style=False)
+    
+    @pyqtSlot(str, result=str)
+    def get_language_name_by_id(self, language_id):
+        """
+        根据语言ID查询对应的语言名称
+        
+        Args:
+            language_id (str): 语言ID（如 'zh_rcn', 'en_rus' 等）
+            
+        Returns:
+            str: 对应的语言名称，如果未找到则返回空字符串
+        """
+        # 创建反向映射字典（从语言ID到语言名称）
+        id_to_language_map = {v: k for k, v in language_id_map.items()}
+        language_name = id_to_language_map.get(language_id, "")
+        return language_name
