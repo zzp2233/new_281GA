@@ -7,6 +7,7 @@ from openpyxl import load_workbook
 from pypinyin import pinyin, Style
 import libs.MakeFontBinFile as FontBin
 import libs.TableDeformation as TblDeform
+from libs import Autocfg
 
 saved_stdout = sys.stdout
 saved_stderr = sys.stderr
@@ -204,9 +205,14 @@ def GenerateWordsPublicFile(inputList):
 
     print('#include "ute_multi_language.h"\n')
 
+    autocfg = Autocfg.Autocfg()
+
     for lang in inputList:
         lang_array = lang["name"].split()[0].strip()
+        langID = autocfg.get_language_name_by_id(lang_array.lower())
+        print('#if SCREEN_TITLE_MULTIPLE_%s_LANGUAGE_SUPPORT\n' % (langID))
         print('#include "ute_multi_language_%s.h"\n' % (lang_array.lower())) #extern const char * const i18n_zh[];
+        print('#endif\n')
 
 def GenerateWordsUtf8Array(xlsFullFilePath, sLanguage, languageDesc, column, rowStart):
     # 设置语言环境

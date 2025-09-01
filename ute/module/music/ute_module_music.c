@@ -81,7 +81,6 @@ void uteModuleMusicInit(void)
 void uteModuleMusicSetPlayerPaused(bool isPaused,ute_module_music_play_channel_t chn)
 {
     uteModuleMusicData.isPaused = isPaused;
-    bt_set_music_sta(!isPaused);
     UTE_MODULE_LOG(UTE_LOG_MUSIC_LVL, "%s,.isPaused=%d", __func__, uteModuleMusicData.isPaused);
 }
 

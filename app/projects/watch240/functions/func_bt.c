@@ -702,7 +702,7 @@ compo_form_t *func_bt_form_create(void)
     uint16_t artist_size_leng = 0;
     uteModuleMusicGetPlayerTitle((uint8_t *)title_buf,&title_size_leng);
     uteModuleMusicGetPlayerArtistSize((uint8_t *)artist_buf,&artist_size_leng);
-    if(!uteModuleCallBtIsConnected() && !ble_is_connect())
+    if(!bt_a2dp_profile_completely_connected() && !ble_is_connect())
     {
         memset(title_buf,0,sizeof(title_buf));
         snprintf(title_buf,sizeof(title_buf),"%s",i18n[STR_VOICE_BT_NOT_CONNECT]);
@@ -748,22 +748,18 @@ compo_form_t *func_bt_form_create(void)
     compo_setid(btn, COMPO_ID_BTN_NEXT);
     compo_button_set_pos(btn, 290+21, 214+23);
 
-    if(ble_is_connect())
-    {
-        bt_cb.music_playing = !uteModuleMusicGetPlayerPaused();
-    }
-    if(!uteModuleCallBtIsConnected() && !ble_is_connect())
+    if(!bt_a2dp_profile_completely_connected() && !ble_is_connect())
     {
         btn = compo_button_create_by_image(frm, UI_BUF_I341001_13_MUSIC_PLAY_NOT_CONNECTED_BIN);///灰色的暂停按钮
     }
     else
     {
-        btn = compo_button_create_by_image(frm, bt_cb.music_playing ? UI_BUF_I341001_13_MUSIC_PLAY_BIN : UI_BUF_I341001_13_MUSIC_PAUSE_BIN);///暂停 播放
+        btn = compo_button_create_by_image(frm, !uteModuleMusicGetPlayerPaused() ? UI_BUF_I341001_13_MUSIC_PLAY_BIN : UI_BUF_I341001_13_MUSIC_PAUSE_BIN);///暂停 播放
     }
     compo_setid(btn, COMPO_ID_BTN_PLAY);
     compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, 170+122/2);
 
-    if(!uteModuleCallBtIsConnected() && !ble_is_connect())
+    if(!bt_a2dp_profile_completely_connected() && !ble_is_connect())
     {
         btn = compo_button_create_by_image(frm, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MIN_01_BIN);//////音量减 灰
     }
@@ -774,7 +770,7 @@ compo_form_t *func_bt_form_create(void)
     compo_setid(btn, COMPO_ID_BTN_VOL_DOWN);
     compo_button_set_pos(btn, 46+13,382+16);
 
-    if(!uteModuleCallBtIsConnected() && !ble_is_connect())
+    if(!bt_a2dp_profile_completely_connected() && !ble_is_connect())
     {
         btn = compo_button_create_by_image(frm, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MAX_01_BIN);///音量加 灰
     }
@@ -834,7 +830,7 @@ static void func_bt_music_refresh_disp(void)
         compo_textbox_set_visible(tilte_art_txt, true);
     }
 
-    if(!uteModuleCallBtIsConnected() && !ble_is_connect())
+    if(!bt_a2dp_profile_completely_connected() && !ble_is_connect())
     {
         compo_textbox_set(tilte_txt, i18n[STR_VOICE_BT_NOT_CONNECT]);
         compo_textbox_set_visible(tilte_art_txt, false);
@@ -850,7 +846,7 @@ static void func_bt_music_refresh_disp(void)
         }
     }
 
-    if(!uteModuleCallBtIsConnected() && !ble_is_connect())
+    if(!bt_a2dp_profile_completely_connected() && !ble_is_connect())
     {
         compo_button_set_bgimg(btn_play, UI_BUF_I341001_13_MUSIC_PLAY_NOT_CONNECTED_BIN);///灰色的暂停按钮
         compo_button_set_bgimg(btn_vol_up, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MAX_01_BIN);///灰色的音量+
@@ -858,7 +854,7 @@ static void func_bt_music_refresh_disp(void)
     }
     else
     {
-        compo_button_set_bgimg(btn_play,bt_cb.music_playing ? UI_BUF_I341001_13_MUSIC_PLAY_BIN : UI_BUF_I341001_13_MUSIC_PAUSE_BIN);///暂停 播放
+        compo_button_set_bgimg(btn_play,!uteModuleMusicGetPlayerPaused() ? UI_BUF_I341001_13_MUSIC_PLAY_BIN : UI_BUF_I341001_13_MUSIC_PAUSE_BIN);///暂停 播放
         compo_button_set_bgimg(btn_vol_up, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MAX_00_BIN);///音量+
         compo_button_set_bgimg(btn_vol_down, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MIN_00_BIN);///音量-
     }
@@ -2483,7 +2479,7 @@ static void func_bt_message_do(size_msg_t msg)
     switch (msg)
     {
         case MSG_CTP_CLICK:
-            if(!uteModuleCallBtIsConnected() && !ble_is_connect()) return;
+            if(!bt_a2dp_profile_completely_connected() && !ble_is_connect()) return;
             func_bt_button_click();                         //单击按钮
             break;
 
