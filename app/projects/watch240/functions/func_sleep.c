@@ -503,7 +503,7 @@ compo_form_t *func_sleep_form_create(void)
     compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 311);
 
     memset(buf,0,sizeof(buf));
-    if(sleep_data->fallAsSleepTime.hour)  ///是否有睡眠时长
+    if(sleep_data->fallAsSleepTime.hour || sleep_data->totalSleepMin)  ///是否有睡眠时长
     {
         snprintf(buf, sizeof(buf), "%02d:%02d",sleep_data->fallAsSleepTime.hour,sleep_data->fallAsSleepTime.min);///* 睡 点*/
     }
@@ -523,14 +523,14 @@ compo_form_t *func_sleep_form_create(void)
 
         snprintf(buf, sizeof(buf), "--:--");
     }
-    txt = compo_textbox_create(frm,strlen(buf));
+    txt = compo_textbox_create(frm, strlen(buf));
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_location(txt,30,382,85,50);
     compo_textbox_set_forecolor(txt, make_color(128, 128, 128));
     compo_textbox_set(txt, buf);
 
     memset(buf,0,sizeof(buf));
-    if(sleep_data->getUpSleepTime.hour)  ///是否有睡眠时长
+    if(sleep_data->getUpSleepTime.hour || sleep_data->totalSleepMin)  ///是否有睡眠时长
     {
         snprintf(buf, sizeof(buf), "%02d:%02d",sleep_data->getUpSleepTime.hour,sleep_data->getUpSleepTime.min);///* 起 点*/
     }
@@ -538,7 +538,7 @@ compo_form_t *func_sleep_form_create(void)
     {
         snprintf(buf, sizeof(buf), "--:--");
     }
-    txt = compo_textbox_create(frm,strlen(buf));
+    txt = compo_textbox_create(frm, strlen(buf));
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_right_align(txt, true);
     compo_textbox_set_location(txt,GUI_SCREEN_WIDTH-85-33,382,85,50);
@@ -555,7 +555,7 @@ compo_form_t *func_sleep_form_create(void)
         compo_shape_set_color(shape, make_color(0x2c,0x2c,0x2c));
     }*/
 
-    txt = compo_textbox_create(frm,strlen(i18n[STR_DEEP_SLEEP]));///* 深睡*/
+    txt = compo_textbox_create(frm, strlen(i18n[STR_DEEP_SLEEP]));///* 深睡*/
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_location(txt, 35, first_y, 160, 40);
     compo_textbox_set(txt, i18n[STR_DEEP_SLEEP]);
@@ -563,7 +563,7 @@ compo_form_t *func_sleep_form_create(void)
     pic = compo_picturebox_create(frm, UI_BUF_I341001_9_SLEEP_ICON_SLEEP_DEEP_SLEEP_BIN);
     compo_picturebox_set_pos(pic, 20, first_y + 16);
 
-    txt = compo_textbox_create(frm,strlen(i18n[STR_LIGHT_SLEEP]));///* 浅睡*
+    txt = compo_textbox_create(frm, strlen(i18n[STR_LIGHT_SLEEP]));///* 浅睡*
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_location(txt, 35, first_y + height_spacing, 160, 40);
     compo_textbox_set(txt, i18n[STR_LIGHT_SLEEP]);
@@ -571,7 +571,7 @@ compo_form_t *func_sleep_form_create(void)
     pic = compo_picturebox_create(frm, UI_BUF_I341001_9_SLEEP_ICON_SLEEP_LIGHT_SLEEP_BIN);
     compo_picturebox_set_pos(pic, 20, first_y + height_spacing + 16);
 
-    txt = compo_textbox_create(frm,strlen(i18n[STR_EYE_MOVE_SLEEP]));///* 快速眼动*/
+    txt = compo_textbox_create(frm, strlen(i18n[STR_EYE_MOVE_SLEEP]));///* 快速眼动*/
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_location(txt, 35, first_y + height_spacing*2, 160, 40);
     compo_textbox_set(txt, i18n[STR_EYE_MOVE_SLEEP]);
@@ -579,7 +579,7 @@ compo_form_t *func_sleep_form_create(void)
     pic = compo_picturebox_create(frm, UI_BUF_I341001_9_SLEEP_ICON_SLEEP_REM_BIN);
     compo_picturebox_set_pos(pic, 20, first_y + height_spacing*2 + 16);
 
-    txt = compo_textbox_create(frm,strlen(i18n[STR_ALWAKE_SLEEP]));///* 清醒*/
+    txt = compo_textbox_create(frm, strlen(i18n[STR_ALWAKE_SLEEP]));///* 清醒*/
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_location(txt, 35, first_y + height_spacing*3, 160, 40);
     compo_textbox_set(txt, i18n[STR_ALWAKE_SLEEP]);
@@ -625,7 +625,7 @@ compo_form_t *func_sleep_form_create(void)
     {
         snprintf(buf, sizeof(buf), "--%s --%s", i18n[STR_HOUR], i18n[STR_MIN]);
     }
-    txt = compo_textbox_create(frm,strlen(buf));
+    txt = compo_textbox_create(frm, strlen(buf));
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_location(txt, 207, first_y+height_spacing, 140, 40);
     compo_textbox_set_right_align(txt, true);

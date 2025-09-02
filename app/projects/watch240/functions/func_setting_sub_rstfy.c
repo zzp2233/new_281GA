@@ -322,8 +322,8 @@ static void func_set_sub_rstfy_message(size_msg_t msg)
             break;
 
 
-        case KU_DELAY_BACK:
-            break;
+//        case KU_DELAY_BACK:
+//            break;
 
         default:
             func_message(msg);

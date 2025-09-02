@@ -3374,6 +3374,24 @@ static void func_heartrate_message(size_msg_t msg)
             break;
         case MSG_SYS_1S:
             break;
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+        case MSG_CTP_SHORT_RIGHT:
+        case KU_BACK:
+        case KU_DELAY_BACK:
+        {
+            if(f_heartrate->heart_state == HEART_STA_TESTING)
+            {
+                f_heartrate->heart_state = HEART_STA_IDLE;
+                uteModuleHeartStopSingleTesting(TYPE_HEART);
+                func_heart_layout_init(f_heartrate->heart_state);
+            }
+            else
+            {
+                func_message(msg);
+            }
+        }
+        break;
+#endif
         default:
             func_message(msg);
             break;

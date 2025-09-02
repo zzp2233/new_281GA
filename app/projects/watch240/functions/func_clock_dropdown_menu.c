@@ -414,11 +414,11 @@ static void func_clock_sub_dropdown_disturb_pic_update(void)
     {
         if (scheduleOldState)
         {
-            sys_cb.disturd_adl = 1;
+            sys_cb.disturd_tim = 1;
         }
         else
         {
-            sys_cb.disturd_tim = 1;
+            sys_cb.disturd_adl = 1;
         }
         compo_button_set_bgimg(disturb_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_BLUE_DO_NOT_DISTURB_BIN);
         //uteModuleNotDisturbSetOpenStatus(sys_cb.disturd_adl);
@@ -549,6 +549,8 @@ compo_form_t *func_clock_dropdown_menu_form_create(void)
 //    f_clk->sub_frm = frm;
 //    f_clk->masklayer = masklayer;
 }
+
+bool savingState = false;
 static void func_clock_sub_dropdown_click_handler(void)
 {
     int id = compo_get_button_id();
@@ -618,21 +620,17 @@ static void func_clock_sub_dropdown_click_handler(void)
         break;
 #if UTE_MODULE_POWER_SAVING_SUPPORT
         case COMPO_ID_BTN_POWER_SAVE:
-            if(uteModuleGuiCommonGetPowerSavingModeOpen())
+            if (uteModuleGuiCommonGetPowerSavingModeOpen())
             {
                 uteModuleGuiCommonSetPowerSavingModeOpen(false);
-//                tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
+                tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
             }
             else
             {
-                uteModuleGuiCommonSetPowerSavingModeOpen(true);
-//#if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
-//                if (!uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_SAVING))
-//#endif
-//                {
-//                    tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
-//                }
+                savingState = true;
+                //uteModuleGuiCommonSetPowerSavingModeOpen(true);
             }
+            //tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
 #if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
             if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_SAVING))
             {
@@ -640,7 +638,6 @@ static void func_clock_sub_dropdown_click_handler(void)
                 uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
             }
 #endif
-            tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
             get_saving_mode_update();
             break;
 #endif

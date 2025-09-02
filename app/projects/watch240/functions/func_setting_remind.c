@@ -16,6 +16,7 @@
 typedef struct f_setting_remind_t_
 {
     bool click_state;
+    bool saving_state;
     u32 tick;
 } f_setting_remind_t;
 
@@ -27,6 +28,7 @@ enum
 };
 
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+extern bool savingState;
 compo_form_t *func_setting_remind_form_create(void)
 {
     compo_form_t *frm = compo_form_create(true);
@@ -150,7 +152,7 @@ compo_form_t *func_setting_remind_form_create(void)
         compo_textbox_set_multiline(textbox, true);
         widget_text_set_ellipsis(textbox->txt, false);
         compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT/5*2, 328, 240);
-        if(uteModuleGuiCommonGetPowerSavingModeOpen())
+        if (savingState)//(uteModuleGuiCommonGetPowerSavingModeOpen())
         {
             compo_textbox_set(textbox, i18n[STR_POWER_SAVE_TIP]);
         }
@@ -182,15 +184,13 @@ static void func_setting_remind_click(void)
             {
                 uteModuleSettingRemindSetNotNeedShowId(uteModuleSettingRemindGetRemindId());
             }
-//            if (uteModuleSettingRemindGetRemindId() == SETTING_REMIND_ID_SAVING)
-//            {
-//                if(!uteModuleGuiCommonGetPowerSavingModeOpen())
-//                {
-//                    uteModuleGuiCommonSetPowerSavingModeOpen(true);
-//                    tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
-//                    //uteTaskGuiStartScreen(FUNC_SAVING_SUB_SHOW, 0, __func__);
-//                }
-//            }
+            if (savingState && \
+                (uteModuleSettingRemindGetRemindId() == SETTING_REMIND_ID_SAVING))
+            {
+                uteModuleGuiCommonSetPowerSavingModeOpen(true);
+                tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
+                //uteTaskGuiStartScreen(FUNC_SAVING_SUB_SHOW, 0, __func__);
+            }
             func_back_to();
         }
         break;
@@ -255,6 +255,7 @@ static void func_setting_remind_enter(void)
 static void func_setting_remind_exit(void)
 {
     func_cb.last = FUNC_SETTING_REMIND;
+    savingState = false;
     //task_stack_remove(FUNC_SETTING_REMIND);
 }
 
