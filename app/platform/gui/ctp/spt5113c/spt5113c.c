@@ -397,7 +397,9 @@ static bool spt5113c_firmware_update(void)
     UPDATE_INFO("\r\n#######################plxc spt5113c firmware update#######################\r\n");
 
     //reset
+#if !UTE_DRV_CTP_SPT5113C_REUSE_SCREEN_RESET_SUPPORT
     spt5113c_reset();
+#endif
     UPDATE_INFO("# spt5113c reset.\r\n");
 
     spt5113c_is_init = true;

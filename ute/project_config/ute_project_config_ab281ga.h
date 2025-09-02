@@ -63,6 +63,9 @@
 
 #define UTE_DRV_CTP_SELECT              CTP_SPT5113C
 
+//TP 复用屏幕复位
+#define UTE_DRV_CTP_SPT5113C_REUSE_SCREEN_RESET_SUPPORT 1
+
 /*! 屏最大亮度百分比 dengli.lu, 2021-10-29  */
 #define DEFAULT_BACK_LIGHT_PERCENT_MAX 100
 

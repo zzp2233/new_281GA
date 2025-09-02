@@ -47,12 +47,25 @@ static const gui_init_param_t tbl_gui_init_param =
     .font_hspace = GUI_FONT_H_SPACE,
 };
 
+#if (CTP_SELECT == CTP_SPT5113C) && UTE_DRV_CTP_SPT5113C_REUSE_SCREEN_RESET_SUPPORT
+static co_timer_t tp_init_delay_timer;
+static void tp_init_delay_timer_callback(co_timer_t *timer, void *param)
+{
+    ctp_init();
+}
+#endif
+
 //GUI相关初始化
 void gui_init(void)
 {
     power_gate_3v3_on();
+#if (CTP_SELECT == CTP_SPT5113C) && UTE_DRV_CTP_SPT5113C_REUSE_SCREEN_RESET_SUPPORT
+    tft_init();
+    ctp_init();
+#else
     ctp_init();
     tft_init();
+#endif
     // uteDrvScreenCommonInit();
 #if FLASH_EXTERNAL_EN
     bsp_spi1flash_init();
@@ -114,8 +127,13 @@ void gui_wakeup(void)
     {
         power_gate_3v3_on();
         //tft_init();
+#if (CTP_SELECT == CTP_SPT5113C) && UTE_DRV_CTP_SPT5113C_REUSE_SCREEN_RESET_SUPPORT
+        co_timer_set(&tp_init_delay_timer, 200, TIMER_ONE_SHOT, LEVEL_LOW_PRI, tp_init_delay_timer_callback, NULL);
+        tft_init();
+#else
         ctp_init();
         tft_init();
+#endif
         gui_widget_refresh();
         // uteDrvScreenCommonInit();
         sys_cb.gui_sleep_sta = 0;
