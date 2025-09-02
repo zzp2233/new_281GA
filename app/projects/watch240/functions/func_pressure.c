@@ -2232,7 +2232,7 @@ static void func_pressure_process(void)
 
 static void func_pressure_message(size_msg_t msg)
 {
-    //f_pressure_t *f_pressure = (f_pressure_t *)func_cb.f_cb;
+    f_pressure_t *f_pressure = (f_pressure_t *)func_cb.f_cb;
 
     switch (msg)
     {
@@ -2241,7 +2241,24 @@ static void func_pressure_message(size_msg_t msg)
         case MSG_CTP_CLICK:
             func_pressure_button_click();
             break;
-
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+        case MSG_CTP_SHORT_RIGHT:
+        case KU_BACK:
+        case KU_DELAY_BACK:
+        {
+            if(f_pressure->press_state == PRESS_STA_TESTING)
+            {
+                f_pressure->press_state = PRESS_STA_IDLE;
+                uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
+                func_press_layout_init(f_pressure->press_state);
+            }
+            else
+            {
+                func_message(msg);
+            }
+        }
+        break;
+#endif
         default:
             func_message(msg);
             break;
