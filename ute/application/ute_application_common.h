@@ -39,6 +39,8 @@
 #define UTE_MODULE_FILESYSTEM_RESTART_INFO_DIR "restartInfo"
 /*!写入客户定制参数 wuhuowang, 2022-11-18  */
 #define UTE_MODULE_FILESYSTEM_SYSTEMPARM_CUSTOMINFO  "systemparam/custominfo"
+/*!在线表盘最后写入位置,wang.luo 2025-09-01 */
+#define UTE_MODULE_FILESYSTEM_WATCHONLINE_LAST_INDEX  "systemparam/writeIndex"
 
 /*快捷开关表! zn.zeng, 2021-08-24  */
 #define    QUICK_SWITCH_FINDBAND   0x01000000

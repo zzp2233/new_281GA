@@ -390,6 +390,9 @@ void uteModuleWatchOnlineReadyStart(void)
     {
         uteModulePlatformRestartTimer(&uteModuleWatchOnlineWaitingStartTimerPointer,100);
     }
+#if UTE_MODULE_WATCHONLINE_WRITE_INDEX_AUTO_SUPPORT
+    uteModuleWatchOnlineWriteIndexAutoConfirm();
+#endif
     UTE_MODULE_LOG(UTE_LOG_WATCHONLINE_LVL,"%s,.writeWatchIndex=%d,supportMultipleMaxCnt=%d",__func__,uteModuleWatchOnlineData.writeWatchIndex,uteModuleWatchOnlineData.supportMultipleMaxCnt);
     if (uteModuleWatchOnlineData.writeWatchIndex >= UTE_MODULE_WATCHONLINE_MULTIPLE_MAX_CNT)
     {
@@ -606,6 +609,18 @@ uint8_t uteModuleWatchOnLineTSyncComplete(void)
         uteModulePlatformFlashNorWrite((uint8_t *)&watchConfig, uteModuleWatchOnlineMultipleBaseAddress[uteModuleWatchOnlineData.writeWatchIndex], watchConfigSize);
 #if ((UTE_MODULE_WATCHONLINE_MULTIPLE_MAX_CNT != 1))
         uteModuleGuiCommonSetCurrWatchIndex(uteModuleWatchOnlineGetWatchindex(uteModuleWatchOnlineData.writeWatchIndex) + UTE_MODULE_SCREENS_WATCH_CNT_MAX - 1);
+#if UTE_MODULE_WATCHONLINE_WRITE_INDEX_AUTO_SUPPORT
+        if (watchConfig.snNo != UTE_MODULE_WATCH_PHOTO_DEFAULT_ID)
+        {
+            uteModuleWatchOnlineData.lastWriteWatchIndex = uteModuleWatchOnlineData.writeWatchIndex;
+            void *file;
+            if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_WATCHONLINE_LAST_INDEX, &file, FS_O_WRONLY | FS_O_CREAT | FS_O_TRUNC))
+            {
+                uteModuleFilesystemWriteData(file, &uteModuleWatchOnlineData.lastWriteWatchIndex, 1);
+                uteModuleFilesystemCloseFile(file);
+            }
+        }
+#endif
 #else
         uteModuleGuiCommonSetCurrWatchIndex(UTE_MODULE_SCREENS_WATCH_CNT_MAX + uteModuleWatchOnlineData.writeWatchIndex);
 #endif
@@ -1243,6 +1258,9 @@ void uteModuleWatchOnlineStartSyncPhoto(uint8_t *data)
     }
     else
     {
+#if UTE_MODULE_WATCHONLINE_WRITE_INDEX_AUTO_SUPPORT
+        uteModuleWatchOnlineSetWillUpdateDataIndex(UTE_MODULE_WATCHONLINE_PHOTO_WATCH_DEFAULT_INDEX);
+#endif
         uteModuleWatchOnlineData.isStartReceivePhoto = true;
         uteModuleWatchOnlineData.photoWatchPictureIndex = data[2] >= UTE_MODULE_WATCH_PHOTO_MAX_PICTURE_CNT ? 0 : data[2];
         uteModuleWatchOnlineData.photoWatchIndex = uteModuleWatchOnlineData.writeWatchIndex;
@@ -1261,6 +1279,67 @@ void uteModuleWatchOnlineSetStartReceivePhoto(bool isStart)
     uteModuleWatchOnlineData.isStartReceivePhoto = isStart;
 }
 
+#endif
+
+#if UTE_MODULE_WATCHONLINE_WRITE_INDEX_AUTO_SUPPORT
+uint8_t uteModuleWatchOnlineFindAvailableIndex(void)
+{
+    int watchConfigSize = sizeof(watchConfig_t);
+    watchConfig_t watchConfig;
+    for (uint8_t i = 0; i < UTE_MODULE_WATCHONLINE_MULTIPLE_MAX_CNT; i++)
+    {
+        // 跳过PHOTO_WATCH专用位置
+        if (i == UTE_MODULE_WATCHONLINE_PHOTO_WATCH_DEFAULT_INDEX)
+        {
+            continue;
+        }
+        uteModulePlatformFlashNorRead((uint8_t *)&watchConfig, uteModuleWatchOnlineMultipleBaseAddress[i], watchConfigSize);
+        if (watchConfig.isWatchVaild)
+        {
+            return i;
+        }
+    }
+    return 0xff; // 表示没有可用位置
+}
+
+/**
+ * @brief        自动确认在线表盘写入Index
+ * @details
+ * @return       void*
+ * @author       Wang.Luo
+ * @date         2025-09-01
+ */
+void uteModuleWatchOnlineWriteIndexAutoConfirm(void)
+{
+    uint8_t index = uteModuleWatchOnlineFindAvailableIndex();
+    UTE_MODULE_LOG(UTE_LOG_WATCHONLINE_LVL, "%s,index=%d", __func__, index);
+    if (index == 0xff || index >= UTE_MODULE_WATCHONLINE_MULTIPLE_MAX_CNT)
+    {
+        void *file;
+        if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_WATCHONLINE_LAST_INDEX, &file, FS_O_RDONLY))
+        {
+            uteModuleFilesystemReadData(file, &uteModuleWatchOnlineData.lastWriteWatchIndex, 1);
+            uteModuleFilesystemCloseFile(file);
+        }
+        uint8_t start_index = (uteModuleWatchOnlineData.lastWriteWatchIndex + 1) % UTE_MODULE_WATCHONLINE_MULTIPLE_MAX_CNT;
+        index = start_index;
+        UTE_MODULE_LOG(UTE_LOG_WATCHONLINE_LVL, "%s,index=%d,start_index=%d", __func__, index, start_index);
+        for (uint8_t i = 0; i < UTE_MODULE_WATCHONLINE_MULTIPLE_MAX_CNT; i++)
+        {
+            if (index != UTE_MODULE_WATCHONLINE_PHOTO_WATCH_DEFAULT_INDEX)
+            {
+                break;
+            }
+            index = (index + 1) % UTE_MODULE_WATCHONLINE_MULTIPLE_MAX_CNT;
+            if (index == start_index)
+            {
+                break;
+            }
+        }
+    }
+    uteModuleWatchOnlineSetWillUpdateDataIndex(index);
+    UTE_MODULE_LOG(UTE_LOG_WATCHONLINE_LVL, "%s,writeWatchIndex=%d", __func__, uteModuleWatchOnlineData.writeWatchIndex);
+}
 #endif
 
 /**

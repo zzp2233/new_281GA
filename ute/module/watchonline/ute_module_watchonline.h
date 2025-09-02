@@ -87,6 +87,9 @@ typedef struct
     photoWatchConfig_t photoWatchConfig[UTE_MODULE_WATCH_PHOTO_MAX_PICTURE_CNT];
     watchConfig_t ReceivePhotoHead;
 #endif
+#if UTE_MODULE_WATCHONLINE_WRITE_INDEX_AUTO_SUPPORT
+    uint8_t lastWriteWatchIndex;
+#endif
 } ute_module_watchonline_data_t;
 void uteModuleWatchOnlineDataInit(void);
 uint32_t uteModuleWatchOnlineGetBaseAddress(uint8_t index);
@@ -139,6 +142,9 @@ bool uteModuleWatchOnlineIsHasPhoto(void);
 void uteModuleWatchOnlineGetCurrPhotoWatchConfig(photoWatchConfig_t *config);
 #endif
 void uteModuleWatchOnlineSetInfo(uint8_t *data);
+#if UTE_MODULE_WATCHONLINE_WRITE_INDEX_AUTO_SUPPORT
+void uteModuleWatchOnlineWriteIndexAutoConfirm(void);
+#endif
 #endif
 #endif //_UTE_MODULE_WATCHONLINE_H_
 
