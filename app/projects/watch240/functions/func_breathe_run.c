@@ -215,9 +215,9 @@ const uint32_t countdown_pic [3]=
 #define PIC_BG_MAX_SIZE   232
 #define PIC_BG_MIN_SIZE   156
 
-#define BREATHE_DAST      6  // 次数快
+#define BREATHE_DAST      8  // 次数快
 #define BREATHE_DURING    7  // 次数中
-#define BREATHE_SLOW      8  // 次数慢
+#define BREATHE_SLOW      6  // 次数慢
 
 //创建呼吸训练运行窗体
 compo_form_t *func_breathe_run_form_create(void)
