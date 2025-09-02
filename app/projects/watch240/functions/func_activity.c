@@ -2279,6 +2279,7 @@ static void func_activity_disp_handle(void)
 
 compo_form_t *func_activity_form_create(void)
 {
+    tft_set_temode(0);
 ///新建窗体和背景
     compo_form_t *frm = compo_form_create(true);
     char txt_buf[20];
@@ -3339,6 +3340,7 @@ static void func_activity_exit(void)
     {
         func_free(f_activity->ptm);
     }
+    tft_set_temode(DEFAULT_TE_MODE);
 }
 
 //活动记录功能
