@@ -1365,21 +1365,9 @@ static void func_mini_compo_card_click(void)
                 rect_t messure_rect = compo_cardbox_get_icon_absolute(card, 2);
                 if (abs_s(pt.x - messure_rect.x) * 2 <= (messure_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - messure_rect.y) * 2 <= (messure_rect.hei + CLICK_ICON_AREA_SIZE))
                 {
-                    uteModuleHeartStopSingleTesting(TYPE_HEART);
-                    if (uteModuleBloodoxygenIsTesting())
-                    {
-                        uteModuleBloodoxygenStopSingleTesting();///关闭测试
-                    }
-                    if(uteModuleEmotionPressureIsTesting())
-                    {
-                        uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
-                    }
                     uteModuleHeartStartSingleTesting(TYPE_HEART);
                 }
-                else
-                {
-                    func_jump = FUNC_HEARTRATE;
-                }
+                func_jump = FUNC_HEARTRATE;
 
             }
             break;
@@ -1389,21 +1377,9 @@ static void func_mini_compo_card_click(void)
                 rect_t messure_rect = compo_cardbox_get_icon_absolute(card, 2);
                 if (abs_s(pt.x - messure_rect.x) * 2 <= (messure_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - messure_rect.y) * 2 <= (messure_rect.hei + CLICK_ICON_AREA_SIZE))
                 {
-                    uteModuleHeartStopSingleTesting(TYPE_HEART);
-                    if (uteModuleBloodoxygenIsTesting())
-                    {
-                        uteModuleBloodoxygenStopSingleTesting();///关闭测试
-                    }
-                    if(uteModuleEmotionPressureIsTesting())
-                    {
-                        uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
-                    }
                     uteModuleBloodoxygenStartSingleTesting(); /// 开启测试
                 }
-                else
-                {
-                    func_jump = FUNC_BLOOD_OXYGEN;
-                }
+                func_jump = FUNC_BLOOD_OXYGEN;
 
             }
             break;
@@ -1413,22 +1389,9 @@ static void func_mini_compo_card_click(void)
                 rect_t messure_rect = compo_cardbox_get_icon_absolute(card, 2);
                 if (abs_s(pt.x - messure_rect.x) * 2 <= (messure_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - messure_rect.y) * 2 <= (messure_rect.hei + CLICK_ICON_AREA_SIZE))
                 {
-                    uteModuleHeartStopSingleTesting(TYPE_HEART);
-                    if (uteModuleBloodoxygenIsTesting())
-                    {
-                        uteModuleBloodoxygenStopSingleTesting();///关闭测试
-                    }
-                    if(uteModuleEmotionPressureIsTesting())
-                    {
-                        uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
-                    }
                     uteModuleEmotionPressureStartSingleTesting(false);
                 }
-                else
-                {
-                    func_jump = FUNC_PRESSURE;
-                }
-
+                func_jump = FUNC_PRESSURE;
             }
             break;
 
@@ -1888,17 +1851,7 @@ static void func_mini_compo_card_enter(void)
 
 static void func_mini_compo_card_exit(void)
 {
-    uteModuleHeartStopSingleTesting(TYPE_HEART);
-    if (uteModuleBloodoxygenIsTesting())
-    {
-        uteModuleBloodoxygenStopSingleTesting();///关闭测试
-    }
-    if(uteModuleEmotionPressureIsTesting())
-    {
-        uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
-    }
     func_cb.last = FUNC_MINI_COMPO_CARD;
-
     tft_set_temode(DEFAULT_TE_MODE);
 }
 

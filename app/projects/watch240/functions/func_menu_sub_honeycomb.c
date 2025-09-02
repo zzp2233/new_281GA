@@ -542,7 +542,7 @@ compo_form_t *func_menu_sub_honeycomb_form_create(void)
     compo_iconlist_t *iconlist = NULL;
     //新建窗体
     compo_form_t *frm = compo_form_create(false);       //菜单一般创建在底层
-#if UTE_MODULE_SCREENS_WOMEN_HEALTH_SUPPORT
+#if (UTE_MODULE_SCREENS_WOMEN_HEALTH_SUPPORT && !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT)
     if(uteModuleMenstrualCycleIsOpen())
     {
         tbl_menu_honeycomb[MENU_HC_CNT-1].func_sta = FUNC_WOMEN_HEALTH;

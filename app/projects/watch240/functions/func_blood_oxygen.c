@@ -2444,6 +2444,15 @@ static void func_blood_oxygen_enter(void)
     func_cb.flag_animation = false;
 #endif
 #endif
+
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    if(uteModuleBloodoxygenIsTesting())//小组件主动测量
+    {
+        f_bo->blood_oxygen_state = BO_STA_TESTING;
+        func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
+    }
+#endif
+
 }
 
 //退出血氧功能

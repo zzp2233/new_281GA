@@ -215,9 +215,9 @@ const uint32_t countdown_pic [3]=
 #define PIC_BG_MAX_SIZE   232
 #define PIC_BG_MIN_SIZE   156
 
-#define BREATHE_DAST      6  // 次数快
+#define BREATHE_DAST      8  // 次数快
 #define BREATHE_DURING    7  // 次数中
-#define BREATHE_SLOW      8  // 次数慢
+#define BREATHE_SLOW      6  // 次数慢
 
 //创建呼吸训练运行窗体
 compo_form_t *func_breathe_run_form_create(void)
@@ -340,7 +340,7 @@ static void func_breathe_run_disp_handle(void)
             compo_picturebox_set_size(picbox,f_breathe_run->pic_size,f_breathe_run->pic_size);
             compo_picturebox_set_rotation(picbox,f_breathe_run->rotate_data);
 
-            if(f_breathe_run->count_finish == f_breathe_run->mode)
+            if(f_breathe_run->count_finish == f_breathe_run->mode*(sys_cb.breathe_duration/60000))
             {
                 f_breathe_run->run_state = BREATHE_FINISH;
             }
@@ -980,7 +980,9 @@ static void func_breathe_run_message(size_msg_t msg)
         case KU_DELAY_BACK:
             uteTaskGuiStartScreen(FUNC_BREATHE, 0, __func__);
             break;
-
+        case MSG_CTP_SHORT_RIGHT:
+            func_switch_to(FUNC_BREATHE, FUNC_SWITCH_LR_ZOOM_RIGHT);
+            break;
         default:
             evt_message(msg);
             break;

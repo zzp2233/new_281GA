@@ -3438,6 +3438,12 @@ static void func_heartrate_enter(void)
     f_heartrate->touch_flag = true;
     func_cb.flag_animation = false;
     f_heartrate->heart_state = HEART_STA_IDLE;
+    if(bsp_sensor_hr_work_status())//小组件主动测量
+    {
+        f_heartrate->heart_state = HEART_STA_TESTING;
+        func_heart_layout_init(f_heartrate->heart_state);
+    }
+
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     f_heartrate_t *f_heartrate = (f_heartrate_t *)func_cb.f_cb;
     f_heartrate->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
