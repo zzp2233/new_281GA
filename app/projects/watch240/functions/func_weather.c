@@ -848,9 +848,9 @@ compo_form_t *func_weather_form_create(void)
     compo_textbox_set(txt, i18n[STR_FUTURE_WEATHER]);
     compo_textbox_set_align_center(txt, false);
 
-    for(int i = 1; i < (7 + 1); i++)
+    pageHei = 536;
+    for(int i = 1; i < 7; i++)
     {
-        pageHei = 536 + 68*i - 68;
         memset(str_buff, 0, sizeof(str_buff));
         if(get_weather_id[i] != WEATHER_TYPE_UNKNOWN)
         {
@@ -885,6 +885,8 @@ compo_form_t *func_weather_form_create(void)
         compo_textbox_set_align_center(txt, false);
         compo_textbox_set_right_align(txt, true);
         compo_textbox_set(txt, str_buff);
+
+        pageHei += 68;
     }
 
     //更新提醒
