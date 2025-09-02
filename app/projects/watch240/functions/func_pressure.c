@@ -2312,6 +2312,11 @@ static void func_pressure_enter(void)
     f_pressure_t *f_pressure = (f_pressure_t *)func_cb.f_cb;
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     f_pressure->press_state = PRESS_STA_IDLE;
+    if(uteModuleEmotionPressureIsTesting())//app、小组件主动测量
+    {
+        f_pressure->press_state = PRESS_STA_TESTING;
+        func_press_layout_init(f_pressure->press_state);
+    }
 #endif
 #if GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT
 
