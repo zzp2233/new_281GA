@@ -340,7 +340,7 @@ static void func_breathe_run_disp_handle(void)
             compo_picturebox_set_size(picbox,f_breathe_run->pic_size,f_breathe_run->pic_size);
             compo_picturebox_set_rotation(picbox,f_breathe_run->rotate_data);
 
-            if(f_breathe_run->count_finish == f_breathe_run->mode)
+            if(f_breathe_run->count_finish == f_breathe_run->mode*(sys_cb.breathe_duration/60000))
             {
                 f_breathe_run->run_state = BREATHE_FINISH;
             }
