@@ -701,6 +701,7 @@ static void func_clock_sub_dropdown_click_handler(void)
                 uteModuleLiftWristSetScheduled(false);
                 uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_CLOSE);
             }
+            uteModuleLiftWristRecordOpenStatus();
 #if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
             if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_WRIST))
             {

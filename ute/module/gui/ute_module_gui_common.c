@@ -21,7 +21,9 @@
 #include "ute_module_emotionPressure.h"
 #include "ute_module_appbinding.h"
 #include "ute_module_newFactoryTest.h"
-
+#if UTE_MODULE_SCREENS_SCREEN_LIFT_WRIST_HANDLE_SUPPORT
+#include "ute_module_liftwrist.h"
+#endif
 /*! gui的数据结构 zn.zeng, 2021-09-03  */
 ute_module_gui_common_t uteModuleGuiCommonData AT(.com_text.ute_gui_comdata);
 // void *displayOffTimerPointer;
@@ -1426,12 +1428,32 @@ void uteModuleGuiCommonSetPowerSavingModeOpen(bool isPowerSavingModeOpen)
 {
     uteModuleGuiCommonData.isPowerSavingOpen = isPowerSavingModeOpen;
 #if UTE_MODULE_SCREENS_SCREEN_LIFT_WRIST_HANDLE_SUPPORT
-    ute_quick_switch_t quick;
-    uteApplicationCommonGetQuickSwitchStatus(&quick);
-    quick.isTurnTheWrist = !isPowerSavingModeOpen;
-    uteModuleSportSaveHandScreenOnStepsTargetCnt(quick.isTurnTheWrist,uteModuleSportGetStepsTargetCnt());
-    uteApplicationCommonSetQuickSwitchStatus(&quick);
-    uteApplicationCommonSendQuickSwitchStatus();
+    if (uteModuleLiftWristGetOldScheduledOpenStatus() || uteModuleLiftWristGetOldOpenStatus())
+    {
+        ute_quick_switch_t quick;
+        uteApplicationCommonGetQuickSwitchStatus(&quick);
+        quick.isTurnTheWrist = !isPowerSavingModeOpen;
+        uteModuleSportSaveHandScreenOnStepsTargetCnt(quick.isTurnTheWrist,uteModuleSportGetStepsTargetCnt());
+        uteApplicationCommonSetQuickSwitchStatus(&quick);
+        uteApplicationCommonSendQuickSwitchStatus();
+        if (quick.isTurnTheWrist)
+        {
+            if(uteModuleLiftWristGetOldScheduledOpenStatus())
+            {
+                uteModuleLiftWristSetScheduled(true);
+            }
+            else
+            {
+                uteModuleLiftWristSetOpenStatus(true);
+            }
+        }
+        else
+        {
+            uteModuleLiftWristSetOpenStatus(false);
+            uteModuleLiftWristSetScheduled(false);
+            uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_CLOSE);
+        }
+    }
 #endif
     uteModuleGuiCommonSaveConfig();
 }
