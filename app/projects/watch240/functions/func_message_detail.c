@@ -77,7 +77,7 @@ static const f_message_detail_card_t message_card[]=
 {
     {
         .pic_x= -136,    .pic_y= -54,   .pic_w=44,    .pic_h=44,
-        .time_x= 18,   .time_y=-68,  .time_w=150,  .time_h=34,
+        .time_x= 18,   .time_y=-68,  .time_w=160,  .time_h=34,
         .msg_x=-156,   .msg_y=-5,   .msg_w=310,   .msg_h=82,
     },
 };
@@ -208,14 +208,23 @@ compo_form_t *func_message_detail_form_create(void)
         memset(time_buf,0,sizeof(time_buf));
         if(time_data.year != ute_msg->historyNotify[msgtype_show[u]].year || time_data.month != ute_msg->historyNotify[msgtype_show[u]].month)
         {
-            snprintf(time_buf,sizeof(time_buf), "%04d/%02d/%02d", //record_tbl[index].callTime.year,
-                     ute_msg->historyNotify[msgtype_show[u]].year,
-                     ute_msg->historyNotify[msgtype_show[u]].month,
-                     ute_msg->historyNotify[msgtype_show[u]].day);
+            if (time_data.year != ute_msg->historyNotify[msgtype_show[u]].year)
+            {
+                snprintf(time_buf,sizeof(time_buf), "%d/%d/%d", //record_tbl[index].callTime.year,
+                         ute_msg->historyNotify[msgtype_show[u]].year,
+                         ute_msg->historyNotify[msgtype_show[u]].month,
+                         ute_msg->historyNotify[msgtype_show[u]].day);
+            }
+            else
+            {
+                snprintf(time_buf,sizeof(time_buf), "%d/%d", //record_tbl[index].callTime.year,
+                         ute_msg->historyNotify[msgtype_show[u]].month,
+                         ute_msg->historyNotify[msgtype_show[u]].day);
+            }
         }
         else if(time_data.day > ute_msg->historyNotify[msgtype_show[u]].day && time_data.month == ute_msg->historyNotify[msgtype_show[u]].month)
         {
-            snprintf(time_buf,sizeof(time_buf), "%02d/%02d", //record_tbl[index].callTime.year,
+            snprintf(time_buf,sizeof(time_buf), "%d/%d", //record_tbl[index].callTime.year,
                      ute_msg->historyNotify[msgtype_show[u]].month,
                      ute_msg->historyNotify[msgtype_show[u]].day);
         }

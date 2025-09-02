@@ -419,7 +419,7 @@ static void func_menu_sub_skyrer_animation_update(void)
                 int idx1 = compo_rings_loop_icon_find_idx(rings, SKYRER_LOOP_ICON_NUM + i);
                 s16 x = SKYRER_CENX + tal_party[i].sgnx * ((SKYRER_ICON_SIZE_MAX >> 1) + 5);
                 s16 y = SKYRER_CENY + tal_party[i].sgny * ((SKYRER_ICON_SIZE_MAX >> 1) + 5);
-                compo_rings_set_location(rings, x, y, SKYRER_ICON_SIZE_MAX, SKYRER_ICON_SIZE_MAX, idx1);
+                compo_rings_set_location(rings, x, y, SKYRER_ICON_SIZE_MAX+12, SKYRER_ICON_SIZE_MAX+12, idx1);
             }
             func_cb.flag_animation = false;
         }
@@ -592,7 +592,7 @@ static void func_menu_sub_skyrer_update(compo_rings_t *rings, int32_t diff_angle
         int idx1 = compo_rings_loop_icon_find_idx(rings, SKYRER_LOOP_ICON_NUM + i);
         s16 x = SKYRER_CENX + tal_party[i].sgnx * ((SKYRER_ICON_SIZE_MAX >> 1) + 5);
         s16 y = SKYRER_CENY + tal_party[i].sgny * ((SKYRER_ICON_SIZE_MAX >> 1) + 5);
-        compo_rings_icon_t *icon = compo_rings_set_location(rings, x, y, SKYRER_ICON_SIZE_MAX, SKYRER_ICON_SIZE_MAX, idx1);
+        compo_rings_icon_t *icon = compo_rings_set_location(rings, x, y, SKYRER_ICON_SIZE_MAX+12, SKYRER_ICON_SIZE_MAX+12, idx1);
         compo_rings_page_time1_bg(rings, icon->widget, idx1 % MENU_SKYRER_CNT);
         compo_rings_page_time1_update(rings, x, y, SKYRER_ICON_SIZE_MAX, idx1 % MENU_SKYRER_CNT);
     }

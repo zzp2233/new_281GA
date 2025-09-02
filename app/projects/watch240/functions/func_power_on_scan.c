@@ -179,7 +179,7 @@ bool oraimoWatchAppBindingGetQRcodeData(char *getQRcodeLink, uint8_t *maxSizeQrC
     }
     uint8_t qrCodeLinkSize = *maxSizeQrCodeLink;
 
-    uint8_t macTmpChar[17];
+    uint8_t macTmpChar[18];
     uint8_t macTmp[6];
     uteModulePlatformGetBleMacAddress(macTmp);
     memset(macTmpChar, 0, sizeof(macTmpChar));
@@ -193,6 +193,7 @@ bool oraimoWatchAppBindingGetQRcodeData(char *getQRcodeLink, uint8_t *maxSizeQrC
             macTmpChar[i * 3 + 2] = ':';
         }
     }
+    macTmpChar[17] = '\0';
 
     // 生成随机码
     uint32_t random = uteModuleAppBindingGetQRcodeRandom();

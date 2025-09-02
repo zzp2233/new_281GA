@@ -699,8 +699,8 @@ compo_form_t *func_weather_form_create(void)
 
     ///背景图片
     picbox = compo_picturebox_create(frm, weather_bg);
-    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 976 / 2);
-    compo_picturebox_set_size(picbox, 368, 976);
+    compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 1030 / 2);
+    compo_picturebox_set_size(picbox, 368, 1030);
 //    compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
 //    compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y + GUI_SCREEN_HEIGHT - 24, GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT + 60);
 //    compo_shape_set_color(shape, make_color(84, 110, 130));
@@ -747,7 +747,7 @@ compo_form_t *func_weather_form_create(void)
     compo_textbox_set(txt, str_buff);
 
     txt = compo_textbox_create(frm, strlen(i18n[weather_list[get_weather_id[0]].txt_num]));
-    compo_textbox_set_pos(txt, 200, 202);
+    compo_textbox_set_location(txt, 200, 202, 150, 48);
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set(txt, i18n[weather_list[get_weather_id[0]].txt_num]);
 
@@ -757,7 +757,7 @@ compo_form_t *func_weather_form_create(void)
         txt = compo_textbox_create(frm, cityLen);
         compo_textbox_set_location(txt, 200, 60, 144, 50);
         compo_textbox_set_align_center(txt, false);
-        compo_textbox_set(txt, cityName);
+        compo_textbox_set(txt, (char *)cityName);
     }
 
     //更新时间
@@ -778,7 +778,14 @@ compo_form_t *func_weather_form_create(void)
         }
         else
         {
-            snprintf(str_buff, sizeof(str_buff), "%d/%d", weather_date.updateTime.month, weather_date.updateTime.day);
+            if (weather_date.updateTime.year == time.year)
+            {
+                snprintf(str_buff, sizeof(str_buff), "%d/%d", weather_date.updateTime.month, weather_date.updateTime.day);
+            }
+            else
+            {
+                snprintf(str_buff, sizeof(str_buff), "%d/%d/%d", weather_date.updateTime.year, weather_date.updateTime.month, weather_date.updateTime.day);
+            }
         }
     }
     else
@@ -884,10 +891,10 @@ compo_form_t *func_weather_form_create(void)
     txt = compo_textbox_create(frm, strlen(i18n[STR_PLEASE_APP_DATA]));
     compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, pageHei, 320, widget_text_get_max_height());
     compo_textbox_set(txt, i18n[STR_PLEASE_APP_DATA]);
-    compo_textbox_set_visible(txt, (weather_date.updateTime.day + 2) < time.day ? true : false);
+    compo_textbox_set_visible(txt, (weather_date.updateTime.day + 1) < time.day ? true : false);
 
     //服务商logo
-    pageHei = (weather_date.updateTime.day + 2) < time.day ? pageHei + 52 : pageHei + 22;
+    pageHei = (weather_date.updateTime.day + 1) < time.day ? pageHei + 52 : pageHei + 22;
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_12_WEATHER_ICON_LOGO01_BIN);
     compo_picturebox_set_pos(picbox, 282+24, pageHei);
 
@@ -896,9 +903,10 @@ compo_form_t *func_weather_form_create(void)
     compo_scroll_set_w_r(scroll, 10);
     compo_scroll_set_range(scroll, 96);
     compo_scroll_set_pos(scroll, 356, 78);
-    compo_scroll_set_color(scroll, COLOR_WHITE, make_color(51, 51, 51));
+    compo_scroll_set_color(scroll, COLOR_WHITE, 0xFEFE);//make_color(51, 51, 51));
     compo_scroll_set_value(scroll, 0);
     compo_scroll_set_edge_circle(scroll, true);
+    widget_set_alpha(scroll->scroll_bg, 64);
 
     if(func_cb.sta == FUNC_WEATHER)
     {

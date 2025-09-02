@@ -826,7 +826,7 @@ static void func_bt_music_refresh_disp(void)
     if(strcmp(artist_buf, f_bt->artist_buf_old) != 0 || artist_size_leng == 0) //歌手刷新
     {
         memcpy(f_bt->artist_buf_old, artist_buf, BT_ARTIST_BUF_LEN);
-        compo_textbox_set(tilte_txt, title_buf);
+        compo_textbox_set(tilte_art_txt, artist_buf);
         compo_textbox_set_visible(tilte_art_txt, true);
     }
 
@@ -838,7 +838,7 @@ static void func_bt_music_refresh_disp(void)
     else if(strcmp(title_buf, f_bt->title_buf_old) != 0 || title_size_leng == 0) //歌名刷新
     {
         memcpy(f_bt->title_buf_old, title_buf, BT_TITLE_BUF_LEN);
-        compo_textbox_set(tilte_art_txt, artist_buf);
+        compo_textbox_set(tilte_txt, title_buf);
         if(title_size_leng == 0)
         {
             compo_textbox_set(tilte_txt, i18n[STR_NOT_PLAYED]);

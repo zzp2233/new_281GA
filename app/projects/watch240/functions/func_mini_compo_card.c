@@ -1854,6 +1854,15 @@ static void func_mini_compo_card_message(size_msg_t msg)
             TRACE("focus_card[%d] to_y[%d]\n", f_mini_compo_card->focus_card, f_mini_compo_card->moveto_y);
             break;
 
+        case MSG_SYS_500MS:
+#if BT_ID3_TAG_EN
+            if (bt_a2dp_profile_completely_connected())
+            {
+                bt_music_paly_status_info();
+            }
+#endif
+            break;
+
         case KU_BACK:
         case KU_DELAY_BACK:
             func_switch_to(FUNC_CLOCK,sys_cb.switch_lr_left_mode_choose);
