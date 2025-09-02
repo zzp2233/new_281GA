@@ -3,6 +3,7 @@
 #include "ute_module_systemtime.h"
 #include "ute_language_common.h"
 #include "ute_module_watchonline.h"
+#include "ute_module_weather.h"
 
 #define TRACE_EN    0
 
@@ -300,6 +301,24 @@ void bsp_uitool_num_create(compo_form_t *frm, uitool_res_t *uitool_res, u32 res_
                 else if (uitool_res->bond_type == COMPO_BOND_HEARTRATE || uitool_res->bond_type == COMPO_BOND_BLOOD_OXYGEN)
                 {
                     compo_number_set_zero_replace(num, true);
+                }
+                else if (uitool_res->bond_type == COMPO_BOND_TEMPERATURE)
+                {
+                    ute_module_weather_data_t *weather_date = NULL;
+                    weather_date = ab_zalloc(sizeof(ute_module_weather_data_t));
+                    if (weather_date)
+                    {
+                        uteModuleWeatherGetData(weather_date);
+                    }
+                    if (weather_date->DayWeather[i] >> 8 == WEATHER_TYPE_UNKNOWN)
+                    {
+                        compo_number_set_zero_replace(num, true);
+                    }
+                    else
+                    {
+                        compo_number_set_zero_replace(num, false);
+                    }
+                    ab_free(weather_date);
                 }
 
                 compo_number_set_align(num, uitool_res->rsv);
