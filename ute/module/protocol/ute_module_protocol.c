@@ -2251,7 +2251,9 @@ void uteModuleProtocolWatchOnlineCtrl(uint8_t*receive,uint8_t length)
         response[0] = receive[0];
         response[1] = receive[1];
         response[2] = receive[2];
+#if !UTE_MODULE_WATCHONLINE_WRITE_INDEX_AUTO_SUPPORT
         uteModuleWatchOnlineSetWillUpdateDataIndex(receive[2]);
+#endif
         uteModuleProfileBleSendToPhone(&response[0], 3);
     }
 #if (UTE_MODULE_WATCHONLINE_MULTIPLE_MAX_CNT > 1)
@@ -3489,6 +3491,7 @@ const ute_module_protocol_cmd_list_t uteModuleProtocolCmdList[]=
     {.privateCmd = CMD_GET_EXERCISE_DATA,.publicCmd = CMD_GET_EXERCISE_DATA,.function = uteModuleProtocolGetExerciseData},
     {.privateCmd = CMD_SET_BT_NOTIFY,.publicCmd = CMD_SET_BT_NOTIFY,.function = uteModuleProtocolSetBTDisconnectNotify},
     {.privateCmd = CMD_CUSTOM_SETTING,.publicCmd=CMD_CUSTOM_SETTING,.function=uteModuleProtocolCustomSetting},
+    {.privateCmd = CMD_SET_WATCH,.publicCmd = CMD_SET_WATCH,.function = uteModuleProtocolWatchSetCtrl},
 };
 
 /**

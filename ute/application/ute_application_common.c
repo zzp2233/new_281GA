@@ -167,7 +167,7 @@ void uteApplicationCommonStartupSecond(void)
 #if (UTE_MODULE_SHIP_MODE_SUPPORT && UTE_MODULE_SHIP_MODE_ONLY_ALLOW_CHARGING_POWER_NO_SUPPORT)
     if (uteModuleShipModeIsShip())
     {
-        if (uteDrvBatteryCommonIsDelayDisplayCharger())
+        if (uteDrvBatteryCommonGetChargerPlug())
         {
             uteModuleShipModeExit();
         }

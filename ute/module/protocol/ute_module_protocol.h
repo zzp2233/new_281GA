@@ -124,6 +124,7 @@
 #define CMD_QUICK_REPLY_CTRL                0x52
 #define CMD_SET_BP_DN02_TEST                0x55
 #define CMD_GET_EXERCISE_DATA               0x58
+#define CMD_SET_WATCH                       0x59
 #define CMD_SET_BT_NOTIFY                   0x5A
 #define CMD_SET_BLOODSUGAR_TEST             0x5B
 #define CMD_SET_HRV_TEST                    0x5C

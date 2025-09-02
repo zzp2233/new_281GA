@@ -203,7 +203,7 @@ bool oraimoWatchAppBindingGetQRcodeData(char *getQRcodeLink, uint8_t *maxSizeQrC
         uteModuleAppBindingSetQRcodeRandom(random);
     }
 
-    int written = snprintf(getQRcodeLink, qrCodeLinkSize, "%s?%s&%s&%u",
+    int written = snprintf(getQRcodeLink, qrCodeLinkSize, "%s?%s&%s&%lu",
                            UTE_BINDING_QRENCODE_LINK, macTmpChar,
                            UTE_CUSTOM_DEVICE_MODEL, random);
     *maxSizeQrCodeLink = written;
