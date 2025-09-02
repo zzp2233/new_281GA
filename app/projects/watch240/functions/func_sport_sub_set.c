@@ -256,9 +256,9 @@ static compo_form_t *func_sport_sub_tip_form_create(SPORT_TIP type)
             break;
         case GPS_WORING:
         {
-            compo_textbox_t * textbox = compo_textbox_create(frm, 20);
+            compo_textbox_t * textbox = compo_textbox_create(frm, strlen(i18n[STR_LOCATING]));
             compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,132,320,46);
-            compo_textbox_set(textbox,"定位中...");
+            compo_textbox_set(textbox,i18n[STR_LOCATING]);
 
             compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_20_ALARM_CLOCK_CENCEL_BIN);
             compo_setid(btn, COMPO_ID_BTN_NO);
@@ -285,7 +285,7 @@ static compo_form_t *func_sport_sub_tip_form_create(SPORT_TIP type)
             break;
         case RECODE_FULL:
         {
-            compo_textbox_set(txt_remind,"空间不足，继续将覆盖未同步的数据。");
+            compo_textbox_set(txt_remind,i18n[STR_STORAGE_FULL]);
             compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_20_ALARM_CLOCK_CENCEL_BIN);
             compo_setid(btn, COMPO_ID_BTN_NO);
             compo_button_set_pos(btn, 24+156/2, 347+80/2);
