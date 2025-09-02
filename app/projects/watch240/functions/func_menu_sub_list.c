@@ -195,9 +195,9 @@ static compo_listbox_item_t tbl_menu_list[] =
 #endif
 #if UTE_MODULE_SCREENS_CALENDAER_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
     { .func_sta = FUNC_STYLE,                 .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PHOTO_BIN,           .str_idx= STR_STYLE}, //日历
+#endif
 #if APP_CUSTOM_REMIND_SETTING_SUPPORT
     {.func_sta = FUNC_REMIND_PRAYER,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PRAY_BIN,              .str_idx=STR_PRAYER_REMIND},         //祈祷
-#endif
 #endif
 };
 
@@ -870,7 +870,7 @@ compo_form_t *func_menu_sub_list_form_create(void)
             menu_idx = 1;
         }
 
-#if UTE_MODULE_SCREENS_WOMEN_HEALTH_SUPPORT
+#if (UTE_MODULE_SCREENS_WOMEN_HEALTH_SUPPORT && !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT)
         if(!uteModuleMenstrualCycleIsOpen())
         {
             for (int i=0; i<MENU_LIST_CNT; i++)
