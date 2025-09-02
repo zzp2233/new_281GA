@@ -55,6 +55,8 @@ typedef enum SPORT_TIP_T
     GPS_WORING,        //GPS获取定位
     GPS_FAIL_BACK,     //GPS获取位置失败退出
     GPS_FAIL_ENTER,    //GPS获取位置失败可进入
+    RECODE_FULL,       //已达最大条数
+
 } SPORT_TIP;
 
 static SET_MODE list_mode;
@@ -110,7 +112,7 @@ compo_form_t *func_sport_sub_set_form_create(void)
     compo_form_t *frm = compo_form_create(true);
     int heart_value = uteModuleHeartGetHeartValue();
     uint8_t sportType = uteModuleSportGetAPPSendGPSType();
-
+    uteModuleSportMoreSportsCalcSpaceSize();
     char txt_buf[20];
 
     ///设置标题栏
@@ -281,6 +283,18 @@ static compo_form_t *func_sport_sub_tip_form_create(SPORT_TIP type)
             f_sport_sub_set->sport_start = true;
             compo_textbox_set(txt_remind,i18n[STR_SPORT_TIP5]);
             break;
+        case RECODE_FULL:
+        {
+            compo_textbox_set(txt_remind,"空间不足，继续将覆盖未同步的数据。");
+            compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_20_ALARM_CLOCK_CENCEL_BIN);
+            compo_setid(btn, COMPO_ID_BTN_NO);
+            compo_button_set_pos(btn, 24+156/2, 347+80/2);
+
+            btn = compo_button_create_by_image(frm, UI_BUF_I341001_28_SET_CONFIRM_2_BIN);
+            compo_setid(btn, COMPO_ID_BTN_YES);
+            compo_button_set_pos(btn, 188 + 156 / 2, 347+80/2);
+        }
+        break;
     }
     f_sport_sub_set->sport_tip = type;
     __this = frm;
@@ -461,8 +475,8 @@ static void func_sport_main_page_click()
             }
             else
             {
-                //not enough memory
-                ;//空间不足
+                compo_form_destroy(__this);
+                func_cb.frm_main = func_sport_sub_tip_form_create(RECODE_FULL);
             }
 
 #endif
