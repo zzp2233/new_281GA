@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 中文(简体）
 *@author
-*@date   2025-08-29 14:50:56
+*@date   2025-09-02 15:40:14
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 

@@ -1519,11 +1519,20 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 97 + 184/2);
 
                 compo_textbox_t *txt_msg = compo_textbox_create(frm, strlen(str_buf));
-                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, 355, GUI_SCREEN_WIDTH/1.2, 80);//调整文本位置
+                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, 355, 328, 200);
+                compo_textbox_set_multiline(txt_msg, true);
                 compo_textbox_set(txt_msg, str_buf);
                 compo_textbox_set_forecolor(txt_msg, COLOR_RED);
-                compo_textbox_set_multiline(txt_msg,true);
-                widget_text_set_ellipsis(txt_msg->txt, false);
+                //widget_text_set_ellipsis(txt_msg->txt, false);
+                area_t txt_leng = widget_text_get_area(txt_msg->txt);
+                if(txt_leng.hei > 120)
+                {
+                    txt_leng.hei = 120;
+                }
+                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, 355, 328, txt_leng.hei);  //调整文本位置
+                compo_textbox_set_multiline(txt_msg, true);
+                compo_textbox_set_multiline_drag(txt_msg, true);
+                compo_textbox_set(txt_msg, str_buf);
                 ab_free(str_buf);
 #endif
             }

@@ -46,6 +46,9 @@ void uteModuleliftWristReadConfig(void)
     uteModuleliftWristData.endHourMin = readbuff[3] << 8 | readbuff[4];
     uteModuleliftWristData.isScheduledOpen = readbuff[5];
 
+    uteModuleliftWristOpenOldStatus = readbuff[0];
+    uteModuleliftWristScheduledOpenOldStatus = readbuff[5];
+
     // ute_quick_switch_t quick;
     // uteApplicationCommonGetQuickSwitchStatus(&quick);
     // quick.isLiftWrist = uteModuleliftWristData.isOpen;

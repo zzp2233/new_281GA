@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-29 14:50:55
+*@date   2025-09-02 15:40:13
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
