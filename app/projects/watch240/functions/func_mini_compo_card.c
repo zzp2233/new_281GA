@@ -693,12 +693,12 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     STR_RAINY_SHOWERS,     //16  },                //阵雨夜
                 };
                 //compo_cardbox_text_set_align_center(card, 4, false);
-                compo_cardbox_text_set_location(card, 4, 250 - CARD_WIDTH/2, 122-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set_forecolor(card, 4,make_color(0x66,0x66,0x66));
                 widget_text_set_right_align(card->text[4],true);
                 compo_cardbox_text_set(card, 4, i18n[weather_list[index]]);
-
-
+                area_t area_css = widget_text_get_area(card->text[4]);
+                u8 move_x = (area_css.wid < 40) ?  15 : 0;
+                compo_cardbox_text_set_location(card, 4, 250 - CARD_WIDTH/2 - move_x, 122-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 const u32 future_weather_icon[16] =
                 {
                     UI_BUF_I341001_12_WEATHER_WEATHER_00_UNKNOWEN_BIN,

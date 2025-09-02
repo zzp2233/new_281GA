@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-08-29 14:50:55
+*@date   2025-09-02 16:25:49
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -522,7 +522,7 @@ enum
     STR_DOWNLOAD_APP, // 扫码下载“oraimo health App”，并扫码配对
     STR_SPORT_TIP1, // 手表与APP连接断开，无法开启运动。
     STR_SPORT_TIP2, // 手表与APP连接断开，将无法记录运动轨迹
-    STR_SPORT_TIP3, // 请到开阔区域等待手机手机定位成功。
+    STR_SPORT_TIP3, // 请到开阔区域等待手机定位成功。
     STR_SPORT_TIP4, // 定位失败，无法开启运动。
     STR_SPORT_TIP5, // 定位成功之前将无法记录轨迹
     STR_QUICK_CARD, // 快捷卡片
@@ -559,6 +559,8 @@ enum
     STR_DISTURD_CLOSE, // 勿扰模式已关闭
     STR_EFFCT_TIME, // 生效时间
     STR_BINDING_ABOUT, // 1.在“oraimo Health”扫码连接设备, 或搜索“设备名”进行绑定。2.未下载应用，扫描二维码跳转App Store或Google Play应用商城下载应用。
+    STR_LOCATING, // 定位中...
+    STR_STORAGE_FULL, // 空间不足，继续将覆盖未同步的数据。
 };
 
 extern const char * const *i18n;

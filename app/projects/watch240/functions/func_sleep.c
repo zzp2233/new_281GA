@@ -474,7 +474,7 @@ compo_form_t *func_sleep_form_create(void)
     }
     txt = compo_textbox_create(frm,strlen(i18n[STR_HOUR]));
     compo_textbox_set_align_center(txt, false);
-    compo_textbox_set_location(txt, 141+12, 177+28/2, 50, 50);
+    compo_textbox_set_location(txt, 141+12, 177+28/2, 48, 50);
     compo_textbox_set_autoroll_mode(txt, 0);
     compo_textbox_set(txt, i18n[STR_HOUR]);
 
