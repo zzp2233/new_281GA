@@ -587,19 +587,9 @@ static void func_sport_sub_set_message(size_msg_t msg)
         case MSG_CTP_CLICK:
             func_sport_set_icon_click();                //单击图标
             break;
-        case MSG_CTP_SHORT_RIGHT:
-            if(page_type == SET_PAGE || page_type == TIP_PAGE)
-            {
-                compo_form_destroy(__this);
-                func_cb.frm_main = func_sport_sub_set_form_create();
-                return;
-            }
-            else
-            {
-                func_cb.sta = FUNC_SPORT;                        //右滑缓慢退出任务
-            }
-            break;
         case KU_BACK:
+        case KU_DELAY_BACK:
+        case MSG_CTP_SHORT_RIGHT:
             if(page_type == SET_PAGE || page_type == TIP_PAGE)
             {
                 compo_form_destroy(__this);
@@ -620,7 +610,16 @@ static void func_sport_sub_set_message(size_msg_t msg)
 static void func_sport_sub_set_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_sport_sub_set_list_t));
-    func_cb.frm_main = func_sport_sub_set_form_create();
+    extern u8 sport_target_page;
+    if(sport_target_page)
+    {
+        sport_target_page = 0;
+        func_cb.frm_main = func_sport_sub_target_form_create();
+    }
+    else
+    {
+        func_cb.frm_main = func_sport_sub_set_form_create();
+    }
 
     uteModuleHeartStartSingleTesting(TYPE_HEART);
     uteModuleGuiCommonDisplayOffAllowGoBack(false);
