@@ -617,8 +617,8 @@ static void func_bird_runing(void)
             static u8 temp = 0;
             if(temp != bird->score / 10)
             {
-                temp = bird->score / 10;
-                bird->move_speed = bird->move_speed + bird->score / 10;
+                temp = (bird->score / 10) > 4 ? 4 : (bird->score / 10);
+                bird->move_speed = bird->move_speed + temp;
             }
             //前管道视野消失，位置切换至下一个管道
             bird->pipe_x_pos =  bird->pipe_x1_pos;
