@@ -109,26 +109,42 @@ void gui_sleep(void)
 
 void gui_wakeup(void)
 {
-#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
-    if(uteModuleGuiCommonIsInScreenSaver())
-    {
-        if(uteModuleGuiCommonGetTempScreenId())
-        {
-            func_cb.sta = uteModuleGuiCommonGetTempScreenId();
-            uteModuleGuiCommonSetTempScreenId(FUNC_NULL);
-        }
-        else
-        {
-            func_directly_back_to();
-        }
-    }
-#endif
     if (sys_cb.gui_sleep_sta)
     {
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+        bool isScreenSaver = false;
+        if (uteModuleGuiCommonIsInScreenSaver())
+        {
+            if (uteModuleGuiCommonGetTempScreenId())
+            {
+                func_cb.sta = uteModuleGuiCommonGetTempScreenId();
+                uteModuleGuiCommonSetTempScreenId(FUNC_NULL);
+            }
+            else
+            {
+                func_directly_back_to();
+            }
+            isScreenSaver = true;
+        }
+#endif
         power_gate_3v3_on();
-        //tft_init();
 #if (CTP_SELECT == CTP_SPT5113C) && UTE_DRV_CTP_SPT5113C_REUSE_SCREEN_RESET_SUPPORT
-        co_timer_set(&tp_init_delay_timer, 200, TIMER_ONE_SHOT, LEVEL_LOW_PRI, tp_init_delay_timer_callback, NULL);
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+        if (isScreenSaver)
+        {
+            PORT_CTP_RST_H();
+            delay_ms(10);
+            PORT_CTP_RST_L();
+            delay_ms(12);
+            PORT_CTP_RST_H();
+            delay_ms(12);
+            ctp_init();
+        }
+        else
+#endif
+        {
+            co_timer_set(&tp_init_delay_timer, 200, TIMER_ONE_SHOT, LEVEL_LOW_PRI, tp_init_delay_timer_callback, NULL);
+        }
         tft_init();
 #else
         ctp_init();
