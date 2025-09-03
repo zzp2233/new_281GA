@@ -625,6 +625,7 @@ static void func_sport_set_icon_click()
     data_clean();
     func_cb.sta = FUNC_SPORT_SUB_SET;
 }
+u8 sport_target_page = 0;
 static void func_sport_sub_set_list_message(size_msg_t msg)
 {
     f_sport_sub_set_list_t*f_sport_sub_set_list = (f_sport_sub_set_list_t*)func_cb.f_cb;
@@ -633,6 +634,15 @@ static void func_sport_sub_set_list_message(size_msg_t msg)
     {
         case MSG_CTP_TOUCH:
             func_sport_set_time_touch_handle();
+            break;
+        case KU_BACK:
+        case KU_DELAY_BACK:
+            sport_target_page = 1;
+            func_switch_to(FUNC_SPORT_SUB_SET, FUNC_SWITCH_DIRECT);
+            break;
+        case MSG_CTP_SHORT_RIGHT:
+            sport_target_page = 1;
+            func_message(msg);
             break;
         case MSG_CTP_CLICK:
             if(id == COMPO_ID_BTN_SURE)
