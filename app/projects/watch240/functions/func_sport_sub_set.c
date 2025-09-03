@@ -79,30 +79,6 @@ typedef struct f_sport_sub_set_list_t_
     u32 tick;
 } f_sport_sub_set_list_t;
 
-bool sport_is_mult(int type)
-{
-    switch(type)
-    {
-        case SPORT_TYPE_RUNNING:
-        case SPORT_TYPE_CLIMBING:
-        case SPORT_TYPE_WALKING:
-        case SPORT_TYPE_TREADMILL:
-#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
-        case SPORT_TYPE_INDOOR_WALK:
-        case SPORT_TYPE_TRAIL_RUNNING:
-        case SPORT_TYPE_OUTDOOR_WALK:
-        case SPORT_TYPE_HIKING:
-        case SPORT_TYPE_MARATHON:
-#endif
-            return true;
-        case SPORT_TYPE_JUMP_ROPE://跳绳
-        case SPORT_TYPE_SWIMMING://游泳
-            return true;
-        default:
-            return false;
-    }
-}
-
 static compo_form_t* __this = NULL;
 static u8 page_type = 0;
 extern u32 func_sport_get_str(u8 sport_idx);
@@ -225,7 +201,8 @@ compo_form_t *func_sport_sub_target_form_create(void)
     compo_textbox_set(textbox,i18n[STR_CALORIE]);
 
     printf("czh line %d,type %d\n",__LINE__,sportsData.saveData.sportsType);
-    if(sport_is_mult(sportsData.saveData.sportsType))
+    u8 sport_type = uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType());
+    if(sport_type)
     {
         button = compo_button_create_by_image(frm,UI_BUF_I341001_3_EXERCISE_2_MOTION_TARGET_SETING_DIS_BIN);
         compo_button_set_pos(button,19 + 150 / 2,264 + 90 / 2);
