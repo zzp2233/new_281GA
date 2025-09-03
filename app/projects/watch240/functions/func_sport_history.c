@@ -138,12 +138,12 @@ void get_sport_history_time(u8 i,char *txt)
             }
         }
         memset(txt_buf,0,sizeof(txt_buf));
-        sprintf(txt_buf, "%02d:%02d", sportsDateHour, sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.min);
+        snprintf(txt_buf,sizeof(txt_buf), "%02d:%02d", sportsDateHour, sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.min);
     }
     else
     {
         memset(txt_buf,0,sizeof(txt_buf));
-        sprintf(txt_buf, "%02d/%02d", sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.month, sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.day);
+        snprintf(txt_buf,sizeof(txt_buf), "%02d/%02d", sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.month, sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.day);
     }
     memcpy(txt,txt_buf,sizeof(txt_buf));
 }
@@ -173,7 +173,6 @@ compo_form_t *func_sport_history_data_form_create(void)
     compo_listbox_set_sta_icon(listbox,UI_BUF_I341001_4_SPORTS_RECORD_NEXT_BIN,0);
     for(u8 i =0; i < COUNT; i++)
     {
-        widget_set_size(listbox->item_icon[i],70, 70);
         u8 mode = sportsHistoryRecordData.oneHistoryRecordData[i].sportsType;
         u8 index = uteModuleSportFindHundredSportIndexByMode(mode);
         int txt_index = (uteModuleSportGetCurrSportShowDataType(mode)!= NO_DATA) ? STR_KM :STR_KCAL;
@@ -181,7 +180,7 @@ compo_form_t *func_sport_history_data_form_create(void)
                     ? sportsHistoryRecordData.oneHistoryRecordData[i].sportCaloire : \
                     sportsHistoryRecordData.oneHistoryRecordData[i].sportDistanceInteger;
         memset(txt_buf,0,sizeof(txt_buf));
-        sprintf(txt_buf, "%d", value);
+        snprintf(txt_buf,sizeof(txt_buf), "%d", value);
         u8 len = (uteModuleSportGetCurrSportShowDataType(mode) == NO_DATA) ? strlen(txt_buf) :(strlen(txt_buf) + 2);
         compo_textbox_t *txt = compo_textbox_create_for_page(frm, listbox->page,strlen(i18n[txt_index]));
         compo_textbox_set_align_center(txt, false);
@@ -192,13 +191,21 @@ compo_form_t *func_sport_history_data_form_create(void)
         widget_set_location(widget_page, 270,98 + i*listbox->line_height_total, 180, 46);
         widget_page_scale_to(widget_page,180 * 0.8, 46 *0.8);
         txt = compo_textbox_create_for_page(frm, widget_page,6);
+        printf("sport_day = %d,now_day = %d\n",sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.day,time.day);
         if(sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.day == time.day)
         {
             u8 sportsDateHour = sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.hour;
             memset(txt_buf,0,sizeof(txt_buf));
-            sprintf(txt_buf, "%s", sportsDateHour,time.is12HourTime ? ((sportsDateHour > 11) ? i18n[STR_PM]:i18n[STR_AM]) : " ");
+            printf("sportsDateHour = %d,time.is12HourTime= %d\n",sportsDateHour,time.is12HourTime);
+            int index_txt = 0;
+            if(sportsDateHour,time.is12HourTime)
+            {
+                index_txt = (sportsDateHour > 11) ? STR_PM:STR_AM;
+            }
+            printf("index_txt = %d\n",index_txt);
+            snprintf(txt_buf,sizeof(txt_buf), "%s",i18n[index_txt]);
             compo_textbox_set_align_center(txt, false);
-            compo_textbox_set_location(txt,0,0,180, 46);
+            compo_textbox_set_location(txt,0,0, 180, 46);
             compo_textbox_set(txt, txt_buf);
         }
     }
@@ -322,7 +329,10 @@ static void func_sport_history_process(void)
             compo_textbox_set_location(textbox,26,move_y - 18,280,46);
 
             u8 COUNT = uteModuleSportsHistoryGetRecordTotalCnt();
-            compo_listbox_move(sport_history->listbox);
+            if(COUNT > 2)
+            {
+                compo_listbox_move(sport_history->listbox);
+            }
         }
         break;
         case PAGE_NO_DATA:
@@ -368,7 +378,7 @@ static void func_sport_history_message(size_msg_t msg)
     sport_history_t *sport_history = (sport_history_t *)func_cb.f_cb;
     compo_listbox_t *listbox = sport_history->listbox;
     u8 count = uteModuleSportsHistoryGetRecordTotalCnt();
-    if((page_type == PAGE_DATA))
+    if((page_type == PAGE_DATA) && count > 2)
     {
         if (compo_listbox_message(listbox, msg))
         {
