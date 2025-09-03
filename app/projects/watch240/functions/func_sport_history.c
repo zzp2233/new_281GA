@@ -50,11 +50,10 @@ enum
     COMPO_ID_LISTBOX,
 };
 
-static compo_listbox_item_t tbl_sport_history_list[40] =
+static compo_listbox_item_t tbl_sport_history_list[20] =
 {
 
 };
-#define HISTORY_MAX 7
 extern u32 func_sport_get_ui(u8 sport_idx);
 extern compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM];
 extern void func_sport_list_reorder(compo_listbox_item_t *sportList);
