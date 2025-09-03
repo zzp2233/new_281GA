@@ -1,6 +1,8 @@
 #include "include.h"
 #include "func.h"
 #include "func_menu.h"
+#include "ute_module_systemtime.h"
+#include "ute_module_menstrualcycle.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -395,9 +397,6 @@ static menu_hc_item_t tbl_menu_waterfall[] =
 #if UTE_MODULE_SCREENS_SETTING_SUPPORT
     {.func_sta=FUNC_SETTING,                  .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SETTINGS_BIN,              },  //设置
 #endif // UTE_MODULE_SCREENS_SETTING_SUPPORT
-#if UTE_MODULE_SCREENS_WOMEN_HEALTH_SUPPORT
-    {.func_sta=FUNC_WOMEN_HEALTH,             .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PERIOD_BIN,                },  //女性健康
-#endif // UTE_MODULE_SCREENS_WOMEN_HEALTH_SUPPORT
 #if APP_CUSTOM_REMIND_SETTING_SUPPORT
     {.func_sta = FUNC_REMIND_PRAYER,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PRAY_BIN,              },         //祈祷
 #endif
@@ -410,9 +409,9 @@ static menu_hc_item_t tbl_menu_waterfall[] =
 #if UTE_MODULE_SCREENS_FIND_PHNOE_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
     { .func_sta = FUNC_FINDPHONE,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FINDPHONE_BIN,      },  //找手机
 #endif
-#if UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
-    { .func_sta = FUNC_FLASHLIGHT,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FLASHLIGHT_BIN,    }, //手电筒
-#endif
+//#if UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
+//    { .func_sta = FUNC_FLASHLIGHT,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FLASHLIGHT_BIN,    }, //手电筒
+//#endif
 #if UTE_MODULE_SCREENS_CAMERA_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
     { .func_sta = FUNC_CAMERA,                .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PHOTO_BIN,         },//遥控拍照
 #endif
@@ -422,6 +421,10 @@ static menu_hc_item_t tbl_menu_waterfall[] =
 #if UTE_MODULE_SCREENS_CALENDAER_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
     { .func_sta = FUNC_CALENDAER,                 .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PHOTO_BIN,         }, //日历
 #endif
+#if UTE_MODULE_SCREENS_WOMEN_HEALTH_SUPPORT
+    {.func_sta=FUNC_WOMEN_HEALTH,             .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PERIOD_BIN,                },  //女性健康
+#endif
+
 };
 
 #elif GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT
@@ -758,9 +761,32 @@ compo_form_t *func_menu_sub_waterfall_form_create(void)
     }
     else
     {
-        tbl_menu_waterfall[MENU_WF_CNT-1].func_sta = 0;
-        tbl_menu_waterfall[MENU_WF_CNT-1].res_addr = 0;
+        tbl_menu_waterfall[MENU_WF_CNT-1].func_sta = FUNC_TOOLBOX;
+        tbl_menu_waterfall[MENU_WF_CNT-1].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_TOOLBOX_BIN;
     }
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
+    for (int i=0; i<MENU_WF_CNT; i++)
+    {
+        if(!uteModuleSystemtimeGetSupportRemindSetting())
+        {
+            if(tbl_menu_waterfall[i].func_sta == FUNC_REMIND_PRAYER)
+            {
+                tbl_menu_waterfall[i].func_sta = FUNC_FLASHLIGHT;
+                tbl_menu_waterfall[i].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FLASHLIGHT_BIN;
+                break;
+            }
+        }
+        else
+        {
+            if(tbl_menu_waterfall[i].func_sta == FUNC_FLASHLIGHT)
+            {
+                tbl_menu_waterfall[i].func_sta = FUNC_REMIND_PRAYER;
+                tbl_menu_waterfall[i].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PRAY_BIN;
+                break;
+            }
+        }
+    }
+#endif
 #elif GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT
     if(!uteModuleMenstrualCycleIsOpen())
     {

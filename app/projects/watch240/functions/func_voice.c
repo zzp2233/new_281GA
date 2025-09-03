@@ -665,6 +665,7 @@ static void func_voice_animation_playing(bool en)
             }
         }
         compo_animation_set_interval(animation, ui_handle.animation.interval);
+        reset_sleep_delay_all();
     }
     else
     {
