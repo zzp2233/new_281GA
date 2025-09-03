@@ -171,8 +171,6 @@ compo_form_t *func_sport_history_data_form_create(void)
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_20_ALARM_CLOCK_LINE_BIN);
     compo_listbox_set_item_height(listbox,118);
 
-    area_t area = {70,70};
-    compo_listbox_set_icon_area(listbox,area);
     compo_listbox_set_sta_icon(listbox,UI_BUF_I341001_4_SPORTS_RECORD_NEXT_BIN,0);
     for(u8 i =0; i < COUNT; i++)
     {
@@ -324,13 +322,7 @@ static void func_sport_history_process(void)
             compo_picturebox_set_pos(pic,334,move_y);
             compo_textbox_set_location(textbox,26,move_y - 18,280,46);
 
-            area_t area = {70,70};
             u8 COUNT = uteModuleSportsHistoryGetRecordTotalCnt();
-            compo_listbox_set_icon_area(sport_history->listbox,area);
-            for(u8 i =0; i < COUNT; i++)
-            {
-                widget_set_size(sport_history->listbox->item_icon[i],70, 70);
-            }
             compo_listbox_move(sport_history->listbox);
         }
         break;

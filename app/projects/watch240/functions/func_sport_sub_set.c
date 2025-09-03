@@ -79,30 +79,6 @@ typedef struct f_sport_sub_set_list_t_
     u32 tick;
 } f_sport_sub_set_list_t;
 
-bool sport_is_mult(int type)
-{
-    switch(type)
-    {
-        case SPORT_TYPE_RUNNING:
-        case SPORT_TYPE_CLIMBING:
-        case SPORT_TYPE_WALKING:
-        case SPORT_TYPE_TREADMILL:
-#if UTE_MODULE_SPORT_HUNDRED_SUPPORT
-        case SPORT_TYPE_INDOOR_WALK:
-        case SPORT_TYPE_TRAIL_RUNNING:
-        case SPORT_TYPE_OUTDOOR_WALK:
-        case SPORT_TYPE_HIKING:
-        case SPORT_TYPE_MARATHON:
-#endif
-            return true;
-        case SPORT_TYPE_JUMP_ROPE://跳绳
-        case SPORT_TYPE_SWIMMING://游泳
-            return true;
-        default:
-            return false;
-    }
-}
-
 static compo_form_t* __this = NULL;
 static u8 page_type = 0;
 extern u32 func_sport_get_str(u8 sport_idx);
@@ -153,10 +129,40 @@ compo_form_t *func_sport_sub_set_form_create(void)
     compo_textbox_set(textbox,i18n[STR_PER_MINUTE]);
     compo_setid(textbox,COMPO_ID_TXT_UNT);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_SET_GOAL]));
+    u8 state = uteModuleSportTargetGetIsNoTarget();
+    memset(txt_buf,0,sizeof(txt_buf));
+    switch(state)
+    {
+        case SPORT_TARGET_DISTANCE_SET:
+        {
+            int dans_t = uteModuleSportTargetGetDistanceGoal() / 1000;
+            int dans_s = (uteModuleSportTargetGetDistanceGoal() % 1000 / 100);
+            snprintf(txt_buf,sizeof(txt_buf),"%d.%d%s",dans_t,dans_s,i18n[STR_KM]);
+        }
+        break;
+        case SPORT_TARGET_TIME_SET:
+        {
+            int time = uteModuleSportTargetGetTimeGoal() / 60;
+            snprintf(txt_buf,sizeof(txt_buf),"%d%s",time,i18n[STR_MINUTE]);
+        }
+        break;
+        case SPORT_TARGET_KCAL_SET:
+        {
+            int kcal = uteModuleSportTargetGetKcalGoal();
+            snprintf(txt_buf,sizeof(txt_buf),"%d%s",kcal,i18n[STR_KCAL]);
+        }
+        break;
+        default:
+        {
+            snprintf(txt_buf,sizeof(txt_buf),"%s",i18n[STR_SET_GOAL]);
+        }
+        break;
+    }
+
+    textbox = compo_textbox_create(frm, 20);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,120,190,150, widget_text_get_max_height());
-    compo_textbox_set(textbox,i18n[STR_SET_GOAL]);
+    compo_textbox_set(textbox,txt_buf);
     txt_leng = widget_text_get_area(textbox->txt);
 
     pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_2_MOTION_TARGET_NEXT_BIN);
@@ -195,7 +201,8 @@ compo_form_t *func_sport_sub_target_form_create(void)
     compo_textbox_set(textbox,i18n[STR_CALORIE]);
 
     printf("czh line %d,type %d\n",__LINE__,sportsData.saveData.sportsType);
-    if(sport_is_mult(sportsData.saveData.sportsType))
+    u8 sport_type = uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType());
+    if(sport_type)
     {
         button = compo_button_create_by_image(frm,UI_BUF_I341001_3_EXERCISE_2_MOTION_TARGET_SETING_DIS_BIN);
         compo_button_set_pos(button,19 + 150 / 2,264 + 90 / 2);
