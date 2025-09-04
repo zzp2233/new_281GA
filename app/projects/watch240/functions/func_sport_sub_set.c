@@ -310,7 +310,7 @@ static compo_form_t *func_sport_sub_tip_form_create(SPORT_TIP type)
     return frm;
 
 }
-
+static u8 time_count = 0;
 static void func_sport_sub_set_process(void)
 {
     char txt_buf[20];
@@ -324,12 +324,14 @@ static void func_sport_sub_set_process(void)
         case MAIN_PAGE:
             if(tick_check_expire(f_sport_sub_set->tick, 500))
             {
+                time_count++;
                 f_sport_sub_set->tick = tick_get();
                 uteModuleSportSetGPSStatus(GPS_LACATION_IDLE);
                 uteModuleSportSendMoreSportsGetGPSStatus(0x02);
 
-                if(!uteModuleHeartIsWear())
+                if(!uteModuleHeartIsWear() && time_count > 2)
                 {
+                    time_count = 0;
                     msgbox(i18n[STR_WEAR_CHECK], NULL, NULL, MSGBOX_MODE_BTN_OK, MSGBOX_MSG_TYPE_NONE);
                 }
                 if(heart_value)
