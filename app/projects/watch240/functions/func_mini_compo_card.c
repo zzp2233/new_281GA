@@ -987,14 +987,15 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     for (int i=0; i<4; i++)
                     {
                         compo_cardbox_icon_set_location(card, i, 17+68/2+80*i-CARD_WIDTH/2, 71+68/2-CARD_HEIGHT/2, 68, 68);
-                        compo_cardbox_icon_set(card, i, UI_BUF_I341001_23_WIDGETS_TIMER_BG_BIN);
+                        u32 index = uteModuleSystemtimeCompareLanguage(CHINESE_LANGUAGE_ID) ? UI_BUF_I341001_23_WIDGETS_TIMER_ZH_BIN : UI_BUF_I341001_23_WIDGETS_TIMER_EN_BIN;
+                        compo_cardbox_icon_set(card, i, index);
                     }
                     char temp[4] = {1,2,5,10};
                     for(int i=1; i<5; i++)
                     {
                         memset(tmp, 0, sizeof(tmp));
-                        compo_cardbox_text_set_location(card, i, 17+68/2+80*(i-1)-CARD_WIDTH/2, 71+68/2-CARD_HEIGHT/2, 68, widget_text_get_height() * 2);
-                        snprintf(tmp, sizeof(tmp), " %d \n%s\0", temp[i - 1],i18n[STR_MIN]);
+                        compo_cardbox_text_set_location(card, i, 12+68/2+80*(i-1)-CARD_WIDTH/2, 62+68/2-CARD_HEIGHT/2, 68, widget_text_get_height() * 2);
+                        snprintf(tmp, sizeof(tmp), " %d", temp[i - 1]);
                         compo_cardbox_text_set(card, i, tmp);
                     }
                 }
