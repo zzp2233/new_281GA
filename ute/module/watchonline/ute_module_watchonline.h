@@ -143,6 +143,7 @@ bool uteModuleWatchOnlineIsHasPhoto(void);
 void uteModuleWatchOnlineGetCurrPhotoWatchConfig(photoWatchConfig_t *config);
 #endif
 void uteModuleWatchOnlineSetInfo(uint8_t *data);
+bool uteModuleWatchOnlinegetIsStartReceive(void);
 #if UTE_MODULE_WATCHONLINE_WRITE_INDEX_AUTO_SUPPORT
 void uteModuleWatchOnlineWriteIndexAutoConfirm(void);
 #endif
