@@ -149,7 +149,7 @@ compo_form_t *func_succeess_form_create(void)
     snprintf(txt_buf,sizeof(txt_buf),"%d",Pressure_val);
     compo_textbox_set(textbox,txt_buf);
 
-    compo_button_t *btn = compo_button_create_by_image(frm,UI_BUF_I341001_7_SPO2_AGAIN01_BIN);
+    compo_button_t *btn = compo_button_create_by_image(frm,UI_BUF_I341001_21_KEY_MEASURE_AGAIN00_BIN);
     compo_button_set_pos(btn,GUI_SCREEN_CENTER_X,346 + 80 / 2);
     compo_setid(btn,COMPO_ID_BTN_RSTART);
 
