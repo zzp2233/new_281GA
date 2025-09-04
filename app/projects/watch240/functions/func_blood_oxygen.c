@@ -504,7 +504,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
         crc = crc + oxygen_date[i];
     }
     textbox = compo_textbox_create(frm, strlen(i18n[STR_NO_DATA]));
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,230 + 40 / 2,300,46);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,235 + 40 / 2,300,46);
     compo_textbox_set_visible(textbox,crc ? false :true);
     compo_textbox_set_alpha(textbox,180);
     compo_textbox_set(textbox,i18n[STR_NO_DATA]);

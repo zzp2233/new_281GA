@@ -409,9 +409,9 @@ static menu_hc_item_t tbl_menu_waterfall[] =
 #if UTE_MODULE_SCREENS_FIND_PHNOE_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
     { .func_sta = FUNC_FINDPHONE,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FINDPHONE_BIN,      },  //找手机
 #endif
-//#if UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
-//    { .func_sta = FUNC_FLASHLIGHT,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FLASHLIGHT_BIN,    }, //手电筒
-//#endif
+#if UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
+    { .func_sta = FUNC_FLASHLIGHT,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FLASHLIGHT_BIN,    }, //手电筒
+#endif
 #if UTE_MODULE_SCREENS_CAMERA_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
     { .func_sta = FUNC_CAMERA,                .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PHOTO_BIN,         },//遥控拍照
 #endif
@@ -699,124 +699,25 @@ compo_form_t *func_menu_sub_waterfall_form_create(void)
 
     //新建窗体
     compo_form_t *frm = compo_form_create(false);       //菜单一般创建在底层
-#if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
-#if UTE_MODULE_SCREENS_WOMEN_HEALTH_SUPPORT
-    if(!uteModuleMenstrualCycleIsOpen())
+
+    int j, k;
+    for (j=0, k=0; j<MENU_WF_CNT; j++,k++)
     {
-        for (int i=0; i<MENU_WF_CNT; i++)
+        if ((!uteModuleMenstrualCycleIsOpen() && (coo_menu_list[j].func_sta == FUNC_WOMEN_HEALTH)) || \
+            (!uteModuleSystemtimeGetSupportRemindSetting() && (coo_menu_list[j].func_sta == FUNC_REMIND_PRAYER)))
         {
-            if(tbl_menu_waterfall[i].func_sta == FUNC_WOMEN_HEALTH)
-            {
-                tbl_menu_waterfall[i].func_sta = FUNC_CALCULATOR;
-                tbl_menu_waterfall[i].res_addr = UI_BUF_I335001_2_HONEYCOMB_CALCULATOR_BIN;
-                break;
-            }
+            k--;
+            continue;
         }
+        tbl_menu_waterfall[k].func_sta = coo_menu_list[j].func_sta;
+        tbl_menu_waterfall[k].res_addr = coo_menu_list[j].res_addr;
     }
-    else
-    {
-        for (int i=0; i<MENU_WF_CNT; i++)
-        {
-            if(tbl_menu_waterfall[i].func_sta == FUNC_CALCULATOR)
-            {
-                tbl_menu_waterfall[i].func_sta = FUNC_WOMEN_HEALTH;
-                tbl_menu_waterfall[i].res_addr = UI_BUF_I335001_2_HONEYCOMB_PERIOD_BIN;
-                break;
-            }
-        }
-    }
-#endif
-#elif GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT
-#if UTE_MODULE_SCREENS_WOMEN_HEALTH_SUPPORT
-    if(!uteModuleMenstrualCycleIsOpen())
-    {
-        for (int i=0; i<MENU_WF_CNT; i++)
-        {
-            if(tbl_menu_waterfall[i].func_sta == FUNC_WOMEN_HEALTH)
-            {
-                tbl_menu_waterfall[i].func_sta = FUNC_CALCULATOR;
-                tbl_menu_waterfall[i].res_addr = UI_BUF_I338001_2_HONEYCOMB_CALCULATOR_BIN;
-                break;
-            }
-        }
-    }
-    else
-    {
-        for (int i=0; i<MENU_WF_CNT; i++)
-        {
-            if(tbl_menu_waterfall[i].func_sta == FUNC_CALCULATOR)
-            {
-                tbl_menu_waterfall[i].func_sta = FUNC_WOMEN_HEALTH;
-                tbl_menu_waterfall[i].res_addr = UI_BUF_I338001_2_HONEYCOMB_PERIOD_BIN;
-                break;
-            }
-        }
-    }
-#endif
-#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-    if(uteModuleMenstrualCycleIsOpen())
-    {
-        tbl_menu_waterfall[MENU_WF_CNT-1].func_sta = FUNC_WOMEN_HEALTH;
-        tbl_menu_waterfall[MENU_WF_CNT-1].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PERIOD_BIN;
-    }
-    else
-    {
-        tbl_menu_waterfall[MENU_WF_CNT-1].func_sta = FUNC_TOOLBOX;
-        tbl_menu_waterfall[MENU_WF_CNT-1].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_TOOLBOX_BIN;
-    }
-#if APP_CUSTOM_REMIND_SETTING_SUPPORT
-    for (int i=0; i<MENU_WF_CNT; i++)
-    {
-        if(!uteModuleSystemtimeGetSupportRemindSetting())
-        {
-            if(tbl_menu_waterfall[i].func_sta == FUNC_REMIND_PRAYER)
-            {
-                tbl_menu_waterfall[i].func_sta = FUNC_FLASHLIGHT;
-                tbl_menu_waterfall[i].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FLASHLIGHT_BIN;
-                break;
-            }
-        }
-        else
-        {
-            if(tbl_menu_waterfall[i].func_sta == FUNC_FLASHLIGHT)
-            {
-                tbl_menu_waterfall[i].func_sta = FUNC_REMIND_PRAYER;
-                tbl_menu_waterfall[i].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PRAY_BIN;
-                break;
-            }
-        }
-    }
-#endif
-#elif GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT
-    if(!uteModuleMenstrualCycleIsOpen())
-    {
-        for (int i=0; i<MENU_WF_CNT; i++)
-        {
-            if(tbl_menu_waterfall[i].func_sta == FUNC_WOMEN_HEALTH)
-            {
-                tbl_menu_waterfall[i].func_sta = FUNC_CALCULATOR;
-                tbl_menu_waterfall[i].res_addr = UI_BUF_I340001_THEME_ICON1_CALCULATOR_BIN;
-                break;
-            }
-        }
-    }
-    else
-    {
-        for (int i=0; i<MENU_WF_CNT; i++)
-        {
-            if(tbl_menu_waterfall[i].func_sta == FUNC_CALCULATOR)
-            {
-                tbl_menu_waterfall[i].func_sta = FUNC_WOMEN_HEALTH;
-                tbl_menu_waterfall[i].res_addr = UI_BUF_I340001_THEME_ICON1_PERIOD_BIN;
-                break;
-            }
-        }
-    }
-#endif
+    menuCnt = k;
+
     //新建瀑布流效果
     compo_iconlist_t *iconlist = compo_iconlist_create(frm, ICONLIST_STYLE_WATERFALL);
     compo_setid(iconlist, COMPO_ID_ICONLIST);
-    for (int i=0; i<MENU_WF_CNT; i++)
+    for (int i=0; i<menuCnt; i++)
     {
         compo_iconlist_add(iconlist, tbl_menu_waterfall[i].res_addr);
     }
@@ -848,7 +749,7 @@ static void func_menu_sub_waterfall_icon_click(void)
 
     pt = ctp_get_sxy();
     icon_idx = compo_iconlist_select(iconlist, pt.x, pt.y);
-    if (icon_idx < 0 || icon_idx >= MENU_WF_CNT)
+    if (icon_idx < 0 || icon_idx >= menuCnt)
     {
         return;
     }

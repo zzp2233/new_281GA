@@ -987,14 +987,15 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     for (int i=0; i<4; i++)
                     {
                         compo_cardbox_icon_set_location(card, i, 17+68/2+80*i-CARD_WIDTH/2, 71+68/2-CARD_HEIGHT/2, 68, 68);
-                        compo_cardbox_icon_set(card, i, UI_BUF_I341001_23_WIDGETS_TIMER_BG_BIN);
+                        u32 index = uteModuleSystemtimeCompareLanguage(CHINESE_LANGUAGE_ID) ? UI_BUF_I341001_23_WIDGETS_TIMER_ZH_BIN : UI_BUF_I341001_23_WIDGETS_TIMER_EN_BIN;
+                        compo_cardbox_icon_set(card, i, index);
                     }
                     char temp[4] = {1,2,5,10};
                     for(int i=1; i<5; i++)
                     {
                         memset(tmp, 0, sizeof(tmp));
-                        compo_cardbox_text_set_location(card, i, 17+68/2+80*(i-1)-CARD_WIDTH/2, 71+68/2-CARD_HEIGHT/2, 68, widget_text_get_height() * 2);
-                        snprintf(tmp, sizeof(tmp), " %d \n%s\0", temp[i - 1],i18n[STR_MIN]);
+                        compo_cardbox_text_set_location(card, i, 12+68/2+80*(i-1)-CARD_WIDTH/2, 62+68/2-CARD_HEIGHT/2, 68, widget_text_get_height() * 2);
+                        snprintf(tmp, sizeof(tmp), " %d", temp[i - 1]);
                         compo_cardbox_text_set(card, i, tmp);
                     }
                 }
@@ -1308,13 +1309,13 @@ static void func_mini_compo_card_click(void)
     u8 func_jump = FUNC_NULL;
     point_t pt = ctp_get_sxy();
     u16 compo_id = func_mini_compo_card_get_btn_id(pt);
-    printf("click compo_id:%d\n", compo_id);
+    //printf("click compo_id:%d\n", compo_id);
 
     if (compo_id != ID_NULL)
     {
         compo_cardbox_t* card = compo_getobj_byid(compo_id);
         u8 card_sort_idx = (func_cb.mini_sort_cnt - 1) - (compo_id - COMPO_ID_CARD_START);
-        printf("idx[%d] sta[%d]\n", card_sort_idx, func_cb.mini_tbl_sort[card_sort_idx]);
+        //printf("idx[%d] sta[%d]\n", card_sort_idx, func_cb.mini_tbl_sort[card_sort_idx]);
 
         switch (func_cb.mini_tbl_sort[card_sort_idx])
         {
@@ -1330,7 +1331,7 @@ static void func_mini_compo_card_click(void)
                 if (abs_s(pt.x - play_rect.x) * 2 <= (play_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - play_rect.y) * 2 <= (play_rect.hei + CLICK_ICON_AREA_SIZE))
                 {
                     //播放音乐
-                    printf("FUNC_BT play btn click\n");
+                    //printf("FUNC_BT play btn click\n");
                     if(ble_is_connect() || uteModuleCallBtIsConnected())
                     {
                         uteModuleMusicCtrlPaused(false);
@@ -1339,7 +1340,7 @@ static void func_mini_compo_card_click(void)
                 else if (abs_s(pt.x - pre_rect.x) * 2 <= (pre_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - pre_rect.y) * 2 <= (pre_rect.hei + CLICK_ICON_AREA_SIZE))
                 {
                     //上一首
-                    printf("FUNC_BT pre btn click\n");
+                    //printf("FUNC_BT pre btn click\n");
                     if(ble_is_connect() || uteModuleCallBtIsConnected())
                     {
                         uteModuleMusicCtrl(false, true, false);
@@ -1348,7 +1349,7 @@ static void func_mini_compo_card_click(void)
                 else if (abs_s(pt.x - next_rect.x) * 2 <= (next_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - next_rect.y) * 2 <= (next_rect.hei + CLICK_ICON_AREA_SIZE))
                 {
                     //下一首
-                    printf("FUNC_BT pre btn click\n");
+                    //printf("FUNC_BT pre btn click\n");
                     if(ble_is_connect() || uteModuleCallBtIsConnected())
                     {
                         uteModuleMusicCtrl(true, true, false);
@@ -1560,12 +1561,12 @@ static void func_mini_compo_card_click(void)
         switch (btn_id)
         {
             case COMPO_ID_BTN_VOICE:
-                printf("COMPO_ID_BTN_VOICE\n");
+                //printf("COMPO_ID_BTN_VOICE\n");
                 func_jump = FUNC_VOICE;
                 break;
 
             case COMPO_ID_BTN_EDIT:
-                printf("COMPO_ID_BTN_EDIT\n");
+                //printf("COMPO_ID_BTN_EDIT\n");
                 func_jump = FUNC_QUICK_CARD_SETTING;
                 break;
 
@@ -1665,7 +1666,7 @@ static void func_mini_compo_card_process(void)
         }
         else if (tick_check_expire(f_mini_compo_card->tick, FOCUS_AUTO_TICK_EXPIRE))
         {
-            printf("[%d]--move_to->[%d] [%d,%d]\n", f_mini_compo_card->ofs_y, f_mini_compo_card->moveto_y, SPRING_Y_MIN, SPRING_Y_MAX);
+            //printf("[%d]--move_to->[%d] [%d,%d]\n", f_mini_compo_card->ofs_y, f_mini_compo_card->moveto_y, SPRING_Y_MIN, SPRING_Y_MAX);
             s16 dy;
             f_mini_compo_card->tick = tick_get();
             dy = f_mini_compo_card->moveto_y - f_mini_compo_card->ofs_y;
@@ -1858,7 +1859,7 @@ static void func_mini_compo_card_exit(void)
 
 void func_mini_compo_card(void)
 {
-    printf("%s\n", __func__);
+    //printf("%s\n", __func__);
     func_mini_compo_card_enter();
     while (func_cb.sta == FUNC_MINI_COMPO_CARD)
     {

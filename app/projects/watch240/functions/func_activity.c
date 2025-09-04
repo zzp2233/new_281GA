@@ -2341,7 +2341,7 @@ compo_form_t *func_activity_form_create(void)
     compo_setid(arc,KCAL_ARC_ID);
 
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_ICON_KCAL_BIN);
-    compo_picturebox_set_location(pic, GUI_SCREEN_CENTER_X, 326/2 + 146 /2 + 84 - 44 / 2,30,30);
+    compo_picturebox_set_location(pic, GUI_SCREEN_CENTER_X, 326/2 + 146 /2 + 84 - 44 / 2 + 2,30,30);
 
     pic_dis = (targetNotifyData.exerciseTimeTargetSetMin!=0 )? \
               (currDayExerciseSec / 60 * 1000 /targetNotifyData.exerciseTimeTargetSetMin) : 0;
@@ -2370,7 +2370,7 @@ compo_form_t *func_activity_form_create(void)
     compo_setid(arc,ACT_TIME_ARC);
 
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_ICON_DURATION_BIN);
-    compo_picturebox_set_location(pic, GUI_SCREEN_CENTER_X, 326 + 84 - 44 / 2,30,30);
+    compo_picturebox_set_location(pic, GUI_SCREEN_CENTER_X, 326 + 84 - 44 / 2 + 2,30,30);
 
     pic_dis = (uteModuleSportGetStepsTargetCnt()!=0 )? \
               (totalStepCnt * 1000 /uteModuleSportGetStepsTargetCnt()) : 0;
@@ -2399,7 +2399,7 @@ compo_form_t *func_activity_form_create(void)
     compo_setid(arc,STEP_ARC_ID);
 
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_ICON_STEP_BIN);
-    compo_picturebox_set_location(pic, GUI_SCREEN_CENTER_X,326/2 + 236 / 2 + 84 - 44 / 2,30,30);
+    compo_picturebox_set_location(pic, GUI_SCREEN_CENTER_X,326/2 + 236 / 2 + 84 - 44 / 2 + 2,30,30);
 
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleSportGetCurrDayKcalData());
@@ -2522,7 +2522,7 @@ compo_form_t *func_activity_form_create(void)
     textbox = compo_textbox_create(frm, 10);
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,30,397 + GUI_SCREEN_HEIGHT,100,50);
+    compo_textbox_set_location(textbox,30,397 + GUI_SCREEN_HEIGHT,250,50);
     compo_textbox_set(textbox, txt_buf);
     compo_setid(textbox,STEP_TXT_VALUE_ID2);
     txt_leng = widget_text_get_area(textbox->txt);
@@ -2543,7 +2543,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_24_BIN);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_right_align(textbox,true);
-    compo_textbox_set_location(textbox,305 - 100 / 2,436 + GUI_SCREEN_HEIGHT,100,50);
+    compo_textbox_set_location(textbox,305 - 100 / 2,436 + GUI_SCREEN_HEIGHT,250,50);
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, txt_buf);
 
@@ -2561,7 +2561,7 @@ compo_form_t *func_activity_form_create(void)
     textbox = compo_textbox_create(frm, 10);
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_32_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,203,184 + GUI_SCREEN_HEIGHT * 2,100,50);
+    compo_textbox_set_location(textbox,203,184 + GUI_SCREEN_HEIGHT * 2,250,50);
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, txt_buf);
 
