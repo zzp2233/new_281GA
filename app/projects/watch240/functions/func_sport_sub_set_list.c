@@ -434,7 +434,6 @@ static void func_sport_set_time_move(void)
                 {
                     f_sport_sub_set_list->min = (355 + f_sport_sub_set_list->min_old-(f_sport_sub_set_list->move_dy_data/TXT_SPACING) * 5)%355;
                     func_sport_taget_get_timer(f_sport_sub_set_list->min,f_sport_sub_set_list->breathe_min);///获取时间
-                    f_sport_sub_set_list->min = f_sport_sub_set_list->breathe_min[2];
                 }
                 else if (page_type == KCAL_PAGE)
                 {
@@ -598,6 +597,7 @@ static void func_sport_set_icon_click()
     switch(page_type)
     {
         case TIME_PAGE:
+            f_sport_sub_set_list->min = f_sport_sub_set_list->breathe_min[2];
             printf("line %d,id = %d\n",__LINE__,uteModuleSportTargetGetShowIndex());
             uteModuleSportTargetSetTimeGoal((f_sport_sub_set_list->min)*60);
             printf("line %d,get = %d\n",__LINE__,uteModuleSportTargetGetTimeGoal());
