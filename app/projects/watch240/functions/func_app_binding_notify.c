@@ -89,15 +89,15 @@ static void func_binding_notify_process(void)
     {
         if (uteModuleAppBindingGetOurAppConnection())
         {
-            if (uteModuleAppBindingGetHasBindingBefore() == HAS_BEEN_CONNECTED)
-            {
-                func_backing_to();
-            }
-            else
+            if (task_stack_contains(FUNC_POWER_ON_SCAN))
             {
                 task_stack_init();  // 任务堆栈
                 latest_task_init(); // 最近任务
                 func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_LEFT | FUNC_SWITCH_AUTO);
+            }
+            else
+            {
+                uteTaskGuiStartScreen(task_stack_pop(), 0, __func__);
             }
         }
         else

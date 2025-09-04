@@ -42,6 +42,16 @@ enum
     MENU_STYLE_CNT,
 };
 
+typedef struct Cooperation_menu_item_t_
+{
+    u32 res_addr;
+    u16 str_id;
+    u8 func_sta;
+} Cooperation_menu_item_t;
+
+extern Cooperation_menu_item_t coo_menu_list[];
+extern int menuCnt;
+
 //创建不同菜单窗体
 compo_form_t *func_menu_sub_football_form_create(void);
 compo_form_t *func_menu_sub_honeycomb_form_create(void);

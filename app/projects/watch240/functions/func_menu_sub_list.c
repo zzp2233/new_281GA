@@ -281,7 +281,6 @@ static const compo_listbox_item_t tbl_menu_list[] =
 #if APP_CUSTOM_REMIND_SETTING_SUPPORT
     {.func_sta = FUNC_REMIND_PRAYER,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PRAY_BIN,              .str_idx=STR_GAME},         //游戏
 #endif
-
 };
 
 #define  BATTERY_PIC_0_BIN   0                ///电池电量图标0
@@ -859,12 +858,10 @@ compo_form_t *func_menu_sub_list_form_create(void)
     }
     else
     {
-#if GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT
-        listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_MENU_CIRCLE);
-#elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+#if UTE_DRV_SCREEN_SHAPE
         listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_TITLE_NORMAL);
 #else
-        listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_MENU_NORMAL);
+        listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_MENU_CIRCLE);
 #endif
 
         if (menu_idx < 1)
@@ -873,48 +870,21 @@ compo_form_t *func_menu_sub_list_form_create(void)
         }
     }
 
-#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-#if (UTE_MODULE_SCREENS_WOMEN_HEALTH_SUPPORT)
-    if(!uteModuleMenstrualCycleIsOpen())
+    int j, k;
+    for (j=0, k=0; j<MENU_LIST_CNT; j++,k++)
     {
-        for (int i=0; i<MENU_LIST_CNT; i++)
+        if ((!uteModuleMenstrualCycleIsOpen() && (coo_menu_list[j].func_sta == FUNC_WOMEN_HEALTH)) || \
+            (!uteModuleSystemtimeGetSupportRemindSetting() && (coo_menu_list[j].func_sta == FUNC_REMIND_PRAYER)))
         {
-            if(tbl_menu_list[i].func_sta == FUNC_WOMEN_HEALTH)
-            {
-                tbl_menu_list[i].func_sta = FUNC_FLASHLIGHT,
-                                tbl_menu_list[i].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FLASHLIGHT_BIN;
-                tbl_menu_list[i].str_idx = STR_FLASHLIGHT;
-                break;
-            }
+            k--;
+            continue;
         }
+        tbl_menu_list[k].func_sta = coo_menu_list[j].func_sta;
+        tbl_menu_list[k].res_addr = coo_menu_list[j].res_addr;
+        tbl_menu_list[k].str_idx  = coo_menu_list[j].str_id;
     }
-    else
-    {
-        for (int i=0; i<MENU_LIST_CNT; i++)
-        {
-            if(tbl_menu_list[i].func_sta == FUNC_FLASHLIGHT)
-            {
-                tbl_menu_list[i].func_sta = FUNC_WOMEN_HEALTH;
-                tbl_menu_list[i].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PERIOD_BIN;
-                tbl_menu_list[i].str_idx = STR_WOMEN_HEALTH;
-                break;
-            }
-        }
-    }
-#endif
-#if APP_CUSTOM_REMIND_SETTING_SUPPORT
-    if (uteModuleSystemtimeGetSupportRemindSetting())
-    {
-        compo_listbox_set(listbox, tbl_menu_list, MENU_LIST_CNT);
-    }
-    else
-    {
-        compo_listbox_set(listbox, tbl_menu_list, MENU_LIST_CNT - 1);
-    }
-#endif
-#else
-    compo_listbox_set(listbox, tbl_menu_list, MENU_LIST_CNT);
-#endif
+    menuCnt = k;
+    compo_listbox_set(listbox, tbl_menu_list, menuCnt);
     compo_setid(listbox, COMPO_ID_LISTBOX);
     compo_listbox_set_focus_byidx(listbox, menu_idx);
 
@@ -943,7 +913,7 @@ static void func_menu_sub_list_icon_click(void)
         return;
     }
 #else
-    if (icon_idx < 0 || icon_idx >= MENU_LIST_CNT)
+    if (icon_idx < 0 || icon_idx >= menuCnt)
     {
         return;
     }
