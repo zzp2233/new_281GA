@@ -66,24 +66,34 @@ compo_form_t *func_alarm_clock_sub_label_form_create(void)
 #define MOVE_X 102
 #define MOVE_Y 133
 
-    compo_button_t * btn_ok = compo_button_create_by_image(frm,alarm_label[0]);
-    compo_button_set_pos(btn_ok,53 + 58 / 2,84 + 58 / 2);
+    pic = compo_picturebox_create(frm,alarm_label[0]);
+    compo_picturebox_set_pos(pic,53 + 58 / 2,84 + 58 / 2);
+    compo_button_t * btn_ok = compo_button_create(frm);
+    compo_button_set_location(btn_ok,53 + 58 / 2,84 + 58,60,58 * 2);
     compo_setid(btn_ok,COMD_PIC_LABEL_ALARM);
 
-    btn_ok = compo_button_create_by_image(frm,alarm_label[1]);
-    compo_button_set_pos(btn_ok,53 + 58 / 2 + MOVE_X,84 + 58 / 2);
+    pic = compo_picturebox_create(frm,alarm_label[1]);
+    compo_picturebox_set_pos(pic,53 + 58 / 2 + MOVE_X,84 + 58 / 2);
+    btn_ok = compo_button_create(frm);
+    compo_button_set_location(btn_ok,53 + 58 / 2 + MOVE_X,84 + 58,60,58 * 2);
     compo_setid(btn_ok,COMD_PIC_LABEL_SLEEP);
 
-    btn_ok = compo_button_create_by_image(frm,alarm_label[2]);
-    compo_button_set_pos(btn_ok,53 + 58 / 2 + MOVE_X * 2,84 + 58 / 2);
+    pic = compo_picturebox_create(frm,alarm_label[2]);
+    compo_picturebox_set_pos(pic,53 + 58 / 2 + MOVE_X * 2,84 + 58 / 2);
+    btn_ok = compo_button_create(frm);
+    compo_button_set_location(btn_ok,53 + 58 / 2 + MOVE_X * 2,84 + 58,60,58 * 2);
     compo_setid(btn_ok,COMD_PIC_LABEL_MEETING);
 
-    btn_ok = compo_button_create_by_image(frm,alarm_label[3]);
-    compo_button_set_pos(btn_ok,53 + 58 / 2 + MOVE_X / 2,84 + 58 / 2 + MOVE_Y);
+    pic = compo_picturebox_create(frm,alarm_label[3]);
+    compo_picturebox_set_pos(pic,53 + 58 / 2 + MOVE_X / 2,84 + 58 / 2 + MOVE_Y);
+    btn_ok = compo_button_create(frm);
+    compo_button_set_location(btn_ok,53 + 58 / 2 + MOVE_X / 2,84 + 58 + MOVE_Y,60,58 * 2);
     compo_setid(btn_ok,COMD_PIC_LABEL_DATING);
 
-    btn_ok = compo_button_create_by_image(frm,alarm_label[4]);
-    compo_button_set_pos(btn_ok,53 + 58 / 2 + MOVE_X + MOVE_X / 2,84 + 58 / 2 + MOVE_Y);
+    pic = compo_picturebox_create(frm,alarm_label[4]);
+    compo_picturebox_set_pos(pic,53 + 58 / 2 + MOVE_X + MOVE_X / 2,84 + 58 / 2 + MOVE_Y);
+    btn_ok = compo_button_create(frm);
+    compo_button_set_location(btn_ok,53 + 58 / 2 + MOVE_X + MOVE_X / 2,84 + 58 + MOVE_Y,60,58 * 2);
     compo_setid(btn_ok,COMD_PIC_LABEL_DINNER);
 
     widget_page_t *widget_page = widget_page_create(frm->page_body);
