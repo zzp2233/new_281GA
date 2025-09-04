@@ -53,6 +53,9 @@
 #if UTE_MODULE_ONE_CLICK_MEASURE_SUPPORT
 #include "ute_module_one_click_measure.h"
 #endif
+#if UTE_MODULE_WATCHONLINE_SUPPORT
+#include "ute_module_watchonline.h"
+#endif
 #if 0
 #include "ute_drv_keys_common.h"
 #include "ute_module_bloodpressure.h"
@@ -548,6 +551,12 @@ void uteApplicationCommonSetBleConnectState(uint8_t connid,bool isConnected)
 #if UTE_USER_ID_FOR_BINDING_SUPPORT
         uteModuleAppBindingSetBindingStart(false);
         uteModuleAppBindingSetBindingSecCnt(0);
+#endif
+#if UTE_MODULE_WATCHONLINE_SUPPORT
+        if(uteModuleWatchOnlinegetIsStartReceive())
+        {
+            uteModuleWatchOnlineUpateConfigFromFlash();
+        }
 #endif
     }
     else

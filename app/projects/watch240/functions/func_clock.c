@@ -168,10 +168,16 @@ compo_form_t *func_clock_form_create(void)
             u32 base_addr = uteModuleWatchOnlineGetBaseAddress(i);
             watchConfig_t watchConfig;
             uteModulePlatformFlashNorRead((uint8_t *)&watchConfig, base_addr, sizeof(watchConfig_t));
-            if(watchConfig.isWatchVaild == 0)
+            if (watchConfig.isWatchVaild == 0)
             {
+#if UTE_MODULE_WATCH_PHOTO_SUPPORT
+                if (watchConfig.snNo == UTE_MODULE_WATCH_PHOTO_DEFAULT_ID && !uteModuleWatchOnlineIsHasPhoto())
+                {
+                    continue;
+                }
+#endif
                 dialplate_info[UTE_MODULE_SCREENS_WATCH_CNT_MAX + online_index] = uteModuleWatchOnlineGetBaseAddress(i);
-                online_index ++;
+                online_index++;
             }
             UTE_MODULE_LOG(UTE_LOG_WATCHONLINE_LVL, "%s,watch online index %d: 0x%x", __func__, i, dialplate_info[UTE_MODULE_SCREENS_WATCH_CNT_MAX + i]);
         }

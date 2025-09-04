@@ -372,6 +372,7 @@ void uteModuleWatchOnlineReadDeviceInfo(uint8_t *data)
 
 void uteModuleWatchOnlineReadyStart(void)
 {
+    // uteModulePlaformUpdateConnectParam(12,36,50*1000);
     if(uteModuleWatchOnlineRecvTimeoutTimerPointer == NULL)
     {
         uteModulePlatformCreateTimer(&uteModuleWatchOnlineRecvTimeoutTimerPointer, "WatchOnlineRecvTimeoutTimer", 1, 300, true, uteModuleWatchOnlineRecvTimeoutTimerCallback);
@@ -486,7 +487,7 @@ uint8_t uteModuleWatchOnlineDataWrite(const uint8_t *data, uint32_t size)
 #if UTE_MODULE_WATCH_PHOTO_SUPPORT
     if (uteModuleWatchOnlineData.isStartReceivePhoto && uteModuleWatchOnlineData.fileSize == 0)
     {
-        uteModulePlatformFlashNorWrite((uint8_t *)&uteModuleWatchOnlineData.photoWatchConfig[uteModuleWatchOnlineData.photoWatchPictureIndex], writeAddress, sizeof(photoWatchConfig_t));
+        // uteModulePlatformFlashNorWrite((uint8_t *)&uteModuleWatchOnlineData.photoWatchConfig[uteModuleWatchOnlineData.photoWatchPictureIndex], writeAddress, sizeof(photoWatchConfig_t));
         writeAddress += sizeof(photoWatchConfig_t);
         uteModulePlatformFlashNorWrite((uint8_t *)(&data[0]), writeAddress, size);
     }
@@ -598,9 +599,16 @@ uint8_t uteModuleWatchOnLineTSyncComplete(void)
         area_t img_area;
         img_area = gui_image_get_size(photo);
         UTE_MODULE_LOG(UTE_LOG_WATCHONLINE_LVL,"%s,bassAddr=%x,preview=%x,photo=%x,wid=%d,hei=%d",__func__,bassAddr,preview,photo,img_area.wid,img_area.hei);
-        if (img_area.wid > 0 && img_area.hei > 0)
+        if (img_area.wid == UTE_DRV_SCREEN_WIDTH && img_area.hei == UTE_DRV_SCREEN_HEIGHT)
         {
             headerNum = 1;
+            uteModuleWatchOnlineData.photoWatchConfig[uteModuleWatchOnlineData.photoWatchPictureIndex].isVaild = 0;
+            uteModulePlatformFlashNorWrite((uint8_t *)&uteModuleWatchOnlineData.photoWatchConfig[uteModuleWatchOnlineData.photoWatchPictureIndex], bassAddr, sizeof(photoWatchConfig_t));
+        }
+        else
+        {
+            headerNum = 0;
+            memset(&uteModuleWatchOnlineData.photoWatchConfig[uteModuleWatchOnlineData.photoWatchPictureIndex], 0, sizeof(photoWatchConfig_t));
         }
     }
 #endif
@@ -1294,7 +1302,11 @@ void uteModuleWatchOnlineStartSyncPhoto(uint8_t *data)
     uteModuleWatchOnlineData.ReceivePhotoHead.fileSize = previewSize + bgSize;
     uteModuleWatchOnlineData.ReceivePhotoHead.fileCrc = (data[16] << 24) | (data[17] << 16) | (data[18] << 8) | data[19];
     uteModuleWatchOnlineData.ReceivePhotoHead.snNo = UTE_MODULE_WATCH_PHOTO_DEFAULT_ID;
+#if (UTE_MODULE_WATCH_PHOTO_MAX_PICTURE_CNT > 1)
     uteModuleWatchOnlineData.ReceivePhotoHead.isWatchVaild = 0;
+#else
+    uteModuleWatchOnlineData.ReceivePhotoHead.isWatchVaild = 1;
+#endif
     uint32_t onePhotoMaxSize = uteModuleWatchOnlineGetOnePhotoMaxSize() - sizeof(photoWatchConfig_t);
     UTE_MODULE_LOG(UTE_LOG_WATCHONLINE_LVL, "%s,ReceivePhotoHead.fileSize:%d,onePhotoMaxSize:%d", __func__, uteModuleWatchOnlineData.ReceivePhotoHead.fileSize, onePhotoMaxSize);
     if (uteModuleWatchOnlineData.ReceivePhotoHead.fileSize > onePhotoMaxSize)
@@ -1317,7 +1329,7 @@ void uteModuleWatchOnlineStartSyncPhoto(uint8_t *data)
         uteModuleWatchOnlineData.photoWatchIndex = uteModuleWatchOnlineData.writeWatchIndex;
         uteModuleWatchOnlineData.photoWatchConfig[uteModuleWatchOnlineData.photoWatchPictureIndex].bgSize = bgSize;
         uteModuleWatchOnlineData.photoWatchConfig[uteModuleWatchOnlineData.photoWatchPictureIndex].previewSize = previewSize;
-        uteModuleWatchOnlineData.photoWatchConfig[uteModuleWatchOnlineData.photoWatchPictureIndex].isVaild = 0;
+        uteModuleWatchOnlineData.photoWatchConfig[uteModuleWatchOnlineData.photoWatchPictureIndex].isVaild = 1;
         uteModuleWatchOnlineData.photoWatchConfig[uteModuleWatchOnlineData.photoWatchPictureIndex].timePosition = data[4];
         uteModuleWatchOnlineData.photoWatchConfig[uteModuleWatchOnlineData.photoWatchPictureIndex].fontColor = data[5] << 16 | data[6] << 8 | data[7];
         UTE_MODULE_LOG(UTE_LOG_WATCHONLINE_LVL, "%s,photoWatchPictureIndex:%d,bgSize:%d,previewSize:%d,timePosition:%d,fontColor:0x%x", __func__, uteModuleWatchOnlineData.photoWatchPictureIndex, bgSize, previewSize, uteModuleWatchOnlineData.photoWatchConfig[uteModuleWatchOnlineData.photoWatchPictureIndex].timePosition, uteModuleWatchOnlineData.photoWatchConfig[uteModuleWatchOnlineData.photoWatchPictureIndex].fontColor);
@@ -1364,7 +1376,11 @@ void uteModuleWatchOnlineWriteIndexAutoConfirm(void)
 {
     uint8_t index = uteModuleWatchOnlineFindAvailableIndex();
     UTE_MODULE_LOG(UTE_LOG_WATCHONLINE_LVL, "%s,index=%d", __func__, index);
-    if (index == 0xff || index >= UTE_MODULE_WATCHONLINE_MULTIPLE_MAX_CNT)
+    if(uteModuleWatchOnlineData.isStartReceivePhoto)
+    {
+        index = UTE_MODULE_WATCHONLINE_PHOTO_WATCH_DEFAULT_INDEX;
+    }
+    else if (index == 0xff || index >= UTE_MODULE_WATCHONLINE_MULTIPLE_MAX_CNT)
     {
         void *file;
         if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_WATCHONLINE_LAST_INDEX, &file, FS_O_RDONLY))
@@ -1426,6 +1442,18 @@ void uteModuleWatchOnlineSetInfo(uint8_t *data)
 
     data[8] = UTE_MODULE_SCREENS_WATCH_CNT_MAX;
     data[9] = index;
+}
+
+/**
+ * @brief        是否正在传输表盘
+ * @details
+ * @return       true 表示正在传输表盘
+ * @author       Wang.Luo
+ * @date         2025-09-03
+ */
+bool uteModuleWatchOnlinegetIsStartReceive(void)
+{
+    return uteModuleWatchOnlineData.isStartReceive;
 }
 
 #endif //UTE_MODULE_WATCHONLINE_SUPPORT

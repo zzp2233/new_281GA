@@ -1869,6 +1869,10 @@ void uteModuleSystemtimeSetLanguage(uint16_t id)
         id = 0x02;
     }
 #endif
+    if (id == BAHASA_LANGUAGE_ID)
+    {
+        id = INDONESUAN_LANGUAGE_ID; //印尼语APP发的是0x60，暂时先改为0x13
+    }
     systemTime.languageId=id;
     systemTime.isWatchSetLangage = true;
     UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,languageId=%d", __func__,systemTime.languageId);

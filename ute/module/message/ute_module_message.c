@@ -259,6 +259,11 @@ void uteModuleMessageUteApplicationTaskHandler(ute_task_application_message_t *m
         }
         break;
 #endif
+        case TO_APP_TASK_MSG_UPDATE_CONNECTION_PARAM_TIMEOUT_TIMER:
+        {
+            uteModulePlatformUpdateConnectionParamTimeoutMsgHandler();
+        }
+        break;
         default:
             UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,unknown msg,type=%d", __func__, type);
             break;
