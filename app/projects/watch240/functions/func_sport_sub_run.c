@@ -8002,7 +8002,7 @@ static void func_sport_sub_run_process(void)
         func_process();
         return;
     }
-    if (f_sport_sub_run->ptm)
+    if (f_sport_sub_run->ptm && (f_sport_sub_run->move_offset_x == 0))
     {
         compo_page_move_process(f_sport_sub_run->ptm);
     }
@@ -8105,7 +8105,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
                 f_sport_sub_run->touch_flag = false;
                 return;
             }
-            if (f_sport_sub_run->ptm)
+            if (f_sport_sub_run->ptm && (f_sport_sub_run->move_offset_x == 0))
             {
                 compo_page_move_touch_handler(f_sport_sub_run->ptm);
             }
