@@ -489,7 +489,12 @@ static void func_alarm_clock_sub_repeat_button_click(void)
         else
         {
             bsp_sys_reverse_ctlbit(tbl_weeks_list[week_idx].vidx);
-            everyday_switch = false;
+            u8 index = 0;
+            for(u8 i = 1; i<WEEKS_LIST_CNT; i++)
+            {
+                index = index + bsp_sys_get_ctlbit(tbl_weeks_list[i].vidx);
+            }
+            everyday_switch = (index == 7) ? true : false;
         }
         compo_listbox_update(listbox);
         u32 res_add = everyday_switch ? UI_BUF_I341001_20_ALARM_CLOCK_OPEN_BIN : UI_BUF_I341001_20_ALARM_CLOCK_GRAY_BUTTON_BIN;
