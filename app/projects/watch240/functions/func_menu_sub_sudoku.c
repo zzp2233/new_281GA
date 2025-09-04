@@ -309,93 +309,92 @@ static menu_hc_item_t tbl_menu_sudoku[] =
 static menu_hc_item_t tbl_menu_sudoku[] =
 {
 #if UTE_MODULE_SCREENS_CALL_SUPPORT
-    {.func_sta=FUNC_CALL,                     .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_CALL_BIN,                  },   //电话
-#endif // UTE_MODULE_SCREENS_CALL_SUPPORT
+    {.func_sta=FUNC_CALL,                       .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_CALL_BIN,                  },   //电话
+#endif
 #if UTE_MODULE_SCREENS_ACTIVITY_SUPPORT
-    {.func_sta=FUNC_ACTIVITY,                 .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_ACTIVITY_BIN,              },   //每日活动
-#endif // UTE_MODULE_SCREENS_ACTIVITY_SUPPORT
+    {.func_sta=FUNC_ACTIVITY,                   .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_ACTIVITY_BIN,              },   //每日活动
+#endif
 #if UTE_MODULE_SCREENS_HEARTRATE_SUPPORT
-    {.func_sta=FUNC_HEARTRATE,                .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_HEART_BIN,            },   //心率
-#endif // UTE_MODULE_SCREENS_HEARTRATE_SUPPORT
+    {.func_sta=FUNC_HEARTRATE,                  .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_HEART_BIN,            },   //心率
+#endif
 #if UTE_MODULE_SCREENS_PRESSURE_SUPPORT
-    {.func_sta=FUNC_PRESSURE,                .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_STRESS_BIN,                },   //压力
+    {.func_sta=FUNC_PRESSURE,                   .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_STRESS_BIN,                },   //压力
 #endif
 #if UTE_MODULE_SCREENS_MEASURE_SUPPORT
-    {.func_sta = FUNC_MEASURE,                      .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_KEY_MEASURE_BIN,   },       //一键测量
-#endif // UTE_MODULE_SCREENS_MEASURE_SUPPORT
+    {.func_sta = FUNC_MEASURE,                  .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_KEY_MEASURE_BIN,   },       //一键测量
+#endif
 #if UTE_MODULE_SCREENS_SPORT_SUPPORT
-    {.func_sta=FUNC_SPORT,                    .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SOPRT_BIN,              },   //运动
-#endif // UTE_MODULE_SCREENS_SPORT_SUPPORT
+    {.func_sta=FUNC_SPORT,                      .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SOPRT_BIN,              },   //运动
+#endif
 #if UTE_MODULE_SPORTS_HSTORY_RECORD_SUPPORT
     {.func_sta=FUNC_SPORT_HISTORY,              .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SPORTS_RECORD_BIN,    },                //运动记录
-#endif //UTE_MODULE_SPORTS_HSTORY_RECORD_SUPPORT
+#endif
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
-    {.func_sta=FUNC_BLOOD_OXYGEN,             .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SPO2_BIN,          },   //血氧
-#endif // UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
-// #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
-    // {.func_sta=FUNC_BLOOD_OXYGEN,             .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_BLOOD_PRESSURE_BIN,        },   //血压
-// #endif // UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
+    {.func_sta=FUNC_BLOOD_OXYGEN,               .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SPO2_BIN,          },   //血氧
+#endif
 #if UTE_MODULE_SCREENS_SLEEP_SUPPORT
-    {.func_sta=FUNC_SLEEP,                    .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SLEEP_BIN,                 },  //睡眠
-#endif // UTE_MODULE_SCREENS_SLEEP_SUPPORT
+    {.func_sta=FUNC_SLEEP,                      .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SLEEP_BIN,                 },  //睡眠
+#endif
 #if UTE_MODULE_SCREENS_MUSIC_SUPPORT
-    {.func_sta=FUNC_BT,                       .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_MUSIC_BIN,                 },  //音乐
-#endif // UTE_MODULE_SCREENS_MUSIC_SUPPORT
+    {.func_sta=FUNC_BT,                         .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_MUSIC_BIN,                 },  //音乐
+#endif
 #if UTE_MODULE_SCREENS_WEATHER_SUPPORT
-    {.func_sta=FUNC_WEATHER,                  .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_WEATHER_BIN,               },  //天气
-#endif // UTE_MODULE_SCREENS_WEATHER_SUPPORT
+    {.func_sta=FUNC_WEATHER,                    .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_WEATHER_BIN,               },  //天气
+#endif
 #if UTE_MODULE_SCREENS_ALARM_SUPPORT
-    {.func_sta=FUNC_ALARM_CLOCK,              .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_ALARM_BIN,                 },  //闹钟
-#endif // UTE_MODULE_SCREENS_ALARM_SUPPORT
+    {.func_sta=FUNC_ALARM_CLOCK,                .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_ALARM_BIN,                 },  //闹钟
+#endif
 #if UTE_MODULE_SCREENS_EMOTION_SUPPORT
-    {.func_sta=FUNC_MOOD,                    .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_MOOD_BIN,                  },  //情绪
-#endif // UTE_MODULE_SCREENS_HEARTRATE_SUPPORT
+    {.func_sta=FUNC_MOOD,                       .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_MOOD_BIN,                  },  //情绪
+#endif
 #if UTE_MODULE_SCREENS_BREATHE_SUPPORT
-    {.func_sta=FUNC_BREATHE,                  .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_BREATHING_BIN,               },  //呼吸
-#endif // UTE_MODULE_SCREENS_BREATHE_SUPPORT
+    {.func_sta=FUNC_BREATHE,                    .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_BREATHING_BIN,               },  //呼吸
+#endif
 #if UTE_MODULE_SCREENS_MESSAGE_SUPPORT
-    {.func_sta=FUNC_MESSAGE,                  .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_MESSAGE_BIN,           },  //消息
-#endif // UTE_MODULE_SCREENS_MESSAGE_SUPPORT
+    {.func_sta=FUNC_MESSAGE,                    .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_MESSAGE_BIN,           },  //消息
+#endif
 #if UTE_MODULE_SCREENS_VOICE_SUPPORT
-    {.func_sta=FUNC_VOICE,                    .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_VOICE_ASSISTANT_BIN,       },  //语音助手
-#endif // UTE_MODULE_SCREENS_VOICE_SUPPORT
+    {.func_sta=FUNC_VOICE,                      .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_VOICE_ASSISTANT_BIN,       },  //语音助手
+#endif
 #if UTE_MODULE_SCREENS_GAME_SUPPORT
-    {.func_sta=FUNC_GAME,                     .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_GAME_BIN,                  }, //游戏
-#endif // UTE_MODULE_SCREENS_GAME_SUPPORT
+    {.func_sta=FUNC_GAME,                       .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_GAME_BIN,                  }, //游戏
+#endif
 #if UTE_MODULE_SCREENS_TOOLBOX_SUPPORT
     {.func_sta=FUNC_TOOLBOX,                    .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_TOOLBOX_BIN,               },  //工具箱
-#endif // UTE_MODULE_SCREENS_TOOLBOX_SUPPORT
+#endif
 #if UTE_MODULE_SCREENS_SETTING_SUPPORT
-    {.func_sta=FUNC_SETTING,                  .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SETTINGS_BIN,              },  //设置
-#endif // UTE_MODULE_SCREENS_SETTING_SUPPORT
+    {.func_sta=FUNC_SETTING,                    .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SETTINGS_BIN,              },  //设置
+#endif
 #if APP_CUSTOM_REMIND_SETTING_SUPPORT
     {.func_sta = FUNC_REMIND_PRAYER,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PRAY_BIN,              },         //祈祷
 #endif
-#if UTE_MODULE_SCREENS_STOPWATCH_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
-    { .func_sta = FUNC_STOPWATCH,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_STOPWATCH_BIN,      },//秒表
+#if UTE_MODULE_SCREENS_STOPWATCH_SUPPORT    && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
+    { .func_sta = FUNC_STOPWATCH,               .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_STOPWATCH_BIN,      },//秒表
 #endif
-#if UTE_MODULE_SCREENS_TIMER_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
-    { .func_sta = FUNC_TIMER,                 .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_TIMER_BIN,         },//计时器
+#if UTE_MODULE_SCREENS_TIMER_SUPPORT        && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
+    { .func_sta = FUNC_TIMER,                   .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_TIMER_BIN,         },//计时器
 #endif
-#if UTE_MODULE_SCREENS_FIND_PHNOE_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
-    { .func_sta = FUNC_FINDPHONE,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FINDPHONE_BIN,      },  //找手机
+#if UTE_MODULE_SCREENS_FIND_PHNOE_SUPPORT   && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
+    { .func_sta = FUNC_FINDPHONE,               .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FINDPHONE_BIN,      },  //找手机
 #endif
-//#if UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
-//    { .func_sta = FUNC_FLASHLIGHT,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FLASHLIGHT_BIN,    }, //手电筒
-//#endif
-#if UTE_MODULE_SCREENS_CAMERA_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
-    { .func_sta = FUNC_CAMERA,                .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PHOTO_BIN,         },//遥控拍照
+#if UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT   && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
+    { .func_sta = FUNC_FLASHLIGHT,              .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FLASHLIGHT_BIN,    }, //手电筒
 #endif
-#if UTE_MODULE_SCREENS_CALCULATOR_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
-    { .func_sta = FUNC_CALCULATOR,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_CALCULATOR_BIN,    }, //计算器
+#if UTE_MODULE_SCREENS_CAMERA_SUPPORT       && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
+    { .func_sta = FUNC_CAMERA,                  .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PHOTO_BIN,         },//遥控拍照
 #endif
-#if UTE_MODULE_SCREENS_CALENDAER_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
-    { .func_sta = FUNC_CALENDAER,                 .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PHOTO_BIN,         }, //日历
+#if UTE_MODULE_SCREENS_CALCULATOR_SUPPORT   && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
+    { .func_sta = FUNC_CALCULATOR,              .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_CALCULATOR_BIN,    }, //计算器
+#endif
+#if UTE_MODULE_SCREENS_CALENDAER_SUPPORT    && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
+    { .func_sta = FUNC_CALENDAER,               .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PHOTO_BIN,         }, //日历
 #endif
 #if UTE_MODULE_SCREENS_HEARTRATE_SUPPORT
-    {.func_sta=FUNC_WOMEN_HEALTH,             .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PERIOD_BIN,                },  //女性健康
+    {.func_sta=FUNC_WOMEN_HEALTH,             .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PERIOD_BIN,          }, //女性健康
 #endif
-
+#if UTE_MODULE_SCREENS_WORLD_CLOCK_SUPPORT
+    {.func_sta = FUNC_WORLD_CLOCK,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_WORLD_TIME_BIN,      }, //世界时钟
+#endif
 };
 
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
@@ -740,81 +739,6 @@ compo_form_t *func_menu_sub_sudoku_form_create(void)
 
     //新建窗体
     compo_form_t *frm = compo_form_create(false);       //菜单一般创建在底层
-#if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
-#if UTE_MODULE_SCREENS_WOMEN_HEALTH_SUPPORT
-    if(!uteModuleMenstrualCycleIsOpen())
-    {
-        for (int i=0; i<MENU_SUD_CNT; i++)
-        {
-            if(tbl_menu_sudoku[i].func_sta == FUNC_WOMEN_HEALTH)
-            {
-                tbl_menu_sudoku[i].func_sta = FUNC_CALCULATOR;
-                tbl_menu_sudoku[i].res_addr = UI_BUF_I335001_2_HONEYCOMB_CALCULATOR_BIN;
-                break;
-            }
-
-        }
-    }
-    else
-    {
-        for (int i=0; i<MENU_SUD_CNT; i++)
-        {
-            if(tbl_menu_sudoku[i].func_sta == FUNC_CALCULATOR)
-            {
-                tbl_menu_sudoku[i].func_sta = FUNC_WOMEN_HEALTH;
-                tbl_menu_sudoku[i].res_addr = UI_BUF_I335001_2_HONEYCOMB_PERIOD_BIN;
-                break;
-            }
-        }
-    }
-#endif
-#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-    if(uteModuleMenstrualCycleIsOpen())
-    {
-        tbl_menu_sudoku[MENU_SUD_CNT-1].func_sta = FUNC_WOMEN_HEALTH;
-        tbl_menu_sudoku[MENU_SUD_CNT-1].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PERIOD_BIN;
-    }
-    else
-    {
-        tbl_menu_sudoku[MENU_SUD_CNT-1].func_sta = FUNC_TOOLBOX;
-        tbl_menu_sudoku[MENU_SUD_CNT-1].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_TOOLBOX_BIN;
-    }
-#if APP_CUSTOM_REMIND_SETTING_SUPPORT
-    for (int i=0; i<MENU_SUD_CNT; i++)
-    {
-        if(!uteModuleSystemtimeGetSupportRemindSetting())
-        {
-            if(tbl_menu_sudoku[i].func_sta == FUNC_REMIND_PRAYER)
-            {
-                tbl_menu_sudoku[i].func_sta = FUNC_FLASHLIGHT;
-                tbl_menu_sudoku[i].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FLASHLIGHT_BIN;
-                break;
-            }
-        }
-        else
-        {
-            if(tbl_menu_sudoku[i].func_sta == FUNC_FLASHLIGHT)
-            {
-                tbl_menu_sudoku[i].func_sta = FUNC_REMIND_PRAYER;
-                tbl_menu_sudoku[i].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PRAY_BIN;
-                break;
-            }
-        }
-    }
-#endif
-#elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
-    if(uteModuleMenstrualCycleIsOpen())
-    {
-        tbl_menu_sudoku[MENU_SUD_CNT-1].func_sta = FUNC_WOMEN_HEALTH;
-        tbl_menu_sudoku[MENU_SUD_CNT-1].res_addr = UI_BUF_I343001_2_HONEYCOMB_PERIOD_BIN;
-    }
-    else
-    {
-        tbl_menu_sudoku[MENU_SUD_CNT-1].func_sta = 0;
-        tbl_menu_sudoku[MENU_SUD_CNT-1].res_addr = 0;
-    }
-#endif
-
 
     //新建九宫格效果
     compo_iconlist_t *iconlist;
@@ -827,7 +751,21 @@ compo_form_t *func_menu_sub_sudoku_form_create(void)
         iconlist = compo_iconlist_create(frm, ICONLIST_STYLE_SUDOKU_HRZ);
     }
     compo_setid(iconlist, COMPO_ID_ICONLIST);
-    for (int i=0; i<MENU_SUD_CNT; i++)
+
+    int j, k;
+    for (j=0, k=0; j<MENU_SUD_CNT; j++,k++)
+    {
+        if ((!uteModuleMenstrualCycleIsOpen() && (coo_menu_list[j].func_sta == FUNC_WOMEN_HEALTH)) || \
+            (!uteModuleSystemtimeGetSupportRemindSetting() && (coo_menu_list[j].func_sta == FUNC_REMIND_PRAYER)))
+        {
+            k--;
+            continue;
+        }
+        tbl_menu_sudoku[k].func_sta = coo_menu_list[j].func_sta;
+        tbl_menu_sudoku[k].res_addr = coo_menu_list[j].res_addr;
+    }
+    menuCnt = k;
+    for (int i=0; i<menuCnt; i++)
     {
         compo_iconlist_add(iconlist, tbl_menu_sudoku[i].res_addr);
     }
@@ -859,7 +797,7 @@ static void func_menu_sub_sudoku_icon_click(void)
 
     pt = ctp_get_sxy();
     icon_idx = compo_iconlist_select(iconlist, pt.x, pt.y);
-    if (icon_idx < 0 || icon_idx >= MENU_SUD_CNT)
+    if (icon_idx < 0 || icon_idx >= menuCnt)
     {
         return;
     }
