@@ -153,6 +153,25 @@ void uteModulePlatformWdgStart(void);
 */
 void uteModulePlatformWdgFeed(void);
 /**
+*@brief   更新连接间隔参数
+*@details
+                    ios connection parameters :
+                    see bluetooth4.0, specification,Volume3,part C,Section12.5
+                    1) peripheral latency <= 30;
+                    2) 2s <= connection Timeout <= 6s;
+                    3) interval Min modulo 15ms ==0;
+                    4) interval Min + 15ms <=interval Max;
+                         interval Min ==interval Max ==15ms;
+                    5) interval Max *(peripheral latency +1)<= 2s;
+                    6) interval Max *(peripheral latency +1) *3 < connection Timeout;
+
+updateTimeoutMs : 启动定时器的到期时间,用于恢复连接间隔回常规状态
+*@author  casen
+*@date    2021-11-30
+*/
+void uteModulePlaformUpdateConnectParam(uint16_t intvmin,uint16_t intvmax,uint16_t updateTimeoutMs);
+void uteModulePlatformUpdateConnectionParamTimeoutMsgHandler(void);
+/**
 *@brief   创建互斥量
 *@details
 *@return 成功返回true

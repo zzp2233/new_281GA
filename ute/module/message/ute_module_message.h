@@ -63,6 +63,7 @@ enum
     MSG_TYPE_COMPASS_TESTING,  //指南针测试中断  add by pcm 2024-11-27
     MSG_TYPE_MODULE_SPORT_GPS_LOCATION_STATE,
     MSG_TYPE_MODULE_QUICK_REPLY_READ_DATA,
+    TO_APP_TASK_MSG_UPDATE_CONNECTION_PARAM_TIMEOUT_TIMER,
 };
 
 void uteModuleMessageUteApplicationTaskHandler(ute_task_application_message_t *msg);

@@ -17,6 +17,7 @@
 #include "ute_module_profile_ble.h"
 #include "ute_module_protocol.h"
 #include "ute_drv_motor.h"
+#include "ute_module_watchonline.h"
 #include "include.h"
 
 ute_module_platform_adv_data_t uteModulePlatformAdvData;
@@ -227,6 +228,96 @@ bool uteModulePlatformDeleteTimer(void **pp_handle)
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"%s,result=%d",__func__,result);
     return result;
 }
+
+void *uteModulePlatformUpdateConnectionParamTimerPointer = NULL;
+/**
+*@brief      更新连接间隔定时器回调
+*@details
+*@author     casen
+*@date       2021-11-30
+*/
+void uteModulePlatformUpdateConnectionParamTimerCallback(void * pxTimer)
+{
+    ute_ble_connect_state_t state;
+    uteApplicationCommonGetBleConnectionState(&state);
+    if(state.isConnected == true)
+    {
+        uteModulePlatformSendMsgToAppTask(TO_APP_TASK_MSG_UPDATE_CONNECTION_PARAM_TIMEOUT_TIMER,NULL);
+    }
+    else
+    {
+        uteModulePlatformStopTimer(&uteModulePlatformUpdateConnectionParamTimerPointer);
+        uteModulePlatformDeleteTimer(&uteModulePlatformUpdateConnectionParamTimerPointer);
+        uteModulePlatformUpdateConnectionParamTimerPointer = NULL;
+    }
+}
+
+void uteModulePlatformUpdateConnectionParamTimeoutMsgHandler(void)
+{
+#if UTE_MODULE_WATCHONLINE_SUPPORT
+    if(uteModuleWatchOnlinegetIsStartReceive())
+    {
+        uteModulePlatformRestartTimer(&uteModulePlatformUpdateConnectionParamTimerPointer,5000);
+        return;
+    }
+#endif
+#if UTE_MODULE_RUNING_LOG_SUPPORT
+    return;
+#endif
+    if(is_fot_start())
+    {
+        uteModulePlatformRestartTimer(&uteModulePlatformUpdateConnectionParamTimerPointer,5000);
+        return;
+    }
+    if(uteApplicationCommonGetIsSynchronizingData())
+    {
+        uteModulePlatformRestartTimer(&uteModulePlatformUpdateConnectionParamTimerPointer,5000);
+        return;
+    }
+    ble_update_conn_param(240, 0, 500);
+    uteApplicationCommonSetHasUpdateConnectionParam(false);
+    uteModulePlatformStopTimer(&uteModulePlatformUpdateConnectionParamTimerPointer);
+    uteModulePlatformDeleteTimer(&uteModulePlatformUpdateConnectionParamTimerPointer);
+    uteModulePlatformUpdateConnectionParamTimerPointer = NULL;
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s", __func__);
+}
+
+/**
+*@brief   更新连接间隔参数
+*@details
+                    ios connection parameters :
+                    see bluetooth4.0, specification,Volume3,part C,Section12.5
+                    1) peripheral latency <= 30;
+                    2) 2s <= connection Timeout <= 6s;
+                    3) interval Min modulo 15ms ==0;
+                    4) interval Min + 15ms <=interval Max;
+                         interval Min ==interval Max ==15ms;
+                    5) interval Max *(peripheral latency +1)<= 2s;
+                    6) interval Max *(peripheral latency +1) *3 < connection Timeout;
+
+updateTimeoutMs : 启动定时器的到期时间,用于恢复连接间隔回常规状态
+*@author  casen
+*@date    2021-11-30
+*/
+void uteModulePlaformUpdateConnectParam(uint16_t intvmin,uint16_t intvmax,uint16_t updateTimeoutMs)
+{
+    ute_ble_connect_state_t state;
+    uteApplicationCommonGetBleConnectionState(&state);
+    if(state.isConnected)
+    {
+        if(uteApplicationCommonGetHasUpdateConnectionParam() == false)
+        {
+            ble_update_conn_param(intvmin, 0, 500);
+            uteApplicationCommonSetHasUpdateConnectionParam(true);
+        }
+        if(uteModulePlatformUpdateConnectionParamTimerPointer == NULL)
+        {
+            uteModulePlatformCreateTimer(&uteModulePlatformUpdateConnectionParamTimerPointer, "UpdateConnectionParamTimer", 1, updateTimeoutMs, false, uteModulePlatformUpdateConnectionParamTimerCallback);
+        }
+        uteModulePlatformRestartTimer(&uteModulePlatformUpdateConnectionParamTimerPointer,updateTimeoutMs);
+    }
+}
+
 /**
 *@brief   关闭系统看门狗
 *@details
