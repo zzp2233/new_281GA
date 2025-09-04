@@ -425,6 +425,9 @@
 /*! 相同分辨率不同R角的在线表盘区分,R角范围0~255 xjc 2023-07-05 */
 #define UTE_MODULE_WATCHONLINNE_R_VALUE 102
 
+#define SWITCHING_LR_STEP               (UTE_DRV_SCREEN_WIDTH / 8)     //左右转场松手后自动切换单位步进
+#define SWITCHING_UD_STEP               (UTE_DRV_SCREEN_HEIGHT / 8)    //上下转场松手后自动切换单位步进
+
 #define UTE_MODULE_POWERON_LANGUAGE_SELECT_SUPPORT 1
 
 #define UTE_MODULE_SCREENS_POWERON_SUPPORT            1 //开机logo界面

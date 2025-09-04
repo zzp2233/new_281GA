@@ -9,10 +9,14 @@
 #define SWITCHING_MENU_STEP             (GUI_SCREEN_WIDTH / 8)      //上下菜单松手后自动切换单位时间步进
 #define SWITCHING_MENU_DRAG_THRESHOLD   (GUI_SCREEN_WIDTH / 7)      //上下拖动松手自动的判断阈值(需要拉多少距离才能自动完成)
 
+#ifndef SWITCHING_LR_STEP
 #define SWITCHING_LR_STEP               (GUI_SCREEN_WIDTH / 12)     //左右转场松手后自动切换单位步进
+#endif
 #define SWITCHING_LR_DRAG_THRESHOLD     (GUI_SCREEN_WIDTH / 3)      //左右转场松手自动的判断阈值(需要拉多少距离才能自动完成)
 
+#ifndef SWITCHING_UD_STEP
 #define SWITCHING_UD_STEP               (GUI_SCREEN_HEIGHT / 12)    //上下转场松手后自动切换单位步进
+#endif
 #define SWITCHING_UD_DRAG_THRESHOLD     (GUI_SCREEN_HEIGHT / 3)     //上下转场松手自动的判断阈值(需要拉多少距离才能自动完成)
 
 #define SWITCHING_ZOOM_ROLL_STEP        (GUI_SCREEN_WIDTH / 10)     //滚动步进
