@@ -3156,7 +3156,7 @@ static compo_form_t *func_sport_sub_target_remind_form_create(u8 index)
             compo_textbox_set_location(txt_uint,115 +leng_size.wid,281 + 76 / 2, 130, 40);
             compo_textbox_set(txt_uint, i18n[STR_MINUTE]);
             compo_picturebox_set(picbox,UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_TIMES_BIN);
-            uteModuleSportTargetSetTimeGoalHasNotify(true);
+            uteModuleSportTargetSetTimeGoalNotify(true);
             compo_textbox_set(txt_mess, i18n[STR_GOAL_ACHIEVE]);
             break;
         case KCAL_TARGET_ACHIEVEMENT:
@@ -3833,7 +3833,7 @@ static void func_sport_sub_run_exit_data(void)
         uteModuleGuiCommonDisplayOffAllowGoBack(true);
         uteModuleSportTargetSetKcalGoalNotify(false);
         uteModuleSportTargetSetDistanceGoalNotify(false);
-        uteModuleSportTargetSetTimeGoalHasNotify(false);
+        uteModuleSportTargetSetTimeGoalNotify(false);
         if (task_stack_get_top() == FUNC_SPORT_SUB_RUN)
         {
             task_stack_pop();
