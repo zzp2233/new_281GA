@@ -365,6 +365,7 @@ static void func_sport_sub_set_process(void)
 
                         }
                         break;
+                    case GPS_FAIL_ENTER:
                     case BLE_NO_ENTER:
                         f_sport_sub_set->sport_gps_time++;
                         if(f_sport_sub_set->sport_gps_time > 10)
@@ -419,8 +420,6 @@ static void func_sport_sub_set_process(void)
                             func_cb.frm_main = func_sport_sub_set_form_create();
 
                         }
-                        break;
-                    case GPS_FAIL_ENTER:
                         break;
                 }
             }
