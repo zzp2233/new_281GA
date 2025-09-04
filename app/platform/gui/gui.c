@@ -85,7 +85,9 @@ void gui_sleep(void)
 #if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
         if(uteModuleGuiCommonIsInScreenSaver())
         {
+#if !UTE_MODULE_SCREENS_SET_BACK_LIGHT_AFTER_IDLE_MODE_SUPPORT
             uteDrvScreenCommonIdleMode(true);
+#endif
             ctp_sleep();
             extern void sleep_power_gate_keep_open(bool on);
             sleep_power_gate_keep_open(true);
