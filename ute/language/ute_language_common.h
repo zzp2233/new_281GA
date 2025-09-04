@@ -52,6 +52,7 @@ typedef enum
     SLOVENIAN_LANGUAGE_ID = 0X4d,  // 斯洛文尼亚语 0X4d 77
     UKRAINE_LANGUAGE_ID = 0x58,    // 乌克兰语 0x58
     GREEK_LANGUAGE_ID = 0x5a,      // 希腊语 x5a Greek
+    BAHASA_LANGUAGE_ID = 0x60,     // 印度尼西亚语（巴林语） 0x60  Bahasa
     VIETNAMESE_LANGUAGE_ID = 0x63, // 越南语Vietnamese 0X63
     LANGUAGE_ID_MAX,
 } MULTIPLE_LANGUAGE_ID;
