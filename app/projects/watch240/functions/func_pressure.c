@@ -893,12 +893,12 @@ static void func_pressure_refresh(void)
     static int time_count = 0;
     if(tick_check_expire(f_pressure->tick, 100))
     {
-        time_count++;
         f_pressure->tick = tick_get();
         int heart_value = (uteModuleHeartGetHeartValue() == 255) ? 0 : uteModuleHeartGetHeartValue();
 
         if(f_pressure->press_state == PRESS_STA_TESTING)
         {
+            time_count++;
             if(!uteModuleEmotionPressureIsWear() && !uteModuleEmotionPressureIsTesting())
             {
                 uteModuleEmotionPressureStartSingleTesting(false);

@@ -88,7 +88,6 @@ compo_form_t *func_sport_sub_set_form_create(void)
     compo_form_t *frm = compo_form_create(true);
     int heart_value = uteModuleHeartGetHeartValue();
     uint8_t sportType = uteModuleSportGetAPPSendGPSType();
-    uteModuleSportMoreSportsCalcSpaceSize();
     char txt_buf[20];
 
     ///设置标题栏
@@ -292,6 +291,7 @@ static compo_form_t *func_sport_sub_tip_form_create(SPORT_TIP type)
             break;
         case RECODE_FULL:
         {
+            f_sport_sub_set->sport_start = true;
             compo_textbox_set(txt_remind,i18n[STR_STORAGE_FULL]);
             compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_20_ALARM_CLOCK_CENCEL_BIN);
             compo_setid(btn, COMPO_ID_BTN_NO);
@@ -300,6 +300,7 @@ static compo_form_t *func_sport_sub_tip_form_create(SPORT_TIP type)
             btn = compo_button_create_by_image(frm, UI_BUF_I341001_28_SET_CONFIRM_2_BIN);
             compo_setid(btn, COMPO_ID_BTN_YES);
             compo_button_set_pos(btn, 188 + 156 / 2, 347+80/2);
+            compo_button_set_visible(btn_ok,false);
         }
         break;
     }
@@ -529,8 +530,51 @@ static void func_sport_tip_page_click()
             f_sport_sub_set->sport_gps_time = 0;
             if(f_sport_sub_set->sport_start)
             {
-                uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
-                uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
+                if(f_sport_sub_set->sport_tip != RECODE_FULL)
+                {
+                    uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
+                    uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
+                }
+                else
+                {
+                    if(ble_is_connect())
+                    {
+                        if(sportType == 2)
+                        {
+                            compo_form_destroy(__this);
+                            func_cb.frm_main = func_sport_sub_tip_form_create(GPS_WORING);
+                        }
+                        else if(sportType == 1)
+                        {
+                            compo_form_destroy(__this);
+                            func_cb.frm_main = func_sport_sub_tip_form_create(GPS_WORING);
+                        }
+                        else
+                        {
+                            uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
+                            uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
+                        }
+                    }
+                    else
+                    {
+                        if(sportType == 2)
+                        {
+                            compo_form_destroy(__this);
+                            func_cb.frm_main = func_sport_sub_tip_form_create(BLE_NO_BACK);
+                        }
+                        else if(sportType == 1)
+                        {
+                            compo_form_destroy(__this);
+                            func_cb.frm_main = func_sport_sub_tip_form_create(BLE_NO_ENTER);
+                        }
+                        else
+                        {
+                            uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
+                            uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
+                        }
+                    }
+                    return;
+                }
             }
             else
             {
@@ -549,9 +593,12 @@ static void func_sport_tip_page_click()
                         return;
                     }
                 }
-                compo_form_destroy(__this);
-                func_cb.frm_main = func_sport_sub_set_form_create();
-                return;
+                else
+                {
+                    compo_form_destroy(__this);
+                    func_cb.frm_main = func_sport_sub_set_form_create();
+                    return;
+                }
             }
         }
         case COMPO_ID_BTN_NO:
@@ -620,7 +667,7 @@ static void func_sport_sub_set_enter(void)
     {
         func_cb.frm_main = func_sport_sub_set_form_create();
     }
-
+    uteModuleSportMoreSportsCalcSpaceSize();
     uteModuleHeartStartSingleTesting(TYPE_HEART);
     uteModuleGuiCommonDisplayOffAllowGoBack(false);
 

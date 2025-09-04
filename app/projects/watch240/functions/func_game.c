@@ -115,12 +115,7 @@ compo_form_t *func_game_form_create(void)
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
     compo_setid(listbox, COMPO_ID_LISTBOX);
 
-    u8 set_idx = sys_cb.set_idx;
-    if (set_idx < 1)
-    {
-        set_idx = 1;
-    }
-
+    u8 set_idx = 1;
     compo_listbox_set_focus_byidx(listbox, set_idx);
     compo_listbox_update(listbox);
     return frm;

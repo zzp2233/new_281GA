@@ -670,7 +670,7 @@ static void func_call_sub_dial_button_click(void)
     {
         case COMPO_ID_BTN_NUM0...COMPO_ID_BTN_NUM9:
 //            compo_textbox_set_visible(txt, false);
-            if(call->phone_number_cnt <= 16)
+            if(call->phone_number_cnt < 16)
             {
                 call->phone_number[call->phone_number_cnt++] = id+0x30 - 1;
             }

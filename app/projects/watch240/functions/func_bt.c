@@ -726,17 +726,18 @@ compo_form_t *func_bt_form_create(void)
 
     //歌名
     compo_textbox_t *lyric_txt = compo_textbox_create(frm, BT_TITLE_BUF_LEN);
-    compo_textbox_set_location(lyric_txt, GUI_SCREEN_CENTER_X, 56, 320, 50);
+    compo_textbox_set_location(lyric_txt, GUI_SCREEN_CENTER_X, 56, 320, widget_text_get_height());
     compo_textbox_set_autoroll_mode(lyric_txt, TEXT_AUTOROLL_MODE_SROLL_CIRC);
     compo_setid(lyric_txt, COMPO_ID_TXT_MUSIC_LYRIC);
     compo_textbox_set(lyric_txt, title_buf);
 
     compo_textbox_t *name_txt = compo_textbox_create(frm, BT_ARTIST_BUF_LEN);
-    compo_textbox_set_location(name_txt, GUI_SCREEN_CENTER_X, 108, 320, 50);
+    compo_textbox_set_location(name_txt, GUI_SCREEN_CENTER_X, 108, 320, widget_text_get_height());
     compo_textbox_set_autoroll_mode(name_txt, TEXT_AUTOROLL_MODE_SROLL_CIRC);
     compo_setid(name_txt, COMPO_ID_TXT_MUSIC_NAME);
     compo_textbox_set(name_txt, artist_buf);
     compo_textbox_set_forecolor(name_txt, COLOR_GRAY);
+    compo_textbox_set_visible(name_txt, false);
 
     compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_13_MUSIC_PREVIOUS_SONG_BIN);///上一曲
     //if(!uteModuleCallBtIsConnected() && !ble_is_connect())

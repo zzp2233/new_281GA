@@ -2,7 +2,8 @@
 #include "func.h"
 #include "func_menu.h"
 #include "func_menu_ui_data.h"
-
+#include "ute_module_systemtime.h"
+#include "ute_module_menstrualcycle.h"
 
 #if UTE_MENU_STYLE_CUM_RING2_FUNCTION
 ///> feat: menu ring2 code update, shadowX, 20250704, start
@@ -81,7 +82,7 @@ f_menu_skyrer_back ring2_back_idx[SKYRER_LOOP_ICON_NUM];
 static compo_rings_item_t tbl_menu_skyrer[MENU_APP_MAX_CNT];
 #else
 //天圆地方图标列表及顺序
-static const compo_rings_item_t tbl_menu_skyrer[] =
+static compo_rings_item_t tbl_menu_skyrer[] =
 {
 #if UTE_MODULE_SCREENS_CALL_SUPPORT
     {.func_sta=FUNC_CALL,                     .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_CALL_BIN,       .str_id=STR_PHONE},   //电话
@@ -97,18 +98,15 @@ static const compo_rings_item_t tbl_menu_skyrer[] =
 #endif
 #if UTE_MODULE_SCREENS_MEASURE_SUPPORT
     {.func_sta = FUNC_MEASURE,                      .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_KEY_MEASURE_BIN,         .str_id=STR_MEASURE},       //一键测量
-#endif // UTE_MODULE_SCREENS_MEASURE_SUPPORT
+#endif
 #if UTE_MODULE_SCREENS_SPORT_SUPPORT
     {.func_sta=FUNC_SPORT,                    .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SOPRT_BIN,      .str_id=STR_SPORTS},   //运动
 #endif
 #if UTE_MODULE_SPORTS_HSTORY_RECORD_SUPPORT
     {.func_sta=FUNC_SPORT_HISTORY,              .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SPORTS_RECORD_BIN,     .str_id=STR_EXERCISE_RECODE},                //运动记录
-#endif //UTE_MODULE_SPORTS_HSTORY_RECORD_SUPPORT
+#endif
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_SUPPORT
     {.func_sta=FUNC_BLOOD_OXYGEN,             .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SPO2_BIN,       .str_id=STR_BLOOD_OXYGEN},   //血氧
-#endif
-#if UTE_MODULE_SCREENS_BLOOD_PRESSURE_SUPPORT
-    //{.func_sta=FUNC_BLOOD_PRESSURE,           .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_BLOOD_PRESSURE_BIN, .str_id=STR_BLOOD_PRESSURE},   //血压
 #endif
 #if UTE_MODULE_SCREENS_SLEEP_SUPPORT
     {.func_sta=FUNC_SLEEP,                    .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_SLEEP_BIN,      .str_id=STR_SLEEP},  //睡眠
@@ -152,21 +150,6 @@ static const compo_rings_item_t tbl_menu_skyrer[] =
 #if UTE_MODULE_SCREENS_WORLD_CLOCK_SUPPORT
     {.func_sta = FUNC_WORLD_CLOCK,              .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_WORLD_TIME_BIN,        .str_id=STR_WORLD_CLOCK},          //世界时钟
 #endif
-#if UTE_MODULE_SCREENS_GAME_SUPPORT
-    {.func_sta = FUNC_GAME,                     .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_GAME_BIN,              .str_id=STR_GAME},          //游戏
-#endif
-#if APP_CUSTOM_REMIND_SETTING_SUPPORT
-    {.func_sta = FUNC_REMIND_PRAYER,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PRAY_BIN,              .str_id=STR_PRAYER_REMIND},         //祈祷
-#endif
-#if UTE_MODULE_SCREENS_WORLD_CLOCK_SUPPORT
-    {.func_sta = FUNC_WORLD_CLOCK,              .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_WORLD_TIME_BIN,        .str_id=STR_WORLD_CLOCK},          //世界时钟
-#endif
-#if UTE_MODULE_SCREENS_GAME_SUPPORT
-    {.func_sta = FUNC_GAME,                     .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_GAME_BIN,              .str_id=STR_GAME},          //游戏
-#endif
-#if APP_CUSTOM_REMIND_SETTING_SUPPORT
-    {.func_sta = FUNC_REMIND_PRAYER,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PRAY_BIN,              .str_id=STR_PRAYER_REMIND},         //祈祷
-#endif
 #if UTE_MODULE_SCREENS_STOPWATCH_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
     { .func_sta = FUNC_STOPWATCH,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_STOPWATCH_BIN,      .str_id=STR_STOP_WATCH},  //秒表
 #endif
@@ -176,9 +159,9 @@ static const compo_rings_item_t tbl_menu_skyrer[] =
 #if UTE_MODULE_SCREENS_FIND_PHNOE_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
     { .func_sta = FUNC_FINDPHONE,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FINDPHONE_BIN,        .str_id=STR_FIND_PHONE},  //找手机
 #endif
-#if UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
-    { .func_sta = FUNC_FLASHLIGHT,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FLASHLIGHT_BIN,      .str_id= STR_FLASHLIGHT}, //手电筒
-#endif
+//#if UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
+//    { .func_sta = FUNC_FLASHLIGHT,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FLASHLIGHT_BIN,      .str_id= STR_FLASHLIGHT}, //手电筒
+//#endif
 #if UTE_MODULE_SCREENS_CAMERA_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
     { .func_sta = FUNC_CAMERA,                .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PHOTO_BIN,           .str_id=STR_CAMERA},     //遥控拍照
 #endif
@@ -244,6 +227,54 @@ compo_form_t *func_menu_sub_cum_ring2_form_create(void)
         .item_num       = MENU_SKYRER_CNT,
         .item           = tbl_menu_skyrer,
     };
+
+    for (int i=0; i<MENU_SKYRER_CNT; i++)
+    {
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
+        if(!uteModuleSystemtimeGetSupportRemindSetting())
+        {
+            if(tbl_menu_skyrer[i].func_sta == FUNC_REMIND_PRAYER)
+            {
+                tbl_menu_skyrer[i].func_sta = FUNC_FLASHLIGHT;
+                tbl_menu_skyrer[i].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FLASHLIGHT_BIN;
+                tbl_menu_skyrer[i].str_id   = STR_FLASHLIGHT;
+                break;
+            }
+        }
+        else
+        {
+            if(tbl_menu_skyrer[i].func_sta == FUNC_FLASHLIGHT)
+            {
+                tbl_menu_skyrer[i].func_sta = FUNC_REMIND_PRAYER;
+                tbl_menu_skyrer[i].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PRAY_BIN;
+                tbl_menu_skyrer[i].str_id   = STR_PRAYER_REMIND;
+                break;
+            }
+        }
+#endif
+#if UTE_MODULE_SCREENS_WOMEN_HEALTH_SUPPORT
+        if(uteModuleMenstrualCycleIsOpen())
+        {
+            if(tbl_menu_skyrer[i].func_sta == FUNC_TOOLBOX)
+            {
+                tbl_menu_skyrer[i].func_sta = FUNC_WOMEN_HEALTH;
+                tbl_menu_skyrer[i].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PERIOD_BIN;
+                tbl_menu_skyrer[i].str_id   = STR_WOMEN_HEALTH;
+                break;
+            }
+        }
+        else
+        {
+            if(tbl_menu_skyrer[i].func_sta == FUNC_WOMEN_HEALTH)
+            {
+                tbl_menu_skyrer[i].func_sta = FUNC_TOOLBOX;
+                tbl_menu_skyrer[i].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_TOOLBOX_BIN;
+                tbl_menu_skyrer[i].str_id   = STR_TOOL_BOX;
+                break;
+            }
+        }
+#endif
+    }
     compo_rings_set(rings, &ele);
     //环形图标
     for (int i = 0; i < SKYRER_LOOP_ICON_NUM; i++)

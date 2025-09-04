@@ -3,6 +3,8 @@
 #include "func_menu.h"
 #include "ute_drv_battery_common.h"
 #include "func_menu_ui_data.h"
+#include "ute_module_systemtime.h"
+#include "ute_module_menstrualcycle.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -184,9 +186,9 @@ static compo_listbox_item_t tbl_menu_list[] =
 #if UTE_MODULE_SCREENS_FIND_PHNOE_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
     { .func_sta = FUNC_FINDPHONE,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FINDPHONE_BIN,        .str_idx=STR_FIND_PHONE},  //找手机
 #endif
-#if UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
-    { .func_sta = FUNC_FLASHLIGHT,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FLASHLIGHT_BIN,      .str_idx= STR_FLASHLIGHT}, //手电筒
-#endif
+//#if UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
+//    { .func_sta = FUNC_FLASHLIGHT,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FLASHLIGHT_BIN,      .str_idx= STR_FLASHLIGHT}, //手电筒
+//#endif
 #if UTE_MODULE_SCREENS_CAMERA_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
     { .func_sta = FUNC_CAMERA,                .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PHOTO_BIN,          .str_idx=STR_CAMERA},     //遥控拍照
 #endif
@@ -194,7 +196,7 @@ static compo_listbox_item_t tbl_menu_list[] =
     { .func_sta = FUNC_CALCULATOR,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_CALCULATOR_BIN,      .str_idx= STR_CALCULATOR}, //计算器
 #endif
 #if UTE_MODULE_SCREENS_CALENDAER_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
-    { .func_sta = FUNC_STYLE,                 .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PHOTO_BIN,           .str_idx= STR_STYLE}, //日历
+    { .func_sta = FUNC_CALENDAER,             .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PHOTO_BIN,           .str_idx= STR_CALENDAR}, //日历
 #endif
 #if APP_CUSTOM_REMIND_SETTING_SUPPORT
     {.func_sta = FUNC_REMIND_PRAYER,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PRAY_BIN,              .str_idx=STR_PRAYER_REMIND},         //祈祷
@@ -869,37 +871,38 @@ compo_form_t *func_menu_sub_list_form_create(void)
         {
             menu_idx = 1;
         }
-
-#if (UTE_MODULE_SCREENS_WOMEN_HEALTH_SUPPORT && !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT)
-        if(!uteModuleMenstrualCycleIsOpen())
-        {
-            for (int i=0; i<MENU_LIST_CNT; i++)
-            {
-                if(tbl_menu_list[i].func_sta == FUNC_WOMEN_HEALTH)
-                {
-                    tbl_menu_list[i].func_sta = FUNC_CALCULATOR;
-                    tbl_menu_list[i].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_CALCULATOR_BIN;
-                    tbl_menu_list[i].str_idx = STR_CALCULATOR;
-                    break;
-                }
-            }
-        }
-        else
-        {
-            for (int i=0; i<MENU_LIST_CNT; i++)
-            {
-                if(tbl_menu_list[i].func_sta == FUNC_CALCULATOR)
-                {
-                    tbl_menu_list[i].func_sta = FUNC_WOMEN_HEALTH;
-                    tbl_menu_list[i].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PERIOD_BIN;
-                    tbl_menu_list[i].str_idx = STR_WOMEN_HEALTH;
-                    break;
-                }
-            }
-        }
-#endif
     }
+
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+#if (UTE_MODULE_SCREENS_WOMEN_HEALTH_SUPPORT)
+    if(!uteModuleMenstrualCycleIsOpen())
+    {
+        for (int i=0; i<MENU_LIST_CNT; i++)
+        {
+            if(tbl_menu_list[i].func_sta == FUNC_WOMEN_HEALTH)
+            {
+                tbl_menu_list[i].func_sta = FUNC_FLASHLIGHT,
+                                tbl_menu_list[i].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_FLASHLIGHT_BIN;
+                tbl_menu_list[i].str_idx = STR_FLASHLIGHT;
+                break;
+            }
+        }
+    }
+    else
+    {
+        for (int i=0; i<MENU_LIST_CNT; i++)
+        {
+            if(tbl_menu_list[i].func_sta == FUNC_FLASHLIGHT)
+            {
+                tbl_menu_list[i].func_sta = FUNC_WOMEN_HEALTH;
+                tbl_menu_list[i].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PERIOD_BIN;
+                tbl_menu_list[i].str_idx = STR_WOMEN_HEALTH;
+                break;
+            }
+        }
+    }
+#endif
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
     if (uteModuleSystemtimeGetSupportRemindSetting())
     {
         compo_listbox_set(listbox, tbl_menu_list, MENU_LIST_CNT);
@@ -908,6 +911,7 @@ compo_form_t *func_menu_sub_list_form_create(void)
     {
         compo_listbox_set(listbox, tbl_menu_list, MENU_LIST_CNT - 1);
     }
+#endif
 #else
     compo_listbox_set(listbox, tbl_menu_list, MENU_LIST_CNT);
 #endif

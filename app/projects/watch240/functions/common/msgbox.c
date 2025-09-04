@@ -1385,7 +1385,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             //msg
             if (msg != NULL)
             {
-                compo_textbox_t *txt_msg = compo_textbox_create(frm, UTE_NOTIFY_MSG_CONTENT_MAX_SIZE+3);
+                compo_textbox_t *txt_msg = compo_textbox_create(frm, UTE_NOTIFY_MSG_CONTENT_MAX_SIZE+4);
 //                compo_textbox_set_align_center(txt_msg, true);
                 compo_textbox_set_align_center_top(txt_msg, true);
                 compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
@@ -1394,7 +1394,17 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_textbox_set_multiline(txt_msg, true);
                 compo_textbox_set_multiline_drag(txt_msg, true);
 //                compo_textbox_set_align_center_top(txt_msg, true);
-                compo_textbox_set(txt_msg, msg);
+                if (strlen(msg) < 240)
+                {
+                    compo_textbox_set(txt_msg, msg);
+                }
+                else
+                {
+                    char *str_buf = ab_zalloc(UTE_NOTIFY_MSG_CONTENT_MAX_SIZE+4);
+                    snprintf(str_buf, UTE_NOTIFY_MSG_CONTENT_MAX_SIZE+3, "%s...", msg);
+                    compo_textbox_set(txt_msg, str_buf);
+                    ab_free(str_buf);
+                }
 //                compo_textbox_set_autoroll_mode(txt_msg, 2);
             }
 
