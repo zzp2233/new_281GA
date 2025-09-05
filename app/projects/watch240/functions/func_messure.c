@@ -53,6 +53,7 @@ compo_form_t *func_measure_ready_form_create(void)
 
 compo_form_t *func_measuring_form_create(void)
 {
+    uteModuleNotifyMsgSetEnableNotify(true);
     char txt_buf[20];
     compo_form_t *frm = compo_form_create(true);
     compo_picturebox_t* pic = compo_picturebox_create(frm,UI_BUF_I341001_21_KEY_MEASURE_ICON_GIF_BIN);
@@ -161,10 +162,10 @@ compo_form_t *func_fail_form_create(void)
 {
     compo_form_t *frm = compo_form_create(true);
     compo_textbox_t *textbox;
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_WEAR_CHECK]));
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_PLEASE_WEAR]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y - 102 / 2,300,180);
     compo_textbox_set_multiline(textbox,true);
-    compo_textbox_set(textbox, i18n[STR_WEAR_CHECK]);
+    compo_textbox_set(textbox, i18n[STR_PLEASE_WEAR]);
 
     compo_button_t *btn = compo_button_create_by_image(frm,UI_BUF_I341001_7_SPO2_AGAIN01_BIN);
     compo_button_set_pos(btn,GUI_SCREEN_CENTER_X,346 + 80 / 2);
@@ -227,6 +228,7 @@ static void func_measure_updata()
                     func_cb.frm_main = func_succeess_form_create();
                     return;
                 }
+                uteModuleNotifyMsgSetEnableNotify(false);
             }
             else
             {
@@ -256,7 +258,6 @@ static void func_measure_process()
             {
                 f_measure->tick = tick_get();
                 temp = temp + 1 > 7 ? 0 : temp + 1;
-                printf("line %d, index = %d\n",__LINE__,temp);
                 compo_picturebox_cut(pic,temp,8);
             }
             break;
@@ -330,6 +331,7 @@ static void func_measure_enter(void)
 
 static void func_measure_exit(void)
 {
+    uteModuleNotifyMsgSetEnableNotify(false);
     func_measure_stop();
     func_cb.last = FUNC_MEASURE;
 }
