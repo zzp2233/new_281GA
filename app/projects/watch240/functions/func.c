@@ -274,7 +274,7 @@ extern void func_display_time_period(void);
 extern void func_world_clock(void);
 #endif
 
-#if 1//UTE_MODULE_SCREENS_TOOLBOX_SUPPORT
+#if UTE_MODULE_SCREENS_TOOLBOX_SUPPORT
 extern void func_toolbox_list(void);
 #endif
 #if UTE_MODULE_SCREENS_EMOTION_SUPPORT
@@ -505,7 +505,7 @@ compo_form_t *func_bright_set_form_create(void);
 compo_form_t *func_display_time_period_form_create(void);
 compo_form_t *func_display_sub_set_form_create(void);
 #endif
-#if 1//UTE_MODULE_SCREENS_TOOLBOX_SUPPORT
+#if UTE_MODULE_SCREENS_TOOLBOX_SUPPORT
 compo_form_t *func_toolbox_list_form_create(void);   //工具箱
 #endif
 #if UTE_MODULE_KEY_SET_FUNCTION_SUPPORT
@@ -808,7 +808,7 @@ const func_t tbl_func_create[] =
     {FUNC_DISPLAY_TIME_PERIOD,          func_display_time_period_form_create},
     {FUNC_DISPLAY_SUB_SET,              func_display_sub_set_form_create},
 #endif
-#if 1//UTE_MODULE_SCREENS_TOOLBOX_SUPPORT
+#if UTE_MODULE_SCREENS_TOOLBOX_SUPPORT
     {FUNC_TOOLBOX,                      func_toolbox_list_form_create},//工具箱
 #endif
 #if UTE_MODULE_KEY_SET_FUNCTION_SUPPORT
@@ -1121,7 +1121,7 @@ const func_t tbl_func_entry[] =
     {FUNC_DISPLAY_TIME_PERIOD,          func_display_time_period},
     {FUNC_DISPLAY_SUB_SET,              func_display_sub_set},
 #endif
-#if 1//UTE_MODULE_SCREENS_TOOLBOX_SUPPORT
+#if UTE_MODULE_SCREENS_TOOLBOX_SUPPORT
     {FUNC_TOOLBOX,                      func_toolbox_list},//工具箱
 #endif
 #if UTE_MODULE_KEY_SET_FUNCTION_SUPPORT

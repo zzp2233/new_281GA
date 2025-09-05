@@ -7,7 +7,7 @@
 #define TRACE(...)
 #endif
 
-#if 1//UTE_MODULE_SCREENS_TOOLBOX_SUPPORT
+#if UTE_MODULE_SCREENS_TOOLBOX_SUPPORT
 
 #define TOOLBOX_LIST_CNT                       ((int)(sizeof(tbl_toolbox_list) / sizeof(tbl_toolbox_list[0])))
 
@@ -182,22 +182,12 @@ static void func_toolbox_list_message(size_msg_t msg)
         case MSG_CTP_CLICK:
             func_toolbox_list_icon_click();                //单击图标
             break;
-
         case MSG_CTP_LONG:
             break;
-
         case MSG_CTP_SHORT_RIGHT:
             func_message(msg);
             // sys_cb.set_idx = 0;
             break;
-
-        case KU_DELAY_BACK:
-            if (tick_check_expire(func_cb.enter_tick, TICK_IGNORE_KEY))
-            {
-                func_toolbox_list_switch_to_clock();       //返回设置界面
-            }
-            break;
-
         default:
             func_message(msg);
             break;
