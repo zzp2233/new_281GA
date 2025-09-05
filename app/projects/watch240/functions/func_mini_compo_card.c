@@ -139,14 +139,14 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
 
+                compo_cardbox_icon_set(card, 0, UI_BUF_I341001_5_ACTIVITY_KCAL_BIN);
                 compo_cardbox_icon_set_location(card, 0, 17+34/2-CARD_WIDTH/2, 14+34/2-CARD_HEIGHT/2, 34, 34);
-                compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_ACTIVITY_ICON_KCAL_BIN);
 
+                compo_cardbox_icon_set(card, 1, UI_BUF_I341001_5_ACTIVITY_STEPS_BIN);
                 compo_cardbox_icon_set_location(card, 1, 17+34/2-CARD_WIDTH/2, 60+34/2-CARD_HEIGHT/2, 34, 34);
-                compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_ACTIVITY_ICON_STEP_BIN);
 
+                compo_cardbox_icon_set(card, 2, UI_BUF_I341001_5_ACTIVITY_DIS_BIN);
                 compo_cardbox_icon_set_location(card, 2, 17+34/2-CARD_WIDTH/2, 106+34/2-CARD_HEIGHT/2, 34, 34);
-                compo_cardbox_icon_set(card, 2, UI_BUF_I341001_23_WIDGETS_ACTIVITY_ICON_EVENT_BIN);
 
                 compo_cardbox_icon_set_location(card, 3, 191+140/2-CARD_WIDTH/2, 7+140/2-CARD_HEIGHT/2, 140, 140);
                 compo_cardbox_icon_set(card, 3, UI_BUF_I341001_23_WIDGETS_ACTIVITY_BG_BIN);
@@ -718,9 +718,8 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     UI_BUF_I341001_12_WEATHER_WEATHER_14_NIGHT_CLOUDY_BIN,
                     UI_BUF_I341001_12_WEATHER_WEATHER_15_NIGHT_RAIN_BIN,
                 };
-                compo_cardbox_icon_set_location(card, 0, 288+40/2-CARD_WIDTH/2, 61+40/2-CARD_HEIGHT/2, 40, 40);
                 compo_cardbox_icon_set(card, 0, future_weather_icon[index]);
-
+                compo_cardbox_icon_set_location(card, 0, 288+40/2-CARD_WIDTH/2, 61+40/2-CARD_HEIGHT/2, 40, 40);
             }
             break;
 
