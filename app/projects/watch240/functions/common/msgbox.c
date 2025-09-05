@@ -4283,6 +4283,9 @@ static void msgbox_message(size_msg_t msg)
                 else if(sys_cb.cover_index == REMIND_COVER_FIND_WATCH && msg_cb->msg_type == MSGBOX_MSG_TYPE_REMIND_COVER)
                 {
                     uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_DRV_MOTOR_STOP, 1);
+#if UTE_MODULE_LOCAL_RINGTONE_FIND_SUPPORT
+                    uteModuleLocalRingtoneStopRing();
+#endif
                     msg_cb->flag_animation = true;
                     msg_cb->flag_entering = false;
                     msg_cb->res = MSGBOX_RES_TIMEOUT_EXIT;
@@ -4510,6 +4513,9 @@ static void msgbox_exit(void)
     func_free(msg_cb);
     func_cb.msg_cb = NULL;
     uteDrvMotorStop();
+#if UTE_MODULE_LOCAL_RINGTONE_FIND_SUPPORT
+    uteModuleLocalRingtoneStopRing();
+#endif
 }
 
 
