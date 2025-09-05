@@ -804,6 +804,12 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     u8 wake = sleep_data->wakeSleepMin * 100 / sleep_data->totalSleepMin;
                     u8 crc = deep + wake + rem + light;
 
+                    deep = (sleep_data->deepSleepMin > 0 && 316 * deep / crc < 3) ? 3 : deep;
+                    light = (sleep_data->lightSleepMin > 0 && 316 * light / crc < 3) ? 3 : light;
+                    rem = (sleep_data->RemSleepMin > 0 && 316 * rem / crc < 3) ? 3 : rem;
+                    wake = (sleep_data->wakeSleepMin > 0 && 316 * wake / crc < 3) ? 3 : wake;
+                    crc = deep + wake + rem + light;
+
                     compo_cardbox_icon_set_location(card, 0, PRO_X(30 + 316 * deep / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * deep / crc, 20);
                     compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_SLEEP_00_BIN);
 
