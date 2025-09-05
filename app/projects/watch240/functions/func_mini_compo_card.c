@@ -927,20 +927,31 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 {
                     compo_cardbox_icon_set_visible(card, 0,true);
                     compo_cardbox_text_set_visible(card, 2, true);
+                    u32 state_index[3] =
+                    {
+                        UI_BUF_I341001_26_WOMEN_HEALTH_00_BIN,//经期
+                        UI_BUF_I341001_26_WOMEN_HEALTH_01_BIN,//安全期
+                        UI_BUF_I341001_26_WOMEN_HEALTH_02_BIN,//易孕期
+                    };
                     switch(women_state)
                     {
                         case 1:
                             snprintf(tmp, sizeof(tmp), "%s", i18n[STR_MENSTRUAL_CYCLE]);
+                            compo_cardbox_icon_set(card, 0,state_index[0]);
                             break;
                         case 2:
                         case 3:
                             snprintf(tmp, sizeof(tmp), "%s", i18n[STR_PREGNANCY]);
+                            compo_cardbox_icon_set(card, 0,state_index[2]);
                             break;
                         case 4:
                         case 5:
                             snprintf(tmp, sizeof(tmp), "%s", i18n[STR_SAFE_PERIOD]);
+                            compo_cardbox_icon_set(card, 0,state_index[1]);
                             break;
                     }
+                    compo_cardbox_icon_set_location(card, 0, PRO_X(252 + 78 / 2), 20,78,78);
+
                 }
                 compo_cardbox_text_set_align_center(card, 1, false);
                 compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (uteModuleMenstrualCycleIsOpen() ? 68 : 80)-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
