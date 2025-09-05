@@ -885,7 +885,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_forecolor(card, 2,make_color(0x66,0x66,0x66));
 
                 memset(tmp, 0, sizeof(tmp));
-                if (periodParam.keepDays == 0 || periodParam.lastTimestamp[3] == 0 || periodParam.cycleDays < 28)
+                if (periodParam.keepDays == 0 || periodParam.lastTimestamp[3] == 0 || periodParam.cycleDays < 28 || !uteModuleMenstrualCycleIsOpen())
                 {
                     snprintf(tmp, sizeof(tmp), i18n[STR_NO_RECORDS]);
                     compo_cardbox_text_set_visible(card, 2, false);
@@ -911,7 +911,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     }
                 }
                 compo_cardbox_text_set_align_center(card, 1, false);
-                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (women_state ? 70 : 80)-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (uteModuleMenstrualCycleIsOpen() ? 68 : 80)-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 1, tmp);
 
 
