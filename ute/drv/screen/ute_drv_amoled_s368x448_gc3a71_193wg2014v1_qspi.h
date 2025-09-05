@@ -43,7 +43,8 @@ __STATIC_INLINE void drvScreenAmoledS368X448GC3A71193WG2014V1PowerOn(void)
     uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0x8C, tmp, 1);
     memcpy(tmp, "\x04", 1);
     uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0x8D, tmp, 1);
-
+    memcpy(tmp, "\x00", 1);
+    uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0xFA, tmp, 1);
     memcpy(&tmp[0], "\x66\x99\x55", 3);
     uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0xFF, &tmp[0], 3);
     uteModulePlatformDelayMs(20);
@@ -128,10 +129,19 @@ __STATIC_INLINE void drvScreenAmoledS368X448GC3A71193WG2014V1Init(void)
 
 __STATIC_INLINE void drvScreenAmoledS368X448GC3A71193WG2014V1SetBackLight(uint8_t backLightPercent)
 {
+    uint8_t tmp[5];
+    memcpy(&tmp[0], "\x55\xAA\x66", 3);
+    uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0xFF, &tmp[0], 3);
+
     uint8_t light[2];
     light[0] = backLightPercent * 255 / 100;
     light[1] = 0;
     uteDrvScreenCommonGc9c01QspiWriteCmdParams(0x51, &light[0], 2); // light
+
+    memcpy(tmp, "\x00", 1);
+    uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0xFA, tmp, 1);
+    memcpy(&tmp[0], "\x66\x99\x55", 3);
+    uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0xFF, &tmp[0], 3);
 }
 
 const ute_drv_screen_common_config_t uteDrvScreenAmoledS368X448GC3A71193WG2014V1Config =

@@ -738,13 +738,15 @@ bool os_gui_draw_w4_done_hook(bool flag_gui_drawing)
 }
 #else
 AT(.text.gui)
-WEAK bool os_gui_draw_w4_done_hook(bool flag_gui_drawing)
+bool os_gui_draw_w4_done_hook(bool flag_gui_drawing)
 {
     // u32 ticks = tick_get();
+#if UTE_DRV_SCREEN_ESD_TE_INT_ERROR_RESET_SUPPORT
     if (flag_gui_drawing && uteDrvScreenEsdTeIntErrorCheckIsErrorState())
     {
         return false;
     }
+#endif
     return true;
 }
 #endif

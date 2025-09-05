@@ -136,14 +136,14 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
                     compo_setid(text_added, COMPO_ID_TXT_ADDED);
                 }
             }
-            compo_cardbox_t* card = (is_create == true)? compo_cardbox_create(frm, 1, 2, 1, GUI_SCREEN_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+            compo_cardbox_t* card = (is_create == true)? compo_cardbox_create(frm, 1, 3, 1, GUI_SCREEN_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
 //            printf("card[%d] = 0x%x\n", COMPO_ID_CARD_START+i, card);
             if (is_create)
             {
                 compo_setid(card, COMPO_ID_CARD_START+i);
             }
             compo_cardbox_set_location(card, CO_CARD_POS_MAP(0, CARD_ADD_TEXT_POS_Y+CARD_ADD_TEXT_HEI+CARD_HEIGHT*i, GUI_SCREEN_WIDTH, CARD_HEIGHT));
-            compo_cardbox_rect_set_color(card, 0, make_color(85,85,85));
+            compo_cardbox_rect_set_color(card, 0, make_color(0X00,0X00,0X00));
             compo_cardbox_rect_set_location(card, 0, CO_ELEM_POS_MAP(GUI_SCREEN_WIDTH/2, CARD_HEIGHT/2, GUI_SCREEN_WIDTH, CARD_HEIGHT), GUI_SCREEN_WIDTH, CARD_HEIGHT-5, 10);
             compo_cardbox_icon_set_location(card, 0, CO_ELEM_POS_MAP(19+38/2, CARD_HEIGHT/2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 38, 38);
             compo_cardbox_icon_set(card, 0, (i == 0)? UI_UP_DIS_BIN : UI_UP_EN_BIN);
@@ -155,6 +155,10 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
             compo_cardbox_text_set_location(card, 0, CO_ELEM_POS_MAP(71, CARD_HEIGHT/2-46/2+2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 180, 46);
             compo_cardbox_text_set_forecolor(card, 0, (i == 0)? TEXT_COLOR_DIS : TEXT_COLOR_EN);
             compo_cardbox_text_set(card, 0, i18n[card_info_tmp.card_str_sta[i].str_id]);
+
+            compo_cardbox_icon_set(card, 2,UI_BUF_I341001_18_WORLD_CLOCK_LINE_BIN);
+            compo_cardbox_icon_set_pos(card, 2,0,CARD_HEIGHT / 2 - 1);
+
         }
         else                //未添加
         {
@@ -176,13 +180,13 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
                 unadd_text_is_create = true;
 //                }
             }
-            compo_cardbox_t* card = (is_create == true)? compo_cardbox_create(frm, 1, 2, 1, GUI_SCREEN_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+            compo_cardbox_t* card = (is_create == true)? compo_cardbox_create(frm, 1, 3, 1, GUI_SCREEN_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
             if (is_create)
             {
                 compo_setid(card, COMPO_ID_CARD_START+i);
             }
             compo_cardbox_set_location(card, CO_CARD_POS_MAP(0, 15+CARD_ADD_TEXT_POS_Y+CARD_ADD_TEXT_HEI+CARD_ADD_TEXT_HEI+CARD_HEIGHT*i, GUI_SCREEN_WIDTH, CARD_HEIGHT));
-            compo_cardbox_rect_set_color(card, 0, make_color(85,85,85));
+            compo_cardbox_rect_set_color(card, 0, make_color(00,00,00));
             compo_cardbox_rect_set_location(card, 0, CO_ELEM_POS_MAP(GUI_SCREEN_WIDTH/2, CARD_HEIGHT/2, GUI_SCREEN_WIDTH, CARD_HEIGHT), GUI_SCREEN_WIDTH, CARD_HEIGHT-5, 10);
             compo_cardbox_icon_set_location(card, 0, CO_ELEM_POS_MAP(19+38/2, CARD_HEIGHT/2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 38, 38);
             compo_cardbox_icon_set(card, 0, (i == 0)? UI_UP_DIS_BIN : UI_UP_EN_BIN);
@@ -192,8 +196,11 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
             widget_set_alpha(card->icon[1], (card_info.added_cnt >= MAX_SHOW_CNT)? 120 : 0xff);
             compo_cardbox_text_set_align_center(card, 0, false);
             compo_cardbox_text_set_location(card, 0, CO_ELEM_POS_MAP(19, CARD_HEIGHT/2-46/2+2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 180, 46);
-            compo_cardbox_text_set_forecolor(card, 0, (i == 0)? TEXT_COLOR_DIS : TEXT_COLOR_EN);
+            compo_cardbox_text_set_forecolor(card, 0, (card_info.added_cnt >= MAX_SHOW_CNT)? make_color(0x66,0x66,0x66) : TEXT_COLOR_EN);
             compo_cardbox_text_set(card, 0, i18n[card_info_tmp.card_str_sta[i].str_id]);
+
+            compo_cardbox_icon_set(card, 2,UI_BUF_I341001_18_WORLD_CLOCK_LINE_BIN);
+            compo_cardbox_icon_set_pos(card, 2,0,CARD_HEIGHT / 2 - 1);
         }
     }
 

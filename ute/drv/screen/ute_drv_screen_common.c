@@ -589,7 +589,7 @@ void uteDrvScreenEsdTeIntErrorCheckHandlerMsg(void)
 */
 __SCREEN_COMMON void uteDrvScreenEsdTeIntErrorCheckTimerCallback(void)
 {
-    if (sys_cb.gui_sleep_sta)
+    if (sys_cb.gui_sleep_sta || tft_cb.tft_bglight_kick)
     {
         return;
     }

@@ -810,17 +810,17 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     wake = (sleep_data->wakeSleepMin > 0 && 316 * wake / crc < 3) ? 3 : wake;
                     crc = deep + wake + rem + light;
 
-                    compo_cardbox_icon_set_location(card, 0, PRO_X(30 + 316 * deep / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * deep / crc, 20);
                     compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_SLEEP_00_BIN);
+                    compo_cardbox_icon_set_location(card, 0, PRO_X(30 + 316 * deep / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * deep / crc, 20);
 
-                    compo_cardbox_icon_set_location(card, 1, PRO_X(30 + 316 * deep / crc + 2 + 316 * light / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * light / crc, 20);
                     compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_SLEEP_01_BIN);
+                    compo_cardbox_icon_set_location(card, 1, PRO_X(30 + 316 * deep / crc + 2 + 316 * light / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * light / crc, 20);
 
-                    compo_cardbox_icon_set_location(card, 2, PRO_X(30 + 316 * (deep + light) / crc + 4 + 316 * rem / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * rem / crc, 20);
                     compo_cardbox_icon_set(card, 2, UI_BUF_I341001_23_WIDGETS_SLEEP_02_BIN);
+                    compo_cardbox_icon_set_location(card, 2, PRO_X(30 + 316 * (deep + light) / crc + 4 + 316 * rem / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * rem / crc, 20);
 
-                    compo_cardbox_icon_set_location(card, 3, PRO_X(30 + 316 * (deep + light + rem) / crc + 6 + 316 * wake / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * wake / crc, 20);
                     compo_cardbox_icon_set(card, 3, UI_BUF_I341001_23_WIDGETS_SLEEP_03_BIN);
+                    compo_cardbox_icon_set_location(card, 3, PRO_X(30 + 316 * (deep + light + rem) / crc + 6 + 316 * wake / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * wake / crc, 20);
                 }
                 ab_free(sleep_data);
             }
@@ -900,7 +900,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
                 u8 women_state = uteModuleMenstrualCycleGetStatusByTime(time.year,time.month,time.day);
 
-                card = (is_create == true) ? compo_cardbox_create(frm, 1, 0, 3, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+                card = (is_create == true) ? compo_cardbox_create(frm, 1, 1, 3, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
 //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
 
@@ -927,20 +927,31 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 {
                     compo_cardbox_icon_set_visible(card, 0,true);
                     compo_cardbox_text_set_visible(card, 2, true);
+                    u32 state_index[3] =
+                    {
+                        UI_BUF_I341001_26_WOMEN_HEALTH_00_BIN,//经期
+                        UI_BUF_I341001_26_WOMEN_HEALTH_01_BIN,//安全期
+                        UI_BUF_I341001_26_WOMEN_HEALTH_02_BIN,//易孕期
+                    };
                     switch(women_state)
                     {
                         case 1:
                             snprintf(tmp, sizeof(tmp), "%s", i18n[STR_MENSTRUAL_CYCLE]);
+                            compo_cardbox_icon_set(card, 0,state_index[0]);
                             break;
                         case 2:
                         case 3:
                             snprintf(tmp, sizeof(tmp), "%s", i18n[STR_PREGNANCY]);
+                            compo_cardbox_icon_set(card, 0,state_index[2]);
                             break;
                         case 4:
                         case 5:
                             snprintf(tmp, sizeof(tmp), "%s", i18n[STR_SAFE_PERIOD]);
+                            compo_cardbox_icon_set(card, 0,state_index[1]);
                             break;
                     }
+                    compo_cardbox_icon_set_location(card, 0, PRO_X(252 + 78 / 2), 20,78,78);
+
                 }
                 compo_cardbox_text_set_align_center(card, 1, false);
                 compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (uteModuleMenstrualCycleIsOpen() ? 68 : 80)-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
