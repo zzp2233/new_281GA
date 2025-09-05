@@ -24,6 +24,9 @@
 #if UTE_MODULE_SCREENS_SCREEN_LIFT_WRIST_HANDLE_SUPPORT
 #include "ute_module_liftwrist.h"
 #endif
+#if UTE_MODULE_ONE_CLICK_MEASURE_SUPPORT
+#include "ute_module_one_click_measure.h"
+#endif
 /*! gui的数据结构 zn.zeng, 2021-09-03  */
 ute_module_gui_common_t uteModuleGuiCommonData AT(.com_text.ute_gui_comdata);
 // void *displayOffTimerPointer;
@@ -1651,6 +1654,12 @@ bool uteModuleGuiCommonIsAllowHandGestureDisplayOff(void)
 #endif
 #ifdef UTE_MODULE_SCREENS_COUNT_DOWN_SUPPORT
         if(id == UTE_MOUDLE_SCREENS_COUNT_DOWN_ID)
+        {
+            return false;
+        }
+#endif
+#if UTE_MODULE_ONE_CLICK_MEASURE_SUPPORT
+        if(id == FUNC_MEASURE && uteModuleOneClickMeasureIsTesting())
         {
             return false;
         }

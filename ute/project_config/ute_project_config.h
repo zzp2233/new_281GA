@@ -553,6 +553,11 @@
 #endif
 #endif
 
+/*! 先进入IdleMode再设置背光,进入息屏表盘闪烁时打开,wang.luo 2025-09-04 */
+#ifndef UTE_MODULE_SCREENS_SET_BACK_LIGHT_AFTER_IDLE_MODE_SUPPORT
+#define UTE_MODULE_SCREENS_SET_BACK_LIGHT_AFTER_IDLE_MODE_SUPPORT 0
+#endif
+
 /*! 默认切换样式,wang.luo 2025-07-25 */
 #ifndef DEFAULT_SWITCH_MODE
 #define DEFAULT_SWITCH_MODE SWITCH_MODE_NORMAL

@@ -57,6 +57,8 @@
 #include "ute_drv_tft_s240x284_c_jd9853_wv018lzq_qspi.h"
 #elif DRV_BOE_S240X296_I183_JD9853_HKOE1912534B01_QSPI_SUPPORT
 #include "ute_drv_boe_s240x296_i183_jd9853_hkoe1912534b01.h"
+#elif UTE_DRV_AMOLED_S368X448_GC3A71_193WG2014V1_QSPI_SUPPORT
+#include "ute_drv_amoled_s368x448_gc3a71_193wg2014v1_qspi.h"
 #endif
 
 /*! 配置屏的接口zn.zeng, 2021-09-06  */
@@ -125,6 +127,8 @@ void uteDrvScreenCommonInterfaceInit(void)
     uteDrvScreenCommonFunction = &uteDrvScreenTft240X284CJd9853Wv018LzqConfig;
 #elif DRV_BOE_S240X296_I183_JD9853_HKOE1912534B01_QSPI_SUPPORT
     uteDrvScreenCommonFunction = &uteDrvScreenBoe240X296Hkoe1912534b01Config;
+#elif UTE_DRV_AMOLED_S368X448_GC3A71_193WG2014V1_QSPI_SUPPORT
+    uteDrvScreenCommonFunction = &uteDrvScreenAmoledS368X448GC3A71193WG2014V1Config;
 #else
 #error "Please select a screen driver"
 #endif
