@@ -1643,6 +1643,29 @@ void uteModuleNotifyDelAllHistoryData(bool isDelAll)
 }
 
 /**
+*@brief        删除多条历史消息数据
+*@details
+*@param[in] uint8_t *当前多条内容数组
+*@author       Yin
+*@date       2025-9-5
+*/
+void uteModuleNotifyDelMultiHistoryData(uint8_t *bufIndex, uint8_t size)
+{
+    uint8_t path[30];
+    ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
+    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_NOTIFY_DIR,dirInfo, NULL);
+    for(uint8_t i=0; i<size; i++)
+    {
+        memset(&path[0],0,30);
+        sprintf((char *)&path[0],"%s/%s",UTE_MODULE_FILESYSTEM_NOTIFY_DIR,&dirInfo->filesName[dirInfo->filesCnt - bufIndex[i] - 1][0]);
+        uteModuleFilesystemDelFile((char *)&path[0]);
+    }
+
+    uteModulePlatformMemoryFree(dirInfo);
+    uteModuleNotifyReadHistoryData();
+}
+
+/**
 *@brief        设置是否为新消息
 *@details
 *@param[in] bool isNewNotify,true:是新消息;false:不是新消息

@@ -1539,7 +1539,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 {
                     txt_leng.hei = 120;
                 }
-                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, 355, 328, txt_leng.hei);  //调整文本位置
+                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, 360, 328, txt_leng.hei);  //调整文本位置
                 compo_textbox_set_multiline(txt_msg, true);
                 compo_textbox_set_multiline_drag(txt_msg, true);
                 compo_textbox_set(txt_msg, str_buf);
