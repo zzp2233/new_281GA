@@ -232,11 +232,37 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
                 if(ble_is_connect() || bt_a2dp_profile_completely_connected())
                 {
-                    compo_cardbox_text_set(card, 0, !uteModuleMusicGetPlayerPaused() ? i18n[STR_PLAYING] : i18n[STR_NOT_PLAYED]);
+                    char title_buf[52] = {0};
+                    char artist_buf[103] = {0};
+                    memset(title_buf, 0, sizeof(title_buf));
+                    memset(artist_buf, 0, sizeof(artist_buf));
+                    if(uteModuleMusicGetPlayerPaused())
+                    {
+                        snprintf(artist_buf, sizeof(artist_buf), "%s", i18n[STR_NOT_PLAYED]);
+                    }
+                    else
+                    {
+                        uint16_t title_size_leng  = 0;
+                        uint16_t artist_size_leng = 0;
+                        uteModuleMusicGetPlayerTitle((uint8_t *)title_buf,&title_size_leng);
+                        memcpy(artist_buf, title_buf, title_size_leng);
+                        uteModuleMusicGetPlayerArtistSize(&artist_buf[title_size_leng + 1],&artist_size_leng);
+                        if(title_size_leng == 0)
+                        {
+                            snprintf(tmp, sizeof(tmp), "%s", i18n[STR_PLAYING]);
+                        }
+                        else
+                        {
+                            snprintf(artist_buf, sizeof(artist_buf), "%s",artist_buf);
+                        }
+                    }
+                    compo_cardbox_text_set(card, 0, artist_buf);
                 }
                 else
                 {
-                    compo_cardbox_text_set(card, 0, i18n[STR_NOT_PLAYED]);
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "%s", i18n[STR_VOICE_BT_NOT_CONNECT]);
+                    compo_cardbox_text_set(card, 0, tmp);
                 }
 
                 compo_cardbox_icon_set_location(card, 1, 0, 74+72/2-CARD_HEIGHT/2, 72, 72);
