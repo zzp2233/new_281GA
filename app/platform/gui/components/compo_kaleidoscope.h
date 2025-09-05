@@ -100,6 +100,7 @@ typedef struct  compo_kaleidoscope_t_
     widget_icon_t *sel_icon;                            //选择的ICON
     s16 sel_idx;                                        //选择的idx
     u8 total_cnt;                                       //图标个数
+    u8 floor_cur;                                       //图标个数所占层数
     u8 focus_icon_idx;                                  //焦点的图标编号
     compo_kale_axis_t cen;                              //中心点
     compo_kale_ctl_t ctl;                               //切换控制

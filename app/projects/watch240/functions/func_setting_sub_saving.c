@@ -14,7 +14,6 @@ typedef struct f_saving_t_
 enum
 {
     PIC_BTN_POWER_SAVE = 1,
-    COMPO_ID_PIC,
 };
 
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
@@ -35,13 +34,9 @@ compo_form_t *func_set_sub_saving_form_create(void)
     compo_form_set_title(frm, i18n[STR_POWER_SAVING]);
 
     compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_POWER_SAVING]));
-    compo_textbox_set_location(textbox, 24, 96, 248, 40);
+    compo_textbox_set_location(textbox, 24, 94, 248, 40);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set(textbox, i18n[STR_POWER_SAVING]);
-
-    compo_picturebox_t *pic = compo_picturebox_create(frm, tbl_saving_switch_res[0]);
-    compo_setid(pic, COMPO_ID_PIC);
-    compo_picturebox_set_pos(pic, 24 + 320 - gui_image_get_size(tbl_saving_switch_res[0]).wid/2, 110);
 
     compo_button_t *saving_pic = compo_button_create_by_image(frm, tbl_saving_switch_res[0]);
     compo_button_set_pos(saving_pic, 24 + 320 - gui_image_get_size(tbl_saving_switch_res[0]).wid/2, 110);
@@ -67,16 +62,13 @@ compo_form_t *func_set_sub_saving_form_create(void)
 void func_set_sub_saving_process(void)
 {
     compo_button_t *saving_pic = compo_getobj_byid(PIC_BTN_POWER_SAVE);
-    compo_picturebox_t *pic = compo_getobj_byid(COMPO_ID_PIC);
 
     if (uteModuleGuiCommonGetPowerSavingModeOpen())
     {
-        compo_picturebox_set(pic, UI_BUF_I341001_28_SET_SWITCH_OPEN_BUTTON_BIN);
         compo_button_set_bgimg(saving_pic, UI_BUF_I341001_28_SET_SWITCH_OPEN_BUTTON_BIN);
     }
     else
     {
-        compo_picturebox_set(pic, UI_BUF_I341001_28_SET_SWITCH_CLOSE_BUTTON_BIN);
         compo_button_set_bgimg(saving_pic, UI_BUF_I341001_28_SET_SWITCH_CLOSE_BUTTON_BIN);
     }
 
@@ -86,23 +78,13 @@ void func_set_sub_saving_process(void)
 //单击按钮
 void func_saving_button_click(void)
 {
-    compo_button_t *saving_pic = compo_getobj_byid(PIC_BTN_POWER_SAVE);
     bool powersaving_state;
     int id = compo_get_button_id();
     if (id == PIC_BTN_POWER_SAVE)
     {
         powersaving_state = !uteModuleGuiCommonGetPowerSavingModeOpen();
         uteModuleGuiCommonSetPowerSavingModeOpen(powersaving_state);
-
-        if (uteModuleGuiCommonGetPowerSavingModeOpen())
-        {
-            compo_button_set_bgimg(saving_pic, tbl_saving_switch_res[0]);
-            //uteTaskGuiStartScreen(FUNC_SAVING_SUB_SHOW, 0, __func__);
-        }
-        else
-        {
-            compo_button_set_bgimg(saving_pic, tbl_saving_switch_res[1]);
-        }
+        tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
 #if 0//UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
         if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_SAVING))
         {
@@ -110,9 +92,7 @@ void func_saving_button_click(void)
             uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
         }
 #endif
-        tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
     }
-
 }
 
 //省电模式功能消息处理

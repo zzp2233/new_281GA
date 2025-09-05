@@ -146,10 +146,18 @@ void compo_kaleidoscope_icon_add(compo_kaleidoscope_t *kale, menu_kale_item_t co
     kale->dcir[kale->ctl.iidx].lay  = KALE_FUNC_LAY_0;
 
     kale->real_item_cnt = item_cnt;
-
+    kale->floor_cur = item_cnt / 8;
+    if (item_cnt % 8)
+    {
+        kale->floor_cur += 1;
+    }
     for (int i = 0; i < total_icons_needed; i++)
     {
         // 使用循环方式获取图标，当图标不足时重复使用前面的图标
+        if ((i == item_cnt) && (i % KALE_CIR_ICON_NUM == 0))
+        {
+            break;
+        }
         int src_idx = i % item_cnt;
         u8 idx_cir  = i / KALE_CIR_ICON_NUM;
         u8 idx_icon = i % KALE_CIR_ICON_NUM;
@@ -182,7 +190,7 @@ void compo_kaleidoscope_icon_add(compo_kaleidoscope_t *kale, menu_kale_item_t co
     }
 
     // 如果total_cnt不是KALE_CIR_ICON_NUM的整数倍，需要调整
-    kale->total_cnt = total_icons_needed;
+    //kale->total_cnt = total_icons_needed;
 }
 
 /**
@@ -320,7 +328,7 @@ bool compo_kaleidoscope_ctl_swap_pro(compo_kaleidoscope_t *kale, u8 swap)
     {
         lay = kale->dcir[kale->ctl.oidx].lay;
         // 使用实际的层数进行循环，而不是基于total_cnt计算
-        cycle_sub((u8 *)&lay, KALE_FUNC_LAY_0, KALE_FUNC_LAYER - 1);
+        cycle_sub((u8 *)&lay, KALE_FUNC_LAY_0, kale->floor_cur - 1);
         kale->dcir[kale->ctl.iidx].lay = lay;
         for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++)
         {
@@ -335,7 +343,7 @@ bool compo_kaleidoscope_ctl_swap_pro(compo_kaleidoscope_t *kale, u8 swap)
     {
         lay = kale->dcir[kale->ctl.iidx].lay;
         // 使用实际的层数进行循环，而不是基于total_cnt计算
-        cycle_plus((u8 *)&lay, KALE_FUNC_LAY_0, KALE_FUNC_LAYER - 1);
+        cycle_plus((u8 *)&lay, KALE_FUNC_LAY_0, kale->floor_cur - 1);
         kale->dcir[kale->ctl.oidx].lay = lay;
         for (u8 i = 0; i < KALE_CIR_ICON_NUM; i++)
         {
@@ -406,7 +414,7 @@ void compo_kaleidoscope_adm_animation_pro(compo_kaleidoscope_t *kale)
     kale->dcir[kale->ctl.iidx].lay = kale->dcir[kale->ctl.oidx].lay + 1;
 
     // 使用固定的KALE_FUNC_LAYER而不是基于total_cnt计算
-    if (kale->dcir[kale->ctl.iidx].lay >= KALE_FUNC_LAYER)
+    if (kale->dcir[kale->ctl.iidx].lay >= kale->floor_cur)
     {
         kale->dcir[kale->ctl.iidx].lay = KALE_FUNC_LAY_0;
     }
@@ -587,7 +595,7 @@ int compo_kale_select(compo_kaleidoscope_t *kale, int x, int y)
  **/
 widget_icon_t *compo_kale_select_byidx(compo_kaleidoscope_t *kale, int idx)
 {
-    if (kale == NULL || idx < 0 || idx >= KALE_FUNC_LAYER * KALE_CIR_ICON_NUM)
+    if (kale == NULL || idx < 0 || idx >= kale->floor_cur * KALE_CIR_ICON_NUM)
     {
         kale->sel_icon = NULL;
         kale->sel_idx = -1;
