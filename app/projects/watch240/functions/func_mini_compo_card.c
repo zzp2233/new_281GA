@@ -1289,6 +1289,8 @@ static void func_mini_compo_card_update(s32 ofs_y, bool creating)
 
 compo_form_t* func_mini_compo_card_form_create(void)
 {
+    tft_set_temode(0);
+
     compo_form_t* frm = compo_form_create(true);
 
     compo_button_t* edit_btn = compo_button_create_by_image(frm, UI_BUF_I341001_23_WIDGETS_EDIT_BIN);
@@ -1901,7 +1903,7 @@ static void func_mini_compo_card_exit(void)
 
 void func_mini_compo_card(void)
 {
-    //printf("%s\n", __func__);
+    printf("%s\n", __func__);
     func_mini_compo_card_enter();
     while (func_cb.sta == FUNC_MINI_COMPO_CARD)
     {
