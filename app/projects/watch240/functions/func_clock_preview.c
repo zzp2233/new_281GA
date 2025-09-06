@@ -314,7 +314,7 @@ compo_form_t *func_clock_preview_form_create(void)
         {
             picbox = compo_picturebox_create(frm, UI_BUF_DIALPLATE_DOT_GREY_BIN);
         }
-        compo_picturebox_set_pos(picbox, start_center_x + i * img_area.wid, GUI_SCREEN_HEIGHT - img_area.hei / 2);
+        compo_picturebox_set_pos(picbox, start_center_x + i * img_area.wid, GUI_SCREEN_HEIGHT - img_area.hei);
         compo_setid(picbox, dot_img_id++);
     }
 #endif

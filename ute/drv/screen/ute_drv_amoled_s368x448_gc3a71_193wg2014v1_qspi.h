@@ -10,6 +10,10 @@
 #if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
 __STATIC_INLINE void drvScreenAmoledS368X448GC3A71193WG2014V1IdleMode(bool enable)
 {
+    uint8_t tmp[5];
+    memcpy(&tmp[0], "\x55\xAA\x66", 3);
+    uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0xFF, &tmp[0], 3);
+
     if(enable)
     {
         uteDrvScreenCommonGc9c01QspiWriteCmdParams(0x39,NULL,0);
@@ -18,6 +22,12 @@ __STATIC_INLINE void drvScreenAmoledS368X448GC3A71193WG2014V1IdleMode(bool enabl
     {
         uteDrvScreenCommonGc9c01QspiWriteCmdParams(0x38,NULL,0);
     }
+
+    memcpy(tmp, "\x00", 1);
+    uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0xFA, tmp, 1);
+    memcpy(&tmp[0], "\x66\x99\x55", 3);
+    uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0xFF, &tmp[0], 3);
+
     UTE_MODULE_LOG(UTE_LOG_DRV_SCREEN_LVL, "%s()", __func__);
 }
 __STATIC_INLINE void drvScreenAmoledS368X448GC3A71193WG2014V1SetBackLightInIdleMode(uint8_t backLightPercent)
@@ -125,6 +135,9 @@ __STATIC_INLINE void drvScreenAmoledS368X448GC3A71193WG2014V1Init(void)
     uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0x8D, tmp, 1);
     memcpy(tmp, "\x10", 1);
     uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0xFF, tmp, 1);
+
+    memcpy(&tmp[0], "\x00\x00", 2);
+    uteDrvScreenCommonGc9c01QspiWriteCmdParams(0x51, &tmp[0], 2); // light
 }
 
 __STATIC_INLINE void drvScreenAmoledS368X448GC3A71193WG2014V1SetBackLight(uint8_t backLightPercent)

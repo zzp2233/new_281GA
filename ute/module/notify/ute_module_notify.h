@@ -342,6 +342,5 @@ bool uteModuleNotifyIsNewNotifyDisplay(void);
 uint8_t uteModuleNotifyGetTotalNotifyCnt(void);
 void uteModuleNotifyGetDataPointer(ute_module_notify_data_t **data);
 void uteModuleNotifySetDisplayIndex(uint8_t displayIndex);
-void uteModuleNotifyMsgSetEnableNotify(bool disnable);
 #endif //_UTE_MODULE_CRC_H_
 

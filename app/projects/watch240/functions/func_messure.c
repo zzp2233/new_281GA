@@ -53,7 +53,6 @@ compo_form_t *func_measure_ready_form_create(void)
 
 compo_form_t *func_measuring_form_create(void)
 {
-    uteModuleNotifyMsgSetEnableNotify(true);
     char txt_buf[20];
     compo_form_t *frm = compo_form_create(true);
     compo_picturebox_t* pic = compo_picturebox_create(frm,UI_BUF_I341001_21_KEY_MEASURE_ICON_GIF_BIN);
@@ -228,7 +227,6 @@ static void func_measure_updata()
                     func_cb.frm_main = func_succeess_form_create();
                     return;
                 }
-                uteModuleNotifyMsgSetEnableNotify(false);
             }
             else
             {
@@ -331,7 +329,6 @@ static void func_measure_enter(void)
 
 static void func_measure_exit(void)
 {
-    uteModuleNotifyMsgSetEnableNotify(false);
     func_measure_stop();
     func_cb.last = FUNC_MEASURE;
 }

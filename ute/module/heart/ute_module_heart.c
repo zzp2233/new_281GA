@@ -966,7 +966,7 @@ void uteModuleHeartMinMaxWarningValueProcess(void)
                 if (uteModuleHeartWaringOpenCtrl(0, 0))
 #endif
                 {
-                    if (uteModuleGuiCommonGetCurrentScreenId() != FUNC_HEART_WARNING)
+                    if (uteModuleGuiCommonGetCurrentScreenId() != FUNC_HEART_WARNING && uteModuleGuiCommonGetCurrentScreenId() != FUNC_UP_WATCH_DIAL)
                     {
                         uteTaskGuiStartScreen(FUNC_HEART_WARNING, 0, __func__);
                         uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 5);

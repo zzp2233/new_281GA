@@ -89,20 +89,21 @@ static void func_binding_notify_process(void)
     {
         if (uteModuleAppBindingGetOurAppConnection())
         {
-            if (task_stack_contains(FUNC_POWER_ON_SCAN))
+            if (uteModuleGuiCommonGetLastScreenId() == FUNC_POWER_ON_SCAN || uteModuleGuiCommonGetLastScreenId() == FUNC_POWER_ON_LANGUAGE || task_stack_contains(FUNC_POWER_ON_SCAN))
             {
                 task_stack_init();  // 任务堆栈
                 latest_task_init(); // 最近任务
-                func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_LEFT | FUNC_SWITCH_AUTO);
+                // func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_LEFT | FUNC_SWITCH_AUTO);
+                uteTaskGuiStartScreen(FUNC_CLOCK, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO, __func__);
             }
             else
             {
-                uteTaskGuiStartScreen(task_stack_pop(), 0, __func__);
+                uteModuleGuiCommonGoBackLastScreen();
             }
         }
         else
         {
-            func_switch_to(FUNC_POWER_ON_SCAN, FUNC_SWITCH_LR_RIGHT | FUNC_SWITCH_AUTO);
+            uteTaskGuiStartScreen(FUNC_POWER_ON_SCAN, FUNC_SWITCH_LR_RIGHT | FUNC_SWITCH_AUTO, __func__);
         }
     }
 }
@@ -119,6 +120,7 @@ static void func_binding_notify_enter(void)
 static void func_binding_notify_exit(void)
 {
     func_cb.last = FUNC_BINDING_NOTIFY;
+    uteTaskGuiStackRemoveScreenId(FUNC_BINDING_NOTIFY);
 }
 
 //说明功能

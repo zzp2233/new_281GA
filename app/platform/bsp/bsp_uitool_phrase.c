@@ -282,6 +282,7 @@ void bsp_uitool_num_create(compo_form_t *frm, uitool_res_t *uitool_res, u32 res_
             {
                 num = compo_number_create(frm, res_addr, max_cnt);
                 compo_number_set_radix(num, uitool_res->res_num, minus);
+                compo_number_set_margin(num, 0);
                 num->num_part = num_part_en ? i + 1 : 0;
                 //个位中心坐标
                 compo_number_set_pos(num, uitool_res->x - delt_x * i, uitool_res->y + delt_y * i);

@@ -27,6 +27,8 @@
 #if UTE_MODULE_ONE_CLICK_MEASURE_SUPPORT
 #include "ute_module_one_click_measure.h"
 #endif
+#include "ute_module_findphone.h"
+
 /*! gui的数据结构 zn.zeng, 2021-09-03  */
 ute_module_gui_common_t uteModuleGuiCommonData AT(.com_text.ute_gui_comdata);
 // void *displayOffTimerPointer;
@@ -1265,104 +1267,130 @@ void uteModuleGuiCommonSetDisplayCtrlSwitchMode(uint8_t switchMode)
 */
 bool uteModuleGuiCommonIsDontNeedNotificationGuiScreen(void)
 {
-    bool result =false;
+    bool result = false;
     int id = uteModuleGuiCommonGetCurrentScreenId();
 #if UTE_MODULE_HEART_SUPPORT
-    if((id == UTE_MOUDLE_SCREENS_HEART_RATE_ID) && (uteModuleHeartIsWear()))
+    if ((id == FUNC_HEARTRATE) && (uteModuleHeartIsWear()))
     {
-        result =true;
-    }
-#endif
-#if UTE_MODULE_SCREENS_BLOOD_PRESSURE_SUPPORT
-    if((id == UTE_MOUDLE_SCREENS_BLOOD_PRESSURE_ID) && (uteModuleBloodpressureIsTesting()))
-    {
-        result =true;
+        result = true;
     }
 #endif
 #if UTE_MODULE_BLOODOXYGEN_SUPPORT
-    if((id == UTE_MOUDLE_SCREENS_BLOOD_OXYGEN_ID) && (uteModuleBloodoxygenIsTesting()))
+    if ((id == FUNC_BLOOD_OXYGEN) && (uteModuleBloodoxygenIsTesting()))
     {
-        result =true;
+        result = true;
     }
 #endif
 #if UTE_MODULE_EMOTION_PRESSURE_SUPPORT
-    if((id == FUNC_PRESSURE || id == FUNC_MOOD || id == UTE_MOUDLE_SCREENS_FATIGUE_ID)\
-       &&(uteModuleEmotionPressureIsTesting()))
+    if ((
+#if UTE_MODULE_SCREENS_PRESSURE_SUPPORT
+            (id == FUNC_PRESSURE)
+#endif
+#if UTE_MODULE_SCREENS_EMOTION_SUPPORT
+            || (id == FUNC_MOOD)
+#endif
+#if UTE_MODULE_SCREENS_FATIGUE_SUPPORT
+            || (id == UTE_MOUDLE_SCREENS_FATIGUE_ID)
+#endif
+        ) &&
+        uteModuleEmotionPressureIsTesting())
     {
-        result =true;
+        result = true;
+    }
+#endif
+#if UTE_BT30_CALL_SUPPORT
+    if (id == FUNC_BT_CALL)
+    {
+        result = true;
+    }
+    if (id == FUNC_BT_RING)
+    {
+        result = true;
+    }
+#endif
+#if UTE_MODULE_SCREENS_SYNC_WATCH_ONLINE_SUPPORT
+    if (id == UTE_MOUDLE_SCREENS_SYNC_WATCH_ONLINE_ID)
+    {
+        result = true;
+    }
+#endif
+#if UTE_MODULE_ONE_CLICK_MEASURE_SUPPORT
+    if (id == FUNC_MEASURE && uteModuleOneClickMeasureIsTesting())
+    {
+        result = true;
     }
 #endif
 #if UTE_MODULE_SCREENS_BREATH_RATE_SUPPORT
-    if((id == UTE_MOUDLE_SCREENS_BREATH_RATE_ID)&&(uteModuleBreathrateIsTesting()))
+    if ((id == UTE_MOUDLE_SCREENS_BREATH_RATE_ID) && (uteModuleBreathrateIsTesting()))
     {
-        result =true;
+        result = true;
     }
 #endif
 #if UTE_MOUDLE_SCREENS_BREATH_TRAINING_ID
     ute_breathtraining_data_t breathtrainingData;
     uteModuleGetBreathTrainingData(&breathtrainingData);
-    if((id == UTE_MOUDLE_SCREENS_BREATH_TRAINING_ID)&&(breathtrainingData.isBreathTraining))
+    if ((id == UTE_MOUDLE_SCREENS_BREATH_TRAINING_ID) && (breathtrainingData.isBreathTraining))
     {
-        result =true;
+        result = true;
     }
 #endif
 #if UTE_MODULE_SCREENS_QUICK_REPLY_LIST_SUPPORT
-    if(id == UTE_MOUDLE_SCREENS_QUICK_REPLY_LIST_ID)
+    if (id == UTE_MOUDLE_SCREENS_QUICK_REPLY_LIST_ID)
     {
-        result =true;
+        result = true;
     }
 #endif
 #if UTE_MODULE_PLAYBACK_SUPPORT
-    if(id == UTE_MOUDLE_SCREENS_MIC_RECORDING_ID || id == UTE_MOUDLE_SCREENS_MIC_RECORD_PLAYING_ID || id == UTE_MOUDLE_SCREENS_MIC_RECORD_LIST_ID)
+    if (id == UTE_MOUDLE_SCREENS_MIC_RECORDING_ID || id == UTE_MOUDLE_SCREENS_MIC_RECORD_PLAYING_ID || id == UTE_MOUDLE_SCREENS_MIC_RECORD_LIST_ID)
     {
-        result =true;
+        result = true;
     }
 #endif
 #if UTE_MODULE_GAME_FLYBIRD_SUPPORT
-    if(id == UTE_MOUDLE_SCREENS_GAME_FLYBIRD_ID)
+    if (id == UTE_MOUDLE_SCREENS_GAME_FLYBIRD_ID)
     {
-        result =true;
+        result = true;
     }
 #endif
 #if UTE_MODULE_GAME_NUMBER_KLOTSKI_SUPPORT
-    if(id == UTE_MOUDLE_SCREENS_GAME_NUMBER_KLOTSKI_ID)
+    if (id == UTE_MOUDLE_SCREENS_GAME_NUMBER_KLOTSKI_ID)
     {
-        result =true;
+        result = true;
     }
 #endif
 #if UTE_MODULE_ALI_UPAY_SUPPORT || UTE_MODULE_ALI_UPAY_V02_SUPPORT
-    if(id == UTE_MOUDLE_SCREENS_ALI_UPAY_BINDING_ID)
+    if (id == UTE_MOUDLE_SCREENS_ALI_UPAY_BINDING_ID)
     {
-        result =true;
+        result = true;
     }
-    if(id == UTE_MOUDLE_SCREENS_ALI_UPAY_STARTUP_PAGE_ID)
+    if (id == UTE_MOUDLE_SCREENS_ALI_UPAY_STARTUP_PAGE_ID)
     {
-        result =true;
+        result = true;
     }
     if (id == UTE_MOUDLE_SCREENS_ALI_UPAY_PAYMENT_ID)
     {
-        result =true;
+        result = true;
     }
 #endif
 #if UTE_DRV_BLOODPRESSURE_VITA_UART_SUPPORT
-    if(id == UTE_MOUDLE_SCREENS_VITA_BLOODPRESSURE_CALIB_ID && BP_CALIB_UNFINISHED == uteModuleBloodpressureVitaGetCalibResult())
+    if (id == UTE_MOUDLE_SCREENS_VITA_BLOODPRESSURE_CALIB_ID && BP_CALIB_UNFINISHED == uteModuleBloodpressureVitaGetCalibResult())
     {
-        result =true;
+        result = true;
     }
 #endif
 #if UTE_MODULE_SCREENS_ECG_SAMPLING_SUPPORT
-    if(id == UTE_MOUDLE_SCREENS_ECG_SAMPLING_ID && uteModuleEcgIsTesting())
+    if (id == UTE_MOUDLE_SCREENS_ECG_SAMPLING_ID && uteModuleEcgIsTesting())
     {
-        result =true;
+        result = true;
     }
 #endif
-    if(!uteModuleGuiCommonData.isDisplayOn)
+    if (!uteModuleGuiCommonData.isDisplayOn)
     {
         result = false;
     }
     return result;
 }
-#endif //end UTE_MODULE_GUI_TESTING_NOT_GOTO_NOTIFICATION_SCREEN_SUPPORT
+#endif // end UTE_MODULE_GUI_TESTING_NOT_GOTO_NOTIFICATION_SCREEN_SUPPORT
 
 /**
 *@brief     获取当前有效表盘数
@@ -1544,6 +1572,10 @@ bool uteModuleGuiCommonIsAllowHandGestureDisplayOff(void)
         {
             return false;
         }
+        if(id == FUNC_BT_RING)
+        {
+            return false;
+        }
 #endif
 #if UTE_MOUDLE_SCREENS_BREATH_TRAINING_ID
         if(id == UTE_MOUDLE_SCREENS_BREATH_TRAINING_ID)
@@ -1586,32 +1618,26 @@ bool uteModuleGuiCommonIsAllowHandGestureDisplayOff(void)
             return false;
         }
 #endif
-#if 0//UTE_MODULE_NEW_FACTORY_TEST_SUPPORT
-        if((id == UTE_MOUDLE_SCREENS_NEW_FACTORY_MODE_SELECT_ID) || (id == UTE_MOUDLE_SCREENS_NEW_FACTORY_AGING_ID) || (id == UTE_MOUDLE_SCREENS_NEW_FACTORY_MODULE_ID))
-        {
-            return false;
-        }
-#endif
 #if UTE_MODULE_SCREENS_STOP_WATCH_SUPPORT
         if(id == UTE_MOUDLE_SCREENS_STOP_WATCH_ID)
         {
             return false;
         }
 #endif
-#if UTE_MODULE_SCREENS_FIND_PHONE_SUPPORT
+#if UTE_MODULE_SCREENS_FIND_PHNOE_SUPPORT
         ute_ble_connect_state_t connectStatus;
         uteApplicationCommonGetBleConnectionState(&connectStatus);
-        if((id == UTE_MOUDLE_SCREENS_FIND_PHONE_ID) &&
+        if ((id == FUNC_FINDPHONE) &&
 #if UTE_MODULE_SCREENS_FIND_PHNOE_SUPPORT
-           (uteModuleFindPhoneGetStatus() == FIND_PHONE_RING) &&
-#endif // UTE_MODULE_SCREENS_FIND_PHNOE_SUPPORT
-           (connectStatus.isConnected))
+            (uteModuleFindPhoneGetStatus() == FIND_PHONE_RING) &&
+#endif
+            (connectStatus.isConnected))
         {
             return false;
         }
 #endif
-#if UTE_MODULE_SCREENS_TAKE_PICTURE_SUPPORT
-        if(id == UTE_MOUDLE_SCREENS_TAKE_PICTURE_ID)
+#if UTE_MODULE_SCREENS_CAMERA_SUPPORT
+        if(id == FUNC_CAMERA)
         {
             return false;
         }
@@ -1622,8 +1648,12 @@ bool uteModuleGuiCommonIsAllowHandGestureDisplayOff(void)
             return false;
         }
 #endif
-#if UTE_MODULE_SCREENS_FACTORY_TEST_SUPPORT
-        if(id == UTE_MOUDLE_SCREENS_FACTORY_TEST_ID)
+        if (uteModuleFactoryTestGetCurrTestItem() != TEST_ITEM_NONE)
+        {
+            return false;
+        }
+#if UTE_MODULE_NEW_FACTORY_TEST_SUPPORT
+        if (uteModuleNewFactoryTestGetMode() != FACTORY_TEST_MODE_NULL)
         {
             return false;
         }

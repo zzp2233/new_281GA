@@ -146,28 +146,6 @@ void uteModuleNotifyCallUnansweredHandlerMsg(void)
 }
 
 /**
-*@brief     屏蔽消息弹窗
-*@details
-*@author        zhenhua.cai
-*@date        2025-09-05
-*/
-static bool msgDisNable = false;
-void uteModuleNotifyMsgSetEnableNotify(bool disnable)
-{
-    msgDisNable = disnable;
-}
-/**
-*@brief     获取消息弹窗屏蔽状态
-*@details
-*@author        zhenhua.cai
-*@date        2025-09-05
-*/
-static bool uteModuleNotifyMsgEnableNotify(void)
-{
-    return msgDisNable;
-}
-
-/**
 *@brief     获取消息数据
 *@details
 *@author        zn.zeng
@@ -325,10 +303,7 @@ void uteModuleNotifyNotifycationHandlerMsg(void)
         //需要弹出通知界面
         //sys_cb.msg_index = MSG_COVER_WECHAT;
         sys_cb.msg_index = uteModuleNotifyData.currNotify.type;
-        if(!uteModuleNotifyMsgEnableNotify())
-        {
-            sys_cb.msg_tag = true;
-        }
+        sys_cb.msg_tag = true;
     }
     else
     {
