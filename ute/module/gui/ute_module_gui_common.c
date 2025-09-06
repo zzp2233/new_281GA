@@ -1372,14 +1372,8 @@ bool uteModuleGuiCommonIsDontNeedNotificationGuiScreen(void)
         result = true;
     }
 #endif
-#if UTE_DRV_BLOODPRESSURE_VITA_UART_SUPPORT
-    if (id == UTE_MOUDLE_SCREENS_VITA_BLOODPRESSURE_CALIB_ID && BP_CALIB_UNFINISHED == uteModuleBloodpressureVitaGetCalibResult())
-    {
-        result = true;
-    }
-#endif
-#if UTE_MODULE_SCREENS_ECG_SAMPLING_SUPPORT
-    if (id == UTE_MOUDLE_SCREENS_ECG_SAMPLING_ID && uteModuleEcgIsTesting())
+#if UTE_MODULE_SCREENS_FIND_PHNOE_SUPPORT
+    if ((id == FUNC_FINDPHONE) && (uteModuleFindPhoneGetStatus() == FIND_PHONE_RING))
     {
         result = true;
     }
