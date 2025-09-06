@@ -15,6 +15,7 @@
 #define BREATHE_TIME_MIN    (1 * 60 * 1000)//(10 * 1000)  //时间设置最小值,ms
 #define BREATHE_TIME_MAX    (30 * 60 * 1000)  //时间设置最大值
 
+static bool breatheState = true;
 //速度模式
 enum
 {
@@ -2065,6 +2066,11 @@ static void func_breathe_process(void)
 //进入呼吸功能
 static void func_breathe_enter(void)
 {
+    if (breatheState)
+    {
+        sys_cb.breathe_mode = BREATHE_MODE_MEDIUM;
+        breatheState = false;
+    }
     func_cb.f_cb = func_zalloc(sizeof(f_breathe_t));
     func_cb.frm_main = func_breathe_form_create();
 #if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
@@ -2074,7 +2080,6 @@ static void func_breathe_enter(void)
     compo_picturebox_t *pic_breathe = compo_getobj_byid(COMPO_ID_PIC_BREATHE);
     f_breathe->icon_org_size = compo_picturebox_get_location(pic_breathe).wid;
 #endif
-
     sys_cb.breathe_mode = MIN(sys_cb.breathe_mode, BREATHE_MODE_FAST);
     sys_cb.breathe_duration = MAX(BREATHE_TIME_MIN, MIN(BREATHE_TIME_MAX, sys_cb.breathe_duration));
 

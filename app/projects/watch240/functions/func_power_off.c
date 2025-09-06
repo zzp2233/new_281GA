@@ -29,30 +29,34 @@ enum
     COMPO_PIC_ID = 1,
 };
 
-#if GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT
-//创建关机窗体
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+
+//创建开机窗体
 compo_form_t *func_power_off_form_create(void)
 {
     //新建窗体
     compo_form_t *frm = compo_form_create(true);
 
-    compo_picturebox_t *pic = compo_picturebox_create(frm, UI_BUF_I340002_LOGO_01_BIN);///背景图片
-    compo_picturebox_set_pos(pic,GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
+    compo_picturebox_t *pic = compo_picturebox_create(frm, UI_BUF_I341001_1_START_LOGO_GIF_BIN);///背景图片
+    compo_picturebox_cut(pic, 35, 36);
+    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
     compo_setid(pic, COMPO_PIC_ID);
 
     return frm;
 }
-static void func_power_off_disp_process(void)
+
+void func_power_off_disp_process(void)
 {
     f_power_off_t* f_power_off = (f_power_off_t*)func_cb.f_cb;
-    if(tick_check_expire(f_power_off->tick,200))
+    if(tick_check_expire(f_power_off->tick, 100))
     {
         compo_picturebox_t *pic  = compo_getobj_byid(COMPO_PIC_ID);
 
         f_power_off->tick = tick_get();
-        f_power_off->pic_num_disp ++;
+        f_power_off->pic_num_disp--;
+        compo_picturebox_cut(pic, f_power_off->pic_num_disp, 36);
 
-        if(f_power_off->pic_num_disp == 24)
+        if(f_power_off->pic_num_disp == 0)
         {
             uteApplicationCommonPoweroff();
         }
@@ -83,7 +87,7 @@ static void func_power_off_disp_process(void)
         func_power_off_switch_screen_handle();
     }
 }
-#endif // GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
+#endif
 
 //关机界面处理
 static void func_power_off_process(void)
@@ -109,8 +113,8 @@ static void func_power_off_enter(void)
     func_cb.frm_main = func_power_off_form_create();
     f_power_off_t* f_power_off = (f_power_off_t*)func_cb.f_cb;
 
-    f_power_off->tick = 0;
-    f_power_off->pic_num_disp = 0;
+    f_power_off->tick = tick_get();
+    f_power_off->pic_num_disp = 35;
 }
 
 //退出关机界面

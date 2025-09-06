@@ -10,6 +10,8 @@
 #define TRACE(...)
 #endif
 #if UTE_MODULE_SCREENS_SUB_SOS_SUPPORT
+void func_sub_sos_dial(void);
+
 enum
 {
     COMPO_ID_BTN_SURE = 1,
@@ -23,6 +25,7 @@ enum
     COMPO_ID_INPUT_BOX,
     COMPO_ID_OPEN_BTN,
     COMPO_ID_TXT_CURSOR,
+    COMPO_ID_TEXT_COUNT,
 
     COMPO_ID_BLE_NO_CON_PIC,//蓝牙未连接
     COMPO_ID_BLE_NO_CON_TXT,//蓝牙未连接
@@ -39,6 +42,8 @@ enum
 typedef struct f_sos_t_
 {
     u8 sos_state;
+    u8 Countdown;
+    u32 tick;
     bool touch_state;
 } f_sos_t;
 
@@ -63,7 +68,7 @@ static void get_sos_state(void)
 static void updata_sos_state(void)
 {
     f_sos_t* f_sos = (f_sos_t*)func_cb.f_cb;
-    u8 sos_state=0;
+    u8 sos_state = 0;
 
     if(!uteModuleCallBtIsConnected())
     {
@@ -377,6 +382,12 @@ compo_form_t *func_sub_sos_form_create(void)
         widget_set_size(btn->widget, 76, 76);
         compo_setid(btn, SHAPE_ID_KEYBOARD_BOX);
 
+        txt = compo_textbox_create(frm, 5);
+        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 264, 200, 60);
+        compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_54_BIN);
+        //compo_textbox_set(txt, i18n[STR_SLIDE_CALL]);
+        compo_setid(txt, COMPO_ID_TEXT_COUNT);
+
         ute_module_call_addressbook_t sosData;
         memset(&sosData, 0, sizeof(ute_module_call_addressbook_t));
 #if UTE_MODUEL_CALL_SOS_CONTACT_SUPPORT
@@ -427,7 +438,7 @@ static void func_long_press_slide_disp_handle()
 {
     f_sos_t *f_sos_press = (f_sos_t *)func_cb.f_cb;
 
-    if (f_sos_press->touch_state)
+    if (f_sos_press->touch_state && (f_sos_press->sos_state == SOS_STATE_BT_CALL ))
     {
         s32 distance,y;
         compo_button_t *img_btn = compo_getobj_byid(SHAPE_ID_KEYBOARD_BOX); //遍历按键图标控件
@@ -548,11 +559,33 @@ compo_form_t *func_sub_sos_form_create(void)
 ///SOS功能事件处理
 static void func_sub_sos_process(void)
 {
-    // f_sos_t *f_sos = (f_sos_t *)func_cb.f_cb;
+    f_sos_t *f_sos = (f_sos_t *)func_cb.f_cb;
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     func_long_press_slide_disp_handle();
 #endif
     updata_sos_state();
+
+    if (f_sos->sos_state == SOS_STATE_BT_CALL)
+    {
+        if (tick_check_expire(f_sos->tick, 1000))
+        {
+            reset_sleep_delay_all();
+            compo_textbox_t *txt =  compo_getobj_byid(COMPO_ID_TEXT_COUNT);
+            char buf[5] = {0};
+            f_sos->tick = tick_get();
+            if (f_sos->Countdown)
+            {
+                snprintf(buf, sizeof(buf), "%d", f_sos->Countdown);
+                compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_48_BIN);
+                compo_textbox_set(txt, buf);
+                f_sos->Countdown--;
+            }
+            else
+            {
+                func_sub_sos_dial();
+            }
+        }
+    }
     func_process();
 }
 
@@ -622,6 +655,10 @@ static void func_sub_sos_enter(void)
     func_cb.f_cb = func_zalloc(sizeof(f_sos_t));
     func_cb.frm_main = func_sub_sos_form_create();
     get_sos_state();
+
+    f_sos_t *f_sos = (f_sos_t *)func_cb.f_cb;
+    f_sos->Countdown = 8;
+    f_sos->tick = tick_get();
 }
 
 ///退出SOS功能

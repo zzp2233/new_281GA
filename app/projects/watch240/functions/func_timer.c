@@ -5992,6 +5992,23 @@ static void func_timer_message(size_msg_t msg)
                 func_message(msg);
             }
             break;
+        case KU_BACK:
+        case KU_DELAY_BACK:
+            if (f_timer->page_disp == TIMER_PAGE_CUSTOM)
+            {
+                f_timer->touch_flag = false;
+                func_timer_setting_date_init();
+                f_timer->old_y = 0;
+                f_timer->moveto.y = 0;
+                f_timer->page_disp = TIMER_PAGE_SELECT;
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = func_timer_form_create_by_type(f_timer->page_disp);
+            }
+            else
+            {
+                func_message(msg);
+            }
+            break;
         default:
             func_message(msg);
             break;

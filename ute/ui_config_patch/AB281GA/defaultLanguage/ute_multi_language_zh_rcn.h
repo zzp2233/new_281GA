@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 中文(简体）
 *@author
-*@date   2025-09-05 19:01:33
+*@date   2025-09-06 10:11:15
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -157,7 +157,7 @@ const char * const i18n_zh_rcn[] =
     [STR_NO_MSG] = "\xe6\x97\xa0\xe9\x80\x9a\xe7\x9f\xa5\x00", // [141] 无通知
     [STR_SET_DISTANCE] = "\xe8\xb7\x9d\xe7\xa6\xbb\x00", // [142] 距离
     [STR_GOAL_ACHIEVE] = "\xe7\x9b\xae\xe6\xa0\x87\xe8\xbe\xbe\xe6\x88\x90\x00", // [143] 目标达成
-    [STR_SEDENTARY_REMIND] = "\xe8\xb5\xb7\xe6\x9d\xa5\xe6\xb4\xbb\xe5\x8a\xa8\xe4\xb8\x80\xe4\xb8\x8b\xe5\x90\xa7\x00", // [144] 起来活动一下吧
+    [STR_SEDENTARY_REMIND] = "\xe8\xb5\xb7\xe6\x9d\xa5\xe6\xb4\xbb\xe5\x8a\xa8\xe4\xb8\x80\xe4\xb8\x8b\xe5\x90\xa7\xef\xbc\x81\x00", // [144] 起来活动一下吧！
     [STR_DEEP_SLEEP] = "\xe6\xb7\xb1\xe7\x9d\xa1\x00", // [145] 深睡
     [STR_LIGHT_SLEEP] = "\xe6\xb5\x85\xe7\x9d\xa1\x00", // [146] 浅睡
     [STR_ALWAKE_SLEEP] = "\xe6\xb8\x85\xe9\x86\x92\x00", // [147] 清醒

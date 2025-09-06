@@ -2322,7 +2322,7 @@ static void func_sport_sub_run_exit_data(void)
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 bool sport_run_page = false;
-static const heart_pic_line[] =
+static const u32 heart_pic_line[] =
 {
     UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_HEART_RATE_ZONES_00_BIN,
     UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_HEART_RATE_ZONES_01_BIN,
@@ -2332,7 +2332,7 @@ static const heart_pic_line[] =
     UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_HEART_RATE_ZONES_05_BIN,
 };
 
-static const heart_pic[] =
+static const u32 heart_pic[] =
 {
     UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_HEART_RATE_ZONES_WARM_UP_BIN,
     UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_HEART_RATE_ZONES_FAT_BURNING_BIN,
@@ -3105,26 +3105,24 @@ static compo_form_t *func_sport_sub_target_remind_form_create(u8 index)
     memset(txt_buf,0,sizeof(txt_buf));
     compo_textbox_set_font(txt_data, UI_BUF_0FONT_FONT_NUM_54_BIN);
     compo_textbox_set_align_center(txt_data, false);
-    compo_textbox_set_location(txt_data,105,250 + 76 / 2, 180, 90);
+    compo_textbox_set_location(txt_data,105,245 + 76 / 2, 180, 90);
 
-    compo_textbox_set_location(txt_mess,GUI_SCREEN_CENTER_X,357 + 48 / 2, 340, 48);
+    compo_textbox_set_location(txt_mess,GUI_SCREEN_CENTER_X,360 + 48 / 2, 340, 48);
     compo_textbox_set_forecolor(txt_mess,make_color(0x66,0x66,0x66));
 
     switch(index)
     {
         case LAST_SPEED_REMIND:
+        {
             compo_picturebox_set(picbox,UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_DIS_BIN);
             snprintf(txt_buf,sizeof(txt_buf),"%d",data->saveData.avgTimeMinute);
             compo_textbox_set(txt_data,txt_buf);
             area_t leng_size_min = widget_text_get_area(txt_data->txt);
 
-            compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
-            ute_compo_shape_set(shape,109 + leng_size_min.wid,286 + 76 / 3, 4,8,0,0XFF,make_color(0xff,0xff,0xff));
-
             compo_textbox_t* txt = compo_textbox_create(frm, 6);///配速数据文本
             compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_54_BIN);
             compo_textbox_set_align_center(txt, false);
-            compo_textbox_set_location(txt,115 + leng_size_min.wid,250 + 76 / 2, 180, 90);
+            compo_textbox_set_location(txt,115 + leng_size_min.wid,245 + 76 / 2, 180, 90);
             memset(txt_buf,0,sizeof(txt_buf));
             snprintf(txt_buf,sizeof(txt_buf),"%d%c",data->saveData.maxTimeSecond,'"');
             compo_textbox_set(txt, txt_buf);
@@ -3132,65 +3130,114 @@ static compo_form_t *func_sport_sub_target_remind_form_create(u8 index)
 
             memset(txt_buf,0,sizeof(txt_buf));
             snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KM]);
-            compo_textbox_set_location(txt_uint,115 + leng_size.wid + leng_size_min.wid,281 + 76 / 2, 130, 40);
+            compo_textbox_set_location(txt_uint,115 + leng_size.wid + leng_size_min.wid,276 + 76 / 2, 180, 40);
             compo_textbox_set(txt_uint, txt_buf);
+            area_t leng_size_uint = widget_text_get_area(txt_uint->txt);
+
+            u16 totolWid = leng_size_min.wid + leng_size.wid + leng_size_uint.wid;  //重新调整文本位置
+            compo_textbox_set_location(txt_data, (GUI_SCREEN_WIDTH - totolWid)/2, 245 + 76 / 2, 180, 90);
+            compo_textbox_set_location(txt, 10 + (GUI_SCREEN_WIDTH - totolWid)/2 + leng_size_min.wid, 245 + 76 / 2, 180, 90);
+            compo_textbox_set_location(txt_uint, 10 + (GUI_SCREEN_WIDTH - totolWid)/2 + leng_size.wid + leng_size_min.wid, 276 + 76 / 2, 180, 40);
+
+            compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+            ute_compo_shape_set(shape, 6 + (GUI_SCREEN_WIDTH - totolWid)/2 + leng_size_min.wid, 281 + 76 / 3, 5,11,0,0XFF,make_color(0xff,0xff,0xff));
 
             compo_textbox_set(txt_mess, i18n[STR_LAST_KM_PACE]);
-            break;
+        }
+        break;
         case LAST_KCAL_REMID:
+        {
             snprintf(txt_buf, sizeof(txt_buf), "%d", data->saveData.sportCaloire);
             compo_textbox_set(txt_data, txt_buf);
-            leng_size = widget_text_get_area(txt_data->txt);
+            area_t leng_size = widget_text_get_area(txt_data->txt);
 
-            compo_textbox_set_location(txt_uint,115 +leng_size.wid,281 + 76 / 2, 130, 40);
+            compo_textbox_set_location(txt_uint,115 +leng_size.wid,276 + 76 / 2, 180, 40);
             compo_textbox_set(txt_uint, i18n[STR_KCAL]);
+            area_t leng_size_uint = widget_text_get_area(txt_uint->txt);
+
+            u16 totolWid = leng_size.wid + leng_size_uint.wid;  //重新调整文本位置
+            compo_textbox_set_location(txt_data, (GUI_SCREEN_WIDTH - totolWid)/2, 245 + 76 / 2, 180, 90);
+            compo_textbox_set_location(txt_uint, 10 + (GUI_SCREEN_WIDTH - totolWid)/2 + leng_size.wid, 276 + 76 / 2, 180, 40);
 
             compo_picturebox_set(picbox,UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_KCAL_BIN);
             compo_textbox_set(txt_mess, i18n[STR_LAST_HOUR_BURN]);
-            break;
+        }
+        break;
         case TIME_TARGET_ACHIEVEMENT:
+        {
             snprintf(txt_buf, sizeof(txt_buf), "%d", uteModuleSportTargetGetTimeGoal() / 60);
             compo_textbox_set(txt_data, txt_buf);
-            leng_size = widget_text_get_area(txt_data->txt);
+            area_t leng_size = widget_text_get_area(txt_data->txt);
 
-            compo_textbox_set_location(txt_uint,115 +leng_size.wid,281 + 76 / 2, 130, 40);
+            compo_textbox_set_location(txt_uint,115 +leng_size.wid,276 + 76 / 2, 180, 40);
             compo_textbox_set(txt_uint, i18n[STR_MINUTE]);
+            area_t leng_size_uint = widget_text_get_area(txt_uint->txt);
+
+            u16 totolWid = leng_size.wid + leng_size_uint.wid;  //重新调整文本位置
+            compo_textbox_set_location(txt_data, (GUI_SCREEN_WIDTH - totolWid)/2, 245 + 76 / 2, 180, 90);
+            compo_textbox_set_location(txt_uint, 10 + (GUI_SCREEN_WIDTH - totolWid)/2 + leng_size.wid, 276 + 76 / 2, 180, 40);
+
             compo_picturebox_set(picbox,UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_TIMES_BIN);
             uteModuleSportTargetSetTimeGoalNotify(true);
             compo_textbox_set(txt_mess, i18n[STR_GOAL_ACHIEVE]);
-            break;
+        }
+        break;
         case KCAL_TARGET_ACHIEVEMENT:
+        {
             snprintf(txt_buf, sizeof(txt_buf), "%d", uteModuleSportTargetGetKcalGoal());
             compo_textbox_set(txt_data, txt_buf);
-            leng_size = widget_text_get_area(txt_data->txt);
+            area_t leng_size = widget_text_get_area(txt_data->txt);
 
-            compo_textbox_set_location(txt_uint,115 +leng_size.wid,281 + 76 / 2, 130, 40);
+            compo_textbox_set_location(txt_uint,115 +leng_size.wid,276 + 76 / 2, 180, 40);
             compo_textbox_set(txt_uint, i18n[STR_KCAL]);
+            area_t leng_size_uint = widget_text_get_area(txt_uint->txt);
+
+            u16 totolWid = leng_size.wid + leng_size_uint.wid;  //重新调整文本位置
+            compo_textbox_set_location(txt_data, (GUI_SCREEN_WIDTH - totolWid)/2, 245 + 76 / 2, 180, 90);
+            compo_textbox_set_location(txt_uint, 10 + (GUI_SCREEN_WIDTH - totolWid)/2 + leng_size.wid, 276 + 76 / 2, 180, 40);
+
             compo_picturebox_set(picbox,UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_KCAL_BIN);
             uteModuleSportTargetSetKcalGoalNotify(true);
             compo_textbox_set(txt_mess, i18n[STR_GOAL_ACHIEVE]);
-            break;
+        }
+        break;
         case DANST_TARGET_ACHIEVEMENT:
+        {
             snprintf(txt_buf, sizeof(txt_buf), "%d.%d", uteModuleSportTargetGetDistanceGoal() / 1000,uteModuleSportTargetGetDistanceGoal() % 1000 / 100);
             compo_textbox_set(txt_data, txt_buf);
-            leng_size = widget_text_get_area(txt_data->txt);
+            area_t leng_size = widget_text_get_area(txt_data->txt);
 
-            compo_textbox_set_location(txt_uint,115 +leng_size.wid,281 + 76 / 2, 130, 40);
+            compo_textbox_set_location(txt_uint,115 +leng_size.wid,276 + 76 / 2, 180, 40);
             compo_textbox_set(txt_uint, i18n[STR_KM]);
+            area_t leng_size_uint = widget_text_get_area(txt_uint->txt);
+
+            u16 totolWid = leng_size.wid + leng_size_uint.wid;  //重新调整文本位置
+            compo_textbox_set_location(txt_data, (GUI_SCREEN_WIDTH - totolWid)/2, 245 + 76 / 2, 180, 90);
+            compo_textbox_set_location(txt_uint, 10 + (GUI_SCREEN_WIDTH - totolWid)/2 + leng_size.wid, 276 + 76 / 2, 180, 40);
+
             compo_picturebox_set(picbox,UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_DIS_BIN);
             uteModuleSportTargetSetDistanceGoalNotify(true);
             compo_textbox_set(txt_mess, i18n[STR_GOAL_ACHIEVE]);
-            break;
+        }
+        break;
         case HEART_ALARM:
+        {
             snprintf(txt_buf, sizeof(txt_buf), "%d", heart_value);
             compo_textbox_set(txt_data, txt_buf);
-            leng_size = widget_text_get_area(txt_data->txt);
+            area_t leng_size = widget_text_get_area(txt_data->txt);
 
-            compo_textbox_set_location(txt_uint,115 +leng_size.wid,281 + 76 / 2, 130, 40);
+            compo_textbox_set_location(txt_uint,115 +leng_size.wid,276 + 76 / 2, 180, 40);
             compo_textbox_set(txt_uint, i18n[STR_PER_MINUTE]);
+            area_t leng_size_uint = widget_text_get_area(txt_uint->txt);
+
+            u16 totolWid = leng_size.wid + leng_size_uint.wid;  //重新调整文本位置
+            compo_textbox_set_location(txt_data, (GUI_SCREEN_WIDTH - totolWid)/2, 245 + 76 / 2, 180, 90);
+            compo_textbox_set_location(txt_uint, 10 + (GUI_SCREEN_WIDTH - totolWid)/2 + leng_size.wid, 276 + 76 / 2, 180, 40);
+
             compo_textbox_set(txt_mess, i18n[STR_HEART_HIGHT]);
             compo_textbox_set_forecolor(txt_mess,make_color(0xf9,0x34,0x34));
-            break;
+        }
+        break;
         default :
             break;
     }

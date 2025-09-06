@@ -171,46 +171,46 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_icon_cut(card, 6, pic_dis, 11);
                 compo_cardbox_icon_set_pos(card, 6, 191+140/2-CARD_WIDTH/2, 7+140/2-CARD_HEIGHT/2);
 
-                if (kcal_value > 0)
+//                if (kcal_value > 0)
                 {
                     memset(tmp, 0, sizeof(tmp));
                     snprintf(tmp, sizeof(tmp), "%d", kcal_value);
                 }
-                else
-                {
-                    memset(tmp, 0, sizeof(tmp));
-                    snprintf(tmp, sizeof(tmp), "--");
-                }
+//                else
+//                {
+//                    memset(tmp, 0, sizeof(tmp));
+//                    snprintf(tmp, sizeof(tmp), "--");
+//                }
                 compo_cardbox_text_set_align_center(card, 0, false);
                 compo_cardbox_text_set_location(card, 0, 61-CARD_WIDTH/2, 14-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 0, tmp);
                 compo_cardbox_text_set_forecolor(card, 0, COLOR_RED);
 
-                if (step_value > 0)
+//                if (step_value > 0)
                 {
                     memset(tmp, 0, sizeof(tmp));
                     snprintf(tmp, sizeof(tmp), "%d", step_value);
                 }
-                else
-                {
-                    memset(tmp, 0, sizeof(tmp));
-                    snprintf(tmp, sizeof(tmp), "--");
-                }
+//                else
+//                {
+//                    memset(tmp, 0, sizeof(tmp));
+//                    snprintf(tmp, sizeof(tmp), "--");
+//                }
                 compo_cardbox_text_set_align_center(card, 1, false);
                 compo_cardbox_text_set_location(card, 1, 61-CARD_WIDTH/2, 60-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 1, tmp);
                 compo_cardbox_text_set_forecolor(card, 1, COLOR_GREEN);
 
-                if (timer_value > 0)
+//                if (timer_value > 0)
                 {
                     memset(tmp, 0, sizeof(tmp));
                     snprintf(tmp, sizeof(tmp), "%d", timer_value);
                 }
-                else
-                {
-                    memset(tmp, 0, sizeof(tmp));
-                    snprintf(tmp, sizeof(tmp), "--");
-                }
+//                else
+//                {
+//                    memset(tmp, 0, sizeof(tmp));
+//                    snprintf(tmp, sizeof(tmp), "--");
+//                }
                 compo_cardbox_text_set_align_center(card, 2, false);
                 compo_cardbox_text_set_location(card, 2, 61-CARD_WIDTH/2, 106-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 2, tmp);
@@ -1901,7 +1901,7 @@ static void func_mini_compo_card_exit(void)
 
 void func_mini_compo_card(void)
 {
-    //printf("%s\n", __func__);
+    printf("%s\n", __func__);
     func_mini_compo_card_enter();
     while (func_cb.sta == FUNC_MINI_COMPO_CARD)
     {

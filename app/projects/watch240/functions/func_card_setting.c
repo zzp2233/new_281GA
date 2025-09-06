@@ -29,7 +29,7 @@
 #define UI_ADD_DIS_BIN                  UI_BUF_I341001_28_SET_CARD_SETTINGS_ADD_BIN
 
 #define UI_DEL_EN_BIN                   UI_BUF_I341001_28_SET_CARD_SETTINGS_REDUCE_BIN
-#define UI_DEL_DIS_BIN                  UI_BUF_I341001_28_SET_CARD_SETTINGS_REDUCE_BIN
+//#define UI_DEL_DIS_BIN                  UI_BUF_I341001_28_SET_CARD_SETTINGS_REDUCE_BIN
 
 #define TEXT_COLOR_EN                   COLOR_WHITE
 #define TEXT_COLOR_DIS                  COLOR_WHITE//COLOR_GRAY
@@ -146,7 +146,8 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
             compo_cardbox_icon_set(card, 0, (i == 0)? UI_UP_DIS_BIN : UI_UP_EN_BIN);
             compo_cardbox_icon_set_visible(card, 0, true);
             compo_cardbox_icon_set_location(card, 1, CO_ELEM_POS_MAP(311+38/2, CARD_HEIGHT/2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 38, 38);
-            compo_cardbox_icon_set(card, 1, (i == 0)? UI_DEL_DIS_BIN : UI_DEL_EN_BIN);
+            compo_cardbox_icon_set(card, 1, UI_DEL_EN_BIN);
+            widget_set_alpha(card->icon[1], (card_info_tmp.added_cnt == 1) ? 120 : 0xff);
             compo_cardbox_text_set_align_center(card, 0, false);
             compo_cardbox_text_set_location(card, 0, CO_ELEM_POS_MAP(71, CARD_HEIGHT/2-46/2+2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 180, 46);
             compo_cardbox_text_set_forecolor(card, 0, (i == 0)? TEXT_COLOR_DIS : TEXT_COLOR_EN);
@@ -286,7 +287,7 @@ static void func_card_setting_click(void)
     f_card_setting_t *f_card_setting = (f_card_setting_t*)func_cb.f_cb;
     point_t pt = ctp_get_sxy();
     u16 compo_id = func_card_setting_click_card_id(pt);
-    printf("%s -> click id:%d\n", __func__, compo_id);
+    TRACE("%s -> click id:%d\n", __func__, compo_id);
     compo_cardbox_t* card = compo_getobj_byid(compo_id);
     rect_t up_icon_pos = compo_cardbox_get_icon_absolute(card, 0);
     rect_t add_del_icon_pos = compo_cardbox_get_icon_absolute(card, 1);
@@ -296,7 +297,7 @@ static void func_card_setting_click(void)
 
     if (compo_cardbox_icon_get_visible(card, 0) && (abs_s(pt.x - up_icon_pos.x) * 2 <= (up_icon_pos.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - up_icon_pos.y) * 2 <= (up_icon_pos.hei + CLICK_ICON_AREA_SIZE)))
     {
-        printf("click icon up\n");
+        TRACE("click icon up\n");
         card_str_t tmp_card_str;
         //处理tbl 顺序
         if (index > 0 && index < card_info.added_cnt)
@@ -314,7 +315,7 @@ static void func_card_setting_click(void)
 
     if (compo_cardbox_icon_get_visible(card, 1) &&(abs_s(pt.x - add_del_icon_pos.x) * 2 <= (add_del_icon_pos.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - add_del_icon_pos.y) * 2 <= (add_del_icon_pos.hei + CLICK_ICON_AREA_SIZE)))
     {
-        printf("click icon down\n");
+        TRACE("click icon down\n");
         card_str_t tmp_card_str_1;
         card_str_t tmp_card_str[CARD_SETTING_ITEM_CNT];
         u8 tmp_card_str_index = 0;
@@ -336,11 +337,11 @@ static void func_card_setting_click(void)
 
             for(int i=0; i<CARD_SETTING_ITEM_CNT; i++)
             {
-                printf("[%d,%d] ",tmp_card_str[i].str_id, tmp_card_str[i].func_sta);
+                TRACE("[%d,%d] ",tmp_card_str[i].str_id, tmp_card_str[i].func_sta);
                 card_info.card_str_sta[i].func_sta = tmp_card_str[i].func_sta;
                 card_info.card_str_sta[i].str_id = tmp_card_str[i].str_id;
             }
-            printf("\n");
+            TRACE("\n");
         }
         else if (index >= card_info.added_cnt && index < CARD_SETTING_ITEM_CNT)          //可添加
         {
@@ -373,11 +374,11 @@ static void func_card_setting_click(void)
 
             for(int i=0; i<CARD_SETTING_ITEM_CNT; i++)
             {
-                printf("[%d,%d] ",tmp_card_str[i].str_id, tmp_card_str[i].func_sta);
+                TRACE("[%d,%d] ",tmp_card_str[i].str_id, tmp_card_str[i].func_sta);
                 card_info.card_str_sta[i].func_sta = tmp_card_str[i].func_sta;
                 card_info.card_str_sta[i].str_id = tmp_card_str[i].str_id;
             }
-            printf("\n");
+            TRACE("\n");
 
             card_info.added_cnt++;
             card_info.unadd_cnt--;
@@ -388,13 +389,13 @@ static void func_card_setting_click(void)
     func_cb.sort_cnt = card_info.added_cnt+1;
     memset(func_cb.tbl_sort, 0, sizeof(func_cb.tbl_sort));
     func_cb.tbl_sort[0] = FUNC_CLOCK;
-    printf("tbl_sort cnt:%d -> [%d ", func_cb.sort_cnt, func_cb.tbl_sort[0]);
+    TRACE("tbl_sort cnt:%d -> [%d ", func_cb.sort_cnt, func_cb.tbl_sort[0]);
     for (int i=0; i<card_info.added_cnt; i++)
     {
         func_cb.tbl_sort[i+1] = card_info.card_str_sta[i].func_sta;
-        printf("%d ", func_cb.tbl_sort[i+1]);
+        TRACE("%d ", func_cb.tbl_sort[i+1]);
     }
-    printf("]\n");
+    TRACE("]\n");
 
 
     uteModuleGuiCommonSavescreenTblSort(func_cb.tbl_sort, func_cb.sort_cnt);
@@ -448,7 +449,7 @@ static void custom_sort(u8 *a, uint16_t a_size, card_str_t *b, uint16_t b_size, 
 
     u8 tmp[CARD_SETTING_ITEM_CNT] = {0};
     u8 tmp_size = 0;
-    printf("tmp[");
+    TRACE("tmp[");
     for (uint16_t i=0; i<a_size; i++)
     {
         for (uint16_t j=0; j<b_size; j++)
@@ -456,12 +457,12 @@ static void custom_sort(u8 *a, uint16_t a_size, card_str_t *b, uint16_t b_size, 
             if (a[i] == b[j].func_sta)
             {
                 tmp[tmp_size] = a[i];
-                printf("%d ", tmp[tmp_size]);
+                TRACE("%d ", tmp[tmp_size]);
                 tmp_size++;
             }
         }
     }
-    printf("] size=%d\n", tmp_size);
+    TRACE("] size=%d\n", tmp_size);
 
     card_info.added_cnt = tmp_size;
     card_info.unadd_cnt = CARD_SETTING_ITEM_CNT - card_info.added_cnt;
@@ -524,17 +525,17 @@ static void func_card_setting_enter(void)
 
     for(int i=0; i<CARD_SETTING_ITEM_CNT; i++)
     {
-        printf("[%d,%d] ",result[i].str_id, result[i].func_sta);
+        TRACE("[%d,%d] ",result[i].str_id, result[i].func_sta);
         card_info.card_str_sta[i].func_sta = result[i].func_sta;
         card_info.card_str_sta[i].str_id = result[i].str_id;
     }
-    printf("\n");
+    TRACE("\n");
 
     for(int i=0; i<CARD_SETTING_ITEM_CNT; i++)
     {
-        printf("[%d,%d] ",card_info.card_str_sta[i].str_id, card_info.card_str_sta[i].func_sta);
+        TRACE("[%d,%d] ",card_info.card_str_sta[i].str_id, card_info.card_str_sta[i].func_sta);
     }
-    printf("\n");
+    TRACE("\n");
 }
 
 static void func_card_setting_exit(void)

@@ -89,7 +89,8 @@ static void func_binding_notify_process(void)
     {
         if (uteModuleAppBindingGetOurAppConnection())
         {
-            if (uteModuleGuiCommonGetLastScreenId() == FUNC_POWER_ON_SCAN || uteModuleGuiCommonGetLastScreenId() == FUNC_POWER_ON_LANGUAGE || task_stack_contains(FUNC_POWER_ON_SCAN))
+            if (uteModuleGuiCommonGetLastScreenId() == FUNC_POWER_ON_SCAN || task_stack_contains(FUNC_POWER_ON_SCAN)\
+                || uteModuleGuiCommonGetLastScreenId() == FUNC_POWER_ON_LANGUAGE || task_stack_contains(FUNC_POWER_ON_LANGUAGE))
             {
                 task_stack_init();  // 任务堆栈
                 latest_task_init(); // 最近任务
