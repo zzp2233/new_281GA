@@ -5977,6 +5977,8 @@ static void func_timer_message(size_msg_t msg)
             func_timer_button_click();
             break;
         case MSG_CTP_SHORT_RIGHT:
+        case KU_BACK:
+        case KU_DELAY_BACK:
             if (f_timer->page_disp == TIMER_PAGE_CUSTOM)
             {
                 f_timer->touch_flag = false;
