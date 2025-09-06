@@ -898,6 +898,7 @@ static void func_camera_process_handle(void)
                 }
             }
         }
+        reset_guioff_delay();
     }
 }
 

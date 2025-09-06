@@ -499,13 +499,12 @@ enum
     COMPO_ID_TXT_2,
     COMPO_ID_TXT_3,
     COMPO_ID_TXT_4,
-    COMPO_ID_TXT_5,
     COMPO_ID_BTN_MIN_BG,
 };
 
 #define TXT_SPACING    (92)
 #define CENTER_TXT_Y   (170 - TXT_SPACING + 66/2)
-const uint8_t txt_num[5] = {5, 10, 15, 30, 60}; // 固定数组
+const uint8_t txt_num[4] = {5, 10, 15, 20}; // 固定数组
 const uint16_t DOUSING_TIME_TXT_Y[5]= {CENTER_TXT_Y-TXT_SPACING*2,CENTER_TXT_Y-TXT_SPACING,CENTER_TXT_Y,CENTER_TXT_Y+TXT_SPACING,CENTER_TXT_Y+TXT_SPACING*2}; ///文本Y轴
 // 函数功能：获取设置时间（上下 & 上上下下 ）的数
 // 函数功能：根据timer和num偏移量更新timer，并生成环形排列的timer_data数组
@@ -513,7 +512,7 @@ static void func_set_sub_dousing_get_timer(uint8_t *timer, uint8_t *timer_data, 
 {
     // 1. 查找当前timer在txt_num中的索引
     unsigned char current_index = 0;
-    for (unsigned char i = 0; i < 5; i++)
+    for (unsigned char i = 0; i < sizeof(txt_num); i++)
     {
         if (txt_num[i] == *timer)
         {
@@ -523,8 +522,8 @@ static void func_set_sub_dousing_get_timer(uint8_t *timer, uint8_t *timer_data, 
     }
 
     // 2. 应用偏移量并计算新索引（处理环形逻辑）
-    int new_index = (current_index + num) % 5;
-    if (new_index < 0) new_index += 5; // 处理负数索引
+    int new_index = (current_index + num) % sizeof(txt_num);
+    if (new_index < 0) new_index += sizeof(txt_num); // 处理负数索引
 
     // 3. 更新timer为新值
     *timer = txt_num[new_index];
@@ -533,7 +532,7 @@ static void func_set_sub_dousing_get_timer(uint8_t *timer, uint8_t *timer_data, 
     for (signed char i = -2; i <= 2; i++)
     {
         // 计算相对于新索引的环形偏移
-        unsigned char offset = (new_index + i + 5) % 5;
+        unsigned char offset = (new_index + i + sizeof(txt_num)) % sizeof(txt_num);
         // 将结果放入以索引2为中心的位置
         timer_data[i + 2] = txt_num[offset];
     }
@@ -555,7 +554,7 @@ compo_form_t *func_set_sub_dousing_form_create(void)
     //创建一个页面用于限制滚动的时间文本
     widget_page_t* page = widget_page_create(frm->page_body);
     widget_set_location(page, GUI_SCREEN_CENTER_X, 75+252/2, GUI_SCREEN_WIDTH,252);
-    for(int idx=COMPO_ID_TXT_1; idx<=COMPO_ID_TXT_5; idx++) ///创建滑动文本
+    for(int idx=COMPO_ID_TXT_1; idx<=COMPO_ID_TXT_4; idx++) ///创建滑动文本
     {
         memset(txt_buf,0,sizeof(txt_buf));
         compo_textbox_t *txt = compo_textbox_create_for_page(frm,page,2);
@@ -621,7 +620,7 @@ static void func_set_sub_dousing_sub_move(void)
                 f_disturd_set->num_offset = dy/TXT_SPACING;
 
             }
-            for(int idx=COMPO_ID_TXT_1; idx<=COMPO_ID_TXT_5; idx++) ///创建滑动文本
+            for(int idx=COMPO_ID_TXT_1; idx<=COMPO_ID_TXT_4; idx++) ///创建滑动文本
             {
                 compo_textbox_t *txt = compo_getobj_byid(idx);
                 memset(txt_buf,0,sizeof(txt_buf));
@@ -634,7 +633,7 @@ static void func_set_sub_dousing_sub_move(void)
         else   //松手状态
         {
             f_disturd_set->num_offset = 0;
-            for(int idx=COMPO_ID_TXT_1; idx<=COMPO_ID_TXT_5; idx++) ///创建滑动文本
+            for(int idx=COMPO_ID_TXT_1; idx<=COMPO_ID_TXT_4; idx++) ///创建滑动文本
             {
                 compo_textbox_t *txt = compo_getobj_byid(idx);
                 compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,DOUSING_TIME_TXT_Y[idx-COMPO_ID_TXT_1]);

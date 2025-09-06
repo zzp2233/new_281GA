@@ -41,7 +41,11 @@
 #define SWITCHING_UD_HEIGHT             (GUI_SCREEN_HEIGHT / 2)
 
 //转场的起始Alpha
+#if UTE_MODULE_GUI_SCREEN_SWITCHING_LR_ALPHA
+#define SWITCHING_LR_ALPHA              UTE_MODULE_GUI_SCREEN_SWITCHING_LR_ALPHA
+#else
 #define SWITCHING_LR_ALPHA              64
+#endif
 #define SWITCHING_UD_ALPHA              64
 #define SWITCHING_ZOOM_ALPHA_BMAX       192
 #define SWITCHING_ZOOM_ALPHA            24
@@ -363,7 +367,7 @@ static bool func_switching_lr(u16 switch_mode, bool flag_auto)
 #if EN_CUM_SWITCH_LR_UNIL_SCALE
     else if (switch_mode == FUNC_SWITCH_LR_UNIL_ZOOM_LEFT || switch_mode == FUNC_SWITCH_LR_UNIL_ZOOM_RIGHT)
     {
-        x_distance = SWITCHING_LR_DISTANCE;     //带缩放的切换，两个场景中心距离要稍微近一点
+        x_distance = SWITCHING_LR_DISTANCE + (GUI_SCREEN_WIDTH / 12);     //带缩放的切换，两个场景中心距离要稍微近一点
     }
 #endif
     else

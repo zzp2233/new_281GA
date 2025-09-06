@@ -558,6 +558,7 @@ static uint16_t func_menu_sub_skyrer_icon_size_update(compo_rings_t *rings, int3
 //    printf("%s -> angle:%d\n", __func__, angle);
     uint16_t size = SKYRER_ICON_SIZE_MIN;
 
+#if 0
     if (angle <= 3300 && angle >= 300)
     {
         return size;
@@ -574,7 +575,7 @@ static uint16_t func_menu_sub_skyrer_icon_size_update(compo_rings_t *rings, int3
         size = SKYRER_ICON_SIZE_MAX - muls(SKYRER_ICON_SIZE_MAX - SKYRER_ICON_SIZE_MIN, angle) / SKYRER_ANGLE_DIV;
         return size;
     }
-
+#endif
     return size;
 
 }
