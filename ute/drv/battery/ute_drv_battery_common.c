@@ -969,6 +969,12 @@ void uteDrvBatteryCommonSetChargerPlug(bool isPlugIn)
 #endif
                 uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_CHARGER_ID, 0, __func__);
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+#if UTE_MODULE_SHIP_MODE_SUPPORT
+                if(uteModuleShipModeIsShip())
+                {
+                    uteModuleShipModeExit();
+                }
+#endif
             }
             else
             {

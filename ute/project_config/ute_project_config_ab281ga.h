@@ -537,6 +537,12 @@
 #define APP_MODULE_ORAIMO_BINDING_SUPPORT   1
 #define APP_RANDCODE_USERID_SUPPORT 1 //绑定同时下发user ID和随机码
 
+/*! 未绑定APP自动关机,wang.luo 2025-08-06 */
+#define UTE_MODULE_UNBOUND_AUTO_POWER_OFF_SUPPORT 1
+
+/*! 未绑定APP自动关机时间,wang.luo 2025-08-06 */
+#define UTE_MODULE_UNBOUND_AUTO_POWER_OFF_SECONDS 1800
+
 #define UTE_MODULE_SCREENS_APP_BINDING_NOTIFY_SUPPORT 1
 
 #define UTE_BINDING_QRENCODE_LINK "https://static-ie.oraimo.com/oh.htm"

@@ -472,6 +472,17 @@ static void func_power_on_scan_message(size_msg_t msg)
                 func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
             }
             break;
+
+        case MSG_CTP_TOUCH:
+        case KEY_BACK:
+        {
+            if (func_cb.sta == FUNC_POWER_ON_SCAN)
+            {
+                f_power_on_scan_t *f_power_on_scan = (f_power_on_scan_t *)func_cb.f_cb;
+                f_power_on_scan->tick = tick_get();
+            }
+        }
+        break;
     }
 }
 

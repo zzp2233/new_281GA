@@ -829,6 +829,23 @@ void uteApplicationCommonEverySecond(void)
         }
     }
 #endif
+#if UTE_MODULE_UNBOUND_AUTO_POWER_OFF_SUPPORT
+    if (uteModuleAppBindingGetHasBindingBefore() != HAS_BEEN_CONNECTED)
+    {
+        if (uteApplicationCommonData.systemPowerOnSecond >= UTE_MODULE_UNBOUND_AUTO_POWER_OFF_SECONDS)
+        {
+            if (uteApplicationCommonIsPowerOn() && (uteDrvBatteryCommonGetChargerStatus() == BAT_STATUS_NO_CHARGE) && (uteModuleFactoryTestGetCurrTestItem() == TEST_ITEM_NONE)
+#if UTE_MODULE_NEW_FACTORY_TEST_SUPPORT
+                && (uteModuleNewFactoryTestGetMode() == FACTORY_TEST_MODE_NULL)
+#endif
+                && !uteModuleGuiCommonIsDisplayOn()
+               )
+            {
+                uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_SYSTEM_START_POWER_OFF,0);
+            }
+        }
+    }
+#endif
 }
 
 /**
