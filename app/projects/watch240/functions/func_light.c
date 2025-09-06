@@ -434,6 +434,12 @@ compo_form_t *func_light_form_create(void)
 }
 static void func_light_disp_move_handle(void)
 {
+#if UTE_MODULE_POWER_SAVING_SUPPORT
+    if (uteModuleGuiCommonGetPowerSavingModeOpen())
+    {
+        return;
+    }
+#endif
     compo_picturebox_t *light_pic = compo_getobj_byid(COMPO_ID_LIGHT_PIC);
 
     f_light_t *f_light = (f_light_t *)func_cb.f_cb;
@@ -1017,7 +1023,12 @@ static void func_light_enter(void)
 static void func_light_exit(void)
 {
     //f_light_t *f_light = (f_light_t *)func_cb.f_cb;
-    uteModuleGuiCommonSetBackLightPercent(tft_cb.tft_bglight_duty);
+#if UTE_MODULE_POWER_SAVING_SUPPORT
+    if (!uteModuleGuiCommonGetPowerSavingModeOpen())
+#endif
+    {
+        uteModuleGuiCommonSetBackLightPercent(tft_cb.tft_bglight_duty);
+    }
     func_cb.last = FUNC_LIGHT;
 }
 
