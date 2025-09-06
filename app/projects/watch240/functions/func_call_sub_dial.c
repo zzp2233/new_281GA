@@ -587,7 +587,7 @@ static const call_disp_btn_item_t tbl_call_disp_btn_item[] =
     {UI_BUF_I341001_11_CALL_DIAL_08_BIN,             COMPO_ID_BTN_NUM8,       UI_BUF_I341001_11_CALL_DIAL_SELECT_08_BIN,  COMPO_ID_PIC_CLICK_NUM8,     129+55,    266+40},
     {UI_BUF_I341001_11_CALL_DIAL_09_BIN,             COMPO_ID_BTN_NUM9,       UI_BUF_I341001_11_CALL_DIAL_SELECT_09_BIN,  COMPO_ID_PIC_CLICK_NUM9,     246+55,    266+40},
     {UI_BUF_I341001_11_CALL_DIAL_00_BIN,             COMPO_ID_BTN_NUM0,       UI_BUF_I341001_11_CALL_DIAL_SELECT_00_BIN,  COMPO_ID_PIC_CLICK_NUM0,     129+55,    353+40},
-    {UI_BUF_I341001_11_CALL_00_DELETE_BIN,           COMPO_ID_BTN_DEL,        0,                                          COMPO_ID_PIC_CLICK_DEL,      273+28,    373+20},
+    {UI_BUF_I341001_11_CALL_DIAL_00_DELETE_BIN,      COMPO_ID_BTN_DEL,        0,                                          COMPO_ID_PIC_CLICK_DEL,      273+28,    373+20},
     {UI_BUF_I341001_11_CALL_00_CALL_BIN,             COMPO_ID_BTN_CALL,       0,                                          COMPO_ID_PIC_CLICK_CALL,     44+23,     370+23},
 };
 

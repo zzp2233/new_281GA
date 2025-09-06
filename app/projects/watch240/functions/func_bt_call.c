@@ -929,7 +929,6 @@ static void func_bt_call_volume_handle(void)
             level_old = sys_cb.hfp_vol;
             f_bt_call_volume->level_value = sys_cb.hfp_vol;
         }
-        compo_picturebox_t *volume_pic = compo_getobj_byid(COMPO_ID_PIC_VOLUME);
         if(f_bt_call_volume->touch_flag && dy != 0)//触摸状态
         {
             s8 level_data= (dy/SPACING_COUNT)+level_old;
@@ -944,23 +943,22 @@ static void func_bt_call_volume_handle(void)
                 {
                     bt_volume_down();
                     f_bt_call_volume->level_value = level_data;
-                    compo_picturebox_cut(volume_pic, (uint8_t)level_data-1, 15);
                 }
                 else if(level_data > f_bt_call_volume->level_value)
                 {
                     bt_volume_up();
                     f_bt_call_volume->level_value = level_data;
-                    compo_picturebox_cut(volume_pic, (uint8_t)level_data-1, 15);
                 }
             }
         }
-        else
-        {
-            printf("%s\n", __func__);
-            printf("%d\n", sys_cb.hfp_vol);
-            // f_bt_call_volume->level_old = f_bt_call_volume->level_value;
-        }
+//        else
+//        {
+//            printf("%s\n", __func__);
+//            printf("%d\n", sys_cb.hfp_vol);
+//        }
     }
+    compo_picturebox_t *volume_pic = compo_getobj_byid(COMPO_ID_PIC_VOLUME);
+    compo_picturebox_cut(volume_pic,sys_cb.hfp_vol-1,15);
 }
 static void func_bt_call_volume_pic_update(void)
 {

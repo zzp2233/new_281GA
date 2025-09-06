@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 中文(简体）
 *@author
-*@date   2025-09-02 16:25:50
+*@date   2025-09-05 19:01:33
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -273,7 +273,7 @@ const char * const i18n_zh_rcn[] =
     [STR_STEP_DETAILS] = "\xe6\xad\xa5\xe6\x95\xb0\xe8\xaf\xa6\xe6\x83\x85\x00", // [257] 步数详情
     [STR_WEEK_STEP] = "\xe6\x9c\xac\xe5\x91\xa8\xe6\xad\xa5\xe6\x95\xb0\x00", // [258] 本周步数
     [STR_SYSTEM_SET] = "\xe7\xb3\xbb\xe7\xbb\x9f\xe8\x8f\x9c\xe5\x8d\x95\x00", // [259] 系统菜单
-    [STR_UV] = "\xe7\xb4\xab\xe5\xa4\x96\xe7\xba\xbf\xe6\x8c\x87\xe6\x95\xb0\x00", // [260] 紫外线指数
+    [STR_UV] = "\xe7\xb4\xab\xe5\xa4\x96\xe7\xba\xbf\x28\x55\x56\x29\x00", // [260] 紫外线(UV)
     [STR_UV_VERY_WEAK] = "\xe5\xbe\x88\xe5\xbc\xb1\x00", // [261] 很弱
     [STR_UV_WEAK] = "\xe5\xbc\xb1\x00", // [262] 弱
     [STR_UV_MODERATE] = "\xe4\xb8\xad\xe7\xad\x89\x00", // [263] 中等

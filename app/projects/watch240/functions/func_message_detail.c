@@ -94,6 +94,7 @@ static u32 func_message_detail_card_get_icon(u8 type)
 void companyDuplicates(uint8_t srcNum, uint8_t *srcArray, uint8_t srcSize, uint8_t *dstArray, uint8_t *dstSize)
 {
     *dstSize = 0; // 初始化目标数组的大小为 0
+    memset(dstArray, 0, UTE_MODULE_NOTIFY_SAVE_CNT);
 
     for (uint8_t i = 0; i < srcSize; i++)
     {
@@ -106,7 +107,8 @@ void companyDuplicates(uint8_t srcNum, uint8_t *srcArray, uint8_t srcSize, uint8
 
 extern uint8_t comArray_val;
 
-u8 sametype_count = 0;
+uint8_t sametype_count = 0;
+uint8_t msgtypeShow[UTE_MODULE_NOTIFY_SAVE_CNT] = {0};
 
 //创建消息窗体
 compo_form_t *func_message_detail_form_create(void)
@@ -143,7 +145,6 @@ compo_form_t *func_message_detail_form_create(void)
     compo_textbox_set_align_center(title, false);
 
     u8 msgtype_num[UTE_MODULE_NOTIFY_SAVE_CNT] = {0};
-    u8 msgtype_show[UTE_MODULE_NOTIFY_SAVE_CNT] = {0};
     char time_buf[30];
     u8 msg_num = uteModuleNotifyGetTotalNotifyCnt();
 
@@ -175,17 +176,14 @@ compo_form_t *func_message_detail_form_create(void)
         msgtype_num[i] = ute_msg->historyNotify[i].type;
     }
 
-    uint8_t count_rev = 0;
     sametype_count = 0;         //用于计算界面长度
 
-    companyDuplicates(comArray_val, &msgtype_num[0], msg_num, msgtype_show, &count_rev);
+    companyDuplicates(comArray_val, &msgtype_num[0], msg_num, msgtypeShow, &sametype_count);
 
-    sametype_count = count_rev;
-
-    for (u8 u = 0; u < count_rev; u++)
+    for (u8 u = 0; u < sametype_count; u++)
     {
-        uint8_t hour=ute_msg->historyNotify[msgtype_show[u]].hour;/*!系统时间，24小时格式的小时格式，数值为0~23 */
-        uint8_t min =ute_msg->historyNotify[msgtype_show[u]].min ;/*!系统时间，分钟，数值为0~59 */
+        uint8_t hour=ute_msg->historyNotify[msgtypeShow[u]].hour;/*!系统时间，24小时格式的小时格式，数值为0~23 */
+        uint8_t min =ute_msg->historyNotify[msgtypeShow[u]].min ;/*!系统时间，分钟，数值为0~59 */
         uint8_t str_am[30];
         memset(str_am, 0, sizeof(str_am));
         if(uteModuleSystemtime12HOn())
@@ -206,27 +204,27 @@ compo_form_t *func_message_detail_form_create(void)
         }
 
         memset(time_buf,0,sizeof(time_buf));
-        if(time_data.year != ute_msg->historyNotify[msgtype_show[u]].year || time_data.month != ute_msg->historyNotify[msgtype_show[u]].month)
+        if(time_data.year != ute_msg->historyNotify[msgtypeShow[u]].year || time_data.month != ute_msg->historyNotify[msgtypeShow[u]].month)
         {
-            if (time_data.year != ute_msg->historyNotify[msgtype_show[u]].year)
+            if (time_data.year != ute_msg->historyNotify[msgtypeShow[u]].year)
             {
                 snprintf(time_buf,sizeof(time_buf), "%d/%d/%d", //record_tbl[index].callTime.year,
-                         ute_msg->historyNotify[msgtype_show[u]].year,
-                         ute_msg->historyNotify[msgtype_show[u]].month,
-                         ute_msg->historyNotify[msgtype_show[u]].day);
+                         ute_msg->historyNotify[msgtypeShow[u]].year,
+                         ute_msg->historyNotify[msgtypeShow[u]].month,
+                         ute_msg->historyNotify[msgtypeShow[u]].day);
             }
             else
             {
                 snprintf(time_buf,sizeof(time_buf), "%d/%d", //record_tbl[index].callTime.year,
-                         ute_msg->historyNotify[msgtype_show[u]].month,
-                         ute_msg->historyNotify[msgtype_show[u]].day);
+                         ute_msg->historyNotify[msgtypeShow[u]].month,
+                         ute_msg->historyNotify[msgtypeShow[u]].day);
             }
         }
-        else if(time_data.day > ute_msg->historyNotify[msgtype_show[u]].day && time_data.month == ute_msg->historyNotify[msgtype_show[u]].month)
+        else if(time_data.day > ute_msg->historyNotify[msgtypeShow[u]].day && time_data.month == ute_msg->historyNotify[msgtypeShow[u]].month)
         {
             snprintf(time_buf,sizeof(time_buf), "%d/%d", //record_tbl[index].callTime.year,
-                     ute_msg->historyNotify[msgtype_show[u]].month,
-                     ute_msg->historyNotify[msgtype_show[u]].day);
+                     ute_msg->historyNotify[msgtypeShow[u]].month,
+                     ute_msg->historyNotify[msgtypeShow[u]].day);
         }
         else
         {
@@ -234,16 +232,16 @@ compo_form_t *func_message_detail_form_create(void)
                      hour,min,str_am);
         }
 
-        char* msg = (char*)ute_msg->historyNotify[msgtype_show[u]].content;
+        char* msg = (char*)ute_msg->historyNotify[msgtypeShow[u]].content;
         compo_cardbox_t *cardbox = compo_cardbox_create(frm, 0, 2, 2, 342, 166);
-        compo_setid(cardbox, COMPO_ID_CARD_FIRST + msgtype_show[u]);
+        compo_setid(cardbox, COMPO_ID_CARD_FIRST + msgtypeShow[u]);
         compo_cardbox_set_pos(cardbox, GUI_SCREEN_CENTER_X, 72 + 83 + 180*u);
 
         compo_cardbox_icon_set_pos(cardbox, 0, 0, 0);
         compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_14_INFORMATION_BG_BIN);
 
         compo_cardbox_icon_set_location(cardbox, 1, message_card[0].pic_x, message_card[0].pic_y, message_card[0].pic_w, message_card[0].pic_h);
-        compo_cardbox_icon_set(cardbox, 1, func_message_detail_card_get_icon(ute_msg->historyNotify[msgtype_show[u]].type));
+        compo_cardbox_icon_set(cardbox, 1, func_message_detail_card_get_icon(ute_msg->historyNotify[msgtypeShow[u]].type));
 
         compo_cardbox_text_set_location(cardbox, 0, message_card[0].time_x, message_card[0].time_y, message_card[0].time_w, message_card[0].time_h);
         widget_set_align_center(cardbox->text[0], false);
@@ -260,7 +258,7 @@ compo_form_t *func_message_detail_form_create(void)
 
     //创建按钮
     compo_button_t* btn = compo_button_create_by_image(frm, UI_BUF_I341001_14_INFORMATION_DEL_BIN);
-    compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, 88 + 40 + 179*(count_rev));
+    compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, 88 + 40 + 179*(sametype_count));
     compo_setid(btn, COMPO_ID_ALL_DEL_BTN);
 
     ab_free(ute_msg);
@@ -354,7 +352,9 @@ static void func_message_detail_click(void)
     switch (id)
     {
         case COMPO_ID_ALL_DEL_BTN:            //清除消息
-            uteModuleNotifyDelAllHistoryData(true);
+            uteModuleNotifyDelMultiHistoryData(msgtypeShow, sametype_count);
+            func_switch_to(FUNC_MESSAGE, 0);
+//            uteModuleNotifyDelAllHistoryData(true);
             break;
         default:
         {
@@ -396,14 +396,23 @@ static void func_message_detail_click(void)
             memset(time_buf,0,sizeof(time_buf));
             if(time_data.year != ute_msg->historyNotify[compo_id].year || time_data.month != ute_msg->historyNotify[compo_id].month)
             {
-                sprintf((char*)time_buf, "%04d/%02d/%02d", //record_tbl[index].callTime.year,
-                        ute_msg->historyNotify[compo_id].year,
-                        ute_msg->historyNotify[compo_id].month,
-                        ute_msg->historyNotify[compo_id].day);
+                if (time_data.year != ute_msg->historyNotify[compo_id].year)
+                {
+                    snprintf(time_buf,sizeof(time_buf), "%d/%d/%d", //record_tbl[index].callTime.year,
+                             ute_msg->historyNotify[compo_id].year,
+                             ute_msg->historyNotify[compo_id].month,
+                             ute_msg->historyNotify[compo_id].day);
+                }
+                else
+                {
+                    snprintf(time_buf,sizeof(time_buf), "%d/%d", //record_tbl[index].callTime.year,
+                             ute_msg->historyNotify[compo_id].month,
+                             ute_msg->historyNotify[compo_id].day);
+                }
             }
             else if(time_data.day > ute_msg->historyNotify[compo_id].day && time_data.month == ute_msg->historyNotify[compo_id].month)
             {
-                sprintf((char*)time_buf, "%02d/%02d", //record_tbl[index].callTime.year,
+                sprintf((char*)time_buf, "%d/%d", //record_tbl[index].callTime.year,
                         ute_msg->historyNotify[compo_id].month,
                         ute_msg->historyNotify[compo_id].day);
             }
@@ -420,6 +429,10 @@ static void func_message_detail_click(void)
             {
                 uteModuleNotifySetDisplayIndex(compo_id);
                 uteModuleNotifyDelAllHistoryData(false);
+                if (sametype_count == 1)
+                {
+                    func_switch_to(FUNC_MESSAGE, 0);
+                }
             }
             ab_free(ute_msg);
 #endif

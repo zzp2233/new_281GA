@@ -1844,14 +1844,23 @@ static void func_message_click(void)
             memset(time_buf,0,sizeof(time_buf));
             if(time_data.year != ute_msg->historyNotify[compo_id].year || time_data.month != ute_msg->historyNotify[compo_id].month)
             {
-                sprintf((char*)time_buf, "%04d/%02d/%02d", //record_tbl[index].callTime.year,
-                        ute_msg->historyNotify[compo_id].year,
-                        ute_msg->historyNotify[compo_id].month,
-                        ute_msg->historyNotify[compo_id].day);
+                if (time_data.year != ute_msg->historyNotify[compo_id].year)
+                {
+                    snprintf(time_buf,sizeof(time_buf), "%d/%d/%d", //record_tbl[index].callTime.year,
+                             ute_msg->historyNotify[compo_id].year,
+                             ute_msg->historyNotify[compo_id].month,
+                             ute_msg->historyNotify[compo_id].day);
+                }
+                else
+                {
+                    snprintf(time_buf,sizeof(time_buf), "%d/%d", //record_tbl[index].callTime.year,
+                             ute_msg->historyNotify[compo_id].month,
+                             ute_msg->historyNotify[compo_id].day);
+                }
             }
             else if(time_data.day > ute_msg->historyNotify[compo_id].day && time_data.month == ute_msg->historyNotify[compo_id].month)
             {
-                sprintf((char*)time_buf, "%02d/%02d", //record_tbl[index].callTime.year,
+                sprintf((char*)time_buf, "%d/%d", //record_tbl[index].callTime.year,
                         ute_msg->historyNotify[compo_id].month,
                         ute_msg->historyNotify[compo_id].day);
             }
