@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-09-08 10:52:37
+*@date   2025-09-08 17:30:39
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -334,8 +334,8 @@ enum
     STR_SINGLE_SCAL, // 单边缩放
     STR_DOUBLE_SCAL, // 双边缩放
     STR_COVER_SCREEN, // 覆盖息屏
-    STR_COVER_TIP, // 开启后，手表将不再获取通知消息且手表亮度会为最低显示
     STR_SAVING_TIP, // 开启后，手表将不再获取通知消息且手表亮度会为最低显示。
+    STR_COVER_TIP, // 开启后，用手掌覆盖并接触屏幕，屏幕会熄灭。
     STR_WETH_BINDING, // 是否绑定？
     STR_BINDING_SUCC, // 绑定成功
     STR_BINDING_FAIL, // 绑定失败

@@ -1378,7 +1378,6 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_textbox_set_align_center(txt_title, false);
                 compo_textbox_set_location(txt_title,
                                            70, 25, 144, 48);
-                //compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_38_BIN);
                 compo_textbox_set(txt_title, title);
             }
 
@@ -1386,14 +1385,12 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             if (msg != NULL)
             {
                 compo_textbox_t *txt_msg = compo_textbox_create(frm, UTE_NOTIFY_MSG_CONTENT_MAX_SIZE+4);
-//                compo_textbox_set_align_center(txt_msg, true);
                 compo_textbox_set_align_center_top(txt_msg, true);
                 compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
                                            func_cover_get_txt_y(msg_type),
                                            GUI_SCREEN_WIDTH-10, 216);              //调整文本位置
                 compo_textbox_set_multiline(txt_msg, true);
                 compo_textbox_set_multiline_drag(txt_msg, true);
-//                compo_textbox_set_align_center_top(txt_msg, true);
                 if (strlen(msg) < 240)
                 {
                     compo_textbox_set(txt_msg, msg);
@@ -1405,7 +1402,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                     compo_textbox_set(txt_msg, str_buf);
                     ab_free(str_buf);
                 }
-//                compo_textbox_set_autoroll_mode(txt_msg, 2);
+                compo_textbox_set_autoroll_mode(txt_msg, TEXT_AUTOROLL_MODE_NULL);
             }
 
             //time
@@ -1683,6 +1680,8 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本
                 compo_textbox_set_location(txt_title, GUI_SCREEN_CENTER_X, 390, 348, 50);  //调整文本位置
                 compo_textbox_set(txt_title, i18n[str_pray_buff[type]]);
+
+                uteDrvMotorStart(500, 500, 2);
             }
 #endif
 #if UTE_MODULE_SCREENS_MENSTRUAL_NOTIFY_SUPPORT

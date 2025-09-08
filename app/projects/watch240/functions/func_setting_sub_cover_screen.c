@@ -71,7 +71,7 @@ compo_form_t *func_set_sub_cover_screen_form_create(void)
     widget_text_set_color(card->text[0], make_color(255,255,255));
     compo_cardbox_text_set(card, 0, i18n[STR_COVER_SCREEN]);
 
-    compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_COVER_TIP]));
+    compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_WHEN_ENABLED]));
     compo_textbox_set_location(textbox, 24, 180, 320, 300);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_multiline(textbox, true);
