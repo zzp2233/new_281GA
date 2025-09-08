@@ -2509,13 +2509,13 @@ compo_form_t *func_sport_sub_run_form_create(void)
         compo_setid(txt,COMPO_ID_NUM_SPORT_KM);
         txt_leng = widget_text_get_area(txt->txt);
         memset(txt_buf,0,sizeof(txt_buf));
-        snprintf(txt_buf,sizeof(txt_buf),"%s%s",uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KILOMETRE]);
+        snprintf(txt_buf,sizeof(txt_buf),"%s%s",uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KM]);
 
         txt = compo_textbox_create(frm, strlen(txt_buf));///公里文本
         compo_textbox_set_align_center(txt, false);
         compo_textbox_set_location(txt,30 + txt_leng.wid,82 + 80 / 2, 180, 45);
         compo_textbox_set_forecolor(txt, make_color(0x97,0xFF,0x00));
-        compo_textbox_set(txt, uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KILOMETRE]);
+        compo_textbox_set(txt, uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KM]);
         compo_setid(txt,COMPO_ID_UINT_SPORT_KM);
 
     }
