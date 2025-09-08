@@ -231,25 +231,6 @@ void func_women_health_update(void)
         //printf("[error] current_checked_btn_id err:%d",current_checked_btn_id);
         return;
     }
-    for(u8 i = 0; i < mon_day_count; i++)
-    {
-        u8 state = uteModuleMenstrualCycleGetStatusByTime(display_year,display_month,i+1);
-        compo_button_t *btn = compo_getobj_byid(COMPO_ID_BTN_DATE + i);
-//     1,月经期; 2,排卵期; 3,排卵日; 4,安全期1; 5,安全期2;
-        switch(state)
-        {
-            case 1:
-                compo_button_set_bgimg(btn, UI_MENSTRUAL_PERIOD_RES);
-                break;
-            case 2:
-            case 3:
-                compo_button_set_bgimg(btn, UI_FERTILE_PERIOD_RES);
-                break;
-            case 4:
-            case 5:
-                break;
-        }
-    }
 
     //文本描述更新
     if (periodParam.keepDays == 0 || periodParam.lastTimestamp[3] == 0 || periodParam.cycleDays < 28 || !uteModuleMenstrualCycleIsOpen())
@@ -259,6 +240,26 @@ void func_women_health_update(void)
     }
     else
     {
+        for(u8 i = 0; i < mon_day_count; i++)
+        {
+            u8 state = uteModuleMenstrualCycleGetStatusByTime(display_year,display_month,i+1);
+            compo_button_t *btn = compo_getobj_byid(COMPO_ID_BTN_DATE + i);
+//         1,月经期; 2,排卵期; 3,排卵日; 4,安全期1; 5,安全期2;
+            switch(state)
+            {
+                case 1:
+                    compo_button_set_bgimg(btn, UI_MENSTRUAL_PERIOD_RES);
+                    break;
+                case 2:
+                case 3:
+                    compo_button_set_bgimg(btn, UI_FERTILE_PERIOD_RES);
+                    break;
+                case 4:
+                case 5:
+                    break;
+            }
+        }
+
         char tmp_buf[128] = {0};
         char tmp_buf_number[10] = {0};
         compo_textbox_set_forecolor(period_txt, COLOR_WHITE);
