@@ -428,6 +428,7 @@ compo_form_t *func_heart_warning_form_create(void)
     textbox = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]));
     compo_textbox_set_align_center(textbox,false);
     compo_textbox_set_location(textbox,123 +leng_size.wid,238 + 76 / 2, 130, 40);
+    compo_textbox_set_forecolor(textbox,make_color(0x66,0x66,0x66));
     compo_textbox_set(textbox,i18n[STR_PER_MINUTE]);
     compo_setid(textbox,COMPO_ID_TEXT_UINT);
 
@@ -462,7 +463,7 @@ static void func_heart_warning_updata(void)
         snprintf(txt_buf, sizeof(txt_buf), "%d", heart_value);
         compo_textbox_set(textbox, txt_buf);
         area_t leng_size = widget_text_get_area(textbox->txt);
-        compo_textbox_set_location(text_uint,123 +leng_size.wid,281 + 76 / 2, 130, 40);
+        compo_textbox_set_location(text_uint,123 +leng_size.wid,238 + 76 / 2, 130, 40);
     }
     if (uteModuleHeartGetHeartValue() < uteModuleHeartGetHeartWaringMaxValue() && uteModuleHeartGetHeartValue() > uteModuleHeartGetHeartWaringMinValue())
     {
