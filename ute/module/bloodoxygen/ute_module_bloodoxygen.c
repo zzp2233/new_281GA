@@ -127,14 +127,20 @@ void uteModuleBloodoxygenEverySecond(void)
                 uteModuleBloodoxygenData.testingSecond++;
             }
 #endif
+            uteModuleBloodoxygenData.notWearSecond = 0;
         }
         else
         {
-            if(uteModuleBloodoxygenData.isBloodOxygenAutoTestFlag)
+            uteModuleBloodoxygenData.notWearSecond++;
+            if (uteModuleBloodoxygenData.notWearSecond >= 2)
             {
-                isNeedAutoTest = false;
+                if (uteModuleBloodoxygenData.isBloodOxygenAutoTestFlag)
+                {
+                    isNeedAutoTest = false;
+                }
+                uteModuleBloodoxygenStopSingleTesting();
+                uteModuleBloodoxygenData.notWearSecond = 0;
             }
-            uteModuleBloodoxygenStopSingleTesting();
         }
     }
 
@@ -302,7 +308,7 @@ void uteModuleBloodoxygenStopSingleTesting(void)
     uteModuleBloodoxygenAutoSaveOxygenData();
     uteModuleBloodoxygenData.isSingleTesting = false;
     uteModuleBloodoxygenData.isBloodOxygenAutoTestFlag = false;
-    uteModuleBloodoxygenData.testingSecond = 0;
+    // uteModuleBloodoxygenData.testingSecond = 0;
     uteModuleHeartStopSingleTesting(TYPE_BLOODOXYGEN);
 
     ute_module_systemtime_time_t time;
@@ -955,71 +961,93 @@ uint8_t uteModuleBloodoxygenGetTestingSecond(void)
 */
 bool uteModuleBloodoxygenSetBloodoxygenHistoryGraph(uint8_t *Bloodoxygen, uint8_t BloodoxygenCount, uint8_t *BloodoxygenHistoryData, int BloodoxygenHistoryDataLen)
 {
-    if (BloodoxygenCount > BloodoxygenHistoryDataLen)
+    if (BloodoxygenCount > BloodoxygenHistoryDataLen || BloodoxygenCount == 0)
     {
         return false;
     }
+
 #if UTE_LOG_GUI_LVL // test
-    for (uint8_t i = 0; i < 144; i++)
+    for (uint8_t i = 0; i < BLOOD_OXYGEN_COUNT; i++)
     {
-        BloodoxygenHistoryData[i] = 80 + rand() % 20;
+        BloodoxygenHistoryData[i] = 80 + get_random(20);
     }
 #endif
+
+    uint8_t groupSize = 144 / BloodoxygenCount;
 #if APP_SAVE_HR_OXYGEN_EVERY_FIVE_MINUTES_SUPPORT
-    uint8_t tempBloodxygenHistoryData[BLOOD_OXYGEN_COUNT];
-    uint8_t m = BLOOD_OXYGEN_COUNT / BloodoxygenCount;
-#else
-    uint8_t tempBloodxygenHistoryData[144];
-    uint8_t m = 144 / BloodoxygenCount;
+    groupSize = BLOOD_OXYGEN_COUNT / BloodoxygenCount;
 #endif
-    memset(tempBloodxygenHistoryData, 0, sizeof(tempBloodxygenHistoryData));
+
 #if !UTE_MODULE_BLOODGXYGEN_REAL_TIME_MAX_AND_MIN_VAULE_SUPPORT
     uteModuleBloodoxygenData.dayMaxValue = 0;
     uteModuleBloodoxygenData.dayMinValue = 0xff;
 #endif
+
     uint8_t dayMaxValue = 0;
     uint8_t dayMinValue = 0xff;
-    for (uint8_t i = 0; i < BloodoxygenCount; i++)
-    {
-        uint8_t oxygenValue = 0;
-        uint16_t oxygenValidValue = 0; // 总心率值
-        uint8_t averageOxygenValueCnt = 0;
-        for (int j = m; j > 0; j--)
-        {
-            oxygenValue = BloodoxygenHistoryData[i * m + (j - 1)];
-            if ((oxygenValue <= 100) && (oxygenValue >= 60))
-            {
-                oxygenValidValue += oxygenValue;
-                averageOxygenValueCnt++;
-            }
-        }
-        tempBloodxygenHistoryData[i] = averageOxygenValueCnt>0 ? (oxygenValidValue / averageOxygenValueCnt):0;
-    }
-    memcpy(BloodoxygenHistoryData, tempBloodxygenHistoryData, BloodoxygenCount);
-    for (uint8_t i = 0; i < BloodoxygenCount; i++)
-    {
-        if (BloodoxygenHistoryData[i] == 0xFF)
-            BloodoxygenHistoryData[i] = 0;
 
-        if (BloodoxygenHistoryData[i] != 0)
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
+#if APP_SAVE_HR_OXYGEN_EVERY_FIVE_MINUTES_SUPPORT
+    uint16_t currentTimePoint = (time.hour * 60 + time.min) / 5;
+#else
+    uint16_t currentTimePoint = (time.hour * 60 + time.min) / 10;
+#endif
+
+    // 首先遍历整个BloodoxygenHistoryData数组，查找所有有效数据的最大最小值
+    for (int i = 0; i < BloodoxygenHistoryDataLen && i <= currentTimePoint; i++)
+    {
+        uint8_t oxygenValue = BloodoxygenHistoryData[i];
+        if (oxygenValue >= 60 && oxygenValue <= 100)
         {
-            if (BloodoxygenHistoryData[i] > dayMaxValue)
+            if (oxygenValue > dayMaxValue)
             {
-                dayMaxValue = BloodoxygenHistoryData[i];
+                dayMaxValue = oxygenValue;
             }
-            if (BloodoxygenHistoryData[i] < dayMinValue)
+            if (oxygenValue < dayMinValue)
             {
-                dayMinValue = BloodoxygenHistoryData[i];
+                dayMinValue = oxygenValue;
             }
         }
-        uint8_t BloodoxygenData = 0;
-        BloodoxygenData = BloodoxygenHistoryData[i] > UTE_DISPLAY_BLOODGXYGEN_MINIMUM ? BloodoxygenHistoryData[i] - UTE_DISPLAY_BLOODGXYGEN_MINIMUM : 0;
-        Bloodoxygen[i] = BloodoxygenData;
+    }
+
+    // 处理每组数据，计算平均值
+    for (uint8_t i = 0; i < BloodoxygenCount; i++)
+    {
+        uint16_t oxygenValidValue = 0;
+        uint8_t validCount = 0;
+
+        // 计算当前组的平均有效血氧值
+        for (uint8_t j = 0; j < groupSize; j++)
+        {
+            // 确保索引不超出范围
+            int index = i * groupSize + j;
+            if (index < BloodoxygenHistoryDataLen)
+            {
+                uint8_t oxygenValue = BloodoxygenHistoryData[index];
+                if (oxygenValue >= 60 && oxygenValue <= 100)
+                {
+                    oxygenValidValue += oxygenValue;
+                    validCount++;
+                }
+            }
+        }
+        uint8_t averageOxygen = (validCount > 0) ? (oxygenValidValue / validCount) : 0;
+        if (averageOxygen == 0xFF)
+        {
+            averageOxygen = 0;
+        }
+        // 调整显示范围并存储结果
+        Bloodoxygen[i] = (averageOxygen > UTE_DISPLAY_BLOODGXYGEN_MINIMUM) ? (averageOxygen - UTE_DISPLAY_BLOODGXYGEN_MINIMUM) : 0;
     }
 #if UTE_MODULE_BLOODGXYGEN_REAL_TIME_MAX_AND_MIN_VAULE_SUPPORT
     if (uteModuleBloodoxygenData.dayMaxValue == 0 && dayMaxValue != 0)
 #endif
     {
+        if (dayMinValue == 0xff)
+        {
+            dayMinValue = 0;
+        }
         uteModuleBloodoxygenData.dayMinValue = dayMinValue;
         uteModuleBloodoxygenData.dayMaxValue = dayMaxValue;
     }

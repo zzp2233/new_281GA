@@ -3438,7 +3438,7 @@ static void func_heartrate_enter(void)
     f_heartrate->touch_flag = true;
     func_cb.flag_animation = false;
     f_heartrate->heart_state = HEART_STA_IDLE;
-    if(bsp_sensor_hr_work_status())//小组件主动测量
+    if(uteModuleHeartGetWorkMode() == HR_WORK_MODE_HR)//小组件主动测量
     {
         f_heartrate->heart_state = HEART_STA_TESTING;
         func_heart_layout_init(f_heartrate->heart_state);

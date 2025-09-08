@@ -1744,19 +1744,29 @@ static bool uteModuleHeartLoadTodayHistoryData(uint8_t *heartHistoryGraph, uint8
 
     /*! 心率最大最小值数字显示跟随柱状图中的最大最小值 xjc, 2021-12-23  */
 #if UTE_HEART_MAX_MIN_AVG_FOLLOW_HISTOGRAM_SUPPORT
-    uteModuleHeartData.avgHeartCnt = 0;
-    uteModuleHeartData.currentDayMinHeart = 255;
-    uteModuleHeartData.currentDayMaxHeart = 0;
-    for (uint8_t i = 0; i < heartHistoryGraphCount; i++)
-    {
-        if (heartHistoryGraph[i] != 0 && heartHistoryGraph[i] != 0xFF)
-        {
-            uteModuleHeartAvgHeartOfCurrentDayProcess(heartHistoryGraph[i]);
-        }
-    }
     /*! 同步手环和手机端的最大最小平均值 xjc, 2021-12-23  */
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
+
+    uteModuleHeartData.avgHeartCnt = 0;
+    uteModuleHeartData.currentDayMinHeart = 255;
+    uteModuleHeartData.currentDayMaxHeart = 0;
+
+    // 计算当前时间对应的5分钟间隔点数
+#if APP_SAVE_HR_OXYGEN_EVERY_FIVE_MINUTES_SUPPORT
+    uint16_t currentTimePoint = (time.hour * 60 + time.min) / 5;
+#else
+    uint16_t currentTimePoint = (time.hour * 60 + time.min) / 10;
+#endif
+
+    for (uint8_t i = 0; i < heartHistoryDataLen && i <= currentTimePoint; i++)
+    {
+        if (heartHistoryData[i] != 0 && heartHistoryData[i] != 0xFF)
+        {
+            uteModuleHeartAvgHeartOfCurrentDayProcess(heartHistoryData[i]);
+        }
+    }
+
     uteModuleHeartSyncMaxMinAvgHeartValue(time);
 #endif
 

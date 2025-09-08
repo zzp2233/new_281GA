@@ -44,6 +44,7 @@ typedef struct
     uint8_t dayMaxValue;
     uint8_t lastValue;
     ute_module_bloodoxygen_test_time_t lastTestTime;
+    uint8_t notWearSecond;
 } ute_module_bloodoxygen_data_t;
 void uteModuleBloodoxygenInit(void);
 void uteModuleBloodoxygenReadConfig(void);
