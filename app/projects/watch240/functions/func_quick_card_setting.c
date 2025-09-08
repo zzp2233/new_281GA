@@ -85,6 +85,8 @@ enum
 
     COMPO_ID_CARD_START,
     COMPO_ID_CARD_END = COMPO_ID_CARD_START+CARD_SETTING_ITEM_CNT,
+
+    COMPO_ID_SCROLLBAR,
 };
 
 typedef struct f_card_setting_t_
@@ -219,6 +221,16 @@ compo_form_t* func_quick_card_setting_form_create(void)
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_QUICK_CARD]);
     func_card_setting_update_o_create(frm, true);
+
+    compo_scroll_t* scroll = compo_scroll_create(frm, SCROLL_TYPE_VERTICAL);
+    compo_setid(scroll, COMPO_ID_SCROLLBAR);
+    compo_scroll_set_w_r(scroll, 10);
+    compo_scroll_set_range(scroll, 96);
+    compo_scroll_set_pos(scroll, 356, 78);
+    compo_scroll_set_color(scroll, COLOR_WHITE, make_color(51, 51, 51));
+    compo_scroll_set_value(scroll, 0);
+    compo_scroll_set_edge_circle(scroll, true);
+
     return frm;
 }
 
@@ -238,6 +250,11 @@ static void func_card_setting_process(void)
     if(f_card_setting->ptm)
     {
         compo_page_move_process(f_card_setting->ptm);
+        s32 dx, dy;
+        s16 value = abs_s(f_card_setting->ptm->move_offset) * 1000 / abs_s(f_card_setting->ptm->down_spring_offset);
+        compo_scroll_t* scroll = compo_getobj_byid(COMPO_ID_SCROLLBAR);
+        compo_scroll_set_pos(scroll, 356, 78 - f_card_setting->ptm->move_offset);
+        compo_scroll_set_value(scroll, value);
     }
     func_process();
 }

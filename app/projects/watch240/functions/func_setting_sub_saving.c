@@ -39,7 +39,7 @@ compo_form_t *func_set_sub_saving_form_create(void)
     compo_textbox_set(textbox, i18n[STR_POWER_SAVING]);
 
     compo_button_t *saving_pic = compo_button_create_by_image(frm, tbl_saving_switch_res[0]);
-    compo_button_set_pos(saving_pic, 24 + 320 - gui_image_get_size(tbl_saving_switch_res[0]).wid/2, 110);
+    compo_button_set_pos(saving_pic, 24 + 320 - gui_image_get_size(tbl_saving_switch_res[0]).wid/2, 112);
     compo_setid(saving_pic, PIC_BTN_POWER_SAVE);
 
     compo_shape_t *shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);

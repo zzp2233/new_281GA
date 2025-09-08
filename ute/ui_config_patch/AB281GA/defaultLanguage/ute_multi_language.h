@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-09-02 16:25:49
+*@date   2025-09-08 10:52:37
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -561,6 +561,12 @@ enum
     STR_BINDING_ABOUT, // 1.在“oraimo Health”扫码连接设备, 或搜索“设备名”进行绑定。2.未下载应用，扫描二维码跳转App Store或Google Play应用商城下载应用。
     STR_LOCATING, // 定位中...
     STR_STORAGE_FULL, // 空间不足，继续将覆盖未同步的数据。
+    STR_PHONE_DISCONNECT, // 手机断连，运动轨迹将丢失
+    STR_PHONE_CONNECT, // 手机已连接（定位成功之前将无法计算轨迹）
+    STR_NODATA, // 无数据
+    STR_RECORD, // 无记录
+    STR_WEAR_DETECTION, // 请正确佩戴手表，保证心率正常检测
+    STR_WHEN_ENABLED, // 开启后，用手掌覆盖并接触屏幕，屏幕会熄灭。
 };
 
 extern const char * const *i18n;
