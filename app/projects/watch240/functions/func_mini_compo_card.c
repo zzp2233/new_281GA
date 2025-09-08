@@ -766,7 +766,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 {
                     compo_cardbox_text_set_align_center(card, 1, false);
                     compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 64-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-                    compo_cardbox_text_set(card, 1,  i18n[STR_NO_DATA]);
+                    compo_cardbox_text_set(card, 1,  i18n[STR_NODATA]);
 
                     compo_cardbox_icon_set_location(card, 0, 16+315/2-CARD_WIDTH/2, 118+20/2-CARD_HEIGHT/2, 316, 20);
                     compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_SLEEP_BG_BIN);
@@ -850,7 +850,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 }
                 else
                 {
-                    snprintf(tmp, sizeof(tmp), i18n[STR_NO_DATA]);
+                    snprintf(tmp, sizeof(tmp), i18n[STR_RECORD]);
                 }
                 compo_cardbox_text_set_align_center(card, 1, false);
                 compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (sport_type ? 70 : 80)-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
@@ -919,7 +919,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 memset(tmp, 0, sizeof(tmp));
                 if (periodParam.keepDays == 0 || periodParam.lastTimestamp[3] == 0 || periodParam.cycleDays < 28 || !uteModuleMenstrualCycleIsOpen())
                 {
-                    snprintf(tmp, sizeof(tmp), i18n[STR_NO_RECORDS]);
+                    snprintf(tmp, sizeof(tmp), i18n[STR_RECORD]);
                     compo_cardbox_text_set_visible(card, 2, false);
                     compo_cardbox_icon_set_visible(card, 0,false);
                 }
