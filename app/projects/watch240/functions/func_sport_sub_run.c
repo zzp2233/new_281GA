@@ -3263,10 +3263,10 @@ static compo_form_t *func_sport_sub_gps_connect_remind_form_create(u8 index)
     switch(index)
     {
         case 0: //ble断开
-            compo_textbox_set(txt_remind,"手机断连，运动轨迹将丢失");
+            compo_textbox_set(txt_remind,i18n[STR_PHONE_DISCONNECT]);
             break;
         case 1: //ble连接
-            compo_textbox_set(txt_remind,"手机已连接（定位成功之前无法计算轨迹）");
+            compo_textbox_set(txt_remind,i18n[STR_PHONE_CONNECT]);
             break;
     }
 
