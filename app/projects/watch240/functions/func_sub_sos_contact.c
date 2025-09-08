@@ -21,7 +21,8 @@ enum
     COMPO_ID_COVER_TXT,
     COMPO_ID_TIME,
     COMPO_ID_TILTE,
-
+    TEXT_ID_DISCONNECT,
+    PIC_ID_DISCONNECT,
 };
 
 typedef struct f_sos_book_list_t_
@@ -134,18 +135,29 @@ compo_form_t *func_sos_book_form_create(void)
     compo_setid(frm->title, COMPO_ID_TILTE);
 
     //创建无消息界面
-    compo_picturebox_t* pic = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_PHONE_BIN);
+    compo_picturebox_t *pic = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_PHONE_BIN);
     compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 107+124/2);
     compo_picturebox_set_visible(pic, false);
     compo_setid(pic, COMPO_ID_COVER_PIC);
 
-    compo_textbox_t* txt = compo_textbox_create(frm, strlen(i18n[STR_ADDRESS_BOOK_SYNC]));
+    compo_picturebox_t *picDis = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_BLUETOOTH_BIN);
+    compo_picturebox_set_pos(picDis, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y - 20);
+    compo_picturebox_set_visible(picDis, false);
+    compo_setid(picDis, PIC_ID_DISCONNECT);
+
+    compo_textbox_t *txt = compo_textbox_create(frm, strlen(i18n[STR_ADDRESS_BOOK_SYNC]));
     compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT*3/4, 320, 110);
     compo_textbox_set_visible(txt, false);
     compo_textbox_set_multiline(txt, true);
     widget_text_set_ellipsis(txt->txt, false);      //避免既有滚动又有省略号的情况
     compo_textbox_set(txt, i18n[STR_ADDRESS_BOOK_SYNC]);
     compo_setid(txt, COMPO_ID_COVER_TXT);
+
+    compo_textbox_t *txtDis = compo_textbox_create(frm, strlen(i18n[STR_CONNECT_BLUETOOTH]));
+    compo_textbox_set_location(txtDis, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT*4/5, 348, widget_text_get_max_height());
+    compo_textbox_set_visible(txtDis, false);
+    compo_textbox_set(txtDis, i18n[STR_CONNECT_BLUETOOTH]);
+    compo_setid(txtDis, TEXT_ID_DISCONNECT);
 
     //新建列表
     compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_TITLE_TWO_TEXT);
@@ -162,11 +174,24 @@ compo_form_t *func_sos_book_form_create(void)
     compo_listbox_set_focus_byidx(listbox, 1);
     compo_listbox_update_with_text_scroll_rst(listbox);
     compo_listbox_update(listbox);
+    compo_listbox_set_visible(listbox, false);
 
-    compo_textbox_set_visible(txt, address_book_cnt > 0 ? false : true);
-    compo_picturebox_set_visible(pic, address_book_cnt > 0 ? false : true);
-    compo_textbox_set_visible(frm->time, address_book_cnt > 0 ? true : false);
-    compo_textbox_set_visible(frm->title, address_book_cnt > 0 ? true : false);
+    if (uteModuleCallBtIsConnected())
+    {
+        compo_textbox_set_visible(txt, address_book_cnt > 0 ? false : true);
+        compo_picturebox_set_visible(pic, address_book_cnt > 0 ? false : true);
+        compo_textbox_set_visible(frm->time, address_book_cnt > 0 ? true : false);
+        compo_textbox_set_visible(frm->title, address_book_cnt > 0 ? true : false);
+        compo_listbox_set_visible(listbox, true);
+    }
+    else
+    {
+        compo_textbox_set_visible(txtDis, true);
+        compo_picturebox_set_visible(picDis, true);
+        compo_listbox_set_visible(listbox, false);
+        compo_textbox_set_visible(frm->time, false);
+        compo_textbox_set_visible(frm->title, false);
+    }
 
     return frm;
 }
@@ -190,14 +215,17 @@ void func_sos_book_icon_click(void)
         sys_cb.cover_index = REMIND_GCOVER_BT_NOT_CONNECT;
         msgbox((char*)i18n[STR_CONNECT_BLUETOOTH], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_REMIND_COVER);
     }
-    if (bt_is_connected())
+    else
     {
-        memset(sys_cb.outgoing_number, 0, 16);
-        for (i = 0; i < 16; i++)
+        if (bt_is_connected())
         {
-            sys_cb.outgoing_number[i] = address_book_tbl[icon_idx].numberAscii[i];
+            memset(sys_cb.outgoing_number, 0, 16);
+            for (i = 0; i < 16; i++)
+            {
+                sys_cb.outgoing_number[i] = address_book_tbl[icon_idx].numberAscii[i];
+            }
+            bt_call_redial_number();
         }
-        bt_call_redial_number();
     }
 }
 
@@ -219,34 +247,54 @@ static void func_sos_book_process(void)
     if (tick_check_expire(f_book->tick, 1000))
     {
         f_book->tick = tick_get();
-        //更新联系人
-        u8 sta = func_sos_book_update();
-        if (sta)
+
+        compo_textbox_t* txt = compo_getobj_byid(COMPO_ID_COVER_TXT);
+        compo_picturebox_t* pic = compo_getobj_byid(COMPO_ID_COVER_PIC);
+        compo_textbox_t* txtDis = compo_getobj_byid(TEXT_ID_DISCONNECT);
+        compo_picturebox_t* picDis = compo_getobj_byid(PIC_ID_DISCONNECT);
+        compo_textbox_t* txtTime = compo_getobj_byid(COMPO_ID_TIME);
+        compo_textbox_t* txtTitle = compo_getobj_byid(COMPO_ID_TILTE);
+        if (uteModuleCallBtIsConnected())
         {
-            compo_textbox_t* txt = compo_getobj_byid(COMPO_ID_COVER_TXT);
-            compo_picturebox_t* pic = compo_getobj_byid(COMPO_ID_COVER_PIC);
-            compo_textbox_t* txtTime = compo_getobj_byid(COMPO_ID_TIME);
-            compo_textbox_t* txtTitle = compo_getobj_byid(COMPO_ID_TILTE);
-            if (address_book_cnt)
-            {
-                compo_listbox_set_visible(f_book->listbox, true);
-                compo_listbox_set(f_book->listbox, tbl_call_list, (address_book_cnt < 2) ? 2 : address_book_cnt);
-                compo_listbox_set_alike_icon(f_book->listbox, UI_BUF_I341001_11_CALL_CONTACTS_BIN);
-                compo_listbox_move_init_modify(f_book->listbox, 127-30, compo_listbox_gety_byidx(f_book->listbox, (address_book_cnt - 2 > 0) ? address_book_cnt - 2 : 1));
-                compo_listbox_update_with_text_scroll_rst(f_book->listbox);
-                compo_listbox_set_bgimg(f_book->listbox, UI_BUF_I341001_28_SET_BG1_BIN);
-                compo_listbox_set_focus_byidx(f_book->listbox, 1);
-                compo_listbox_update(f_book->listbox);
-            }
-            else
-            {
-                compo_listbox_set_visible(f_book->listbox, false);
-                compo_listbox_set(f_book->listbox, tbl_call_list, address_book_cnt);
-            }
+            //更新联系人
+            u8 sta = func_sos_book_update();
+
+            compo_textbox_set_visible(txtDis, false);
+            compo_picturebox_set_visible(picDis, false);
             compo_textbox_set_visible(txt, address_book_cnt > 0 ? false : true);
             compo_picturebox_set_visible(pic, address_book_cnt > 0 ? false : true);
             compo_textbox_set_visible(txtTime, address_book_cnt > 0 ? true : false);
             compo_textbox_set_visible(txtTitle, address_book_cnt > 0 ? true : false);
+            compo_listbox_set_visible(f_book->listbox, true);
+            if (sta)
+            {
+                if (address_book_cnt)
+                {
+                    compo_listbox_set_visible(f_book->listbox, true);
+                    compo_listbox_set(f_book->listbox, tbl_call_list, (address_book_cnt < 2) ? 2 : address_book_cnt);
+                    compo_listbox_set_alike_icon(f_book->listbox, UI_BUF_I341001_11_CALL_CONTACTS_BIN);
+                    compo_listbox_move_init_modify(f_book->listbox, 127-30, compo_listbox_gety_byidx(f_book->listbox, (address_book_cnt - 2 > 0) ? address_book_cnt - 2 : 1));
+                    compo_listbox_update_with_text_scroll_rst(f_book->listbox);
+                    compo_listbox_set_bgimg(f_book->listbox, UI_BUF_I341001_28_SET_BG1_BIN);
+                    compo_listbox_set_focus_byidx(f_book->listbox, 1);
+                    compo_listbox_update(f_book->listbox);
+                }
+                else
+                {
+                    compo_listbox_set_visible(f_book->listbox, false);
+                    compo_listbox_set(f_book->listbox, tbl_call_list, address_book_cnt);
+                }
+            }
+        }
+        else
+        {
+            compo_textbox_set_visible(txtDis, true);
+            compo_picturebox_set_visible(picDis, true);
+            compo_textbox_set_visible(txt, false);
+            compo_picturebox_set_visible(pic, false);
+            compo_listbox_set_visible(f_book->listbox, false);
+            compo_textbox_set_visible(txtTime, false);
+            compo_textbox_set_visible(txtTitle, false);
         }
     }
 

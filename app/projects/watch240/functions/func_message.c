@@ -278,9 +278,9 @@ typedef struct f_message_card_t_
 static const f_message_card_t message_card[]=
 {
     {
-        .pic_x= -136,    .pic_y= -64,   .pic_w=44,    .pic_h=44,
-        .time_x= 18,   .time_y=-78,  .time_w=160,  .time_h=34,
-        .msg_x=-156,   .msg_y=-15,   .msg_w=310,   .msg_h=82,
+        .pic_x  = -136,     .pic_y  = -64,  .pic_w  = 44,    .pic_h = 44,
+        .time_x = 9,        .time_y = -78,  .time_w = 160,   .time_h= 34,
+        .msg_x  = -156,     .msg_y  = -15,   .msg_w = 310,   .msg_h = 82,
     },
 };
 
