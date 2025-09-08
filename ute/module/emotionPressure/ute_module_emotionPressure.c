@@ -1532,8 +1532,32 @@ bool uteModuleEmotionPressureLoadTodayPressureHistoryData(uint8_t *pressureHisto
     uint8_t m = 144/pressureHistoryGraphCount;
     memset(tempPressureHistoryData, 0, sizeof(tempPressureHistoryData));
 #if UTE_MODULE_PRESSURE_MAX_MIN_AVG_FOLLOW_HISTOGRAM_SUPPORT
-    uteModuleEmotionPressureData.curDayPressureMaxValue = 0;
-    uteModuleEmotionPressureData.curDayPressureMinValue = 255;
+    uint8_t dayMaxValue = 0;
+    uint8_t dayMinValue = 255;
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);
+    uint16_t currentTimePoint = (time.hour * 60 + time.min) / 10;
+    for (int i = 0; i < pressureHistoryDataLen && i <= currentTimePoint; i++)
+    {
+        uint8_t pressureValue = pressureHistoryData[i];
+        if (pressureHistoryData[i] != 0 && pressureHistoryData[i] != 0xFF)
+        {
+            if (pressureValue > dayMaxValue)
+            {
+                dayMaxValue = pressureValue;
+            }
+            if (pressureValue < dayMinValue)
+            {
+                dayMinValue = pressureValue;
+            }
+        }
+    }
+    if (dayMinValue == 255)
+    {
+        dayMinValue = 0;
+    }
+    uteModuleEmotionPressureData.curDayPressureMaxValue = dayMaxValue;
+    uteModuleEmotionPressureData.curDayPressureMinValue = dayMinValue;
 #endif
     for (uint8_t i = 0; i < pressureHistoryGraphCount; i++)
     {
@@ -1551,7 +1575,7 @@ bool uteModuleEmotionPressureLoadTodayPressureHistoryData(uint8_t *pressureHisto
         }
         tempPressureHistoryData[i] = averagePressureValueCnt > 0 ? (pressureValidValue/averagePressureValueCnt) : 0;
 
-#if UTE_MODULE_PRESSURE_MAX_MIN_AVG_FOLLOW_HISTOGRAM_SUPPORT
+#if 0//UTE_MODULE_PRESSURE_MAX_MIN_AVG_FOLLOW_HISTOGRAM_SUPPORT
         if(tempPressureHistoryData[i]!=0&&tempPressureHistoryData[i]!=0xFF)
         {
 //            uteModuleEmotionPressureData.curDayPressureMaxValue = 0;
@@ -1650,6 +1674,7 @@ bool uteModuleEmotionPressureGetTodayPressureHistoryData(uint8_t *pressureHistor
     return isHasData;
 }
 
+#if UTE_MODULE_SCREENS_EMOTION_SUPPORT
 /**
 *@brief      处理加载当天压力历史数据，用于柱状图显示
 *@details    当天有数据返回true,没有则返回false
@@ -1751,7 +1776,9 @@ bool uteModuleEmotionPressureGetTodayEmotionHistoryData(uint8_t *emotionHistoryG
     uteModulePlatformMemoryFree(readEmotionHistoryData);
     return isHasData;
 }
+#endif
 
+#if UTE_MODULE_SCREENS_FATIGUE_SUPPORT
 /**
 *@brief      处理加载当天疲劳度历史数据，用于柱状图显示
 *@details    当天有数据返回true,没有则返回false
@@ -1886,6 +1913,7 @@ bool uteModuleEmotionPressureGetTodayFatigueHistoryData(uint8_t *fatigueHistoryG
     uteModulePlatformMemoryFree(readFatigueHistoryData);
     return isHasData;
 }
+#endif
 #endif
 
 #if UTE_MODULE_PRESSURE_MAX_AND_MIN_VAULE_SUPPORT
