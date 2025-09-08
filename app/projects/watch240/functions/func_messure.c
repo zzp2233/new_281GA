@@ -75,7 +75,7 @@ compo_form_t *func_measuring_form_create(void)
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_SEC]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X - 50 + txt_leng.wid,296,100,widget_text_get_max_height());
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X - 50 + txt_leng.wid,300,100,widget_text_get_max_height());
     compo_textbox_set(textbox, i18n[STR_SEC]);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_MESSAGE1]));
