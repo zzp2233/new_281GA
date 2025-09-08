@@ -380,6 +380,13 @@ static void switch_set_sub_wrist(void)
 {
     ute_quick_switch_t quick;
     uteApplicationCommonGetQuickSwitchStatus(&quick);
+    if (quick.isTurnTheWrist)
+    {
+        if (!uteModuleLiftWristIsTimeBucket() && !uteModuleLiftWristIsOpen())
+        {
+            return;
+        }
+    }
     quick.isTurnTheWrist = !quick.isTurnTheWrist;
     bool isHandOpen = quick.isTurnTheWrist;
     uteModuleSportSaveHandScreenOnStepsTargetCnt(isHandOpen,uteModuleSportGetStepsTargetCnt());
@@ -394,7 +401,7 @@ static void func_clock_sub_dropdown_wrist_pic_update(void)
     ute_quick_switch_t quick;
     uteApplicationCommonGetQuickSwitchStatus(&quick);
 
-    if(quick.isTurnTheWrist && (uteModuleLiftWristIsOpenScheduled() || uteModuleLiftWristIsOpen()))
+    if(quick.isTurnTheWrist && (uteModuleLiftWristIsTimeBucket() || uteModuleLiftWristIsOpen()))
     {
         compo_button_set_bgimg(wrist_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_BLUE_PHONE_VIBRATION_BIN);
     }
@@ -686,14 +693,20 @@ static void func_clock_sub_dropdown_click_handler(void)
             uteApplicationCommonGetQuickSwitchStatus(&quick);
             if (quick.isTurnTheWrist)
             {
-                if(uteModuleLiftWristGetOldScheduledOpenStatus())
+                if (uteModuleLiftWristGetOldScheduledOpenStatus())
                 {
                     uteModuleLiftWristSetScheduled(true);
+                    if (!uteModuleLiftWristIsTimeBucket())
+                    {
+                        uteModuleLiftWristSetOpenStatus(true);
+                        uteModuleLiftWristSetScheduled(false);
+                    }
                 }
                 else
                 {
                     uteModuleLiftWristSetOpenStatus(true);
                 }
+                uteModuleLiftWristRecordOpenStatus();
             }
             else
             {
@@ -701,7 +714,6 @@ static void func_clock_sub_dropdown_click_handler(void)
                 uteModuleLiftWristSetScheduled(false);
                 uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_CLOSE);
             }
-            uteModuleLiftWristRecordOpenStatus();
 #if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
             if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_WRIST))
             {
