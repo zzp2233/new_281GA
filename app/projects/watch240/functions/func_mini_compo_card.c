@@ -224,7 +224,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
 
-                compo_cardbox_icon_set_location(card, 0, 0, 5, CARD_WIDTH+10, CARD_HEIGHT+13);
+                compo_cardbox_icon_set_location(card, 0, 0, 5, CARD_WIDTH, CARD_HEIGHT+13);
                 compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_MUSIC_BG_BIN);
 
                 compo_cardbox_text_set_align_center(card, 0, true);
