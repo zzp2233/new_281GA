@@ -1533,7 +1533,7 @@ void uteModuleGuiCommonSetPowerSavingModeOpen(bool isPowerSavingModeOpen)
 {
     uteModuleGuiCommonData.isPowerSavingOpen = isPowerSavingModeOpen;
 #if UTE_MODULE_SCREENS_SCREEN_LIFT_WRIST_HANDLE_SUPPORT
-    if (uteModuleLiftWristGetOldScheduledOpenStatus() || uteModuleLiftWristGetOldOpenStatus())
+    if ((uteModuleLiftWristGetOldScheduledOpenStatus() || uteModuleLiftWristGetOldOpenStatus()) && (uteModuleNotDisturbGetOpenStatus() == NOT_DISTURB_CLOSE))
     {
         ute_quick_switch_t quick;
         uteApplicationCommonGetQuickSwitchStatus(&quick);
