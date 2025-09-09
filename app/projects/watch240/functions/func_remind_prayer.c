@@ -15,6 +15,7 @@
 typedef struct f_remind_prayer_t_
 {
     page_tp_move_t *ptm;
+    bool praySta;
 } f_remind_prayer_t;
 
 enum
@@ -57,7 +58,7 @@ compo_form_t *func_remind_prayer_form_create(void)
 
     uint8_t RemindDataCnt = uteModuleSystemtimeGetRemindTotalCnt();
     uint8_t RemindIndex = uteModuleScreenGetRemindSettingIndex();
-    if ((RemindDataCnt > 0) && (RemindIndex != 0xff))
+    if ((RemindDataCnt > 0) && (RemindIndex != 0xff) && uteModuleSystemtimeGetSupportRemindSetting())
     {
         //有数据
         ute_module_systemtime_custom_remind_t RemindData;
@@ -120,8 +121,6 @@ compo_form_t *func_remind_prayer_form_create(void)
                 compo_cardbox_text_set(cardbox, 2, hoursOpt ? i18n[STR_AM] : i18n[STR_PM]);
                 compo_cardbox_text_set_align_center(cardbox, 2, false);
             }
-            //memset(str_buff, 0, 20);
-            //snprintf(str_buff, 20, "%d", RemindData.remindParam[RemindIndex].oneDayRemind[i].type);
             compo_cardbox_text_set_location(cardbox, 1, -GUI_SCREEN_CENTER_X+24, 0+11, 240, 48);
             compo_cardbox_text_set(cardbox, 1, i18n[str_pray_buff[RemindData.remindParam[RemindIndex].oneDayRemind[i].type]]);
             compo_cardbox_text_set_align_center(cardbox, 1, false);
@@ -217,7 +216,6 @@ static void func_remind_prayer_message(size_msg_t msg)
         case MSG_CTP_CLICK:
             func_remind_prayer_click();
             break;
-
         default:
             func_message(msg);
             break;
@@ -227,6 +225,11 @@ static void func_remind_prayer_message(size_msg_t msg)
 static void func_remind_prayer_process(void)
 {
     f_remind_prayer_t *f_remind_prayer = (f_remind_prayer_t *)func_cb.f_cb;
+    if (f_remind_prayer->praySta != uteModuleSystemtimeGetSupportRemindSetting())
+    {
+        msg_enqueue(MSG_CHECK_LANGUAGE);
+    }
+
     if(f_remind_prayer->ptm)
     {
         compo_page_move_process(f_remind_prayer->ptm);
@@ -242,6 +245,7 @@ static void func_remind_prayer_enter(void)
     func_cb.frm_main = func_remind_prayer_form_create();
 
     f_remind_prayer_t *f_remind_prayer = (f_remind_prayer_t *)func_cb.f_cb;
+    f_remind_prayer->praySta = uteModuleSystemtimeGetSupportRemindSetting();
     f_remind_prayer->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
     page_move_info_t info =
     {
