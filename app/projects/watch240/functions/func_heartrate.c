@@ -3362,7 +3362,7 @@ static void func_heartrate_process(void)
         reset_guioff_delay();
     }
 #endif
-    //func_heartrate_refresh();
+    func_heartrate_refresh();
     func_process();
 }
 
