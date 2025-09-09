@@ -905,6 +905,7 @@ static void func_pressure_refresh(void)
 {
     f_pressure_t *f_pressure = (f_pressure_t *)func_cb.f_cb;
     static int time_count = 0;
+    compo_picturebox_t * picbox_gif = compo_getobj_byid(COMPO_ID_PIC_GIF);
     if(tick_check_expire(f_pressure->tick, 100))
     {
         f_pressure->tick = tick_get();
@@ -913,6 +914,7 @@ static void func_pressure_refresh(void)
         if(f_pressure->press_state == PRESS_STA_TESTING)
         {
             time_count++;
+            compo_picturebox_cut(picbox_gif, time_count % 16, 16);
             if(!uteModuleEmotionPressureIsWear() && !uteModuleEmotionPressureIsTesting())
             {
                 uteModuleEmotionPressureStartSingleTesting(false);
