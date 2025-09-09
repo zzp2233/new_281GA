@@ -3560,8 +3560,10 @@ static void func_heartrate_exit(void)
     {
         func_free(f_heartrate->ptm);
     }
-    // bsp_sensor_hr_stop();
-    uteModuleHeartStopSingleTesting(TYPE_HEART);
+    if(uteModuleHeartIsSingleTesting())
+    {
+        uteModuleHeartStopSingleTesting(TYPE_HEART);
+    }
     uteModuleGuiCommonDisplayOffAllowGoBack(true);
 }
 
