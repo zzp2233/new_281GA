@@ -1346,7 +1346,7 @@ static u16 func_mini_compo_card_get_btn_id(point_t pt)
     }
     return id;
 }
-
+bool start_testing = false;
 static void func_mini_compo_card_click(void)
 {
     int btn_id = compo_get_button_id();
@@ -1412,6 +1412,7 @@ static void func_mini_compo_card_click(void)
                 if (abs_s(pt.x - messure_rect.x) * 2 <= (messure_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - messure_rect.y) * 2 <= (messure_rect.hei + CLICK_ICON_AREA_SIZE))
                 {
                     uteModuleHeartStartSingleTesting(TYPE_HEART);
+                    start_testing = true;
                 }
                 func_jump = FUNC_HEARTRATE;
 
@@ -1424,6 +1425,7 @@ static void func_mini_compo_card_click(void)
                 if (abs_s(pt.x - messure_rect.x) * 2 <= (messure_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - messure_rect.y) * 2 <= (messure_rect.hei + CLICK_ICON_AREA_SIZE))
                 {
                     uteModuleBloodoxygenStartSingleTesting(); /// 开启测试
+                    start_testing = true;
                 }
                 func_jump = FUNC_BLOOD_OXYGEN;
 
@@ -1436,6 +1438,7 @@ static void func_mini_compo_card_click(void)
                 if (abs_s(pt.x - messure_rect.x) * 2 <= (messure_rect.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - messure_rect.y) * 2 <= (messure_rect.hei + CLICK_ICON_AREA_SIZE))
                 {
                     uteModuleEmotionPressureStartSingleTesting(false);
+                    start_testing = true;
                 }
                 func_jump = FUNC_PRESSURE;
             }
