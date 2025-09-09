@@ -492,7 +492,6 @@ compo_form_t *func_heartrate_form_create(void)
     ute_module_heart_test_time_t time;
 
     bool isWoking = start_testing;//(uteModuleHeartGetWorkMode() == HR_WORK_MODE_HR) ? true :false;
-    printf("czh line %d,isWoking = %d\n",__LINE__,isWoking);
     // //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_HEART_RATE]);
