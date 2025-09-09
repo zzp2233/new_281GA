@@ -1145,7 +1145,7 @@ static void func_menu_sub_list_enter(void)
 #if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
     compo_listbox_move_init_modify(listbox, 100, compo_listbox_gety_byidx(listbox, MENU_LIST_CNT - 2));
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-    compo_listbox_move_init_modify(listbox, 170, compo_listbox_gety_byidx(listbox, MENU_LIST_CNT - 2));
+    compo_listbox_move_init_modify(listbox, 170, compo_listbox_gety_byidx(listbox, menuCnt - 2));
 #else
     compo_listbox_move_init(listbox);
 #endif

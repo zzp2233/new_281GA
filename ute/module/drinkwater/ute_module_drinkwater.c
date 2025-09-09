@@ -1,8 +1,8 @@
 /**
 *@file
-*@brief        ∫»ÀÆÃ·–—ƒ£øÈ
+*@brief        ÂñùÊ∞¥ÊèêÈÜíÊ®°Âùó
 *@details
-*@author       ª∆∫◊
+*@author       ÈªÑÈπ§
 *@date       2022-03-29
 *@version      v1.0
 */
@@ -13,22 +13,22 @@
 #include "ute_drv_motor.h"
 #include "func_cover.h"
 
-/*! ∫»ÀÆœ˚œ¢ ª∆∫◊, 2022-03-29  */
+/*! ÂñùÊ∞¥Ê∂àÊÅØ ÈªÑÈπ§, 2022-03-29  */
 ute_module_drink_water_data_t uteModuleDrinkWaterData;
 
 #define UTE_MODULE_DRINK_WATER_DATA_LENGTH 11
 
 /**
-*@brief  ∂¡»°∫»ÀÆ≤Œ ˝–≈œ¢
+*@brief  ËØªÂèñÂñùÊ∞¥ÂèÇÊï∞‰ø°ÊÅØ
 *@details
-*@author        ª∆∫◊
+*@author        ÈªÑÈπ§
 *@date        2022-03-29
 */
 void uteModuleDrinkWaterReadConfig(void)
 {
     void *file = NULL;
     uint8_t readbuff[UTE_MODULE_DRINK_WATER_DATA_LENGTH];
-    /*! ∫»ÀÆ≈‰÷√ª∆∫◊, 2022-03-29  */
+    /*! ÂñùÊ∞¥ÈÖçÁΩÆÈªÑÈπ§, 2022-03-29  */
     readbuff[0] = DEFAULT_DRINK_WATER_OPNE;
     readbuff[1] = DEFAULT_DRINK_WATER_TIME_INTERVAL;
     readbuff[2] = (DEFAULT_DRINK_WATER_START_TIME>>8)&0xff;
@@ -60,17 +60,17 @@ void uteModuleDrinkWaterReadConfig(void)
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,isOpen=%,startHour=%d,endHour=%d", __func__,uteModuleDrinkWaterData.isOpen,uteModuleDrinkWaterData.startPeriodHour,uteModuleDrinkWaterData.endNoonSleepHour);
 }
 /**
-*@brief  ±£¥Ê∫»ÀÆ–≈œ¢
+*@brief  ‰øùÂ≠òÂñùÊ∞¥‰ø°ÊÅØ
 *@details
 *@param[in] (ute_not_disturb_param_t param)
-*@author        ª∆∫◊
+*@author        ÈªÑÈπ§
 *@date        2022-03-29
 */
 void uteModuleDrinkWaterSaveParam(ute_module_drink_water_data_t *param)
 {
     if(param)memcpy(&uteModuleDrinkWaterData,param,sizeof(ute_module_drink_water_data_t));
     uteModuleDrinkWaterData.RemindSecCnt=0;
-    /*! ±£¥ÊµΩŒƒº˛ª∆∫◊, 2022-03-29*/
+
     void *file;
     uint8_t writebuff[UTE_MODULE_DRINK_WATER_DATA_LENGTH];
     writebuff[0] = uteModuleDrinkWaterData.isOpen;
@@ -91,9 +91,9 @@ void uteModuleDrinkWaterSaveParam(ute_module_drink_water_data_t *param)
     }
 }
 /**
-*@brief  ∫»ÀÆÃ·–—≤Œ ˝≥ı ºªØ
+*@brief  ÂñùÊ∞¥ÊèêÈÜíÂèÇÊï∞ÂàùÂßãÂåñ
 *@details
-*@author       ª∆∫◊
+*@author       ÈªÑÈπ§
 *@date        2022-03-31
 */
 void uteModuleDrinkWaterInit(void)
@@ -101,35 +101,25 @@ void uteModuleDrinkWaterInit(void)
     uteModuleDrinkWaterReadConfig();
 }
 /**
-*@brief  ∫»ÀÆÃ·–—¥¶¿Ì
+*@brief  ÂñùÊ∞¥ÊèêÈÜíÂ§ÑÁêÜ
 *@details
 *@param[in] (ute_not_disturb_param_t param)
-*@author        ª∆∫◊
+*@author        ÈªÑÈπ§
 *@date        2022-03-29
 */
 void uteModuleDrinkWaterHandler(ute_module_systemtime_time_t time)
 {
-//    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s£¨∫»ÀÆtime=%d", __func__,time.sec);
-    bool isSportOpenFlag=false;//hkp  mark Dec 26, 2018
-
     if(uteModuleDrinkWaterData.isOpen == true)
     {
-        uint32_t start_time =uteModuleDrinkWaterData.startPeriodHour*3600+uteModuleDrinkWaterData.startPeriodMin *60;
-        uint32_t end_time = uteModuleDrinkWaterData.endPeriodHour*3600 +uteModuleDrinkWaterData.endPeriodMin*60;
-        uint32_t NoonSleep_start_time =uteModuleDrinkWaterData.startNoonSleepHour*3600+uteModuleDrinkWaterData.startNoonSleepMin *60;
-        uint32_t NoonSleep_end_time = uteModuleDrinkWaterData.endNoonSleepHour*3600 +uteModuleDrinkWaterData.endNoonSleepMin*60;
-        uint32_t totalSec = time.hour * 3600 + time.min * 60 + time.sec;
+        uint32_t start_time = uteModuleDrinkWaterData.startPeriodHour*3600 + uteModuleDrinkWaterData.startPeriodMin*60;
+        uint32_t end_time   = uteModuleDrinkWaterData.endPeriodHour*3600 + uteModuleDrinkWaterData.endPeriodMin*60;
+        uint32_t NoonSleep_start_time = uteModuleDrinkWaterData.startNoonSleepHour*3600 + uteModuleDrinkWaterData.startNoonSleepMin*60;
+        uint32_t NoonSleep_end_time   = uteModuleDrinkWaterData.endNoonSleepHour*3600 + uteModuleDrinkWaterData.endNoonSleepMin*60;
+        uint32_t totalSec   = time.hour*3600 + time.min*60 + time.sec;
 
-        //UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s(),isOpenNoonSleep=%d,totalSec=%d,start_time=%d,end_time=%d,NoonSleep_start_time=%d,NoonSleep_end_time=%d,min=%d,RemindSecCnt=%d",
-        //               __func__,uteModuleDrinkWaterData.isOpenNoonSleep,
-        //               totalSec,start_time,end_time,NoonSleep_start_time,NoonSleep_end_time,uteModuleDrinkWaterData.min*60,uteModuleDrinkWaterData.RemindSecCnt);
-
-
-        if((uteModuleDrinkWaterData.isOpenNoonSleep &&((totalSec>=NoonSleep_start_time) && (totalSec<=NoonSleep_end_time)))||isSportOpenFlag)
+        if(uteModuleDrinkWaterData.isOpenNoonSleep && ((totalSec>=NoonSleep_start_time) && (totalSec<=NoonSleep_end_time)))
         {
-            //12:00~14:00 //hkp  mark Dec 26, 2018
-            // is Lunch break,do nothing
-            //  UTE_LOG(UTE_LOG_SYSTEM_LVL,"%s,is lunch break isOpen=%d,start=%d,end=%d,ondaySec =%d,isPeriod=%d,\r\n",__func__,systemParam.sedentaryParam.isOpen,start_time,end_time,oneDaySec,isPeriod);
+            //printf("Noonsleeping!!!dont Remind!\nuteModuleDrinkWaterData.RemindSecCnt = %d\n", uteModuleDrinkWaterData.RemindSecCnt);
         }
         else
         {
@@ -155,8 +145,8 @@ void uteModuleDrinkWaterHandler(ute_module_systemtime_time_t time)
                     uteModuleDrinkWaterData.RemindSecCnt = 0;
                 }
             }
+
         }
-//        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s£¨∫»ÀÆRemindSecCnt=%d,isOpen=%d,isOpenNoonSleep=%d", __func__,uteModuleDrinkWaterData.RemindSecCnt,uteModuleDrinkWaterData.isOpen,uteModuleDrinkWaterData.isOpenNoonSleep);
         if(uteModuleDrinkWaterData.RemindSecCnt>=(uteModuleDrinkWaterData.min*60))
         {
             uteModuleDrinkWaterStart();
@@ -187,9 +177,9 @@ void uteModuleDrinkWaterOpenSwitch(void)
 
 
 /**
-*@brief    ø™ º∫»ÀÆÃ·–—
+*@brief    ÂºÄÂßãÂñùÊ∞¥ÊèêÈÜí
 *@details
-*@author        ª∆∫◊
+*@author        ÈªÑÈπ§
 *@date        2022-03-30
 */
 void uteModuleDrinkWaterStart(void)
@@ -199,11 +189,9 @@ void uteModuleDrinkWaterStart(void)
     if(uteModuleDrinkWaterData.isOpen)
 #endif
     {
-//        uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_DRINK_WATER_NOTIFY_SCREEN_ID);
         sys_cb.cover_index = REMIND_COVER_HEALTH_DRINK;
         sys_cb.remind_tag = true;
         uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,3);
     }
 }
-
 
