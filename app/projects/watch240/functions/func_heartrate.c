@@ -771,22 +771,23 @@ compo_form_t *func_heartrate_form_create(void)
     }
     textbox = compo_textbox_create(frm, 3 );///7天平均静态心率 数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_38_BIN);
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X-106,784 + 11,100,50);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X-114,784 + 11,100,50);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set(textbox,txt_buf);
     compo_textbox_set_right_align(textbox,true);
     compo_setid(textbox,COMPO_ID_TXT_DATE);
 
+    txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]) );///次/分
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,784+11,107, widget_text_get_max_height());
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X-59 + txt_leng.wid + 5,784+11,107, widget_text_get_max_height());
     compo_textbox_set(textbox,i18n[STR_PER_MINUTE]);
     compo_setid(textbox,COMPO_ID_TXT_UINT);
 
     uint8_t heart_week_date[7];
     uteModuleHeartrGetWeekDayStaticHeartData(heart_week_date);///获取心率
     chart = compo_chartbox_create(frm, CHART_TYPE_BAR, 7);///图表内的柱形图
-    compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X,570 + 126 / 2,318,126);
+    compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X,570 + 124 / 2,318,126);
     compo_chartbox_set_pixel(chart, 1);
     compo_setid(chart,COMPO_ID_TXT_CHART);
 #if DATE_DEBUG
