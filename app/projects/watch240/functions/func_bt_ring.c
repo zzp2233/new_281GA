@@ -194,19 +194,19 @@ compo_form_t *func_bt_ring_form_create(void)
     s16 txt_x=0;
 
     compo_textbox_t *name_txt = compo_textbox_create(frm, 50);
-    compo_textbox_set_location(name_txt, GUI_SCREEN_CENTER_X, 28/2+56, GUI_SCREEN_WIDTH/1.2, widget_text_get_max_height());
+    compo_textbox_set_location(name_txt, GUI_SCREEN_CENTER_X, 120, GUI_SCREEN_WIDTH/1.2, widget_text_get_max_height());
     compo_textbox_set(name_txt, sys_cb.pbap_result_Name);
     compo_setid(name_txt, COMPO_ID_TXT_NAME);
-    // compo_textbox_set_align_center(name_txt, false);
+    compo_textbox_set_visible(name_txt, false);
     txt_leng = widget_text_get_area(name_txt->txt).wid;
     txt_x = GUI_SCREEN_CENTER_X-txt_leng/2;
     if(TXT_X_MIN>txt_x)txt_x = TXT_X_MIN;
-    // compo_textbox_set_pos(name_txt,txt_x,74-widget_text_get_max_height()/2);
 
     compo_textbox_t *number_txt = compo_textbox_create(frm, 20);
-    compo_textbox_set_location(number_txt, GUI_SCREEN_CENTER_X, 126+10, GUI_SCREEN_WIDTH/1.2, widget_text_get_max_height());
+    compo_textbox_set_location(number_txt, GUI_SCREEN_CENTER_X, 120, GUI_SCREEN_WIDTH/1.2, widget_text_get_max_height());
     compo_textbox_set(number_txt, hfp_get_last_call_number(0));
     compo_setid(number_txt, COMPO_ID_TXT_NUMBER);
+    compo_textbox_set_visible(number_txt, false);
     msg_enqueue(EVT_CALL_NUMBER_UPDATE);
 
     compo_textbox_t *txt = compo_textbox_create(frm, strlen(i18n[STR_CALL_ME]));
@@ -581,22 +581,27 @@ void truncate_and_append(const char *src, char *dst, int dst_size)
 
 void func_bt_ring_up_date_process(void)
 {
-//    compo_textbox_t *name_txt  = compo_getobj_byid(COMPO_ID_TXT_NAME);
-//    compo_textbox_set(name_txt, sys_cb.pbap_result_Name);
-
     f_bt_ring_t *f_bt_ring = (f_bt_ring_t*)func_cb.f_cb;
 
+    compo_textbox_t *number_txt = compo_getobj_byid(COMPO_ID_TXT_NUMBER);
+    compo_textbox_t *name_txt  = compo_getobj_byid(COMPO_ID_TXT_NAME);
     if(strcmp(f_bt_ring->pbap_result_Name, sys_cb.pbap_result_Name)!=0)
     {
+        compo_textbox_set_visible(number_txt, false);
         memcpy(f_bt_ring->pbap_result_Name, sys_cb.pbap_result_Name, 50);
 
         memset(f_bt_ring->tmp_pbap_result_Name, '\0', sizeof(f_bt_ring->tmp_pbap_result_Name));
         truncate_and_append(sys_cb.pbap_result_Name, f_bt_ring->tmp_pbap_result_Name, sizeof(f_bt_ring->tmp_pbap_result_Name));
-
-        compo_textbox_t *name_txt  = compo_getobj_byid(COMPO_ID_TXT_NAME);
         compo_textbox_set(name_txt, f_bt_ring->tmp_pbap_result_Name);
+        compo_textbox_set_visible(name_txt, true);
     }
-
+    else
+    {
+        if (strlen(f_bt_ring->pbap_result_Name) == 0)
+        {
+            compo_textbox_set_visible(number_txt, true);
+        }
+    }
 }
 void func_bt_ring_process(void)
 {
@@ -614,8 +619,8 @@ void func_bt_ring_process(void)
     }
 #endif // GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
 
-    func_bt_ring_up_date_process();
     bsp_bt_ring_process();
+    func_bt_ring_up_date_process();
 
 #if !CALL_MGR_EN
     if(bt_cb.disp_status != BT_STA_INCOMING)  //退出来电页面
