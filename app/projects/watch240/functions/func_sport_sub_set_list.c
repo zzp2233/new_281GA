@@ -227,7 +227,6 @@ static compo_form_t* set_kcal_list_creat(void)
     page_type = KCAL_PAGE;
     return frm;
 }
-static bool is_num = false;
 static compo_form_t* set_dans_list_creat(void)
 {
     char txt_buf[20];
@@ -264,13 +263,13 @@ static compo_form_t* set_dans_list_creat(void)
         if(txt_data[idx-COMPO_ID_TXT_1] == 205)
         {
             compo_textbox_set_font(txt,0);
-            compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1]);
+            compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1] + 14);
             snprintf(txt_buf,sizeof(txt_buf),"%s",i18n[STR_MARATHON]);
         }
         else if(txt_data[idx-COMPO_ID_TXT_1] == 210)
         {
             compo_textbox_set_font(txt,0);
-            compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1] + 10);
+            compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1] + 14);
             snprintf(txt_buf,sizeof(txt_buf),"%s",i18n[STR_HALF_MARATHON]);
         }
         else
@@ -279,7 +278,6 @@ static compo_form_t* set_dans_list_creat(void)
             compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1]);
             snprintf(txt_buf,sizeof(txt_buf),"%d.%d",txt_data[idx-COMPO_ID_TXT_1]/10,txt_data[idx-COMPO_ID_TXT_1]%10);
         }
-        is_num = (txt_data[2] > 20) ? false : true;
 
         compo_setid(txt,idx);
         compo_textbox_set(txt,txt_buf);
@@ -289,11 +287,10 @@ static compo_form_t* set_dans_list_creat(void)
     compo_textbox_set_align_center(txt,false);
     compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X + 50,SPORT_TIME_TXT_Y[2] + 75);
     compo_textbox_set(txt,i18n[STR_KM]);
-    compo_textbox_set_visible(txt,is_num);
     compo_setid(txt,COMPO_ID_TXT_UINT_KM);
 
     compo_button_t * btn_min = compo_button_create(frm);///分钟滑动按钮
-    compo_button_set_location(btn_min,is_num ? GUI_SCREEN_CENTER_X / 2 : GUI_SCREEN_CENTER_X,75+252/2,is_num ? (GUI_SCREEN_CENTER_X + 30) : (GUI_SCREEN_WIDTH - 100),252);
+    compo_button_set_location(btn_min,GUI_SCREEN_CENTER_X,75+252/2,200,252);
     compo_setid(btn_min,COMPO_ID_BTN_MIN_BG);
 
     compo_button_t * btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_28_SET_CONFIRM_BIN);///确定按钮
@@ -377,13 +374,13 @@ static void func_sport_set_time_move(void)
                     if(f_sport_sub_set_list->breathe_min[idx-COMPO_ID_TXT_1] == 205)
                     {
                         compo_textbox_set_font(txt,0);
-                        compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1] + 10+f_sport_sub_set_list->move_dy);
+                        compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1] + 14+f_sport_sub_set_list->move_dy);
                         snprintf(txt_buf,sizeof(txt_buf),"%s",i18n[STR_MARATHON]);
                     }
                     else if(f_sport_sub_set_list->breathe_min[idx-COMPO_ID_TXT_1] == 210)
                     {
                         compo_textbox_set_font(txt,0);
-                        compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1] + 10+f_sport_sub_set_list->move_dy);
+                        compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1] + 14+f_sport_sub_set_list->move_dy);
                         snprintf(txt_buf,sizeof(txt_buf),"%s",i18n[STR_HALF_MARATHON]);
                     }
                     else
@@ -409,7 +406,21 @@ static void func_sport_set_time_move(void)
             for(int idx=COMPO_ID_TXT_1; idx<=COMPO_ID_TXT_5; idx++) ///创建滑动文本
             {
                 compo_textbox_t *txt = compo_getobj_byid(idx);
-                compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1]);
+                if (page_type == DANS_PAGE)
+                {
+                    if(f_sport_sub_set_list->breathe_min[idx-COMPO_ID_TXT_1] == 205 || f_sport_sub_set_list->breathe_min[idx-COMPO_ID_TXT_1] == 210)
+                    {
+                        compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1] + 14);
+                    }
+                    else
+                    {
+                        compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1]);
+                    }
+                }
+                else
+                {
+                    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1]);
+                }
             }
         }
     }
