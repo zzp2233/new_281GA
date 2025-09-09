@@ -404,7 +404,7 @@ compo_form_t *func_pressure_form_create(void)
     widget_page_scale_to(widget_page,GUI_SCREEN_WIDTH * 0.8,70 * 0.8);
 
     textbox = compo_textbox_create_for_page(frm,widget_page, 30);
-    compo_textbox_set_location(textbox,20,30,230,46);
+    compo_textbox_set_location(textbox,0,30,230,46);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_visible(textbox,isWoking ? false : (press_vaule_flage ? true :false));
     compo_textbox_set_alpha(textbox,180);
@@ -420,7 +420,7 @@ compo_form_t *func_pressure_form_create(void)
     snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
     compo_textbox_set_visible(textbox,isWoking ? false : (press_vaule_flage ? true :false));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,30 + txt_leng.wid,30,133,46);
+    compo_textbox_set_location(textbox,10 + txt_leng.wid,30,133,46);
     compo_textbox_set_alpha(textbox,180);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_TXT_TMEE);
