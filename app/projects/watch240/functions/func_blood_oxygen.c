@@ -389,8 +389,17 @@ compo_form_t *func_blood_oxygen_form_create(void)
 
     textbox = compo_textbox_create_for_page(frm,widget_page, 20);
     uteModuleBloodoxygenGetLastTestTime(&time);
+    ute_module_systemtime_time_t sysTime;
+    uteModuleSystemtimeGetTime(&sysTime);
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
+    if(time.day == sysTime.day)
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
+    }
+    else
+    {
+        snprintf(txt_buf,sizeof(txt_buf),"%02d/%02d",time.month,time.day);
+    }
     compo_textbox_set_visible(textbox,isWoking ? false : (oxygen_val ? true :false));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,10 + txt_leng.wid,30,133,46);
