@@ -41,6 +41,8 @@
 #define UTE_MODULE_FILESYSTEM_SYSTEMPARM_CUSTOMINFO  "systemparam/custominfo"
 /*!在线表盘最后写入位置,wang.luo 2025-09-01 */
 #define UTE_MODULE_FILESYSTEM_WATCHONLINE_LAST_INDEX  "systemparam/writeIndex"
+/*! 写入一级界显示开关、顺序,wang.luo 2024-11-16 */
+#define UTE_MODULE_FILESYSTEM_SYSTEMPARM_MINI_CARD_TBL_SORT "systemparam/miniCardTblSort"
 
 /*快捷开关表! zn.zeng, 2021-08-24  */
 #define    QUICK_SWITCH_FINDBAND   0x01000000

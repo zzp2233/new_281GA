@@ -401,10 +401,7 @@ static void func_card_setting_click(void)
     }
     printf("]\n");
 
-
-//    uteModuleGuiCommonSavescreenTblSort(func_cb.mini_tbl_sort, func_cb.mini_sort_cnt);
-
-
+    uteModuleGuiCommonSaveMiniCardTblSort(func_cb.mini_tbl_sort, func_cb.mini_sort_cnt);
 }
 
 static void func_card_setting_message(size_msg_t msg)

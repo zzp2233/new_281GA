@@ -63,6 +63,10 @@ typedef struct
     bool isWatchMainLock;
 #endif
     uint8_t switchMode; //切换效果
+#if UTE_MODULE_SCREENS_MINI_CARD_SUPPORT
+    uint8_t miniCardTblSort[MAX_FUNC_MINI_SORT_CNT];
+    uint8_t miniCardSortCnt;
+#endif
 } ute_display_ctrl_t;
 
 typedef struct
@@ -155,5 +159,10 @@ void uteModuleGuiCommonGetScreenTblSort(uint8_t *tblSort, uint8_t *sortCnt);
 void uteModuleGuiCommonWatchConfigInit(void);
 #if UTE_DRV_TOUCH_MULTI_CLICK_SPECIFY_SCREEN_SUPPORT
 bool uteModuleGuiCommonIsAllowTouchMultiClickScreen(void);
+#endif
+#if UTE_MODULE_SCREENS_MINI_CARD_SUPPORT
+void uteModuleGuiCommonSaveMiniCardTblSort(uint8_t *tblSort, uint8_t sortCnt);
+void uteModuleGuiCommonReadMiniCardTblSort(void);
+void uteModuleGuiCommonGetMiniCardTblSort(uint8_t *tblSort, uint8_t *sortCnt);
 #endif
 #endif //_UTE_MODULE_GUI_COMMON_H_
