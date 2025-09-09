@@ -1147,7 +1147,7 @@ static void func_heart_layout_init(u8 state)
             break;
     }
 }
-#define TIME_OUT (30)
+#define TIME_OUT (20)
 
 // 刷新心率
 static void func_heartrate_refresh(void)
@@ -1182,7 +1182,7 @@ static void func_heartrate_refresh(void)
                     uteModuleGuiCommonDisplayOffAllowGoBack(true);
                     uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
                 }
-                else if (uteModuleHeartIsWear() && (time_count / 10 > (TIME_OUT / 2)) && (!bsp_sensor_hrs_data_get() || bsp_sensor_hrs_data_get() == 255))
+                else if (uteModuleHeartIsWear() && (time_count / 10 > (TIME_OUT * 3)) && (!bsp_sensor_hrs_data_get() || bsp_sensor_hrs_data_get() == 255))
                 {
                     time_count = 0;
                     f_heartrate->heart_state = HEART_STA_FAIL;
