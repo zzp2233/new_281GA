@@ -293,7 +293,7 @@ void uteModuleCharencodeUtf8ConversionUnicode(uint8_t *unicode,uint16_t *unicode
     *unicodeLen = k;
 }
 
-
+#if 0
 /**
 *********************************************************
 *@name:uteLangageArabConversion
@@ -661,6 +661,8 @@ bool uteModuleCharencodeIsArBicAloneUnicode(uint16_t unicode)
     }
     return isAr;
 }
+#endif
+
 bool uteModuleCharencodeIsPunctuationUnicode(uint16_t unicode)
 {
     if(// 中文标点、全角标点

@@ -437,6 +437,85 @@ void uteModuleGuiCommonGetScreenTblSort(uint8_t *tblSort, uint8_t *sortCnt)
     }
 }
 
+#if UTE_MODULE_SCREENS_MINI_CARD_SUPPORT
+/**
+ * @brief        保存小卡片设置
+ * @details
+ * @param[in]    tblSort 卡片排序
+ * @param[in]    sortCnt 卡片排序个数
+ * @return       void*
+ * @author       Wang.Luo
+ * @date         2025-09-09
+ */
+void uteModuleGuiCommonSaveMiniCardTblSort(uint8_t *tblSort, uint8_t sortCnt)
+{
+    if (memcmp(tblSort, &uteModuleGuiCommonData.displayCtrl.miniCardTblSort, MAX_FUNC_MINI_SORT_CNT) != 0)
+    {
+        void *file;
+        if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_MINI_CARD_TBL_SORT, &file, FS_O_WRONLY | FS_O_CREAT | FS_O_TRUNC))
+        {
+            uint8_t writeBuff[MAX_FUNC_MINI_SORT_CNT + 1];
+            memset(&writeBuff[0], 0, sizeof(writeBuff));
+            writeBuff[0] = sortCnt;
+            memcpy(&writeBuff[1], &tblSort[0], sortCnt);
+            uteModuleFilesystemWriteData(file, &writeBuff[0], sizeof(writeBuff));
+            uteModuleFilesystemCloseFile(file);
+        }
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,save mini card ctl bits", __func__);
+        UTE_MODULE_LOG_BUFF(UTE_LOG_SYSTEM_LVL, tblSort, MAX_FUNC_MINI_SORT_CNT);
+    }
+    else
+    {
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,mini card not change", __func__);
+    }
+}
+
+/**
+ * @brief        读取小卡片排序
+ * @details
+ * @return       void*
+ * @author       Wang.Luo
+ * @date         2024-11-16
+ */
+void uteModuleGuiCommonReadMiniCardTblSort(void)
+{
+    void *file;
+    static const uint8_t defaultMiniCardTblSort[UTE_GUI_MINI_CARD_TBL_SORT_CNT_DEFAULT] = UTE_GUI_MINI_CARD_TBL_SORT_ARRAY_DEFAULT;
+    memcpy(&uteModuleGuiCommonData.displayCtrl.miniCardTblSort[0], &defaultMiniCardTblSort[0], sizeof(defaultMiniCardTblSort));
+    uteModuleGuiCommonData.displayCtrl.miniCardSortCnt = UTE_GUI_MINI_CARD_TBL_SORT_CNT_DEFAULT;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_MINI_CARD_TBL_SORT, &file, FS_O_RDONLY))
+    {
+        uint8_t readBuff[MAX_FUNC_MINI_SORT_CNT + 1];
+        memset(&readBuff[0], 0, sizeof(readBuff));
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemReadData(file, &readBuff[0], sizeof(readBuff));
+        uteModuleFilesystemCloseFile(file);
+
+        uteModuleGuiCommonData.displayCtrl.miniCardSortCnt = readBuff[0];
+        memcpy(&uteModuleGuiCommonData.displayCtrl.miniCardTblSort[0], &readBuff[1], MAX_FUNC_MINI_SORT_CNT);
+
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,read mini card ctl bits", __func__);
+        UTE_MODULE_LOG_BUFF(UTE_LOG_SYSTEM_LVL, &uteModuleGuiCommonData.displayCtrl.miniCardTblSort[0], MAX_FUNC_MINI_SORT_CNT);
+    }
+}
+
+/**
+ * @brief        外部获取小卡片排序
+ * @details
+ * @return       void*
+ * @author       Wang.Luo
+ * @date         2024-11-16
+ */
+void uteModuleGuiCommonGetMiniCardTblSort(uint8_t *tblSort, uint8_t *sortCnt)
+{
+    if (tblSort != NULL && sortCnt != NULL && memcmp(tblSort, &uteModuleGuiCommonData.displayCtrl.miniCardTblSort[0], MAX_FUNC_MINI_SORT_CNT))
+    {
+        *sortCnt = uteModuleGuiCommonData.displayCtrl.miniCardSortCnt;
+        memcpy(tblSort, &uteModuleGuiCommonData.displayCtrl.miniCardTblSort[0], uteModuleGuiCommonData.displayCtrl.miniCardSortCnt);
+    }
+}
+#endif
+
 /**
 *@brief        读取显示参数
 *@details
@@ -515,6 +594,7 @@ void uteModuleGuiCommonReadConfig(void)
     }
 #endif
     uteModuleGuiCommonReadScreenTblSort();
+    uteModuleGuiCommonReadMiniCardTblSort();
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,displayOffTime=%d,isFahrenheit=%d,backLightPercent=%d,currWatchIndex=%d,themeTypeId=%d", __func__,uteModuleGuiCommonData.displayCtrl.displayOffTimeSecond,uteModuleGuiCommonData.displayCtrl.isFahrenheit,
                    uteModuleGuiCommonData.displayCtrl.backLightPercent,uteModuleGuiCommonData.displayCtrl.currWatchIndex,uteModuleGuiCommonData.themeTypeId);
 }

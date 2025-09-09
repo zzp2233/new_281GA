@@ -2218,21 +2218,9 @@ void func_run(void)
     uteModuleGuiCommonGetScreenTblSort(func_cb.tbl_sort, &func_cb.sort_cnt);
 
     //小组件自定义顺序
-    func_cb.mini_tbl_sort[0] = FUNC_ACTIVITY;
-    func_cb.mini_tbl_sort[1] = FUNC_BT;
-    func_cb.mini_tbl_sort[2] = FUNC_HEARTRATE;
-    func_cb.mini_tbl_sort[3] = FUNC_BLOOD_OXYGEN;
-    func_cb.mini_tbl_sort[4] = FUNC_PRESSURE;
-    func_cb.mini_tbl_sort[5] = FUNC_ALARM_CLOCK;
-    func_cb.mini_tbl_sort[6] = FUNC_WEATHER;
-    func_cb.mini_tbl_sort[7] = FUNC_SLEEP;
-    func_cb.mini_tbl_sort[8] = FUNC_SPORT_HISTORY;
-    func_cb.mini_sort_cnt = 9;
-//    func_cb.mini_tbl_sort[9] = FUNC_WOMEN_HEALTH;
-//    func_cb.mini_tbl_sort[10] = FUNC_STOPWATCH;
-//    func_cb.mini_tbl_sort[11] = FUNC_TIMER;
-//    func_cb.mini_tbl_sort[12] = FUNC_WORLD_CLOCK;
-
+#if UTE_MODULE_SCREENS_MINI_CARD_SUPPORT
+    uteModuleGuiCommonGetMiniCardTblSort(func_cb.mini_tbl_sort, &func_cb.mini_sort_cnt);
+#endif
 
     task_stack_init();  //任务堆栈
     latest_task_init(); //最近任务
