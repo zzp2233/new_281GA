@@ -10,6 +10,7 @@
 #include "ute_module_heart.h"
 #include "ute_module_emotionPressure.h"
 #include "ute_module_menstrualcycle.h"
+#include "ute_module_charencode.h"
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
 #else
@@ -1093,9 +1094,6 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     compo_cardbox_text_set_align_center(card,1, false);
                     compo_cardbox_text_set(card,1,tmp);
 
-                    uint8_t txt[100] = {};
-                    int txt_len = 100;
-                    uteModuleCharencodeUtf8ConversionUnicode(&txt,&txt_len,&worldClockData.info[worldClockData.number - 1].countryNameU8[0],worldClockData.info[worldClockData.number - 1].countryNameLen);
                     if(worldClockData.number == 1)
                     {
                         compo_cardbox_text_set_location(card,2,18-CARD_WIDTH/2,26,250,widget_text_get_height());
@@ -1119,7 +1117,6 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                         compo_cardbox_text_set_align_center(card,3, false);
                         compo_cardbox_text_set(card,3,tmp);
 
-                        uteModuleCharencodeUtf8ConversionUnicode(&txt,&txt_len,&worldClockData.info[worldClockData.number - 2].countryNameU8[0],worldClockData.info[worldClockData.number - 2].countryNameLen);
                         compo_cardbox_text_set_location(card,4,PRO_X(268),46,150,widget_text_get_height());
                         compo_cardbox_text_set(card,4,worldClockData.info[worldClockData.number - 2].countryNameU8);
                         compo_cardbox_text_set_forecolor(card, 4,make_color(0x66,0x66,0x66));
