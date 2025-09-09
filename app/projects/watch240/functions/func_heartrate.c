@@ -482,6 +482,7 @@ enum
 };
 #define DATE_DEBUG 0
 //创建心率窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
+extern bool start_testing;
 compo_form_t *func_heartrate_form_create(void)
 {
     char txt_buf[20];
@@ -490,6 +491,8 @@ compo_form_t *func_heartrate_form_create(void)
     int heart_value = uteModuleHeartGetHeartValue();
     ute_module_heart_test_time_t time;
 
+    bool isWoking = start_testing;//(uteModuleHeartGetWorkMode() == HR_WORK_MODE_HR) ? true :false;
+    printf("czh line %d,isWoking = %d\n",__LINE__,isWoking);
     // //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_HEART_RATE]);
@@ -497,6 +500,7 @@ compo_form_t *func_heartrate_form_create(void)
 ///设置图片
     compo_picturebox_t * picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_00_BIN);
     compo_picturebox_set_pos(picbox, 25 + 60 / 2, 79 + 60 / 2);
+    compo_picturebox_set_visible(picbox,!isWoking);
     compo_setid(picbox,COMPO_ID_PIC_BG);
     compo_textbox_t *textbox;
 
@@ -506,7 +510,7 @@ compo_form_t *func_heartrate_form_create(void)
     textbox = compo_textbox_create_for_page(frm,widget_page, 30);
     compo_textbox_set_location(textbox,20,30,230,46);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_visible(textbox,heart_value ? true :false);
+    compo_textbox_set_visible(textbox,isWoking ? false : (heart_value ? true :false));
     compo_textbox_set_alpha(textbox,180);
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%s:",i18n[STR_LAST_UPDATED]);
@@ -518,7 +522,7 @@ compo_form_t *func_heartrate_form_create(void)
     uteModuleHeartGetLastTestTime(&time);
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
-    compo_textbox_set_visible(textbox,heart_value ? true :false);
+    compo_textbox_set_visible(textbox,isWoking ? false : (heart_value ? true :false));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,30 + txt_leng.wid,30,133,46);
     compo_textbox_set_alpha(textbox,180);
@@ -538,6 +542,7 @@ compo_form_t *func_heartrate_form_create(void)
         snprintf(txt_buf,sizeof(txt_buf),"--");
     }
     compo_textbox_set(textbox,txt_buf);
+    compo_textbox_set_visible(textbox,!isWoking);
     compo_setid(textbox,COMPO_ID_TXT_VALUE);
     txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]));
@@ -545,16 +550,19 @@ compo_form_t *func_heartrate_form_create(void)
     compo_textbox_set_location(textbox,102+txt_leng.wid,106,100, widget_text_get_max_height());
     compo_textbox_set_forecolor(textbox,make_color(0xff,0x74,0x00));
     compo_textbox_set(textbox,i18n[STR_PER_MINUTE]);
+    compo_textbox_set_visible(textbox,!isWoking);
     compo_setid(textbox,COMPO_ID_PIC_UNIT);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_START_MEAR]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,392 + 44 / 2,300,46);
     compo_textbox_set(textbox,i18n[STR_START_MEAR]);
     compo_textbox_set_forecolor(textbox,make_color(0xff,0x74,0x00));
+    compo_textbox_set_visible(textbox,!isWoking);
     compo_setid(textbox,COMPO_ID_TXT_START);
 
     compo_button_t *btn = compo_button_create(frm);///重新/测量按钮
     compo_button_set_location(btn,GUI_SCREEN_CENTER_X,390 + 40 / 2, 300, 80);
+    compo_button_set_visible(btn, !isWoking);
     compo_setid(btn,COMPO_ID_BTN_START);
 
     memset(txt_buf,0,sizeof(txt_buf));
@@ -571,6 +579,7 @@ compo_form_t *func_heartrate_form_create(void)
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,75,344,100,56);
     compo_textbox_set(textbox,txt_buf);
+    compo_textbox_set_visible(textbox,!isWoking);
     compo_setid(textbox,COMPO_ID_MAX_VLA);
 
 
@@ -588,17 +597,21 @@ compo_form_t *func_heartrate_form_create(void)
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,240,344,100,56);
     compo_textbox_set(textbox,txt_buf);
+    compo_textbox_set_visible(textbox,!isWoking);
     compo_setid(textbox,COMPO_ID_MIN_VLA);
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_ICON_MAX_1_BIN);
     compo_picturebox_set_pos(picbox, 46 + 26 / 2,358+21/2);
+    compo_picturebox_set_visible(picbox,!isWoking);
     compo_setid(picbox,COMPO_ID_PIC_MAX);
 
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_ICON_MINI_1_BIN);
     compo_picturebox_set_pos(picbox, 209 + 26 / 2,358+21/2);
+    compo_picturebox_set_visible(picbox,!isWoking);
     compo_setid(picbox,COMPO_ID_PIC_MIN);
 
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_DATE_BG_BIN);
     compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X,171 + 170/2);
+    compo_picturebox_set_visible(picbox,!isWoking);
     compo_setid(picbox,COMPO_ID_PIC_CHART);
 
     uint8_t heart_date[24];
@@ -618,13 +631,14 @@ compo_form_t *func_heartrate_form_create(void)
     }
     textbox = compo_textbox_create(frm, strlen(i18n[STR_NO_DATA]));///
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,230 + 40 / 2,300,46);
-    compo_textbox_set_visible(textbox,crc ? false :true);
+    compo_textbox_set_visible(textbox,isWoking ? false : (crc ? false :true));
     compo_textbox_set_alpha(textbox,180);
     compo_textbox_set(textbox,i18n[STR_NO_DATA]);
     compo_setid(textbox,COMPO_ID_TXT_NODATE);
     compo_chartbox_t* chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC_U, 24);///图表内的柱形图
     compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X,193 + 125 / 2,312,125);
     compo_chartbox_set_pixel(chart, 1);
+    widget_set_visible(chart->chart,!isWoking);
     compo_setid(chart,COMPO_ID_CHART_VALUE);
 
     chart_t chart_info;
@@ -641,18 +655,18 @@ compo_form_t *func_heartrate_form_create(void)
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_ICON_HEART_GIF_BIN);
     compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 137 + 124 / 2);
     compo_picturebox_cut(picbox, 0, 20);
-    compo_picturebox_set_visible(picbox,false);
+    compo_picturebox_set_visible(picbox,isWoking);
     compo_setid(picbox,COMPO_ID_PIC_GIF);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_MESSAGE1]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,300 + 46 / 2,300,46);
-    compo_textbox_set_visible(textbox,false);
+    compo_textbox_set_visible(textbox,isWoking);
     compo_textbox_set(textbox,i18n[STR_MESSAGE1]);
     compo_setid(textbox,COMPO_ID_TXT_TEST);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_SOS_QBCSWJZ]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,358 + 46 / 2,300,46);
-    compo_textbox_set_visible(textbox,false);
+    compo_textbox_set_visible(textbox,isWoking);
     compo_textbox_set(textbox,i18n[STR_SOS_QBCSWJZ]);
     compo_setid(textbox,COMPO_ID_TXT_TIP);
 
@@ -792,6 +806,8 @@ compo_form_t *func_heartrate_form_create(void)
     compo_scroll_set_pos(scroll, 352, 78);
     compo_scroll_set_value(scroll, 0);
     compo_scroll_set_edge_circle(scroll, true);
+    widget_set_visible(scroll->scroll_bg, false);
+    widget_set_visible(scroll->scroll_fg, false);
 
     return frm;
 }
@@ -3338,7 +3354,7 @@ static void func_heartrate_process(void)
         reset_guioff_delay();
     }
 #endif
-    func_heartrate_refresh();
+    //func_heartrate_refresh();
     func_process();
 }
 
@@ -3438,10 +3454,10 @@ static void func_heartrate_enter(void)
     f_heartrate->touch_flag = true;
     func_cb.flag_animation = false;
     f_heartrate->heart_state = HEART_STA_IDLE;
-    if(uteModuleHeartGetWorkMode() == HR_WORK_MODE_HR)//小组件主动测量
+    if(start_testing)//小组件主动测量
     {
+        start_testing = false;
         f_heartrate->heart_state = HEART_STA_TESTING;
-        func_heart_layout_init(f_heartrate->heart_state);
     }
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
