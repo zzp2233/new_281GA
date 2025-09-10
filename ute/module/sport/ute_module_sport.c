@@ -1356,6 +1356,97 @@ void uteModuleSportRegisterDisplayData(ute_sports_list_display_param_t *displayD
 
 #endif
 
+#if APP_MODULE_SCREENS_MORE_SPORT_LIST_SUPPORT
+/**
+*@brief     根据数组序号获取前面8个固定运动
+*@details
+*@param[in]   uint8_t sportOrder 传入当前要查找第几个运动
+*@return     返回在列表中的序号
+*@author        wuhuowang
+*@date       2022-11-30
+*/
+int uteModuleSportFindMoreSportIndex(uint8_t sportOrder, bool fix)
+{
+    uint8_t tempSportOrder = sportOrder + 1; //序号 = 1,2,3...,从1开始
+    uint8_t i = 0;
+    if (tempSportOrder > 8 && fix == true)
+    {
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,ERROR, sportOrder out of range!", __func__);
+        return 0;
+    }
+    if (fix == true)
+    {
+        for (i = 0; i < 8; i ++)
+        {
+            if (uteModuleSprotData.sportSort.sportListData[i].sportOrder == tempSportOrder)
+            {
+                UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,success, sportOrder = %d, sportIndex = %d!", __func__,tempSportOrder,i);
+                return i;
+            }
+        }
+        return 0;
+    }
+    else
+    {
+        for (i = 8; i < UTE_MODULE_SPORT_MAX_SPORT_NUM; i ++)
+        {
+            if (uteModuleSprotData.sportSort.sportListData[i].sportOrder == tempSportOrder)
+            {
+                UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,OK, sportOrder = %d, sportIndex = %d!", __func__,tempSportOrder,i);
+                return i;
+            }
+        }
+        return 8;
+    }
+}
+
+/**
+*@brief  获取更多运动界面显示运动数量
+*@details
+*@return     返回一共显示多少运动
+*@author        wuhuowang
+*@date       2022-11-30
+*/
+uint8_t uteModuleSportGetMoreSportValidNumber(void)
+{
+    uint8_t totalSportNumber = 0;
+    uint8_t i = 0;
+
+    for (i = 8; i < UTE_MODULE_SPORT_MAX_SPORT_NUM; i ++)
+    {
+        if (uteModuleSprotData.sportSort.sportListData[i].sportOnOff > 0)
+        {
+            totalSportNumber ++;
+        }
+    }
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,totalSportNumber = %d", __func__,totalSportNumber);
+    return totalSportNumber;
+}
+
+/**
+*@brief  判断当前运动是否属于更多运动
+*@details
+*@return     返回一共显示多少运动
+*@author        wuhuowang
+*@date       2023-02-10
+*/
+bool uteModuleSportIsMoreSportRun(uint8_t type)
+{
+    bool ret = false;
+    uint8_t i = 0;
+
+    for (i = 8; i < UTE_MODULE_SPORT_MAX_SPORT_NUM; i ++)
+    {
+        if (uteModuleSprotData.sportSort.sportListData[i].sportMode == type)
+        {
+            ret = true;
+            break;
+        }
+    }
+    return ret;
+}
+#endif
+
 /**
 *@brief  读取config
 *@details
@@ -4806,11 +4897,14 @@ void uteModuleSportStopMoreSportsMsgHandler(void)
     /*! 界面跳转, xjc Mark 20220111 */
     if(uteModuleSportMoreSportsIsLessData())
     {
-        // uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_TRAINING_LIST_ID);      //运动列表
-//        func_switch_to(FUNC_SPORT, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);
+#if APP_MODULE_SCREENS_MORE_SPORT_LIST_SUPPORT
+        if (uteModuleSportIsMoreSportRun(uteModuleSprotData.moreSportData.saveData.sportsType))
+            uteTaskGuiStartScreen(FUNC_SPORT, 0, __func__);
+        else
+#endif
 #if UTE_MODULE_SCREENS_SPORT_SUPPORT
-        uteTaskGuiStartScreen(FUNC_SPORT, 0, __func__);
-#endif // UTE_MODULE_SCREENS_SPORT_SUPPORT
+            uteTaskGuiStartScreen(FUNC_SPORT, 0, __func__);
+#endif
     }
     else if (!uteApplicationCommonIsHasConnectOurApp())
     {

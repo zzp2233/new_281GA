@@ -193,8 +193,8 @@ void uteModuleWeatherGetCityName(uint8_t *WeatherData,uint16_t *size)
     ute_module_weather_data_t data;
     uteModuleWeatherGetData(&data);
     uteModuleCharencodeGetUtf8String(data.cityString, data.cityNameLen, WeatherData, size);
-    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"%s,cityNameLen=%d,len=%d", __func__,data.cityNameLen,len);
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"%s,cityNameLen=%d,size=%d", __func__,data.cityNameLen,*size);
     UTE_MODULE_LOG_BUFF(UTE_LOG_SYSTEM_LVL,&data.cityString[0],data.cityNameLen);
-    UTE_MODULE_LOG_BUFF(UTE_LOG_SYSTEM_LVL,WeatherData,len);
+    UTE_MODULE_LOG_BUFF(UTE_LOG_SYSTEM_LVL,WeatherData,*size);
 }
 #endif

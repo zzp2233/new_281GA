@@ -184,7 +184,9 @@ bool uteModuleEmotionPressureGetTodayEmotionHistoryData(uint8_t *emotionHistoryG
 void uteModuleEmotionPressureArrayEnemLeftMove(uint8_t *arr, uint8_t len, bool isInit);
 #if UTE_MODULE_PRESSURE_MAX_AND_MIN_VAULE_SUPPORT
 void uteModuleCalculateMaxMinAvgPressValue(void);
+#if !UTE_MODULE_PRESSURE_MAX_MIN_AVG_FOLLOW_HISTOGRAM_SUPPORT
 void uteModuleEmotionPressureSetEmotionPressureMaxAndMinValue(uint8_t lastPressureValue);
+#endif
 uint8_t uteModuleEmotionPressureGetEmotionPressureMaxValue(void);
 uint8_t uteModuleEmotionPressureGetEmotionPressureMinValue(void);
 uint8_t uteModuleEmotionPressureGetEmotionPressureAvgValue(void);

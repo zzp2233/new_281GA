@@ -714,7 +714,7 @@ void uteApplicationCommonEverySecond(void)
 #if DUG_VCXX_HEART_SUPPORT
         uteModuleAppBindingSetOurAppConnection(true);
 #endif
-        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,GetOurAppConnection = %d,GetBindingSecCnt = %d", __func__, uteModuleAppBindingGetOurAppConnection(),uteModuleAppBindingGetBindingSecCnt());
+        UTE_MODULE_LOG(0, "%s,GetOurAppConnection = %d,GetBindingSecCnt = %d", __func__, uteModuleAppBindingGetOurAppConnection(),uteModuleAppBindingGetBindingSecCnt());
 
         if(!uteModuleAppBindingGetOurAppConnection())
         {

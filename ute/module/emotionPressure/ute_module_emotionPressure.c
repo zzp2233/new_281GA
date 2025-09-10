@@ -1531,33 +1531,9 @@ bool uteModuleEmotionPressureLoadTodayPressureHistoryData(uint8_t *pressureHisto
     uint8_t tempPressureHistoryData[144];
     uint8_t m = 144/pressureHistoryGraphCount;
     memset(tempPressureHistoryData, 0, sizeof(tempPressureHistoryData));
-#if UTE_MODULE_PRESSURE_MAX_MIN_AVG_FOLLOW_HISTOGRAM_SUPPORT
-    uint8_t dayMaxValue = 0;
-    uint8_t dayMinValue = 255;
-    ute_module_systemtime_time_t time;
-    uteModuleSystemtimeGetTime(&time);
-    uint16_t currentTimePoint = (time.hour * 60 + time.min) / 10;
-    for (int i = 0; i < pressureHistoryDataLen && i <= currentTimePoint; i++)
-    {
-        uint8_t pressureValue = pressureHistoryData[i];
-        if (pressureHistoryData[i] != 0 && pressureHistoryData[i] != 0xFF)
-        {
-            if (pressureValue > dayMaxValue)
-            {
-                dayMaxValue = pressureValue;
-            }
-            if (pressureValue < dayMinValue)
-            {
-                dayMinValue = pressureValue;
-            }
-        }
-    }
-    if (dayMinValue == 255)
-    {
-        dayMinValue = 0;
-    }
-    uteModuleEmotionPressureData.curDayPressureMaxValue = dayMaxValue;
-    uteModuleEmotionPressureData.curDayPressureMinValue = dayMinValue;
+#if 0//UTE_MODULE_PRESSURE_MAX_MIN_AVG_FOLLOW_HISTOGRAM_SUPPORT
+    uteModuleEmotionPressureData.curDayPressureMaxValue = 0;
+    uteModuleEmotionPressureData.curDayPressureMinValue = 255;
 #endif
     for (uint8_t i = 0; i < pressureHistoryGraphCount; i++)
     {
@@ -1627,21 +1603,28 @@ bool uteModuleEmotionPressureGetTodayPressureHistoryData(uint8_t *pressureHistor
 #endif
     if (!isHasData)
     {
+#if UTE_MODULE_PRESSURE_MAX_MIN_AVG_FOLLOW_HISTOGRAM_SUPPORT
+        uteModuleEmotionPressureData.curDayPressureMaxValue = 0;
+        uteModuleEmotionPressureData.curDayPressureMinValue = 0;
+        uteModuleEmotionPressureData.curDayPressureAvgValue = 0;
+#endif
         if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_RDONLY))
         {
             uteModuleFilesystemReadData(file, readPressureHistoryData, readPressureHistoryDataSize);
             uteModuleFilesystemCloseFile(file);
 
-#if UTE_MODULE_PRESSURE_MAX_AND_MIN_VAULE_SUPPORT && !UTE_MODULE_PRESSURE_MAX_MIN_AVG_FOLLOW_HISTOGRAM_SUPPORT
+#if UTE_MODULE_PRESSURE_MAX_AND_MIN_VAULE_SUPPORT
             uint8_t maxValue = 0;
             uint8_t minValue = 255;
+            uint16_t pressureCnt = 0;
+            uint16_t pressureSum = 0;
 #endif
 
             for (uint16_t i = 0; i < 144; i++)
             {
                 pressureHistoryData[i] = readPressureHistoryData[4 + (i * 3) + 1];
 
-#if UTE_MODULE_PRESSURE_MAX_AND_MIN_VAULE_SUPPORT && !UTE_MODULE_PRESSURE_MAX_MIN_AVG_FOLLOW_HISTOGRAM_SUPPORT
+#if UTE_MODULE_PRESSURE_MAX_AND_MIN_VAULE_SUPPORT
                 if (pressureHistoryData[i] > 0 && pressureHistoryData[i] < 255)
                 {
                     if (pressureHistoryData[i] > maxValue)
@@ -1652,6 +1635,8 @@ bool uteModuleEmotionPressureGetTodayPressureHistoryData(uint8_t *pressureHistor
                     {
                         minValue = pressureHistoryData[i];
                     }
+                    pressureSum += pressureHistoryData[i];
+                    pressureCnt++;
                 }
 #endif
             }
@@ -1667,6 +1652,10 @@ bool uteModuleEmotionPressureGetTodayPressureHistoryData(uint8_t *pressureHistor
             {
                 uteModuleEmotionPressureData.curDayPressureMinValue = minValue;
             }
+#elif UTE_MODULE_PRESSURE_MAX_MIN_AVG_FOLLOW_HISTOGRAM_SUPPORT
+            uteModuleEmotionPressureData.curDayPressureMaxValue = maxValue;
+            uteModuleEmotionPressureData.curDayPressureMinValue = minValue == 0xff ? 0 : minValue;
+            uteModuleEmotionPressureData.curDayPressureAvgValue = pressureCnt > 0 ? pressureSum / pressureCnt : 0;
 #endif
         }
     }
@@ -1923,6 +1912,7 @@ bool uteModuleEmotionPressureGetTodayFatigueHistoryData(uint8_t *fatigueHistoryG
  *@author     txj
  *@date       2022-07-21
  */
+#if !UTE_MODULE_PRESSURE_MAX_MIN_AVG_FOLLOW_HISTOGRAM_SUPPORT
 void uteModuleEmotionPressureSetEmotionPressureMaxAndMinValue(uint8_t lastPressureValue)
 {
     if (uteModuleEmotionPressureData.lastPressureValue < uteModuleEmotionPressureData.curDayPressureMinValue)
@@ -1938,6 +1928,7 @@ void uteModuleEmotionPressureSetEmotionPressureMaxAndMinValue(uint8_t lastPressu
         uteModuleEmotionPressureData.curDayPressureAvgValue = lastPressureValue;
     }
 }
+#endif
 /**
  *@brief        获取压力最大值
  *@details      APP启动测量时使用，APP下发情绪压力值
