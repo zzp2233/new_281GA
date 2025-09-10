@@ -7,6 +7,7 @@
 #include "ute_module_localRingtone.h"
 #include "ute_module_notdisturb.h"
 #include "func_cover.h"
+#include "ute_module_quickReply.h"
 
 #define TXT_X_MIN 20
 enum
@@ -171,8 +172,8 @@ static void func_bt_call_quick_click_handle(void)
                 else
                 {
                     uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
-                    sys_cb.cover_index = STR_QUICK_FAIL;
-                    msgbox((char*)i18n[STR_CONNECT_BLUETOOTH], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_REMIND_COVER);
+                    sys_cb.cover_index = REMIND_COVER_FAIL;
+                    msgbox((char*)i18n[STR_QUICK_FAIL], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_REMIND_COVER);
                 }
             }
         }
