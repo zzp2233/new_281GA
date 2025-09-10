@@ -1316,13 +1316,9 @@ int uteModuleSystemtimeAlarmGetNextIndex(void)
             {
                 next_time = alarm_time;
             }
-            else if(uteModuleSystemtimeGetAlarmEnableState(i))
-            {
-                next_time = alarm_time + 24 * 60;
-            }
             else
             {
-                next_time = alarm_time + 8 * 24 * 60;
+                next_time = alarm_time + 24 * 60;
             }
         }
         else if (cycle == 0x7F)     // 每天响铃
