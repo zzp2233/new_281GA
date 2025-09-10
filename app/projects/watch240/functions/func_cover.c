@@ -1751,7 +1751,7 @@ void gui_set_cover_index(uint8_t index)
                     uteModuleLocalRingtonePlayRing(RINGTON_TYPE_ALARM);
                 }
 #endif
-                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,0xff);
+                uteDrvMotorStart(500,500,10);
                 //开启马达 喇叭
                 co_timer_set(&alarm_clock_timer, 1000, TIMER_REPEAT, LEVEL_LOW_PRI, alarm_clock_timer_cb, NULL);
                 mode = MSGBOX_MODE_BTN_REMIND_LATER_CLOSE;
