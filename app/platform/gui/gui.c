@@ -128,6 +128,10 @@ void gui_wakeup(void)
             }
             isScreenSaver = true;
         }
+        else if(func_cb.last == FUNC_CLOCK_SAVER)
+        {
+            isScreenSaver = true;
+        }
 #endif
         power_gate_3v3_on();
 #if (CTP_SELECT == CTP_SPT5113C) && UTE_DRV_CTP_SPT5113C_REUSE_SCREEN_RESET_SUPPORT
