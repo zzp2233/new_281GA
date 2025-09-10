@@ -27,8 +27,6 @@ enum
     MSGBOX_RES_EXIT,        //关闭弹窗
     MSGBOX_RES_ENTER_DETAIL_MSG,  //进入详细消息弹窗
     MSGBOX_RES_TIMEOUT_EXIT,      //闹钟提醒弹窗超时退出
-    MSGBOX_RES_ALARM_REMIND_DELAY, //闹钟稍后提醒
-    MSGBOX_RES_ALARM_DELECT,       //闹钟删除
 };
 
 enum

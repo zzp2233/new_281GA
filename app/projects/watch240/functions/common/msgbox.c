@@ -1337,7 +1337,7 @@ static compo_form_t* alarm_remdind_later(u8 index)
 
     compo_textbox_t *textbox;
     textbox = compo_textbox_create(frm, 40);
-    compo_textbox_set(textbox, (index == MSGBOX_RES_ALARM_REMIND_DELAY) ? i18n[STR_RING] : i18n[STR_CLOSED]);
+    compo_textbox_set(textbox, (index == MSGBOX_RES_REMIND_LATER) ? i18n[STR_RING] : i18n[STR_CLOSED]);
     compo_textbox_set_pos(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y);
     return frm;
 }
@@ -4192,7 +4192,7 @@ static void msgbox_button_click(void)
             break;
 
         case COMPO_ID_BTN_ALARM_DELETE:
-            msg_cb->res = MSGBOX_RES_ALARM_DELECT;
+            msg_cb->res = MSGBOX_RES_DELETE;
             compo_form_destroy(msg_cb->frm);
             msg_cb->frm = alarm_remdind_later(msg_cb->res);
             msg_cb->alarm_ticks = tick_get();
@@ -4202,7 +4202,7 @@ static void msgbox_button_click(void)
             //msgbox("已关闭", NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_NONE);
             break;
         case COMPO_ID_BTN_ALARM_LATER:
-            msg_cb->res = MSGBOX_RES_ALARM_REMIND_DELAY;
+            msg_cb->res = MSGBOX_RES_REMIND_LATER;
             compo_form_destroy(msg_cb->frm);
             msg_cb->frm = alarm_remdind_later(msg_cb->res);
             msg_cb->alarm_ticks = tick_get();
@@ -4396,7 +4396,7 @@ static void msgbox_process(void)
         if (msg_cb->msg_type == MSGBOX_MSG_TYPE_REMIND_COVER && sys_cb.cover_index == REMIND_COVER_ALARM)          //闹钟覆盖界面
         {
             msgbox_exit_time = UTE_LOCAL_ALARM_DEFAULT_RING_TIMES * 1000;
-            if(msg_cb->res == MSGBOX_RES_ALARM_REMIND_DELAY || msg_cb->res == MSGBOX_RES_ALARM_DELECT)
+            if(msg_cb->res == MSGBOX_RES_REMIND_LATER || msg_cb->res == MSGBOX_RES_DELETE)
             {
                 if (tick_check_expire(msg_cb->alarm_ticks, 1000))
                 {
