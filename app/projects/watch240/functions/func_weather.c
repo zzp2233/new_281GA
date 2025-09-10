@@ -893,10 +893,10 @@ compo_form_t *func_weather_form_create(void)
     txt = compo_textbox_create(frm, strlen(i18n[STR_PLEASE_APP_DATA]));
     compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, pageHei, 320, widget_text_get_max_height());
     compo_textbox_set(txt, i18n[STR_PLEASE_APP_DATA]);
-    compo_textbox_set_visible(txt, (weather_date.updateTime.day + 1) < time.day ? true : false);
+    compo_textbox_set_visible(txt, (pageHei-536)/68 < 5 ? true : false);
 
     //服务商logo
-    pageHei = (weather_date.updateTime.day + 1) < time.day ? pageHei + 52 : pageHei + 22;
+    pageHei = (pageHei-536)/68 < 5 ? pageHei + 52 : pageHei + 22;//(weather_date.updateTime.day + 1) < time.day ?
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_12_WEATHER_ICON_LOGO01_BIN);
     compo_picturebox_set_pos(picbox, 282+24, pageHei);
 
