@@ -163,6 +163,7 @@ static compo_form_t* set_time_list_creat(void)
             f_sport_sub_set_list->breathe_min[i]  = txt_data[i];
         }
         f_sport_sub_set_list->min = f_sport_sub_set_list->breathe_min[2];
+        f_sport_sub_set_list->min_old = f_sport_sub_set_list->breathe_min[0];
     }
     page_type = TIME_PAGE;
     return frm;
@@ -222,6 +223,7 @@ static compo_form_t* set_kcal_list_creat(void)
             f_sport_sub_set_list->breathe_min[i]  = txt_data[i];
         }
         f_sport_sub_set_list->min = (f_sport_sub_set_list->breathe_min[2] - 50 )/ 50;
+        f_sport_sub_set_list->min_old = f_sport_sub_set_list->breathe_min[0];
     }
 
     page_type = KCAL_PAGE;
@@ -305,6 +307,7 @@ static compo_form_t* set_dans_list_creat(void)
             f_sport_sub_set_list->breathe_min[i]  = txt_data[i];
         }
         f_sport_sub_set_list->min = f_sport_sub_set_list->breathe_min[2];
+        f_sport_sub_set_list->min_old = f_sport_sub_set_list->breathe_min[0];
     }
 
     page_type = DANS_PAGE;
