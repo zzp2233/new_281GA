@@ -28,6 +28,7 @@
 #include "ute_module_one_click_measure.h"
 #endif
 #include "ute_module_findphone.h"
+#include "ute_module_notdisturb.h"
 
 /*! gui的数据结构 zn.zeng, 2021-09-03  */
 ute_module_gui_common_t uteModuleGuiCommonData AT(.com_text.ute_gui_comdata);
