@@ -576,10 +576,10 @@ compo_form_t *func_blood_oxygen_form_create(void)
     compo_textbox_set(textbox,i18n[STR_WEAR_CHECK]);
     compo_setid(textbox,COMPO_ID_TXT_MES_FAIL);
 
-    btn = compo_button_create_by_image(frm,UI_BUF_I341001_7_SPO2_AGAIN01_BIN);
-    compo_button_set_pos(btn,GUI_SCREEN_CENTER_X,346 + 80 / 2);
-    compo_button_set_visible(btn, false);
-    compo_setid(btn,COMPO_ID_BTN_RSTART);
+    picbox = compo_picturebox_create(frm,UI_BUF_I341001_7_SPO2_AGAIN01_BIN);
+    compo_picturebox_set_pos(picbox,GUI_SCREEN_CENTER_X,346 + 80 / 2);
+    compo_picturebox_set_visible(picbox, false);
+    compo_setid(picbox,COMPO_ID_BTN_RSTART);
 
     //佩戴检测失败
     textbox = compo_textbox_create(frm, strlen(i18n[STR_PLEASE_WEAR]));
@@ -733,7 +733,7 @@ static void func_blood_oxygen_layout_init(u8 state)
 
     compo_textbox_t *txt_fail = compo_getobj_byid(COMPO_ID_TXT_MES_FAIL);
     compo_textbox_t *txt_w_fail = compo_getobj_byid(COMPO_ID_TXT_WEAR_FAIL);
-    compo_button_t *btn_rstart = compo_getobj_byid(COMPO_ID_BTN_RSTART);
+    compo_picturebox_t *pic_rstart = compo_getobj_byid(COMPO_ID_BTN_RSTART);
 
     switch (state)
     {
@@ -784,7 +784,7 @@ static void func_blood_oxygen_layout_init(u8 state)
 
             compo_textbox_set_visible(txt_fail,false);
             compo_textbox_set_visible(txt_w_fail,false);
-            compo_button_set_visible(btn_rstart, false);
+            compo_picturebox_set_visible(pic_rstart, false);
 
             compo_picturebox_set_visible(picbox_gif,true);
             compo_textbox_set_visible(txt_test,true);
@@ -811,7 +811,7 @@ static void func_blood_oxygen_layout_init(u8 state)
 
             compo_textbox_set_visible(txt_fail,false);
             compo_textbox_set_visible(txt_w_fail,false);
-            compo_button_set_visible(btn_rstart, false);
+            compo_picturebox_set_visible(pic_rstart, false);
 
             compo_picturebox_set_visible(picbox_gif,false);
             compo_textbox_set_visible(txt_test,false);
@@ -838,7 +838,7 @@ static void func_blood_oxygen_layout_init(u8 state)
 
             compo_textbox_set_visible(txt_fail,true);
             compo_textbox_set_visible(txt_w_fail,false);
-            compo_button_set_visible(btn_rstart, true);
+            compo_picturebox_set_visible(pic_rstart, true);
 
             compo_picturebox_set_visible(picbox_gif,false);
             compo_textbox_set_visible(txt_test,false);
@@ -864,7 +864,7 @@ static void func_blood_oxygen_layout_init(u8 state)
 
             compo_textbox_set_visible(txt_fail,false);
             compo_textbox_set_visible(txt_w_fail,true);
-            compo_button_set_visible(btn_rstart, true);
+            compo_picturebox_set_visible(pic_rstart, true);
 
             compo_picturebox_set_visible(picbox_gif,false);
             compo_textbox_set_visible(txt_test,false);
@@ -879,25 +879,16 @@ static void func_blood_oxygen_button_click(void)
 {
     f_blood_oxygen_t *f_bo = (f_blood_oxygen_t *)func_cb.f_cb;
     int id = compo_get_button_id();
-
     switch (id)
     {
         case COMPO_ID_BTN_START:
         {
-            if(f_bo->blood_oxygen_state == BO_STA_IDLE)
+            if(f_bo->blood_oxygen_state == BO_STA_IDLE || f_bo->blood_oxygen_state == BO_STA_SUCCSEE)
             {
                 uteModuleBloodoxygenStartSingleTesting(); /// 开启测试
                 f_bo->blood_oxygen_state = BO_STA_TESTING;
                 func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
             }
-        }
-        break;
-        case COMPO_ID_BTN_RSTART:
-        {
-            uteModuleBloodoxygenStartSingleTesting(); /// 开启测试
-            f_bo->blood_oxygen_state = BO_STA_TESTING;
-            func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
-
         }
         break;
         case COMPO_ID_ABOUT_BTN:

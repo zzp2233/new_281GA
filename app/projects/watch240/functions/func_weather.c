@@ -465,13 +465,13 @@ static const f_weather_t weather_list[] =
     {STR_SLEET,             6  },                //雨夹雪
     {STR_DRIZZLE,           7  },                //小雨
     {STR_HEAVY_RAIN,        8  },                //大雨
-    {STR_RAINY,             9  },                //雪
+    {STR_SNOWY,             9  },                //雪
     {STR_SAND_AND_DUST,     10  },                //沙尘暴
     {STR_HAZE,              11  },                //雾霾
     {STR_WINDY,             12  },                //大风
     {STR_SUNNY,             13  },                //明夜
     {STR_CLOUDY,            14  },                //云遮月
-    {STR_RAINY_SHOWERS,     15  },                //阵雨夜
+    {STR_MODERATE_RAIN,     15  },                //阵雨夜
     {STR_RAINY_SHOWERS,     16  },                //阵雨夜
 };
 static const u16 weather_uv[5] =

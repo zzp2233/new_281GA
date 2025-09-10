@@ -1592,6 +1592,7 @@ static void func_timer_button_click(void)
                     f_timer->sec  = f_timer->sec_buf[2];
 
                     sys_cb.timer_left_sec = sys_cb.timer_total_sec = sys_cb.timer_custom_sec = f_timer->hour * 3600 + f_timer->min * 60 + f_timer->sec;
+                    if (sys_cb.timer_left_sec == 0) break;
                     sys_cb.timer_start_rtc = compo_cb.rtc_cnt;
                     rtccnt_tmp = 0;
                     count_100ms = 0;

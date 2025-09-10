@@ -56,6 +56,9 @@ Cooperation_menu_item_t coo_menu_list[] =
 #if UTE_MODULE_SCREENS_BREATHE_SUPPORT
     {.func_sta=FUNC_BREATHE,                    .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_BREATHING_BIN,         .str_id=STR_BREATHE_TRAIN},         //呼吸
 #endif
+#if APP_CUSTOM_REMIND_SETTING_SUPPORT
+    {.func_sta = FUNC_REMIND_PRAYER,            .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PRAY_BIN,           .str_id=STR_PRAYER_REMIND},         //祈祷
+#endif
 #if UTE_MODULE_SCREENS_MESSAGE_SUPPORT
     {.func_sta=FUNC_MESSAGE,                    .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_MESSAGE_BIN,           .str_id=STR_MESSAGE},               //消息
 #endif
@@ -100,9 +103,6 @@ Cooperation_menu_item_t coo_menu_list[] =
 #endif
 #if UTE_MODULE_SCREENS_CALENDAER_SUPPORT && (!UTE_MODULE_SCREENS_TOOLBOX_SUPPORT)
     { .func_sta = FUNC_CALENDAER,             .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PHOTO_BIN,          .str_id= STR_CALENDAR}, //日历
-#endif
-#if APP_CUSTOM_REMIND_SETTING_SUPPORT
-    {.func_sta = FUNC_REMIND_PRAYER,          .res_addr=UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PRAY_BIN,           .str_id=STR_PRAYER_REMIND},         //祈祷
 #endif
 };
 //创建主菜单窗体，创建窗体中不要使用功能结构体 func_cb.f_cb

@@ -345,7 +345,7 @@ compo_form_t *func_alarm_clock_form_create(void)
     if (ALARM_ENABLE_CNT())
     {
         u8 data_len = 100;
-        char* data = ab_zalloc(sizeof(char) * data_len);
+        char data[100] = {0};//ab_zalloc(sizeof(char) * data_len);
 
         for(u8 i=0; i<ALARM_ENABLE_CNT(); i++)
         {
@@ -439,7 +439,7 @@ compo_form_t *func_alarm_clock_form_create(void)
                 }
             }
         }
-        ab_free(data);
+        // ab_free(data);
         compo_button_t *btn = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_ADD_BIN);
         compo_button_set_pos(btn, GUI_SCREEN_CENTER_X,84 + 40 +(ALARM_ENABLE_CNT()*132));
         compo_setid(btn,COMPO_ID_BTN_ADD);
