@@ -428,6 +428,10 @@ static void func_clock_sub_dropdown_disturb_pic_update(void)
             sys_cb.disturd_adl = 1;
         }
         compo_button_set_bgimg(disturb_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_BLUE_DO_NOT_DISTURB_BIN);
+        if (!uteModuleNotDisturbIsTimeBucket() && (uteModuleNotDisturbGetOpenStatus() != NOT_DISTURB_ALLDAY_OPEN))
+        {
+            compo_button_set_bgimg(disturb_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_GRAY_DO_NOT_DISTURB_BIN);
+        }
         //uteModuleNotDisturbSetOpenStatus(sys_cb.disturd_adl);
     }
     else
@@ -599,6 +603,11 @@ static void func_clock_sub_dropdown_click_handler(void)
                 else
                 {
                     uteModuleNotDisturbScheduledSwitch();
+                    if (!uteModuleNotDisturbIsTimeBucket())
+                    {
+                        uteModuleNotDisturbAllDaySwitch();
+                        scheduleOldState = false;
+                    }
                 }
             }
 #else
@@ -620,7 +629,10 @@ static void func_clock_sub_dropdown_click_handler(void)
             }
 #endif
             uteApplicationCommonSendQuickSwitchStatus();
-            dropdown_disturb_sw = !quick.isNotDisturb;
+            if ((uteModuleNotDisturbGetOpenStatus() == NOT_DISTURB_ALLDAY_OPEN) || uteModuleNotDisturbIsTimeBucket())
+            {
+                dropdown_disturb_sw = !quick.isNotDisturb;
+            }
             func_clock_sub_dropdown_disturb_pic_update();
             func_clock_sub_dropdown_wrist_pic_update();
         }
@@ -688,6 +700,9 @@ static void func_clock_sub_dropdown_click_handler(void)
 #endif
             break;
         case COMPO_ID_BTN_WIRST:
+            if ((uteModuleNotDisturbGetOpenStatus() == NOT_DISTURB_ALLDAY_OPEN) || uteModuleNotDisturbIsTimeBucket() \
+                || uteModuleGuiCommonGetPowerSavingModeOpen())
+                break;
             switch_set_sub_wrist();
             ute_quick_switch_t quick;
             uteApplicationCommonGetQuickSwitchStatus(&quick);

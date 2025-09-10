@@ -4,6 +4,8 @@
 #include "ute_application_common.h"
 #include "ute_module_liftwrist.h"
 #include "ute_module_settingremind.h"
+#include "ute_module_notdisturb.h"
+#include "ute_application_common.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -1547,6 +1549,9 @@ static void func_set_sub_wrist_message(size_msg_t msg)
     {
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
         case MSG_CTP_CLICK:
+            if ((uteModuleNotDisturbGetOpenStatus() == NOT_DISTURB_ALLDAY_OPEN) || uteModuleNotDisturbIsTimeBucket() \
+                || uteModuleGuiCommonGetPowerSavingModeOpen())
+                break;
             func_wrist_card_click();
             break;
         case MSG_CTP_SHORT_UP:

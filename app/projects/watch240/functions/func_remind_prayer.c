@@ -250,7 +250,7 @@ static void func_remind_prayer_enter(void)
     page_move_info_t info =
     {
         .title_used = true,
-        .page_size =  uteModuleScreenGetRemindSettingIndex() != 0xff ? 699 : 0,
+        .page_size =  ((uteModuleScreenGetRemindSettingIndex() != 0xff) && uteModuleSystemtimeGetSupportRemindSetting()) ? 699 : 0,
         .page_count = 1,
         .quick_jump_perc = 10,
     };
