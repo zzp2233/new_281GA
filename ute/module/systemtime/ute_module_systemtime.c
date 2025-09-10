@@ -1316,6 +1316,10 @@ int uteModuleSystemtimeAlarmGetNextIndex(void)
             {
                 next_time = alarm_time;
             }
+            else
+            {
+                next_time = alarm_time + 24 * 60;
+            }
         }
         else if (cycle == 0x7F)     // 每天响铃
         {
@@ -1382,7 +1386,15 @@ int uteModuleSystemtimeAlarmGetNextIndex(void)
             {
                 result = i;
             }
+            else if(result == -1)
+            {
+                result = i;
+            }
         }
+    }
+    if(result == -1)
+    {
+        result = 0;
     }
     ab_free(alarm);
     return result;
