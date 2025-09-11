@@ -3708,6 +3708,22 @@ static void func_alarm_clock_sub_set_button_click(void)
             }
             sys_cb.alarm_edit_hour = f_alarm_set->hour;
             sys_cb.alarm_edit_min  = f_alarm_set->min;
+
+            if (task_stack_get_last() == FUNC_ALARM_CLOCK_SUB_EDIT)
+            {
+                ALARM_EDIT(sys_cb.alarm_edit_idx,
+                           ALARM_GET_SWITCH(sys_cb.alarm_edit_idx),
+                           ALARM_GET_CYCLE(sys_cb.alarm_edit_idx),
+                           sys_cb.alarm_edit_hour,
+                           sys_cb.alarm_edit_min,
+                           0,
+                           0);
+#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
+                uteModuleSystemtimeStartSendAllAlarmData();
+#endif
+                func_cb.sta = FUNC_ALARM_CLOCK_SUB_EDIT;
+                break;
+            }
             ALARM_EDIT(sys_cb.alarm_edit_idx,
                        ALARM_GET_SWITCH(sys_cb.alarm_edit_idx),
                        ALARM_GET_CYCLE(sys_cb.alarm_edit_idx),

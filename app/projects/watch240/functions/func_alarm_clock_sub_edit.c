@@ -1545,6 +1545,9 @@ static void func_alarm_clock_sub_edit_card_click(void)
             if (res == MSGBOX_RES_OK)
             {
                 ALARM_DELETE(sys_cb.alarm_edit_idx);
+#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
+                uteModuleSystemtimeStartSendAllAlarmData();
+#endif
 #if UTE_MODULE_SCREENS_ALARM_SUPPORT
                 func_cb.sta = FUNC_ALARM_CLOCK;
 #endif // UTE_MODULE_SCREENS_ALARM_SUPPORT

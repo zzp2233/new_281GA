@@ -1951,6 +1951,14 @@ static void func_alarm_clock_process(void)
         compo_textbox_set_visible(textbox,false);
         compo_button_set_visible(btn,true);
     }
+
+    static u8 alarm_count = 0;
+    if(alarm_count != ALARM_ENABLE_CNT())
+    {
+        alarm_count = ALARM_ENABLE_CNT();
+        compo_form_destroy(func_cb.frm_main);
+        func_cb.frm_main = func_alarm_clock_form_create();
+    }
 #endif
     //处理在当前界面时单次闹钟响铃后，闹钟开关状态不更新问题
 #if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
