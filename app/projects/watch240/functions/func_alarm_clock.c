@@ -1958,6 +1958,16 @@ static void func_alarm_clock_process(void)
         alarm_count = ALARM_ENABLE_CNT();
         compo_form_destroy(func_cb.frm_main);
         func_cb.frm_main = func_alarm_clock_form_create();
+        page_move_info_t info =
+        {
+            .title_used = true,
+            .page_size = ((ALARM_ENABLE_CNT()+1)*132)+8,
+            .page_count = 1,
+            .quick_jump_perc = 40,
+            .up_over_perc = ALARM_ENABLE_CNT() ? 1 : 0,
+            .down_over_perc = ALARM_ENABLE_CNT() ? 1 : 0,
+        };
+        compo_page_move_init(f_aclock->ptm, func_cb.frm_main->page_body, &info);
     }
 #endif
     //处理在当前界面时单次闹钟响铃后，闹钟开关状态不更新问题
