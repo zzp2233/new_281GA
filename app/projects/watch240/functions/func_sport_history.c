@@ -72,9 +72,9 @@ compo_form_t *func_sport_history_nodata_form_create(void)
     pic = compo_picturebox_create(frm,UI_BUF_I341001_4_SPORTS_RECORD_NODATE_BIN);
     compo_picturebox_set_pos(pic,GUI_SCREEN_CENTER_X,142 + 118 / 2);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_NO_DATA]));///公里文本
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_NO_RECORDS]));///公里文本
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X, 297 + 48 / 2, 300,45);
-    compo_textbox_set(textbox, i18n[STR_NO_DATA]);
+    compo_textbox_set(textbox, i18n[STR_NO_RECORDS]);
     page_type = PAGE_NO_DATA;
     return frm;
 }

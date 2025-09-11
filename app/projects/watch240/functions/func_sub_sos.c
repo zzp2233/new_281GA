@@ -12,6 +12,7 @@
 #if UTE_MODULE_SCREENS_SUB_SOS_SUPPORT
 void func_sub_sos_dial(void);
 
+static bool threeSta = false;
 enum
 {
     COMPO_ID_BTN_SURE = 1,
@@ -84,6 +85,7 @@ static void updata_sos_state(void)
 
     if(sos_state != f_sos->sos_state)
     {
+        threeSta = true;
         msg_enqueue(MSG_CHECK_LANGUAGE);
     }
 }
@@ -716,6 +718,12 @@ static void func_sub_sos_message(size_msg_t msg)
 ///进入SOS功能
 static void func_sub_sos_enter(void)
 {
+    if (threeSta)
+    {
+        sys_cb.sos_open_flag = true;
+        threeSta = false;
+    }
+
     func_cb.f_cb = func_zalloc(sizeof(f_sos_t));
     func_cb.frm_main = func_sub_sos_form_create();
     get_sos_state();

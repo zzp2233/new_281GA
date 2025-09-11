@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 中文(简体）
 *@author
-*@date   2025-09-11 16:14:11
+*@date   2025-09-11 22:58:57
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -65,7 +65,7 @@ const char * const i18n_zh_rcn[] =
     [STR_STOP_WATCH_RECORD] = "\xe7\xa7\x92\xe8\xa1\xa8\xe8\xae\xb0\xe5\xbd\x95\x00", // [49] 秒表记录
     [STR_CAMERA] = "\xe9\x81\xa5\xe6\x8e\xa7\xe6\x8b\x8d\xe7\x85\xa7\x00", // [50] 遥控拍照
     [STR_VOICE_ASSISTANT] = "\xe8\xaf\xad\xe9\x9f\xb3\xe5\x8a\xa9\xe6\x89\x8b\x00", // [51] 语音助手
-    [STR_FIND_PHONE] = "\xe6\x9f\xa5\xe6\x89\xbe\xe6\x89\x8b\xe6\x9c\xba\x00", // [52] 查找手机
+    [STR_FIND_PHONE] = "\xe6\x89\xbe\xe6\x89\x8b\xe6\x9c\xba\x00", // [52] 找手机
     [STR_GAME] = "\xe6\xb8\xb8\xe6\x88\x8f\x00", // [53] 游戏
     [STR_SETTING] = "\xe8\xae\xbe\xe7\xbd\xae\x00", // [54] 设置
     [STR_SETTING_LIGHT] = "\xe6\x98\xbe\xe7\xa4\xba\xe4\xb8\x8e\xe4\xba\xae\xe5\xba\xa6\x00", // [55] 显示与亮度
