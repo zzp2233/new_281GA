@@ -381,7 +381,7 @@ compo_form_t *func_alarm_clock_form_create(void)
             compo_cardbox_text_set(cardbox,1,str_buff);
 
             memset(str_buff,0,sizeof(str_buff));
-            memset(data,0,sizeof(data_len));
+            memset(data,0,data_len);
             uteModuleSystemtimeGetAlarmLableData(data,&data_len,i);
 
             if(data_len && data_len <= sizeof(str_buff))
@@ -394,7 +394,7 @@ compo_form_t *func_alarm_clock_form_create(void)
             }
             else
             {
-                snprintf(str_buff, sizeof(str_buff), "%s:...",i18n[STR_EVENT_DESCRIPTION]);
+                snprintf(str_buff, sizeof(str_buff), " ");
             }
             compo_cardbox_text_set_location(cardbox,2,PRO_X(24),PRO_Y(174),300,35);
             compo_cardbox_text_set_align_center(cardbox,2, false);
