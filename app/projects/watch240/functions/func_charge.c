@@ -1908,7 +1908,6 @@ static void func_charge_message(size_msg_t msg)
     switch (msg)
     {
         case MSG_CTP_CLICK:
-            break;
         case MSG_CTP_SHORT_UP:
         case MSG_CTP_SHORT_DOWN:
         case MSG_CTP_SHORT_LEFT:
@@ -1921,10 +1920,12 @@ static void func_charge_message(size_msg_t msg)
         case KL_BACK:
         case MSG_QDEC_FORWARD:
         case MSG_QDEC_BACKWARD:
+        case KD_BACK:
+        case KTH_BACK:
             break;
 
         default:
-            // func_message(msg);
+            func_message(msg);
             break;
     }
 }
@@ -1957,6 +1958,7 @@ static void func_charge_enter(void)
         tft_bglight_set_level(1,false);
     }
 #endif
+    uteModuleGuiCommonDisplayOffAllowGoBack(false);
 }
 
 //退出充电功能
@@ -1973,6 +1975,7 @@ static void func_charge_exit(void)
         uteModuleGuiCommonSetBackLightPercent(tft_cb.tft_bglight_duty);
     }
 #endif
+    uteModuleGuiCommonDisplayOffAllowGoBack(true);
 }
 
 //充电功能

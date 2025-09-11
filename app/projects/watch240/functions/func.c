@@ -7,6 +7,8 @@
 #if UTE_MODULE_KEY_SET_FUNCTION_SUPPORT
 #include "ute_module_keysetfunc.h"
 #endif
+#include "ute_module_watchonline.h"
+
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
 #else
@@ -1717,6 +1719,11 @@ void func_back_to(void)
 
     u8 stack_top = task_stack_pop();
 
+    if(stack_top == FUNC_UP_WATCH_DIAL && !uteModuleWatchOnlinegetIsStartReceive())
+    {
+        stack_top = task_stack_pop();
+    }
+
     if(stack_top == FUNC_CHARGE && !bsp_charge_sta_get()) //上一级是充电界面，且没有充电，则再返回上一级
     {
         stack_top = task_stack_pop();
@@ -1756,6 +1763,11 @@ void func_back_to(void)
 u8 func_directly_back_to(void)
 {
     u8 stack_top = task_stack_pop();
+
+    if(stack_top == FUNC_UP_WATCH_DIAL && !uteModuleWatchOnlinegetIsStartReceive())
+    {
+        stack_top = task_stack_pop();
+    }
 
     if(stack_top == FUNC_CHARGE && !bsp_charge_sta_get()) //上一级是充电界面，且没有充电，则再返回上一级
     {
@@ -1914,7 +1926,11 @@ void func_message(size_msg_t msg)
                 //     if (func_cb.last == FUNC_CLOCK && func_cb.left_sta == func_cb.sta && func_cb.left_sta != 0)
                 if(func_cb.left_sta != FUNC_NULL && func_cb.left_sta == UTE_CUI_SCREEN_WATCHDIAL_LEFT && func_cb.sta == func_cb.left_sta)
                 {
+#if EN_CUM_SWITCH_LR_MODE_CHOOSE
+                    func_switch_to(FUNC_CLOCK, sys_cb.switch_lr_left_mode_choose);
+#else
                     func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT);
+#endif
                 }
             }
             break;

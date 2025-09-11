@@ -16,6 +16,7 @@
 #include "ute_drv_motor.h"
 #include "ute_module_call.h"
 #include "ute_module_gui_common.h"
+#include "func_cover.h"
 
 #if UTE_MODUEL_QUICK_REPLY_SUPPORT
 ute_quickReply_data_t uteModuleQuickReplyData;
@@ -378,8 +379,11 @@ void uteModuleQuickReplyCmd(uint8_t*receive,uint8_t length)
 */
 void uteModuleQuickReplySendSuccess(void)
 {
-    uteModuleQuickReplyData.isSendSuccess=true;
-    //uteTaskGuiStartScreenWithoutHistory(UTE_MOUDLE_SCREENS_QUICK_MESSAGE_SEND_RESAULT_ID, true);
+    uteModuleQuickReplyData.isSendSuccess = true;
+#if UTE_MODULE_SCREEN_QUICK_MESSAGE_SEND_RESAULT_SUPPORT && (!APP_QUICK_REPLY_DISPLAY_RESAULT_SCREEN_NOW)
+    sys_cb.cover_index = REMIND_COVER_SUCC;
+    sys_cb.remind_tag = true;
+#endif
 }
 /**
 *@brief        快捷回复失败
@@ -389,8 +393,11 @@ void uteModuleQuickReplySendSuccess(void)
 */
 void uteModuleQuickReplySendFail(void)
 {
-    uteModuleQuickReplyData.isSendSuccess=false;
-    //uteTaskGuiStartScreenWithoutHistory(UTE_MOUDLE_SCREENS_QUICK_MESSAGE_SEND_RESAULT_ID, true);
+    uteModuleQuickReplyData.isSendSuccess = false;
+#if UTE_MODULE_SCREEN_QUICK_MESSAGE_SEND_RESAULT_SUPPORT && (!APP_QUICK_REPLY_DISPLAY_RESAULT_SCREEN_NOW)
+    sys_cb.cover_index = REMIND_COVER_FAIL;
+    sys_cb.remind_tag = true;
+#endif
 }
 /**
 *@brief        获取快捷回复是否成功

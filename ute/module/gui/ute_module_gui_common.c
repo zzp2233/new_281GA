@@ -1459,6 +1459,12 @@ bool uteModuleGuiCommonIsDontNeedNotificationGuiScreen(void)
         result = true;
     }
 #endif
+#if UTE_MODULE_NOTIFY_CHARGING_NOT_REMIND_SUPPORT
+    if (uteDrvBatteryCommonGetChargerStatus() != BAT_STATUS_NO_CHARGE)
+    {
+        result = true;
+    }
+#endif
     if (!uteModuleGuiCommonData.isDisplayOn)
     {
         result = false;

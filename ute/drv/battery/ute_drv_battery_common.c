@@ -24,6 +24,7 @@
 #include "ute_module_call.h"
 // #include "ute_module_newFactoryTest.h"
 #include "func_cover.h"
+#include "ute_module_watchonline.h"
 
 #if UTE_DRV_BATTERY_USE_UTE_PERCENTAGE_SUPPORT
 
@@ -943,9 +944,18 @@ void uteDrvBatteryCommonSetChargerPlug(bool isPlugIn)
             return;
         }
 #endif
-        if(uteModuleGuiCommonGetCurrentScreenId() == UTE_MOUDLE_SCREENS_CHARGER_ID)
+        if (uteModuleGuiCommonGetCurrentScreenId() == UTE_MOUDLE_SCREENS_CHARGER_ID)
         {
-            uteModuleGuiCommonGoBackLastScreen();
+#if UTE_MODULE_WATCHONLINE_NOT_SHOW_SYNC_WHEN_CHARGING_SUPPORT
+            if (uteModuleWatchOnlinegetIsStartReceive())
+            {
+                uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SYNC_WATCH_ONLINE_ID, 0, __func__);
+            }
+            else
+#endif
+            {
+                uteModuleGuiCommonGoBackLastScreen();
+            }
         }
     }
     else

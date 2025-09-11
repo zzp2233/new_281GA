@@ -326,6 +326,12 @@
 /*! APP不下发表盘index，手表自己确认在线表盘同步index,wang.luo 2025-09-01 */
 #define UTE_MODULE_WATCHONLINE_WRITE_INDEX_AUTO_SUPPORT 1
 
+/*! 充电中下发表盘不需要显示同步界面,wang.luo 2025-09-11 */
+#define UTE_MODULE_WATCHONLINE_NOT_SHOW_SYNC_WHEN_CHARGING_SUPPORT 1
+
+/*! 充电中消息不提醒,wang.luo 2025-09-11 */
+#define UTE_MODULE_NOTIFY_CHARGING_NOT_REMIND_SUPPORT 1
+
 /*! 相册表盘时间数字字体,wang.luo 2025-06-24 */
 #define UTE_WATCHS_PHOTO_TIME_NUM_FONT UI_BUF_0FONT_FONT_NUM_64_BIN
 
