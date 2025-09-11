@@ -163,6 +163,7 @@ static void func_bt_call_quick_click_handle(void)
             if (compo_cardbox_get_visible(quick_card) && compo_cardbox_btn_is(quick_card, pt) == true)
             {
                 uteModuleQuickReplySendContentData(i);
+#if UTE_MODULE_SCREEN_QUICK_MESSAGE_SEND_RESAULT_SUPPORT && APP_QUICK_REPLY_DISPLAY_RESAULT_SCREEN_NOW
                 if (uteModuleQuickReplyGetIsSendSuccess())
                 {
                     uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
@@ -175,6 +176,7 @@ static void func_bt_call_quick_click_handle(void)
                     sys_cb.cover_index = REMIND_COVER_FAIL;
                     msgbox((char*)i18n[STR_QUICK_FAIL], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_REMIND_COVER);
                 }
+#endif
             }
         }
     }

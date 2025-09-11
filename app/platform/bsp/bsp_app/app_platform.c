@@ -66,7 +66,7 @@ static bool ute_alarm_check(tm_t *now_time)
 #endif
         TRACE("i[%d] num[%d] cycle[0x%02x] mask[0x%02x] alarm[%02d:%02d] now[%02d:%02d] repeat[%02d,%02d,%d] \n", \
               i, uteModuleSystemtimeGetAlarmMaxCnt(), cycle, week_mask, alarm_p->hour, alarm_p->min, now_time->hour, now_time->min,
-              alarm_p->repeatRemindHour, alarm_p->repeatRemindMin, alarm_p->isRepeatRemindOpen);
+              alarm_p->alarmRepeat.repeatRemindHour, alarm_p->alarmRepeat.repeatRemindMin, alarm_p->alarmRepeat.isRepeatRemindOpen);
         if ((cycle & week_mask) > 0 || (cycle >> 7))  //当天或者只提醒一次
         {
             // if (alarm_p->isRepeatRemindOpen)        //贪睡时钟
@@ -77,7 +77,7 @@ static bool ute_alarm_check(tm_t *now_time)
             {
                 if ((alarm_p->alarmRepeat.repeatRemindHour == now_time->hour) && (alarm_p->alarmRepeat.repeatRemindMin == now_time->min))  //到时间
                 {
-                    TRACE("repeat alarm[%d] ring, [%02d:%02d]\n", i, alarm_p->repeatRemindHour, alarm_p->repeatRemindMin);
+                    TRACE("repeat alarm[%d] ring, [%02d:%02d]\n", i, alarm_p->alarmRepeat.repeatRemindHour, alarm_p->alarmRepeat.repeatRemindMin);
                     uteModuleSystemtimeSetAlarmRingIndex(i);
                     sys_cb.cover_index = REMIND_COVER_ALARM;
 

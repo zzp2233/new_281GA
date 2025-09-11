@@ -5528,7 +5528,7 @@ void uteModuleSportSedentaryMsg(void)
         return;
     }
 #endif
-    if(!uteModuleHeartIsWear())
+    if (!uteModuleHeartIsWear() || uteDrvBatteryCommonGetChargerStatus() != BAT_STATUS_NO_CHARGE)
     {
         return;
     }

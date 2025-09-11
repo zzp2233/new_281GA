@@ -19,6 +19,7 @@
 #include "ute_module_call.h"
 #include "ute_module_sport.h"
 #include "ute_module_message.h"
+#include "ute_drv_battery_common.h"
 #include "include.h"
 
 #if UTE_MODULE_WATCHONLINE_SUPPORT
@@ -418,7 +419,18 @@ void uteModuleWatchOnlineReadyStart(void)
 #if UTE_MODULE_SCREENS_SYNC_WATCH_ONLINE_SUPPORT
 //    if(/*isUpdateWatch||*/!uteModuleGuiCommonIsDisplayOn())
     {
+#if UTE_MODULE_WATCHONLINE_NOT_SHOW_SYNC_WHEN_CHARGING_SUPPORT
+        if (uteDrvBatteryCommonGetChargerStatus() == BAT_STATUS_NO_CHARGE)
+        {
+            uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SYNC_WATCH_ONLINE_ID, 0, __func__);
+        }
+        // else
+        // {
+        //     task_stack_insert_before_top(UTE_MOUDLE_SCREENS_SYNC_WATCH_ONLINE_ID);
+        // }
+#else
         uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SYNC_WATCH_ONLINE_ID, 0, __func__);
+#endif
     }
 #else
     if(isUpdateWatch||!uteModuleGuiCommonIsDisplayOn())
@@ -655,18 +667,23 @@ uint8_t uteModuleWatchOnLineTSyncComplete(void)
     }
     else
     {
-        if(uteModuleGuiCommonGetCurrentScreenId() != UTE_MOUDLE_SCREENS_WATCHMAIN_ID)
+#if UTE_MODULE_WATCHONLINE_NOT_SHOW_SYNC_WHEN_CHARGING_SUPPORT
+        if (uteDrvBatteryCommonGetChargerStatus() == BAT_STATUS_NO_CHARGE)
+#endif
         {
-            uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_WATCHMAIN_ID, 0, __func__);
-        }
-        else
-        {
-            func_clock_recreate_dial();
-            if(sys_cb.gui_sleep_sta)
+            if (uteModuleGuiCommonGetCurrentScreenId() != UTE_MOUDLE_SCREENS_WATCHMAIN_ID)
             {
-                sys_cb.gui_need_wakeup = true;
+                uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_WATCHMAIN_ID, 0, __func__);
             }
-            reset_sleep_delay_all();
+            else
+            {
+                func_clock_recreate_dial();
+                if (sys_cb.gui_sleep_sta)
+                {
+                    sys_cb.gui_need_wakeup = true;
+                }
+                reset_sleep_delay_all();
+            }
         }
     }
     return status;
