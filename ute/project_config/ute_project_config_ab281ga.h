@@ -10,7 +10,7 @@
 #define _UTE_PROJECT_CONFIG_AB281GA_H_
 
 #define DEFAULT_BLE_DEV_NAME "oraimo Watch Nova 2N"
-#define UTE_SW_VERSION "AB281GAV000244"
+#define UTE_SW_VERSION "AB281GAV000252"
 /*! 指定资源路径,如果不定义则使用对应项目号的路径,wang.luo 2025-01-07 */
 #define UTE_UI_CONFIG_PATCH "AB281GA"
 /** Log模块控制开关*/
@@ -18,7 +18,7 @@
 #define UTE_MODULE_BLE_NAME_FORMET1_SUPPORT 1
 
 // 客制化关于界面
-#define UTE_SW_CUSTOM_VERSION "V1.0.4" // 客制化版本号
+#define UTE_SW_CUSTOM_VERSION "V1.0.5" // 客制化版本号
 #define UTE_CUSTOM_VERSION_LENTH 6     // 客制化版本号的长度
 #define UTE_CUSTOM_DEVICE_MODEL "OSW-815N"
 
@@ -543,6 +543,8 @@
 //未完善
 #define UTE_MODULE_SCREENS_APP_BINDING_SUPPORT        1 /*绑定界面*/
 #define UTE_MODULE_SCREENS_POWER_ON_LANGUAGE_SELECT_SUPPORT 1 /*开机选择语言界面*/
+#define UTE_APP_BINDING_ONLY_ONCENOTIFY_SUPPORT 1
+
 /*! 绑定功能宏 pcm, 2025-05-09  */
 #define UTE_USER_ID_FOR_BINDING_SUPPORT 1
 #define HAS_BEEN_CONNECTED 0x66

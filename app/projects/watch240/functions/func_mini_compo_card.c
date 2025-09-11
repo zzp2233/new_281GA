@@ -527,7 +527,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 0, i18n[STR_ALARM_CLOCK]);
 
-                u8 index = uteModuleSystemtimeAlarmGetNextIndex();
+                u8 index =  uteModuleSystemtimeAlarmGetNextIndex();
                 if (uteModuleSystemtimeGetAlarmTotalCnt() > 0)
                 {
                     memset(tmp, 0, sizeof(tmp));
@@ -541,7 +541,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     snprintf(tmp, sizeof(tmp), i18n[STR_NO_CLOCK]);
                 }
                 compo_cardbox_text_set_align_center(card, 1, false);
-                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 60-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_height());
+                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 65-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_height());
                 compo_cardbox_text_set(card, 1, tmp);
 
 

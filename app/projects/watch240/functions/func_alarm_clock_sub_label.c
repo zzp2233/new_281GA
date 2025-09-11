@@ -198,7 +198,9 @@ void func_alarm_clock_sub_label_click()
             break;
         case COMD_BUTTON_CONFIRM:
             ute_moduleSystemtimeAlarmSetLabel(sys_cb.alarm_edit_idx,f_alarm_clock_sub_label->label);
-            func_cb.sta = FUNC_ALARM_CLOCK_SUB_EDIT;
+#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
+            uteModuleSystemtimeStartSendAllAlarmData();
+#endif            func_cb.sta = FUNC_ALARM_CLOCK_SUB_EDIT;
             break;
         default:
             break;

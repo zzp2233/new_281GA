@@ -340,6 +340,9 @@ void uteModuleSystemtimeSetAlarm(ute_module_systemtime_one_alarm_t set, uint8_t 
     set.setMin=systemTime.min;
     set.setSec=systemTime.sec;
 #endif
+#if UTE_MODULE_LOCAL_ALARM_SUPPORT
+    set.isFinish = true;
+#endif
     memcpy(&systemAlarms.alarmParam[index], &set, sizeof(ute_module_systemtime_one_alarm_t));
     uteModuleSystemtimeSaveAlarmInfo(systemAlarms.alarmParam[index],index);
     uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
@@ -1040,7 +1043,8 @@ void uteModuleSystemtimeStartSendOneAlarmData(void)
         sendParam->currSendMinIndex ++;
         uteModuleCrc8Bit(&sendParam->crc, &response[2],sendSize - 2);
     }
-    uteModuleProfileBle50SendToPhone(&response[0], sendSize);
+    bool state = uteModuleProfileBle50SendToPhone(&response[0], sendSize);
+    printf("alarm send data state = %d\n",state);
     uteModulePlatformMemoryFree(response);
 }
 
@@ -1316,13 +1320,9 @@ int uteModuleSystemtimeAlarmGetNextIndex(void)
             {
                 next_time = alarm_time;
             }
-            else if(uteModuleSystemtimeGetAlarmEnableState(i))
-            {
-                next_time = alarm_time + 24 * 60;
-            }
             else
             {
-                next_time = alarm_time + 8 * 24 * 60;
+                next_time = alarm_time + 24 * 60;
             }
         }
         else if (cycle == 0x7F)     // 每天响铃
@@ -2418,6 +2418,7 @@ void ute_moduleSystemtimeAlarmRepeatRemindHandle(ute_module_systemtime_one_alarm
     UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,alarm->repeatRemindTimes = %d", __func__, alarm->alarmRepeat.repeatRemindTimes);
     // 开启重复提醒功能并减少剩余提醒次数
     alarm->alarmRepeat.isRepeatRemindOpen = true;
+    alarm->isOpen = true;
     if(alarm->alarmRepeat.repeatRemindTimes > 0)
     {
         alarm->alarmRepeat.repeatRemindTimes--;

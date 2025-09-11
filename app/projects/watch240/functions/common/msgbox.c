@@ -1431,14 +1431,14 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
 
             //设置遮罩2
             compo_shape_set_radius(masklayer2, 15);
-            compo_shape_set_location(masklayer2, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y/3.5, GUI_SCREEN_WIDTH/1.15, GUI_SCREEN_HEIGHT/5);
+            compo_shape_set_location(masklayer2, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y/3.5+13, GUI_SCREEN_WIDTH/1.15, GUI_SCREEN_HEIGHT/5);
             compo_shape_set_color(masklayer2, make_color(44,44,44));
             compo_shape_set_alpha(masklayer2, 255);
 
             //图标
             compo_form_add_image(frm, func_cover_get_pic_res_addr(msg_type),
                                  gui_image_get_size(func_cover_get_pic_res_addr(msg_type)).wid/2 + 28,
-                                 GUI_SCREEN_CENTER_Y/3.5);  //需要更替为弹窗图标
+                                 GUI_SCREEN_CENTER_Y/3.5+13);  //需要更替为弹窗图标
 
             //title
             if (title != NULL)
@@ -1446,7 +1446,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本
                 compo_textbox_set_align_center(txt_title, false);
                 compo_textbox_set_location(txt_title, gui_image_get_size(func_cover_get_pic_res_addr(msg_type)).wid/2 + 38,
-                                           GUI_SCREEN_CENTER_Y/3.5, 144, 48);
+                                           GUI_SCREEN_CENTER_Y/3.5+13, 144, 48);
                 //compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_38_BIN);
                 compo_textbox_set(txt_title, title);
             }
@@ -1457,7 +1457,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
                 compo_textbox_set_align_center(txt_msg, false);
                 compo_textbox_set_location(txt_msg, gui_image_get_size(func_cover_get_pic_res_addr(msg_type)).wid/2 + 62,
-                                           GUI_SCREEN_CENTER_Y/3.5-widget_text_get_height()-2,
+                                           GUI_SCREEN_CENTER_Y/3.5+13-widget_text_get_height()-2,
                                            245,widget_text_get_height()+3);              //调整文本位置
                 compo_textbox_set_multiline(txt_msg, true);
                 compo_textbox_set(txt_msg, msg);
@@ -1468,7 +1468,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             {
                 compo_textbox_t *txt_time = compo_textbox_create(frm, 20);
                 compo_textbox_set_align_center(txt_time, false);
-                compo_textbox_set_location(txt_time, gui_image_get_size(func_cover_get_pic_res_addr(msg_type)).wid/2 + 62,GUI_SCREEN_CENTER_Y/3.5+3, 230, 48);//调整文本位置
+                compo_textbox_set_location(txt_time, gui_image_get_size(func_cover_get_pic_res_addr(msg_type)).wid/2 + 62,GUI_SCREEN_CENTER_Y/3.5+3+13, 230, 48);//调整文本位置
                 compo_textbox_set(txt_time, time);
                 compo_textbox_set_forecolor(txt_time, COLOR_GRAY);
             }
