@@ -20,7 +20,6 @@ enum
     COMPO_ID_TXT_NUM,
     COMPO_ID_TXT_SHAPE_BOX,
     COMPO_ID_TXT_SHAPE_BG,
-    SHAPE_ID_KEYBOARD_BG,
     SHAPE_ID_KEYBOARD_BOX,
     COMPO_ID_INPUT_BOX,
     COMPO_ID_OPEN_BTN,
@@ -325,6 +324,7 @@ compo_form_t *func_sub_sos_form_create(void)
     compo_form_t *frm = compo_form_create(true);
     compo_picturebox_t* pic = NULL;
     compo_textbox_t* txt = NULL;
+    compo_button_t *btn = NULL;
 
     if(!uteModuleCallBtIsConnected())
     {
@@ -347,7 +347,7 @@ compo_form_t *func_sub_sos_form_create(void)
         compo_setid(pic, COMPO_ID_SOS_NOT_DATA_PIC);
 
         txt = compo_textbox_create(frm, strlen(i18n[STR_ADDRESS_BOOK_SYNC]));
-        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 291+34, GUI_SCREEN_WIDTH / 1.2, 118);
+        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 291+41, GUI_SCREEN_WIDTH / 1.2, 118);
         compo_textbox_set_multiline(txt, true);
         widget_text_set_ellipsis(txt->txt, false);
         compo_textbox_set(txt, i18n[STR_ADDRESS_BOOK_SYNC]);
@@ -357,36 +357,68 @@ compo_form_t *func_sub_sos_form_create(void)
     else if(uteModuleCallGetSosContactSize() > 0)
     {
         //创建是否拨打界面
-        pic = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_BG_BIN);
-        compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
-        compo_picturebox_set_size(pic, 358, 438);
-        compo_setid(pic, COMPO_ID_TXT_SHAPE_BG);
+        if (sys_cb.sos_open_flag == true)
+        {
+            pic = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_BG_BIN);
+            compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
+            compo_picturebox_set_size(pic, 430, 490);
+            compo_setid(pic, COMPO_ID_TXT_SHAPE_BG);
 
-        pic = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_SOS_BG_BIN);
-        compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 305 + 47);
-        compo_setid(pic, SHAPE_ID_KEYBOARD_BG);
+            txt = compo_textbox_create(frm, strlen(i18n[STR_SOS_AUTO]));
+            compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 192, 340, 40);
+            compo_textbox_set(txt, i18n[STR_SOS_AUTO]);
 
-        txt = compo_textbox_create(frm,strlen(i18n[STR_SLIDE_CALL]));
-        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X + 30, 305 + 47, 200, 40);
-        compo_textbox_set(txt,i18n[STR_SLIDE_CALL]);
+            //接听
+            btn = compo_button_create_by_image(frm, UI_BUF_I341001_11_CALL_BUTT_ANSWER_BIN);
+            compo_setid(btn, SHAPE_ID_KEYBOARD_BOX);
+            compo_button_set_pos(btn, GUI_SCREEN_CENTER_X+GUI_SCREEN_CENTER_X/2, 310+48);
 
-        /*创建一个椭圆用于滑动时覆盖字体*/
-        compo_shape_t *rect_cover = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
-        compo_setid(rect_cover, COMPO_ID_INPUT_BOX);
-        compo_shape_set_color(rect_cover, make_color(0xff, 0x39, 0x10));
-        compo_shape_set_radius(rect_cover, GUI_SCREEN_HEIGHT/4/2);
+            //挂断
+            btn = compo_button_create_by_image(frm, UI_BUF_I341001_27_MORE_TIMER_CANCEL2_BIN);
+            compo_setid(btn, COMPO_ID_INPUT_BOX);
+            compo_button_set_location(btn, GUI_SCREEN_CENTER_X-GUI_SCREEN_CENTER_X/2, 310+48, 98, 98);
 
-        //滑动按钮
-        compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_23_SOS_SOS_CALL_BIN);
-        compo_button_set_pos(btn, 38 + 76/2, 315 + 76/2);
-        widget_set_size(btn->widget, 76, 76);
-        compo_setid(btn, SHAPE_ID_KEYBOARD_BOX);
+            txt = compo_textbox_create(frm, 5);
+            compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 254, 200, 80);
+            compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_54_BIN);
+            compo_setid(txt, COMPO_ID_TEXT_COUNT);
 
-        txt = compo_textbox_create(frm, 5);
-        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 264, 200, 60);
-        compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_54_BIN);
-        //compo_textbox_set(txt, i18n[STR_SLIDE_CALL]);
-        compo_setid(txt, COMPO_ID_TEXT_COUNT);
+        }
+        else
+        {
+            pic = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_BG_BIN);
+            compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
+            compo_picturebox_set_size(pic, 358, 438);
+            compo_setid(pic, COMPO_ID_TXT_SHAPE_BG);
+
+//          pic = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_SOS_BG_BIN);
+//          compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 305 + 47);
+
+            btn = compo_button_create_by_image(frm, UI_BUF_I341001_23_SOS_SOS_CALL_BIN);
+            compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, 305 + 96/2);
+            compo_setid(btn, SHAPE_ID_KEYBOARD_BOX);
+        }
+//        txt = compo_textbox_create(frm,strlen(i18n[STR_SLIDE_CALL]));
+//        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X + 30, 305 + 47, 200, 40);
+//        compo_textbox_set(txt,i18n[STR_SLIDE_CALL]);
+//
+//        /*创建一个椭圆用于滑动时覆盖字体*/
+//        compo_shape_t *rect_cover = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+//        compo_setid(rect_cover, COMPO_ID_INPUT_BOX);
+//        compo_shape_set_color(rect_cover, make_color(0xff, 0x39, 0x10));
+//        compo_shape_set_radius(rect_cover, GUI_SCREEN_HEIGHT/4/2);
+//
+//        //滑动按钮
+//        compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_23_SOS_SOS_CALL_BIN);
+//        compo_button_set_pos(btn, 38 + 76/2, 315 + 76/2);
+//        widget_set_size(btn->widget, 76, 76);
+//        compo_setid(btn, SHAPE_ID_KEYBOARD_BOX);
+
+//        txt = compo_textbox_create(frm, 5);
+//        compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 264, 200, 60);
+//        compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_54_BIN);
+//        //compo_textbox_set(txt, i18n[STR_SLIDE_CALL]);
+//        compo_setid(txt, COMPO_ID_TEXT_COUNT);
 
         ute_module_call_addressbook_t sosData;
         memset(&sosData, 0, sizeof(ute_module_call_addressbook_t));
@@ -394,19 +426,40 @@ compo_form_t *func_sub_sos_form_create(void)
         uteModuleCallGetSosContact(&sosData);
         uint8_t number[20] = {0}, name[41] = {0};
         uint16_t name_utf8_len = 0;
-        if (strlen((const char *)sosData.numberAscii) && uteModuleCallBtIsConnected())
+
+        if (sys_cb.sos_open_flag == true)
         {
-            memcpy(number, sosData.numberAscii, strlen((const char *)sosData.numberAscii));
-            txt = compo_textbox_create(frm, strlen(number));
-            compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 208, 330, widget_text_get_max_height());
-            compo_textbox_set(txt, number);
+            if (strlen((const char *)sosData.nameUnicode) && uteModuleCallBtIsConnected())
+            {
+                uteModuleCharencodeUnicodeConversionUtf8(&sosData.nameUnicode[0], (uint16_t)sosData.nameUnicodeLen, name, &name_utf8_len, 41);
+                txt = compo_textbox_create(frm, strlen(name));
+                compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 148, 330, widget_text_get_max_height());
+                compo_textbox_set(txt, (char *)name);
+            }
+            else
+            {
+                memcpy(number, sosData.numberAscii, strlen((const char *)sosData.numberAscii));
+                txt = compo_textbox_create(frm, strlen(number));
+                compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 148, 330, widget_text_get_max_height());
+                compo_textbox_set(txt, number);
+            }
         }
-        if (strlen((const char *)sosData.nameUnicode) && uteModuleCallBtIsConnected())
+        else
         {
-            uteModuleCharencodeUnicodeConversionUtf8(&sosData.nameUnicode[0], (uint16_t)sosData.nameUnicodeLen, name, &name_utf8_len, 41);
-            txt = compo_textbox_create(frm, strlen(name));
-            compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 158, 330, widget_text_get_max_height());
-            compo_textbox_set(txt, (char *)name);
+            if (strlen((const char *)sosData.numberAscii) && uteModuleCallBtIsConnected())
+            {
+                memcpy(number, sosData.numberAscii, strlen((const char *)sosData.numberAscii));
+                txt = compo_textbox_create(frm, strlen(number));
+                compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 208, 330, widget_text_get_max_height());
+                compo_textbox_set(txt, number);
+            }
+            if (strlen((const char *)sosData.nameUnicode) && uteModuleCallBtIsConnected())
+            {
+                uteModuleCharencodeUnicodeConversionUtf8(&sosData.nameUnicode[0], (uint16_t)sosData.nameUnicodeLen, name, &name_utf8_len, 41);
+                txt = compo_textbox_create(frm, strlen(name));
+                compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 158, 330, widget_text_get_max_height());
+                compo_textbox_set(txt, (char *)name);
+            }
         }
 #endif
     }
@@ -421,52 +474,60 @@ static void func_long_press_button(void)
 
     if (id == SHAPE_ID_KEYBOARD_BOX)    //触摸是否是按键图标
     {
-        f_sos_press->touch_state = true;
-    }
-}
-
-static void func_long_press_event_handle(s32 distance)
-{
-    if(distance == 330 - 76/2) //滑动到设定X轴区间松开屏幕处理
-    {
         func_sub_sos_dial();
-        uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+//        f_sos_press->touch_state = true;
     }
-}
-
-static void func_long_press_slide_disp_handle()
-{
-    f_sos_t *f_sos_press = (f_sos_t *)func_cb.f_cb;
-
-    if (f_sos_press->touch_state && (f_sos_press->sos_state == SOS_STATE_BT_CALL ))
+    if (sys_cb.sos_open_flag == true)
     {
-        s32 distance,y;
-        compo_button_t *img_btn = compo_getobj_byid(SHAPE_ID_KEYBOARD_BOX); //遍历按键图标控件
-        compo_shape_t  *rect_cover = compo_getobj_byid(COMPO_ID_INPUT_BOX);//遍历红色拖尾控件
-
-        f_sos_press->touch_state = ctp_get_dxy(&distance, &y);//获取触屏状态与滑动长度
-        y = widget_get_location(img_btn->widget).y; //获取控件y轴
-        distance += 38 + 76/2;//获取滑动长度加上图标初始位置
-
-        if(distance<38 + 76/2)  //最小滑动距离
+        if (id == COMPO_ID_INPUT_BOX)
         {
-            distance = 38 + 76/2;
+            uteModuleGuiCommonGoBackLastScreen();
         }
-        else if(distance>330 - 76/2)  //最大滑动距离
-        {
-            distance = 330 - 76/2;
-        }
-
-        if(f_sos_press->touch_state == false)  //松开处理
-        {
-            func_long_press_event_handle(distance); //事件处理
-            distance = 38 + 76/2;//回弹
-        }
-
-        compo_button_set_pos(img_btn, distance, y);
-        compo_shape_set_location(rect_cover,distance/2+76/2, y, distance, 76);
     }
 }
+
+//static void func_long_press_event_handle(s32 distance)
+//{
+//    if(distance == 330 - 76/2) //滑动到设定X轴区间松开屏幕处理
+//    {
+//        func_sub_sos_dial();
+//        uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+//    }
+//}
+//
+//static void func_long_press_slide_disp_handle()
+//{
+//    f_sos_t *f_sos_press = (f_sos_t *)func_cb.f_cb;
+//
+//    if (f_sos_press->touch_state && (f_sos_press->sos_state == SOS_STATE_BT_CALL ))
+//    {
+//        s32 distance,y;
+//        compo_button_t *img_btn = compo_getobj_byid(SHAPE_ID_KEYBOARD_BOX); //遍历按键图标控件
+//        compo_shape_t  *rect_cover = compo_getobj_byid(COMPO_ID_INPUT_BOX);//遍历红色拖尾控件
+//
+//        f_sos_press->touch_state = ctp_get_dxy(&distance, &y);//获取触屏状态与滑动长度
+//        y = widget_get_location(img_btn->widget).y; //获取控件y轴
+//        distance += 38 + 76/2;//获取滑动长度加上图标初始位置
+//
+//        if(distance<38 + 76/2)  //最小滑动距离
+//        {
+//            distance = 38 + 76/2;
+//        }
+//        else if(distance>330 - 76/2)  //最大滑动距离
+//        {
+//            distance = 330 - 76/2;
+//        }
+//
+//        if(f_sos_press->touch_state == false)  //松开处理
+//        {
+//            func_long_press_event_handle(distance); //事件处理
+//            distance = 38 + 76/2;//回弹
+//        }
+//
+//        compo_button_set_pos(img_btn, distance, y);
+//        compo_shape_set_location(rect_cover,distance/2+76/2, y, distance, 76);
+//    }
+//}
 
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
 
@@ -560,29 +621,32 @@ compo_form_t *func_sub_sos_form_create(void)
 static void func_sub_sos_process(void)
 {
     f_sos_t *f_sos = (f_sos_t *)func_cb.f_cb;
-#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-    func_long_press_slide_disp_handle();
-#endif
+//#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+//    func_long_press_slide_disp_handle();
+//#endif
     updata_sos_state();
-
-    if (f_sos->sos_state == SOS_STATE_BT_CALL)
+    if (sys_cb.sos_open_flag == true)
     {
-        if (tick_check_expire(f_sos->tick, 1000))
+        if (f_sos->sos_state == SOS_STATE_BT_CALL)
         {
-            reset_sleep_delay_all();
-            compo_textbox_t *txt =  compo_getobj_byid(COMPO_ID_TEXT_COUNT);
-            char buf[5] = {0};
-            f_sos->tick = tick_get();
-            if (f_sos->Countdown)
+            if (tick_check_expire(f_sos->tick, 1000))
             {
-                snprintf(buf, sizeof(buf), "%d", f_sos->Countdown);
-                compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_48_BIN);
-                compo_textbox_set(txt, buf);
-                f_sos->Countdown--;
-            }
-            else
-            {
-                func_sub_sos_dial();
+                reset_sleep_delay_all();
+                compo_textbox_t *txt =  compo_getobj_byid(COMPO_ID_TEXT_COUNT);
+                char buf[5] = {0};
+                f_sos->tick = tick_get();
+                if (f_sos->Countdown)
+                {
+                    snprintf(buf, sizeof(buf), "%d", f_sos->Countdown);
+                    compo_textbox_set(txt, buf);
+                    uteDrvMotorStart(100, 100, 1);
+                    f_sos->Countdown--;
+                }
+                else
+                {
+                    func_sub_sos_dial();
+                    uteDrvMotorStart(500, 500, 1);
+                }
             }
         }
     }
@@ -617,15 +681,15 @@ static void func_sub_sos_message(size_msg_t msg)
 
     switch (msg)
     {
-#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
         case MSG_CTP_TOUCH:
-            func_long_press_button();
             break;
-#else
         case MSG_CTP_CLICK:
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+            func_long_press_button();
+#else
             func_sos_button_click();                  //单击按钮
-            break;
 #endif
+            break;
         case MSG_CTP_SHORT_RIGHT:
             if (!f_sos_press->touch_state)
             {
@@ -656,9 +720,12 @@ static void func_sub_sos_enter(void)
     func_cb.frm_main = func_sub_sos_form_create();
     get_sos_state();
 
-    f_sos_t *f_sos = (f_sos_t *)func_cb.f_cb;
-    f_sos->Countdown = 8;
-    f_sos->tick = tick_get();
+    if (sys_cb.sos_open_flag == true)
+    {
+        f_sos_t *f_sos = (f_sos_t *)func_cb.f_cb;
+        f_sos->Countdown = 8;
+        f_sos->tick = tick_get();
+    }
 }
 
 ///退出SOS功能

@@ -1409,12 +1409,18 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             if (time != NULL)
             {
                 compo_textbox_t *txt_time = compo_textbox_create(frm, 20);
-                compo_textbox_set_align_center(txt_time, true);
+                compo_textbox_set_align_center(txt_time, false);
+                compo_textbox_set_right_align(txt_time, true);
                 //compo_textbox_set_font(txt_time, UI_BUF_0FONT_FONT_NUM_28_BIN);
-                compo_textbox_set_location(txt_time, 290,
-                                           41, 140, 48);              //调整文本位置
+                compo_textbox_set_location(txt_time, 200,
+                                           28, 150, 48);              //调整文本位置
                 widget_text_set_color(txt_time->txt, make_color(128,128,128));
                 compo_textbox_set(txt_time, time);
+                if (widget_text_get_area(txt_time->txt).wid > 148)
+                {
+                    compo_textbox_set_right_align(txt_time, false);
+                    compo_textbox_set(txt_time, time);
+                }
             }
         }
         break;
