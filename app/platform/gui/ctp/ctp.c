@@ -16,7 +16,7 @@ const char str_xy[] = "%d: %d, %d\n";
 //TP相关配置
 #define CTP_CNT_SHORT_MOV                (GUI_SCREEN_WIDTH / 30)    //CTP短划阈值(屏幕距离)
 #define CTP_CNT_LONG_MOV                 (GUI_SCREEN_WIDTH / 3)     //CTP长划阈值(屏幕距离)
-#define CTP_CNT_LONG                     40                         //CTP长按时间阈值(CTP INT时钟个数)
+#define CTP_CNT_LONG                     100                        //CTP长按时间阈值(CTP INT时钟个数)
 #define I2C_WRITE_ADDR(ADDR)             ((ADDR) << 1)              //CTP IIC写地址
 #define I2C_READ_ADDR(ADDR)              ((ADDR) << 1 | 1)          //CTP IIC读地址
 
@@ -91,6 +91,9 @@ void ctp_int_isr(void)
     }
 }
 
+AT(.com_rodata)
+const char ctp_cb_cnt[] = "%d: %d\n";
+
 //处理TP的消息
 AT(.com_text.ctp)
 void ctp_msg_deal(bool press)
@@ -118,6 +121,7 @@ void ctp_msg_deal(bool press)
             case CTP_STA_MOV_SHORT:
                 if (ctp_cb.sta == CTP_STA_PRESS)
                 {
+                    printf(ctp_cb_cnt, ctp_cb.cnt, tick_get());
                     ctp_cb.cnt++;
                     if (ctp_cb.cnt >= CTP_CNT_LONG)
                     {
