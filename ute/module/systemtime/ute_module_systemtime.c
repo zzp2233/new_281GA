@@ -2418,6 +2418,7 @@ void ute_moduleSystemtimeAlarmRepeatRemindHandle(ute_module_systemtime_one_alarm
     UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,alarm->repeatRemindTimes = %d", __func__, alarm->alarmRepeat.repeatRemindTimes);
     // 开启重复提醒功能并减少剩余提醒次数
     alarm->alarmRepeat.isRepeatRemindOpen = true;
+    alarm->isOpen = true;
     if(alarm->alarmRepeat.repeatRemindTimes > 0)
     {
         alarm->alarmRepeat.repeatRemindTimes--;
