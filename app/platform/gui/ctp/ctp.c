@@ -16,7 +16,7 @@ const char str_xy[] = "%d: %d, %d\n";
 //TP相关配置
 #define CTP_CNT_SHORT_MOV                (GUI_SCREEN_WIDTH / 30)    //CTP短划阈值(屏幕距离)
 #define CTP_CNT_LONG_MOV                 (GUI_SCREEN_WIDTH / 3)     //CTP长划阈值(屏幕距离)
-#define CTP_CNT_LONG                     40                         //CTP长按时间阈值(CTP INT时钟个数)
+#define CTP_CNT_LONG                     100                        //CTP长按时间阈值(CTP INT时钟个数)
 #define I2C_WRITE_ADDR(ADDR)             ((ADDR) << 1)              //CTP IIC写地址
 #define I2C_READ_ADDR(ADDR)              ((ADDR) << 1 | 1)          //CTP IIC读地址
 

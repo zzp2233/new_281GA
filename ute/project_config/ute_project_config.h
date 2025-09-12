@@ -712,11 +712,11 @@
 
 /*! 最大title的字节数 zn.zeng, 2021-11-20  */
 #ifndef UTE_MUSIC_TITLE_MAX_SIZE
-#define UTE_MUSIC_TITLE_MAX_SIZE  52
+#define UTE_MUSIC_TITLE_MAX_SIZE  128
 #endif
 /*! 最大歌词的字节数 zn.zeng, 2021-11-20  */
 #ifndef UTE_MUSIC_ARTLIST_MAX_SIZE
-#define UTE_MUSIC_ARTLIST_MAX_SIZE  103
+#define UTE_MUSIC_ARTLIST_MAX_SIZE  128
 #endif
 
 /*! 默认PWM频率,中科平台PWM使用一个定时器产生，不能多路PWM输出不同频率的PWM信号,wang.luo 2025-05-09 */

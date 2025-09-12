@@ -9,35 +9,38 @@ output_yaml = 'custom.yaml'
 temp_yaml = 'temp.yaml'
 map_yaml = 'map.yaml'
 
+actual_language_map = None
+
 # 定义宏名称与原来语言ID的映射字典
 language_id_map = {
-    'CHINESE': 'zh_rcn',
-    'ENGLISH': 'en_rus',
-    'KOREAN': 'ko_rkr',
-    'JAPANESE': 'ja_rjp',
-    'GERMAN': 'de_rde',
-    'SPANISH': 'es_res',
-    'FRENCH': 'fr_rfr',
-    'ITALIAN': 'it_rit',
-    'PORTUGUESE': 'pt_rpt',
-    'ARABIC': 'ar_ril',
-    'INDIA': 'hi_rin',
-    'HINDI': 'hi_rin',
-    'POLISH': 'pl_rpl',
-    'RUSSIAN': 'ru_rru',
-    'DUTCH': 'nl_rnl',
-    'TURKISH': 'tr_rtr',
-    'BENGALI': 'bn_rbn',
-    'URDU': 'ur_rur',
-    'INDONESUAN': 'id_rid',
-    'PUNJABI': 'pa_rpa',
-    'THAI': 'th_rth',
-    'CZECK': 'cs_rcs',
-    'TRADITIONAL_CHINESE': 'zh_rtw',
-    'ROMANIAN': 'ro_rro',
-    'VIETNAMESE': 'vi_rvn',
-    'MALAYSIA': 'ms_rmy',
-    'GREEK': 'el',
+    'ARABIC': 'ar_ril', 
+    'BENGALI': 'bn_rbn', 
+    'CHINESE': 'zh_rcn', 
+    'CZECK': 'cs_rcs', 
+    'DUTCH': 'nl_rnl', 
+    'ENGLISH': 'en_rus', 
+    'FRENCH': 'fr_rfr', 
+    'GERMAN': 'de_rde', 
+    'HINDI': 'hi_rin', 
+    'INDIA': 'hi_rin', 
+    'INDONESUAN': 'in_rid', 
+    'ITALIAN': 'it_rit', 
+    'JAPANESE': 'ja_rjp', 
+    'KOREAN': 'ko_rkr', 
+    'POLISH': 'pl_rpl', 
+    'PORTUGUESE': 'pt_rpt', 
+    'PUNJABI': 'pa_rpa', 
+    'ROMANIAN': 'ro_rro', 
+    'RUSSIAN': 'ru_rru', 
+    'SPANISH': 'es_res', 
+    'THAI': 'th_rth', 
+    'TRADITIONAL_CHINESE': 'zh_rtw', 
+    'TURKISH': 'tr_rtr', 
+    'URDU': 'ur_rur', 
+    'VIETNAMESE': 'vi_rvn', 
+    'MALAYSIA': 'ms_rmy', 
+    'GREEK': 'el', 
+    'FARSI': 'fa_rir'
 }
 
 def process_yaml(yaml_data, folder_path):
@@ -102,6 +105,9 @@ class Autocfg(QObject):
         if language_id_mapping == None:
             language_id_mapping = language_id_map
 
+        global actual_language_map
+        actual_language_map = language_id_mapping
+
         pattern = re.compile(r'#define SCREEN_TITLE_MULTIPLE_(\w+)_LANGUAGE_SUPPORT\s+(\d+)')
 
         process_yaml_uncheck(yaml_data)
@@ -137,9 +143,12 @@ class Autocfg(QObject):
         Returns:
             str: 对应的语言ID，如果未找到则返回空字符串
         """
-        language_id = language_id_map.get(language_name.upper(), "")
+        # 使用实际加载的配置，如果不存在则使用默认配置
+        global actual_language_map
+        current_map = actual_language_map if actual_language_map is not None else language_id_map
+        language_id = current_map.get(language_name.upper(), "")
         return language_id
-    
+
     @pyqtSlot(result=str)
     def get_all_language_map(self):
         """
@@ -148,8 +157,11 @@ class Autocfg(QObject):
         Returns:
             str: YAML格式的语言映射字典字符串
         """
-        return yaml.dump(language_id_map, default_flow_style=False)
-    
+        # 使用实际加载的配置，如果不存在则使用默认配置
+        global actual_language_map
+        current_map = actual_language_map if actual_language_map is not None else language_id_map
+        return yaml.dump(current_map, default_flow_style=False)
+
     @pyqtSlot(str, result=str)
     def get_language_name_by_id(self, language_id):
         """
@@ -161,7 +173,11 @@ class Autocfg(QObject):
         Returns:
             str: 对应的语言名称，如果未找到则返回空字符串
         """
+        # 使用实际加载的配置，如果不存在则使用默认配置
+        global actual_language_map
+        current_map = actual_language_map if actual_language_map is not None else language_id_map
         # 创建反向映射字典（从语言ID到语言名称）
-        id_to_language_map = {v: k for k, v in language_id_map.items()}
+        id_to_language_map = {v: k for k, v in current_map.items()}
         language_name = id_to_language_map.get(language_id, "")
         return language_name
+    
