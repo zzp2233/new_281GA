@@ -706,12 +706,23 @@ compo_form_t *func_bt_form_create(void)
     {
         memset(title_buf,0,sizeof(title_buf));
         snprintf(title_buf,sizeof(title_buf),"%s",i18n[STR_VOICE_BT_NOT_CONNECT]);
+        memset(artist_buf,0,sizeof(artist_buf));
     }
     else if(title_size_leng==0)
     {
-        memset(title_buf,0,sizeof(title_buf));
-        snprintf(title_buf,sizeof(title_buf),"%s",i18n[STR_NOT_PLAYED]);
+        if(uteModuleMusicGetPlayerPaused())
+        {
+            memset(title_buf,0,sizeof(title_buf));
+            snprintf(title_buf,sizeof(title_buf),"%s",i18n[STR_NOT_PLAYED]);
+        }
+        else
+        {
+            memset(title_buf,0,sizeof(title_buf));
+            snprintf(title_buf,sizeof(title_buf),"%s",i18n[STR_PLAYING]);
+        }
+        memset(artist_buf,0,sizeof(artist_buf));
     }
+
     //新建窗体
     compo_form_t *frm = compo_form_create(true);
 
@@ -725,19 +736,18 @@ compo_form_t *func_bt_form_create(void)
     compo_picturebox_set_pos(bg_pic, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
 
     //歌名
-    compo_textbox_t *lyric_txt = compo_textbox_create(frm, BT_TITLE_BUF_LEN);
-    compo_textbox_set_location(lyric_txt, GUI_SCREEN_CENTER_X, 56, 320, widget_text_get_height());
-    compo_textbox_set_autoroll_mode(lyric_txt, TEXT_AUTOROLL_MODE_SROLL_CIRC);
-    compo_setid(lyric_txt, COMPO_ID_TXT_MUSIC_LYRIC);
-    compo_textbox_set(lyric_txt, title_buf);
-
-    compo_textbox_t *name_txt = compo_textbox_create(frm, BT_ARTIST_BUF_LEN);
-    compo_textbox_set_location(name_txt, GUI_SCREEN_CENTER_X, 108, 320, widget_text_get_height());
+    compo_textbox_t *name_txt = compo_textbox_create(frm, BT_TITLE_BUF_LEN);
+    compo_textbox_set_location(name_txt, GUI_SCREEN_CENTER_X, 56, 320, widget_text_get_height());
     compo_textbox_set_autoroll_mode(name_txt, TEXT_AUTOROLL_MODE_SROLL_CIRC);
     compo_setid(name_txt, COMPO_ID_TXT_MUSIC_NAME);
-    compo_textbox_set(name_txt, artist_buf);
-    compo_textbox_set_forecolor(name_txt, COLOR_GRAY);
-    compo_textbox_set_visible(name_txt, false);
+    compo_textbox_set(name_txt, title_buf);
+
+    compo_textbox_t *lyric_txt = compo_textbox_create(frm, BT_ARTIST_BUF_LEN);
+    compo_textbox_set_location(lyric_txt, GUI_SCREEN_CENTER_X, 108, 320, widget_text_get_height());
+    compo_textbox_set_autoroll_mode(lyric_txt, TEXT_AUTOROLL_MODE_SROLL_CIRC);
+    compo_setid(lyric_txt, COMPO_ID_TXT_MUSIC_LYRIC);
+    compo_textbox_set(lyric_txt, artist_buf);
+    compo_textbox_set_forecolor(lyric_txt, COLOR_GRAY);
 
     compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_13_MUSIC_PREVIOUS_SONG_BIN);///上一曲
     //if(!uteModuleCallBtIsConnected() && !ble_is_connect())
@@ -800,11 +810,11 @@ compo_form_t *func_bt_form_create(void)
     uint8_t vol = uteModuleMusicGetPlayerVolume() / 6;
     if(vol>16)vol=16;
 
-    compo_picturebox_t *pic = compo_picturebox_create(frm,UI_BUF_I341001_13_MUSIC_SOUND_BIN);
-    compo_picturebox_set_pos(pic,GUI_SCREEN_CENTER_X,394+4);
-    compo_picturebox_cut(pic,vol,17);
+    compo_picturebox_t *pic = compo_picturebox_create(frm, UI_BUF_I341001_13_MUSIC_SOUND_BIN);
+    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 394 + 4);
+    compo_picturebox_cut(pic, vol, 17);
     compo_picturebox_set_size(pic, 184, 8);
-    compo_setid(pic,COMPO_ID_SHAPE_MUSIC_VOL);
+    compo_setid(pic, COMPO_ID_SHAPE_MUSIC_VOL);
 
     if(sport_run_page)
     {
@@ -825,69 +835,85 @@ compo_form_t *func_bt_form_create(void)
 static void func_bt_music_refresh_disp(void)
 {
     f_bt_t *f_bt = (f_bt_t *)func_cb.f_cb;
-    compo_picturebox_t *picbg  = compo_getobj_byid(COMPO_ID_MUSIC_BG_FIG);
-    compo_picturebox_t *pic    = compo_getobj_byid(COMPO_ID_SHAPE_MUSIC_VOL);
-    compo_button_t *btn_play   = compo_getobj_byid(COMPO_ID_BTN_PLAY);
-    compo_button_t *btn_vol_up   = compo_getobj_byid(COMPO_ID_BTN_VOL_UP);
+    compo_picturebox_t *picbg = compo_getobj_byid(COMPO_ID_MUSIC_BG_FIG);
+    compo_picturebox_t *pic = compo_getobj_byid(COMPO_ID_SHAPE_MUSIC_VOL);
+    compo_button_t *btn_play = compo_getobj_byid(COMPO_ID_BTN_PLAY);
+    compo_button_t *btn_vol_up = compo_getobj_byid(COMPO_ID_BTN_VOL_UP);
     compo_button_t *btn_vol_down = compo_getobj_byid(COMPO_ID_BTN_VOL_DOWN);
-    compo_button_t *btn_next  = compo_getobj_byid(COMPO_ID_BTN_NEXT);
-    compo_button_t *btn_pre   = compo_getobj_byid(COMPO_ID_BTN_PREV);
-    compo_textbox_t *tilte_txt = compo_getobj_byid(COMPO_ID_TXT_MUSIC_LYRIC);
-    compo_textbox_t *tilte_art_txt = compo_getobj_byid(COMPO_ID_TXT_MUSIC_NAME);
+    compo_button_t *btn_next = compo_getobj_byid(COMPO_ID_BTN_NEXT);
+    compo_button_t *btn_pre = compo_getobj_byid(COMPO_ID_BTN_PREV);
+    compo_textbox_t *tilte_txt = compo_getobj_byid(COMPO_ID_TXT_MUSIC_NAME);
+    compo_textbox_t *tilte_art_txt = compo_getobj_byid(COMPO_ID_TXT_MUSIC_LYRIC);
 
     char title_buf[BT_TITLE_BUF_LEN] = {0};
     char artist_buf[BT_ARTIST_BUF_LEN] = {0};
-    uint16_t title_size_leng  = 0;
+    uint16_t title_size_leng = 0;
     uint16_t artist_size_leng = 0;
-    uteModuleMusicGetPlayerTitle((uint8_t *)title_buf,&title_size_leng);
-    uteModuleMusicGetPlayerArtistSize((uint8_t *)artist_buf,&artist_size_leng);
-    // printf("name:%s [%d] name_old:%s\n",title_buf,f_bt->title_buf_old,title_size_leng);
-    if(strcmp(artist_buf, f_bt->artist_buf_old) != 0 || artist_size_leng == 0) //歌手刷新
-    {
-        memcpy(f_bt->artist_buf_old, artist_buf, BT_ARTIST_BUF_LEN);
-        compo_textbox_set(tilte_art_txt, artist_buf);
-        compo_textbox_set_visible(tilte_art_txt, true);
-    }
 
-    if(!bt_a2dp_profile_completely_connected() && !ble_is_connect())
+    if (!bt_a2dp_profile_completely_connected() && !ble_is_connect())
     {
         compo_textbox_set(tilte_txt, i18n[STR_VOICE_BT_NOT_CONNECT]);
-        compo_textbox_set_visible(tilte_art_txt, false);
+        compo_textbox_set(tilte_art_txt, i18n[STR_NULL]);
     }
-    else if(strcmp(title_buf, f_bt->title_buf_old) != 0 || title_size_leng == 0) //歌名刷新
+    else
     {
-        memcpy(f_bt->title_buf_old, title_buf, BT_TITLE_BUF_LEN);
-        compo_textbox_set(tilte_txt, title_buf);
-        if(title_size_leng == 0)
+        uteModuleMusicGetPlayerTitle((uint8_t *)title_buf, &title_size_leng);
+        uteModuleMusicGetPlayerArtistSize((uint8_t *)artist_buf, &artist_size_leng);
+
+        if (title_size_leng == 0)
         {
-            compo_textbox_set(tilte_txt, i18n[STR_NOT_PLAYED]);
-            compo_textbox_set_visible(tilte_art_txt, false);
+            if (uteModuleMusicGetPlayerPaused())
+            {
+                compo_textbox_set(tilte_txt, i18n[STR_NOT_PLAYED]);
+            }
+            else
+            {
+                compo_textbox_set(tilte_txt, i18n[STR_PLAYING]);
+            }
+            compo_textbox_set(tilte_art_txt, i18n[STR_NULL]);
+        }
+        else
+        {
+            if (strcmp(title_buf, f_bt->title_buf_old) != 0)
+            {
+                memcpy(f_bt->title_buf_old, title_buf, BT_TITLE_BUF_LEN);
+                compo_textbox_set(tilte_txt, title_buf);
+            }
+
+            if (strcmp(artist_buf, f_bt->artist_buf_old) != 0 || artist_size_leng == 0)
+            {
+                memcpy(f_bt->artist_buf_old, artist_buf, BT_ARTIST_BUF_LEN);
+                compo_textbox_set(tilte_art_txt, artist_buf);
+            }
         }
     }
 
-    if(!bt_a2dp_profile_completely_connected() && !ble_is_connect())
+    if (!bt_a2dp_profile_completely_connected() && !ble_is_connect())
     {
-        compo_button_set_bgimg(btn_play, UI_BUF_I341001_13_MUSIC_PLAY_NOT_CONNECTED_BIN);///灰色的暂停按钮
-        compo_button_set_bgimg(btn_vol_up, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MAX_01_BIN);///灰色的音量+
-        compo_button_set_bgimg(btn_vol_down, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MIN_01_BIN);///灰色的音量-
+        compo_button_set_bgimg(btn_play, UI_BUF_I341001_13_MUSIC_PLAY_NOT_CONNECTED_BIN);     /// 灰色的暂停按钮
+        compo_button_set_bgimg(btn_vol_up, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MAX_01_BIN);   /// 灰色的音量+
+        compo_button_set_bgimg(btn_vol_down, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MIN_01_BIN); /// 灰色的音量-
         compo_picturebox_set(picbg, UI_BUF_I341001_13_MUSIC_BG1_BIN);
         compo_button_set_alpha(btn_pre, 120);
         compo_button_set_alpha(btn_next, 120);
     }
     else
     {
-        compo_button_set_bgimg(btn_play,!uteModuleMusicGetPlayerPaused() ? UI_BUF_I341001_13_MUSIC_PLAY_BIN : UI_BUF_I341001_13_MUSIC_PAUSE_BIN);///暂停 播放
-        compo_button_set_bgimg(btn_vol_up, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MAX_00_BIN);///音量+
-        compo_button_set_bgimg(btn_vol_down, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MIN_00_BIN);///音量-
+        compo_button_set_bgimg(btn_play, !uteModuleMusicGetPlayerPaused() ? UI_BUF_I341001_13_MUSIC_PLAY_BIN : UI_BUF_I341001_13_MUSIC_PAUSE_BIN); /// 暂停 播放
+        compo_button_set_bgimg(btn_vol_up, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MAX_00_BIN);                                                        /// 音量+
+        compo_button_set_bgimg(btn_vol_down, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MIN_00_BIN);                                                      /// 音量-
         compo_picturebox_set(picbg, UI_BUF_I341001_13_MUSIC_BG_BIN);
         compo_button_set_alpha(btn_pre, 255);
         compo_button_set_alpha(btn_next, 255);
     }
+
     uint8_t vol = uteModuleMusicGetPlayerVolume() / 6;
-    if(vol>16)vol=16;
-    compo_picturebox_cut(pic,vol,17);
+    if (vol > 16)
+        vol = 16;
+    compo_picturebox_cut(pic, vol, 17);
     compo_picturebox_set_size(pic, 184, 8);
 }
+
 static void func_bt_button_release_handle()
 {
 }
