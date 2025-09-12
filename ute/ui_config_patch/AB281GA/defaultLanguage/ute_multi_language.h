@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-09-11 16:14:09
+*@date   2025-09-12 12:47:51
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -65,7 +65,7 @@ enum
     STR_STOP_WATCH_RECORD, // 秒表记录
     STR_CAMERA, // 遥控拍照
     STR_VOICE_ASSISTANT, // 语音助手
-    STR_FIND_PHONE, // 查找手机
+    STR_FIND_PHONE, // 找手机
     STR_GAME, // 游戏
     STR_SETTING, // 设置
     STR_SETTING_LIGHT, // 显示与亮度
@@ -87,11 +87,8 @@ enum
     STR_LANGUAGE_ENG, // English
     STR_LANGUAGE_FN, // Français
     STR_LANGUAGE_RU, // Русский
-    STR_LANGUAGE_JP, // 日語
     STR_BEATHER_DURATION, // 呼吸时长
     STR_CUSTOM_TIME, // 时间
-    STR_SETTING_CALENDAR, // 日历
-    STR_SETTING_PASSWORD, // 密码
     STR_SETTING_ABOUT, // 关于
     STR_SETTING_RESTART, // 重启
     STR_SETTING_RSTFY, // 恢复出厂
@@ -103,8 +100,6 @@ enum
     STR_FLASHLIGHT, // 手电筒
     STR_STYLE, // 主题
     STR_VOICE, // 语音助手
-    STR_CALENDAR, // 日历
-    STR_LATEST_APP, // 最近应用
     STR_CALORIE, // 热量
     STR_STEPS, // 步数
     STR_DISTANCE, // 距离
@@ -140,7 +135,6 @@ enum
     STR_STYLE_GRID_1, // 网格
     STR_STYLE_HONEYCOMB, // 蜂窝
     STR_STYLE_LIST_1, // 列表
-    STR_STYLE_SKYRER, // 天圆地方
     STR_STYLE_WATERFALL, // 瀑布
     STR_DEV_NEME, // 设备名称
     STR_BLE_MAC, // Mac地址
@@ -209,11 +203,9 @@ enum
     STR_CALENDAR_SIX, // 六
     STR_CALENDAR_SEVEN, // 日
     STR_MORE, // 更多
-    STR_COMMON_APP, // 常用应用
     STR_ITALY, // Italiano
     STR_GERMAN, // Deutsch
     STR_ARABIC, // العربية
-    STR_APP_DOWNLOAD, // 扫码下载APP或扫码配对
     STR_BLOOD_OXYGEN, // 血氧
     STR_ALTITUDE, // 海拔
     STR_SOOTHING, // 舒缓
@@ -226,17 +218,14 @@ enum
     STR_MIN_JOINT, // ##分钟
     STR_SECOND_JOINT, // ##秒
     STR_ADD_CLOCK, // 添加闹钟
-    STR_TRADITIONAL_CHINESE, // 繁体中文
     STR_TO_DAY, // 今天
     STR_END, // 结束
-    STR_NO_GET_WEATHER, // 未获取到天气，请连接APP后重试。
     STR_CONTINUE, // 继续
     STR_UPGRADING, // 升级中...
     STR_UPDATED, // 升级成功
     STR_UPDATE_FAILED, // 升级失败
     STR_APP_AGIAN, // 请连接“oraimo health App”重试
     STR_WATCH_RESTART, // 手表即将进入重启
-    STR_UP_WATCHING, // 表盘正在传输中，请保持APP和设备连接
     STR_NO_CONTACTS, // 无联系人
     STR_BREATHE_FINISH, // 训练完成
     STR_BREATHE_TIME, // 训练时长
@@ -265,13 +254,8 @@ enum
     STR_SOS, // SOS
     STR_RESTING_HEART, // 静息心率
     STR_WEEK7_HEART, // 最近七天平均静息心率
-    STR_HEART_ABOUT, // 静息心率指在清醒、不活动的安静状态下，每分钟心跳次数，是衡量心脏健康的重要指标之一。可选择在清晨清醒后安静状态下测量，理想的静息心率是50~80次/分钟。静息心率不在理想范围内的人，发生心血管疾病的概率较高。可通过参加各种适宜强度的运动，使静息心率趋于理想。测量结果仅供参考，不作为医疗诊断依据。
-    STR_OXYGEN_ABOUT_1, // 血氧饱和度（SpO2）是血液中氧合血红蛋白（HbO2）的容量占全部血红蛋白的百分比，是维持人体正常机制的重要生理参数。
-    STR_OXYGEN_ABOUT_2, // 1.本设备支持血氧测量范围为70%—100%。2.请在穿戴设备上启动血氧测量。为确保测量数据准确，须按佩戴指引进行测量。3.受某些外界因素（血流灌注低、手臂毛发多、有纹身、低温等）影响，测量精度可能下降。4.测量结果仅供参考，不作为医疗诊断依据。
     STR_DO_DELAY_CLOCK, // 是否删除闹钟
     STR_ADD_CLOCK_NO_MORE, // 当前添加闹钟个数已达上限
-    STR_STEP_DETAILS, // 步数详情
-    STR_WEEK_STEP, // 本周步数
     STR_SYSTEM_SET, // 系统菜单
     STR_UV, // 紫外线指数
     STR_UV_VERY_WEAK, // 很弱
@@ -281,8 +265,6 @@ enum
     STR_UV_VERY_STRONG, // 很强
     STR_HUMIDITY, // 湿度
     STR_FUTURE_WEATHER, // 未来天气
-    STR_CALL_CLOSED_IS_OPEN, // 呼叫开关已禁用，您想打开它吗？
-    STR_WATCHFACE_AND_THEME, // 表盘&主题
     STR_DIAL_SOS, // 拨打SOS？
     STR_INDONESUAN, // Indonesia
     STR_MALAYSIA, // Melayu
@@ -290,13 +272,6 @@ enum
     STR_LOW_BATTERY_MODE, // 电量低于##%
     STR_SILENT_MODE_PROMAT, // 在静音模式,来电、闹钟无铃声提醒。
     STR_BREATHE_EXPLAIN, // 请保持静止，将注意力集中在呼吸上。
-    STR_MOOD_EXPLAIN1, // 压力在心理学上指精神上束缚和紧张的感受，适当压力有助于提高工作和学习的效率，压力过大则会影响到身心健康。压力指标是通过心率变异性(HRV)的数值变化进行计算，用来评定身体状态改变的指标。
-    STR_POSITIVE, // 积极
-    STR_CALM, // 平和
-    STR_NEGATIVE, // 消极
-    STR_MOOD_EXPLAIN2, // 测量通知 1. 设备支持的测量范围:正静和负。
-    STR_PRESSURE_EXPLAIN1, // 压力在心理学上指精神上束缚和紧张的感受，适当压力有助于提高工作和学习的效率，压力过大则会影响到身心健康。压力指标是通过心率变异性(HRV)的数值变化进行计算，用来评定身体状态改变的指标。
-    STR_PRESSURE_EXPLAIN2, // 1.本设备支持测量范围为1-99。2.请确保手环佩戴在距离腕骨一指处，不要太靠下，并系紧表带。3.测量过程中请尽可能保持静止，保持表盘朝上。4.处于运动状态和佩戴部位频繁活动时，会影响测量的准确性。5.测量结果仅供参考，不作为医疗诊断依据。
     STR_RELAXED, // 放松
     STR_NORMAL, // 正常
     STR_MEDIUM, // 中等
