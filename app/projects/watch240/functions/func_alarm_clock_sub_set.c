@@ -3719,7 +3719,10 @@ static void func_alarm_clock_sub_set_button_click(void)
                            0,
                            0);
 #if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
-                uteModuleSystemtimeStartSendAllAlarmData();
+                if(ble_is_connect())
+                {
+                    uteModuleSystemtimeStartSendAllAlarmData();
+                }
 #endif
                 func_cb.sta = FUNC_ALARM_CLOCK_SUB_EDIT;
                 break;
@@ -3731,6 +3734,7 @@ static void func_alarm_clock_sub_set_button_click(void)
                        sys_cb.alarm_edit_min,
                        0,
                        0);
+            printf("czh line %d\n",__LINE__);
             uteTaskGuiStartScreen(FUNC_ALARM_CLOCK_SUB_REPEAT, 0, __func__);
             break;
         default:
@@ -6903,6 +6907,10 @@ static void func_alarm_clock_sub_set_enter(void)
 //退出闹钟设置功能
 static void func_alarm_clock_sub_set_exit(void)
 {
+    if(!uteModuleSystemtimeGetAlarmCycle(sys_cb.alarm_edit_idx))
+    {
+        uteModuleSystemtimeDeleteAlarm(sys_cb.alarm_edit_idx);
+    }
     func_cb.last = FUNC_ALARM_CLOCK_SUB_SET;
 }
 

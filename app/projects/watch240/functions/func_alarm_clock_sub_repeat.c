@@ -527,7 +527,10 @@ static void func_alarm_clock_sub_repeat_button_click(void)
                            0,
                            0);
 #if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
-                uteModuleSystemtimeStartSendAllAlarmData();
+                if(ble_is_connect())
+                {
+                    uteModuleSystemtimeStartSendAllAlarmData();
+                }
 #endif
                 func_cb.sta = FUNC_ALARM_CLOCK_SUB_EDIT;
                 break;
@@ -535,7 +538,10 @@ static void func_alarm_clock_sub_repeat_button_click(void)
 //            printf("hour:%d min:%d\n",sys_cb.alarm_edit_hour,sys_cb.alarm_edit_min);
             ALARM_SET(sys_cb.alarm_edit_idx, true, sys_cb.alarm_edit_cycle, sys_cb.alarm_edit_hour, sys_cb.alarm_edit_min, 0, 0);
 #if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
-            uteModuleSystemtimeStartSendAllAlarmData();
+            if(ble_is_connect())
+            {
+                uteModuleSystemtimeStartSendAllAlarmData();
+            }
 #endif
 #if UTE_MODULE_SCREENS_ALARM_SUPPORT
             func_cb.sta = FUNC_ALARM_CLOCK;
