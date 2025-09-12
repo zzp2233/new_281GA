@@ -1601,11 +1601,11 @@ void app_ute_msg_pop_up(uint8_t index)
         memset(tmp_msg, '\0', sizeof(tmp_msg));
         memcpy(tmp_msg, msg, strlen(msg));
         //消息内容超过UTE_NOTIFY_MSG_CONTENT_MAX_SIZE补充省略号
-        if (strlen(msg) >= UTE_NOTIFY_MSG_CONTENT_MAX_SIZE-2)
-        {
-            memset(&tmp_msg[strlen(msg)], '.', 3);
-            tmp_msg[strlen(msg)+3] = '\0';
-        }
+//        if (strlen(msg) >= UTE_NOTIFY_MSG_CONTENT_MAX_SIZE-2)
+//        {
+//            memset(&tmp_msg[strlen(msg)], '.', 3);
+//            tmp_msg[strlen(msg)+3] = '\0';
+//        }
 
         uint8_t hour=ute_msg->historyNotify[0].hour;/*!系统时间，24小时格式的小时格式，数值为0~23 */
         uint8_t min =ute_msg->historyNotify[0].min ;/*!系统时间，分钟，数值为0~59 */

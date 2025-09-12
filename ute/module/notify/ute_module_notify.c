@@ -242,34 +242,33 @@ void uteModuleNotifyNotifycationHandlerMsg(void)
     {
         if(uteModuleNotifyData.currNotify.size >= UTE_NOTIFY_MSG_CONTENT_MAX_SIZE)
         {
-            memcpy(&utf8StrTemp[0],&uteModuleNotifyData.currNotify.content[0],UTE_NOTIFY_MSG_CONTENT_MAX_SIZE);
-            memset(&uteModuleNotifyData.currNotify.content[0],0,UTE_NOTIFY_MSG_CONTENT_MAX_SIZE);
-            uteModuleCharencodeGetUtf8String(&utf8StrTemp[0],UTE_NOTIFY_MSG_CONTENT_MAX_SIZE,&uteModuleNotifyData.currNotify.content[0],&uteModuleNotifyData.currNotify.size);
+            uteModuleCharencodeGetUtf8String(&uteModuleNotifyData.currNotify.content[0],UTE_NOTIFY_MSG_CONTENT_MAX_SIZE - 4,&utf8StrTemp[0],&utf8StrLen);
+
+            if (utf8StrLen < uteModuleNotifyData.currNotify.size)
+            {
+                strncat(utf8StrTemp, "...", 3);
+                utf8StrLen += 3;
+            }
+            memset(uteModuleNotifyData.currNotify.content,0,UTE_NOTIFY_MSG_CONTENT_MAX_SIZE);
+            memcpy(&uteModuleNotifyData.currNotify.content[0],&utf8StrTemp[0],utf8StrLen);
         }
     }
     else
     {
-        if(uteModuleNotifyData.currNotify.size>=(UTE_NOTIFY_MSG_CONTENT_MAX_SIZE-6))
-        {
-            memcpy(&uteModuleNotifyData.currNotify.content[(UTE_NOTIFY_MSG_CONTENT_MAX_SIZE-6)],"\x00\x2e\x00\x2e\x00\x2e",6);
-            uteModuleNotifyData.currNotify.size = UTE_NOTIFY_MSG_CONTENT_MAX_SIZE;
-        }
         UTE_MODULE_LOG(UTE_LOG_NOTIFY_LVL, "%s,", __func__);
         UTE_MODULE_LOG_BUFF(UTE_LOG_NOTIFY_LVL,&uteModuleNotifyData.currNotify.content[0],uteModuleNotifyData.currNotify.size);
 
-        uteModuleCharencodeUnicodeConversionUtf8(uteModuleNotifyData.currNotify.content,uteModuleNotifyData.currNotify.size,utf8StrTemp,&utf8StrLen,UTE_NOTIFY_MSG_CONTENT_MAX_SIZE);
+        bool State = uteModuleCharencodeUnicodeConversionUtf8(uteModuleNotifyData.currNotify.content,uteModuleNotifyData.currNotify.size,utf8StrTemp,&utf8StrLen,UTE_NOTIFY_MSG_CONTENT_MAX_SIZE - 4);
+        if (State)
+        {
+            strncat(utf8StrTemp, "...", 3);
+            utf8StrLen += 3;
+        }
 
         memset(uteModuleNotifyData.currNotify.content,0,UTE_NOTIFY_MSG_CONTENT_MAX_SIZE);
 
-        if (utf8StrLen <= UTE_NOTIFY_MSG_CONTENT_MAX_SIZE)
-        {
-            memcpy(uteModuleNotifyData.currNotify.content,utf8StrTemp,utf8StrLen);
-            uteModuleNotifyData.currNotify.size = utf8StrLen;
-        }
-        else
-        {
-            uteModuleCharencodeGetUtf8String(&utf8StrTemp[0],UTE_NOTIFY_MSG_CONTENT_MAX_SIZE,&uteModuleNotifyData.currNotify.content[0],&uteModuleNotifyData.currNotify.size);
-        }
+        memcpy(uteModuleNotifyData.currNotify.content,utf8StrTemp, utf8StrLen);
+        uteModuleNotifyData.currNotify.size = utf8StrLen;
 
         UTE_MODULE_LOG(UTE_LOG_NOTIFY_LVL,"%s,currNotify.size=%d",__func__,uteModuleNotifyData.currNotify.size);
         UTE_MODULE_LOG_BUFF(UTE_LOG_NOTIFY_LVL,&uteModuleNotifyData.currNotify.content[0],uteModuleNotifyData.currNotify.size);
