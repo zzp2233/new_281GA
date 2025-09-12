@@ -231,7 +231,12 @@ void ble_ams_entity_update_callback(uint8_t event_id, uint8_t attribute_id, uint
                     {
                         ble_ams_sta_update_cb(BLE_AMS_STA_UPDATE_ARTIST, (char *)value, size);
                     }
-                    uteModuleMusicSetPlayerArtist(value, size);
+#if BT_ID3_TAG_EN
+                    if (!bt_a2dp_profile_completely_connected())
+#endif
+                    {
+                        uteModuleMusicSetPlayerArtist(value, size);
+                    }
                     break;
 
                 case AMS_TRACK_ATT_ID_ALBUM:
@@ -246,7 +251,12 @@ void ble_ams_entity_update_callback(uint8_t event_id, uint8_t attribute_id, uint
                     {
                         ble_ams_sta_update_cb(BLE_AMS_STA_UPDATE_TITLE, (char *)value, size);
                     }
-                    uteModuleMusicSetPlayerTitle(value, size);
+#if BT_ID3_TAG_EN
+                    if (!bt_a2dp_profile_completely_connected())
+#endif
+                    {
+                        uteModuleMusicSetPlayerTitle(value, size);
+                    }
                     break;
 
                 case AMS_TRACK_ATT_ID_DURATION:

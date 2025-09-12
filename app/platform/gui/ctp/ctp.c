@@ -91,9 +91,6 @@ void ctp_int_isr(void)
     }
 }
 
-AT(.com_rodata)
-const char ctp_cb_cnt[] = "%d: %d\n";
-
 //处理TP的消息
 AT(.com_text.ctp)
 void ctp_msg_deal(bool press)
@@ -121,7 +118,6 @@ void ctp_msg_deal(bool press)
             case CTP_STA_MOV_SHORT:
                 if (ctp_cb.sta == CTP_STA_PRESS)
                 {
-                    printf(ctp_cb_cnt, ctp_cb.cnt, tick_get());
                     ctp_cb.cnt++;
                     if (ctp_cb.cnt >= CTP_CNT_LONG)
                     {

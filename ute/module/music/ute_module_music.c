@@ -178,14 +178,21 @@ uint8_t uteModuleMusicGetPlayerVolume(void)
 *@author        zn.zeng
 *@date        2021-11-20
 */
-void uteModuleMusicSetPlayerArtist(uint8_t *data,uint16_t size)
+void uteModuleMusicSetPlayerArtist(uint8_t *data, uint16_t size)
 {
     uteModulePlatformTakeMutex(uteModuleMusicMute);
-    memset(&uteModuleMusicData.playerArtist[0],0,UTE_MUSIC_ARTLIST_MAX_SIZE);
-    uteModuleMusicData.playerArtistSize = size > UTE_MUSIC_ARTLIST_MAX_SIZE - 1 ? UTE_MUSIC_ARTLIST_MAX_SIZE - 1 : size;
-    memcpy(&uteModuleMusicData.playerArtist[0],data,uteModuleMusicData.playerArtistSize);
-    UTE_MODULE_LOG(UTE_LOG_MUSIC_LVL,"%s,artist:", __func__);
-    UTE_MODULE_LOG_BUFF(UTE_LOG_MUSIC_LVL,&uteModuleMusicData.playerArtist[0],uteModuleMusicData.playerArtistSize);
+    memset(&uteModuleMusicData.playerArtist[0], 0, UTE_MUSIC_ARTLIST_MAX_SIZE);
+    if (data == NULL || size == 0)
+    {
+        uteModuleMusicData.playerArtistSize = 0;
+    }
+    else
+    {
+        uteModuleMusicData.playerArtistSize = size > UTE_MUSIC_ARTLIST_MAX_SIZE - 1 ? UTE_MUSIC_ARTLIST_MAX_SIZE - 1 : size;
+        uteModuleCharencodeGetUtf8String(data, size, &uteModuleMusicData.playerArtist[0], &uteModuleMusicData.playerArtistSize);
+    }
+    UTE_MODULE_LOG(UTE_LOG_MUSIC_LVL, "%s,artist:", __func__);
+    UTE_MODULE_LOG_BUFF(UTE_LOG_MUSIC_LVL, &uteModuleMusicData.playerArtist[0], uteModuleMusicData.playerArtistSize);
     uteModulePlatformGiveMutex(uteModuleMusicMute);
 }
 
@@ -200,20 +207,28 @@ void uteModuleMusicSetPlayerArtist(uint8_t *data,uint16_t size)
 void uteModuleMusicSetPlayerTitle(uint8_t *data, uint16_t size)
 {
     uteModulePlatformTakeMutex(uteModuleMusicMute);
-    uteModuleMusicData.playerTitleSize = size > UTE_MUSIC_TITLE_MAX_SIZE - 1 ? UTE_MUSIC_TITLE_MAX_SIZE - 1 : size;
-#if BT_ID3_TAG_EN // 防止切换歌曲后歌手信息没更新
-    if (memcmp(uteModuleMusicData.playerTitle, data, uteModuleMusicData.playerTitleSize))
+    if (data == NULL || size == 0)
     {
-        uteModuleMusicData.playerArtistSize = 0;
+        memset(&uteModuleMusicData.playerTitle[0], 0, UTE_MUSIC_TITLE_MAX_SIZE);
+        uteModuleMusicData.playerTitleSize = 0;
         memset(&uteModuleMusicData.playerArtist[0], 0, UTE_MUSIC_ARTLIST_MAX_SIZE);
-        if (bt_a2dp_profile_completely_connected())
-        {
-            bt_music_get_id3_tag();
-        }
+        uteModuleMusicData.playerArtistSize = 0;
     }
+    else
+    {
+        uteModuleMusicData.playerTitleSize = size > UTE_MUSIC_TITLE_MAX_SIZE - 1 ? UTE_MUSIC_TITLE_MAX_SIZE - 1 : size;
+#if 0//BT_ID3_TAG_EN // 防止切换歌曲后歌手信息没更新
+        if (memcmp(uteModuleMusicData.playerTitle, data, uteModuleMusicData.playerTitleSize))
+        {
+            if (bt_a2dp_profile_completely_connected())
+            {
+                bt_music_get_id3_tag();
+            }
+        }
 #endif
-    memset(&uteModuleMusicData.playerTitle[0], 0, UTE_MUSIC_TITLE_MAX_SIZE);
-    memcpy(&uteModuleMusicData.playerTitle[0], data, uteModuleMusicData.playerTitleSize);
+        memset(&uteModuleMusicData.playerTitle[0], 0, UTE_MUSIC_TITLE_MAX_SIZE);
+        uteModuleCharencodeGetUtf8String(data, size, &uteModuleMusicData.playerTitle[0], &uteModuleMusicData.playerTitleSize);
+    }
     UTE_MODULE_LOG(UTE_LOG_MUSIC_LVL, "%s,title:", __func__);
     UTE_MODULE_LOG_BUFF(UTE_LOG_MUSIC_LVL, &uteModuleMusicData.playerTitle[0], uteModuleMusicData.playerTitleSize);
     uteModulePlatformGiveMutex(uteModuleMusicMute);

@@ -2172,7 +2172,12 @@ void uteModuleProtocolMusicCtrl(uint8_t*receive,uint8_t length)
             musicData.androidCrc^=receive[i];
         }
         uteModuleMusicSetPlayerData(musicData);
-        uteModuleMusicSetPlayerArtist(&receive[2],length-2);
+#if BT_ID3_TAG_EN
+        if (!bt_a2dp_profile_completely_connected())
+#endif
+        {
+            uteModuleMusicSetPlayerArtist(&receive[2],length-2);
+        }
     }
     else if(receive[1]==0x05)
     {
@@ -2189,7 +2194,12 @@ void uteModuleProtocolMusicCtrl(uint8_t*receive,uint8_t length)
             musicData.androidCrc^=receive[i];
         }
         uteModuleMusicSetPlayerData(musicData);
-        uteModuleMusicSetPlayerTitle(&receive[3],length-3);
+#if BT_ID3_TAG_EN
+        if (!bt_a2dp_profile_completely_connected())
+#endif
+        {
+            uteModuleMusicSetPlayerTitle(&receive[3],length-3);
+        }
     }
     else if(receive[1]==0xfa)
     {
