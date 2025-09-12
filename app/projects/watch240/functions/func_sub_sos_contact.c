@@ -146,7 +146,7 @@ compo_form_t *func_sos_book_form_create(void)
     compo_setid(picDis, PIC_ID_DISCONNECT);
 
     compo_textbox_t *txt = compo_textbox_create(frm, strlen(i18n[STR_ADDRESS_BOOK_SYNC]));
-    compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT*3/4, 320, 110);
+    compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT*3/4, 320, 116);
     compo_textbox_set_visible(txt, false);
     compo_textbox_set_multiline(txt, true);
     widget_text_set_ellipsis(txt->txt, false);      //避免既有滚动又有省略号的情况
@@ -217,15 +217,16 @@ void func_sos_book_icon_click(void)
     }
     else
     {
-        if (bt_is_connected())
-        {
-            memset(sys_cb.outgoing_number, 0, 16);
-            for (i = 0; i < 16; i++)
-            {
-                sys_cb.outgoing_number[i] = address_book_tbl[icon_idx].numberAscii[i];
-            }
-            bt_call_redial_number();
-        }
+        uteTaskGuiStartScreen(FUNC_SUB_SOS, 0, __func__);
+//        if (bt_is_connected())
+//        {
+//            memset(sys_cb.outgoing_number, 0, 16);
+//            for (i = 0; i < 16; i++)
+//            {
+//                sys_cb.outgoing_number[i] = address_book_tbl[icon_idx].numberAscii[i];
+//            }
+//            bt_call_redial_number();
+//        }
     }
 }
 

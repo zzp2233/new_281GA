@@ -720,7 +720,7 @@ compo_form_t *func_bt_form_create(void)
 //    compo_form_set_title(frm, i18n[STR_MUSIC]);
 
     //bg
-    compo_picturebox_t *bg_pic = compo_picturebox_create(frm, UI_BUF_I341001_13_MUSIC_BG1_BIN);
+    compo_picturebox_t *bg_pic = compo_picturebox_create(frm, (!bt_a2dp_profile_completely_connected() && !ble_is_connect()) ? UI_BUF_I341001_13_MUSIC_BG1_BIN : UI_BUF_I341001_13_MUSIC_BG_BIN);
     compo_setid(bg_pic, COMPO_ID_MUSIC_BG_FIG);
     compo_picturebox_set_pos(bg_pic, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
 

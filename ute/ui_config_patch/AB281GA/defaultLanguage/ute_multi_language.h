@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-09-08 17:30:39
+*@date   2025-09-11 16:14:09
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -567,6 +567,7 @@ enum
     STR_RECORD, // 无记录
     STR_WEAR_DETECTION, // 请正确佩戴手表，保证心率正常检测
     STR_WHEN_ENABLED, // 开启后，用手掌覆盖并接触屏幕，屏幕会熄灭。
+    STR_SOS_AUTO, // 8s后自动拨打
 };
 
 extern const char * const *i18n;

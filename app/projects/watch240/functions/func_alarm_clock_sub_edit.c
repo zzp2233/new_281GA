@@ -1326,6 +1326,7 @@ static func_alarm_sub_edithour_format_t func_alarm_sub_edit_convert_to_12hour(s8
 #define WEEK_LOCATION_X  (-133)
 #define WEEK_LOCATION_Y  (38)
 #define WEEK_SPACING_X   (38)
+static bool isData = false;
 compo_form_t *func_alarm_clock_sub_edit_form_create(void)
 {
     char str_buff[50];
@@ -1450,9 +1451,6 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
         }
     }
 #define MOVE_Y 130
-    compo_button_t * btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_DETELE_BIN);///删除按钮
-    compo_button_set_pos(btn_ok,GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT-gui_image_get_size(UI_BUF_I341001_20_ALARM_CLOCK_DETELE_BIN).hei/2-20 + MOVE_Y * 2);
-    compo_setid(btn_ok,COMPO_ID_BTN_DEL);
 
     shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
     compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,203 + MOVE_Y,320,2);
@@ -1464,10 +1462,6 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
 
     compo_cardbox_icon_set_pos(cardbox,0,150,-16);
     compo_cardbox_icon_set(cardbox, 0,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
-
-    shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
-    compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,203 + MOVE_Y * 2,320,2);
-    compo_shape_set_color(shape,make_color(50,50,50));
 
     compo_textbox_t* textbox = compo_textbox_create_for_page(frm,cardbox->page,strlen(i18n[STR_TAG]));
     compo_textbox_set_pos(textbox, WEEK_LOCATION_X-8, -30);
@@ -1483,31 +1477,47 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
     compo_cardbox_set_pos(cardbox,GUI_SCREEN_CENTER_X,84+58+116 + MOVE_Y * 2);
     compo_setid(cardbox, COMPO_ID_CARD_SET_CONFIRE);
 
-    compo_cardbox_icon_set_pos(cardbox,0,150,-16);
-    compo_cardbox_icon_set(cardbox, 0,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
-
-    textbox = compo_textbox_create_for_page(frm,cardbox->page,strlen(i18n[STR_DECLARE]));
-    compo_textbox_set_pos(textbox, WEEK_LOCATION_X-8, -30);
-    compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set(textbox,i18n[STR_DECLARE]);
 
     memset(str_buff,0,sizeof(str_buff));
     u8 data_len = 200;
-    char* data = ab_zalloc(sizeof(char) * data_len);
+    char data[200] = {0};//ab_zalloc(sizeof(char) * data_len);
     uteModuleSystemtimeGetAlarmLableData(data,&data_len,sys_cb.alarm_edit_idx);
+
     if(data_len && data != NULL)
     {
+        isData = true;
+
+        shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+        compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,203 + MOVE_Y * 2,320,2);
+        compo_shape_set_color(shape,make_color(50,50,50));
+
+        compo_cardbox_icon_set_pos(cardbox,0,150,-16);
+        compo_cardbox_icon_set(cardbox, 0,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
+
+        textbox = compo_textbox_create_for_page(frm,cardbox->page,strlen(i18n[STR_DECLARE]));
+        compo_textbox_set_pos(textbox, WEEK_LOCATION_X-8, -30);
+        compo_textbox_set_align_center(textbox, false);
+        compo_textbox_set(textbox,i18n[STR_DECLARE]);
+
         snprintf(str_buff, sizeof(str_buff), "%s\0",data);
+        compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,20,300,34);
+        compo_cardbox_text_set_align_center(cardbox,0, false);
+        compo_cardbox_text_set(cardbox,0,str_buff);
+
+        compo_button_t * btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_DETELE_BIN);///删除按钮
+        compo_button_set_pos(btn_ok,GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT-gui_image_get_size(UI_BUF_I341001_20_ALARM_CLOCK_DETELE_BIN).hei/2-20 + MOVE_Y * 2);
+        compo_setid(btn_ok,COMPO_ID_BTN_DEL);
+
     }
     else
     {
-        snprintf(str_buff, sizeof(str_buff), "...");
+        isData = false;
+        compo_cardbox_set_visible(cardbox,false);
+        compo_button_t * btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_DETELE_BIN);///删除按钮
+        compo_button_set_pos(btn_ok,GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT-gui_image_get_size(UI_BUF_I341001_20_ALARM_CLOCK_DETELE_BIN).hei/2-20 + MOVE_Y);
+        compo_setid(btn_ok,COMPO_ID_BTN_DEL);
     }
-    ab_free(data);
-
-    compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,20,300,34);
-    compo_cardbox_text_set_align_center(cardbox,0, false);
-    compo_cardbox_text_set(cardbox,0,str_buff);
+    //ab_free(data);
 
     return frm;
 }
@@ -2971,7 +2981,7 @@ static void func_alarm_clock_sub_edit_enter(void)
     page_move_info_t info =
     {
         .title_used = true,
-        .page_size = 650,
+        .page_size = isData ? 650 : 570,
         .page_count = 1,
         .up_over_perc = 5,
         .down_over_perc = 5,

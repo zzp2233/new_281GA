@@ -958,7 +958,10 @@ static void func_bt_call_volume_handle(void)
 //        }
     }
     compo_picturebox_t *volume_pic = compo_getobj_byid(COMPO_ID_PIC_VOLUME);
-    compo_picturebox_cut(volume_pic,sys_cb.hfp_vol-1,15);
+    if (sys_cb.hfp_vol > 15)
+        compo_picturebox_cut(volume_pic, 14, 15);
+    else
+        compo_picturebox_cut(volume_pic, sys_cb.hfp_vol-1, 15);
 }
 static void func_bt_call_volume_pic_update(void)
 {
@@ -3631,9 +3634,8 @@ void func_bt_call_enter(void)
 
     // memcpy(f_bt_call->pbap_result_Name, sys_cb.pbap_result_Name, 50);
     memset(f_bt_call->pbap_result_Name,0, sizeof(f_bt_call->pbap_result_Name));
-//   printf("name:%s  name:%s\n",sys_cb.pbap_result_Name,f_bt_call->pbap_result_Name);
 
-    f_bt_call->call_mute_flag =false;
+    f_bt_call->call_mute_flag = false;
     func_cb.mp3_res_play = func_bt_mp3_res_play;
     bsp_bt_call_enter();
     if (sys_cb.gui_sleep_sta)

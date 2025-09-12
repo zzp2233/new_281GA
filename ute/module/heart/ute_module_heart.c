@@ -1759,7 +1759,7 @@ static bool uteModuleHeartLoadTodayHistoryData(uint8_t *heartHistoryGraph, uint8
     uint16_t currentTimePoint = (time.hour * 60 + time.min) / 10;
 #endif
 
-    for (uint8_t i = 0; i < heartHistoryDataLen && i <= currentTimePoint; i++)
+    for (uint16_t i = 0; i < heartHistoryDataLen && i <= currentTimePoint; i++)
     {
         if (heartHistoryData[i] != 0 && heartHistoryData[i] != 0xFF)
         {
