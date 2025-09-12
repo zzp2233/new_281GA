@@ -7,6 +7,7 @@
 #define TRACE(...)
 #endif
 
+#if UTE_MODULE_SCREENS_HEARTRATE_INFO_SUPPORT
 
 typedef struct f_heart_about_t_
 {
@@ -241,4 +242,4 @@ void func_heart_about(void)
    func_heart_about_exit();
 }
 
-
+#endif

@@ -8,6 +8,7 @@
 #include "ute_module_keysetfunc.h"
 #endif
 #include "ute_module_watchonline.h"
+#include "ute_module_music.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -262,7 +263,9 @@ extern void func_system_sub_system(void);
 #if UTE_MODULE_SCREENS_DIAL_AND_THEME_SUPPORT
 extern void func_dial_and_theme(void);
 #endif
+#if UTE_MODULE_SCREENS_HEARTRATE_INFO_SUPPORT
 extern void func_heart_about(void);
+#endif
 #if UTE_MODULE_SCREENS_BLOOD_OXYGEN_INFO_SUPPORT
 extern void func_oxygen_about(void);
 #endif
@@ -499,9 +502,13 @@ compo_form_t *func_ageing_create(void);///*老化测试*/
 #endif
 compo_form_t *func_audio_create(void);///*音频测试*/
 compo_form_t *func_online_factory_test_form_create(void);
+#if UTE_MODULE_SCREENS_DIAL_AND_THEME_SUPPORT
 compo_form_t *func_dial_and_theme_form_create(void);  //表盘与主题
+#endif
 compo_form_t *func_system_sub_system_form_create(void); //系统
+#if UTE_MODULE_SCREENS_HEARTRATE_INFO_SUPPORT
 compo_form_t *func_heart_about_form_create(void);
+#endif
 #if UTE_MODULE_SCREENS_BRIGHT_SET_SUPPORT
 compo_form_t *func_bright_set_form_create(void);
 compo_form_t *func_display_time_period_form_create(void);
@@ -714,7 +721,9 @@ const func_t tbl_func_create[] =
 #if UTE_MODULE_SCREENS_HEART_WARNING_SUPPORT
     {FUNC_HEART_WARNING,                func_heart_warning_form_create},
 #endif
+#if UTE_MODULE_SCREENS_HEARTRATE_INFO_SUPPORT
     {FUNC_HEAR_ABOUT,                   func_heart_about_form_create},
+#endif
 #if UTE_MODULE_SCREENS_SCAN_ABOUT_SUPPORT
     {FUNC_SCAN_ABOUT,                   func_scan_about_form_create},
 #endif
@@ -941,7 +950,9 @@ const func_t tbl_func_entry[] =
 #if UTE_MODULE_SCREENS_SPORT_PAUSE_SUPPORT
     {FUNC_SPORT_SUB_PAUSE,              func_sport_sub_pause},            //运动--暂停
 #endif
+#if UTE_MODULE_SCREENS_HEARTRATE_INFO_SUPPORT
     {FUNC_HEAR_ABOUT,                   func_heart_about},               //
+#endif
 #if UTE_MODULE_SCREENS_SCAN_ABOUT_SUPPORT
     {FUNC_SCAN_ABOUT,                   func_scan_about},               //
 #endif
@@ -1861,6 +1872,12 @@ void evt_message(size_msg_t msg)
                 dac_fade_in();      //淡入前会先解MUTE
             }
             bt_cb.music_playing = true;
+#if BT_ID3_TAG_EN
+            if (uteApplicationCommonIsAppClosed() && !ble_ams_is_connected()) // 优先使用app返回的状态
+            {
+                uteModuleMusicSetPlayerPaused(false, 0);
+            }
+#endif
             break;
 
         case EVT_A2DP_MUSIC_STOP:
@@ -1872,6 +1889,12 @@ void evt_message(size_msg_t msg)
                 // bsp_sys_mute();
             }
             bt_cb.music_playing = false;
+#if BT_ID3_TAG_EN
+            if (uteApplicationCommonIsAppClosed() && !ble_ams_is_connected()) // 优先使用app返回的状态
+            {
+                uteModuleMusicSetPlayerPaused(true, 0);
+            }
+#endif
             break;
 
         case EVT_BT_SCAN_START:
