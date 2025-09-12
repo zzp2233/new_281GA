@@ -74,7 +74,7 @@ typedef struct
     uint16_t unicode;
 } sbn_glyph_t;
 #endif
-void uteModuleCharencodeUnicodeConversionUtf8(uint8_t *unicode,uint16_t unicodeLen,uint8_t *utf8,uint16_t *uft8Len,uint16_t limitLen);
+bool uteModuleCharencodeUnicodeConversionUtf8(uint8_t *unicode,uint16_t unicodeLen,uint8_t *utf8,uint16_t *uft8Len,uint16_t limitLen);
 void uteModuleCharencodeUtf8ConversionUnicode(uint8_t *unicode,uint16_t *unicodeLen,uint8_t *utf8,uint16_t uft8Len);
 bool uteModuleCharencodeGetUtf8String(uint8_t*input_utf8,int16_t len,uint8_t*output_utf8,uint16_t *utf8_len);
 bool uteModuleCharencodeArabUnicodeStringConversion(uint16_t *input,uint32_t inputSize,uint16_t *subtmp,uint16_t *output,uint32_t *outputSize);
