@@ -4404,7 +4404,7 @@ static void msgbox_process(void)
             msgbox_exit_time = UTE_LOCAL_ALARM_DEFAULT_RING_TIMES * 1000;
             if(msg_cb->res == MSGBOX_RES_REMIND_LATER || msg_cb->res == MSGBOX_RES_DELETE)
             {
-                if (tick_check_expire(msg_cb->alarm_ticks, 1000))
+                if (tick_check_expire(msg_cb->alarm_ticks, 5000))
                 {
                     msg_cb->alarm_ticks = tick_get();
                     msg_cb->flag_animation = true;
