@@ -623,6 +623,10 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     snprintf(tmp, sizeof(tmp), "%s >",i18n[STR_GO_ADD]);
                     compo_cardbox_text_set(card, 2, tmp);
                     compo_cardbox_text_set_visible(card, 2, true);
+                    for(u8 j = 0; j < 8; j++)
+                    {
+                        compo_cardbox_icon_set(card,j,NULL);
+                    }
                 }
 
 
