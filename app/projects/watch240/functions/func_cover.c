@@ -1916,6 +1916,7 @@ void gui_set_cover_index(uint8_t index)
         }
         else if(res == MSGBOX_RES_NONE) //增加闹钟提醒界面按键退出
         {
+#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             if (cover_index_last == REMIND_COVER_ALARM)
             {
                 // printf("COVER_ALARM MSGBOX_RES_NONE\n");
@@ -1935,6 +1936,7 @@ void gui_set_cover_index(uint8_t index)
                 uteModuleLocalRingtoneStopRing();
 #endif
             }
+#endif
         }
         else if(res == MSGBOX_RES_OK)
         {

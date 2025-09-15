@@ -4296,14 +4296,7 @@ static void msgbox_message(size_msg_t msg)
         case MSG_CTP_SHORT_RIGHT:
         case KU_BACK:
         case KU_DELAY_BACK:
-            if (msg_cb->msg_type == MSGBOX_MSG_TYPE_REMIND_COVER && sys_cb.cover_index == REMIND_COVER_ALARM)          //闹钟覆盖界面
-            {
-                msg_cb->res = MSGBOX_RES_REMIND_LATER;
-                compo_form_destroy(msg_cb->frm);
-                msg_cb->frm = alarm_remdind_later(msg_cb->res);
-                msg_cb->alarm_ticks = tick_get();
-            }
-            else if (msg_cb->msg_type != MSGBOX_MSG_TYPE_BINDING)
+            if (msg_cb->msg_type != MSGBOX_MSG_TYPE_BINDING)
             {
                 if (tick_check_expire(msg_cb->tick, 1000))  //1s钟后才能手动退出弹窗
                 {
