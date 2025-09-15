@@ -493,9 +493,12 @@ void uteModuleNotDisturbSetScheduled(bool isopen)
 *@author        raymond
 *@date        2021-08-27
 */
-void uteModuleNotDisturbSetOpenStatus(uint8_t openstatus)
+void uteModuleNotDisturbSetOpenStatus(bool isopen)
 {
-    uteModuleNotDisturbOpenStatus = openstatus;
+    uteModulePlatformTakeMutex(uteModuleNotDisturbMute);
+    uteModuleNotDisturbData.isOpen = isopen;
+    uteModuleNotDisturbSaveLocalParam();
+    uteModulePlatformGiveMutex(uteModuleNotDisturbMute);
 }
 /**
 *@brief  获取勿扰状态
@@ -504,9 +507,9 @@ void uteModuleNotDisturbSetOpenStatus(uint8_t openstatus)
 *@author        raymond
 *@date        2021-08-27
 */
-uint8_t uteModuleNotDisturbGetOpenStatus(void)
+bool uteModuleNotDisturbGetOpenStatus(void)
 {
-    return uteModuleNotDisturbOpenStatus;
+    return uteModuleNotDisturbData.isOpen;
 }
 
 /**
@@ -525,7 +528,6 @@ void uteModuleNotDisturbScheduledSwitch(void)
     if (!uteModuleNotDisturbIsOpenScheduled() && quick.isNotDisturb)
     {
         isopen = true;
-        uteModuleNotDisturbSetOpenStatus(NOT_DISTURB_SCHEDULED_OPEN);
         if (uteModuleNotDisturbIsTimeBucket())
         {
             quick.isTurnTheWrist = false;
@@ -542,7 +544,6 @@ void uteModuleNotDisturbScheduledSwitch(void)
     }
     else
     {
-        uteModuleNotDisturbSetOpenStatus(NOT_DISTURB_CLOSE);
         if (uteModuleLiftWristGetOldOpenStatus())
         {
             uteModuleLiftWristSetOpenStatus(true);
@@ -566,14 +567,15 @@ void uteModuleNotDisturbScheduledSwitch(void)
 */
 void uteModuleNotDisturbAllDaySwitch(void)
 {
+    bool isopen = false;
     ute_quick_switch_t quick;
     uteApplicationCommonGetQuickSwitchStatus(&quick);
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"%s,isNotDisturb=%d",__func__,quick.isNotDisturb);
     quick.isNotDisturb = !quick.isNotDisturb;
     if (quick.isNotDisturb)
     {
+        isopen = true;
         quick.isTurnTheWrist = false;
-        uteModuleNotDisturbSetOpenStatus(NOT_DISTURB_ALLDAY_OPEN);
         uteModuleLiftWristRecordOpenStatus();
         if (uteModuleLiftWristGetOldOpenStatus())
         {
@@ -590,7 +592,6 @@ void uteModuleNotDisturbAllDaySwitch(void)
     }
     else
     {
-        uteModuleNotDisturbSetOpenStatus(NOT_DISTURB_CLOSE);
         if (uteModuleLiftWristGetOldOpenStatus())
         {
             uteModuleLiftWristSetOpenStatus(true);
@@ -602,6 +603,7 @@ void uteModuleNotDisturbAllDaySwitch(void)
             quick.isTurnTheWrist = true;
         }
     }
+    uteModuleNotDisturbSetOpenStatus(isopen);
     uteApplicationCommonSetQuickSwitchStatus(&quick);
 }
 #endif

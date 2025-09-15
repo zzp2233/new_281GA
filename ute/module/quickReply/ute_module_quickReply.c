@@ -382,7 +382,8 @@ void uteModuleQuickReplySendSuccess(void)
     uteModuleQuickReplyData.isSendSuccess = true;
 #if UTE_MODULE_SCREEN_QUICK_MESSAGE_SEND_RESAULT_SUPPORT && (!APP_QUICK_REPLY_DISPLAY_RESAULT_SCREEN_NOW)
     sys_cb.cover_index = REMIND_COVER_SUCC;
-    sys_cb.remind_tag = true;
+    msgbox((char*)i18n[STR_QUICK_SUCC], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_REMIND_COVER);
+    //sys_cb.remind_tag = true;
 #endif
 }
 /**
@@ -396,7 +397,8 @@ void uteModuleQuickReplySendFail(void)
     uteModuleQuickReplyData.isSendSuccess = false;
 #if UTE_MODULE_SCREEN_QUICK_MESSAGE_SEND_RESAULT_SUPPORT && (!APP_QUICK_REPLY_DISPLAY_RESAULT_SCREEN_NOW)
     sys_cb.cover_index = REMIND_COVER_FAIL;
-    sys_cb.remind_tag = true;
+    //sys_cb.remind_tag = true;
+    msgbox((char*)i18n[STR_QUICK_FAIL], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_REMIND_COVER);
 #endif
 }
 /**

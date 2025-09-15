@@ -92,7 +92,7 @@ compo_form_t *func_setting_remind_form_create(void)
         compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT/5*2, 328, 240);
         compo_textbox_set_multiline(textbox, true);
         widget_text_set_ellipsis(textbox->txt, false);
-        if (uteModuleNotDisturbGetOpenStatus() != NOT_DISTURB_CLOSE)
+        if (uteModuleNotDisturbGetOpenStatus() || uteModuleNotDisturbIsOpenScheduled())
         {
             if (uteModuleNotDisturbIsOpenScheduled())
             {
