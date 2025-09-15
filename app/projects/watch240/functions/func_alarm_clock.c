@@ -439,7 +439,6 @@ compo_form_t *func_alarm_clock_form_create(void)
                     }
                 }
             }
-            printf("czh line %d,week_day = 0x%x\n",__LINE__,ALARM_GET_CYCLE(i));
         }
         // ab_free(data);
         compo_button_t *btn = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_ADD_BIN);
