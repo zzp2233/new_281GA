@@ -48,6 +48,7 @@ typedef struct f_cover_detail_msg_item_t_
     s16 txt_y;
     s16 title_y;
     s16 time_txt_y;
+    u16 str_idx;
 } f_cover_detail_msg_item_t;
 
 typedef struct f_cover_brief_msg_item_t_
