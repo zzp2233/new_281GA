@@ -1041,7 +1041,9 @@ const static u8 latest_allowed_id[] =
 #if UTE_MODULE_SCREENS_SETTING_SUPPORT
     FUNC_SETTING,                       //设置
 #endif // UTE_MODULE_SCREENS_SETTING_SUPPORT
+#if UTE_MODULE_SCREENS_LANGUAGE_SUPPORT
     FUNC_LANGUAGE,                      //设置--语言
+#endif
     FUNC_RESTART,                       //重启
     FUNC_RSTFY,                         //设置--恢复出厂
 //    FUNC_OFF,                           //关机

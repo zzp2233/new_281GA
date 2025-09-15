@@ -623,6 +623,10 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     snprintf(tmp, sizeof(tmp), "%s >",i18n[STR_GO_ADD]);
                     compo_cardbox_text_set(card, 2, tmp);
                     compo_cardbox_text_set_visible(card, 2, true);
+                    for(u8 j = 0; j < 8; j++)
+                    {
+                        compo_cardbox_icon_set(card,j,NULL);
+                    }
                 }
 
 
@@ -1076,7 +1080,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
             case FUNC_WORLD_CLOCK:
                 card = (is_create == true) ? compo_cardbox_create(frm, 1, 1, 5, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
-//                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
+
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
                 compo_cardbox_text_set_align_center(card, 0, false);
                 compo_cardbox_text_set_forecolor(card, 0, make_color(72, 222, 255));
@@ -1087,38 +1091,57 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 {
                     ute_module_systemtime_time_t get_time;
                     func_get_world_time(&get_time,worldClockData,worldClockData.number - 1);
-
+                    memset(tmp, 0, sizeof(tmp));
                     snprintf(tmp, sizeof(tmp), "%02d:%02d", get_time.hour, get_time.min);
-                    compo_cardbox_text_set_location(card,1,18-CARD_WIDTH/2,- 20,150,50);
                     compo_cardbox_text_set_font(card,1, UI_BUF_0FONT_FONT_NUM_48_BIN);
-                    compo_cardbox_text_set_align_center(card,1, false);
                     compo_cardbox_text_set(card,1,tmp);
+                    widget_text_t* txt = card->text[1];
+                    if (txt)
+                    {
+                        card->roll_cb[1].mode = TEXT_AUTOROLL_MODE_NULL;
+                        widget_text_set_client(txt, 0, 0);
+                    }
+                    compo_cardbox_text_set_location(card,1,18-CARD_WIDTH/2,- 20,150,50);
+                    compo_cardbox_text_set_align_center(card,1, false);
 
+                    compo_cardbox_text_set(card,2,worldClockData.info[worldClockData.number - 1].countryNameU8);
+                    compo_cardbox_text_set_forecolor(card, 2,make_color(0x66,0x66,0x66));
                     if(worldClockData.number == 1)
                     {
-                        compo_cardbox_text_set_location(card,2,18-CARD_WIDTH/2,26,250,widget_text_get_height());
+                        compo_cardbox_text_set_location(card,2,18-CARD_WIDTH/2,26,CARD_WIDTH - 36,widget_text_get_height());
                         compo_cardbox_text_set_align_center(card,2, false);
-
+                        area_t txt_leng = widget_text_get_area(card->text[2]);
+                        if(txt_leng.wid < CARD_WIDTH - 36)
+                        {
+                            widget_text_t* txt = card->text[2];
+                            if (txt)
+                            {
+                                card->roll_cb[2].mode = TEXT_AUTOROLL_MODE_NULL;
+                                widget_text_set_client(txt, 0, 0);
+                            }
+                        }
+                        for(u8 i = 3; i < 5; i++)
+                        {
+                            compo_cardbox_text_set(card,i,NULL);
+                        }
+                        compo_cardbox_icon_set(card, 0,NULL);
                     }
                     else
                     {
+                        compo_cardbox_text_set_align_center(card,2, true);
                         compo_cardbox_text_set_location(card,2,PRO_X(90),46,150,widget_text_get_height());
-                    }
-                    compo_cardbox_text_set(card,2,worldClockData.info[worldClockData.number - 1].countryNameU8);
-                    compo_cardbox_text_set_forecolor(card, 2,make_color(0x66,0x66,0x66));
-                    if(worldClockData.number > 1)
-                    {
+
                         memset(&get_time,0,sizeof(ute_module_systemtime_time_t));
                         func_get_world_time(&get_time,worldClockData,worldClockData.number - 2);
 
                         snprintf(tmp, sizeof(tmp), "%02d:%02d", get_time.hour, get_time.min);
+                        compo_cardbox_text_set(card,3,tmp);
                         compo_cardbox_text_set_location(card,3,PRO_X(220),- 20,150,50);
                         compo_cardbox_text_set_font(card,3, UI_BUF_0FONT_FONT_NUM_48_BIN);
                         compo_cardbox_text_set_align_center(card,3, false);
-                        compo_cardbox_text_set(card,3,tmp);
 
-                        compo_cardbox_text_set_location(card,4,PRO_X(268),46,150,widget_text_get_height());
                         compo_cardbox_text_set(card,4,worldClockData.info[worldClockData.number - 2].countryNameU8);
+                        compo_cardbox_text_set_location(card,4,PRO_X(268),46,150,widget_text_get_height());
                         compo_cardbox_text_set_forecolor(card, 4,make_color(0x66,0x66,0x66));
 
                         compo_cardbox_icon_set_location(card, 0, 0, 20, 2, 64);
@@ -1127,9 +1150,15 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 }
                 else
                 {
-                    compo_cardbox_text_set_align_center(card, 1, false);
-                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 80-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
+                    compo_cardbox_text_set_font(card,1, 0);
                     compo_cardbox_text_set(card, 1, i18n[STR_APP_ADD]);
+                    compo_cardbox_text_set_align_center(card, 1, false);
+                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 80-CARD_HEIGHT/2, CARD_WIDTH - 36, widget_text_get_height());
+                    for(u8 i = 2; i < 5; i++)
+                    {
+                        compo_cardbox_text_set(card,i,NULL);
+                    }
+                    compo_cardbox_icon_set(card, 0,NULL);
                 }
 
                 break;

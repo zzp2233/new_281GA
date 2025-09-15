@@ -1377,7 +1377,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本
                 compo_textbox_set_align_center(txt_title, false);
                 compo_textbox_set_location(txt_title,
-                                           70, 25, 144, 48);
+                                           72, 26, 120, 48);
                 compo_textbox_set(txt_title, title);
             }
 
@@ -1391,17 +1391,18 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                                            GUI_SCREEN_WIDTH-10, 216);              //调整文本位置
                 compo_textbox_set_multiline(txt_msg, true);
                 compo_textbox_set_multiline_drag(txt_msg, true);
-                if (strlen(msg) < 240)
+//                if (strlen(msg) <= UTE_NOTIFY_MSG_CONTENT_MAX_SIZE)
                 {
                     compo_textbox_set(txt_msg, msg);
                 }
-                else
-                {
-                    char *str_buf = ab_zalloc(UTE_NOTIFY_MSG_CONTENT_MAX_SIZE+4);
-                    snprintf(str_buf, UTE_NOTIFY_MSG_CONTENT_MAX_SIZE+3, "%s...", msg);
-                    compo_textbox_set(txt_msg, str_buf);
-                    ab_free(str_buf);
-                }
+//                else
+//                {
+//                    char *str_buf = ab_zalloc(UTE_NOTIFY_MSG_CONTENT_MAX_SIZE+4);
+//                    snprintf(str_buf, UTE_NOTIFY_MSG_CONTENT_MAX_SIZE, "%s", msg);
+//                  strncat(str_buf, "...", 3);
+//                    compo_textbox_set(txt_msg, str_buf);
+//                    ab_free(str_buf);
+//                }
                 compo_textbox_set_autoroll_mode(txt_msg, TEXT_AUTOROLL_MODE_NULL);
             }
 
@@ -4404,7 +4405,7 @@ static void msgbox_process(void)
             msgbox_exit_time = UTE_LOCAL_ALARM_DEFAULT_RING_TIMES * 1000;
             if(msg_cb->res == MSGBOX_RES_REMIND_LATER || msg_cb->res == MSGBOX_RES_DELETE)
             {
-                if (tick_check_expire(msg_cb->alarm_ticks, 1000))
+                if (tick_check_expire(msg_cb->alarm_ticks, 5000))
                 {
                     msg_cb->alarm_ticks = tick_get();
                     msg_cb->flag_animation = true;

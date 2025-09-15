@@ -10,7 +10,7 @@
 #define _UTE_PROJECT_CONFIG_AB281GA_H_
 
 #define DEFAULT_BLE_DEV_NAME "oraimo Watch Nova 2N"
-#define UTE_SW_VERSION "AB281GAV000252"
+#define UTE_SW_VERSION "AB281GAV000265"
 /*! 指定资源路径,如果不定义则使用对应项目号的路径,wang.luo 2025-01-07 */
 #define UTE_UI_CONFIG_PATCH "AB281GA"
 /** Log模块控制开关*/
@@ -18,7 +18,7 @@
 #define UTE_MODULE_BLE_NAME_FORMET1_SUPPORT 1
 
 // 客制化关于界面
-#define UTE_SW_CUSTOM_VERSION "V1.0.5" // 客制化版本号
+#define UTE_SW_CUSTOM_VERSION "V1.0.6" // 客制化版本号
 #define UTE_CUSTOM_VERSION_LENTH 6     // 客制化版本号的长度
 #define UTE_CUSTOM_DEVICE_MODEL "OSW-815N"
 
@@ -479,7 +479,7 @@
 #define UTE_MODULE_SCREENS_ACTIVITY_SUPPORT           1 //每日活动
 #define UTE_MODULE_SCREENS_FLASHLIGHT_SUPPORT         1 //手电筒
 #define UTE_MODULE_SCREENS_SPORT_SUPPORT              1 //运动
-#define UTE_MODULE_SCREENS_LANGUAGE_SUPPORT           1 //语言
+#define UTE_MODULE_SCREENS_LANGUAGE_SUPPORT           0 //语言
 #define UTE_MODULE_SCREENS_BREATHE_SUPPORT            1 //呼吸
 #define UTE_MODULE_SCREENS_HEARTRATE_SUPPORT          1 //心率
 #define UTE_MODULE_SCREENS_HEARTRATE_INFO_SUPPORT     (0&UTE_MODULE_SCREENS_HEARTRATE_SUPPORT) //心率说明界面

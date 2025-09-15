@@ -133,7 +133,17 @@ static const compo_listbox_item_t tbl_power_on_language_list[] =
 #endif
 };
 #endif
-extern u8 func_sel_language_bit(uint n);
+
+u8 func_sel_language_bit(uint n)
+{
+
+    if(uteModuleSystemtimeReadLanguage() == n)
+    {
+        return true;
+    }
+
+    return false;
+}
 
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
 //语言设置页面

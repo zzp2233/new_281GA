@@ -254,6 +254,11 @@ compo_form_t *func_message_detail_form_create(void)
         compo_cardbox_text_set(cardbox, 1, msg);
         widget_text_set_wordwrap(cardbox->text[1], true);
         widget_text_set_ellipsis(cardbox->text[1], true);
+
+        compo_textbox_t *textbox = compo_textbox_create_for_page(frm, cardbox->page, strlen(i18n[STR_MESSAGE]));
+        compo_textbox_set_location(textbox, message_card[0].pic_x + 28, message_card[0].pic_y - 16, 110, 48);
+        compo_textbox_set_align_center(textbox, false);
+        compo_textbox_set(textbox, i18n[STR_MESSAGE]);
     }
 
     //创建按钮
@@ -424,7 +429,7 @@ static void func_message_detail_click(void)
 
             char* msg = (char*)ute_msg->historyNotify[compo_id].content;
             sys_cb.msg_index = ute_msg->historyNotify[compo_id].type;
-            int res = msgbox(msg, NULL, time_buf, MSGBOX_MODE_BTN_DELETE, MSGBOX_MSG_TYPE_DETAIL);
+            int res = msgbox(msg, i18n[STR_MESSAGE], time_buf, MSGBOX_MODE_BTN_DELETE, MSGBOX_MSG_TYPE_DETAIL);
             if (res == MSGBOX_RES_DELETE)
             {
                 uteModuleNotifySetDisplayIndex(compo_id);

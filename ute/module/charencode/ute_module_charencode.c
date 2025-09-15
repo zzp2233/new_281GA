@@ -36,15 +36,16 @@
 *@author        zn.zeng
 *@date        2021-08-24
 */
-void uteModuleCharencodeUnicodeConversionUtf8(uint8_t *unicode,uint16_t unicodeLen,uint8_t *utf8,uint16_t *uft8Len,uint16_t limitLen)
+bool uteModuleCharencodeUnicodeConversionUtf8(uint8_t *unicode,uint16_t unicodeLen,uint8_t *utf8,uint16_t *uft8Len,uint16_t limitLen)
 {
     uint16_t k=0;
     int i;
     uint16_t unic;
+    bool truncated = false;
     if(unicode==NULL||utf8==NULL||unicodeLen==0)
     {
         *uft8Len = 0;
-        return;
+        return false;
     }
     for(i=0; i<unicodeLen/2; i++)
     {
@@ -55,20 +56,32 @@ void uteModuleCharencodeUnicodeConversionUtf8(uint8_t *unicode,uint16_t unicodeL
         }
         if(unic<=0x007f)
         {
-            if(k+1>limitLen) break;
+            if(k+1>limitLen)
+            {
+                truncated = true;
+                break;
+            }
             utf8[k] = (unic&0x7f);
             k = k+1;
         }
         else if((unic>=0x0080)&&(unic<=0x07ff))
         {
-            if(k+2>limitLen) break;
+            if(k+2>limitLen)
+            {
+                truncated = true;
+                break;
+            }
             utf8[k] = ((unic >> 6) & 0x1F) | 0xC0;
             utf8[k+1] = (unic & 0x3F) | 0x80;
             k = k+2;
         }
         else if((unic>=0x0800)&&(unic<=0xffff))
         {
-            if(k+3>limitLen) break;
+            if(k+3>limitLen)
+            {
+                truncated = true;
+                break;
+            }
             utf8[k] = ((unic >>12) & 0x0F) | 0xE0;
             utf8[k+1] = ((unic >>6) & 0x3F) | 0x80;
             utf8[k+2] = (unic & 0x3F) | 0x80;
@@ -108,6 +121,7 @@ void uteModuleCharencodeUnicodeConversionUtf8(uint8_t *unicode,uint16_t unicodeL
         */
     }
     *uft8Len = k;
+    return truncated;
 }
 /**
 *@brief      获取utf8编码占用字节数
