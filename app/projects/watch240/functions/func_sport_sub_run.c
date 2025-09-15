@@ -2509,7 +2509,7 @@ compo_form_t *func_sport_sub_run_form_create(void)
         compo_setid(txt,COMPO_ID_NUM_SPORT_KM);
         txt_leng = widget_text_get_area(txt->txt);
         memset(txt_buf,0,sizeof(txt_buf));
-        snprintf(txt_buf,sizeof(txt_buf),"%s%s",uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KM]);
+        snprintf(txt_buf,sizeof(txt_buf),"%s",uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KM]);
 
         txt = compo_textbox_create(frm, strlen(txt_buf));///公里文本
         compo_textbox_set_align_center(txt, false);
@@ -3815,7 +3815,7 @@ static void func_sport_sub_run_updata(void)
         }
         if(uint_km != NULL)
         {
-            compo_textbox_set(uint_km, uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KILOMETRE]);
+            compo_textbox_set(uint_km, uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KM]);
             area_t leng_size = widget_text_get_area(txt_km->txt);
             compo_textbox_set_pos(uint_km,30 + leng_size.wid,82 + 80 / 2);
         }
