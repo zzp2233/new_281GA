@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-09-12 12:47:51
+*@date   2025-09-15 15:19:30
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -151,7 +151,7 @@ enum
     STR_NO_MSG, // 无通知
     STR_SET_DISTANCE, // 距离
     STR_GOAL_ACHIEVE, // 目标达成
-    STR_SEDENTARY_REMIND, // 起来活动一下吧
+    STR_SEDENTARY_REMIND, // 起来活动一下吧！
     STR_DEEP_SLEEP, // 深睡
     STR_LIGHT_SLEEP, // 浅睡
     STR_ALWAKE_SLEEP, // 清醒
@@ -194,7 +194,6 @@ enum
     STR_QRCODE, // 二维码
     STR_START, // 开始
     STR_STOP, // 停止
-    STR_CLICK_OPEN, // 点击屏幕打开
     STR_CALENDAR_ONE, // 一
     STR_CALENDAR_TWO, // 二
     STR_CALENDAR_THREE, // 三
@@ -265,9 +264,8 @@ enum
     STR_UV_VERY_STRONG, // 很强
     STR_HUMIDITY, // 湿度
     STR_FUTURE_WEATHER, // 未来天气
-    STR_DIAL_SOS, // 拨打SOS？
     STR_INDONESUAN, // Indonesia
-    STR_MALAYSIA, // Melayu
+    STR_NONE, // 无
     STR_VIETNAMESE, // Tiếng Việt
     STR_LOW_BATTERY_MODE, // 电量低于##%
     STR_SILENT_MODE_PROMAT, // 在静音模式,来电、闹钟无铃声提醒。
@@ -276,14 +274,10 @@ enum
     STR_NORMAL, // 正常
     STR_MEDIUM, // 中等
     STR_HIGH, // 偏高
-    STR_VBRATION, // 震动强度
-    STR_SOUND_AND_VIBRATION, // 声音与震动
-    STR_HIGH_1, // 高
-    STR_MIDDLE, // 中
-    STR_LOW, // 低
+    STR_VBRATION, // 振动强度
+    STR_SOUND_AND_VIBRATION, // 声音与振动
     STR_ACTIVITY_DURATION, // 活动时长
     STR_MINUTE, // 分钟
-    STR_NO_CONTACTS_1, // 无联系人
     STR_RING, // 十分钟后再响
     STR_CLOSED, // 已关闭
     STR_START_MEAR, // 开始测量
@@ -310,7 +304,6 @@ enum
     STR_DOUBLE_SCAL, // 双边缩放
     STR_COVER_SCREEN, // 覆盖息屏
     STR_SAVING_TIP, // 开启后，手表将不再获取通知消息且手表亮度会为最低显示。
-    STR_COVER_TIP, // 开启后，用手掌覆盖并接触屏幕，屏幕会熄灭。
     STR_WETH_BINDING, // 是否绑定？
     STR_BINDING_SUCC, // 绑定成功
     STR_BINDING_FAIL, // 绑定失败
@@ -543,6 +536,22 @@ enum
     STR_WEAR_DETECTION, // 请正确佩戴手表，保证心率正常检测
     STR_WHEN_ENABLED, // 开启后，用手掌覆盖并接触屏幕，屏幕会熄灭。
     STR_SOS_AUTO, // 8s后自动拨打
+    STR_MES_ME, // 短信
+    STR_MES_FACEBOOK, // Facebook
+    STR_MES_GMAIL, // Gmail
+    STR_MES_INS, // Instagram
+    STR_MES_LINE, // LINE
+    STR_MES_LIK, // Linkedln
+    STR_MES_MGER, // Messenger
+    STR_MES_OUTL, // Outlook
+    STR_MES_QQ, // QQ
+    STR_MES_SNP, // Snapchat
+    STR_MES_TELEG, // Telegram
+    STR_MES_X, // X
+    STR_MES_WECHAT, // 微信
+    STR_MES_WHATS, // WhatsApp
+    STR_MES_BUSIN, // Business
+    STR_MES_OTHER, // 其他
 };
 
 extern const char * const *i18n;

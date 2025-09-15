@@ -421,10 +421,10 @@ compo_form_t *func_alarm_clock_form_create(void)
                 {
                     for (u8 j = 0; j < 7; j++)
                     {
-
+                        u8 temp = (j + 1) % 7;
                         compo_picturebox_t *picbox = compo_picturebox_create_for_page(frm,cardbox->page,0);
                         compo_picturebox_set_pos(picbox, PRO_X(120)+(WEEK_SPACING_X*j), PRO_Y(156));
-                        compo_picturebox_set(picbox,(ALARM_GET_CYCLE(i) & BIT(j)) ? clock_on_day[j] : clock_off_day[j]);
+                        compo_picturebox_set(picbox,(ALARM_GET_CYCLE(i) & BIT(temp)) ? clock_on_day[j] : clock_off_day[j]);
 
                     }
                 }
@@ -432,9 +432,10 @@ compo_form_t *func_alarm_clock_form_create(void)
                 {
                     for (u8 j = 7; j < 14; j++)
                     {
+                        u8 temp = (j + 1) % 7;
                         compo_picturebox_t *picbox = compo_picturebox_create_for_page(frm,cardbox->page,0);
                         compo_picturebox_set_pos(picbox, PRO_X(120)+(WEEK_SPACING_X*(j - 7)), PRO_Y(156));
-                        compo_picturebox_set(picbox,(ALARM_GET_CYCLE(i) & BIT(j - 7)) ? clock_on_day[j] : clock_off_day[j]);
+                        compo_picturebox_set(picbox,(ALARM_GET_CYCLE(i) & BIT(temp)) ? clock_on_day[j] : clock_off_day[j]);
                     }
                 }
             }

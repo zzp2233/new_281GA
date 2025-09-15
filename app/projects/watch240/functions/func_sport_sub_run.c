@@ -2321,7 +2321,7 @@ static void func_sport_sub_run_exit_data(void)
 }
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-bool sport_run_page = false;
+bool sport_run_page = true;
 static const u32 heart_pic_line[] =
 {
     UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_HEART_RATE_ZONES_00_BIN,
@@ -2509,7 +2509,7 @@ compo_form_t *func_sport_sub_run_form_create(void)
         compo_setid(txt,COMPO_ID_NUM_SPORT_KM);
         txt_leng = widget_text_get_area(txt->txt);
         memset(txt_buf,0,sizeof(txt_buf));
-        snprintf(txt_buf,sizeof(txt_buf),"%s%s",uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KM]);
+        snprintf(txt_buf,sizeof(txt_buf),"%s",uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KM]);
 
         txt = compo_textbox_create(frm, strlen(txt_buf));///公里文本
         compo_textbox_set_align_center(txt, false);
@@ -3815,7 +3815,7 @@ static void func_sport_sub_run_updata(void)
         }
         if(uint_km != NULL)
         {
-            compo_textbox_set(uint_km, uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KILOMETRE]);
+            compo_textbox_set(uint_km, uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KM]);
             area_t leng_size = widget_text_get_area(txt_km->txt);
             compo_textbox_set_pos(uint_km,30 + leng_size.wid,82 + 80 / 2);
         }
@@ -3838,7 +3838,7 @@ static void func_sport_sub_run_updata(void)
 static void func_sport_sub_run_init(void)
 {
     f_sport_sub_run_t *f_sport_sub_run = (f_sport_sub_run_t*)func_cb.f_cb;
-    sport_run_page = false;
+    sport_run_page = true;
     u8 sport_type = uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType());
     switch(sport_type)
     {
@@ -8085,6 +8085,7 @@ static void func_sport_sub_run_process(void)
                     uteModuleSportStopMoreSports();                             //通知APP退出运动
                     func_cb.sta = FUNC_SPORT;
                     sport_start_flag = false;
+                    sport_run_page = false;
                 }
             }
             else if (sport_flag)
@@ -8095,6 +8096,7 @@ static void func_sport_sub_run_process(void)
                     uteModuleSportStopMoreSports();                             //通知APP退出运动
                     func_cb.sta = FUNC_SPORT;
                     sport_start_flag = false;
+                    sport_run_page = false;
                 }
             }
             else
@@ -8108,6 +8110,7 @@ static void func_sport_sub_run_process(void)
                         extern bool sport_history_page;
                         sport_history_page = false;
                         func_cb.sta = FUNC_SPORT_FINISH;
+                        sport_run_page = false;
                     }
                     sport_start_flag = false;
                     if (task_stack_get_top() == FUNC_SPORT_SUB_RUN)
@@ -8196,6 +8199,9 @@ static void func_sport_sub_run_message(size_msg_t msg)
             }
             break;
 #endif // GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT
+        case KLH_BACK:
+        case KLH_LEFT:
+        case KLH_RIGHT:
         case KL_BACK:
             break;
         case MSG_CTP_SHORT_UP:

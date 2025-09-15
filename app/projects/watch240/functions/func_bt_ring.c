@@ -262,12 +262,15 @@ compo_form_t *func_bt_ring_form_create(void)
     for (int i=0; i<uteModuleQuickReplyGetTotalContentCnt(); i++)
     {
         compo_cardbox_t *quick_card = compo_cardbox_create(frm, 1, 1, 1, GUI_SCREEN_WIDTH, 80);
-        compo_cardbox_set_location(quick_card, GUI_SCREEN_CENTER_X, 20+80/2+90*i, GUI_SCREEN_WIDTH, 80);
-        compo_cardbox_rect_set_color(quick_card, 0, COLOR_GRAY);
-        compo_cardbox_rect_set_location(quick_card, 0, 0, 80/2-1, 320, 1, 0);
+        compo_cardbox_set_location(quick_card, GUI_SCREEN_CENTER_X, 20+80/2+80*i, GUI_SCREEN_WIDTH, 80);
+        if (i != uteModuleQuickReplyGetTotalContentCnt() - 1)
+        {
+            compo_cardbox_rect_set_color(quick_card, 0, COLOR_GRAY);
+            compo_cardbox_rect_set_location(quick_card, 0, 0, 80/2-1, 320, 1, 0);
+        }
         compo_cardbox_icon_set(quick_card, 0, UI_BUF_I341001_QUICK_MESSAGE_SEND_BIN);
         compo_cardbox_icon_set_location(quick_card, 0, 140, 0, 34, 34);
-        compo_cardbox_text_set_location(quick_card, 0, -30, -17, 253, 48);
+        compo_cardbox_text_set_location(quick_card, 0, 24-GUI_SCREEN_CENTER_X, -widget_text_get_height()/2, 253, widget_text_get_height());
         compo_cardbox_text_set(quick_card, 0, quick_data[i].receiveContent);
         compo_cardbox_text_set_align_center(quick_card, 0, false);
         compo_cardbox_set_visible(quick_card, false);
