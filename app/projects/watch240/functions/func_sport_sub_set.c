@@ -38,6 +38,7 @@ enum
 {
     MAIN_PAGE,
     SET_PAGE,
+    FAIL_WEAR,
     TIP_PAGE,
 };
 
@@ -235,6 +236,22 @@ compo_form_t *func_sport_sub_target_form_create(void)
     return frm;
 }
 
+static compo_form_t *func_sport_sub_fail_wear_form_create(void)
+{
+    compo_form_t *frm = compo_form_create(true);
+
+    compo_picturebox_t *pic;
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_2_MOTION_TARGET_ICON_BIN);
+    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 66 + 180 / 2);
+
+    compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_WEAR_DETECTION]));/// 数据
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,265 + 150 / 2,330,150);
+    compo_textbox_set_multiline(textbox,true);
+    compo_textbox_set(textbox,i18n[STR_WEAR_DETECTION]);
+    page_type = FAIL_WEAR;
+    __this = frm;
+    return frm;
+}
 static compo_form_t *func_sport_sub_tip_form_create(SPORT_TIP type)
 {
     f_sport_sub_set_list_t* f_sport_sub_set = (f_sport_sub_set_list_t *)func_cb.f_cb;
@@ -332,7 +349,9 @@ static void func_sport_sub_set_process(void)
                 if(!uteModuleHeartIsWear() && time_count > 2)
                 {
                     time_count = 0;
-                    msgbox(i18n[STR_WEAR_CHECK], NULL, NULL, MSGBOX_MODE_BTN_OK, MSGBOX_MSG_TYPE_NONE);
+                    compo_form_destroy(__this);
+                    func_cb.frm_main = func_sport_sub_fail_wear_form_create();
+                    return;
                 }
                 if(heart_value)
                 {
@@ -346,6 +365,20 @@ static void func_sport_sub_set_process(void)
 
                 area_t txt_leng = widget_text_get_area(textbox->txt);
                 compo_textbox_set_location(textbox_unt,156+txt_leng.wid,136,100, widget_text_get_max_height());
+            }
+            break;
+        case FAIL_WEAR:
+            if(tick_check_expire(f_sport_sub_set->tick, 500))
+            {
+                f_sport_sub_set->tick = tick_get();
+                reset_guioff_delay();
+                f_sport_sub_set->sport_gps_time++;
+                if(f_sport_sub_set->sport_gps_time > 10)
+                {
+                    f_sport_sub_set->sport_gps_time = 0;
+                    compo_form_destroy(__this);
+                    func_cb.frm_main = func_sport_sub_set_form_create();
+                }
             }
             break;
         case SET_PAGE:
@@ -638,7 +671,7 @@ static void func_sport_sub_set_message(size_msg_t msg)
         case KU_BACK:
         case KU_DELAY_BACK:
         case MSG_CTP_SHORT_RIGHT:
-            if(page_type == SET_PAGE || page_type == TIP_PAGE)
+            if(page_type == SET_PAGE || page_type == TIP_PAGE || page_type == FAIL_WEAR)
             {
                 compo_form_destroy(__this);
                 func_cb.frm_main = func_sport_sub_set_form_create();
