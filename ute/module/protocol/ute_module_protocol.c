@@ -335,6 +335,7 @@ void uteModuleProtocolFactoryReset(uint8_t *receive, uint8_t length)
     uteDrvBatteryCommonSaveLastLvlToSN1();
 #endif
     bsp_rtc_recode_set(1);
+    rtc_clock_init();
     if (length == 1)
     {
         uteModulePlatformSystemReboot();

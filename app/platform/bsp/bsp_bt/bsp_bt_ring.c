@@ -132,7 +132,7 @@ void bsp_bt_ring_process(void)
     func_bt_sub_process();
 
 //    printf("bt_music = %d\n",uteModuleNotDisturbIsAllowLocalRingtone());
-    if(uteModuleNotDisturbIsAllowLocalRingtone() == false)
+    if(!uteModuleNotDisturbIsAllowLocalRingtone())
     {
         return;
     }
@@ -203,16 +203,24 @@ void bsp_bt_ring_process(void)
                 }
             }
 #endif // BT_HFP_INBAND_RING_EN
-            if ((!f_bt_ring.play.inband_ring_sta) && tick_check_expire(f_bt_ring.play.ring_tick, 2500))
+            if ((!f_bt_ring.play.inband_ring_sta) && tick_check_expire(f_bt_ring.play.ring_tick, UTE_MODULE_BT_LOCAL_RINGTONE_DURATION * 1000))
             {
                 bsp_bt_ring_sync();
+                ute_local_ringtone_res_info_t *res_info = uteModuleLocalGetRingtoneResInfo(UTE_MODULE_BT_RINGTONE_HF_CALL_IN_INDEX);
+                if (*res_info->len == 0 || *res_info->ptr == NULL)
+                {
 #ifdef RES_BUF_RING_RING_MP3
-                bsp_bt_ring_res_play(RES_BUF_RING_RING_MP3, RES_LEN_RING_RING_MP3);
+                    bsp_bt_ring_res_play(RES_BUF_RING_RING_MP3, RES_LEN_RING_RING_MP3);
 #else
 #ifdef RES_BUF_RING_CALL_MP3
-                bsp_bt_ring_res_play(RES_BUF_RING_CALL_MP3, RES_LEN_RING_CALL_MP3);
+                    bsp_bt_ring_res_play(RES_BUF_RING_CALL_MP3, RES_LEN_RING_CALL_MP3);
 #endif
 #endif
+                }
+                else
+                {
+                    bsp_bt_ring_res_play(*res_info->ptr, *res_info->len);
+                }
                 f_bt_ring.play.ring_cnt++;
                 f_bt_ring.play.ring_tick = tick_get();
             }
@@ -226,14 +234,23 @@ void bsp_bt_ring_enter(void)
 #if WARNING_BT_INCALL
     memset(&f_bt_ring.play, 0, sizeof(t_play_cb));
     f_bt_ring.play.gain_offset = sys_cb.gain_offset;
-    f_bt_ring.play.ring_tick = tick_get() - 5000;
+    if (tick_get() > (UTE_MODULE_BT_LOCAL_RINGTONE_DURATION + 1) * 1000)
+    {
+        f_bt_ring.play.ring_tick = tick_get() - (UTE_MODULE_BT_LOCAL_RINGTONE_DURATION + 1) * 1000;
+    }
+    else
+    {
+        f_bt_ring.play.ring_tick = 0;
+    }
     f_bt_ring.play.ios_ring_tick = tick_get();
     bt_cb.ring_stop = 0;
     dac_set_anl_offset(0);
     bt_audio_bypass();
     music_control(MUSIC_MSG_STOP);
-    bsp_change_volume(WARNING_VOLUME);
+    u8 volume = uteModuleLocalRingtoneGetVolume();
+    bsp_change_volume(volume);
 
+#if BT_HFP_RING_NUMBER_EN
     //先报号码，再响铃
     for(int i=0; i<30; i++)
     {
@@ -244,6 +261,12 @@ void bsp_bt_ring_enter(void)
         }
         delay_5ms(10);
     }
+#endif
+
+#if !BT_HFP_INBAND_RING_EN
+    f_bt_ring.play.inband_ring_sta = 0;
+#endif
+
     f_bt_ring.ring_sync = 6;
 #endif // WARNING_BT_INCALL
 }

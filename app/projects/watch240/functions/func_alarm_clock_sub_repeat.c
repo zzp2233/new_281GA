@@ -440,7 +440,7 @@ compo_form_t *func_alarm_clock_sub_repeat_form_create(void)
     compo_button_set_pos(btn, GUI_SCREEN_CENTER_X,last_y);
     for (int i=0; i<WEEKS_LIST_CNT -1; i++)         //获取当前闹钟设置的星期
     {
-        bsp_sys_set_ctlbit(SYS_CTL_ACLOCK_MON + i,(ALARM_GET_CYCLE(sys_cb.alarm_edit_idx) >> i) & 1);
+        bsp_sys_set_ctlbit(SYS_CTL_ACLOCK_SUN + i,(ALARM_GET_CYCLE(sys_cb.alarm_edit_idx) >> i) & 1);
     }
 
     compo_listbox_update(listbox);
@@ -467,7 +467,7 @@ static void func_alarm_clock_sub_repeat_button_click(void)
                 everyday_switch = false;
                 for (int i=0; i<WEEKS_LIST_CNT -1; i++)         //获取当前闹钟设置的星期
                 {
-                    bsp_sys_set_ctlbit(SYS_CTL_ACLOCK_MON + i,1);
+                    bsp_sys_set_ctlbit(SYS_CTL_ACLOCK_SUN + i,1);
                 }
 
 
@@ -478,7 +478,7 @@ static void func_alarm_clock_sub_repeat_button_click(void)
                 everyday_switch = true;
                 for (int i=0; i<WEEKS_LIST_CNT -1; i++)         //获取当前闹钟设置的星期
                 {
-                    bsp_sys_set_ctlbit(SYS_CTL_ACLOCK_MON + i,0);
+                    bsp_sys_set_ctlbit(SYS_CTL_ACLOCK_SUN + i,0);
                 }
             }
             for (int i= 1; i<WEEKS_LIST_CNT; i++)         //获取当前闹钟设置的星期
@@ -508,7 +508,7 @@ static void func_alarm_clock_sub_repeat_button_click(void)
             sys_cb.alarm_edit_cycle = 0;
             for (int i=0; i<7; i++)
             {
-                sys_cb.alarm_edit_cycle |= (bsp_sys_get_ctlbit(SYS_CTL_ACLOCK_MON + i) << i);
+                sys_cb.alarm_edit_cycle |= (bsp_sys_get_ctlbit(SYS_CTL_ACLOCK_SUN + i) << i);
             }
 //        printf("%s-->alarm_edit_cycle[0x%x]:%x\n", __func__, sys_cb.alarm_edit_idx, sys_cb.alarm_edit_cycle);
 

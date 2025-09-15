@@ -8,13 +8,13 @@ enum sys_ctl_bits
 {
     SYS_CTL_BT = 0,                     //蓝牙开关
     SYS_CTL_CALL_RING,                  //来电铃声
+    SYS_CTL_ACLOCK_SUN,                 //闹钟设置星期日
     SYS_CTL_ACLOCK_MON,                 //闹钟设置星期一
     SYS_CTL_ACLOCK_TUE,                 //闹钟设置星期二
     SYS_CTL_ACLOCK_WED,                 //闹钟设置星期三
     SYS_CTL_ACLOCK_THU,                 //闹钟设置星期四
     SYS_CTL_ACLOCK_FRI,                 //闹钟设置星期五
     SYS_CTL_ACLOCK_SAT,                 //闹钟设置星期六
-    SYS_CTL_ACLOCK_SUN,                 //闹钟设置星期日
     SYS_CTL_FUNC_SPORT_ON,              //运动功能界面选择
     SYS_CTL_FUNC_SLEEP_ON,              //睡眠功能界面选择
     SYS_CTL_FUNC_ACTIVITY_ON,           //活动数据功能界面选择

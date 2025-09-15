@@ -17,8 +17,8 @@ void app_ab_data_storage_init(void);
 ///---------闹钟提醒,健康提醒---------
 co_timer_t ute_remind_timer;
 
-//星期日,一,二,三,四,五,六 -> BIT(6) BIT(0) BIT(1) BIT(2) BIT(3) BIT(4) BIT(5)
-static const uint8_t rtc_weak_mask[7] = {0x40, 0x01, 0x02, 0x04, 0x08, 0x10, 0x20};
+//星期日,一,二,三,四,五,六 -> BIT(0) BIT(1) BIT(2) BIT(3) BIT(4) BIT(5) BIT(6)
+static const uint8_t rtc_weak_mask[7] = {0x01, 0x02, 0x04, 0x08, 0x10, 0x20,0x40};
 
 static uint8_t wday_rtc_to_proc(uint8_t wday)
 {
