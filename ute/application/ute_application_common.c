@@ -1908,6 +1908,7 @@ void uteApplicationCommonFactoryReset(void)
     uteDrvBatteryCommonSaveLastLvlToSN1();
 #endif
     bsp_rtc_recode_set(1);
+    rtc_clock_init();
     uteModulePlatformSystemReboot();
 }
 
