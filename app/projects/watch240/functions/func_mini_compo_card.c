@@ -603,14 +603,15 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                         compo_cardbox_text_set_visible(card, 2, false);
                         for (u8 j = 0; j < 7; j++)
                         {
+                            u8 temp = (j + 1) % 7;
                             compo_cardbox_icon_set_location(card, j, 18+32/2-CARD_WIDTH/2+38*j, 112+32/2-CARD_HEIGHT/2, 32, 32);
                             if(uteModuleSystemtimeReadLanguage() == CHINESE_LANGUAGE_ID || uteModuleSystemtimeReadLanguage() == TRADITIONAL_CHINESE_ID)
                             {
-                                compo_cardbox_icon_set(card, j, (uteModuleSystemtimeGetAlarmCycle(index) & BIT(j)) ? clock_on_day[j] : clock_off_day[j]);
+                                compo_cardbox_icon_set(card, j, (uteModuleSystemtimeGetAlarmCycle(index) & BIT(temp)) ? clock_on_day[j] : clock_off_day[j]);
                             }
                             else
                             {
-                                compo_cardbox_icon_set(card, j, (uteModuleSystemtimeGetAlarmCycle(index) & BIT(j)) ? clock_on_day[j + 7] : clock_off_day[j + 7]);
+                                compo_cardbox_icon_set(card, j, (uteModuleSystemtimeGetAlarmCycle(index) & BIT(temp)) ? clock_on_day[j + 7] : clock_off_day[j + 7]);
                             }
                         }
                     }
