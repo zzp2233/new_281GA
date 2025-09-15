@@ -1391,18 +1391,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                                            GUI_SCREEN_WIDTH-10, 216);              //调整文本位置
                 compo_textbox_set_multiline(txt_msg, true);
                 compo_textbox_set_multiline_drag(txt_msg, true);
-//                if (strlen(msg) <= UTE_NOTIFY_MSG_CONTENT_MAX_SIZE)
-                {
-                    compo_textbox_set(txt_msg, msg);
-                }
-//                else
-//                {
-//                    char *str_buf = ab_zalloc(UTE_NOTIFY_MSG_CONTENT_MAX_SIZE+4);
-//                    snprintf(str_buf, UTE_NOTIFY_MSG_CONTENT_MAX_SIZE, "%s", msg);
-//                  strncat(str_buf, "...", 3);
-//                    compo_textbox_set(txt_msg, str_buf);
-//                    ab_free(str_buf);
-//                }
+                compo_textbox_set(txt_msg, msg);
                 compo_textbox_set_autoroll_mode(txt_msg, TEXT_AUTOROLL_MODE_NULL);
             }
 
