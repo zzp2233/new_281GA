@@ -785,9 +785,11 @@ void uteApplicationCommonEverySecond(void)
 #endif
 
 #if (UTE_LOG_TIME_LVL&&UTE_MODULE_LOG_SUPPORT)
-    ute_module_systemtime_time_t time;
-    uteModuleSystemtimeGetTime(&time);
-    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,%04d-%02d-%02d %02d:%02d:%02d", __func__, time.year,time.month,time.day,time.hour,time.min,time.sec);
+    {
+        ute_module_systemtime_time_t time;
+        uteModuleSystemtimeGetTime(&time);
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,%04d-%02d-%02d %02d:%02d:%02d", __func__, time.year,time.month,time.day,time.hour,time.min,time.sec);
+    }
 #endif
 #if UTE_MODULE_LOCAL_SET_LIFT_WRIST_SUPPORT&&UTE_MODULE_LOCAL_SET_NOT_DISTURB_SUPPORT
     ute_module_systemtime_time_t time;
