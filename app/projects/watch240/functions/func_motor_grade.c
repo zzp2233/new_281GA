@@ -667,17 +667,17 @@ typedef struct f_motor_grade_t_
 #define CENTER_TXT_Y   (170 - TXT_SPACING + 66/2)
 
 const static uint16_t MOTOR_GRADE_TXT_Y[5]= {CENTER_TXT_Y-TXT_SPACING*2,CENTER_TXT_Y-TXT_SPACING,CENTER_TXT_Y,CENTER_TXT_Y+TXT_SPACING,CENTER_TXT_Y+TXT_SPACING*2}; ///文本Y轴
-const static uint16_t txt_mode[3] = {STR_MIDDLE, STR_LOW,STR_HIGH_1 };
+const static uint16_t txt_mode[3] = {STR_UV_WEAK, STR_NONE, STR_UV_STRONG};
 
 static u8 func_motor_grade_get_mode(void)
 {
     switch (uteDrvMotorGetVibrationLevel())
     {
         case UTE_DRV_MOTOR_PWM_VIBRATION_LOW:
-            return 2;
-            break;
-        case UTE_DRV_MOTOR_PWM_VIBRATION_MEDIUM:
             return 1;
+            break;
+        case UTE_DRV_MOTOR_PWM_VIBRATION_NONE:
+            return 2;
             break;
         case UTE_DRV_MOTOR_PWM_VIBRATION_HIGH:
             return 0;
@@ -692,10 +692,10 @@ static u8 func_motor_grade_get_mode_motor(u8 grade)
     switch (grade)
     {
         case 2:
-            return UTE_DRV_MOTOR_PWM_VIBRATION_LOW;
+            return UTE_DRV_MOTOR_PWM_VIBRATION_NONE;
             break;
         case 1:
-            return UTE_DRV_MOTOR_PWM_VIBRATION_MEDIUM;
+            return UTE_DRV_MOTOR_PWM_VIBRATION_LOW;
             break;
         case 0:
             return UTE_DRV_MOTOR_PWM_VIBRATION_HIGH;
@@ -807,7 +807,8 @@ static void func_breathe_set_mode_sub_move(void)
                 }
                 f_disturd_set->offset_old = f_disturd_set->offset;
                 uteDrvMotorSetTempVibrationLevel(func_motor_grade_get_mode_motor(f_disturd_set->mode));
-                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 1);
+                if (func_motor_grade_get_mode_motor(f_disturd_set->mode) != 0)
+                    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 1);
             }
 
             for(int idx=COMPO_ID_TXT_1; idx<=COMPO_ID_TXT_5; idx++) ///创建滑动文本
