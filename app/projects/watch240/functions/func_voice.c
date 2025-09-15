@@ -1262,19 +1262,33 @@ static void func_voice_process(void)
 //语音助手功能消息处理
 static void func_voice_message(size_msg_t msg)
 {
-    // f_voice_t *f_voice = (f_voice_t*)func_cb.f_cb;
+    f_voice_t *f_voice = (f_voice_t*)func_cb.f_cb;
+    compo_textbox_t* txt = compo_getobj_byid(ui_handle.text.id);
     switch (msg)
     {
         case MSG_CTP_CLICK:
             func_voice_start_siri();
             break;
 
+        case KU_BACK:
+        case KU_DELAY_BACK:
+        case MSG_CTP_SHORT_RIGHT:
+            if (f_voice->siri_status == FUNC_SIRI_STATUS_SPEAKER)
+            {
+                f_voice->siri_en = false;
+                func_voice_animation_playing(false);
+                f_voice->siri_status = FUNC_SIRI_STATUS_CLICK;
+                compo_textbox_set_font(txt, ui_handle.text.res);
+                compo_textbox_set(txt, i18n[ui_handle.text.str_id1]);
+            }
+            else
+            {
+                func_message(msg);
+            }
+            break;
+
         case MSG_CTP_SHORT_UP:
             break;
-
-        case MSG_CTP_SHORT_DOWN:
-            break;
-
         case MSG_CTP_LONG:
             break;
 

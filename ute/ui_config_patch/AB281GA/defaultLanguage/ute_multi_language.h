@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-09-15 10:06:52
+*@date   2025-09-15 15:19:30
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -265,7 +265,7 @@ enum
     STR_HUMIDITY, // 湿度
     STR_FUTURE_WEATHER, // 未来天气
     STR_INDONESUAN, // Indonesia
-    STR_MALAYSIA, // Melayu
+    STR_NONE, // 无
     STR_VIETNAMESE, // Tiếng Việt
     STR_LOW_BATTERY_MODE, // 电量低于##%
     STR_SILENT_MODE_PROMAT, // 在静音模式,来电、闹钟无铃声提醒。
@@ -276,12 +276,8 @@ enum
     STR_HIGH, // 偏高
     STR_VBRATION, // 振动强度
     STR_SOUND_AND_VIBRATION, // 声音与振动
-    STR_HIGH_1, // 高
-    STR_MIDDLE, // 中
-    STR_LOW, // 低
     STR_ACTIVITY_DURATION, // 活动时长
     STR_MINUTE, // 分钟
-    STR_NO_CONTACTS_1, // 无联系人
     STR_RING, // 十分钟后再响
     STR_CLOSED, // 已关闭
     STR_START_MEAR, // 开始测量
