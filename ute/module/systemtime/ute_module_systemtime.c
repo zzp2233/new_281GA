@@ -1303,15 +1303,13 @@ int uteModuleSystemtimeAlarmGetNextIndex(void)
     int cur_hour = time.hour;
     int cur_minute = time.min;
     int cur_weekday = uteModuleSystemtimeGetWeek(time.year,time.month,time.day);
-    cur_weekday = (cur_weekday == 0 ) ? 7 : cur_weekday;
-    cur_weekday = cur_weekday - 1;
     int current_time = cur_hour * 60 + cur_minute;
     int min_time = INT_MAX;
     int result = -1;
     for (int i = 0; i < uteModuleSystemtimeGetAlarmTotalCnt(); i++)
     {
         uteModuleSystemtimeGetAlarm(alarm, i);
-        int alarm_time = alarm->alarmRepeat.repeatRemindHour * 60 + alarm->alarmRepeat.repeatRemindHour;
+        int alarm_time = alarm->hour * 60 + alarm->min;
         int next_time = -1;
         uint8_t cycle = uteModuleSystemtimeGetAlarmCycle(i);
         if (cycle == 0x80)   // 单次响铃
@@ -1338,9 +1336,8 @@ int uteModuleSystemtimeAlarmGetNextIndex(void)
         }
         else     // 每周特定天数
         {
-            int current_week = cur_weekday; // 假设cur_weekday为0-6（周一到周日）
-            int today_valid = (cycle & (1 << current_week)) != 0;
-
+            int current_week = cur_weekday; // 假设cur_weekday为0-6（周日、周一...到周六）
+            int today_valid = (cycle & BIT(current_week)) != 0;
             if (alarm_time >= current_time && today_valid)
             {
                 next_time = alarm_time;
