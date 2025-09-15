@@ -335,6 +335,7 @@ static void func_sport_sub_set_process(void)
     f_sport_sub_set_list_t* f_sport_sub_set = (f_sport_sub_set_list_t *)func_cb.f_cb;
     compo_textbox_t *textbox = compo_getobj_byid(COMPO_ID_TXT_VAL);
     compo_textbox_t *textbox_unt = compo_getobj_byid(COMPO_ID_TXT_UNT);
+    compo_button_t *start_btn = compo_getobj_byid(COMPO_ID_BTN_STAR);
     uint8_t sportType = uteModuleSportGetAPPSendGPSType();
     switch(page_type)
     {
@@ -343,8 +344,18 @@ static void func_sport_sub_set_process(void)
             {
                 time_count++;
                 f_sport_sub_set->tick = tick_get();
-                uteModuleSportSetGPSStatus(GPS_LACATION_IDLE);
-                uteModuleSportSendMoreSportsGetGPSStatus(0x02);
+                uteModuleSportSendMoreSportsGetGPSStatus(0x01);
+                if(sportType)
+                {
+                    if (uteModuleSportGetGPSStatus() == GPS_LACATION_OK)
+                    {
+                        compo_button_set_bgimg(start_btn,UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_GO01_BIN);
+                    }
+                    else if (uteModuleSportGetGPSStatus() == GPS_LACATION_FAIL)
+                    {
+                        compo_button_set_bgimg(start_btn,UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_GO00_BIN);
+                    }
+                }
 
                 if(!uteModuleHeartIsWear() && time_count > 2)
                 {
@@ -480,6 +491,12 @@ static void func_sport_main_page_click()
             {
                 if(ble_is_connect())
                 {
+                    if (uteModuleSportGetGPSStatus() == GPS_LACATION_OK)
+                    {
+                        uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
+                        uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
+                        return;
+                    }
                     if(sportType == 2)
                     {
                         compo_form_destroy(__this);
@@ -704,7 +721,7 @@ static void func_sport_sub_set_enter(void)
     uteModuleSportMoreSportsCalcSpaceSize();
     uteModuleHeartStartSingleTesting(TYPE_HEART);
     uteModuleGuiCommonDisplayOffAllowGoBack(false);
-
+    uteModuleSportSetGPSStatus(GPS_LACATION_IDLE);
 }
 
 //退出运动功能
