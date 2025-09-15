@@ -318,10 +318,10 @@ bool uteModuleNotDisturbIsAllowLocalRingtone(void)
     {
         isAllow = false;
     }
-    else if(uteModuleLocalRingtoneGetPlayRingType() != RINGTON_TYPE_CALL)
-    {
-        isAllow = false;
-    }
+    // else if(uteModuleLocalRingtoneGetPlayRingType() != RINGTON_TYPE_CALL)
+    // {
+    //     isAllow = false;
+    // }
 #if UTE_MODULE_LOCAL_SET_NOT_DISTURB_SUPPORT
     else if (quick.isNotDisturb)
     {

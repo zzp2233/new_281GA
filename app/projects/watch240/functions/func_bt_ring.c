@@ -733,13 +733,6 @@ void func_bt_ring_enter(void)
     func_cb.mp3_res_play = func_bt_mp3_res_play;
     bsp_bt_ring_enter();
 
-#if UTE_MODULE_BT_RINGTONE_USE_LOCAL_RESOURCE
-    if(uteModuleNotDisturbIsAllowLocalRingtone())
-    {
-        uteModuleLocalRingtonePlayRing(RINGTON_TYPE_CALL);
-    }
-#endif
-
     if (sys_cb.gui_sleep_sta)
     {
         sys_cb.gui_need_wakeup = 1;

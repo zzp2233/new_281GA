@@ -155,7 +155,7 @@
 #define BT_HFP_CALL_PRIVATE_FORCE_EN    0   //是否强制使用私密接听（仅在手机接听，不通过蓝牙外放）
 #define BT_HFP_RECORD_DEVICE_VOL_EN     0   //是否支持分别记录不同连接设备的通话音量
 #define BT_HFP_RING_NUMBER_EN           0   //是否支持来电报号
-#define BT_HFP_INBAND_RING_EN           1   //是否支持手机来电铃声（部分android不支持，默认用本地RING提示音）
+#define BT_HFP_INBAND_RING_EN           (1&!UTE_MODULE_BT_RINGTONE_USE_LOCAL_RESOURCE)   //是否支持手机来电铃声（部分android不支持，默认用本地RING提示音）
 #define BT_HFP_BAT_REPORT_EN            0   //是否支持电量显示
 #define BT_HFP_MSBC_EN                  1   //是否打开宽带语音功能
 #define BT_HFP_3WAY_CTRL_EN             1   //是否使能三方通话管理
@@ -495,7 +495,7 @@
 
 #define WARNING_POWER_ON                0
 #define WARNING_POWER_OFF               0
-#define WARNING_BT_INCALL               (1&!UTE_MODULE_BT_RINGTONE_USE_LOCAL_RESOURCE)            //是否打开蓝牙来电提示音
+#define WARNING_BT_INCALL               1            //是否打开蓝牙来电提示音
 
 /*****************************************************************************
  * Module    :线程大小配置
