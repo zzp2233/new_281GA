@@ -11,6 +11,8 @@
 #include "ute_module_emotionPressure.h"
 #include "ute_module_menstrualcycle.h"
 #include "ute_module_charencode.h"
+#include "ute_module_music.h"
+
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
 #else
@@ -231,39 +233,45 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_align_center(card, 0, true);
                 compo_cardbox_text_set_location(card, 0, 0, 40-CARD_HEIGHT/2, CARD_WIDTH - 20, widget_text_get_height());
 
-                if(ble_is_connect() || bt_a2dp_profile_completely_connected())
+                if (ble_is_connect() || bt_a2dp_profile_completely_connected())
                 {
-                    char title_buf[52] = {0};
-                    char artist_buf[103] = {0};
-                    memset(title_buf, 0, sizeof(title_buf));
-                    memset(artist_buf, 0, sizeof(artist_buf));
-                    if(uteModuleMusicGetPlayerPaused())
+                    uint16_t title_size_leng = 0;
+                    uint16_t artist_size_leng = 0;
+                    char title_buf[UTE_MUSIC_TITLE_MAX_SIZE] = {0};
+                    char artist_buf[UTE_MUSIC_ARTLIST_MAX_SIZE] = {0};
+                    uteModuleMusicGetPlayerTitle((uint8_t *)title_buf, &title_size_leng);
+                    uteModuleMusicGetPlayerArtistSize((uint8_t *)artist_buf, &artist_size_leng);
+
+                    if (title_size_leng == 0)
                     {
-                        snprintf(artist_buf, sizeof(artist_buf), "%s", i18n[STR_NOT_PLAYED]);
-                    }
-                    else
-                    {
-                        uint16_t title_size_leng  = 0;
-                        uint16_t artist_size_leng = 0;
-                        uteModuleMusicGetPlayerTitle((uint8_t *)title_buf,&title_size_leng);
-                        memcpy(artist_buf, title_buf, title_size_leng);
-                        uteModuleMusicGetPlayerArtistSize(&artist_buf[title_size_leng + 1],&artist_size_leng);
-                        if(title_size_leng == 0)
+                        if (uteModuleMusicGetPlayerPaused())
                         {
-                            snprintf(tmp, sizeof(tmp), "%s", i18n[STR_PLAYING]);
+                            compo_cardbox_text_set(card, 0, i18n[STR_NOT_PLAYED]);
                         }
                         else
                         {
-                            snprintf(artist_buf, sizeof(artist_buf), "%s",artist_buf);
+                            compo_cardbox_text_set(card, 0, i18n[STR_PLAYING]);
                         }
                     }
-                    compo_cardbox_text_set(card, 0, artist_buf);
+                    else
+                    {
+                        const u16 tmp_size = UTE_MUSIC_TITLE_MAX_SIZE + UTE_MUSIC_ARTLIST_MAX_SIZE + 2;
+                        char *tmp_title = ab_zalloc(tmp_size);
+                        if (tmp_title && artist_size_leng)
+                        {
+                            snprintf(tmp_title, tmp_size, "%s %s", title_buf, artist_buf);
+                            compo_cardbox_text_set(card, 0, tmp_title);
+                        }
+                        else
+                        {
+                            compo_cardbox_text_set(card, 0, title_buf);
+                        }
+                        ab_free(tmp_title);
+                    }
                 }
                 else
                 {
-                    memset(tmp, 0, sizeof(tmp));
-                    snprintf(tmp, sizeof(tmp), "%s", i18n[STR_VOICE_BT_NOT_CONNECT]);
-                    compo_cardbox_text_set(card, 0, tmp);
+                    compo_cardbox_text_set(card, 0, i18n[STR_VOICE_BT_NOT_CONNECT]);
                 }
 
                 compo_cardbox_icon_set_location(card, 1, 0, 74+72/2-CARD_HEIGHT/2, 72, 72);
@@ -757,8 +765,13 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
             case FUNC_SLEEP:
             {
-                ute_module_sleep_display_data_t * sleep_data = (ute_module_sleep_display_data_t *)ab_zalloc(sizeof(ute_module_sleep_display_data_t));
-                uteModuleSleepGetCurrDayDataDisplay(sleep_data);
+                static ute_module_sleep_display_data_t sleep_data;
+                if(is_create == true)
+                {
+                    memset(&sleep_data, 0, sizeof(ute_module_sleep_display_data_t));
+                    uteModuleSleepGetCurrDayDataDisplay(&sleep_data);
+                }
+
                 card = (is_create == true) ? compo_cardbox_create(frm, 1, 4, 5, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
 //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
@@ -768,7 +781,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 compo_cardbox_text_set(card, 0, i18n[STR_SLEEP]);
 
-                if(!sleep_data->totalSleepMin) ///是否有睡眠时长
+                if(!sleep_data.totalSleepMin) ///是否有睡眠时长
                 {
                     compo_cardbox_text_set_align_center(card, 1, false);
                     compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 64-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
@@ -781,7 +794,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 {
 
                     memset(tmp, 0, sizeof(tmp));
-                    snprintf(tmp, sizeof(tmp), "%d", sleep_data->totalSleepMin / 60);
+                    snprintf(tmp, sizeof(tmp), "%d", sleep_data.totalSleepMin / 60);
                     compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_48_BIN);
                     compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 64-CARD_HEIGHT/2, CARD_WIDTH/2,60);
                     compo_cardbox_text_set_align_center(card, 1, false);
@@ -792,7 +805,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     compo_cardbox_text_set(card, 2,  i18n[STR_HOUR]);
 
                     memset(tmp, 0, sizeof(tmp));
-                    snprintf(tmp, sizeof(tmp), "%d", sleep_data->totalSleepMin % 60);
+                    snprintf(tmp, sizeof(tmp), "%d", sleep_data.totalSleepMin % 60);
                     compo_cardbox_text_set_font(card, 3, UI_BUF_0FONT_FONT_NUM_48_BIN);
                     compo_cardbox_text_set_location(card, 3, 18-CARD_WIDTH/2 +  widget_text_get_area(card->text[1]).wid\
                                                     + widget_text_get_area(card->text[2]).wid, 64-CARD_HEIGHT/2, CARD_WIDTH/2, 60);
@@ -804,16 +817,16 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                                                     widget_text_get_area(card->text[3]).wid, 70-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                     compo_cardbox_text_set(card, 4,  i18n[STR_MINUTE]);
 
-                    u8 deep = sleep_data->deepSleepMin * 100 / sleep_data->totalSleepMin;
-                    u8 light = sleep_data->lightSleepMin * 100 / sleep_data->totalSleepMin;
-                    u8 rem = sleep_data->RemSleepMin * 100 / sleep_data->totalSleepMin;
-                    u8 wake = sleep_data->wakeSleepMin * 100 / sleep_data->totalSleepMin;
+                    u8 deep = sleep_data.deepSleepMin * 100 / sleep_data.totalSleepMin;
+                    u8 light = sleep_data.lightSleepMin * 100 / sleep_data.totalSleepMin;
+                    u8 rem = sleep_data.RemSleepMin * 100 / sleep_data.totalSleepMin;
+                    u8 wake = sleep_data.wakeSleepMin * 100 / sleep_data.totalSleepMin;
                     u8 crc = deep + wake + rem + light;
 
-                    deep = (sleep_data->deepSleepMin > 0 && 316 * deep / crc < 3) ? 3 : deep;
-                    light = (sleep_data->lightSleepMin > 0 && 316 * light / crc < 3) ? 3 : light;
-                    rem = (sleep_data->RemSleepMin > 0 && 316 * rem / crc < 3) ? 3 : rem;
-                    wake = (sleep_data->wakeSleepMin > 0 && 316 * wake / crc < 3) ? 3 : wake;
+                    deep = (sleep_data.deepSleepMin > 0 && 316 * deep / crc < 3) ? 3 : deep;
+                    light = (sleep_data.lightSleepMin > 0 && 316 * light / crc < 3) ? 3 : light;
+                    rem = (sleep_data.RemSleepMin > 0 && 316 * rem / crc < 3) ? 3 : rem;
+                    wake = (sleep_data.wakeSleepMin > 0 && 316 * wake / crc < 3) ? 3 : wake;
                     crc = deep + wake + rem + light;
 
                     compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_SLEEP_00_BIN);
@@ -828,7 +841,6 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     compo_cardbox_icon_set(card, 3, UI_BUF_I341001_23_WIDGETS_SLEEP_03_BIN);
                     compo_cardbox_icon_set_location(card, 3, PRO_X(30 + 316 * (deep + light + rem) / crc + 6 + 316 * wake / crc / 2), 118+20/2-CARD_HEIGHT/2, 316 * wake / crc, 20);
                 }
-                ab_free(sleep_data);
             }
             break;
 
@@ -1403,7 +1415,7 @@ static void func_mini_compo_card_click(void)
                 {
                     //播放音乐
                     //printf("FUNC_BT play btn click\n");
-                    if(ble_is_connect() || uteModuleCallBtIsConnected())
+                    if(ble_is_connect() || bt_a2dp_profile_completely_connected())
                     {
                         uteModuleMusicCtrlPaused(false);
                     }
@@ -1412,7 +1424,7 @@ static void func_mini_compo_card_click(void)
                 {
                     //上一首
                     //printf("FUNC_BT pre btn click\n");
-                    if(ble_is_connect() || uteModuleCallBtIsConnected())
+                    if(ble_is_connect() || bt_a2dp_profile_completely_connected())
                     {
                         uteModuleMusicCtrl(false, true, false);
                     }
@@ -1421,7 +1433,7 @@ static void func_mini_compo_card_click(void)
                 {
                     //下一首
                     //printf("FUNC_BT pre btn click\n");
-                    if(ble_is_connect() || uteModuleCallBtIsConnected())
+                    if(ble_is_connect() || bt_a2dp_profile_completely_connected())
                     {
                         uteModuleMusicCtrl(true, true, false);
                     }
@@ -1684,15 +1696,15 @@ static void func_mini_compo_card_process(void)
             //拖动页面
             f_mini_compo_card->ofs_y_drag = func_mini_compo_card_limit_y(f_mini_compo_card->ofs_y + dy);
             func_mini_compo_card_update(f_mini_compo_card->ofs_y_drag, false);
-            uteModuleHeartStopSingleTesting(TYPE_HEART);
-            if (uteModuleBloodoxygenIsTesting())
-            {
-                uteModuleBloodoxygenStopSingleTesting();///关闭测试
-            }
-            if(uteModuleEmotionPressureIsTesting())
-            {
-                uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
-            }
+            // uteModuleHeartStopSingleTesting(TYPE_HEART);
+            // if (uteModuleBloodoxygenIsTesting())
+            // {
+            //     uteModuleBloodoxygenStopSingleTesting();///关闭测试
+            // }
+            // if(uteModuleEmotionPressureIsTesting())
+            // {
+            //     uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
+            // }
         }
         else
         {

@@ -449,19 +449,7 @@ void uteModuleSystemtimeDeleteAllAlarm(void)
 {
     uint8_t i = 0;
     uint8_t path[40];
-    ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
-    uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_ALARMINFO_DIR, dirInfo, NULL);
-    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,filesCnt=%d", __func__, dirInfo->filesCnt);
-    uteModulePlatformTakeMutex(uteModuleSystemtimeMute);
-    for (i = 0; i < dirInfo->filesCnt; i ++)
-    {
-        memset(&path[0], 0, 40);
-        sprintf((char *)&path[0],"%s/%02d", UTE_MODULE_FILESYSTEM_ALARMINFO_DIR, i);
-        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "del file=%s", &path[i]);
-        uteModuleFilesystemDelFile((char *)&path[0]);
-    }
-    uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
-    uteModulePlatformMemoryFree(dirInfo);
+    uteModuleFilesystemDelDirectoryAllFiles(UTE_MODULE_FILESYSTEM_ALARMINFO_DIR);
     for (i = 0; i < SYSTEM_TIME_ALARMS_MAX_CNT; i ++)
     {
         memset(&systemAlarms.alarmParam[i], 0, sizeof(ute_module_systemtime_one_alarm_t));
