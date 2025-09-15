@@ -486,6 +486,15 @@ static void func_alarm_clock_button_click(void)
     for(u8 i=0; i<ALARM_ENABLE_CNT(); i++)
     {
         compo_cardbox_t *cardbox = compo_getobj_byid(COMPO_ID_CARD_0 + i);
+        if (!cardbox)
+        {
+            TRACE("%s,i=%d, error! \n", __func__, i);
+            if (i >= ALARM_ENABLE_CNT())
+            {
+                break;
+            }
+            continue;
+        }
         if (compo_cardbox_btn_is(cardbox, pt))
         {
             rect_t rect = compo_cardbox_get_icon_absolute(cardbox, 0); //上一首
@@ -515,6 +524,7 @@ static void func_alarm_clock_button_click(void)
                 msgbox(i18n[STR_ADD_CLOCK_NO_MORE], NULL, NULL, MSGBOX_MODE_BTN_OK, MSGBOX_MSG_TYPE_NONE);
                 return;
             }
+            sys_cb.alarm_edit_idx = ALARM_ENABLE_CNT();
             uteTaskGuiStartScreen(FUNC_ALARM_CLOCK_SUB_SET, 0, __func__);
             break;
 
@@ -1958,6 +1968,7 @@ static void func_alarm_clock_process(void)
         alarm_count = ALARM_ENABLE_CNT();
         compo_form_destroy(func_cb.frm_main);
         func_cb.frm_main = func_alarm_clock_form_create();
+        sys_cb.alarm_edit_idx = ALARM_ENABLE_CNT();
         page_move_info_t info =
         {
             .title_used = true,
