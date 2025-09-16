@@ -244,7 +244,7 @@ compo_form_t *func_breathe_finish_form_create(void)
         snprintf(txt_buf,sizeof(txt_buf),"--");
     }
     textbox = compo_textbox_create(frm, strlen(txt_buf));
-    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_64_BIN);
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_54_BIN);
     compo_textbox_set_align_center(textbox,false);
     compo_textbox_set_pos(textbox,110,110);
     compo_textbox_set(textbox,txt_buf);
@@ -265,16 +265,19 @@ compo_form_t *func_breathe_finish_form_create(void)
     compo_textbox_set(textbox,i18n[STR_BREATHE_TIME]);
     compo_textbox_set_forecolor(textbox,make_color(0x14,0xaf,0xff));
 
-    memset(time_num,0,sizeof(time_num));
-    snprintf(time_num,sizeof(time_num),"%ld",sys_cb.breathe_duration / 60000);
-    memset(time_buf,0,sizeof(time_buf));
-    uteModuleCharencodeReplaceSubString(i18n[STR_MIN_JOINT], time_buf,"##",time_num);
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf(txt_buf,sizeof(txt_buf),"%s",time_buf);
+    snprintf(txt_buf,sizeof(txt_buf),"%d",sys_cb.breathe_duration / 60000);
     textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_54_BIN);
     compo_textbox_set_align_center(textbox,false);
-    compo_textbox_set_location(textbox, 110, 265+23, 200, 40);
+    compo_textbox_set_pos(textbox,110,255);
     compo_textbox_set(textbox,txt_buf);
+    txt_wid = widget_text_get_area(textbox->txt);
+
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_MINUTE]));
+    compo_textbox_set_align_center(textbox,false);
+    compo_textbox_set_location(textbox, txt_wid.wid+118, 265+23, 200, 40);
+    compo_textbox_set(textbox,i18n[STR_MINUTE]);
 
     compo_button_t * btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_28_SET_CONFIRM_BIN);///确定按钮
     compo_button_set_pos(btn_ok,GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT-gui_image_get_size(UI_BUF_I341001_28_SET_CONFIRM_BIN).hei/2-20);
