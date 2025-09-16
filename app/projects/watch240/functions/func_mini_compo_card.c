@@ -233,7 +233,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_align_center(card, 0, true);
                 compo_cardbox_text_set_location(card, 0, 0, 40-CARD_HEIGHT/2, CARD_WIDTH - 20, widget_text_get_height());
 
-                if (ble_is_connect() || bt_a2dp_profile_completely_connected())
+                if (ble_is_connect() && bt_a2dp_profile_completely_connected())
                 {
                     uint16_t title_size_leng = 0;
                     uint16_t artist_size_leng = 0;
@@ -241,7 +241,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     char artist_buf[UTE_MUSIC_ARTLIST_MAX_SIZE] = {0};
                     uteModuleMusicGetPlayerTitle((uint8_t *)title_buf, &title_size_leng);
                     uteModuleMusicGetPlayerArtistSize((uint8_t *)artist_buf, &artist_size_leng);
-
+                    compo_cardbox_text_set_forecolor(card, 0,COLOR_WHITE);
                     if (title_size_leng == 0)
                     {
                         if (uteModuleMusicGetPlayerPaused())
@@ -272,6 +272,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 else
                 {
                     compo_cardbox_text_set(card, 0, i18n[STR_VOICE_BT_NOT_CONNECT]);
+                    compo_cardbox_text_set_forecolor(card, 0,make_color(0x66,0x66,0x66));
                 }
 
                 compo_cardbox_icon_set_location(card, 1, 0, 74+72/2-CARD_HEIGHT/2, 72, 72);
