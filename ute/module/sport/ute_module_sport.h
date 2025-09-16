@@ -632,8 +632,8 @@ uint32_t uteModuleSportGetCurrDayEveryHourSportTime(void);
 uint16_t uteModuleSportGetCurrDayEveryHourKcal(void);
 uint16_t uteModuleSportGetCurrDayEveryHourStandTime(void);
 uint32_t uteModuleSportLoadTodayEveryHourStepHistoryData(uint32_t *everyHourStep);
-bool uteModuleSportLoadTodayEveryHourKcalHistoryData(uint16_t *everyHourKcal);
-bool uteModuleSportLoadTodayEveryHourSportTimeHistoryData(uint16_t *everyHourSportTime);
+uint16_t uteModuleSportLoadTodayEveryHourKcalHistoryData(uint16_t *everyHourKcal);
+uint16_t uteModuleSportLoadTodayEveryHourSportTimeHistoryData(uint16_t *everyHourSportTime);
 #if APP_STAND_SPORT_STEP_KCAL_DISTANCE_NOTIFY_SUPPORT
 uint16_t uteModuleSportLoadTodayEveryHourStandTimeHistoryData(uint16_t *everyHourStandTime);
 #endif
