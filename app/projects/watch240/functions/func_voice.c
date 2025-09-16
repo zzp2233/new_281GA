@@ -688,13 +688,26 @@ static void func_voice_frist_check(void)
 
 static void func_voice_start_siri(void)
 {
-    f_voice_t *f_voice = (f_voice_t*)func_cb.f_cb;
+    f_voice_t *f_voice = (f_voice_t *)func_cb.f_cb;
     if (bt_is_connected())
     {
-        bt_hfp_siri_switch();
-        f_voice->siri_en = true;
-        f_voice->siri_Countdown = 6;
-        f_voice->voice_over_tick = tick_get();
+        if (!f_voice->siri_en)
+        {
+            f_voice->siri_en = true;
+            f_voice->siri_Countdown = 6;
+            f_voice->voice_count_tick = tick_get();
+            f_voice->voice_over_tick = tick_get();
+            bt_hfp_siri_switch();
+        }
+        else
+        {
+            f_voice->siri_en = false;
+            f_voice->siri_Countdown = 6;
+            if (bt_get_force_siri_status())
+            {
+                bt_hfp_siri_close();
+            }
+        }
     }
     else
     {
@@ -1153,7 +1166,7 @@ static void func_voice_process(void)
 #if (GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT \
      || GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT \
      || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT \
-     || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT)
+     || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT)
     f_voice_t *f_voice = (f_voice_t*)func_cb.f_cb;
     static u8 siri_cnt = 0;
     //u8 buf[3] = {0};
@@ -1237,12 +1250,69 @@ static void func_voice_process(void)
         if (!bt_is_connected())
         {
             compo_textbox_set(txtdis, i18n[STR_VOICE_SIRI_UNDIS]);
-//            if (f_voice->siri_status != FUNC_SIRI_STATUS_CONNBT)
-//            {
-//                func_voice_animation_playing(false);
-//                f_voice->siri_status = FUNC_SIRI_STATUS_CONNBT;
-//                compo_textbox_set(txt, i18n[ui_handle.text.str_id1]);
-//            }
+        }
+        else
+        {
+            if (f_voice->siri_status != FUNC_SIRI_STATUS_CLICK)
+            {
+                func_voice_animation_playing(false);
+                f_voice->siri_status = FUNC_SIRI_STATUS_CLICK;
+                compo_textbox_set_font(txt, ui_handle.text.res);
+                compo_textbox_set(txt, i18n[ui_handle.text.str_id1]);
+            }
+        }
+    }
+
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    f_voice_t *f_voice = (f_voice_t *)func_cb.f_cb;
+    static bool bt_connect_status = false;
+    compo_textbox_t *txt = compo_getobj_byid(ui_handle.text.id);
+    compo_textbox_t *txtdis = compo_getobj_byid(COMPO_ID_DISCONNECT);
+
+    if (bt_connect_status != bt_is_connected())
+    {
+        func_voice_frist_check();
+        bt_connect_status = bt_is_connected();
+    }
+
+    if (!bt_is_connected())
+    {
+        f_voice->siri_en = false;
+    }
+    else if (!bt_get_siri_status())
+    {
+        if (f_voice->siri_en)
+        {
+            if (f_voice->siri_Countdown == 0)
+            {
+                f_voice->siri_en = false;
+            }
+        }
+    }
+
+    if (f_voice->siri_en == true)
+    {
+        func_voice_animation_playing(true);
+        if (f_voice->siri_status != FUNC_SIRI_STATUS_SPEAKER)
+        {
+            f_voice->siri_status = FUNC_SIRI_STATUS_SPEAKER;
+        }
+
+        if (f_voice->siri_Countdown == 0)
+        {
+            f_voice->siri_en = false;
+            if (bt_get_force_siri_status())
+            {
+                bt_hfp_siri_close();
+            }
+        }
+    }
+    else
+    {
+
+        if (!bt_is_connected())
+        {
+            compo_textbox_set(txtdis, i18n[STR_VOICE_SIRI_UNDIS]);
         }
         else
         {
