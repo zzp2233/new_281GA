@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-09-15 15:19:30
+*@date   2025-09-16 16:47:39
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -80,7 +80,7 @@ enum
     STR_DISTURD_TIM_END, // 结束时间
     STR_VOL, // 声音
     STR_SHK, // 振动
-    STR_MEDIA_VOL, // 媒体音量
+    STR_MEDIA_VOL, // 媒体音频
     STR_CALL_VOL, // 通话音量
     STR_SETTING_LANGUAGE, // 选择语言
     STR_LANGUAGE_CN, // 简体中文
@@ -295,7 +295,6 @@ enum
     STR_SOS_SBXH, // 设备型号
     STR_TIP1, // 1.要在手表中使用通话功能，请打开通话开关并在手机中连接蓝牙注意：这样会减少手表的电池寿命2.要关闭蓝牙通话功能，请关闭通话开关
     STR_TIP2, // 天气获取失败，请确保蓝牙正常连接并授权GPS定位权限，并保证“oraimo health App”在后台运行。
-    STR_WRIST_AVETIME, // 抬腕亮屏已开启生效时间：
     STR_POWER_SAVING, // 省电模式
     STR_SWITCH_EFFECT, // 切换效果
     STR_CYLINDER, // 柱面体
@@ -303,7 +302,7 @@ enum
     STR_SINGLE_SCAL, // 单边缩放
     STR_DOUBLE_SCAL, // 双边缩放
     STR_COVER_SCREEN, // 覆盖息屏
-    STR_SAVING_TIP, // 开启后，手表将不再获取通知消息且手表亮度会为最低显示。
+    STR_SAVING_TIP, // 开启后，手表将不再获取通知消息且手表亮度会为最低显示
     STR_WETH_BINDING, // 是否绑定？
     STR_BINDING_SUCC, // 绑定成功
     STR_BINDING_FAIL, // 绑定失败
@@ -457,7 +456,6 @@ enum
     STR_WRIST_OFF, // 抬腕亮屏已关闭
     STR_SILENT_ON, // 静音模式已开启
     STR_SILENT_OFF, // 静音模式已关闭
-    STR_POWER_SAVE_TIP, // 开启省电模式，手表将不再获取通知消息且手表亮度会为最低显示
     STR_POWER_SAVE_OFF, // 省电模式已关闭
     STR_MIN_HEART, // 最低心率
     STR_MAX_HEART, // 最大心率

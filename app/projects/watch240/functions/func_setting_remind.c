@@ -62,7 +62,7 @@ compo_form_t *func_setting_remind_form_create(void)
         {
             if(uteModuleLiftWristGetOldScheduledOpenStatus())
             {
-                snprintf(str_buff, 200, "%s%02d:%02d-%02d:%02d", i18n[STR_WRIST_AVETIME], \
+                snprintf(str_buff, 200, "%s\n%s:\n%02d:%02d-%02d:%02d", i18n[STR_WRIST_ON], i18n[STR_EFFCT_TIME], \
                          (uteModuleLiftWristGetTime(LIFT_WRIST_START_TIME) >> 8) & 0xff, uteModuleLiftWristGetTime(LIFT_WRIST_START_TIME) & 0xff, \
                          (uteModuleLiftWristGetTime(LIFT_WRIST_END_TIME) >> 8) & 0xff, uteModuleLiftWristGetTime(LIFT_WRIST_END_TIME) & 0xff);
                 compo_textbox_set(textbox, str_buff);
@@ -148,13 +148,13 @@ compo_form_t *func_setting_remind_form_create(void)
         compo_picturebox_set_visible(pic, false);
         compo_textbox_set_visible(textbox, false);
 
-        textbox = compo_textbox_create(frm, strlen(i18n[STR_POWER_SAVE_TIP]));
+        textbox = compo_textbox_create(frm, strlen(i18n[STR_SAVING_TIP]));
         compo_textbox_set_multiline(textbox, true);
         widget_text_set_ellipsis(textbox->txt, false);
         compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT/5*2, 328, 240);
         if (savingState)//(uteModuleGuiCommonGetPowerSavingModeOpen())
         {
-            compo_textbox_set(textbox, i18n[STR_POWER_SAVE_TIP]);
+            compo_textbox_set(textbox, i18n[STR_SAVING_TIP]);
         }
         else
         {
