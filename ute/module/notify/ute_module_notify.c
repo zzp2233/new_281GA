@@ -183,6 +183,57 @@ void uteModuleNotifySaveNotifycationData(void)
     uteModuleSystemtimeGetTime(&time);
     sprintf((char *)&path[0],"%04d%02d%02d%02d%02d%02d",time.year,time.month,time.day,time.hour,time.min,time.sec);
     uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_NOTIFY_DIR, dirInfo, NULL);
+
+    // 删除超前时间，防止消息排序错乱
+    for (int i = 0; i < dirInfo->filesCnt; i++)
+    {
+        ute_module_systemtime_time_t fileTime;
+        memset(&fileTime, 0, sizeof(ute_module_systemtime_time_t));
+        char *fileName = (char *)&dirInfo->filesName[i][0];
+        if (strlen(fileName) >= 14)
+        {
+            fileTime.year = (fileName[0] - '0') * 1000 +
+                            (fileName[1] - '0') * 100 +
+                            (fileName[2] - '0') * 10 +
+                            (fileName[3] - '0');
+
+            fileTime.month = (fileName[4] - '0') * 10 +
+                             (fileName[5] - '0');
+
+            fileTime.day = (fileName[6] - '0') * 10 +
+                           (fileName[7] - '0');
+
+            fileTime.hour = (fileName[8] - '0') * 10 +
+                            (fileName[9] - '0');
+
+            fileTime.min = (fileName[10] - '0') * 10 +
+                           (fileName[11] - '0');
+
+            fileTime.sec = (fileName[12] - '0') * 10 +
+                           (fileName[13] - '0');
+
+            uint32_t firstFileTimestamp = fileTime.year * 100000000 +
+                                          fileTime.month * 1000000 +
+                                          fileTime.day * 10000 +
+                                          fileTime.hour * 100 +
+                                          fileTime.min;
+
+            uint32_t currentTimestamp = time.year * 100000000 +
+                                        time.month * 1000000 +
+                                        time.day * 10000 +
+                                        time.hour * 100 +
+                                        time.min;
+
+            if (firstFileTimestamp > currentTimestamp)
+            {
+                memset(&path[0], 0, 30);
+                sprintf((char *)&path[0], "%s/%s", UTE_MODULE_FILESYSTEM_NOTIFY_DIR, fileName);
+                UTE_MODULE_LOG(UTE_LOG_NOTIFY_LVL, "%s,del file with future time=%s", __func__, &path[0]);
+                uteModuleFilesystemDelFile((char *)&path[0]);
+            }
+        }
+    }
+
     if((dirInfo->filesCnt>=UTE_MODULE_NOTIFY_SAVE_CNT)&&(memcmp(&path[0],&dirInfo->filesName[0][0],14)!=0))
     {
         /*! 删除最旧一条的数据zn.zeng, 2021-08-24*/
@@ -238,40 +289,40 @@ void uteModuleNotifyNotifycationHandlerMsg(void)
 
     /*! 末尾增加“...”zn.zeng, 2021-08-24  */
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,uteModuleNotifyData.currNotify.size = %d,mAXsize = %d,", __func__,uteModuleNotifyData.currNotify.size,UTE_NOTIFY_MSG_CONTENT_MAX_SIZE);
-    if(ble_ancs_is_connected()) // ios消息是utf8编码，不需要处理
+    if (ble_ancs_is_connected()) // ios消息是utf8编码，不需要处理
     {
-        if(uteModuleNotifyData.currNotify.size >= UTE_NOTIFY_MSG_CONTENT_MAX_SIZE)
+        if (uteModuleNotifyData.currNotify.size >= UTE_NOTIFY_MSG_CONTENT_MAX_SIZE)
         {
-            uteModuleCharencodeGetUtf8String(&uteModuleNotifyData.currNotify.content[0],UTE_NOTIFY_MSG_CONTENT_MAX_SIZE - 4,&utf8StrTemp[0],&utf8StrLen);
+            uteModuleCharencodeGetUtf8String(&uteModuleNotifyData.currNotify.content[0], UTE_NOTIFY_MSG_CONTENT_MAX_SIZE - 4, &utf8StrTemp[0], &utf8StrLen);
 
             if (utf8StrLen < uteModuleNotifyData.currNotify.size)
             {
-                strncat(utf8StrTemp, "...", 3);
-                utf8StrLen += 3;
+                strncat((char *)utf8StrTemp, "...", 4);
+                utf8StrLen += 4;
             }
-            memset(uteModuleNotifyData.currNotify.content,0,UTE_NOTIFY_MSG_CONTENT_MAX_SIZE);
-            memcpy(&uteModuleNotifyData.currNotify.content[0],&utf8StrTemp[0],utf8StrLen);
+            memset(uteModuleNotifyData.currNotify.content, 0, UTE_NOTIFY_MSG_CONTENT_MAX_SIZE);
+            memcpy(&uteModuleNotifyData.currNotify.content[0], &utf8StrTemp[0], utf8StrLen);
         }
     }
     else
     {
         UTE_MODULE_LOG(UTE_LOG_NOTIFY_LVL, "%s,", __func__);
-        UTE_MODULE_LOG_BUFF(UTE_LOG_NOTIFY_LVL,&uteModuleNotifyData.currNotify.content[0],uteModuleNotifyData.currNotify.size);
+        UTE_MODULE_LOG_BUFF(UTE_LOG_NOTIFY_LVL, &uteModuleNotifyData.currNotify.content[0], uteModuleNotifyData.currNotify.size);
 
-        bool State = uteModuleCharencodeUnicodeConversionUtf8(uteModuleNotifyData.currNotify.content,uteModuleNotifyData.currNotify.size,utf8StrTemp,&utf8StrLen,UTE_NOTIFY_MSG_CONTENT_MAX_SIZE - 4);
-        if (State)
+        bool ret = uteModuleCharencodeUnicodeConversionUtf8(uteModuleNotifyData.currNotify.content, uteModuleNotifyData.currNotify.size, utf8StrTemp, &utf8StrLen, UTE_NOTIFY_MSG_CONTENT_MAX_SIZE - 4);
+        if (ret)
         {
-            strncat(utf8StrTemp, "...", 3);
-            utf8StrLen += 3;
+            strncat((char *)utf8StrTemp, "...", 4);
+            utf8StrLen += 4;
         }
 
-        memset(uteModuleNotifyData.currNotify.content,0,UTE_NOTIFY_MSG_CONTENT_MAX_SIZE);
+        memset(uteModuleNotifyData.currNotify.content, 0, UTE_NOTIFY_MSG_CONTENT_MAX_SIZE);
 
-        memcpy(uteModuleNotifyData.currNotify.content,utf8StrTemp, utf8StrLen);
+        memcpy(uteModuleNotifyData.currNotify.content, utf8StrTemp, utf8StrLen);
         uteModuleNotifyData.currNotify.size = utf8StrLen;
 
-        UTE_MODULE_LOG(UTE_LOG_NOTIFY_LVL,"%s,currNotify.size=%d",__func__,uteModuleNotifyData.currNotify.size);
-        UTE_MODULE_LOG_BUFF(UTE_LOG_NOTIFY_LVL,&uteModuleNotifyData.currNotify.content[0],uteModuleNotifyData.currNotify.size);
+        UTE_MODULE_LOG(UTE_LOG_NOTIFY_LVL, "%s,currNotify.size=%d", __func__, uteModuleNotifyData.currNotify.size);
+        UTE_MODULE_LOG_BUFF(UTE_LOG_NOTIFY_LVL, &uteModuleNotifyData.currNotify.content[0], uteModuleNotifyData.currNotify.size);
     }
 
     uteModulePlatformMemoryFree(utf8StrTemp);
