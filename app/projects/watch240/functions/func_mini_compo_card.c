@@ -241,7 +241,6 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     char artist_buf[UTE_MUSIC_ARTLIST_MAX_SIZE] = {0};
                     uteModuleMusicGetPlayerTitle((uint8_t *)title_buf, &title_size_leng);
                     uteModuleMusicGetPlayerArtistSize((uint8_t *)artist_buf, &artist_size_leng);
-                    compo_cardbox_text_set_forecolor(card, 0,COLOR_WHITE);
                     if (title_size_leng == 0)
                     {
                         if (uteModuleMusicGetPlayerPaused())
@@ -272,7 +271,6 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 else
                 {
                     compo_cardbox_text_set(card, 0, i18n[STR_VOICE_BT_NOT_CONNECT]);
-                    compo_cardbox_text_set_forecolor(card, 0,make_color(0x66,0x66,0x66));
                 }
 
                 compo_cardbox_icon_set_location(card, 1, 0, 74+72/2-CARD_HEIGHT/2, 72, 72);
@@ -1559,8 +1557,6 @@ static void func_mini_compo_card_click(void)
             {
                 rect_t time_rect = compo_cardbox_get_icon_absolute(card, 0);
                 rect_t time_rest = compo_cardbox_get_icon_absolute(card, 1);
-                //rect_t time1 = compo_cardbox_get_icon_absolute(card, 0);
-                //rect_t time2 = compo_cardbox_get_icon_absolute(card, 1);
                 rect_t time5 = compo_cardbox_get_icon_absolute(card, 2);
                 rect_t time10 = compo_cardbox_get_icon_absolute(card, 3);
 
