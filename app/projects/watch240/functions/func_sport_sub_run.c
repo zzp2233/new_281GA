@@ -3251,7 +3251,7 @@ static compo_form_t *func_sport_sub_gps_connect_remind_form_create(u8 index)
 {
     //新建窗体和背景
     compo_form_t *frm = compo_form_create(true);
-
+    u8 sport_type = uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType());
     compo_button_t * btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_28_SET_CONFIRM_BIN);///确定按钮
     compo_button_set_pos(btn_ok,GUI_SCREEN_CENTER_X,346 + 80 / 2);
     compo_button_set_visible(btn_ok,true);
@@ -3263,10 +3263,24 @@ static compo_form_t *func_sport_sub_gps_connect_remind_form_create(u8 index)
     switch(index)
     {
         case 0: //ble断开
-            compo_textbox_set(txt_remind,i18n[STR_PHONE_DISCONNECT]);
+            if(sport_type == MULTIPLE_DATA)
+            {
+                compo_textbox_set(txt_remind,i18n[STR_PHONE_DISCONNECT]);
+            }
+            else
+            {
+                compo_textbox_set(txt_remind,"手机断连，无法计算距离");
+            }
             break;
         case 1: //ble连接
-            compo_textbox_set(txt_remind,i18n[STR_PHONE_CONNECT]);
+            if(sport_type == MULTIPLE_DATA)
+            {
+                compo_textbox_set(txt_remind,i18n[STR_PHONE_CONNECT]);
+            }
+            else
+            {
+                compo_textbox_set(txt_remind,"手机已连接（定位成功之前将无法计算距离）");
+            }
             break;
     }
 
@@ -8140,6 +8154,7 @@ static void func_sport_sub_run_process(void)
 static void func_sport_sub_run_message(size_msg_t msg)
 {
     f_sport_sub_run_t *f_sport_sub_run = (f_sport_sub_run_t*)func_cb.f_cb;
+    u8 sport_type = uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType());
     switch (msg)
     {
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
@@ -8163,7 +8178,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
             break;
         case MSG_SYS_500MS:
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-            if(f_sport_sub_run->ble_is_connect != ble_is_connect())
+            if(f_sport_sub_run->ble_is_connect != ble_is_connect() && sport_type)
             {
                 f_sport_sub_run->ble_is_connect = ble_is_connect();
                 compo_form_destroy(func_cb.frm_main);

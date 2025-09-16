@@ -270,8 +270,14 @@ compo_form_t *func_bt_ring_form_create(void)
         }
         compo_cardbox_icon_set(quick_card, 0, UI_BUF_I341001_QUICK_MESSAGE_SEND_BIN);
         compo_cardbox_icon_set_location(quick_card, 0, 140, 0, 34, 34);
-        compo_cardbox_text_set_location(quick_card, 0, 24-GUI_SCREEN_CENTER_X, -widget_text_get_height()/2, 253, widget_text_get_height());
+        compo_cardbox_text_set_location(quick_card, 0, 24-GUI_SCREEN_CENTER_X, -widget_text_get_height()/2, 253, 48);
+//        widget_text_set_wordwrap(quick_card->text[0], true);
         compo_cardbox_text_set(quick_card, 0, quick_data[i].receiveContent);
+//        if (widget_text_get_area(quick_card->text[0]).hei 40)
+//        {
+//            compo_cardbox_text_set_location(quick_card, 0, 24-GUI_SCREEN_CENTER_X, -widget_text_get_height(), 253, 80);
+//            compo_cardbox_text_set(quick_card, 0, quick_data[i].receiveContent);
+//        }
         compo_cardbox_text_set_align_center(quick_card, 0, false);
         compo_cardbox_set_visible(quick_card, false);
         compo_setid(quick_card, COMPO_ID_TEXT_QUICK_START + i);

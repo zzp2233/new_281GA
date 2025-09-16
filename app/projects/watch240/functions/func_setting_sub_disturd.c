@@ -2622,6 +2622,7 @@ static void func_set_sub_disturd_state_update(void)
         {
             sys_cb.disturd_adl = 0;
             sys_cb.disturd_tim = 1;
+            scheduleOldState = 1;
         }
         else
         {
@@ -2943,17 +2944,12 @@ static void func_disturd_card_click(void)
                 {
                     if (sys_cb.disturd_tim)
                     {
-                        ute_quick_switch_t quick;
-                        uteApplicationCommonGetQuickSwitchStatus(&quick);
-                        quick.isNotDisturb = !quick.isNotDisturb;
-                        uteApplicationCommonSetQuickSwitchStatus(&quick);
+                        uteModuleNotDisturbScheduledSwitch();
                     }
-                    //if (sys_cb.disturd_adl == 0)
-                    {
-                        sys_cb.disturd_adl = 1;
-                        scheduleOldState = 0;
-                        uteModuleNotDisturbAllDaySwitch();
-                    }
+                    sys_cb.disturd_adl = 1;
+                    sys_cb.disturd_tim = 0;
+                    scheduleOldState = 0;
+                    uteModuleNotDisturbAllDaySwitch();
                 }
             }
             else
@@ -2961,7 +2957,6 @@ static void func_disturd_card_click(void)
                 sys_cb.disturd_adl = 0;
                 uteModuleNotDisturbAllDaySwitch();
             }
-            uteModuleNotDisturbSetOpenStatus(sys_cb.disturd_adl);
         }
         else if (compo_id == ui_handle.disturd_def_card.id)         //定时勿扰
         {
@@ -2971,17 +2966,12 @@ static void func_disturd_card_click(void)
                 {
                     if (sys_cb.disturd_adl)
                     {
-                        ute_quick_switch_t quick;
-                        uteApplicationCommonGetQuickSwitchStatus(&quick);
-                        quick.isNotDisturb = !quick.isNotDisturb;
-                        uteApplicationCommonSetQuickSwitchStatus(&quick);
+                        uteModuleNotDisturbAllDaySwitch();
                     }
-                    //if(sys_cb.disturd_tim == 0)
-                    {
-                        sys_cb.disturd_tim = 1;
-                        scheduleOldState = 1;
-                        uteModuleNotDisturbScheduledSwitch();
-                    }
+                    sys_cb.disturd_tim = 1;
+                    sys_cb.disturd_adl = 0;
+                    scheduleOldState = 1;
+                    uteModuleNotDisturbScheduledSwitch();
                 }
             }
             else
@@ -6227,13 +6217,13 @@ static void func_set_sub_disturd_message(size_msg_t msg)
 static void func_set_sub_disturd_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_disturd_t));
-    if (sys_cb.disturd_tim == 0)
-    {
-        uteModuleNotDisturbSetTimeStatus(NOT_DISTURB_START_TIME);
-        uteModuleNotDisturbSetTime(22*60);
-        uteModuleNotDisturbSetTimeStatus(NOT_DISTURB_END_TIME);
-        uteModuleNotDisturbSetTime(8*60);
-    }
+//    if (sys_cb.disturd_tim == 0)
+//    {
+//        uteModuleNotDisturbSetTimeStatus(NOT_DISTURB_START_TIME);
+//        uteModuleNotDisturbSetTime(22*60);
+//        uteModuleNotDisturbSetTimeStatus(NOT_DISTURB_END_TIME);
+//        uteModuleNotDisturbSetTime(8*60);
+//    }
     sys_cb.disturd_start_time_sec = uteModuleNotDisturbGetTime(NOT_DISTURB_START_TIME) * 60;
     sys_cb.disturd_end_time_sec = uteModuleNotDisturbGetTime(NOT_DISTURB_END_TIME) * 60;
 
