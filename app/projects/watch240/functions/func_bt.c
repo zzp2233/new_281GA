@@ -783,24 +783,30 @@ compo_form_t *func_bt_form_create(void)
     compo_setid(btn, COMPO_ID_BTN_PLAY);
     compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, 170+122/2);
 
+    btn = compo_button_create_by_image(frm, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MIN_00_BIN);///音量减
     if(!bt_a2dp_profile_completely_connected() && !ble_is_connect())
     {
-        btn = compo_button_create_by_image(frm, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MIN_01_BIN);//////音量减 灰
+        compo_button_set_alpha(btn, 120);
+//        btn = compo_button_create_by_image(frm, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MIN_01_BIN);//////音量减 灰
     }
     else
     {
-        btn = compo_button_create_by_image(frm, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MIN_00_BIN);///音量减
+        compo_button_set_alpha(btn, 255);
+//        btn = compo_button_create_by_image(frm, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MIN_00_BIN);///音量减
     }
     compo_setid(btn, COMPO_ID_BTN_VOL_DOWN);
     compo_button_set_pos(btn, 46+13,382+16);
 
+    btn = compo_button_create_by_image(frm, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MAX_00_BIN);///音量加
     if(!bt_a2dp_profile_completely_connected() && !ble_is_connect())
     {
-        btn = compo_button_create_by_image(frm, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MAX_01_BIN);///音量加 灰
+        compo_button_set_alpha(btn, 120);
+//        btn = compo_button_create_by_image(frm, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MAX_01_BIN);///音量加 灰
     }
     else
     {
-        btn = compo_button_create_by_image(frm, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MAX_00_BIN);///音量加
+        compo_button_set_alpha(btn, 255);
+//        btn = compo_button_create_by_image(frm, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MAX_00_BIN);///音量加
     }
     compo_setid(btn, COMPO_ID_BTN_VOL_UP);
     compo_button_set_pos(btn, 304+13, 382+16);
@@ -813,6 +819,14 @@ compo_form_t *func_bt_form_create(void)
     compo_picturebox_cut(pic, vol, 17);
     compo_picturebox_set_size(pic, 184, 8);
     compo_setid(pic, COMPO_ID_SHAPE_MUSIC_VOL);
+    if(!bt_a2dp_profile_completely_connected() && !ble_is_connect())
+    {
+        compo_picturebox_set_alpha(pic, 120);
+    }
+    else
+    {
+        compo_picturebox_set_alpha(pic, 255);
+    }
 
     if(uteModuleSportMoreSportGetStatus() != ALL_SPORT_STATUS_CLOSE)
     {
@@ -889,20 +903,26 @@ static void func_bt_music_refresh_disp(void)
     if (!bt_a2dp_profile_completely_connected() && !ble_is_connect())
     {
         compo_button_set_bgimg(btn_play, UI_BUF_I341001_13_MUSIC_PLAY_NOT_CONNECTED_BIN);     /// 灰色的暂停按钮
-        compo_button_set_bgimg(btn_vol_up, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MAX_01_BIN);   /// 灰色的音量+
-        compo_button_set_bgimg(btn_vol_down, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MIN_01_BIN); /// 灰色的音量-
+//        compo_button_set_bgimg(btn_vol_up, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MAX_01_BIN);   /// 灰色的音量+
+//        compo_button_set_bgimg(btn_vol_down, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MIN_01_BIN); /// 灰色的音量-
         compo_picturebox_set(picbg, UI_BUF_I341001_13_MUSIC_BG1_BIN);
         compo_button_set_alpha(btn_pre, 120);
         compo_button_set_alpha(btn_next, 120);
+        compo_button_set_alpha(btn_vol_up, 120);
+        compo_button_set_alpha(btn_vol_down, 120);
+        compo_picturebox_set_alpha(pic, 120);
     }
     else
     {
         compo_button_set_bgimg(btn_play, !uteModuleMusicGetPlayerPaused() ? UI_BUF_I341001_13_MUSIC_PLAY_BIN : UI_BUF_I341001_13_MUSIC_PAUSE_BIN); /// 暂停 播放
-        compo_button_set_bgimg(btn_vol_up, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MAX_00_BIN);                                                        /// 音量+
-        compo_button_set_bgimg(btn_vol_down, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MIN_00_BIN);                                                      /// 音量-
+//        compo_button_set_bgimg(btn_vol_up, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MAX_00_BIN);                                                        /// 音量+
+//        compo_button_set_bgimg(btn_vol_down, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MIN_00_BIN);                                                      /// 音量-
         compo_picturebox_set(picbg, UI_BUF_I341001_13_MUSIC_BG_BIN);
         compo_button_set_alpha(btn_pre, 255);
         compo_button_set_alpha(btn_next, 255);
+        compo_button_set_alpha(btn_vol_up, 255);
+        compo_button_set_alpha(btn_vol_down, 255);
+        compo_picturebox_set_alpha(pic, 255);
     }
 
     uint8_t vol = uteModuleMusicGetPlayerVolume() / 6;
