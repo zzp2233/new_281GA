@@ -2602,7 +2602,7 @@ compo_form_t *func_activity_form_create(void)
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,30,397 + GUI_SCREEN_HEIGHT + STEP_Y,100,50);
+    compo_textbox_set_location(textbox,30,397 + GUI_SCREEN_HEIGHT + STEP_Y,250,50);
     compo_textbox_set(textbox, txt_buf);
     compo_setid(textbox,KCAL_TXT_VALUE_ID2);
     txt_leng = widget_text_get_area(textbox->txt);
