@@ -413,7 +413,7 @@ typedef struct f_sleep_t_
 //创建睡眠窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
 compo_form_t *func_sleep_form_create(void)
 {
-    compo_textbox_t * txt;
+    compo_textbox_t *txt;
     compo_picturebox_t *pic;
     char buf[50];
 
@@ -423,7 +423,7 @@ compo_form_t *func_sleep_form_create(void)
 //    sleep_data->totalSleepMin = 480;
 //    sleep_data->fallAsSleepTime.hour =0;
 //    sleep_data->fallAsSleepTime.min =0;
-//    sleep_data->getUpSleepTime.hour =8;
+//    sleep_data->getUpSleepTime.hour =0;
 //    sleep_data->getUpSleepTime.min = 0;
 //
 //    sleep_data->lightSleepMin= 480;
@@ -442,11 +442,6 @@ compo_form_t *func_sleep_form_create(void)
 //    sleep_data->sleep_record[2].period = 100;
 //    sleep_data->sleep_record[3].period = 120;
 //    sleep_data->sleep_record[4].period = 20;
-//
-//    sleep_data->fallAsSleepTime.hour = 8;
-//    sleep_data->fallAsSleepTime.min  = 30;
-//    sleep_data->getUpSleepTime.hour  = 14;
-//    sleep_data->getUpSleepTime.min  = 30;
 
     //新建窗体和背景
     compo_form_t *frm = compo_form_create(true);
@@ -503,7 +498,7 @@ compo_form_t *func_sleep_form_create(void)
     compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 311);
 
     memset(buf,0,sizeof(buf));
-    if(sleep_data->fallAsSleepTime.hour || sleep_data->totalSleepMin)  ///是否有睡眠时长
+    if(sleep_data->totalSleepMin)  ///是否有睡眠时长
     {
         snprintf(buf, sizeof(buf), "%02d:%02d",sleep_data->fallAsSleepTime.hour,sleep_data->fallAsSleepTime.min);///* 睡 点*/
     }
@@ -530,7 +525,7 @@ compo_form_t *func_sleep_form_create(void)
     compo_textbox_set(txt, buf);
 
     memset(buf,0,sizeof(buf));
-    if(sleep_data->getUpSleepTime.hour || sleep_data->totalSleepMin)  ///是否有睡眠时长
+    if(sleep_data->totalSleepMin)  ///是否有睡眠时长
     {
         snprintf(buf, sizeof(buf), "%02d:%02d",sleep_data->getUpSleepTime.hour,sleep_data->getUpSleepTime.min);///* 起 点*/
     }
