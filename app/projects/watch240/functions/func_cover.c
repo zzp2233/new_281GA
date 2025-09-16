@@ -1594,20 +1594,6 @@ void app_ute_msg_pop_up(uint8_t index)
         uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
 #endif
 
-        //是否打开全天勿扰    //是否打开定时勿扰
-//        if(sys_cb.disturd_adl==0 && sys_cb.disturd_tim==0)
-//        {
-
-        static char tmp_msg[UTE_NOTIFY_MSG_CONTENT_MAX_SIZE+3];
-        memset(tmp_msg, '\0', sizeof(tmp_msg));
-        memcpy(tmp_msg, msg, strlen(msg));
-        //消息内容超过UTE_NOTIFY_MSG_CONTENT_MAX_SIZE补充省略号
-//        if (strlen(msg) >= UTE_NOTIFY_MSG_CONTENT_MAX_SIZE-2)
-//        {
-//            memset(&tmp_msg[strlen(msg)], '.', 3);
-//            tmp_msg[strlen(msg)+3] = '\0';
-//        }
-
         uint8_t hour=ute_msg->historyNotify[0].hour;/*!系统时间，24小时格式的小时格式，数值为0~23 */
         uint8_t min =ute_msg->historyNotify[0].min ;/*!系统时间，分钟，数值为0~59 */
         uint8_t str_am[30];
@@ -1632,17 +1618,16 @@ void app_ute_msg_pop_up(uint8_t index)
         snprintf(time,sizeof(time),"%02d:%02d %s", hour,min,str_am);
 
         int res = msgbox(msg, title, time, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_BRIEF);
-        if (res == MSGBOX_RES_ENTER_DETAIL_MSG)         //点击进入详细消息弹窗
+        if (res == MSGBOX_RES_ENTER_DETAIL_MSG) //点击进入详细消息弹窗
         {
-            // printf("MSGBOX_MSG_TYPE_DETAIL:%02d:%02d\n",hour,min);
-            int res = msgbox(tmp_msg, i18n[func_cover_get_str_idx(MSGBOX_MSG_TYPE_DETAIL)], time, MSGBOX_MODE_BTN_DELETE, MSGBOX_MSG_TYPE_DETAIL);
+            int res = msgbox(msg, i18n[func_cover_get_str_idx(MSGBOX_MSG_TYPE_DETAIL)], time, MSGBOX_MODE_BTN_DELETE, MSGBOX_MSG_TYPE_DETAIL);
             if (res == MSGBOX_RES_DELETE)
             {
                 uteModuleNotifySetDisplayIndex(0);
                 uteModuleNotifyDelAllHistoryData(false);
             }
         }
-//        }
+
         ab_free(ute_msg);
     }
 }
