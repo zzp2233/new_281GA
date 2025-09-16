@@ -400,7 +400,6 @@ static void func_clock_sub_dropdown_wrist_pic_update(void)
 
     ute_quick_switch_t quick;
     uteApplicationCommonGetQuickSwitchStatus(&quick);
-
     if(quick.isTurnTheWrist && (uteModuleLiftWristIsTimeBucket() || uteModuleLiftWristIsOpen()))
     {
         compo_button_set_bgimg(wrist_pic, UI_BUF_I341001_PRIMARY_FUNCTION_ICON_BLUE_PHONE_VIBRATION_BIN);

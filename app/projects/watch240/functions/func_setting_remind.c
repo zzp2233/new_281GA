@@ -97,8 +97,8 @@ compo_form_t *func_setting_remind_form_create(void)
             if (uteModuleNotDisturbIsOpenScheduled())
             {
                 snprintf(str_buff, 200, "%s\n%s:\n%02d:%02d-%02d:%02d", i18n[STR_DISTURD_OPEN], i18n[STR_EFFCT_TIME], \
-                         (int)sys_cb.disturd_start_time_sec / 3600, (int)sys_cb.disturd_start_time_sec % 3600 / 60, \
-                         (int)sys_cb.disturd_end_time_sec / 3600, (int)sys_cb.disturd_end_time_sec % 3600 / 60);
+                         (int)uteModuleNotDisturbGetTime(NOT_DISTURB_START_TIME) / 60, (int)uteModuleNotDisturbGetTime(NOT_DISTURB_START_TIME) % 60, \
+                         (int)uteModuleNotDisturbGetTime(NOT_DISTURB_END_TIME) / 60, (int)uteModuleNotDisturbGetTime(NOT_DISTURB_END_TIME) % 60);
                 compo_textbox_set(textbox, str_buff);
             }
             else

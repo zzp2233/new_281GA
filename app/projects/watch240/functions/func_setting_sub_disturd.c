@@ -6217,13 +6217,13 @@ static void func_set_sub_disturd_message(size_msg_t msg)
 static void func_set_sub_disturd_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_disturd_t));
-    if (sys_cb.disturd_tim == 0)
-    {
-        uteModuleNotDisturbSetTimeStatus(NOT_DISTURB_START_TIME);
-        uteModuleNotDisturbSetTime(22*60);
-        uteModuleNotDisturbSetTimeStatus(NOT_DISTURB_END_TIME);
-        uteModuleNotDisturbSetTime(8*60);
-    }
+//    if (sys_cb.disturd_tim == 0)
+//    {
+//        uteModuleNotDisturbSetTimeStatus(NOT_DISTURB_START_TIME);
+//        uteModuleNotDisturbSetTime(22*60);
+//        uteModuleNotDisturbSetTimeStatus(NOT_DISTURB_END_TIME);
+//        uteModuleNotDisturbSetTime(8*60);
+//    }
     sys_cb.disturd_start_time_sec = uteModuleNotDisturbGetTime(NOT_DISTURB_START_TIME) * 60;
     sys_cb.disturd_end_time_sec = uteModuleNotDisturbGetTime(NOT_DISTURB_END_TIME) * 60;
 
