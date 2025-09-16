@@ -1385,6 +1385,7 @@ static u16 func_mini_compo_card_get_btn_id(point_t pt)
     return id;
 }
 bool start_testing = false;
+bool mini_comp_timer_start = false;
 static void func_mini_compo_card_click(void)
 {
     int btn_id = compo_get_button_id();
@@ -1588,7 +1589,8 @@ static void func_mini_compo_card_click(void)
                     else
                     {
                         sys_cb.timer_custom_sec = sys_cb.timer_left_sec = sys_cb.timer_total_sec = 1 * 60;
-                        sys_cb.timer_sta = TIMER_STA_RESET;
+                        sys_cb.timer_sta = TIMER_STA_WORKING;
+                        mini_comp_timer_start = true;
                         func_jump = FUNC_TIMER;
                     }
                 }
@@ -1604,7 +1606,8 @@ static void func_mini_compo_card_click(void)
                     else
                     {
                         sys_cb.timer_custom_sec = sys_cb.timer_left_sec = sys_cb.timer_total_sec = 2 * 60;
-                        sys_cb.timer_sta = TIMER_STA_RESET;
+                        sys_cb.timer_sta = TIMER_STA_WORKING;
+                        mini_comp_timer_start = true;
                         func_jump = FUNC_TIMER;
                     }
                 }
@@ -1613,7 +1616,8 @@ static void func_mini_compo_card_click(void)
                     if(sys_cb.timer_sta == TIMER_STA_IDLE)
                     {
                         sys_cb.timer_custom_sec = sys_cb.timer_left_sec = sys_cb.timer_total_sec = 5 * 60;
-                        sys_cb.timer_sta = TIMER_STA_RESET;
+                        sys_cb.timer_sta = TIMER_STA_WORKING;
+                        mini_comp_timer_start = true;
                     }
                     func_jump = FUNC_TIMER;
                 }
@@ -1622,7 +1626,8 @@ static void func_mini_compo_card_click(void)
                     if(sys_cb.timer_sta == TIMER_STA_IDLE)
                     {
                         sys_cb.timer_custom_sec = sys_cb.timer_left_sec = sys_cb.timer_total_sec = 10 * 60;
-                        sys_cb.timer_sta = TIMER_STA_RESET;
+                        sys_cb.timer_sta = TIMER_STA_WORKING;
+                        mini_comp_timer_start = true;
                     }
                     func_jump = FUNC_TIMER;
                 }

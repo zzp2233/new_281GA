@@ -1122,6 +1122,7 @@ static void func_timer_button_click(void)
 #define CONTROL_LENGTH                20
 #define TIME_SET_TXT_SPACING          82
 #define TIME_SET_TXT_SPACING_SHIFT    20
+void timer_100ms_pro(co_timer_t *timer, void *param);
 //显示页面
 enum
 {
@@ -1277,6 +1278,7 @@ static void func_timer_setting_date_init(void)
     }
 }
 //创建定时器窗体，文件内调用
+co_timer_t timer_timer;
 static compo_form_t *func_timer_form_create_by_type(u8 page_type)
 {
     u8 hour, min, sec;
@@ -1284,7 +1286,7 @@ static compo_form_t *func_timer_form_create_by_type(u8 page_type)
     char str_buff[24];
     compo_button_t *btn;
     compo_textbox_t *txt;
-
+    extern bool mini_comp_timer_start;
     f_timer_t *f_timer = NULL;
     if (func_cb.sta == FUNC_TIMER)
     {
@@ -1409,6 +1411,11 @@ static compo_form_t *func_timer_form_create_by_type(u8 page_type)
             break;
 
         case TIMER_PAGE_COUNTDOWN:
+            if(sys_cb.timer_sta == TIMER_STA_WORKING && mini_comp_timer_start)
+            {
+                mini_comp_timer_start = false;
+                co_timer_set(&timer_timer, 100, TIMER_REPEAT, LEVEL_LOW_PRI, timer_100ms_pro, 0);
+            }
             compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
             compo_form_set_title(frm, i18n[STR_TIMER]);
             //新建按钮
@@ -1541,7 +1548,6 @@ void timer_100ms_pro(co_timer_t *timer, void *param)
 }
 
 //单击按钮
-co_timer_t timer_timer;
 static void func_timer_button_click(void)
 {
     static u8 count_100ms;  //100ms定时器计数，10次为1s，减小暂停误差
