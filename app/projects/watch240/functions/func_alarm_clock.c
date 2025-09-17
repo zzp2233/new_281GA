@@ -60,6 +60,7 @@ typedef struct f_alarm_clock_t_
 {
     page_tp_move_t *ptm;
     bool time_scale;        //时间制 0:24小时; 1:12小时
+    u8 alarm_count;
 } f_alarm_clock_t;
 
 static widget_icon_t *icon_add;
@@ -1963,10 +1964,9 @@ static void func_alarm_clock_process(void)
         compo_button_set_visible(btn,true);
     }
 
-    static u8 alarm_count = 0;
-    if(alarm_count != ALARM_ENABLE_CNT())
+    if(f_aclock->alarm_count != ALARM_ENABLE_CNT())
     {
-        alarm_count = ALARM_ENABLE_CNT();
+        f_aclock->alarm_count = ALARM_ENABLE_CNT();
         compo_form_destroy(func_cb.frm_main);
         func_cb.frm_main = func_alarm_clock_form_create();
         sys_cb.alarm_edit_idx = ALARM_ENABLE_CNT();
@@ -2195,7 +2195,7 @@ static void func_alarm_clock_enter(void)
         .down_over_perc = ALARM_ENABLE_CNT() ? 1 : 0,
     };
     compo_page_move_init(f_aclock->ptm, func_cb.frm_main->page_body, &info);
-
+    f_aclock->alarm_count = ALARM_ENABLE_CNT();
     //当前显示的时间制
     f_aclock->time_scale = uteModuleSystemtime12HOn();
 #elif  GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
