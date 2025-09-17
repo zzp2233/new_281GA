@@ -4,6 +4,7 @@
 #include "func_cover.h"
 #include "ute_module_call.h"
 #include "ute_drv_motor.h"
+#include "ute_application_common.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -26,8 +27,11 @@ enum
     COMPO_ID_TEXT_FIND = 1,
     COMPO_ID_BUTTON_FIND,
     COMPO_ID_PIC_FIND_BG,
+    COMPO_ID_PIC_PHONE,
     COMPO_ID_TEXT_BT_UNCONNECT,
-
+    COMPO_ID_BLE_NOT,
+    COMPO_ID_TITLE,
+    COMPO_ID_TITLE_T,
     COMPO_ID_PIC_GIF,
 
 };
@@ -426,6 +430,10 @@ compo_form_t *func_findphone_form_create(void)
     //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_FIND_PHONE]);
+    compo_textbox_set_visible(frm->time, false);
+    compo_textbox_set_visible(frm->title, false);
+    compo_setid(frm->title, COMPO_ID_TITLE);
+    compo_setid(frm->time, COMPO_ID_TITLE_T);
 
     //按钮上的文本
     compo_textbox_t *txt = compo_textbox_create(frm, MAX(strlen(i18n[STR_RING_STOP]),strlen(i18n[STR_RING_START])));
@@ -440,47 +448,78 @@ compo_form_t *func_findphone_form_create(void)
     compo_setid(btn, COMPO_ID_BUTTON_FIND);
     compo_button_set_location(btn, GUI_SCREEN_CENTER_X, 132+154/2, 240, 240);
 
-    compo_picturebox_t *pic;
-    pic = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_GIF_BIN);
-    compo_picturebox_set_location(pic, GUI_SCREEN_CENTER_X, 132+154/2, 240, 240);
-    compo_picturebox_cut(pic, 0, 12);
-    compo_setid(pic, COMPO_ID_PIC_GIF);
+    compo_picturebox_t *picGif = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_GIF_BIN);
+    compo_picturebox_set_location(picGif, GUI_SCREEN_CENTER_X, 132+154/2, 240, 240);
+    compo_picturebox_cut(picGif, 0, 12);
+    compo_setid(picGif, COMPO_ID_PIC_GIF);
+    compo_picturebox_set_visible(picGif, false);
 
-    pic = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_RING_PHONE_BIN);
-    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 132+154/2);
+    compo_picturebox_t *picPhone = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_RING_PHONE_BIN);
+    compo_picturebox_set_pos(picPhone, GUI_SCREEN_CENTER_X, 132+154/2);
+    compo_setid(picPhone, COMPO_ID_PIC_PHONE);
+    compo_picturebox_set_visible(picPhone, false);
+
+    compo_picturebox_t *picBt = compo_picturebox_create(frm, UI_BUF_I341001_23_SOS_BLUETOOTH_BIN);
+    compo_picturebox_set_pos(picBt, GUI_SCREEN_CENTER_X, 120+116/2);
+    compo_setid(picBt, COMPO_ID_BLE_NOT);
+    compo_picturebox_set_visible(picBt, false);
+
+    compo_textbox_t *txtBt = compo_textbox_create(frm, strlen(i18n[STR_CONNECT_BLUETOOTH]));
+    compo_textbox_set_location(txtBt, GUI_SCREEN_CENTER_X, 282+24, GUI_SCREEN_WIDTH / 1.2, widget_text_get_max_height());
+    compo_textbox_set(txtBt, i18n[STR_CONNECT_BLUETOOTH]);
+    compo_setid(txtBt, COMPO_ID_TEXT_BT_UNCONNECT);
+    compo_textbox_set_visible(txtBt, false);
+
+    ute_ble_connect_state_t connectStatus;
+    uteApplicationCommonGetBleConnectionState(&connectStatus);
+    if (connectStatus.isConnected)
+    {
+        compo_textbox_set_visible(frm->time, true);
+        compo_textbox_set_visible(frm->title, true);
+        compo_picturebox_set_visible(picGif, true);
+        compo_picturebox_set_visible(picPhone, true);
+    }
+    else
+    {
+        compo_picturebox_set_visible(picBt, true);
+        compo_textbox_set_visible(txtBt, true);
+    }
 
     return frm;
 }
 //查找手机按键事件处理
 static void func_findphone_button_touch_handle(void)
 {
-    int id = compo_get_button_id();
-    if (COMPO_ID_BUTTON_FIND == id)
+    ute_ble_connect_state_t connectStatus;
+    uteApplicationCommonGetBleConnectionState(&connectStatus);
+    if (connectStatus.isConnected)
     {
-        //compo_textbox_t *txt = compo_getobj_byid(COMPO_ID_TEXT_FIND);
-        compo_picturebox_t *picbox = compo_getobj_byid(COMPO_ID_PIC_GIF);
-
-        //compo_textbox_set_visible(txt, true);
-        if(uteModuleFindPhoneGetStatus() == FIND_PHONE_STOP)
+        int id = compo_get_button_id();
+        if (COMPO_ID_BUTTON_FIND == id)
         {
-            if(bt_a2dp_profile_completely_connected())
+            //compo_textbox_t *txt = compo_getobj_byid(COMPO_ID_TEXT_FIND);
+            compo_picturebox_t *picbox = compo_getobj_byid(COMPO_ID_PIC_GIF);
+
+            //compo_textbox_set_visible(txt, true);
+            if(uteModuleFindPhoneGetStatus() == FIND_PHONE_STOP)
             {
-                // bt_a2dp_profile_dis();
+                if(bt_a2dp_profile_completely_connected())
+                {
+                    // bt_a2dp_profile_dis();
+                }
+                compo_picturebox_cut(picbox, 0, 12);
+                uteModuleFindPhoneStartRing();
+                //compo_textbox_set(txt, i18n[STR_RING_START]);
             }
-            compo_picturebox_cut(picbox, 0, 12);
-            uteModuleFindPhoneStartRing();
-            //compo_textbox_set(txt, i18n[STR_RING_START]);
+            else
+            {
+                // bt_a2dp_profile_en();
+                compo_picturebox_cut(picbox,0,12);
+                uteModuleFindPhoneStopRing();
+                //compo_textbox_set(txt, i18n[STR_RING_STOP]);
+            }
         }
-        else
-        {
-            // bt_a2dp_profile_en();
-            compo_picturebox_cut(picbox,0,12);
-            uteModuleFindPhoneStopRing();
-            //compo_textbox_set(txt, i18n[STR_RING_STOP]);
-        }
-
     }
-
 }
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
@@ -945,12 +984,25 @@ static void func_findphone_process(void)
     }
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     compo_picturebox_t *picbox = compo_getobj_byid(COMPO_ID_PIC_GIF);
+    compo_picturebox_t *picpho = compo_getobj_byid(COMPO_ID_PIC_PHONE);
     compo_textbox_t *txt = compo_getobj_byid(COMPO_ID_TEXT_FIND);
+    compo_textbox_t *txtTitle = compo_getobj_byid(COMPO_ID_TITLE);
+    compo_textbox_t *txtTime = compo_getobj_byid(COMPO_ID_TITLE_T);
+    compo_textbox_t *txtBt = compo_getobj_byid(COMPO_ID_TEXT_BT_UNCONNECT);
+    compo_picturebox_t *picBt = compo_getobj_byid(COMPO_ID_BLE_NOT);
     static u32 ticks1 = 0;
     static u8 index = 0;
-    if (ble_is_connect())
+    ute_ble_connect_state_t connectStatus;
+    uteApplicationCommonGetBleConnectionState(&connectStatus);
+    if (connectStatus.isConnected)
     {
         compo_textbox_set_visible(txt, true);
+        compo_textbox_set_visible(txtTime, true);
+        compo_textbox_set_visible(txtTitle, true);
+        compo_picturebox_set_visible(picbox, true);
+        compo_picturebox_set_visible(picpho, true);
+        compo_picturebox_set_visible(picBt, false);
+        compo_textbox_set_visible(txtBt, false);
         if(uteModuleFindPhoneGetStatus() == FIND_PHONE_RING)
         {
             if (sys_cb.gui_sleep_sta)
@@ -979,16 +1031,23 @@ static void func_findphone_process(void)
     }
     else
     {
-        if (uteModuleFindPhoneGetStatus() == FIND_PHONE_RING)
-        {
-            index = 0;
-            compo_picturebox_cut(picbox,index,12);
-            uteModuleFindPhoneSetStatus(FIND_PHONE_STOP);
-            uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
-            sys_cb.cover_index = REMIND_GCOVER_BT_NOT_CONNECT;
-            msgbox((char*)i18n[STR_CONNECT_BLUETOOTH], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_REMIND_COVER);
-            compo_textbox_set_visible(txt, false);
-        }
+        compo_textbox_set_visible(txt, false);
+        compo_textbox_set_visible(txtTime, false);
+        compo_textbox_set_visible(txtTitle, false);
+        compo_picturebox_set_visible(picbox, false);
+        compo_picturebox_set_visible(picpho, false);
+        compo_picturebox_set_visible(picBt, true);
+        compo_textbox_set_visible(txtBt, true);
+//        if (uteModuleFindPhoneGetStatus() == FIND_PHONE_RING)
+//        {
+//            index = 0;
+//            compo_picturebox_cut(picbox,index,12);
+//            uteModuleFindPhoneSetStatus(FIND_PHONE_STOP);
+//            uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+//            sys_cb.cover_index = REMIND_GCOVER_BT_NOT_CONNECT;
+//            msgbox((char*)i18n[STR_CONNECT_BLUETOOTH], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_REMIND_COVER);
+//            compo_textbox_set_visible(txt, false);
+//        }
     }
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     compo_picturebox_t *pic = compo_getobj_byid(COMPO_ID_PIC_FIND_BG);
@@ -1231,16 +1290,7 @@ static void func_findphone_message(size_msg_t msg)
         case MSG_CTP_TOUCH:
             break;
         case MSG_CTP_CLICK:
-            if (!ble_is_connect())
-            {
-                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
-                sys_cb.cover_index = REMIND_GCOVER_BT_NOT_CONNECT;
-                msgbox((char*)i18n[STR_CONNECT_BLUETOOTH], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_REMIND_COVER);
-            }
-            else
-            {
-                func_findphone_button_touch_handle();
-            }
+            func_findphone_button_touch_handle();
             break;
 
         case MSG_CTP_SHORT_UP:
