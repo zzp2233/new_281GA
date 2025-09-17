@@ -1033,11 +1033,11 @@ void func_charge_update(void)
     {
         if (time.hour >= 12)
         {
-            snprintf(txt_buf, sizeof(txt_buf), "PM   %02d:%02d", func_convert_to_12hour(time.hour), time.min);
+            snprintf(txt_buf, sizeof(txt_buf), "%s   %02d:%02d", i18n[STR_PM], func_convert_to_12hour(time.hour), time.min);
         }
         else
         {
-            snprintf(txt_buf, sizeof(txt_buf), "AM   %02d:%02d", func_convert_to_12hour(time.hour), time.min);
+            snprintf(txt_buf, sizeof(txt_buf), "%s   %02d:%02d", i18n[STR_AM], func_convert_to_12hour(time.hour), time.min);
         }
     }
     else

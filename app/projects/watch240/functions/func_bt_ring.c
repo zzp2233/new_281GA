@@ -736,6 +736,7 @@ static void func_bt_ring_message(size_msg_t msg)
 
 void func_bt_ring_enter(void)
 {
+    call_quick_msg_flag = false;
     func_cb.f_cb = func_zalloc(sizeof(f_bt_ring_t));
     func_cb.frm_main = func_bt_ring_form_create();
 
