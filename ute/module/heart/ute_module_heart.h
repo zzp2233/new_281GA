@@ -179,6 +179,7 @@ void uteModuleHeartSendEveryHourMaxMInHeartData(uint8_t hour);
 void uteModuleHeartSendHistoryRestingHeartData(void);
 #endif
 void uteModuleHeartGetLastTestTime(ute_module_heart_test_time_t *time);
+void uteModuleHeartExternalStartAutoTesting(void);
 #endif
 #endif //_UTE_MODULE_HEART_H_
 

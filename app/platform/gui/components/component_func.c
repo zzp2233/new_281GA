@@ -302,8 +302,13 @@ void compo_set_bonddata(component_t *compo, tm_t tm)
 #if APP_STAND_SPORT_STEP_KCAL_DISTANCE_NOTIFY_SUPPORT
             if (compo->type == COMPO_TYPE_PICTUREBOX && sys_cb.distance_goal)
             {
-                value = ((compo_picturebox_t*)compo)->radix * sys_cb.distance_cur / sys_cb.distance_goal;
-                value = MAX(0, MIN(((compo_picturebox_t*)compo)->radix - 1, value));
+                u8 radix = ((compo_picturebox_t *)compo)->radix - 1;
+                value = ((compo_picturebox_t *)compo)->radix * sys_cb.distance_cur / sys_cb.distance_goal;
+                if (sys_cb.distance_cur < sys_cb.distance_goal && value >= radix)
+                {
+                    radix -= 1;
+                }
+                value = MAX(0, MIN(radix, value));
             }
 #else
             if (compo->type == COMPO_TYPE_PICTUREBOX && sys_cb.step_goal)
@@ -320,8 +325,13 @@ void compo_set_bonddata(component_t *compo, tm_t tm)
 #if APP_STAND_SPORT_STEP_KCAL_DISTANCE_NOTIFY_SUPPORT
             if (compo->type == COMPO_TYPE_PICTUREBOX && sys_cb.kcal_goal)
             {
-                value = ((compo_picturebox_t*)compo)->radix * sys_cb.kcal_cur / sys_cb.kcal_goal;
-                value = MAX(0, MIN(((compo_picturebox_t*)compo)->radix - 1, value));
+                u8 radix = ((compo_picturebox_t *)compo)->radix - 1;
+                value = ((compo_picturebox_t *)compo)->radix * sys_cb.kcal_cur / sys_cb.kcal_goal;
+                if (sys_cb.kcal_cur < sys_cb.kcal_goal && value >= radix)
+                {
+                    radix -= 1;
+                }
+                value = MAX(0, MIN(radix, value));
             }
 #else
             if (compo->type == COMPO_TYPE_PICTUREBOX && sys_cb.step_goal)
@@ -337,8 +347,13 @@ void compo_set_bonddata(component_t *compo, tm_t tm)
             value = 0;
             if (compo->type == COMPO_TYPE_PICTUREBOX && sys_cb.step_goal)
             {
-                value = ((compo_picturebox_t*)compo)->radix * sys_cb.step_cur / sys_cb.step_goal;
-                value = MAX(0, MIN(((compo_picturebox_t*)compo)->radix - 1, value));
+                u8 radix = ((compo_picturebox_t *)compo)->radix - 1;
+                value = ((compo_picturebox_t *)compo)->radix * sys_cb.step_cur / sys_cb.step_goal;
+                if (sys_cb.step_cur < sys_cb.step_goal && value >= radix)
+                {
+                    radix -= 1;
+                }
+                value = MAX(0, MIN(radix, value));
             }
             sprintf(value_str, "%d", value);
             break;
@@ -423,6 +438,10 @@ void compo_set_bonddata(component_t *compo, tm_t tm)
         case COMPO_BOND_HEARTRATE:
             value = uteModuleHeartGetHeartValue();
             sprintf(value_str, "%d", value);
+            if(value == 0 || value == 0xff)
+            {
+                uteModuleHeartExternalStartAutoTesting();
+            }
             break;
 
         case COMPO_BOND_BLOOD_OXYGEN:

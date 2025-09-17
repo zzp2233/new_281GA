@@ -802,6 +802,40 @@ void uteModuleHeartStopSingleTestingMsgHandler(uint32_t param)
 }
 
 /**
+ * @brief        外部开启测试
+ * @details      用于带心率的表盘发起心率测量
+ * @return       void*
+ * @author       Wang.Luo
+ * @date         2025-09-17
+ */
+void uteModuleHeartExternalStartAutoTesting(void)
+{
+    if (uteModuleHeartIsAutoTesting() && !uteModuleHeartData.isAutoTestFlag)
+    {
+        if (
+#if UTE_MODULE_BLOODOXYGEN_SUPPORT
+            !uteModuleBloodoxygenIsTesting() &&
+#endif
+            (uteDrvBatteryCommonGetChargerStatus() == BAT_STATUS_NO_CHARGE) && (uteModuleFactoryTestGetCurrTestItem() == TEST_ITEM_NONE)
+#if UTE_MODULE_NEW_FACTORY_TEST_SUPPORT
+            && (uteModuleNewFactoryTestGetMode() == FACTORY_TEST_MODE_NULL)
+#endif
+#if UTE_MODULE_EMOTION_PRESSURE_SUPPORT
+            && (!uteModuleEmotionPressureIsTesting())
+#endif
+#if UTE_MODULE_ONE_CLICK_MEASURE_SUPPORT
+            && (!uteModuleOneClickMeasureIsTesting())
+#endif
+            && (uteModuleHeartGetWorkMode() != HR_WORK_MODE_HR || !bsp_sensor_hr_work_status()))
+        {
+            uteModuleHeartStartSingleTesting(TYPE_HEART);
+            uteModuleHeartData.isAutoTestFlag = true;
+            uteModuleHeartData.autoTestSecond = 0;
+        }
+    }
+}
+
+/**
 *@brief        是否佩戴
 *@details
 *@return true为佩戴
