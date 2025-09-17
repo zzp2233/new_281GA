@@ -354,7 +354,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
     char txt_buf[20];
     //新建窗体
     compo_form_t *frm = compo_form_create(true);
-    bool isWoking = start_testing;
+    bool isWoking = (start_testing && !uteModuleBloodoxygenIsBloodOxygenAutoTesting());
     uint8_t oxygen_max;
     uint8_t oxygen_min;
     uint8_t oxygen_val = (uteModuleBloodoxygenGetValue() == 255) ? 0 : uteModuleBloodoxygenGetValue();
@@ -2488,7 +2488,10 @@ static void func_blood_oxygen_enter(void)
     if(start_testing)//小组件主动测量
     {
         start_testing = false;
-        f_bo->blood_oxygen_state = BO_STA_TESTING;
+        if(!uteModuleBloodoxygenIsBloodOxygenAutoTesting())
+        {
+            f_bo->blood_oxygen_state = BO_STA_TESTING;
+        }
     }
 #endif
 

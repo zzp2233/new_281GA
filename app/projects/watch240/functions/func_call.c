@@ -199,7 +199,7 @@ void func_call_icon_click(void)
     //切入应用
     if (func_sta > 0)
     {
-        func_cb.sta = func_sta;
+        uteTaskGuiStartScreen(func_sta, 0, __func__);
     }
     func_cb.menu_idx = icon_idx;
 }
