@@ -1003,6 +1003,7 @@ static void func_heart_layout_init(u8 state)
             compo_picturebox_set_visible(picbox_gif,false);
             compo_textbox_set_visible(txt_test,false);
             compo_textbox_set_visible(txt_tip,false);
+            compo_button_set_visible(btn_rstart, false);
 
             compo_textbox_set_visible(txt_fail,false);
             compo_textbox_set_visible(txt_w_fail,false);
@@ -3404,7 +3405,7 @@ static void func_heartrate_message(size_msg_t msg)
         case KU_BACK:
         case KU_DELAY_BACK:
         {
-            if(f_heartrate->heart_state == HEART_STA_TESTING)
+            if(f_heartrate->heart_state != HEART_STA_IDLE)
             {
                 f_heartrate->heart_state = HEART_STA_IDLE;
                 uteModuleHeartStopSingleTesting(TYPE_HEART);
