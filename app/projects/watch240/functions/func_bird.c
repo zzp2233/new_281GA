@@ -43,6 +43,9 @@ enum
 
     COMPO_ID_BTN_NO,
     COMPO_ID_BTN_YES,
+    COMPO_ID_PIC_CLOUD1,
+    COMPO_ID_PIC_CLOUD2,
+    COMPO_ID_PIC_CLOUD3,
 };
 
 enum
@@ -360,6 +363,7 @@ static void func_bird_fail(void)
 #define PIPE_PIC1_HEIGHT                        220                         //下管道图片高度
 #define PIPE_BG_HEIGHT                          35                          //底图背景高度
 #define CRC_POINT                               4                           //碰撞容错像素点
+#define CLOUD_GAP                               (GUI_SCREEN_CENTER_X - 30) //背景云层间隔
 //计算上管道y坐标(中心参考点)
 #define CAL_PIPE_UP_Y_POS(pipe_down_y_pos, pipe_down_cut)    ((pipe_down_y_pos) - (PIPE_PIC_HEIGHT / (pipe_down_cut) / 2) - (PIPE_PIC0_HEIGHT / 2) - PIPE_Y_GAP)
 //计算下管道y坐标(中心参考点)
@@ -370,6 +374,22 @@ enum
     GAME_COME_BACK_PAGE,
     GAME_SCORE_PAGE,
 };
+static const uint32_t cloud_css[3][3] =
+{
+    {   UI_BUF_I341001_17_GAME_BIRD_WEATHER00_BIN, 60,48},
+    {   UI_BUF_I341001_17_GAME_BIRD_WEATHER01_BIN, 114,48},
+    {   UI_BUF_I341001_17_GAME_BIRD_WEATHER02_BIN, 60,46},
+};
+typedef struct cloud_t_
+{
+    u32 add;
+    int x;
+    int y;
+    int width;
+    int hight;
+} cloud_t;
+
+static cloud_t cloud[3] = {0};
 static u8 page_type = 0;
 static compo_form_t* __this = NULL;
 //创建游戏界面
@@ -377,7 +397,6 @@ compo_form_t *func_bird_form_create(void)
 {
     compo_form_t *frm;
     component_t *compo;
-    uint8_t i;
     uint32_t pipe_bin_addr[] = {UI_BUF_I341001_17_GAME_BIRD_ZHUZI1_BIN, UI_BUF_I341001_17_GAME_BIRD_ZHUZI2_BIN};
 
     //新建窗体和背景
@@ -387,6 +406,23 @@ compo_form_t *func_bird_form_create(void)
     compo = (component_t *)compo_picturebox_create(frm, UI_BUF_I341001_17_GAME_BIRD_BG00_BIN);
     compo_picturebox_set_pos((compo_picturebox_t *)compo, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
 
+
+    int rand_x = get_random(GUI_SCREEN_CENTER_X) / 2 + 80;
+    cloud[0].x = rand_x;
+    cloud[1].x = cloud[0].x + CLOUD_GAP;
+    cloud[2].x = cloud[0].x + CLOUD_GAP * 2;
+    for(uint8_t i = 0; i < 3; i++)
+    {
+        u8 index_add = get_random(3);
+        cloud[i].add = cloud_css[index_add][0];
+        cloud[i].width = get_random(20) +  cloud_css[index_add][1];
+        cloud[i].hight = get_random(20) + cloud_css[index_add][2] - 10;
+        compo = (component_t *)compo_picturebox_create(frm, cloud[i].add);
+        int rand_y = get_random(100) + 80;
+        cloud[i].y = rand_y;
+        compo_picturebox_set_location((compo_picturebox_t *)compo, cloud[i].x, cloud[i].y,cloud[i].width,cloud[i].hight);
+        compo_setid(compo, COMPO_ID_PIC_CLOUD1 + i);
+    }
     //stop pic
     compo = (component_t *)compo_picturebox_create(frm, UI_BUF_I341001_17_GAME_BIRD_PLAY_BIN);
     compo_setid(compo, COMPO_ID_BIRD_STOP_PIC);
@@ -401,7 +437,7 @@ compo_form_t *func_bird_form_create(void)
     compo_picturebox_set_visible((compo_picturebox_t *)compo, false);
 
     //pipe pic
-    for(i = 0; i < 4; i++)
+    for(uint8_t i = 0; i < 4; i++)
     {
         compo = (component_t *)compo_picturebox_create(frm, pipe_bin_addr[i % 2]);
         compo_setid(compo, COMPO_ID_BIRD_PIPE_PIC_START + i);
@@ -580,6 +616,16 @@ static void func_bird_runing(void)
         compo_picturebox_set_location((compo_picturebox_t *)compo, x1_pos, y1_pos,PIPE_PIC_WIDTH,PIPE_PIC1_HEIGHT);
         compo = compo_getobj_byid(id + 3);
         compo_picturebox_set_location((compo_picturebox_t *)compo, x1_pos, y1_pos - PIPE_PIC1_HEIGHT / 2 - PIPE_Y_GAP - PIPE_PIC0_HEIGHT / 2,PIPE_PIC_WIDTH,PIPE_PIC0_HEIGHT);
+
+        cloud[0].x = cloud[0].x - bird->move_speed / 2;
+        cloud[1].x = cloud[0].x + CLOUD_GAP;
+        cloud[2].x = cloud[0].x + CLOUD_GAP * 2;
+        for(uint8_t i = 0; i < 3; i++)
+        {
+            compo = compo_getobj_byid(COMPO_ID_PIC_CLOUD1 + i);
+            compo_picturebox_set_location((compo_picturebox_t *)compo,cloud[i].x,cloud[i].y,cloud[i].width,cloud[i].hight);
+        }
+
         if((BIRD_X_POS - BIRD_WIDTH / 2) - (bird->pipe_x_pos + PIPE_PIC_WIDTH / 2) > 0 &&\
            (BIRD_X_POS - BIRD_WIDTH / 2) - (bird->pipe_x_pos + PIPE_PIC_WIDTH / 2) <= bird->move_speed)
         {
@@ -624,6 +670,26 @@ static void func_bird_runing(void)
             bird->pipe_x_pos =  bird->pipe_x1_pos;
             bird->pipe_y_pos =  bird->pipe_y1_pos;
             bird->pipe_y1_pos = GUI_SCREEN_HEIGHT - PIPE_BG_HEIGHT - get_random(PIPE_PIC1_HEIGHT - 2) / 2;
+        }
+        if(cloud[0].x < -cloud[0].width / 2)
+        {
+            memcpy(&cloud[0],&cloud[1],sizeof(cloud_t));
+            memcpy(&cloud[1],&cloud[2],sizeof(cloud_t));
+            cloud[2].x = cloud[0].x + CLOUD_GAP * 2;
+            cloud[2].y = get_random(100) + 80;
+            u8 index_add = get_random(3);
+            cloud[2].add = cloud_css[index_add][0];
+            cloud[2].width = get_random(20) + cloud_css[index_add][1];
+            cloud[2].hight = get_random(20) + cloud_css[index_add][2] - 10;
+            compo = compo_getobj_byid(COMPO_ID_PIC_CLOUD1);
+            compo_picturebox_set((compo_picturebox_t *)compo,cloud[0].add);
+            compo_picturebox_set_location((compo_picturebox_t *)compo, cloud[0].x, cloud[0].y,cloud[0].width,cloud[0].hight);
+            compo = compo_getobj_byid(COMPO_ID_PIC_CLOUD2);
+            compo_picturebox_set((compo_picturebox_t *)compo,cloud[1].add);
+            compo_picturebox_set_location((compo_picturebox_t *)compo, cloud[1].x, cloud[1].y,cloud[1].width,cloud[1].hight);
+            compo = compo_getobj_byid(COMPO_ID_PIC_CLOUD3);
+            compo_picturebox_set((compo_picturebox_t *)compo,cloud[2].add);
+            compo_picturebox_set_location((compo_picturebox_t *)compo, cloud[2].x, cloud[2].y,cloud[2].width,cloud[2].hight);
         }
         bird->pipe_x_pos -= bird->move_speed;
     }
