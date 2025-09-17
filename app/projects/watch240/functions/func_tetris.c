@@ -732,7 +732,11 @@ static void func_tetris_process(void)
                 for (int i = 0; i < 4; i++)
                 {
                     //这里|| 后面的不是固定的，随着屏幕大小不同而不同，需要实际调试
-                    if (f_tetris->block[i].y  >= BOTTOM_Y || f_tetris->map[((f_tetris->reverse_x[i])/ TETRIS_BLOCK_SIZE)][((f_tetris->reverse_y[i] - TETRIS_BLOCK_SIZE) / TETRIS_BLOCK_SIZE)] == 1)
+                    char temp_x = ((f_tetris->reverse_x[i])/ TETRIS_BLOCK_SIZE);
+                    temp_x = (temp_x > 0) ? temp_x : 0;
+                    char temp_y = ((f_tetris->reverse_y[i] - TETRIS_BLOCK_SIZE) / TETRIS_BLOCK_SIZE);
+                    temp_y = (temp_y > 0) ? temp_y : 0;
+                    if (f_tetris->block[i].y  >= BOTTOM_Y || f_tetris->map[temp_x][temp_y] == 1)
                     {
                         f_tetris->canMove = 0;
                         break;
