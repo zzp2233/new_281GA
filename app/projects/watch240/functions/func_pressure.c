@@ -464,12 +464,12 @@ compo_form_t *func_pressure_form_create(void)
     compo_setid(btn,COMPO_ID_BTN_START);
 
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_ABOUT_BIN);//////关于
-    compo_picturebox_set_pos(picbox,212 + 30 / 2,75 + 30 / 2);
+    compo_picturebox_set_pos(picbox,180 + 30 / 2,75 + 30 / 2);
     compo_picturebox_set_visible(picbox,!isWoking);
     compo_setid(picbox,COMPO_ID_ABOUT_PIC);
 
     btn = compo_button_create(frm);
-    compo_button_set_location(btn,212 + 30 / 2,75 + 30 / 2,80,80);///关于
+    compo_button_set_location(btn,180 + 30 / 2,75 + 30 / 2,80,80);///关于
     compo_button_set_visible(btn, !isWoking);
     compo_setid(btn,COMPO_ID_ABOUT_BTN);
 ////////////////////////////////////////////////////////////////////
@@ -919,7 +919,13 @@ static void func_pressure_refresh(void)
     {
         f_pressure->tick = tick_get();
         int heart_value = (uteModuleHeartGetHeartValue() == 255) ? 0 : uteModuleHeartGetHeartValue();
+        if(start_testing) //APP发起测量
+        {
+            start_testing = false;
+            f_pressure->press_state = PRESS_STA_TESTING;
+            func_press_layout_init(f_pressure->press_state);
 
+        }
         if(f_pressure->press_state == PRESS_STA_TESTING)
         {
             time_count++;

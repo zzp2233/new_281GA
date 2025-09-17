@@ -226,7 +226,7 @@ compo_form_t *func_breathe_run_form_create(void)
     compo_form_t *frm = compo_form_create(true);
 
     compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_19_BREATHING_TRAINING_ICON_BREATHING_GIF_BIN);
-    compo_picturebox_set_pos(picbox,GUI_SCREEN_CENTER_X,47 + 268 / 2);
+    compo_picturebox_set_location(picbox,GUI_SCREEN_CENTER_X,47 + 268 / 2,PIC_BG_MIN_SIZE,PIC_BG_MIN_SIZE);
     compo_setid(picbox,COMPO_ID_PIC_BG);
 
     picbox = compo_picturebox_create(frm, countdown_pic[0]);
@@ -253,7 +253,8 @@ compo_form_t *func_breathe_run_form_create(void)
         f_breathe_run->count_up = COUNT_UP_1;
         f_breathe_run->run_state = COUNT_UP_STATE;
         f_breathe_run->tick = tick_get();
-        f_breathe_run->animation_state = PIC_MAX_STATE;
+        f_breathe_run->animation_state = PIC_MIN_STATE;
+        f_breathe_run->pic_size = PIC_BG_MIN_SIZE;
         f_breathe_run->rotate_data = 0;
         switch (sys_cb.breathe_mode)
         {
@@ -300,7 +301,7 @@ static void func_breathe_run_disp_handle(void)
             else
             {
                 f_breathe_run->run_tick_time = 60000/f_breathe_run->mode/2 /(PIC_BG_MAX_SIZE-PIC_BG_MIN_SIZE);
-                f_breathe_run->pic_size = PIC_BG_MAX_SIZE;
+                f_breathe_run->pic_size = PIC_BG_MIN_SIZE;
                 f_breathe_run->run_state = RUN_STATE;
                 compo_textbox_set_visible(txt_prompt,false);
                 compo_textbox_set_visible(txt_state,true);
@@ -316,7 +317,7 @@ static void func_breathe_run_disp_handle(void)
                 {
                     f_breathe_run->animation_state = PIC_MIN_STATE;
                     uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
-                    compo_textbox_set(txt_state,i18n[STR_BREATHE_EXHALE]);
+                    compo_textbox_set(txt_state,i18n[STR_BREATHE_INHALE]);
                     f_breathe_run->count_finish++;
                 }
             }
@@ -326,7 +327,7 @@ static void func_breathe_run_disp_handle(void)
                 {
                     f_breathe_run->animation_state = PIC_MAX_STATE;
                     uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
-                    compo_textbox_set(txt_state,i18n[STR_BREATHE_INHALE]);
+                    compo_textbox_set(txt_state,i18n[STR_BREATHE_EXHALE]);
                 }
             }
 
@@ -977,14 +978,14 @@ static void func_breathe_run_message(size_msg_t msg)
     switch (msg)
     {
         case KU_BACK:
-        case KU_DELAY_BACK:
+            //case KU_DELAY_BACK:
             uteTaskGuiStartScreen(FUNC_BREATHE, 0, __func__);
             break;
         case MSG_CTP_SHORT_RIGHT:
             func_switch_to(FUNC_BREATHE, FUNC_SWITCH_LR_ZOOM_RIGHT);
             break;
         default:
-            evt_message(msg);
+            func_message(msg);
             break;
     }
 }

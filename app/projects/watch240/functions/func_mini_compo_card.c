@@ -233,7 +233,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_align_center(card, 0, true);
                 compo_cardbox_text_set_location(card, 0, 0, 40-CARD_HEIGHT/2, CARD_WIDTH - 20, widget_text_get_height());
 
-                if (ble_is_connect() || bt_a2dp_profile_completely_connected())
+                if (ble_is_connect() && bt_a2dp_profile_completely_connected())
                 {
                     uint16_t title_size_leng = 0;
                     uint16_t artist_size_leng = 0;
@@ -241,7 +241,6 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     char artist_buf[UTE_MUSIC_ARTLIST_MAX_SIZE] = {0};
                     uteModuleMusicGetPlayerTitle((uint8_t *)title_buf, &title_size_leng);
                     uteModuleMusicGetPlayerArtistSize((uint8_t *)artist_buf, &artist_size_leng);
-
                     if (title_size_leng == 0)
                     {
                         if (uteModuleMusicGetPlayerPaused())
@@ -1386,6 +1385,7 @@ static u16 func_mini_compo_card_get_btn_id(point_t pt)
     return id;
 }
 bool start_testing = false;
+bool mini_comp_timer_start = false;
 static void func_mini_compo_card_click(void)
 {
     int btn_id = compo_get_button_id();
@@ -1558,8 +1558,6 @@ static void func_mini_compo_card_click(void)
             {
                 rect_t time_rect = compo_cardbox_get_icon_absolute(card, 0);
                 rect_t time_rest = compo_cardbox_get_icon_absolute(card, 1);
-                //rect_t time1 = compo_cardbox_get_icon_absolute(card, 0);
-                //rect_t time2 = compo_cardbox_get_icon_absolute(card, 1);
                 rect_t time5 = compo_cardbox_get_icon_absolute(card, 2);
                 rect_t time10 = compo_cardbox_get_icon_absolute(card, 3);
 
@@ -1591,7 +1589,8 @@ static void func_mini_compo_card_click(void)
                     else
                     {
                         sys_cb.timer_custom_sec = sys_cb.timer_left_sec = sys_cb.timer_total_sec = 1 * 60;
-                        sys_cb.timer_sta = TIMER_STA_RESET;
+                        sys_cb.timer_sta = TIMER_STA_WORKING;
+                        mini_comp_timer_start = true;
                         func_jump = FUNC_TIMER;
                     }
                 }
@@ -1607,7 +1606,8 @@ static void func_mini_compo_card_click(void)
                     else
                     {
                         sys_cb.timer_custom_sec = sys_cb.timer_left_sec = sys_cb.timer_total_sec = 2 * 60;
-                        sys_cb.timer_sta = TIMER_STA_RESET;
+                        sys_cb.timer_sta = TIMER_STA_WORKING;
+                        mini_comp_timer_start = true;
                         func_jump = FUNC_TIMER;
                     }
                 }
@@ -1616,7 +1616,8 @@ static void func_mini_compo_card_click(void)
                     if(sys_cb.timer_sta == TIMER_STA_IDLE)
                     {
                         sys_cb.timer_custom_sec = sys_cb.timer_left_sec = sys_cb.timer_total_sec = 5 * 60;
-                        sys_cb.timer_sta = TIMER_STA_RESET;
+                        sys_cb.timer_sta = TIMER_STA_WORKING;
+                        mini_comp_timer_start = true;
                     }
                     func_jump = FUNC_TIMER;
                 }
@@ -1625,7 +1626,8 @@ static void func_mini_compo_card_click(void)
                     if(sys_cb.timer_sta == TIMER_STA_IDLE)
                     {
                         sys_cb.timer_custom_sec = sys_cb.timer_left_sec = sys_cb.timer_total_sec = 10 * 60;
-                        sys_cb.timer_sta = TIMER_STA_RESET;
+                        sys_cb.timer_sta = TIMER_STA_WORKING;
+                        mini_comp_timer_start = true;
                     }
                     func_jump = FUNC_TIMER;
                 }

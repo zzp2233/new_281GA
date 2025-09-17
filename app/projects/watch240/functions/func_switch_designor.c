@@ -20,10 +20,10 @@ enum
 //风格列表tbl
 static const compo_listbox_item_t tbl_style_list[] =
 {
-    {STR_CYLINDER,              .vidx = SWITCH_MODE_ROTARY},   //柱面体
-    {STR_STRANSLATION,          .vidx = SWITCH_MODE_NORMAL},   //平移
-    {STR_SINGLE_SCAL,           .vidx = SWITCH_PODE_SINGLE_SCALE},   //单边缩放
-    {STR_DOUBLE_SCAL,           .vidx = SWITCH_MODE_BILATERAL_SCALE},   //双边缩放
+    { .vidx = SWITCH_MODE_ROTARY},   //柱面体
+    { .vidx = SWITCH_MODE_NORMAL},   //平移
+    { .vidx = SWITCH_PODE_SINGLE_SCALE},   //单边缩放
+    { .vidx = SWITCH_MODE_BILATERAL_SCALE},   //双边缩放
 };
 
 typedef struct func_switch_t_
@@ -49,6 +49,8 @@ u8 func_sel_switch_bit(uint n)
 //创建 风格窗体
 compo_form_t *func_switch_designor_form_create(void)
 {
+    u16 strArr[] = {STR_CYLINDER, STR_STRANSLATION, STR_SINGLE_SCAL, STR_DOUBLE_SCAL};
+
     //新建窗体
     compo_form_t *frm = compo_form_create(true);
 
@@ -69,11 +71,19 @@ compo_form_t *func_switch_designor_form_create(void)
     compo_listbox_update(listbox);
 
     compo_shape_t *shape;
-    for (uint8_t i = 1; i < SET_LIST_CNT; i++)
+    compo_textbox_t *textbox;
+    for (uint8_t i = 1; i < SET_LIST_CNT+1; i++)
     {
-        shape = compo_shape_create_for_page(frm, listbox->page, COMPO_SHAPE_TYPE_RECTANGLE); //画线
-        compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, listbox->line_height_total * i - listbox->line_space / 2, 320, 1);
-        compo_shape_set_color(shape, make_color(0x29, 0x29, 0x29));
+        if (i != SET_LIST_CNT)
+        {
+            shape = compo_shape_create_for_page(frm, listbox->page, COMPO_SHAPE_TYPE_RECTANGLE); //画线
+            compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, listbox->line_height_total * i - listbox->line_space / 2, 320, 1);
+            compo_shape_set_color(shape, make_color(0x29, 0x29, 0x29));
+        }
+        textbox = compo_textbox_create_for_page(frm, listbox->page, 100);
+        compo_textbox_set_location(textbox, 24, listbox->line_height_total * i - listbox->line_height_total / 2 - 21, 260, 48);
+        compo_textbox_set_align_center(textbox, false);
+        compo_textbox_set(textbox, i18n[strArr[i-1]]);
     }
 
     return frm;
@@ -197,7 +207,7 @@ static void func_switch_designor_enter(void)
         halt(HALT_GUI_COMPO_LISTBOX_TYPE);
     }
     listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
-    compo_listbox_move_init_modify(listbox, 170, compo_listbox_gety_byidx(listbox, SET_LIST_CNT - 2));
+    compo_listbox_move_init_modify(listbox, 173, compo_listbox_gety_byidx(listbox, SET_LIST_CNT - 2));
     func_cb.enter_tick = tick_get();
 }
 

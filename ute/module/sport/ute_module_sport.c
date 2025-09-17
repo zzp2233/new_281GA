@@ -7206,17 +7206,14 @@ uint32_t uteModuleSportLoadTodayEveryHourStepHistoryData(uint32_t *everyHourStep
         // UTE_MODULE_LOG(1, "%s,everySportStep[%d] = %d,.everyHourRunStep = %d,.everyHourWalkStep = %d", __func__, i, everySportStep, uteModuleSprotData.dailyActivity.everyHourRunStep[i], uteModuleSprotData.dailyActivity.everyHourWalkStep[i]);
     }
     // UTE_MODULE_LOG(1,"%s,maxStep = %d",__func__,maxStep);
-    if(maxStep%1000)
+    if(maxStep/1000)
     {
-        intStep1000 = (maxStep/1000+1)*1000;
+        u8 temp = (maxStep % 100) ? 1 : 0;
+        intStep1000 = (maxStep / 100 + temp) * 100;
     }
     else
     {
-        intStep1000 = maxStep;
-        if(intStep1000==0)
-        {
-            intStep1000 = 1000;
-        }
+        intStep1000 = 1000;
     }
     // UTE_MODULE_LOG(1,"%s,maxStep = %d,intStep1000 = %d",__func__,maxStep,intStep1000);
     for(uint8_t i=0; i<24; i++)
@@ -7272,9 +7269,10 @@ uint32_t uteModuleSportLoadTodayEveryHourStepHistoryData(uint32_t *everyHourStep
 *@author      dengli.lu
 *@date       2022-07-14
 */
-bool uteModuleSportLoadTodayEveryHourKcalHistoryData(uint16_t *everyHourKcal)
+uint16_t uteModuleSportLoadTodayEveryHourKcalHistoryData(uint16_t *everyHourKcal)
 {
     uint16_t maxKcal = 0,everySportKcal = 0;
+    uint16_t intKcal100 = 0;
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
     uteModuleSportGetCurrDayEveryHourKcal();
@@ -7306,9 +7304,14 @@ bool uteModuleSportLoadTodayEveryHourKcalHistoryData(uint16_t *everyHourKcal)
             maxKcal = 9999;
         }
     }
-    if(maxKcal == 0)
+    if(maxKcal < 100)
     {
-        return false;
+        intKcal100 = 100;
+    }
+    else
+    {
+        u8 temp = (maxKcal % 100) ? 1 : 0;
+        intKcal100 = (maxKcal / 100 + temp) * 100;
     }
     for(uint8_t i = 0; i < 24; i++)
     {
@@ -7335,7 +7338,7 @@ bool uteModuleSportLoadTodayEveryHourKcalHistoryData(uint16_t *everyHourKcal)
         }
         everyHourKcal[i] = kcal;
     }
-    return true;
+    return intKcal100;
 }
 /**
 *@brief     加载今日活动每个小时的运动时长柱状图
@@ -7345,7 +7348,7 @@ bool uteModuleSportLoadTodayEveryHourKcalHistoryData(uint16_t *everyHourKcal)
 *@author      dengli.lu
 *@date       2022-07-14
 */
-bool uteModuleSportLoadTodayEveryHourSportTimeHistoryData(uint16_t *everyHourSportTime)
+uint16_t uteModuleSportLoadTodayEveryHourSportTimeHistoryData(uint16_t *everyHourSportTime)
 {
 #if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
     return false;
@@ -9157,17 +9160,14 @@ uint8_t uteModuleSportLoadTodayEveryHourExerciseTimeHistoryData(uint8_t *everyHo
             sportTime = 60;
         }
     }
-    if (sportTime % 10)
+    if (sportTime > 30)
     {
-        maxSportTime = (sportTime / 10 + 1) * 10;
+        u8 temp = (sportTime % 10) ? 1 : 0;
+        maxSportTime = (sportTime / 10 + temp) * 10;
     }
     else
     {
-        maxSportTime = sportTime;
-        if (maxSportTime == 0)
-        {
-            maxSportTime = 10;
-        }
+        maxSportTime = 30;
     }
     for (i = 0; i < 24; i ++)
     {

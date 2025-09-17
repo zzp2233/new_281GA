@@ -2536,14 +2536,16 @@ compo_form_t *func_activity_form_create(void)
 
     uint32_t target_step = uteModuleSportGetStepsTargetCnt();
     if(target_step == 0)target_step = 8000;
-
+    uint32_t step_date[24];
+    uint32_t setp_y = uteModuleSportLoadTodayEveryHourStepHistoryData(step_date);
+    printf("setp_y = %d\n",setp_y);
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",target_step);///目标数据
-    textbox = compo_textbox_create(frm, 10);
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",setp_y);///目标数据
+    textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_24_BIN);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_right_align(textbox,true);
-    compo_textbox_set_location(textbox,305 - 100 / 2,436 + GUI_SCREEN_HEIGHT,250,50);
+    compo_textbox_set_location(textbox,305 - 100 / 2,436 + GUI_SCREEN_HEIGHT,100,50);
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, txt_buf);
 
@@ -2568,8 +2570,6 @@ compo_form_t *func_activity_form_create(void)
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_BG_DATE_BIN);
     compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 451 + GUI_SCREEN_HEIGHT + 168 / 2);
 
-    uint32_t step_date[24];
-    uteModuleSportLoadTodayEveryHourStepHistoryData(step_date);
     compo_chartbox_t*chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 24);///图表内的柱形图
     compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X + 10,446 + GUI_SCREEN_HEIGHT + 168 / 2,336,113);
     compo_chartbox_set_pixel(chart, 1);
@@ -2602,7 +2602,7 @@ compo_form_t *func_activity_form_create(void)
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,30,397 + GUI_SCREEN_HEIGHT + STEP_Y,100,50);
+    compo_textbox_set_location(textbox,30,397 + GUI_SCREEN_HEIGHT + STEP_Y,250,50);
     compo_textbox_set(textbox, txt_buf);
     compo_setid(textbox,KCAL_TXT_VALUE_ID2);
     txt_leng = widget_text_get_area(textbox->txt);
@@ -2616,9 +2616,11 @@ compo_form_t *func_activity_form_create(void)
 
     uint32_t target_kcal = targetNotifyData.todayKcalTarget;
     if(target_kcal == 0)target_kcal = 600;
+    uint16_t kcal_date[24];
+    uint16_t kcal_y = uteModuleSportLoadTodayEveryHourKcalHistoryData(kcal_date);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",target_kcal);///目标数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",kcal_y);///目标数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_24_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2648,8 +2650,6 @@ compo_form_t *func_activity_form_create(void)
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_BG_DATE_BIN);
     compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 451 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y);
 
-    uint16_t kcal_date[24];
-    uteModuleSportLoadTodayEveryHourKcalHistoryData(kcal_date);
     chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 24);///图表内的柱形图
     compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X + 10,446 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y,336,113);
     compo_chartbox_set_pixel(chart, 1);
@@ -2695,12 +2695,14 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, i18n[STR_MIN]);
 
-
+    uint8_t act_time[24];
+    uint8_t time_y = uteModuleSportLoadTodayEveryHourExerciseTimeHistoryData(act_time);
+    printf("time_y = %d\n",time_y);
     uint32_t tag_time = targetNotifyData.exerciseTimeTargetSetMin;
     if(tag_time == 0)tag_time = 30;
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",tag_time);///目标数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",time_y);///目标数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_24_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2730,8 +2732,6 @@ compo_form_t *func_activity_form_create(void)
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_BG_DATE_BIN);
     compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 451 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y*2);
 
-    uint8_t act_time[24];
-    uteModuleSportLoadTodayEveryHourExerciseTimeHistoryData(act_time);
     chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 24);///图表内的柱形图
     compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X + 10,446 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y*2,336,113);
     compo_chartbox_set_pixel(chart, 1);
