@@ -2017,9 +2017,6 @@ void func_message(size_msg_t msg)
 
         case KU_BACK:
         case KU_DELAY_BACK:
-            sys_cb.cover_index = REMIND_COVER_ALARM;
-            sys_cb.remind_tag = true;
-            break;
             if (func_cb.flag_sort)
             {
                 func_switch_to_clock();                     //切换回主时钟
