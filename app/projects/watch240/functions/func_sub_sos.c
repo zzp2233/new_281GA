@@ -383,6 +383,7 @@ compo_form_t *func_sub_sos_form_create(void)
             txt = compo_textbox_create(frm, 5);
             compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 254, 200, 80);
             compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_54_BIN);
+            compo_textbox_set(txt, (char *)"8");
             compo_setid(txt, COMPO_ID_TEXT_COUNT);
 
         }
@@ -731,7 +732,7 @@ static void func_sub_sos_enter(void)
     if (sys_cb.sos_open_flag == true)
     {
         f_sos_t *f_sos = (f_sos_t *)func_cb.f_cb;
-        f_sos->Countdown = 8;
+        f_sos->Countdown = 7;
         f_sos->tick = tick_get();
     }
 }

@@ -1588,17 +1588,17 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
 
                 if(txt_msg != NULL)
                 {
-                    txt_msg = compo_textbox_create(frm, strlen(i18n[STR_ALARM_CLOCK]));
+                    u8 index = ute_moduleSystemtimeAlarmGetLabel(uteModuleSystemtimeGetAlarmRingIndex());//标签接口
+                    txt_msg = compo_textbox_create(frm, strlen(i18n[label[index]]));
                     compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
                                                64 + 48 / 2,
                                                GUI_SCREEN_WIDTH, 50);              //调整文本位置
-                    u8 index = ute_moduleSystemtimeAlarmGetLabel(uteModuleSystemtimeGetAlarmRingIndex());//标签接口
                     compo_textbox_set(txt_msg, i18n[label[index]]);//闹钟文字//
                 }
 
                 //title
                 compo_textbox_t *txt_title = compo_textbox_create(frm, 10);   //创建文本
-                compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X,122 + 84 / 2);
+                compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X, 113 + 64 / 2);
                 compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_64_BIN);
                 compo_textbox_set(txt_title, title);
             }
@@ -4391,6 +4391,7 @@ static void msgbox_process(void)
         uint32_t msgbox_exit_time = MSGBOX_EXIT_TICK_EXPIRE;
         if (msg_cb->msg_type == MSGBOX_MSG_TYPE_REMIND_COVER && sys_cb.cover_index == REMIND_COVER_ALARM)          //闹钟覆盖界面
         {
+            reset_sleep_delay_all();
             msgbox_exit_time = UTE_LOCAL_ALARM_DEFAULT_RING_TIMES * 1000;
             if(msg_cb->res == MSGBOX_RES_REMIND_LATER || msg_cb->res == MSGBOX_RES_DELETE)
             {

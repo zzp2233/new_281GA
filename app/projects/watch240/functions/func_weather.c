@@ -3584,40 +3584,43 @@ static void func_weather_process(void)
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     f_weather_t* f_weather = (f_weather_t*)func_cb.f_cb;
 
-    if (f_weather->ptm && uteModuleWeatherGetCurrDay())
+    if (!f_weather->no_weather_dada)
     {
-        compo_page_move_process(f_weather->ptm);
-        s32 dx, dy;
-        s16 value = abs_s(f_weather->ptm->move_offset) * 1000 / abs_s(f_weather->ptm->down_spring_offset);
-        compo_scroll_t* scroll = compo_getobj_byid(CARBOX_ID);
-        compo_scroll_set_pos(scroll, 356, 78 - f_weather->ptm->move_offset);
-        compo_scroll_set_value(scroll, value);
-
-        if (f_weather->touch_flag)
+        if (f_weather->ptm && uteModuleWeatherGetCurrDay())
         {
-            f_weather->tick = tick_get();
-            widget_set_visible(scroll->scroll_bg, true);
-            widget_set_visible(scroll->scroll_fg, true);
-            f_weather->touch_flag = false;
-        }
-        f_weather->touch_flag = ctp_get_dxy(&dx, &dy);
-        if (tick_check_expire(f_weather->tick, 3000))
-        {
-            widget_set_visible(scroll->scroll_bg, false);
-            widget_set_visible(scroll->scroll_fg, false);
-        }
+            compo_page_move_process(f_weather->ptm);
+            s32 dx, dy;
+            s16 value = abs_s(f_weather->ptm->move_offset) * 1000 / abs_s(f_weather->ptm->down_spring_offset);
+            compo_scroll_t* scroll = compo_getobj_byid(CARBOX_ID);
+            compo_scroll_set_pos(scroll, 356, 78 - f_weather->ptm->move_offset);
+            compo_scroll_set_value(scroll, value);
 
-        // if (f_weather->exit_flag)
-        // {
-        //  compo_picturebox_t *picbox = compo_getobj_byid(CARBOX_LIST_1ID);
-        //  compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 400 - f_weather->ptm->move_offset);
-        //  compo_picturebox_set_visible(picbox, true);
-        //  if (!f_weather->touch_flag)
-        //  {
-        //      compo_picturebox_set_visible(picbox, false);
-        //      f_weather->exit_flag = false;
-        //  }
-        // }
+            if (f_weather->touch_flag)
+            {
+                f_weather->tick = tick_get();
+                widget_set_visible(scroll->scroll_bg, true);
+                widget_set_visible(scroll->scroll_fg, true);
+                f_weather->touch_flag = false;
+            }
+            f_weather->touch_flag = ctp_get_dxy(&dx, &dy);
+            if (tick_check_expire(f_weather->tick, 3000))
+            {
+                widget_set_visible(scroll->scroll_bg, false);
+                widget_set_visible(scroll->scroll_fg, false);
+            }
+
+            // if (f_weather->exit_flag)
+            // {
+            //  compo_picturebox_t *picbox = compo_getobj_byid(CARBOX_LIST_1ID);
+            //  compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 400 - f_weather->ptm->move_offset);
+            //  compo_picturebox_set_visible(picbox, true);
+            //  if (!f_weather->touch_flag)
+            //  {
+            //      compo_picturebox_set_visible(picbox, false);
+            //      f_weather->exit_flag = false;
+            //  }
+            // }
+        }
     }
 #elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT \
     || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
