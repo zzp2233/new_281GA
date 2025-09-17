@@ -4298,7 +4298,7 @@ static void msgbox_message(size_msg_t msg)
         case KU_DELAY_BACK:
             if (msg_cb->msg_type != MSGBOX_MSG_TYPE_BINDING)
             {
-                if (tick_check_expire(msg_cb->tick, 1000))  //1s钟后才能手动退出弹窗
+                if (tick_check_expire(msg_cb->tick, 200))  //1s钟后才能手动退出弹窗
                 {
                     msg_cb->hand_exit_flag =true;
                 }
