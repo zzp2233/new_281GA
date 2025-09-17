@@ -376,7 +376,7 @@ compo_form_t *func_pressure_form_create(void)
 {
     char txt_buf[20];
     uint8_t test_date[24];
-    bool isWoking = start_testing;
+    bool isWoking = (start_testing && !uteModuleEmotionPressureIsEmotionPressureAutoTesting());
     uint8_t max_val= uteModuleEmotionPressureGetEmotionPressureMaxValue();
     uint8_t min_val= uteModuleEmotionPressureGetEmotionPressureMinValue();
 
@@ -919,13 +919,6 @@ static void func_pressure_refresh(void)
     {
         f_pressure->tick = tick_get();
         int heart_value = (uteModuleHeartGetHeartValue() == 255) ? 0 : uteModuleHeartGetHeartValue();
-        if(start_testing) //APP发起测量
-        {
-            start_testing = false;
-            f_pressure->press_state = PRESS_STA_TESTING;
-            func_press_layout_init(f_pressure->press_state);
-
-        }
         if(f_pressure->press_state == PRESS_STA_TESTING)
         {
             time_count++;
@@ -956,6 +949,14 @@ static void func_pressure_refresh(void)
                 uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_SUCCESS);
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
                 f_pressure->press_state = PRESS_STA_SUCCSEE;
+                func_press_layout_init(f_pressure->press_state);
+            }
+        }
+        else
+        {
+            if(uteModuleEmotionPressureIsTesting())
+            {
+                f_pressure->press_state = PRESS_STA_TESTING;
                 func_press_layout_init(f_pressure->press_state);
             }
         }
@@ -2346,7 +2347,10 @@ static void func_pressure_enter(void)
     if(start_testing)//app、小组件主动测量
     {
         start_testing = false;
-        f_pressure->press_state = PRESS_STA_TESTING;
+        if(!uteModuleEmotionPressureIsEmotionPressureAutoTesting())
+        {
+            f_pressure->press_state = PRESS_STA_TESTING;
+        }
     }
 #endif
 #if GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT

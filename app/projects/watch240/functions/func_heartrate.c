@@ -491,7 +491,7 @@ compo_form_t *func_heartrate_form_create(void)
     int heart_value = uteModuleHeartGetHeartValue();
     ute_module_heart_test_time_t time;
 
-    bool isWoking = start_testing;//(uteModuleHeartGetWorkMode() == HR_WORK_MODE_HR) ? true :false;
+    bool isWoking = (start_testing && !uteModuleHeartIsAutoTestFlag());//(uteModuleHeartGetWorkMode() == HR_WORK_MODE_HR) ? true :false;
     // //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_HEART_RATE]);
@@ -3467,7 +3467,10 @@ static void func_heartrate_enter(void)
     if(start_testing)//小组件主动测量
     {
         start_testing = false;
-        f_heartrate->heart_state = HEART_STA_TESTING;
+        if(!uteModuleHeartIsAutoTestFlag())
+        {
+            f_heartrate->heart_state = HEART_STA_TESTING;
+        }
     }
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
