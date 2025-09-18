@@ -108,7 +108,7 @@ static void func_clock_saver_enter(void)
 //退出时钟表盘功能
 static void func_clock_saver_exit(void)
 {
-    uteModuleGuiCommonSetInScreenSaver(false);
+    // uteModuleGuiCommonSetInScreenSaver(false);
     uteTaskGuiStackRemoveScreenId(FUNC_CLOCK_SAVER);
     func_cb.last = FUNC_CLOCK_SAVER;
 }

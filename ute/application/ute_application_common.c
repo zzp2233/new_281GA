@@ -1004,11 +1004,11 @@ void uteApplicationCommonStartPowerOffMsg(void)
 // #if UTE_MODULE_SCREENS_POWEROFF_SUPPORT
 //     uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_POWEROFF_ID, 0, __func__);
 // #else
-    if(!sys_cb.gui_sleep_sta)
+    uteApplicationCommonData.isPowerOn = false;
+    if (!sys_cb.gui_sleep_sta)
     {
         gui_sleep();
     }
-    uteApplicationCommonData.isPowerOn = false;
 // #endif
     uteApplicationCommonSaveQuickSwitchInfo();
     uteModuleWeatherSaveData();

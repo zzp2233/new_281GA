@@ -2,6 +2,7 @@
 #include "ute_drv_screen_common.h"
 #include "ute_module_log.h"
 #include "ute_module_gui_common.h"
+#include "ute_application_common.h"
 
 #define TRACE_EN                1
 
@@ -83,7 +84,7 @@ void gui_sleep(void)
     {
         os_gui_draw_w4_done();      //关tft前要等当前帧刷完
 #if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
-        if(uteModuleGuiCommonIsInScreenSaver())
+        if(uteModuleGuiCommonIsInScreenSaver() && uteApplicationCommonIsPowerOn())
         {
 #if !UTE_MODULE_SCREENS_SET_BACK_LIGHT_AFTER_IDLE_MODE_SUPPORT
             uteDrvScreenCommonIdleMode(true);
@@ -127,10 +128,7 @@ void gui_wakeup(void)
                 func_directly_back_to();
             }
             isScreenSaver = true;
-        }
-        else if(func_cb.last == FUNC_CLOCK_SAVER)
-        {
-            isScreenSaver = true;
+            uteModuleGuiCommonSetInScreenSaver(false);
         }
 #endif
         power_gate_3v3_on();

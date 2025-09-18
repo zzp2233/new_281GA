@@ -72,6 +72,8 @@ __STATIC_INLINE void drvScreenAmoledS368X448GC3A71193WG2014V1PowerOff(void)
     uteModulePlatformDelayMs(20);
     uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0x10,NULL,0);
     uteModulePlatformDelayMs(20);
+    memcpy(&tmp[0], "\x01", 1);
+    uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0x4F, &tmp[0], 1);
     uteDrvScreenCommonSetPowerEnable(false);
     UTE_MODULE_LOG(UTE_LOG_DRV_SCREEN_LVL, "%s", __func__);
 }
