@@ -287,6 +287,31 @@ static void func_alarm_clock_button_click(void)
 #define PRO_X(a)    ((a) - CARD_X - CARD_W / 2)
 #define PRO_Y(a)    ((a) - CARD_Y - CARD_H / 2)
 
+#include <locale.h>
+#include <wchar.h>
+void safe_truncate(char *dest, const char *src, size_t max_chars)
+{
+    setlocale(LC_CTYPE, "en_US.UTF-8");
+    wchar_t wc_buf[100];
+    mbstate_t state; // 状态变量，用于跟踪转换进度
+    memset(&state, 0, sizeof(state)); // 初始化为初始状态
+
+    // 将UTF-8字符串转为宽字符（处理多字节序列）
+    size_t wc_len = mbstowcs(wc_buf, src, max_chars + 1);
+    if (wc_len == (size_t)-1)
+    {
+        dest[0] = '\0'; // 转换失败时返回空字符串
+        return;
+    }
+    wc_buf[wc_len] = L'\0'; // 显式终止宽字符数组
+
+    // 正确调用wcsrtombs（含状态参数）
+    size_t converted = wcsrtombs(dest, &wc_buf, max_chars * 4 + 1, &state);
+    if (converted == (size_t)-1)
+    {
+        dest[0] = '\0'; // 转换失败时返回空字符串
+    }
+}
 //创建闹钟窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
 compo_form_t *func_alarm_clock_form_create(void)
 {
@@ -345,8 +370,8 @@ compo_form_t *func_alarm_clock_form_create(void)
 
     if (ALARM_ENABLE_CNT())
     {
-        u8 data_len = 100;
-        char data[100] = {0};//ab_zalloc(sizeof(char) * data_len);
+        u8 data_len = 32;
+        char data[32] = {0};//ab_zalloc(sizeof(char) * data_len);
 
         for(u8 i=0; i<ALARM_ENABLE_CNT(); i++)
         {
@@ -384,12 +409,11 @@ compo_form_t *func_alarm_clock_form_create(void)
             memset(str_buff,0,sizeof(str_buff));
             memset(data,0,data_len);
             uteModuleSystemtimeGetAlarmLableData(data,&data_len,i);
-
-            if(data_len && data_len <= sizeof(str_buff))
+            if(data_len && data_len + 20 <= sizeof(str_buff))
             {
                 snprintf(str_buff, sizeof(str_buff), "%s:%s",i18n[STR_EVENT_DESCRIPTION],data);
             }
-            else if(data_len > sizeof(str_buff))
+            else if(data_len + 20 > sizeof(str_buff))
             {
                 snprintf(str_buff, sizeof(str_buff), "%s:%s...",i18n[STR_EVENT_DESCRIPTION],data);
             }
