@@ -794,21 +794,6 @@ void uteApplicationCommonEverySecond(void)
 #if 0//UTE_MODULE_LOCAL_SET_LIFT_WRIST_SUPPORT&&UTE_MODULE_LOCAL_SET_NOT_DISTURB_SUPPORT
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
-    if(time.hour==0&&time.min==0&&time.sec==0)
-    {
-        ute_quick_switch_t quick;
-        uteApplicationCommonGetQuickSwitchStatus(&quick);
-        if(quick.isNotDisturb)
-        {
-            quick.isNotDisturb = false;
-            uteApplicationCommonSetQuickSwitchStatus(&quick);
-        }
-        if(uteModuleLiftWristIsOpen())
-        {
-            uteModuleLiftWristSetOpenStatus(false);
-        }
-
-    }
     uteApplicationCommonNotDisturbEnterOrExitHandler(time);
 #endif
 #if UTE_MODULE_SHIP_MODE_SUPPORT

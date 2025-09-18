@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 印度尼西亚语(印度尼西亚）
 *@author
-*@date   2025-09-16 16:47:45
+*@date   2025-09-18 20:43:21
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -550,6 +550,7 @@ const char * const i18n_in_rid[] =
     [STR_MES_WHATS] = "\x57\x68\x61\x74\x73\x41\x70\x70\x00", // [534] WhatsApp
     [STR_MES_BUSIN] = "\x42\x75\x73\x69\x6e\x65\x73\x73\x00", // [535] Business
     [STR_MES_OTHER] = "\x4c\x61\x69\x6e\x00", // [536] Lain
+    [STR_FIND_DEVICE] = "\x54\x65\x6d\x75\x6b\x61\x6e\x20\x70\x65\x72\x61\x6e\x67\x6b\x61\x74\x00", // [537] Temukan perangkat
 };
 
 #endif

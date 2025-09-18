@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 波斯语(伊朗）
 *@author
-*@date   2025-09-16 16:47:48
+*@date   2025-09-18 20:43:26
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -550,6 +550,7 @@ const char * const i18n_fa_rir[] =
     [STR_MES_WHATS] = "\x57\x68\x61\x74\x73\x41\x70\x70\x00", // [534] WhatsApp
     [STR_MES_BUSIN] = "\x42\x75\x73\x69\x6e\x65\x73\x73\x00", // [535] Business
     [STR_MES_OTHER] = "\xd8\xaf\xdb\x8c\xda\xaf\xd8\xb1\x00", // [536] دیگر
+    [STR_FIND_DEVICE] = "\xd8\xaf\xd8\xb3\xd8\xaa\xda\xaf\xd8\xa7\xd9\x87\x20\xd8\xb1\xd8\xa7\x20\xd9\xbe\xdb\x8c\xd8\xaf\xd8\xa7\x20\xda\xa9\xd9\x86\x00", // [537] دستگاه را پیدا کن
 };
 
 #endif

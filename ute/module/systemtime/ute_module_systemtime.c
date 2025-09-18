@@ -2362,6 +2362,8 @@ uint8_t uteModuleSystemtimeAlarmEdit(uint8_t index, bool enable, uint8_t cycle, 
     set->sec = 0;
 #if UTE_MODULE_SCREENS_LOCAL_ALARM_LABEL_SUPPORT
     set->alarmLabel = ute_moduleSystemtimeAlarmGetLabel(index);
+    memcpy(set->label,systemAlarms.alarmParam[index].label,101);
+    set->labelLenth = systemAlarms.alarmParam[index].labelLenth;
 #endif
 #if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT    //编辑闹钟默认添加贪睡提醒次数
     set->alarmRepeat.repeatRemindTimes = ALARM_REPEAT_REMIND_DEFAULT_TIMES;

@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-09-16 16:47:39
+*@date   2025-09-18 20:43:13
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -550,6 +550,7 @@ enum
     STR_MES_WHATS, // WhatsApp
     STR_MES_BUSIN, // Business
     STR_MES_OTHER, // 其他
+    STR_FIND_DEVICE, // 找设备
 };
 
 extern const char * const *i18n;

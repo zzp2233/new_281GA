@@ -530,7 +530,11 @@ void uteModuleNotDisturbScheduledSwitch(void)
         if (uteModuleNotDisturbIsTimeBucket())
         {
             quick.isTurnTheWrist = false;
-            uteModuleLiftWristRecordOpenStatus();
+            if (!uteModuleGuiCommonGetPowerSavingModeOpen())
+            {
+                uteModuleLiftWristRecordOpenStatus();
+            }
+
             if(uteModuleLiftWristGetOldOpenStatus())
             {
                 uteModuleLiftWristSetOpenStatus(false);
@@ -579,7 +583,11 @@ void uteModuleNotDisturbAllDaySwitch(void)
     {
         isopen = true;
         quick.isTurnTheWrist = false;
-        uteModuleLiftWristRecordOpenStatus();
+        if (!uteModuleGuiCommonGetPowerSavingModeOpen())
+        {
+            uteModuleLiftWristRecordOpenStatus();
+        }
+
         if (uteModuleLiftWristGetOldOpenStatus())
         {
             uteModuleLiftWristSetOpenStatus(false);
@@ -595,15 +603,18 @@ void uteModuleNotDisturbAllDaySwitch(void)
     }
     else
     {
-        if (uteModuleLiftWristGetOldOpenStatus())
+        if (!uteModuleGuiCommonGetPowerSavingModeOpen())
         {
-            uteModuleLiftWristSetOpenStatus(true);
-            quick.isTurnTheWrist = true;
-        }
-        else if (uteModuleLiftWristGetOldScheduledOpenStatus())
-        {
-            uteModuleLiftWristSetScheduled(true);
-            quick.isTurnTheWrist = true;
+            if (uteModuleLiftWristGetOldOpenStatus())
+            {
+                uteModuleLiftWristSetOpenStatus(true);
+                quick.isTurnTheWrist = true;
+            }
+            else if (uteModuleLiftWristGetOldScheduledOpenStatus())
+            {
+                uteModuleLiftWristSetScheduled(true);
+                quick.isTurnTheWrist = true;
+            }
         }
     }
     uteModuleNotDisturbSetOpenStatus(isopen);

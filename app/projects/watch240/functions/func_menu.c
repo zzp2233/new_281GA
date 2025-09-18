@@ -240,6 +240,11 @@ void func_menu_sub_exit(void)
 //进入主菜单功能
 static void func_menu_enter(void)
 {
+    if (uteModuleGuiCommonGetLastScreenId() == FUNC_STYLE)
+    {
+        task_stack_push(FUNC_CLOCK);
+        task_stack_push(FUNC_MENU);
+    }
 }
 
 //退出主菜单功能

@@ -3734,7 +3734,6 @@ static void func_alarm_clock_sub_set_button_click(void)
                        sys_cb.alarm_edit_min,
                        0,
                        0);
-            printf("czh line %d\n",__LINE__);
             uteTaskGuiStartScreen(FUNC_ALARM_CLOCK_SUB_REPEAT, 0, __func__);
             break;
         default:

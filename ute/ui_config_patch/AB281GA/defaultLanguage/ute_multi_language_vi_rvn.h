@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 越南语(越南）
 *@author
-*@date   2025-09-16 16:47:48
+*@date   2025-09-18 20:43:25
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -550,6 +550,7 @@ const char * const i18n_vi_rvn[] =
     [STR_MES_WHATS] = "\x57\x68\x61\x74\x73\x41\x70\x70\x00", // [534] WhatsApp
     [STR_MES_BUSIN] = "\x44\x6f\x61\x6e\x68\x20\x6e\x67\x68\x69\xe1\xbb\x87\x70\x00", // [535] Doanh nghiệp
     [STR_MES_OTHER] = "\x4b\x68\xc3\xa1\x63\x00", // [536] Khác
+    [STR_FIND_DEVICE] = "\x54\xc3\xac\x6d\x20\x74\x68\x69\xe1\xba\xbf\x74\x20\x62\xe1\xbb\x8b\x00", // [537] Tìm thiết bị
 };
 
 #endif

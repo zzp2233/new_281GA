@@ -345,8 +345,8 @@ compo_form_t *func_alarm_clock_form_create(void)
 
     if (ALARM_ENABLE_CNT())
     {
-        u8 data_len = 100;
-        char data[100] = {0};//ab_zalloc(sizeof(char) * data_len);
+        u8 data_len = 32;
+        char data[32] = {0};//ab_zalloc(sizeof(char) * data_len);
 
         for(u8 i=0; i<ALARM_ENABLE_CNT(); i++)
         {
@@ -384,12 +384,11 @@ compo_form_t *func_alarm_clock_form_create(void)
             memset(str_buff,0,sizeof(str_buff));
             memset(data,0,data_len);
             uteModuleSystemtimeGetAlarmLableData(data,&data_len,i);
-
-            if(data_len && data_len <= sizeof(str_buff))
+            if(data_len && data_len + 20 <= sizeof(str_buff))
             {
                 snprintf(str_buff, sizeof(str_buff), "%s:%s",i18n[STR_EVENT_DESCRIPTION],data);
             }
-            else if(data_len > sizeof(str_buff))
+            else if(data_len + 20 > sizeof(str_buff))
             {
                 snprintf(str_buff, sizeof(str_buff), "%s:%s...",i18n[STR_EVENT_DESCRIPTION],data);
             }
