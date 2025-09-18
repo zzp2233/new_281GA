@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 泰语(泰国）
 *@author
-*@date   2025-09-16 16:47:47
+*@date   2025-09-18 20:43:24
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -550,6 +550,7 @@ const char * const i18n_th_rth[] =
     [STR_MES_WHATS] = "\x57\x68\x61\x74\x73\x41\x70\x70\x00", // [534] WhatsApp
     [STR_MES_BUSIN] = "\x42\x75\x73\x69\x6e\x65\x73\x73\x00", // [535] Business
     [STR_MES_OTHER] = "\xe0\xb8\xad\xe0\xb8\xb7\xe0\xb9\x88\xe0\xb8\x99\x20\xe0\xb9\x86\x00", // [536] อื่น ๆ
+    [STR_FIND_DEVICE] = "\xe0\xb8\x84\xe0\xb9\x89\xe0\xb8\x99\xe0\xb8\xab\xe0\xb8\xb2\xe0\xb8\xad\xe0\xb8\xb8\xe0\xb8\x9b\xe0\xb8\x81\xe0\xb8\xa3\xe0\xb8\x93\xe0\xb9\x8c\x00", // [537] ค้นหาอุปกรณ์
 };
 
 #endif

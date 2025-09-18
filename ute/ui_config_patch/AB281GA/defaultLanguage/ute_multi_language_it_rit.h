@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 意大利语(意大利）
 *@author
-*@date   2025-09-16 16:47:46
+*@date   2025-09-18 20:43:22
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -550,6 +550,7 @@ const char * const i18n_it_rit[] =
     [STR_MES_WHATS] = "\x57\x68\x61\x74\x73\x41\x70\x70\x00", // [534] WhatsApp
     [STR_MES_BUSIN] = "\x42\x75\x73\x69\x6e\x65\x73\x73\x00", // [535] Business
     [STR_MES_OTHER] = "\x41\x6c\x74\x72\x6f\x00", // [536] Altro
+    [STR_FIND_DEVICE] = "\x54\x72\x6f\x76\x61\x20\x69\x6c\x20\x64\x69\x73\x70\x6f\x73\x69\x74\x69\x76\x6f\x00", // [537] Trova il dispositivo
 };
 
 #endif

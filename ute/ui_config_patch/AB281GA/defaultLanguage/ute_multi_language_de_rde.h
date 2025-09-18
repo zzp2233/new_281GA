@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 德语(德国）
 *@author
-*@date   2025-09-16 16:47:43
+*@date   2025-09-18 20:43:17
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -550,6 +550,7 @@ const char * const i18n_de_rde[] =
     [STR_MES_WHATS] = "\x57\x68\x61\x74\x73\x41\x70\x70\x00", // [534] WhatsApp
     [STR_MES_BUSIN] = "\x47\x65\x73\x63\x68\xc3\xa4\x66\x74\x00", // [535] Geschäft
     [STR_MES_OTHER] = "\x53\x6f\x6e\x73\x74\x69\x67\x65\x00", // [536] Sonstige
+    [STR_FIND_DEVICE] = "\x46\x69\x6e\x64\x65\x20\x64\x61\x73\x20\x47\x65\x72\xc3\xa4\x74\x00", // [537] Finde das Gerät
 };
 
 #endif

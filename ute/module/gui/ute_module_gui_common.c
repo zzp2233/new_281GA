@@ -1540,7 +1540,7 @@ void uteModuleGuiCommonSetPowerSavingModeOpen(bool isPowerSavingModeOpen)
 {
     uteModuleGuiCommonData.isPowerSavingOpen = isPowerSavingModeOpen;
 #if UTE_MODULE_SCREENS_SCREEN_LIFT_WRIST_HANDLE_SUPPORT
-    if ((uteModuleLiftWristGetOldScheduledOpenStatus() || uteModuleLiftWristGetOldOpenStatus()) && (!uteModuleNotDisturbGetOpenStatus() || !uteModuleNotDisturbIsTimeBucket()))
+    if ((uteModuleLiftWristGetOldScheduledOpenStatus() || uteModuleLiftWristGetOldOpenStatus()) && (!uteModuleNotDisturbGetOpenStatus() && !uteModuleNotDisturbIsTimeBucket()))
     {
         ute_quick_switch_t quick;
         uteApplicationCommonGetQuickSwitchStatus(&quick);
@@ -1548,6 +1548,12 @@ void uteModuleGuiCommonSetPowerSavingModeOpen(bool isPowerSavingModeOpen)
         uteModuleSportSaveHandScreenOnStepsTargetCnt(quick.isTurnTheWrist,uteModuleSportGetStepsTargetCnt());
         uteApplicationCommonSetQuickSwitchStatus(&quick);
         uteApplicationCommonSendQuickSwitchStatus();
+
+        if (isPowerSavingModeOpen)
+        {
+            uteModuleLiftWristRecordOpenStatus();
+        }
+
         if (quick.isTurnTheWrist)
         {
             if(uteModuleLiftWristGetOldScheduledOpenStatus())

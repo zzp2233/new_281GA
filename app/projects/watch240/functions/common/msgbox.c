@@ -1341,6 +1341,39 @@ static compo_form_t* alarm_remdind_later(u8 index)
     compo_textbox_set_pos(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y);
     return frm;
 }
+
+typedef struct
+{
+    u8 hour;
+    u8 am_pm;
+} msgbox_12hour_convert_t;
+
+msgbox_12hour_convert_t msgbox_convert_to_12hour(u8 time)
+{
+    u8 am_pm = (time >= 12) ? 2 : 1;    //2 PM, 1 AM
+    msgbox_12hour_convert_t hour12;
+    if(uteModuleSystemtime12HOn())
+    {
+        if (time == 0)
+        {
+            hour12.hour = 12;
+        }
+        else if (time > 12)
+        {
+            hour12.hour = time - 12;
+        }
+        else
+        {
+            hour12.hour = time;
+        }
+        hour12.am_pm = am_pm;
+        return hour12;
+    }
+    hour12.hour = time;
+    hour12.am_pm = 0;
+    return hour12;
+}
+
 //创建对话框窗体
 static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int mode, char msg_type)
 {
@@ -1483,23 +1516,40 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_picturebox_t *picbox = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_ICON_WATCH_BIN);
                 compo_picturebox_set_pos(picbox,GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
 
-
+                compo_textbox_t *titleUser = compo_textbox_create(frm, strlen(i18n[STR_FIND_DEVICE]));
+                compo_textbox_set_align_center(titleUser, false);
+                compo_textbox_set_location(titleUser, FORM_TITLE_LEFT, GUI_SCREEN_HEIGHT / 8 - FORM_TITLE_HEIGHT, GUI_SCREEN_CENTER_X + GUI_SCREEN_CENTER_X / 4 - FORM_TITLE_LEFT, 50);
+                compo_textbox_set(titleUser, i18n[STR_FIND_DEVICE]);
+                ute_module_systemtime_time_t time;
+                uteModuleSystemtimeGetTime(&time);  //获取系统时间
+                char time_buff[20] = {0};
+                msgbox_12hour_convert_t timeHour = msgbox_convert_to_12hour(time.hour);
+                if (timeHour.am_pm > 0)
+                {
+                    snprintf(time_buff, sizeof(time_buff), "%02d:%02d %s", timeHour.hour, time.min, timeHour.am_pm == 2 ? i18n[STR_PM] : i18n[STR_AM]);
+                }
+                else
+                {
+                    snprintf(time_buff, sizeof(time_buff), "%02d:%02d", timeHour.hour, time.min);
+                }
+                titleUser = compo_textbox_create(frm, 10);
+                compo_textbox_set_location(titleUser, FORM_TITLE_RIGHT + 20, GUI_SCREEN_HEIGHT / 8 - FORM_TITLE_HEIGHT, GUI_SCREEN_WIDTH - FORM_TITLE_RIGHT - GUI_SCREEN_WIDTH/12, FORM_TITLE_HEIGHT);
+                compo_textbox_set(titleUser, time_buff);
+                compo_textbox_set_align_center(titleUser, false);
                 //msg1
-                compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
-                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
-                                           func_cover_get_txt_y(msg_type),
-                                           GUI_SCREEN_WIDTH, 50);              //调整文本位置
-                compo_textbox_set_multiline(txt_msg, true);
-                compo_textbox_set(txt_msg, msg);
-
-                //title
-                compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本
-                compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X,
-                                      func_cover_get_title_txt_y(msg_type));
-                compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_38_BIN);
-                compo_textbox_set(txt_title, title);
-
-
+//                compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
+//                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
+//                                           func_cover_get_txt_y(msg_type),
+//                                           GUI_SCREEN_WIDTH, 50);              //调整文本位置
+//                compo_textbox_set_multiline(txt_msg, true);
+//                compo_textbox_set(txt_msg, msg);
+//
+//                //title
+//                compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本
+//                compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X,
+//                                      func_cover_get_title_txt_y(msg_type));
+//                compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_38_BIN);
+//                compo_textbox_set(txt_title, title);
             }
             else if (sys_cb.cover_index == REMIND_COVER_LOW_BATTERY)  //低电提醒
             {
@@ -4309,6 +4359,10 @@ static void msgbox_message(size_msg_t msg)
                 printf("KU_BACK\n");
                 msg_cb->flag_animation = true;
                 msg_cb->flag_entering = false;
+                if (msg_cb->msg_type == MSGBOX_MSG_TYPE_REMIND_COVER && sys_cb.cover_index == REMIND_COVER_TIMER_FINISH)
+                {
+                    msg_cb->res = MSGBOX_RES_DELETE;
+                }
             }
             break;
 

@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 俄语(俄罗斯）
 *@author
-*@date   2025-09-16 16:47:42
+*@date   2025-09-18 20:43:16
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -550,6 +550,7 @@ const char * const i18n_ru_rru[] =
     [STR_MES_WHATS] = "\x57\x68\x61\x74\x73\x41\x70\x70\x00", // [534] WhatsApp
     [STR_MES_BUSIN] = "\x42\x75\x73\x69\x6e\x65\x73\x73\x00", // [535] Business
     [STR_MES_OTHER] = "\xd0\x9f\xd1\x80\xd0\xbe\xd1\x87\xd0\xb5\xd0\xb5\x00", // [536] Прочее
+    [STR_FIND_DEVICE] = "\xd0\x9d\xd0\xb0\xd0\xb9\xd1\x82\xd0\xb8\x20\xd1\x83\xd1\x81\xd1\x82\xd1\x80\xd0\xbe\xd0\xb9\xd1\x81\xd1\x82\xd0\xb2\xd0\xbe\x00", // [537] Найти устройство
 };
 
 #endif
