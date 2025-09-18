@@ -697,6 +697,11 @@ static void func_sport_sub_set_message(size_msg_t msg)
             else
             {
                 func_cb.sta = FUNC_SPORT;                        //右滑缓慢退出任务
+                if (func_cb.flag_sort_jump)
+                {
+                    func_cb.flag_sort = true;
+                    func_cb.flag_sort_jump = false;
+                }
             }
             break;
         default:
