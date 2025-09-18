@@ -251,6 +251,8 @@
 #define UTE_MODULE_NEW_FACTORY_TEST_RING_SUPPORT    1 //工厂测试音频测试
 #endif
 
+#define UTE_MODULE_SCREENS_TP_TEST   1 //TP调试功能，内部调试TP报点使用
+
 /*! 船运模式,wang.luo 2025-08-06 */
 #define UTE_MODULE_SHIP_MODE_SUPPORT 1
 

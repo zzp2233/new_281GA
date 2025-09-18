@@ -215,6 +215,9 @@ extern void func_tetris(void);
 #if UTE_MODULE_SCREENS_BIRD_SUPPORT
 extern void func_bird(void);
 #endif
+#if UTE_MODULE_SCREENS_TP_TEST
+extern void func_tp_test(void);
+#endif
 extern void func_ota_ui(void);
 #if UTE_MODULE_SCREENS_PRESSURE_SUPPORT
 extern void func_pressure(void);//压力
@@ -488,6 +491,9 @@ compo_form_t *func_tetris_form_create(void);
 #endif
 #if UTE_MODULE_SCREENS_BIRD_SUPPORT
 compo_form_t *func_bird_form_create(void);
+#endif
+#if UTE_MODULE_SCREENS_TP_TEST
+compo_form_t *func_tp_test_form_create(void);
 #endif
 #if UTE_MODULE_SCREENS_SUB_SOS_SUPPORT
 compo_form_t *func_sub_sos_form_create(void);
@@ -785,6 +791,9 @@ const func_t tbl_func_create[] =
 #if UTE_MODULE_SCREENS_TETRIS_SUPPORT
     {FUNC_TETRIS,                       func_tetris_form_create},
 //    {FUNC_TETRIS_START,                 func_tetris_start_form_create},
+#endif
+#if UTE_MODULE_SCREENS_TP_TEST
+    {FUNC_TP_TEST,                       func_tp_test_form_create},
 #endif
     {FUNC_OTA_MODE,                     func_ota_update_form_create},
     {FUNC_OTA_ERROR,                    func_ota_err_form_create},
@@ -1099,6 +1108,9 @@ const func_t tbl_func_entry[] =
 #if UTE_MODULE_SCREENS_TETRIS_SUPPORT
     {FUNC_TETRIS,                       func_tetris},
 //    {FUNC_TETRIS_START,                 func_tetris_start},
+#endif
+#if UTE_MODULE_SCREENS_TP_TEST
+    {FUNC_TP_TEST,                       func_tp_test},
 #endif
     {FUNC_OTA_MODE,                     func_ota_update},
     {FUNC_OTA_ERROR,                    func_ota_err},
@@ -2108,8 +2120,11 @@ void func_message(size_msg_t msg)
         break;
         case KTH_BACK:
 #if UTE_THREE_KEY_EVENT_SOS
-            sys_cb.sos_open_flag = true;
-            uteTaskGuiStartScreen(FUNC_SUB_SOS, 0, __func__);
+            if (uteApplicationCommonGetSosEnableStatus())
+            {
+                sys_cb.sos_open_flag = true;
+                uteTaskGuiStartScreen(FUNC_SUB_SOS, 0, __func__);
+            }
 #endif
             break;
 

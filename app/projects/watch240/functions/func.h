@@ -295,6 +295,9 @@ enum
 #if UTE_MODULE_SCREENS_TOOLBOX_SUPPORT
     FUNC_TOOLBOX,   //工具箱
 #endif
+#if UTE_MODULE_SCREENS_TP_TEST
+    FUNC_TP_TEST, //内部TP测试
+#endif
     FUNC_COMPASS,                       //指南针
 
     FUNC_CLOCK_SAVER,                   //息屏表盘

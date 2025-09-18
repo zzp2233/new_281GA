@@ -1793,11 +1793,11 @@ void gui_set_cover_index(uint8_t index)
                 mode = MSGBOX_MODE_BTN_REMIND_LATER_CLOSE;
             }
 #endif
-            else if (sys_cb.cover_index == REMIND_COVER_HEALTH_SEDENTARY)           //久坐提醒
-            {
+//            else if (sys_cb.cover_index == REMIND_COVER_HEALTH_SEDENTARY)           //久坐提醒
+//            {
 //                tm_t tm = time_to_tm(RTCCNT);
 //                snprintf(title, sizeof(title), "%02d:%02d", tm.hour, tm.min);
-            }
+//            }
         }
 #if APP_STAND_SPORT_STEP_KCAL_DISTANCE_NOTIFY_SUPPORT
         else if (sys_cb.cover_index == REMIND_COVER_GOAL)
@@ -1863,9 +1863,9 @@ void gui_set_cover_index(uint8_t index)
         {
             if (cover_index_last == REMIND_COVER_ALARM)
             {
-                printf("COVER_ALARM MSGBOX_RES_EXIT\n");
+                //printf("COVER_ALARM MSGBOX_RES_EXIT\n");
                 //关闭 喇叭 马达
-                printf("%s,%d\n", __func__, __LINE__);
+                //printf("%s,%d\n", __func__, __LINE__);
                 uteDrvMotorStop();
                 if (sys_cb.cover_index == REMIND_COVER_ALARM)
                 {
@@ -1881,13 +1881,13 @@ void gui_set_cover_index(uint8_t index)
         {
             if (cover_index_last == REMIND_COVER_ALARM)
             {
-                printf("COVER_ALARM MSGBOX_RES_TIMEOUT_EXIT\n");
+                //printf("COVER_ALARM MSGBOX_RES_TIMEOUT_EXIT\n");
                 //开启配置贪睡时钟 参数，响铃自动结束后进行贪睡功能处理
 #if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
                 ute_moduleSystemtimeAlarmRepeatRemindHandle(alarm_p, uteModuleSystemtimeGetAlarmRingIndex());
 #endif
                 //关闭 喇叭 马达
-                printf("%s,%d\n", __func__, __LINE__);
+                //printf("%s,%d\n", __func__, __LINE__);
                 uteDrvMotorStop();
                 if (sys_cb.cover_index == REMIND_COVER_ALARM)
                 {
@@ -1901,7 +1901,6 @@ void gui_set_cover_index(uint8_t index)
         }
         else if(res == MSGBOX_RES_NONE) //增加闹钟提醒界面按键退出
         {
-#if !GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             if (cover_index_last == REMIND_COVER_ALARM)
             {
                 // printf("COVER_ALARM MSGBOX_RES_NONE\n");
@@ -1921,7 +1920,6 @@ void gui_set_cover_index(uint8_t index)
                 uteModuleLocalRingtoneStopRing();
 #endif
             }
-#endif
         }
         else if(res == MSGBOX_RES_OK)
         {
@@ -1945,6 +1943,18 @@ void gui_set_cover_index(uint8_t index)
                 sys_cb.timer_left_sec = sys_cb.timer_total_sec = 0;
                 if (func_cb.sta == FUNC_TIMER)
                     msg_enqueue(MSG_CHECK_LANGUAGE);
+            }
+            else if (cover_index_last == REMIND_COVER_ALARM)
+            {
+                uteDrvMotorStop();
+                if (sys_cb.cover_index == REMIND_COVER_ALARM)
+                {
+                    sys_cb.cover_index = REMIND_COVER_NONE;
+                }
+                co_timer_del(&alarm_clock_timer);
+#if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
+                uteModuleLocalRingtoneStopRing();
+#endif
             }
         }
         else

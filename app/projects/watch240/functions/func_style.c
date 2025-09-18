@@ -503,6 +503,7 @@ static void func_set_sub_list_icon_click(void)
         }
         // sys_cb.set_idx = listbox->focus_icon_idx;
         uteModuleGuiCommonSetThemeTypeId(func_cb.menu_style);
+        func_switch_to_menu();             //退回到主菜单
     }
 }
 
@@ -1081,7 +1082,6 @@ static void func_style_message(size_msg_t msg)
     {
         case MSG_CTP_CLICK:
             func_set_sub_list_icon_click();                //单击图标
-            func_switch_to_menu();                      //退回到主菜单
             break;
 
         case MSG_CTP_LONG:

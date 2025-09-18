@@ -1588,7 +1588,7 @@ static void func_mini_compo_card_click(void)
                     }
                     else
                     {
-                        sys_cb.timer_custom_sec = sys_cb.timer_left_sec = sys_cb.timer_total_sec = 1 * 60;
+                        sys_cb.timer_left_sec = sys_cb.timer_total_sec = 1 * 60;
                         sys_cb.timer_sta = TIMER_STA_WORKING;
                         mini_comp_timer_start = true;
                         func_jump = FUNC_TIMER;
@@ -1601,11 +1601,11 @@ static void func_mini_compo_card_click(void)
                         co_timer_del(&timer_timer);
                         sys_cb.timer_sta = TIMER_STA_IDLE;
                         sys_cb.timer_left_sec = sys_cb.timer_total_sec = 0;
-                        rtccnt_tmp =0;
+                        rtccnt_tmp = 0;
                     }
                     else
                     {
-                        sys_cb.timer_custom_sec = sys_cb.timer_left_sec = sys_cb.timer_total_sec = 2 * 60;
+                        sys_cb.timer_left_sec = sys_cb.timer_total_sec = 2 * 60;
                         sys_cb.timer_sta = TIMER_STA_WORKING;
                         mini_comp_timer_start = true;
                         func_jump = FUNC_TIMER;
@@ -1615,7 +1615,7 @@ static void func_mini_compo_card_click(void)
                 {
                     if(sys_cb.timer_sta == TIMER_STA_IDLE)
                     {
-                        sys_cb.timer_custom_sec = sys_cb.timer_left_sec = sys_cb.timer_total_sec = 5 * 60;
+                        sys_cb.timer_left_sec = sys_cb.timer_total_sec = 5 * 60;
                         sys_cb.timer_sta = TIMER_STA_WORKING;
                         mini_comp_timer_start = true;
                     }
@@ -1625,7 +1625,7 @@ static void func_mini_compo_card_click(void)
                 {
                     if(sys_cb.timer_sta == TIMER_STA_IDLE)
                     {
-                        sys_cb.timer_custom_sec = sys_cb.timer_left_sec = sys_cb.timer_total_sec = 10 * 60;
+                        sys_cb.timer_left_sec = sys_cb.timer_total_sec = 10 * 60;
                         sys_cb.timer_sta = TIMER_STA_WORKING;
                         mini_comp_timer_start = true;
                     }
