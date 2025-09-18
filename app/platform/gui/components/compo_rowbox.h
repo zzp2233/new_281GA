@@ -3,12 +3,14 @@
 
 #define IMG_MAX         7
 
-enum COMPO_ROWBOX_STYLE {
+enum COMPO_ROWBOX_STYLE
+{
     COMPO_ROWBOX_STYLE_NORMAL,             //普通样式
     COMPO_ROWBOX_STYLE_PREVIEW,            //预览图
 };
 
-typedef struct compo_rowbox_move_cb_t_ {
+typedef struct compo_rowbox_move_cb_t_
+{
     u32 tick;
     s32 focus_x;
     s32 focus_dx;
@@ -21,7 +23,8 @@ typedef struct compo_rowbox_move_cb_t_ {
     bool flag_move_auto;            //自动移到坐标
 } compo_rowbox_move_cb_t;
 
-typedef struct compo_rowbox_t_ {
+typedef struct compo_rowbox_t_
+{
     COMPO_STRUCT_COMMON;
     compo_rowbox_move_cb_t *mcb;   //移动控制
 
@@ -121,12 +124,19 @@ void compo_rowbox_move_init(compo_rowbox_t *rowbox);
  **/
 void compo_rowbox_move(compo_rowbox_t *rowbox);
 
- /**
- * @brief 按坐标选择菜单项
+/**
+ * @brief 获取列表框是否正在移动
  * @param[in] rowbox : 列表（横向）指针
- * @param[in] pt : 坐标
- * @return 返回菜单项索引
+ * @return 返回是否正在移动
  **/
+bool compo_rowbox_get_move_flag(compo_rowbox_t *rowbox);
+
+/**
+* @brief 按坐标选择菜单项
+* @param[in] rowbox : 列表（横向）指针
+* @param[in] pt : 坐标
+* @return 返回菜单项索引
+**/
 int compo_rowbox_select(compo_rowbox_t *rowbox, point_t pt);
 
 /**

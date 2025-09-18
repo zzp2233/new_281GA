@@ -437,6 +437,21 @@ void compo_rowbox_move(compo_rowbox_t *rowbox)
 }
 
 /**
+ * @brief 获取列表框是否正在移动
+ * @param[in] rowbox : 列表（横向）指针
+ * @return 返回是否正在移动
+ **/
+bool compo_rowbox_get_move_flag(compo_rowbox_t *rowbox)
+{
+    compo_rowbox_move_cb_t *mcb = rowbox->mcb;
+    if (mcb == NULL)
+    {
+        return false;
+    }
+    return mcb->flag_move_auto || mcb->flag_drag;
+}
+
+/**
  * @brief 按坐标选择菜单项
  * @param[in] rowbox : 列表（横向）指针
  * @param[in] pt : 坐标

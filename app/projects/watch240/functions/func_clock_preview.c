@@ -250,6 +250,7 @@ enum
     // 列表(横向)
     COMPO_ID_ROWBOX = 1,
     COMPO_ID_PIC_LOCK,
+    COMPO_ID_PIC_SELECT,
     COMPO_ID_PIC_DOT_0,
     COMPO_ID_PIC_DOT_1,
     COMPO_ID_PIC_DOT_2,
@@ -294,7 +295,13 @@ compo_form_t *func_clock_preview_form_create(void)
     compo_rowbox_cycle_en(rowbox, true); // 循环滚动
 
     compo_rowbox_set_focus_byidx(rowbox, sys_cb.dialplate_index);
+#ifdef UI_BUF_DIALPLATE_PREVIEW_BOX_BIN
+    compo_picturebox_t *picSelect = compo_picturebox_create(frm, UI_BUF_DIALPLATE_PREVIEW_BOX_BIN);
+    compo_picturebox_set_pos(picSelect, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
+    compo_setid(picSelect, COMPO_ID_PIC_SELECT);
+#else
     compo_rowbox_set_margin(rowbox, 1, 6, (UTE_MODULE_WATCHONLINNE_R_VALUE / 2 - 1), make_color(0x22, 0x22, 0x22));
+#endif
     compo_rowbox_update(rowbox);
 
 #ifdef UI_BUF_DIALPLATE_DOT_GREY_BIN
@@ -340,6 +347,18 @@ static void func_clock_preview_process(void)
 {
     compo_rowbox_t *rowbox = compo_getobj_byid(COMPO_ID_ROWBOX);
     compo_rowbox_move(rowbox);
+
+#ifdef UI_BUF_DIALPLATE_PREVIEW_BOX_BIN
+    compo_picturebox_t *picboxSelect = compo_getobj_byid(COMPO_ID_PIC_SELECT);
+    if (compo_rowbox_get_move_flag(rowbox) && compo_picturebox_get_visible(picboxSelect))
+    {
+        compo_picturebox_set_visible(picboxSelect, false);
+    }
+    if (!compo_rowbox_get_move_flag(rowbox) && !compo_picturebox_get_visible(picboxSelect))
+    {
+        compo_picturebox_set_visible(picboxSelect, true);
+    }
+#endif
 
 #ifdef UI_BUF_DIALPLATE_DOT_WHITE_BIN
     u8 dialplate_max_num = func_clock_get_max_dialplate_num();
