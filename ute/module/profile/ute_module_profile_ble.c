@@ -469,6 +469,12 @@ void ble_app_watch_set_wakeup(bool need)
 
 uint8_t uteModuleProfileBleSendNotify(uint8_t att_handle, void *p_value, uint16_t length)
 {
+    uint8_t mtu = ble_get_gatt_mtu();
+    if (length > mtu)
+    {
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"%s,error! length:%d > mtu:%d",__func__,length,mtu);
+        length = mtu;
+    }
     return ble_tx_notify(att_handle, p_value, length);
 }
 

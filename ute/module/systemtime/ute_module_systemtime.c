@@ -946,7 +946,7 @@ void uteModuleSystemtimeStartSendOneAlarmData(void)
     ute_application_sync_data_param_t *sendParam;
     uteApplicationCommonGetSyncDataParam(&sendParam);
     uint8_t sendSize = 0;
-    uint16_t sendMaxLenth = sendParam->currSendMtuSize - 3;   //每个包发送多少字节
+    uint16_t sendMaxLenth = uteApplicationCommonGetMtuSize() - 3;   //每个包发送多少字节
     uint16_t responseBufferSize = 3 + sendMaxLenth;           //每个包发送的运动数据需要开多大的buffer
     uint8_t *response = uteModulePlatformMemoryAlloc(responseBufferSize);
     memset(response, 0, responseBufferSize);
@@ -1032,7 +1032,6 @@ void uteModuleSystemtimeStartSendOneAlarmData(void)
         uteModuleCrc8Bit(&sendParam->crc, &response[2],sendSize - 2);
     }
     bool state = uteModuleProfileBle50SendToPhone(&response[0], sendSize);
-    printf("alarm send data state = %d\n",state);
     uteModulePlatformMemoryFree(response);
 }
 
@@ -1044,12 +1043,19 @@ void uteModuleSystemtimeStartSendOneAlarmData(void)
 */
 void uteModuleSystemtimeStartSendAllAlarmData(void)
 {
+    ute_ble_connect_state_t state;
+    uteApplicationCommonGetBleConnectionState(&state);
+    if (!state.isConnected || uteApplicationCommonGetMtuSize() <= 20)
+    {
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,isConnected=%d,mtuSize=%d", __func__, state.isConnected, uteApplicationCommonGetMtuSize());
+        return;
+    }
     ute_application_sync_data_param_t *param;
     uteApplicationCommonGetSyncDataParam(&param);
     param->crc = 0;
     param->currSendMinIndex = 0; //用作发送的包数量
     param->currSendFileIndex = 0; //已发送的闹钟数据的长度
-    param-> currSendMtuSize = uteApplicationCommonGetMtuSize();
+    param->currSendMtuSize = uteApplicationCommonGetMtuSize();
     validAlarmCnt = 0;
     for (uint8_t i = 0; i < systemAlarms.alarmTotalCnt; i ++)//计算有效闹钟个数
     {
