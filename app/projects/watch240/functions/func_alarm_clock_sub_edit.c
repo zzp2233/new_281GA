@@ -1592,9 +1592,9 @@ static void func_alarm_clock_sub_edit_card_click(void)
                 }
                 else if(compo_id == COMPO_ID_CARD_SET_CONFIRE)
                 {
-                    char str_buff[100];
+                    char str_buff[101];
                     memset(str_buff,0,sizeof(str_buff));
-                    u8 data_len = 200 ;//uteModuleSystemtimeGetAlarmLableDataLen(sys_cb.alarm_edit_idx);
+                    u8 data_len = 101 ;//uteModuleSystemtimeGetAlarmLableDataLen(sys_cb.alarm_edit_idx);
                     char* data = ab_zalloc(sizeof(char) * data_len);
                     uteModuleSystemtimeGetAlarmLableData(data,&data_len,sys_cb.alarm_edit_idx);
                     if(data_len && data != NULL)
