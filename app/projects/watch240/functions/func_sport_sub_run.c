@@ -2570,7 +2570,7 @@ compo_form_t *func_sport_sub_run_form_create(void)
     compo_setid(pic,COMPO_ID_PIC_HEART_ABOUT);
     compo_button_t * btn = compo_button_create(frm);
     compo_setid(btn,COMPO_ID_BTN_HEART_ABOUT);
-    compo_button_set_location(btn,110 + leng_size.wid + leng_size_txt.wid  + 30 / 2, 240 + 32/2,100,100);
+    compo_button_set_location(btn,100 + leng_size.wid + leng_size_txt.wid  + 30 / 2, 240 + 32/2,100,100);
 
     if(sport_type != NO_DATA)
     {
@@ -3753,8 +3753,8 @@ static void func_sport_sub_run_updata(void)
             area_t leng_size = widget_text_get_area(txt_heart->txt);
             compo_textbox_set_pos(uint_heart, 90 + leng_size.wid,240);
             area_t leng_size_uint = widget_text_get_area(uint_heart->txt);
-            compo_picturebox_set_pos(pic_heart_about,120 + leng_size.wid + leng_size_uint.wid + 30 / 2, 240 + 32/2);
-            compo_button_set_pos(btn_heart_about,120 + leng_size.wid + leng_size_uint.wid + 30 / 2, 240 + 32/2);
+            compo_picturebox_set_pos(pic_heart_about,110 + leng_size.wid + leng_size_uint.wid + 30 / 2, 240 + 32/2);
+            compo_button_set_pos(btn_heart_about,100 + leng_size.wid + leng_size_uint.wid + 30 / 2, 240 + 32/2);
 
             if(heart_value >= uteModuleHeartGetHeartWaringMaxValue() && heart_value != 0xff && uteModuleHeartWaringOpenCtrl(false,false) && herat_alarm > 20)
             {

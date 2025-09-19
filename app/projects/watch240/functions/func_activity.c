@@ -2469,7 +2469,7 @@ compo_form_t *func_activity_form_create(void)
 
     /*步数数据*/
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",totalStepCnt);///步数数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",totalStepCnt);///步数数据
     textbox = compo_textbox_create(frm, 10);
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2518,7 +2518,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set(textbox, i18n[STR_STEPS]);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",totalStepCnt);///步数数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",totalStepCnt);///步数数据
     textbox = compo_textbox_create(frm, 10);
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2540,7 +2540,7 @@ compo_form_t *func_activity_form_create(void)
     uint32_t setp_y = uteModuleSportLoadTodayEveryHourStepHistoryData(step_date);
     printf("setp_y = %d\n",setp_y);
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",setp_y);///目标数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",setp_y);///目标数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_24_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2559,7 +2559,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set(textbox, txt_buf);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",target_step);///目标数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",target_step);///目标数据
     textbox = compo_textbox_create(frm, 10);
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_32_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2598,7 +2598,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set(textbox, i18n[STR_CALORIE]);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",uteModuleSportGetCurrDayKcalData());///步数数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",uteModuleSportGetCurrDayKcalData());///步数数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2620,7 +2620,7 @@ compo_form_t *func_activity_form_create(void)
     uint16_t kcal_y = uteModuleSportLoadTodayEveryHourKcalHistoryData(kcal_date);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",kcal_y);///目标数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",kcal_y);///目标数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_24_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2639,7 +2639,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set(textbox, txt_buf);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",target_kcal);///目标数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",target_kcal);///目标数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_32_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2680,7 +2680,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set(textbox, i18n[STR_ACTIVITY_DURATION]);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",currDayExerciseSec / 60);///步数数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",currDayExerciseSec / 60);///步数数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2721,7 +2721,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set(textbox, txt_buf);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",tag_time);///目标数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",tag_time);///目标数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_32_BIN);
     compo_textbox_set_align_center(textbox, false);

@@ -432,7 +432,7 @@ compo_form_t *func_sub_sos_form_create(void)
 
         if (sys_cb.sos_open_flag == true)
         {
-            if (strlen((const char *)sosData.nameUnicode) && uteModuleCallBtIsConnected())
+            if (sosData.nameUnicodeLen && uteModuleCallBtIsConnected())
             {
                 uteModuleCharencodeUnicodeConversionUtf8(&sosData.nameUnicode[0], (uint16_t)sosData.nameUnicodeLen, name, &name_utf8_len, 41);
                 txt = compo_textbox_create(frm, strlen(name));
@@ -456,10 +456,10 @@ compo_form_t *func_sub_sos_form_create(void)
                 compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 208, 330, widget_text_get_max_height());
                 compo_textbox_set(txt, number);
             }
-            if (strlen((const char *)sosData.nameUnicode) && uteModuleCallBtIsConnected())
+            if (sosData.nameUnicodeLen && uteModuleCallBtIsConnected())
             {
                 uteModuleCharencodeUnicodeConversionUtf8(&sosData.nameUnicode[0], (uint16_t)sosData.nameUnicodeLen, name, &name_utf8_len, 41);
-                txt = compo_textbox_create(frm, strlen(name));
+                txt = compo_textbox_create(frm, name_utf8_len);
                 compo_textbox_set_location(txt, GUI_SCREEN_CENTER_X, 158, 330, widget_text_get_max_height());
                 compo_textbox_set(txt, (char *)name);
             }
@@ -708,6 +708,13 @@ static void func_sub_sos_message(size_msg_t msg)
                 {
                     func_backing_to();                          //右滑缓慢退出任务
                 }
+            }
+            break;
+        case KU_BACK:
+        case KU_DELAY_BACK:
+            if (!sys_cb.sos_open_flag && uteModuleCallBtIsConnected())
+            {
+                func_message(msg);
             }
             break;
         default:
