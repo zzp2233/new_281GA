@@ -203,7 +203,8 @@ void func_alarm_clock_sub_label_click()
             {
                 uteModuleSystemtimeStartSendAllAlarmData();
             }
-#endif            func_cb.sta = FUNC_ALARM_CLOCK_SUB_EDIT;
+#endif
+            func_cb.sta = FUNC_ALARM_CLOCK_SUB_EDIT;
             break;
         default:
             break;
