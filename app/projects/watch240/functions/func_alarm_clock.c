@@ -504,8 +504,8 @@ static void func_alarm_clock_button_click(void)
             {
                 ALARM_ENABLE(i, !ALARM_GET_SWITCH(i));
                 //刷新
-                compo_cardbox_text_set_forecolor(cardbox, 0, ALARM_GET_SWITCH(i) ? MAKE_GRAY(255) : MAKE_GRAY(128));
-                compo_cardbox_text_set_forecolor(cardbox, 1, ALARM_GET_SWITCH(i) ? MAKE_GRAY(255) : MAKE_GRAY(128));
+                //(cardbox, 0, ALARM_GET_SWITCH(i) ? MAKE_GRAY(255) : MAKE_GRAY(128));
+                //compo_cardbox_text_set_forecolor(cardbox, 1, ALARM_GET_SWITCH(i) ? MAKE_GRAY(255) : MAKE_GRAY(128));
                 compo_cardbox_icon_set(cardbox, 0,  ALARM_GET_SWITCH(i) ? UI_BUF_I341001_20_ALARM_CLOCK_OPEN_BIN:UI_BUF_I341001_20_ALARM_CLOCK_GRAY_BUTTON_BIN);
                 uteModuleSystemtimeStartSendAllAlarmData();
             }
