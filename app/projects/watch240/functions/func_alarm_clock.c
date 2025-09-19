@@ -350,7 +350,7 @@ compo_form_t *func_alarm_clock_form_create(void)
 
         for(u8 i=0; i<ALARM_ENABLE_CNT(); i++)
         {
-            compo_cardbox_t *cardbox = compo_cardbox_create(frm,0,3,3,318,112);
+            compo_cardbox_t *cardbox = compo_cardbox_create(frm,0,3,3,318,132);
             compo_cardbox_set_pos(cardbox,GUI_SCREEN_CENTER_X,94+56+(i*132));
             compo_setid(cardbox, COMPO_ID_CARD_0 + i);
 
@@ -361,15 +361,11 @@ compo_form_t *func_alarm_clock_form_create(void)
             compo_cardbox_icon_set_pos(cardbox,1,PRO_X(26) + 58 / 2,PRO_Y(98) + 58 / 2);
             compo_cardbox_icon_set(cardbox, 1,  alarm_label[ute_moduleSystemtimeAlarmGetLabel(i)]);
 
-            compo_cardbox_icon_set_pos(cardbox,2,PRO_X(24) + 320 / 2,PRO_Y(205));
-            compo_cardbox_icon_set(cardbox, 2, UI_BUF_I341001_20_ALARM_CLOCK_LINE_BIN);
-
-
             memset(str_buff,0,sizeof(str_buff));
             func_alarm_hour_format_t clock_time = func_alarm_convert_to_12hour(ALARM_GET_HOUR(i));
             snprintf(str_buff, sizeof(str_buff), "%02d:%02d", clock_time.hour, ALARM_GET_MIN(i));
             compo_cardbox_text_set_location(cardbox,0,PRO_X(94),PRO_Y(94),180,55);
-            compo_cardbox_text_set_forecolor(cardbox, 0, ALARM_GET_SWITCH(i) ? MAKE_GRAY(255) : MAKE_GRAY(128));
+            //compo_cardbox_text_set_forecolor(cardbox, 0, ALARM_GET_SWITCH(i) ? MAKE_GRAY(255) : MAKE_GRAY(128));
             compo_cardbox_text_set_font(cardbox,0, UI_BUF_0FONT_FONT_NUM_38_BIN);
             compo_cardbox_text_set_align_center(cardbox,0, false);
             compo_cardbox_text_set(cardbox,0,str_buff);
@@ -377,7 +373,7 @@ compo_form_t *func_alarm_clock_form_create(void)
             memset(str_buff,0,sizeof(str_buff));
             snprintf(str_buff, sizeof(str_buff), "%s", clock_time.am_pm ? (clock_time.am_pm ==1 ? i18n[STR_AM] : i18n[STR_PM]) : " ");
             compo_cardbox_text_set_location(cardbox,1,PRO_X(205),PRO_Y(94),180,35);
-            compo_cardbox_text_set_forecolor(cardbox, 1, ALARM_GET_SWITCH(i) ? MAKE_GRAY(255) : MAKE_GRAY(128));
+            //compo_cardbox_text_set_forecolor(cardbox, 1, ALARM_GET_SWITCH(i) ? MAKE_GRAY(255) : MAKE_GRAY(128));
             compo_cardbox_text_set_align_center(cardbox,1, false);
             compo_cardbox_text_set(cardbox,1,str_buff);
 
@@ -396,10 +392,17 @@ compo_form_t *func_alarm_clock_form_create(void)
             {
                 snprintf(str_buff, sizeof(str_buff), " ");
             }
-            compo_cardbox_text_set_location(cardbox,2,PRO_X(24),PRO_Y(174),300,35);
+            compo_cardbox_text_set_location(cardbox,2,PRO_X(24),PRO_Y(176),300,35);
             compo_cardbox_text_set_align_center(cardbox,2, false);
             compo_cardbox_text_set_forecolor(cardbox,2, MAKE_GRAY(128));
             compo_cardbox_text_set(cardbox,2,str_buff);
+
+            if(i < ALARM_ENABLE_CNT() - 1)
+            {
+
+                compo_cardbox_icon_set_pos(cardbox,2,PRO_X(24) + 320 / 2,PRO_Y(215));
+                compo_cardbox_icon_set(cardbox, 2, UI_BUF_I341001_20_ALARM_CLOCK_LINE_BIN);
+            }
 
             if (ALARM_GET_CYCLE(i) & BIT(7))
             {
@@ -504,9 +507,10 @@ static void func_alarm_clock_button_click(void)
             {
                 ALARM_ENABLE(i, !ALARM_GET_SWITCH(i));
                 //刷新
-                compo_cardbox_text_set_forecolor(cardbox, 0, ALARM_GET_SWITCH(i) ? MAKE_GRAY(255) : MAKE_GRAY(128));
-                compo_cardbox_text_set_forecolor(cardbox, 1, ALARM_GET_SWITCH(i) ? MAKE_GRAY(255) : MAKE_GRAY(128));
+                //(cardbox, 0, ALARM_GET_SWITCH(i) ? MAKE_GRAY(255) : MAKE_GRAY(128));
+                //compo_cardbox_text_set_forecolor(cardbox, 1, ALARM_GET_SWITCH(i) ? MAKE_GRAY(255) : MAKE_GRAY(128));
                 compo_cardbox_icon_set(cardbox, 0,  ALARM_GET_SWITCH(i) ? UI_BUF_I341001_20_ALARM_CLOCK_OPEN_BIN:UI_BUF_I341001_20_ALARM_CLOCK_GRAY_BUTTON_BIN);
+                uteModuleSystemtimeStartSendAllAlarmData();
             }
             else        //编辑
             {

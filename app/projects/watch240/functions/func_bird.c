@@ -1911,6 +1911,14 @@ static void func_bird_message(size_msg_t msg)
                 func_cb.frm_main = func_tetris_come_back_form_create();
                 return;
             }
+            else if (bird->status == BIRD_STATUS_WAIT_RUN)
+            {
+                compo_form_destroy(func_cb.frm_main);
+                page_type = GAME_RUNNING_PAGE;
+                func_cb.frm_main = __this;
+                bird->status = BIRD_STATUS_RUNING;
+                break;
+            }
             else
             {
                 func_message(msg);

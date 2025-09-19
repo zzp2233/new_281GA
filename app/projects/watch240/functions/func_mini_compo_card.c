@@ -1689,7 +1689,8 @@ static void func_mini_compo_card_click(void)
 
     if (func_jump != FUNC_NULL)
     {
-        func_switch_to(func_jump, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO);  //切换动画
+        // func_switch_to(func_jump, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO);  //切换动画
+        uteTaskGuiStartScreen(func_jump, 0, __func__);
 //        func_cb.sta = func_jump;  //直接跳转
     }
 }

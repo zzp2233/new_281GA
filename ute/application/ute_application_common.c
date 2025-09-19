@@ -791,7 +791,7 @@ void uteApplicationCommonEverySecond(void)
         UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,%04d-%02d-%02d %02d:%02d:%02d", __func__, time.year,time.month,time.day,time.hour,time.min,time.sec);
     }
 #endif
-#if UTE_MODULE_LOCAL_SET_LIFT_WRIST_SUPPORT&&UTE_MODULE_LOCAL_SET_NOT_DISTURB_SUPPORT
+#if 0//UTE_MODULE_LOCAL_SET_LIFT_WRIST_SUPPORT&&UTE_MODULE_LOCAL_SET_NOT_DISTURB_SUPPORT
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
     uteApplicationCommonNotDisturbEnterOrExitHandler(time);
@@ -1414,9 +1414,9 @@ void uteApplicationCommonKeysPressEvent(uint32_t param)
 */
 void uteApplicationCommonSetMtuSize(uint16_t mtu)
 {
-    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,mtu=%d,%d", __func__,mtu,ble_get_gatt_mtu());
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,mtu=%d,%d", __func__, mtu, ble_get_gatt_mtu());
     uteApplicationCommonData.mtuSize = mtu;
-    if(uteApplicationCommonData.mtuSize > (UTE_BLE_MTU_MAX_SIZE - 3))
+    if (uteApplicationCommonData.mtuSize > (UTE_BLE_MTU_MAX_SIZE - 3))
     {
         uteApplicationCommonData.mtuSize = (UTE_BLE_MTU_MAX_SIZE - 3);
     }
@@ -1429,6 +1429,12 @@ void uteApplicationCommonSetMtuSize(uint16_t mtu)
 */
 uint16_t uteApplicationCommonGetMtuSize(void)
 {
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,mtu=%d,%d", __func__, uteApplicationCommonData.mtuSize, ble_get_gatt_mtu());
+    uteApplicationCommonData.mtuSize = ble_get_gatt_mtu();
+    if (uteApplicationCommonData.mtuSize > (UTE_BLE_MTU_MAX_SIZE - 3))
+    {
+        uteApplicationCommonData.mtuSize = (UTE_BLE_MTU_MAX_SIZE - 3);
+    }
     return uteApplicationCommonData.mtuSize;
 }
 

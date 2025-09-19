@@ -503,6 +503,10 @@ static u8 func_address_book_update(void)
     {
         address_book_cnt = uteModuleCallGetAddressBookSize();
         printf("address_book_cnt:%d\n", address_book_cnt);
+        if(address_book_cnt > UTE_MODULE_CALL_ADDRESSBOOK_MAX_COUNT)
+        {
+            address_book_cnt = UTE_MODULE_CALL_ADDRESSBOOK_MAX_COUNT;
+        }
 //        if (func_cb.sta == FUNC_ADDRESS_BOOK) {
         if (address_book_tbl != NULL)
         {
