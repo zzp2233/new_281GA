@@ -79,7 +79,9 @@ void uteModuleBloodoxygenReadConfig(void)
     uteModuleBloodoxygenData.endTimeHourMin=readbuff[6]<<8|readbuff[7];
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,isAutoTesting=%d,intervalMin=%d", __func__,uteModuleBloodoxygenData.isAutoTesting,uteModuleBloodoxygenData.intervalMin);
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,startTimeHourMin=0x%02x,endTimeHourMin=0x%02x", __func__,uteModuleBloodoxygenData.startTimeHourMin,uteModuleBloodoxygenData.endTimeHourMin);
-
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+    uteModuleBloodoxygenReadSyncTimeInfo();
+#endif
 }
 
 /**
@@ -1114,5 +1116,86 @@ void uteModuleBloodoxygenGetLastTestTime(ute_module_bloodoxygen_test_time_t *tim
 {
     memcpy(time, &uteModuleBloodoxygenData.lastTestTime, sizeof(ute_module_bloodoxygen_test_time_t));
 }
+
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+/**
+*@brief     读取血氧同步时间
+*@details
+*@author        dengli.lu
+*@date        2022-03-08
+*/
+void uteModuleBloodoxygenReadSyncTimeInfo(void)
+{
+    /*! 读取数据*/
+    void *file;
+    uint8_t readbuff[7];
+    memset(&readbuff[0],0,sizeof(readbuff));
+    if(uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_BLOODOXYGEN_SYNC_TIME_INFO,&file,FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
+        uteModuleFilesystemReadData(file,&readbuff[0],7);
+        uteModuleFilesystemCloseFile(file);
+    }
+    uteModuleBloodoxygenData.syncTime.year = (readbuff[0] << 8) | readbuff[1];
+    uteModuleBloodoxygenData.syncTime.month = readbuff[2];
+    uteModuleBloodoxygenData.syncTime.day = readbuff[3];
+    uteModuleBloodoxygenData.syncTime.hour = readbuff[4];
+    uteModuleBloodoxygenData.syncTime.min = readbuff[5];
+    uteModuleBloodoxygenData.syncTime.sec = readbuff[6];
+}
+/**
+*@brief  保存血氧同步时间
+*@details
+*@author        dengli.lu
+*@date        2022-03-08
+*/
+void uteModuleBloodoxygenSaveSyncTimeInfo(void)
+{
+    /*! 保存到文件zn.zeng, 2021-08-20*/
+    void *file;
+    uint8_t writeBuff[7];
+    memset(&writeBuff[0],0,sizeof(writeBuff));
+    writeBuff[0] = uteModuleBloodoxygenData.syncTime.year >> 8 & 0xff;
+    writeBuff[1] = uteModuleBloodoxygenData.syncTime.year & 0xff;
+    writeBuff[2] = uteModuleBloodoxygenData.syncTime.month;
+    writeBuff[3] = uteModuleBloodoxygenData.syncTime.day;
+    writeBuff[4] = uteModuleBloodoxygenData.syncTime.hour;
+    writeBuff[5] = uteModuleBloodoxygenData.syncTime.min;
+    writeBuff[6] = uteModuleBloodoxygenData.syncTime.sec;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_BLOODOXYGEN_SYNC_TIME_INFO, &file, FS_O_RDONLY|FS_O_WRONLY|FS_O_CREAT))
+    {
+        uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
+        uteModuleFilesystemWriteData(file,&writeBuff[0],7);
+        uteModuleFilesystemCloseFile(file);
+    }
+}
+/**
+*@brief  设置血氧同步时间
+*@details
+*@author        dengli.lu
+*@date        2022-03-08
+*/
+void uteModuleBloodoxygenSetSyncTime(ute_module_systemtime_measure_time_t setTime)
+{
+    uteModuleBloodoxygenData.syncTime.year = setTime.year;
+    uteModuleBloodoxygenData.syncTime.month = setTime.month;
+    uteModuleBloodoxygenData.syncTime.day = setTime.day;
+    uteModuleBloodoxygenData.syncTime.hour = setTime.hour;
+    uteModuleBloodoxygenData.syncTime.min = setTime.min;
+    uteModuleBloodoxygenData.syncTime.sec = setTime.sec;
+    uteModuleBloodoxygenSaveSyncTimeInfo();
+}
+/**
+*@brief  获取血氧同步时间
+*@details
+*@param[out] ute_module_systemtime_measure_time_t *time  时间变量指针
+*@author        dengli.lu
+*@date        2022-10-24
+*/
+void uteModuleBloodoxygenGetSyncTime(ute_module_systemtime_measure_time_t *time)
+{
+    memcpy(time, &uteModuleBloodoxygenData.syncTime, sizeof(ute_module_systemtime_measure_time_t));
+}
+#endif
 
 #endif //UTE_MODULE_BLOODOXYGEN_SUPPORT

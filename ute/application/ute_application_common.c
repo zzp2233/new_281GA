@@ -257,6 +257,9 @@ void uteApplicationCommonStartupSecond(void)
         uteModuleSportInit();
         uteModuleNotifyInit();
         uteModuleSleepInit();
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+        uteModuleSleepReadSyncTimeInfo();
+#endif
         uteModuleCallInit();
         //uteModuleOtaInit();
         uteModuleMusicInit();

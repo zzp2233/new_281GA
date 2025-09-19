@@ -21,6 +21,9 @@
 /*! 睡眠算法数据zn.zeng, 2021-10-26  */
 ute_sleep_data_t uteSleepAlgoData;
 ute_module_sleep_data_t uteModuleSleepData;
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+ute_module_systemtime_measure_time_t uteModuleSleepSyncTime;
+#endif
 /* 睡眠互斥量 zn.zeng 2022-02-14*/
 void *uteModuleSleepMute;
 
@@ -44,6 +47,9 @@ void uteModuleSleepInit(void)
     uteModuleSystemtimeGetTime(&time);
     memset(&uteModuleSleepData, 0, sizeof(ute_module_sleep_data_t));
     memset(&uteSleepAlgoData, 0, sizeof(ute_sleep_data_t));
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+    memset(&uteModuleSleepSyncTime, 0, sizeof(ute_module_systemtime_measure_time_t));
+#endif
     uteSleepAlgoData.maxRecord = UTE_SLEEP_ON_BAND_MAX_RECORD_SIZE;
     uteSleepAlgoData.saveData.recordIndex = 0;
     uteSleepAlgoData.saveData.year = time.year;
@@ -847,6 +853,19 @@ void uteModuleSleepSendSleepHistoryData(void)
             response[1] = 0x02;
             sendSize = 2;
             uteModuleProfileBleSendToPhone(&response[0], sendSize);
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+            ute_module_systemtime_time_t time;
+            uteModuleSystemtimeGetTime(&time);
+            ute_module_systemtime_measure_time_t setTime;
+            memset(&setTime,0,sizeof(ute_module_systemtime_measure_time_t));
+            setTime.year = time.year;
+            setTime.month = time.month;
+            setTime.day = time.day;
+            setTime.hour = time.hour;
+            setTime.min = time.min;
+            setTime.sec = time.sec;
+            uteModuleSleepSetSyncTime(setTime);
+#endif
         }
         else
         {
@@ -890,6 +909,26 @@ void uteModuleSleepStartSendSleepHistoryData(ute_module_systemtime_time_t time)
     param->currSendFileIndex = 0;
     param->currSendHourIndex = 0;
     uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_SLEEP_DIR, &param->dirInfo, NULL);
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+    int diffday = 0;
+    ute_module_systemtime_time_t curryTime;
+    uteModuleSystemtimeGetTime(&curryTime);
+    if(uteModuleSleepSyncTime.year == 0)
+    {
+        diffday = 0;
+    }
+    else
+    {
+        diffday = uteModuleSystemtimeGetDiffDay(uteModuleSleepSyncTime.year,uteModuleSleepSyncTime.month,uteModuleSleepSyncTime.day,curryTime.year,curryTime.month,curryTime.day);
+    }
+    if((diffday >= 0)&&(diffday <= UTE_MODULE_SLEEP_DATA_MAX_DAYS))
+    {
+        if((param->dirInfo.filesCnt - diffday) > 0)
+        {
+            param->currSendFileIndex = param->dirInfo.filesCnt - diffday - 1;
+        }
+    }
+#endif
     uteApplicationCommonRegisterSyncDataTimerFunction(uteModuleSleepSendSleepHistoryData);
     uteApplicationCommonSyncDataTimerStart();
     UTE_MODULE_LOG(UTE_LOG_SLEEP_LVL, "%s,", __func__);
@@ -1133,7 +1172,86 @@ bool uteModuleSleepCurrDayIsHasSleep(void)
 {
     return uteModuleSleepData.isCurrHasSleepData;
 }
-
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+/**
+*@brief     读取睡眠同步时间
+*@details
+*@author        dengli.lu
+*@date        2022-03-08
+*/
+void uteModuleSleepReadSyncTimeInfo(void)
+{
+    /*! 读取数据*/
+    void *file;
+    uint8_t readbuff[7];
+    memset(&readbuff[0],0,sizeof(readbuff));
+    if(uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_SLEEP_SYNC_TIME_INFO,&file,FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
+        uteModuleFilesystemReadData(file,&readbuff[0],7);
+        uteModuleFilesystemCloseFile(file);
+    }
+    uteModuleSleepSyncTime.year = (readbuff[0] << 8) | readbuff[1];
+    uteModuleSleepSyncTime.month = readbuff[2];
+    uteModuleSleepSyncTime.day = readbuff[3];
+    uteModuleSleepSyncTime.hour = readbuff[4];
+    uteModuleSleepSyncTime.min = readbuff[5];
+    uteModuleSleepSyncTime.sec = readbuff[6];
+}
+/**
+*@brief  保存睡眠同步时间
+*@details
+*@author        dengli.lu
+*@date        2022-03-08
+*/
+void uteModuleSleepSaveSyncTimeInfo(void)
+{
+    /*! 保存到文件zn.zeng, 2021-08-20*/
+    void *file;
+    uint8_t writeBuff[7];
+    memset(&writeBuff[0],0,sizeof(writeBuff));
+    writeBuff[0] = uteModuleSleepSyncTime.year >> 8 & 0xff;
+    writeBuff[1] = uteModuleSleepSyncTime.year & 0xff;
+    writeBuff[2] = uteModuleSleepSyncTime.month;
+    writeBuff[3] = uteModuleSleepSyncTime.day;
+    writeBuff[4] = uteModuleSleepSyncTime.hour;
+    writeBuff[5] = uteModuleSleepSyncTime.min;
+    writeBuff[6] = uteModuleSleepSyncTime.sec;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_SLEEP_SYNC_TIME_INFO, &file, FS_O_RDONLY|FS_O_WRONLY|FS_O_CREAT))
+    {
+        uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
+        uteModuleFilesystemWriteData(file,&writeBuff[0],7);
+        uteModuleFilesystemCloseFile(file);
+    }
+}
+/**
+*@brief  设置睡眠同步时间
+*@details
+*@author        dengli.lu
+*@date        2022-03-08
+*/
+void uteModuleSleepSetSyncTime(ute_module_systemtime_measure_time_t setTime)
+{
+    uteModuleSleepSyncTime.year = setTime.year;
+    uteModuleSleepSyncTime.month = setTime.month;
+    uteModuleSleepSyncTime.day = setTime.day;
+    uteModuleSleepSyncTime.hour = setTime.hour;
+    uteModuleSleepSyncTime.min = setTime.min;
+    uteModuleSleepSyncTime.sec = setTime.sec;
+    uteModuleSleepSaveSyncTimeInfo();
+}
+/**
+*@brief  获取睡眠同步时间
+*@details
+*@param[out] ute_module_systemtime_measure_time_t *time  时间变量指针
+*@author        dengli.lu
+*@date        2022-10-24
+*/
+void uteModuleSleepGetSyncTime(ute_module_systemtime_measure_time_t *time)
+{
+    memcpy(time, &uteModuleSleepSyncTime, sizeof(ute_module_systemtime_measure_time_t));
+}
+#endif
 #if UTE_MODULE_CYWEE_MOTION_SUPPORT
 /*
  *赛维睡眠算法输出处理

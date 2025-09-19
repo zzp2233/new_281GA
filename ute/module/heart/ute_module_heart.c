@@ -56,6 +56,9 @@ void uteModuleHeartInit(void)
     memset(&uteModuleHeartData,0,sizeof(ute_module_heart_data_t));
     uteModuleHeartData.lastIsWear = true;
     uteModuleHeartReadConfig();
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+    uteModuleHeartReadSyncTimeInfo();
+#endif
 #if UTE_DRV_HEART_VCXX_SUPPORT
     uteDrvHeartVcxxInit();
 #else
@@ -2417,6 +2420,87 @@ void uteModuleHeartGetLastTestTime(ute_module_heart_test_time_t *time)
 {
     memcpy(time, &uteModuleHeartData.lastTestTime, sizeof(ute_module_heart_test_time_t));
 }
+
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+/**
+*@brief     读取心率同步时间
+*@details
+*@author        dengli.lu
+*@date        2022-03-08
+*/
+void uteModuleHeartReadSyncTimeInfo(void)
+{
+    /*! 读取数据*/
+    void *file;
+    uint8_t readbuff[7];
+    memset(&readbuff[0],0,sizeof(readbuff));
+    if(uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_HEART_SYNC_TIME_INFO,&file,FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
+        uteModuleFilesystemReadData(file,&readbuff[0],7);
+        uteModuleFilesystemCloseFile(file);
+    }
+    uteModuleHeartData.syncTime.year = (readbuff[0] << 8) | readbuff[1];
+    uteModuleHeartData.syncTime.month = readbuff[2];
+    uteModuleHeartData.syncTime.day = readbuff[3];
+    uteModuleHeartData.syncTime.hour = readbuff[4];
+    uteModuleHeartData.syncTime.min = readbuff[5];
+    uteModuleHeartData.syncTime.sec = readbuff[6];
+}
+/**
+*@brief  保存心率同步时间
+*@details
+*@author        dengli.lu
+*@date        2022-03-08
+*/
+void uteModuleHeartSaveSyncTimeInfo(void)
+{
+    /*! 保存到文件zn.zeng, 2021-08-20*/
+    void *file;
+    uint8_t writeBuff[7];
+    memset(&writeBuff[0],0,sizeof(writeBuff));
+    writeBuff[0] = uteModuleHeartData.syncTime.year >> 8 & 0xff;
+    writeBuff[1] = uteModuleHeartData.syncTime.year & 0xff;
+    writeBuff[2] = uteModuleHeartData.syncTime.month;
+    writeBuff[3] = uteModuleHeartData.syncTime.day;
+    writeBuff[4] = uteModuleHeartData.syncTime.hour;
+    writeBuff[5] = uteModuleHeartData.syncTime.min;
+    writeBuff[6] = uteModuleHeartData.syncTime.sec;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_HEART_SYNC_TIME_INFO, &file, FS_O_RDONLY|FS_O_WRONLY|FS_O_CREAT))
+    {
+        uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
+        uteModuleFilesystemWriteData(file,&writeBuff[0],7);
+        uteModuleFilesystemCloseFile(file);
+    }
+}
+/**
+*@brief  设置心率同步时间
+*@details
+*@author        dengli.lu
+*@date        2022-03-08
+*/
+void uteModuleHeartSetSyncTime(ute_module_systemtime_measure_time_t setTime)
+{
+    uteModuleHeartData.syncTime.year = setTime.year;
+    uteModuleHeartData.syncTime.month = setTime.month;
+    uteModuleHeartData.syncTime.day = setTime.day;
+    uteModuleHeartData.syncTime.hour = setTime.hour;
+    uteModuleHeartData.syncTime.min = setTime.min;
+    uteModuleHeartData.syncTime.sec = setTime.sec;
+    uteModuleHeartSaveSyncTimeInfo();
+}
+/**
+*@brief  获取心率同步时间
+*@details
+*@param[out] ute_module_systemtime_measure_time_t *time  时间变量指针
+*@author        dengli.lu
+*@date        2022-10-24
+*/
+void uteModuleHeartGetSyncTime(ute_module_systemtime_measure_time_t *time)
+{
+    memcpy(time, &uteModuleHeartData.syncTime, sizeof(ute_module_systemtime_measure_time_t));
+}
+#endif
 
 #endif /* UTE_MODULE_HEART_SUPPORT */
 

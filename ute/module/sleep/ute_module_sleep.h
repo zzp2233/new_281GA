@@ -28,6 +28,10 @@
 #define UTE_MODULE_FILESYSTEM_LOG_SLEEP_DEBUG_DATA_DIR  "log/sleepDebug"
 
 #define UTE_MODULE_FILESYSTEM_SLEEP_TMP_DATA  "log/sleepTmpData"
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+/*!同步时间*/
+#define UTE_MODULE_FILESYSTEM_SYSTEMPARM_SLEEP_SYNC_TIME_INFO "systemparam/sleepSyncTime"
+#endif
 typedef struct
 {
     uint16_t lightSleepMin;
@@ -77,6 +81,12 @@ typedef struct
 void uteModuleSleepAnalysis(uteCwmSleepOnceData_t uteCwmSleepOnceData,bool isSleepMode);
 bool uteModuleSleepReadDayNapData(ute_module_sleep_nap_display_data_t *pread);
 void uteModuleSleepStartSendCwmNapSleepHistoryData(ute_module_systemtime_time_t time);
+#endif
+#if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
+void uteModuleSleepReadSyncTimeInfo(void);
+void uteModuleSleepSaveSyncTimeInfo(void);
+void uteModuleSleepSetSyncTime(ute_module_systemtime_measure_time_t setTime);
+void uteModuleSleepGetSyncTime(ute_module_systemtime_measure_time_t *time);
 #endif
 #endif //_UTE_MODULE_SLEEP_H_
 

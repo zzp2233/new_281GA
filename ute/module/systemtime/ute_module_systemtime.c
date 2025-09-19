@@ -1621,6 +1621,47 @@ void uteModuleSystemtimeInputDateIncreaseDecreaseDay(ute_module_systemtime_time_
     time->day = timeptr.day;
     time->week = timeptr.weekday;
 }
+
+/**
+ *@brief
+ *@details 计算两个指点日期相差天数
+ *@author        dengli.lu
+ *@date        2023-03-14
+ */
+int uteModuleSystemtimeGetDiffDay(uint16_t year_start, uint8_t month_start, uint8_t day_start, uint16_t year_end, uint8_t month_end, uint8_t day_end)
+{
+    int diffDay = 0;
+    tm_t timeptrFirst;
+    tm_t timeptrSecond;
+    time_t timestampFirst = 0, timestampSecond = 0;
+
+    timeptrFirst.year = year_start;
+    timeptrFirst.mon = month_start;
+    timeptrFirst.day = day_start;
+    timeptrFirst.hour = 0;
+    timeptrFirst.min = 0;
+    timeptrFirst.sec = 0;
+    timestampFirst = tm_to_time(timeptrFirst);
+
+    timeptrSecond.year = year_end;
+    timeptrSecond.mon = month_end;
+    timeptrSecond.day = day_end;
+    timeptrSecond.hour = 0;
+    timeptrSecond.min = 0;
+    timeptrSecond.sec = 0;
+    timestampSecond = tm_to_time(timeptrSecond);
+    if (timestampSecond >= timestampFirst)
+    {
+        diffDay = (timestampSecond - timestampFirst) / 86400;
+    }
+    else
+    {
+        diffDay = (timestampFirst - timestampSecond) / 86400;
+        diffDay = 0 - diffDay;
+    }
+    return diffDay;
+}
+
 /**
 *@brief 注册系统每秒时间函数
 *@details
@@ -2541,7 +2582,7 @@ void uteModuleSystemTimeSaveRemindData(uint8_t *data, uint16_t length)
     memset(&path[0], 0, 30);
     sprintf((char *)&path[0], "%s/%02d", UTE_MODULE_FILESYSTEM_CUSTOM_REMIND_DIR, 0);
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,save file=%s", __func__, &path[0]);
-    if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_WRONLY | FS_O_CREAT))
+    if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_WRONLY | FS_O_CREAT))
     {
         uteModuleFilesystemSeek(file, 0, FS_SEEK_END);
 //        fileSize = uteModuleFilesystemGetFileSize(file);
@@ -2566,7 +2607,7 @@ void uteModuleSystemtimeReadRemindData(void)
 
     memset(&path[0], 0, sizeof(path));
     sprintf((char *)&path[0], "%s/%02d", UTE_MODULE_FILESYSTEM_CUSTOM_REMIND_DIR, 0x00);
-    if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_RDONLY))
+    if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_RDONLY))
     {
         uteModuleFilesystemSeek(file, 0, FS_SEEK_END);
         fileSize = (uint32_t)uteModuleFilesystemGetFileSize(file);
@@ -2601,7 +2642,7 @@ void uteModuleSystemTimeDeleteRemindData(void)
             memset(&path[0], 0, 30);
             sprintf((char *)&path[0],"%s/%s", UTE_MODULE_FILESYSTEM_CUSTOM_REMIND_DIR, &dirInfo->filesName[i][0]);
             UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,del file=%s", __func__, &path[i]);
-            uteModuleFilesystemDelFile(&path[0]);
+            uteModuleFilesystemDelFile((char *)&path[0]);
         }
     }
     uteModulePlatformMemoryFree(dirInfo);
@@ -2987,7 +3028,7 @@ void uteModuleSystemtimeProcessRemindData(void)
 
     memset(&path[0], 0, sizeof(path));
     sprintf((char *)&path[0], "%s/%02d", UTE_MODULE_FILESYSTEM_PROTOCAL_RECEIVE_DIR, 0x04);
-    if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_RDONLY))
+    if (uteModuleFilesystemOpenFile((char *)&path[0], &file, FS_O_RDONLY))
     {
         uteModuleFilesystemSeek(file, 0, FS_SEEK_END);
         fileSize = (uint32_t)uteModuleFilesystemGetFileSize(file);
