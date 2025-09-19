@@ -158,7 +158,7 @@
 #define BT_HFP_INBAND_RING_EN           (1&!UTE_MODULE_BT_RINGTONE_USE_LOCAL_RESOURCE)   //是否支持手机来电铃声（部分android不支持，默认用本地RING提示音）
 #define BT_HFP_BAT_REPORT_EN            0   //是否支持电量显示
 #define BT_HFP_MSBC_EN                  1   //是否打开宽带语音功能
-#define BT_HFP_3WAY_CTRL_EN             1   //是否使能三方通话管理
+#define BT_HFP_3WAY_CTRL_EN             (1&UTE_BT_CALL_THREE_WAY_SUPPORT)   //是否使能三方通话管理
 #define BT_HFP_SWITCH_EN                1   //是否使能通话切换功能，包括主动切换和哪边接听哪边出声
 #define BT_VOIP_REJECT_EN               1   //网络电话不建立SCO功能使能,使用时需A2DP断开 (网络电话：微信通话，QQ通话等)
 #define BT_A2DP_PROFILE_DEFAULT_EN      1   //蓝牙音频服务是否默认打开
