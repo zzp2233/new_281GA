@@ -372,8 +372,11 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
             case FUNC_BLOOD_OXYGEN:
             {
-                uint8_t oxygen_date[24]= {0};
-                uteModuleBloodoxygenGetTodayHistoryData(oxygen_date,24);///获取一天的血氧
+                if(is_create)
+                {
+                    uint8_t oxygen_date[24]= {0};
+                    uteModuleBloodoxygenGetTodayHistoryData(oxygen_date,24);///获取一天的血氧
+                }
                 int oxy_value = uteModuleBloodoxygenGetValue();
                 oxy_value = (oxy_value == 0xff) ? 0 : oxy_value;
                 int oxy_max = 0;
@@ -452,8 +455,11 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
             case FUNC_PRESSURE:
             {
-                uint8_t dateBuf[24];
-                bool had_date = uteModuleEmotionPressureGetTodayPressureHistoryData(dateBuf, 24);
+                if(is_create)
+                {
+                    uint8_t dateBuf[24];
+                    bool had_date = uteModuleEmotionPressureGetTodayPressureHistoryData(dateBuf, 24);
+                }
                 u16 pressure_value = uteModuleEmotionPressureGetPressureValue();
                 pressure_value = (pressure_value == 0xff) ? 0 : pressure_value;
                 u16 pressure_max = uteModuleEmotionPressureGetEmotionPressureMaxValue();
