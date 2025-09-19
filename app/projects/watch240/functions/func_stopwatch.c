@@ -931,16 +931,15 @@ static void func_stopwatch_button_click(u32 key_flag)
                     sys_cb.stopwatch_rec_view[sys_cb.stopwatch_rec_cnt-1] = sys_cb.stopwatch_total_msec;
                     compo_listbox_set(listbox, tbl_stopwatch_list, sys_cb.stopwatch_rec_cnt+4);
                     compo_listbox_set_text_modify_by_idx_callback2(listbox, stopwatch_set_text_callback);
-                    compo_listbox_set_focus_byidx(listbox, 4);//sys_cb.stopwatch_rec_cnt+1);
+                    compo_listbox_set_focus_byidx(listbox, 4);
                     compo_listbox_move_init_modify(listbox, 137+56*2, compo_listbox_gety_byidx(listbox,sys_cb.stopwatch_rec_cnt+1));
                     compo_listbox_update(listbox);
-                    printf("listbox->total = %d  listbox->ofx = %d  listbox->focus_icon_idx = %d\n", listbox->total_height, listbox->ofs_y, listbox->item_cnt);
                     uteDrvMotorStart(300, 300, 1);
                 }
 
                 if (sys_cb.stopwatch_rec_cnt == STOPWATCH_REC_NUM_MAX)
                 {
-                    compo_button_set_bgimg(btn_rest,UI_BUF_I341001_27_MORE_STOPWATCH_GRAY_STOPWATCH_BIN);
+                    compo_button_set_bgimg(btn_rest, UI_BUF_I341001_27_MORE_STOPWATCH_GRAY_STOPWATCH_BIN);
                 }
             }
             else//复位
@@ -985,7 +984,7 @@ static void func_stopwatch_button_click(u32 key_flag)
             }
             u32 res_addr = sys_cb.stopwatch_sta ? PAUSE_MODE_PAUSE_PIC : SART_MODE_PLAY_PIC;
             compo_button_set_bgimg(btn_play,res_addr);
-            res_addr = sys_cb.stopwatch_sta ? SART_MODE_COUNT_PIC : PAUSE_MODE_RESET_PIC;
+            res_addr = sys_cb.stopwatch_sta ? (sys_cb.stopwatch_rec_cnt < STOPWATCH_REC_NUM_MAX ? SART_MODE_COUNT_PIC : UI_BUF_I341001_27_MORE_STOPWATCH_GRAY_STOPWATCH_BIN) : PAUSE_MODE_RESET_PIC;
             compo_button_set_bgimg(btn_rest,res_addr);
             break;
         default :

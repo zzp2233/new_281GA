@@ -231,7 +231,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_icon_set(card, 0, UI_BUF_I341001_23_WIDGETS_MUSIC_BG_BIN);
 
                 compo_cardbox_text_set_align_center(card, 0, true);
-                compo_cardbox_text_set_location(card, 0, 0, 40-CARD_HEIGHT/2, CARD_WIDTH - 20, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 0, 0, 40-CARD_HEIGHT/2, CARD_WIDTH - 20, 48);
 
                 if (ble_is_connect() && bt_a2dp_profile_completely_connected())
                 {
@@ -372,6 +372,8 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
             case FUNC_BLOOD_OXYGEN:
             {
+                uint8_t oxygen_date[24]= {0};
+                uteModuleBloodoxygenGetTodayHistoryData(oxygen_date,24);///获取一天的血氧
                 int oxy_value = uteModuleBloodoxygenGetValue();
                 oxy_value = (oxy_value == 0xff) ? 0 : oxy_value;
                 int oxy_max = 0;
@@ -450,6 +452,8 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
             case FUNC_PRESSURE:
             {
+                uint8_t dateBuf[24];
+                bool had_date = uteModuleEmotionPressureGetTodayPressureHistoryData(dateBuf, 24);
                 u16 pressure_value = uteModuleEmotionPressureGetPressureValue();
                 pressure_value = (pressure_value == 0xff) ? 0 : pressure_value;
                 u16 pressure_max = uteModuleEmotionPressureGetEmotionPressureMaxValue();
@@ -645,7 +649,22 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
             {
 
                 ute_module_weather_data_t weater_data;
+                ute_display_ctrl_t displayInfo;
                 uteModuleWeatherGetData(&weater_data);
+                uteModuleGuiCommonGetDisplayInfo(&displayInfo); //获取温度
+                if(displayInfo.isFahrenheit)    //是否为华氏度
+                {
+                    weater_data.fristDayCurrTemperature= weater_data.fristDayCurrTemperature*9/5+32;
+                    /*pcm 2022-09-19 */
+                    if(weater_data.fristDayCurrTemperature<(-99))
+                    {
+                        weater_data.fristDayCurrTemperature=-99;
+                    }
+                    weater_data.dayTemperatureMax[0]= weater_data.dayTemperatureMax[0]*9/5+32;
+                    weater_data.dayTemperatureMin[0]= weater_data.dayTemperatureMin[0]*9/5+32;
+                    if(weater_data.dayTemperatureMax[0]<(-99))  weater_data.dayTemperatureMax[0]=-99;
+                    if(weater_data.dayTemperatureMin[0]<(-99))  weater_data.dayTemperatureMin[0]=-99;
+                }
                 int tempe_value = weater_data.fristDayCurrTemperature;
                 int tempe_max = weater_data.dayTemperatureMax[0];
                 int tempe_min = weater_data.dayTemperatureMin[0];
@@ -732,12 +751,17 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     STR_RAINY_SHOWERS,     //16  },                //阵雨夜
                 };
                 //compo_cardbox_text_set_align_center(card, 4, false);
-                compo_cardbox_text_set_forecolor(card, 4,make_color(0x66,0x66,0x66));
-                widget_text_set_right_align(card->text[4],true);
+                compo_cardbox_text_set_forecolor(card, 4, make_color(0x66,0x66,0x66));
+                widget_text_set_right_align(card->text[4], true);
                 compo_cardbox_text_set(card, 4, i18n[weather_list[index]]);
                 area_t area_css = widget_text_get_area(card->text[4]);
                 u8 move_x = (area_css.wid < 40) ?  15 : 0;
                 compo_cardbox_text_set_location(card, 4, 250 - CARD_WIDTH/2 - move_x, 122-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                if (area_css.wid > CARD_WIDTH/2)
+                {
+                    widget_text_set_right_align(card->text[4], false);
+                    compo_cardbox_text_set(card, 4, i18n[weather_list[index]]);
+                }
                 const u32 future_weather_icon[16] =
                 {
                     UI_BUF_I341001_12_WEATHER_WEATHER_00_UNKNOWEN_BIN,
