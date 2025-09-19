@@ -4242,21 +4242,18 @@ static void msgbox_button_click(void)
             compo_form_destroy(msg_cb->frm);
             msg_cb->frm = alarm_remdind_later(msg_cb->res);
             msg_cb->alarm_ticks = tick_get();
-            //func_cb.msgbox_enter_sta = 0;
-            //msgbox_check_force_exit();
-            //msgbox_exit();                      //这里释放到msg_cb结构体
-            //msgbox("已关闭", NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_NONE);
+#if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
+            uteModuleLocalRingtoneStopRing();
+#endif
             break;
         case COMPO_ID_BTN_ALARM_LATER:
             msg_cb->res = MSGBOX_RES_REMIND_LATER;
             compo_form_destroy(msg_cb->frm);
             msg_cb->frm = alarm_remdind_later(msg_cb->res);
             msg_cb->alarm_ticks = tick_get();
-            //func_cb.msgbox_enter_sta = 0;
-            //msgbox_check_force_exit();
-            //msgbox_exit();                      //这里释放到msg_cb结构体
-            //msgbox("十分钟之后再响", NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_NONE);
-
+#if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
+            uteModuleLocalRingtoneStopRing();
+#endif
             break;
 
         default:
