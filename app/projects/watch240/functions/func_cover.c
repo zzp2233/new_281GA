@@ -1872,6 +1872,10 @@ void gui_set_cover_index(uint8_t index)
                     sys_cb.cover_index = REMIND_COVER_NONE;
                 }
                 co_timer_del(&alarm_clock_timer);
+                if(uteModuleSystemtimeGetAlarmCycle(uteModuleSystemtimeGetAlarmRingIndex()) == 0x80)
+                {
+                    uteModuleSystemtimeEnableAlarm(uteModuleSystemtimeGetAlarmRingIndex(),false);
+                }
 #if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
                 uteModuleLocalRingtoneStopRing();
 #endif
@@ -1903,19 +1907,16 @@ void gui_set_cover_index(uint8_t index)
         {
             if (cover_index_last == REMIND_COVER_ALARM)
             {
-                // printf("COVER_ALARM MSGBOX_RES_NONE\n");
-                //开启配置贪睡时钟 参数，响铃中按下按键进行贪睡功能处理
-#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
-                ute_moduleSystemtimeAlarmRepeatRemindHandle(alarm_p, uteModuleSystemtimeGetAlarmRingIndex());
-#endif
-                //关闭 喇叭 马达
-                // printf("%s,%d\n", __func__, __LINE__);
                 uteDrvMotorStop();
                 if (sys_cb.cover_index == REMIND_COVER_ALARM)
                 {
                     sys_cb.cover_index = REMIND_COVER_NONE;
                 }
                 co_timer_del(&alarm_clock_timer);
+                if(uteModuleSystemtimeGetAlarmCycle(uteModuleSystemtimeGetAlarmRingIndex()) == 0x80)
+                {
+                    uteModuleSystemtimeEnableAlarm(uteModuleSystemtimeGetAlarmRingIndex(),false);
+                }
 #if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
                 uteModuleLocalRingtoneStopRing();
 #endif
