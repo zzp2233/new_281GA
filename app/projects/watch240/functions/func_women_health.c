@@ -339,8 +339,9 @@ void func_women_health_update(void)
 
             compo_textbox_set(date_next_txt, tmp_buf);
             compo_textbox_set_visible(date_next_txt, true);
+            compo_textbox_set_forecolor(date_next_txt, make_color(255, 87, 165));
             compo_textbox_set_location(date_next_txt, GUI_SCREEN_CENTER_X,
-                                       40*2 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                                       40*3 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
                                        GUI_SCREEN_WIDTH-30, widget_text_get_height());
             compo_textbox_set_visible(date_txt, false);
             compo_textbox_set_visible(period_txt, false);

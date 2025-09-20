@@ -947,7 +947,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
                 u8 women_state = uteModuleMenstrualCycleGetStatusByTime(time.year,time.month,time.day);
 
-                card = (is_create == true) ? compo_cardbox_create(frm, 1, 1, 3, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+                card = (is_create == true) ? compo_cardbox_create(frm, 1, 2, 3, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
 //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
 
@@ -968,11 +968,15 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 {
                     snprintf(tmp, sizeof(tmp), i18n[STR_RECORD]);
                     compo_cardbox_text_set_visible(card, 2, false);
-                    compo_cardbox_icon_set_visible(card, 0,false);
+                    compo_cardbox_icon_set_visible(card, 0, false);
+                    compo_cardbox_icon_set_visible(card, 1, true);
+                    compo_cardbox_icon_set_pos(card, 1, PRO_X(272 + 68 / 2), 20);
+                    compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_WOMAN_EDIT_BIN);
                 }
                 else
                 {
-                    compo_cardbox_icon_set_visible(card, 0,true);
+                    compo_cardbox_icon_set_visible(card, 1, false);
+                    compo_cardbox_icon_set_visible(card, 0, true);
                     compo_cardbox_text_set_visible(card, 2, true);
                     u32 state_index[3] =
                     {

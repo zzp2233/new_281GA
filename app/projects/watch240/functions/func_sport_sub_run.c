@@ -2321,7 +2321,7 @@ static void func_sport_sub_run_exit_data(void)
 }
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-bool sport_run_page = true;
+bool sport_run_page = false;
 static const u32 heart_pic_line[] =
 {
     UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_HEART_RATE_ZONES_00_BIN,
@@ -3557,16 +3557,19 @@ static void func_sport_sub_run_updata(void)
         ute_module_more_sports_data_t *data = ab_zalloc(sizeof(ute_module_more_sports_data_t));
         uteModuleSportGetMoreSportsDatas(data);
 
-
         switch (uteModuleSportMoreSportGetStatus())
         {
             case ALL_SPORT_STATUS_CLOSE:
             case ALL_SPORT_STATUS_PAUSE:
+                compo_button_set_bgimg(btn_play, UI_BUF_I341001_3_EXERCISE_5_EXERCISING_PAUSE_BIN);
+                compo_textbox_set_visible(txt_stop, true);
                 f_sleep->sport_run_state = SPORT_RUN_START;
                 break;
 
             case ALL_SPORT_STATUS_OPEN:
             case ALL_SPORT_STATUS_CONTINUE:
+                compo_button_set_bgimg(btn_play, UI_BUF_I341001_3_EXERCISE_5_EXERCISING_CONTINUE_BIN);
+                compo_textbox_set_visible(txt_stop, false);
                 f_sleep->sport_run_state = SPORT_RUN_STOP;
                 break;
         }
@@ -3586,24 +3589,28 @@ static void func_sport_sub_run_updata(void)
 
         if(f_sleep->sport_run_state != f_sleep->sport_run_state_updata_flag)
         {
-            // printf("motor_on\n");
-            uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
             f_sleep->sport_run_state_updata_flag = f_sleep->sport_run_state;
-
-            if(f_sleep->sport_run_state == SPORT_RUN_STOP)
+            if (!sport_run_page)
             {
-                f_sleep->page_old_x = 0;
-                f_sleep->move_offset_x = 0;
-                f_sleep->page_num = PAGE_1;
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+                if(f_sleep->sport_run_state == SPORT_RUN_STOP)
+                {
+                    f_sleep->page_old_x = 0;
+                    f_sleep->move_offset_x = 0;
+                    f_sleep->page_num = PAGE_1;
+                }
+                else if(f_sleep->sport_run_state == SPORT_RUN_START)
+                {
+                    f_sleep->page_old_x    = GUI_SCREEN_WIDTH;
+                    f_sleep->move_offset_x = GUI_SCREEN_WIDTH;
+                    f_sleep->page_num = PAGE_2;
+                }
+                widget_page_set_client(func_cb.frm_main->page,f_sleep->move_offset_x, 0);
             }
-            else if(f_sleep->sport_run_state == SPORT_RUN_START)
+            else
             {
-                f_sleep->page_old_x    = GUI_SCREEN_WIDTH;
-                f_sleep->move_offset_x = GUI_SCREEN_WIDTH;
-                f_sleep->page_num = PAGE_2;
+                sport_run_page = false;
             }
-
-            widget_page_set_client(func_cb.frm_main->page,f_sleep->move_offset_x, 0);
         }
 
 
@@ -3852,7 +3859,10 @@ static void func_sport_sub_run_updata(void)
 static void func_sport_sub_run_init(void)
 {
     f_sport_sub_run_t *f_sport_sub_run = (f_sport_sub_run_t*)func_cb.f_cb;
-    sport_run_page = true;
+    if (!sport_run_page)
+    {
+        sport_run_page = false;
+    }
     u8 sport_type = uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType());
     switch(sport_type)
     {
@@ -7010,7 +7020,6 @@ static void func_sport_sub_run_updata(void)
                 f_sleep->page_old_x    = GUI_SCREEN_WIDTH;
                 f_sleep->move_offset_x = GUI_SCREEN_WIDTH;
                 f_sleep->page_num = PAGE_3;
-                printf("1111111111111111111111111111\n");
                 compo_button_set_bgimg(btn_play,UI_BUF_I340001_SPORT_BTN_PLAY_BIN);
             }
 
@@ -8163,7 +8172,10 @@ static void func_sport_sub_run_message(size_msg_t msg)
             break;
 #endif // GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
         case MSG_CTP_TOUCH:
-            f_sport_sub_run->touch_flag = true;
+            if (f_sport_sub_run->touch_state != AUTO_STATE)
+            {
+                f_sport_sub_run->touch_flag = true;
+            }
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             if(page_type == HEART_ABOUT ||page_type == TARGET_REMIND || page_type == GPS_CONNECT)
             {
@@ -8240,7 +8252,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
         case MSG_CTP_SHORT_RIGHT:
         case MSG_CTP_LONG_RIGHT:
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-            if((msg == MSG_CTP_LONG_RIGHT ) &&(page_type == HEART_ABOUT || page_type == TARGET_REMIND || page_type == GPS_CONNECT))
+            if((msg == MSG_CTP_LONG_RIGHT) &&(page_type == HEART_ABOUT || page_type == TARGET_REMIND || page_type == GPS_CONNECT))
             {
                 compo_form_destroy(func_cb.frm_main);
                 func_cb.frm_main = func_sport_sub_run_form_create();
@@ -8249,7 +8261,10 @@ static void func_sport_sub_run_message(size_msg_t msg)
             }
             if((msg == MSG_CTP_SHORT_LEFT) &&(page_type == MAIN_PAGE) && (f_sport_sub_run->page_num == PAGE_1))
             {
-                sport_run_page = true;
+                if (uteModuleSportMoreSportGetStatus() == ALL_SPORT_STATUS_PAUSE)
+                {
+                    sport_run_page = true;
+                }
                 func_switch_to(FUNC_BT, FUNC_SWITCH_LR_LEFT);
                 return;
             }
