@@ -2538,7 +2538,6 @@ compo_form_t *func_activity_form_create(void)
     if(target_step == 0)target_step = 8000;
     uint32_t step_date[24];
     uint32_t setp_y = uteModuleSportLoadTodayEveryHourStepHistoryData(step_date);
-    printf("setp_y = %d\n",setp_y);
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf((char *)txt_buf, sizeof(txt_buf),"%d",setp_y);///目标数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
@@ -2587,7 +2586,7 @@ compo_form_t *func_activity_form_create(void)
     for (int i=0; i<24; i++)
     {
         chart_info.x = i*chart_info.width + i*7;
-        chart_info.height = step_date[i]*(140*1000/target_step)/1000;///心率数据转换为柱形条显示数据
+        chart_info.height = step_date[i]*(140*1000/setp_y)/1000;///心率数据转换为柱形条显示数据
         compo_chartbox_set_value(chart, i, chart_info, make_color(0x00,0xfd,0x9e));
     }
     /***************************热量*******************/
@@ -2668,7 +2667,7 @@ compo_form_t *func_activity_form_create(void)
     for (int i=0; i<24; i++)
     {
         chart_info.x = i*chart_info.width + i*7;
-        chart_info.height = kcal_date[i]*(140*1000/target_kcal)/1000;///心率数据转换为柱形条显示数据
+        chart_info.height = kcal_date[i]*(140*1000/kcal_y)/1000;///心率数据转换为柱形条显示数据
         compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x48,0x6b));
     }
 
@@ -2697,7 +2696,6 @@ compo_form_t *func_activity_form_create(void)
 
     uint8_t act_time[24];
     uint8_t time_y = uteModuleSportLoadTodayEveryHourExerciseTimeHistoryData(act_time);
-    printf("time_y = %d\n",time_y);
     uint32_t tag_time = targetNotifyData.exerciseTimeTargetSetMin;
     if(tag_time == 0)tag_time = 30;
 
@@ -2750,7 +2748,7 @@ compo_form_t *func_activity_form_create(void)
     for (int i=0; i<24; i++)
     {
         chart_info.x = i*chart_info.width + i*7;
-        chart_info.height = act_time[i]*(140*1000/tag_time)/1000;///心率数据转换为柱形条显示数据
+        chart_info.height = act_time[i]*(140*1000/time_y)/1000;///心率数据转换为柱形条显示数据
         compo_chartbox_set_value(chart, i, chart_info, make_color(0x48,0x72,0xff));
     }
 
