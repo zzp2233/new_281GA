@@ -2978,7 +2978,6 @@ void uteModuleProtocolEmotionPressureCtrl(uint8_t*receive,uint8_t length)
         uint8_t stopReasion = receive[5];
         uteModuleEmotionPressureSetEmotionPressureValue(emotionValue,pressureValue,fatigueValue);
         uteModuleEmotionPressureStopSingleTesting(stopReasion);
-        func_back_to();
     }
     else if(receive[1]==0x03)/*! 自动测试开关+采样间隔 xjc, 2022-02-15  */
     {

@@ -440,6 +440,7 @@ void uteModuleEmotionPressureStartSingleTestingMsgHandler(uint32_t param)
     uteModuleEmotionPressureData.pressureValue = 0xFF;
     uteModuleEmotionPressureData.fatigueValue = 0xFF;
     uteModuleEmotionPressureData.testingSecond = 0;
+    uteModuleEmotionPressureData.stopReasion = EP_STOP_REASION_TESTING;
 #if 0 // UTE_MODULE_PRESSURE_MAX_AND_MIN_VAULE_SUPPORT
     uteModuleEmotionPressureData.curDayPressureMaxValue = 0;
     uteModuleEmotionPressureData.curDayPressureMinValue = 0xff;
@@ -480,7 +481,7 @@ void uteModuleEmotionPressureStopSingleTesting(uint8_t stopReasion)
  */
 void uteModuleEmotionPressureStopSingleTestingMsgHandler(uint32_t param)
 {
-    uint8_t stopReasion = (uint32_t)param;
+    uteModuleEmotionPressureData.stopReasion = (uint32_t)param;
 #if !UTE_MODULE_VK_EMOTION_PRESSURE_SUPPORT // add by pcm 2023-07-28 维客算法不调用，不需要判断模式
 #if (UTE_DRV_HEART_VC30FX_SUPPORT & UTE_DRV_HEART_VC30S_SUPPORT)
     // uint8_t id = uteDrvheartvc30fxEmotionReadId();
@@ -503,14 +504,14 @@ void uteModuleEmotionPressureStopSingleTestingMsgHandler(uint32_t param)
 #endif
 #if UTE_MODULE_VK_EMOTION_PRESSURE_SUPPORT // add by pcm 2023-07-28 维客算法停止测试和采样
     uteModuleHeartStopSingleTesting(TYPE_HEART);
-    uteDrvHeartVcxxStopPressureSample(stopReasion);
+    uteDrvHeartVcxxStopPressureSample(uteModuleEmotionPressureData.stopReasion);
     if ((uteDrvHeartVcxxGetVkPressureValue() == 0) || (uteDrvHeartVcxxGetVkPressureValue() == 0xff))
     {
-        stopReasion = EP_STOP_REASION_TIMEOUT;
+        uteModuleEmotionPressureData.stopReasion = EP_STOP_REASION_TIMEOUT;
     }
 #endif
 
-    if ((!uteModuleEmotionPressureData.isEmotionPressureAutoTestFlag) && (stopReasion == EP_STOP_REASION_SUCCESS))
+    if ((!uteModuleEmotionPressureData.isEmotionPressureAutoTestFlag) && (uteModuleEmotionPressureData.stopReasion == EP_STOP_REASION_SUCCESS))
     {
         uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 1);
     }
@@ -521,12 +522,12 @@ void uteModuleEmotionPressureStopSingleTestingMsgHandler(uint32_t param)
     stopCmd[2] = uteModuleEmotionPressureData.emotionValue;
     stopCmd[3] = uteModuleEmotionPressureData.pressureValue;
     stopCmd[4] = uteModuleEmotionPressureData.fatigueValue;
-    stopCmd[5] = stopReasion;
+    stopCmd[5] = uteModuleEmotionPressureData.stopReasion;
     uteModuleProfileBleSendToPhone(&stopCmd[0], 6);
 #if !UTE_MODULE_VK_EMOTION_PRESSURE_SUPPORT // add by pcm 2023-07-28 APP发起吧流程不需要，，如果压力出值不在范围内，都是返回错误状态
     if (uteModuleEmotionPressureData.isAppStartTesting)
     {
-        if (stopReasion != EP_STOP_REASION_SUCCESS)
+        if (uteModuleEmotionPressureData.stopReasion != EP_STOP_REASION_SUCCESS)
         {
             uteModuleEmotionPressureData.emotionValue = 0xFF;
             uteModuleEmotionPressureData.pressureValue = 0xFF;
@@ -578,6 +579,18 @@ bool uteModuleEmotionPressureIsWear(void)
     bool isWear = false;
     isWear = uteModuleHeartIsWear();
     return isWear;
+}
+
+/**
+ *@brief        获取停止原因
+ *@details
+ *@author       xjc
+ *@date       2022-02-15
+ */
+EMOTION_PRESSURE_STOP_REASION_T uteModuleEmotionPressureGetStopReasion(void)
+{
+    UTE_MODULE_LOG(UTE_LOG_EMOTION_PRESSURE_LVL, "%s,stopReasion=%d", __func__, uteModuleEmotionPressureData.stopReasion);
+    return uteModuleEmotionPressureData.stopReasion;
 }
 
 #if !UTE_MODULE_VK_EMOTION_PRESSURE_SUPPORT // add by pcm 2023-07-28 维客算法跳过激活流程

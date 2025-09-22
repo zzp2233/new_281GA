@@ -128,6 +128,7 @@ typedef struct
 #endif
     emotion_pressure_result_data_t result;
     ute_module_systemtime_measure_time_t lastTestTime;
+    uint8_t stopReasion;
 } ute_module_emotion_pressure_data_t;
 
 typedef enum
@@ -150,6 +151,7 @@ void uteModuleEmotionPressureStopSingleTesting(uint8_t stopReasion);
 void uteModuleEmotionPressureStopSingleTestingMsgHandler(uint32_t param);
 void uteModuleEmotionPressureStartSingleTestingMsgHandler(uint32_t param);
 bool uteModuleEmotionPressureIsWear(void);
+EMOTION_PRESSURE_STOP_REASION_T uteModuleEmotionPressureGetStopReasion(void);
 void uteModuleEmotionPressureSetKeyCode(uint8_t *keyCode);
 void uteModuleEmotionPressureGetKeyCode(uint8_t *keyCode);
 void uteModuleEmotionPressureGetReqCode(uint8_t *reqCode);
