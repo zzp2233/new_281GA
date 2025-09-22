@@ -2503,10 +2503,10 @@ compo_form_t *func_activity_form_create(void)
     compo_setid(textbox,TIME_TXT_VALUE_ID1);
 
     txt_leng = widget_text_get_area(textbox->txt);
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_MIN]));
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_MINUTE]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,104+8+txt_leng.wid,46+448 + TXT_SPACING * 2,230-173+8+txt_leng.wid,50);
-    compo_textbox_set(textbox, i18n[STR_MIN]);
+    compo_textbox_set(textbox, i18n[STR_MINUTE]);
 
 ///////////////////////////////////////////////////////////////////////////////
     //第三页
@@ -2688,11 +2688,11 @@ compo_form_t *func_activity_form_create(void)
     compo_setid(textbox,TIME_TXT_VALUE_ID2);
     txt_leng = widget_text_get_area(textbox->txt);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_MIN]));
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_MINUTE]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,40+8+txt_leng.wid,403 + GUI_SCREEN_HEIGHT + STEP_Y * 2,230,50);
     compo_textbox_set_alpha(textbox, 125);
-    compo_textbox_set(textbox, i18n[STR_MIN]);
+    compo_textbox_set(textbox, i18n[STR_MINUTE]);
 
     uint8_t act_time[24];
     uint8_t time_y = uteModuleSportLoadTodayEveryHourExerciseTimeHistoryData(act_time);
