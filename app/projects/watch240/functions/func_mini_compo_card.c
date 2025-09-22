@@ -93,6 +93,38 @@ typedef struct f_mini_compo_card_t_
     u32 tick1;
 } f_mini_compo_card_t;
 
+typedef struct func_alarm_hour_format_t_
+{
+    u8 hour;
+    u8 am_pm;
+} func_alarm_hour_format_t;
+
+static func_alarm_hour_format_t func_alarm_convert_to_12hour(s8 hour24)
+{
+    u8 am_pm = (hour24 >= 12) ? 2 : 1;    //2 PM, 1 AM
+    func_alarm_hour_format_t hour12;
+    if(uteModuleSystemtime12HOn())
+    {
+        if (hour24 == 0)
+        {
+            hour12.hour = 12;
+        }
+        else if (hour24 > 12)
+        {
+            hour12.hour = hour24 - 12;
+        }
+        else
+        {
+            hour12.hour = hour24;
+        }
+        hour12.am_pm = am_pm;
+        return hour12;
+    }
+    hour12.hour = hour24;
+    hour12.am_pm = 0;
+    return hour12;
+}
+
 static const int press_str[] =
 {
     STR_RELAXED, // 轻松
@@ -536,7 +568,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
             case FUNC_ALARM_CLOCK:
             {
-                card = (is_create == true) ? compo_cardbox_create(frm, 1, 1+7, 3, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+                card = (is_create == true) ? compo_cardbox_create(frm, 1, 1+7, 4, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
 //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
                 compo_cardbox_text_set_align_center(card, 0, false);
@@ -550,16 +582,27 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     memset(tmp, 0, sizeof(tmp));
                     snprintf(tmp, sizeof(tmp), "%02d:%02d", uteModuleSystemtimeGetAlarmHour(index), uteModuleSystemtimeGetAlarmMin(index));
                     compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_38_BIN);
+                    compo_cardbox_text_set_align_center(card, 1, false);
+                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 65-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_height());
+                    compo_cardbox_text_set(card, 1, tmp);
+
+                    memset(tmp,0,sizeof(tmp));
+                    func_alarm_hour_format_t clock_time = func_alarm_convert_to_12hour(uteModuleSystemtimeGetAlarmHour(index));
+                    snprintf(tmp, sizeof(tmp), "%s", clock_time.am_pm ? (clock_time.am_pm ==1 ? i18n[STR_AM] : i18n[STR_PM]) : " ");
+                    compo_cardbox_text_set_align_center(card, 3, false);
+                    compo_cardbox_text_set_location(card, 3, 18-CARD_WIDTH/2 + 100, 65-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_height());
+                    compo_cardbox_text_set(card, 3, tmp);
                 }
                 else
                 {
                     compo_cardbox_text_set_font(card, 1, 0);
                     memset(tmp, 0, sizeof(tmp));
                     snprintf(tmp, sizeof(tmp), i18n[STR_NO_CLOCK]);
+                    compo_cardbox_text_set_align_center(card, 1, false);
+                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 65-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_height());
+                    compo_cardbox_text_set(card, 1, tmp);
+                    compo_cardbox_text_set(card, 3, NULL);
                 }
-                compo_cardbox_text_set_align_center(card, 1, false);
-                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 65-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_height());
-                compo_cardbox_text_set(card, 1, tmp);
 
 
                 const uint32_t clock_off_day[14]=
