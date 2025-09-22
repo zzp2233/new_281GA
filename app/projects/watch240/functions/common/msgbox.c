@@ -4273,6 +4273,7 @@ static void msgbox_button_click(void)
             msg_cb->alarm_ticks = tick_get();
 #if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
             uteModuleLocalRingtoneStopRing();
+            uteDrvMotorStop();
 #endif
             break;
         case COMPO_ID_BTN_ALARM_LATER:
@@ -4282,6 +4283,7 @@ static void msgbox_button_click(void)
             msg_cb->alarm_ticks = tick_get();
 #if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
             uteModuleLocalRingtoneStopRing();
+            uteDrvMotorStop();
 #endif
             break;
 
