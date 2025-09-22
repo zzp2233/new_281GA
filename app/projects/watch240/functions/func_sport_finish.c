@@ -1508,7 +1508,7 @@ compo_form_t *func_sport_finish_form_create(void)
         compo_textbox_set(textbox, txt_buf);
 
         shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
-        compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,316 + TXT_SPACING * index_space,320,1);
+        compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,316 + 27 + TXT_SPACING * index_space,320,1);
         compo_shape_set_color(shape, make_color(0x33,0x33,0x33));
 
         /**********************************************最小配速*******************************************************/
@@ -1565,7 +1565,7 @@ compo_form_t *func_sport_finish_form_create(void)
         compo_textbox_set(textbox, txt_buf);
 
         shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
-        compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,316 + TXT_SPACING * index_space,320,1);
+        compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,316 + 27 + TXT_SPACING * index_space,320,1);
         compo_shape_set_color(shape, make_color(0x33,0x33,0x33));
 
         if((sport_type == MULTIPLE_DATA) || (sport_type == LESS_DATA))
