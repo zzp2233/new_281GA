@@ -141,10 +141,10 @@ static compo_form_t* set_time_list_creat(void)
         compo_textbox_set_forecolor(txt,idx==COMPO_ID_TXT_3 ? COLOR_WHITE : COLOR_GRAY);
     }
 
-    compo_textbox_t *txt = compo_textbox_create_for_page(frm,page,strlen(i18n[STR_MIN]));
+    compo_textbox_t *txt = compo_textbox_create_for_page(frm,page,strlen(i18n[STR_MINUTE]));
     compo_textbox_set_align_center(txt,false);
     compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X + 60,SPORT_TIME_TXT_Y[2]);
-    compo_textbox_set(txt,i18n[STR_MIN]);
+    compo_textbox_set(txt,i18n[STR_MINUTE]);
 
     compo_button_t * btn_min = compo_button_create(frm);///分钟滑动按钮
     compo_button_set_location(btn_min,GUI_SCREEN_CENTER_X,75+252/2,200,252);
