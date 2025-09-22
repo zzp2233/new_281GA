@@ -55,7 +55,7 @@
 - checked: false
   text: "hu_rHU \u5308\u7259\u5229\u8BED(\u5308\u7259\u5229\uFF09"
   xid: 21
-- checked: false
+- checked: true
   text: "in_rID \u5370\u5EA6\u5C3C\u897F\u4E9A\u8BED(\u5370\u5EA6\u5C3C\u897F\u4E9A\
     \uFF09"
   xid: 22
@@ -107,7 +107,7 @@
 - checked: false
   text: "tl_rPH \u5854\u52A0\u8DEF\u8BED(\u83F2\u5F8B\u5BBE\uFF09"
   xid: 43
-- checked: false
+- checked: true
   text: "fa_rIR \u6CE2\u65AF\u8BED(\u4F0A\u6717\uFF09"
   xid: 44
 - checked: false

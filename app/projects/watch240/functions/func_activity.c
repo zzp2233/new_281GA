@@ -2282,7 +2282,7 @@ compo_form_t *func_activity_form_create(void)
     tft_set_temode(0);
 ///新建窗体和背景
     compo_form_t *frm = compo_form_create(true);
-    char txt_buf[20];
+    char txt_buf[100];
     uint32_t totalStepCnt = 0;
     uint32_t totalStepCnt_handle = 0;
     uteModuleSportGetCurrDayStepCnt(&totalStepCnt,NULL,NULL);
@@ -2549,7 +2549,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, txt_buf);
 
-    textbox = compo_textbox_create(frm, 10);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_GOAL]) + 2);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_right_align(textbox,true);
     compo_textbox_set_location(textbox,125 - 150 / 2,181 + GUI_SCREEN_HEIGHT * 2,150,50);
@@ -2629,7 +2629,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, txt_buf);
 
-    textbox = compo_textbox_create(frm, 10);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_GOAL]) + 2);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_right_align(textbox,true);
     compo_textbox_set_location(textbox,125 - 150 / 2,181 + GUI_SCREEN_HEIGHT * 2 + STEP_Y,150,50);
@@ -2711,7 +2711,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set_alpha(textbox, 125);
     compo_textbox_set(textbox, txt_buf);
 
-    textbox = compo_textbox_create(frm, 10);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_GOAL]) + 2);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_right_align(textbox,true);
     compo_textbox_set_location(textbox,125 - 150 / 2,181 + GUI_SCREEN_HEIGHT * 2 + STEP_Y*2,150,50);
