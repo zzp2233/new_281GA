@@ -720,16 +720,37 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
                 compo_cardbox_text_set_align_center(card, 2, false);
                 compo_cardbox_text_set_location(card, 2, (18 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 66-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-                compo_cardbox_text_set(card, 2, "°C");
+                if(displayInfo.isFahrenheit)    //是否为华氏度
+                {
+                    compo_cardbox_text_set(card, 2, "°F");
+                }
+                else
+                {
+                    compo_cardbox_text_set(card, 2, "°C");
+                }
 
                 memset(tmp, 0, sizeof(tmp));
                 if (weater_data.DayWeather[0] != WEATHER_TYPE_UNKNOWN)
                 {
-                    snprintf(tmp, sizeof(tmp), "%d/%d°C", tempe_max, tempe_min);
+                    if(displayInfo.isFahrenheit)    //是否为华氏度
+                    {
+                        snprintf(tmp, sizeof(tmp), "%d/%d°F", tempe_max, tempe_min);
+                    }
+                    else
+                    {
+                        snprintf(tmp, sizeof(tmp), "%d/%d°C", tempe_max, tempe_min);
+                    }
                 }
                 else
                 {
-                    snprintf(tmp, sizeof(tmp), "--/--°C");
+                    if(displayInfo.isFahrenheit)    //是否为华氏度
+                    {
+                        snprintf(tmp, sizeof(tmp), "--/--°F");
+                    }
+                    else
+                    {
+                        snprintf(tmp, sizeof(tmp), "--/--°C");
+                    }
                 }
                 compo_cardbox_text_set_align_center(card, 3, false);
                 compo_cardbox_text_set_location(card, 3, 18 - CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
