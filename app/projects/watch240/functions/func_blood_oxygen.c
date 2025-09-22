@@ -2361,7 +2361,7 @@ static void func_blood_oxygen_process(void)
     }
     else
     {
-        if (uteModuleBloodoxygenIsTesting() && f_bo->blood_oxygen_state != BO_STA_TESTING)
+        if (uteModuleBloodoxygenIsTesting() && !uteModuleBloodoxygenIsBloodOxygenAutoTesting() && f_bo->blood_oxygen_state != BO_STA_TESTING)
         {
             f_bo->blood_oxygen_state = BO_STA_TESTING;
             func_blood_oxygen_layout_init(f_bo->blood_oxygen_state);
@@ -2500,7 +2500,7 @@ static void func_blood_oxygen_enter(void)
 //退出血氧功能
 static void func_blood_oxygen_exit(void)
 {
-    if (uteModuleBloodoxygenIsTesting())
+    if (uteModuleBloodoxygenIsTesting() && !uteModuleBloodoxygenIsBloodOxygenAutoTesting())
     {
         uteModuleBloodoxygenStopSingleTesting();///关闭测试
     }

@@ -259,6 +259,14 @@ void uteModuleHeartEverySecond(void)
                 isNeedAutoTest = false;
             }
         }
+        else if (uteModuleHeartGetWorkMode() == HR_WORK_MODE_HR && isNeedAutoTest && !uteModuleHeartData.isAutoTestFlag)
+        {
+            if (uteModuleHeartData.heartValue > 0 && uteModuleHeartData.heartValue < 0xff)
+            {
+                isNeedAutoTest = false;
+                uteModuleHeartAutoSaveHeartData();
+            }
+        }
 
         if(uteModuleHeartData.isAutoTestFlag)
         {
