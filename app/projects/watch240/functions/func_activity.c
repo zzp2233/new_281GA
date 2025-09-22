@@ -2412,7 +2412,7 @@ compo_form_t *func_activity_form_create(void)
     compo_setid(textbox,KCAL_TXT_VALUE_ID);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",totalStepCnt);//步数
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",totalStepCnt);//步数
     textbox = compo_textbox_create(frm, 10);
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2469,7 +2469,7 @@ compo_form_t *func_activity_form_create(void)
 
     /*步数数据*/
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",totalStepCnt);///步数数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",totalStepCnt);///步数数据
     textbox = compo_textbox_create(frm, 10);
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2518,7 +2518,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set(textbox, i18n[STR_STEPS]);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",totalStepCnt);///步数数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",totalStepCnt);///步数数据
     textbox = compo_textbox_create(frm, 10);
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2539,7 +2539,7 @@ compo_form_t *func_activity_form_create(void)
     uint32_t step_date[24];
     uint32_t setp_y = uteModuleSportLoadTodayEveryHourStepHistoryData(step_date);
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",setp_y);///目标数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",setp_y);///目标数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_24_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2558,7 +2558,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set(textbox, txt_buf);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",target_step);///目标数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",target_step);///目标数据
     textbox = compo_textbox_create(frm, 10);
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_32_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2569,7 +2569,7 @@ compo_form_t *func_activity_form_create(void)
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_BG_DATE_BIN);
     compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 451 + GUI_SCREEN_HEIGHT + 168 / 2);
 
-    compo_chartbox_t*chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 24);///图表内的柱形图
+    compo_chartbox_t*chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC_U, 24);///图表内的柱形图
     compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X + 10,446 + GUI_SCREEN_HEIGHT + 168 / 2,336,113);
     compo_chartbox_set_pixel(chart, 1);
 #if STEP_DEBUG
@@ -2638,7 +2638,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set(textbox, txt_buf);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",target_kcal);///目标数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",target_kcal);///目标数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_32_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2649,7 +2649,7 @@ compo_form_t *func_activity_form_create(void)
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_BG_DATE_BIN);
     compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 451 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y);
 
-    chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 24);///图表内的柱形图
+    chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC_U, 24);///图表内的柱形图
     compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X + 10,446 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y,336,113);
     compo_chartbox_set_pixel(chart, 1);
 
@@ -2719,7 +2719,7 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_set(textbox, txt_buf);
 
     memset(txt_buf,0,sizeof(txt_buf));
-    snprintf((char *)txt_buf, sizeof(txt_buf),"%d",tag_time);///目标数据
+    snprintf((char *)txt_buf, sizeof(txt_buf),"%ld",tag_time);///目标数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_32_BIN);
     compo_textbox_set_align_center(textbox, false);
@@ -2730,7 +2730,7 @@ compo_form_t *func_activity_form_create(void)
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_BG_DATE_BIN);
     compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 451 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y*2);
 
-    chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 24);///图表内的柱形图
+    chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC_U, 24);///图表内的柱形图
     compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X + 10,446 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y*2,336,113);
     compo_chartbox_set_pixel(chart, 1);
 

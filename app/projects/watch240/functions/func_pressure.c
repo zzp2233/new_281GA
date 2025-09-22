@@ -463,7 +463,7 @@ compo_form_t *func_pressure_form_create(void)
     compo_button_set_visible(btn, !isWoking);
     compo_setid(btn,COMPO_ID_BTN_START);
 
-    picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_ABOUT_BIN);//////关于
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_7_SPO2_ABOUT_BIN);//////关于
     compo_picturebox_set_pos(picbox,180 + 30 / 2,75 + 30 / 2);
     compo_picturebox_set_visible(picbox,!isWoking);
     compo_setid(picbox,COMPO_ID_ABOUT_PIC);
@@ -544,7 +544,7 @@ compo_form_t *func_pressure_form_create(void)
     compo_textbox_set(textbox,i18n[STR_NO_DATA]);
     compo_setid(textbox,COMPO_ID_TXT_NODATE);
 
-    compo_chartbox_t* chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 24);///图表内的柱形图
+    compo_chartbox_t* chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC_U, 24);///图表内的柱形图
     compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X,193 + 125 / 2,312,125);
     compo_chartbox_set_pixel(chart, 1);
     widget_set_visible(chart->chart,!isWoking);
@@ -623,11 +623,14 @@ compo_form_t *func_pressure_form_create(void)
 }
 static void func_press_date_refresh(void)
 {
-    uint8_t max_val= uteModuleEmotionPressureGetEmotionPressureMaxValue();
-    uint8_t min_val= uteModuleEmotionPressureGetEmotionPressureMinValue();
-
     u8 Pressure_val = uteModuleEmotionPressureGetPressureValue();
     bool press_vaule_flage = (Pressure_val!=255 && Pressure_val) ? true :false;
+
+    uint8_t test_date[24];
+    bool had_date = uteModuleEmotionPressureGetTodayPressureHistoryData(test_date, 24);
+
+    uint8_t max_val= uteModuleEmotionPressureGetEmotionPressureMaxValue();
+    uint8_t min_val= uteModuleEmotionPressureGetEmotionPressureMinValue();
 
     compo_textbox_t *text_value = compo_getobj_byid(COMPO_ID_TXT_VALUE);
     compo_textbox_t *max_value = compo_getobj_byid(COMPO_ID_MAX_VLA);
@@ -678,8 +681,6 @@ static void func_press_date_refresh(void)
     }
     compo_textbox_set(min_value,txt_buf);
 
-    uint8_t test_date[24];
-    bool had_date = uteModuleEmotionPressureGetTodayPressureHistoryData(test_date, 24);
 #if DATE_DEBUG
     for (int i=0; i<24; i++)
     {
@@ -904,6 +905,7 @@ static void func_pressure_button_click(void)
             uteModuleEmotionPressureStartSingleTesting(false);
             f_pressure->press_state = PRESS_STA_TESTING;
             func_press_layout_init(f_pressure->press_state);
+            f_pressure->tick = tick_get();
             break;
     }
 
@@ -914,47 +916,45 @@ static void func_pressure_refresh(void)
 {
     f_pressure_t *f_pressure = (f_pressure_t *)func_cb.f_cb;
     static int time_count = 0;
-    compo_picturebox_t * picbox_gif = compo_getobj_byid(COMPO_ID_PIC_GIF);
-    if(tick_check_expire(f_pressure->tick, 100))
+    compo_picturebox_t *picbox_gif = compo_getobj_byid(COMPO_ID_PIC_GIF);
+    if (tick_check_expire(f_pressure->tick, 100))
     {
         f_pressure->tick = tick_get();
-        int heart_value = (uteModuleHeartGetHeartValue() == 255) ? 0 : uteModuleHeartGetHeartValue();
-        if(f_pressure->press_state == PRESS_STA_TESTING)
+        if (f_pressure->press_state == PRESS_STA_TESTING)
         {
             time_count++;
             compo_picturebox_cut(picbox_gif, time_count % 16, 16);
-            if(!uteModuleEmotionPressureIsWear() && !uteModuleEmotionPressureIsTesting())
-            {
-                uteModuleEmotionPressureStartSingleTesting(false);
-            }
-            if (!uteModuleEmotionPressureIsWear() && time_count / 10 > 0)
+            if (!uteModuleEmotionPressureIsWear() && !uteModuleEmotionPressureIsTesting())
             {
                 time_count = 0;
                 f_pressure->press_state = PRESS_STA_UNWEAR;
-                uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
-                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 1);
                 func_press_layout_init(f_pressure->press_state);
             }
-            else if (time_count / 10 > TIME_OUT * 2 && !heart_value)
+            else if (!uteModuleEmotionPressureIsTesting() && uteModuleEmotionPressureGetStopReasion() == EP_STOP_REASION_TIMEOUT)
             {
                 time_count = 0;
                 f_pressure->press_state = PRESS_STA_FAIL;
-                uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
-                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 1);
                 func_press_layout_init(f_pressure->press_state);
             }
-            else if(time_count / 10 >= TIME_OUT && heart_value)
+            else if (!uteModuleEmotionPressureIsTesting() && uteModuleEmotionPressureGetStopReasion() == EP_STOP_REASION_SUCCESS)
             {
                 time_count = 0;
-                uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_SUCCESS);
-                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 2);
+                f_pressure->press_state = PRESS_STA_SUCCSEE;
+                func_press_layout_init(f_pressure->press_state);
+            }
+            else if (!uteModuleEmotionPressureIsTesting())
+            {
+                time_count = 0;
                 f_pressure->press_state = PRESS_STA_SUCCSEE;
                 func_press_layout_init(f_pressure->press_state);
             }
         }
         else
         {
-            if(uteModuleEmotionPressureIsTesting())
+            if (uteModuleEmotionPressureIsTesting() && !uteModuleEmotionPressureIsEmotionPressureAutoTesting())
             {
                 f_pressure->press_state = PRESS_STA_TESTING;
                 func_press_layout_init(f_pressure->press_state);
@@ -2380,7 +2380,7 @@ static void func_pressure_exit(void)
     {
         func_free(f_pressure->ptm);
     }
-    if(uteModuleEmotionPressureIsTesting())
+    if(uteModuleEmotionPressureIsTesting() && !uteModuleEmotionPressureIsEmotionPressureAutoTesting())
     {
         uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
     }

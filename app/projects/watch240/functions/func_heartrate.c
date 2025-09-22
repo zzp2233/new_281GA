@@ -786,7 +786,7 @@ compo_form_t *func_heartrate_form_create(void)
 
     uint8_t heart_week_date[7];
     uteModuleHeartrGetWeekDayStaticHeartData(heart_week_date);///获取心率
-    chart = compo_chartbox_create(frm, CHART_TYPE_BAR, 7);///图表内的柱形图
+    chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC_U, 7);///图表内的柱形图
     compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X,570 + 124 / 2,318,126);
     compo_chartbox_set_pixel(chart, 1);
     compo_setid(chart,COMPO_ID_TXT_CHART);

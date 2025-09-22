@@ -445,7 +445,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
     compo_button_set_visible(btn, !isWoking);
     compo_setid(btn,COMPO_ID_BTN_START);
 
-    picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_ABOUT_BIN);//////关于
+    picbox = compo_picturebox_create(frm, UI_BUF_I341001_7_SPO2_ABOUT_BIN);//////关于
     compo_picturebox_set_pos(picbox,212 + 30 / 2,75 + 30 / 2);
     compo_picturebox_set_visible(picbox,!isWoking);
     compo_setid(picbox,COMPO_ID_ABOUT_PIC);
@@ -532,8 +532,8 @@ compo_form_t *func_blood_oxygen_form_create(void)
     compo_textbox_set(textbox,i18n[STR_NO_DATA]);
     compo_setid(textbox,COMPO_ID_TXT_NODATE);
 
-    compo_chartbox_t* chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC, 24);///图表内的柱形图
-    compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X,193 + 125 / 2,312,125);
+    compo_chartbox_t* chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC_U, 24);///图表内的柱形图
+    compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X, 194 + 124 / 2, 312, 124);
     compo_chartbox_set_pixel(chart, 1);
     widget_set_visible(chart->chart,!isWoking);
     compo_setid(chart,COMPO_ID_CHART_VALUE);
@@ -544,7 +544,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
     for (int i=0; i<24; i++)
     {
         chart_info.x = i*chart_info.width + i*7;
-        chart_info.height = oxygen_date[i]*1.25;///心率数据转换为柱形条显示数据
+        chart_info.height = oxygen_date[i]*1.24;///心率数据转换为柱形条显示数据
         compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x88,0x24));
     }
 
