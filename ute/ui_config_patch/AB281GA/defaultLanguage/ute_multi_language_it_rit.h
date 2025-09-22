@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 意大利语(意大利）
 *@author
-*@date   2025-09-18 20:43:22
+*@date   2025-09-22 09:54:02
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
