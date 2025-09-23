@@ -23,7 +23,7 @@ typedef struct f_women_health_t_
     u32 res_addr;
     u8  state;
     bool open_flag;
-    u32 tick;
+    //u32 tick;
 } f_women_health_t;
 
 enum
@@ -187,200 +187,208 @@ static point_t func_women_health_get_btn_pos(uint16_t id)
 
 void func_women_health_update(void)
 {
-    ute_module_systemtime_time_t time;
-    uteModuleSystemtimeGetTime(&time);
-    ute_menstrual_cycle_param_t periodParam;
-    uteModuleMenstrualCycleGetParam(&periodParam);
-    //test start
-    int display_year = (total_month - 1) / 12;
-    int display_month = (total_month - 1) % 12 + 1;
-    int year_high = periodParam.lastTimestamp[0] << 8;
-    int menstual_year = year_high + periodParam.lastTimestamp[1];
-    uint16_t mon_day_count = uteModuleMenstrualCycleJudgeMonthDay(display_year, display_month);
-    uint8_t week_day = uteModuleMenstrualCycleWeekDay(display_year, display_month);
-    int day = current_checked_btn_id + 1 - COMPO_ID_BTN_DATE;
-    int diffDays = uteModuleMenstrualCycleGetDiffDay(menstual_year, periodParam.lastTimestamp[2], periodParam.lastTimestamp[3],display_year,display_month,day);
-    if (diffDays >= - week_day - 1)
+    if (uteModuleMenstrualCycleIsOpen())
     {
-        diffDays = diffDays % periodParam.cycleDays + 1;
-    }
-    else
-    {
-        diffDays = (periodParam.cycleDays - (abs(diffDays) % periodParam.cycleDays)) % periodParam.cycleDays + 1;
-    }
-    uint16_t mon_day_count_btn_id = mon_day_count - 1 + COMPO_ID_BTN_DATE;
-
-    compo_textbox_t* period_txt = compo_getobj_byid(COMPO_ID_PERIOD_TEXT);          //易孕期、月经期文本
-    compo_textbox_t* date_txt = compo_getobj_byid(COMPO_ID_PERIOD_DATE_TEXT);       //第X天 文本
-    compo_textbox_t* date_next_txt = compo_getobj_byid(COMPO_ID_PERIOD_DATE_NEXT_TEXT); //距离XX期X天 文本
-
-    compo_textbox_t* no_data_text = compo_getobj_byid(COMPO_ID_NO_DATA_TEXT);
-    compo_textbox_t* sync_data_text = compo_getobj_byid(COMPO_ID_SYNC_DATA_TEXT);
-    if (func_cb.sta != FUNC_WOMEN_HEALTH)
-    {
-        //printf("[error] func_cb.sta != FUNC_WOMEN_HEALTH\n");
-        return;
-    }
-
-    if (current_checked_btn_id >= COMPO_ID_BTN_DATE && current_checked_btn_id < COMPO_ID_BTN_DATE + mon_day_count)
-    {
-        ;
-    }
-    else
-    {
-        //printf("[error] current_checked_btn_id err:%d",current_checked_btn_id);
-        return;
-    }
-
-    //文本描述更新
-    if (periodParam.keepDays == 0 || periodParam.lastTimestamp[3] == 0 || periodParam.cycleDays < 28 || !uteModuleMenstrualCycleIsOpen())
-    {
-        compo_textbox_set_visible(no_data_text, true);
-        compo_textbox_set_visible(sync_data_text, true);
-    }
-    else
-    {
-        for(u8 i = 0; i < mon_day_count; i++)
+        ute_module_systemtime_time_t time;
+        uteModuleSystemtimeGetTime(&time);
+        ute_menstrual_cycle_param_t periodParam;
+        uteModuleMenstrualCycleGetParam(&periodParam);
+        //test start
+        int display_year = (total_month - 1) / 12;
+        int display_month = (total_month - 1) % 12 + 1;
+        int year_high = periodParam.lastTimestamp[0] << 8;
+        int menstual_year = year_high + periodParam.lastTimestamp[1];
+        uint16_t mon_day_count = uteModuleMenstrualCycleJudgeMonthDay(display_year, display_month);
+        uint8_t week_day = uteModuleMenstrualCycleWeekDay(display_year, display_month);
+        int day = current_checked_btn_id + 1 - COMPO_ID_BTN_DATE;
+        int diffDays = uteModuleMenstrualCycleGetDiffDay(menstual_year, periodParam.lastTimestamp[2], periodParam.lastTimestamp[3],display_year,display_month,day);
+        if (diffDays >= - week_day - 1)
         {
-            u8 state = uteModuleMenstrualCycleGetStatusByTime(display_year,display_month,i+1);
-            compo_button_t *btn = compo_getobj_byid(COMPO_ID_BTN_DATE + i);
-//         1,月经期; 2,排卵期; 3,排卵日; 4,安全期1; 5,安全期2;
-            switch(state)
-            {
-                case 1:
-                    compo_button_set_bgimg(btn, UI_MENSTRUAL_PERIOD_RES);
-                    break;
-                case 2:
-                case 3:
-                    compo_button_set_bgimg(btn, UI_FERTILE_PERIOD_RES);
-                    break;
-                case 4:
-                case 5:
-                    break;
-            }
-        }
-
-        char tmp_buf[128] = {0};
-        char tmp_buf_number[10] = {0};
-        compo_textbox_set_forecolor(period_txt, COLOR_WHITE);
-        compo_textbox_set_forecolor(date_txt, COLOR_WHITE);
-        compo_textbox_set_forecolor(date_next_txt, COLOR_WHITE);
-
-        if((diffDays > periodParam.keepDays) && (diffDays <= (periodParam.cycleDays - 19)))
-        {
-            memset(tmp_buf, 0, sizeof(tmp_buf));
-            memset(tmp_buf_number,0,sizeof(tmp_buf_number));
-            snprintf(tmp_buf_number,sizeof(tmp_buf_number),"%d",(periodParam.cycleDays - 19) - diffDays + 1);
-            uteModuleCharencodeReplaceSubString( i18n[STR_DAYS_TO_FERTILE_WINDOWS],tmp_buf,"##",tmp_buf_number);
-            compo_textbox_set(date_txt, tmp_buf);
-            compo_textbox_set_forecolor(date_txt, make_color(145,108,252));
-            compo_textbox_set_visible(date_txt, true);
-            compo_textbox_set(period_txt, " ");
-            compo_textbox_set_visible(period_txt, false);
-            compo_textbox_set(date_next_txt, " ");
-            compo_textbox_set_visible(date_next_txt, false);
-        }
-        else if (diffDays <= periodParam.keepDays && diffDays> 0)      //当选择按钮子在 月经期区域时
-        {
-            compo_textbox_set(period_txt, i18n[STR_MENSTRUAL_CYCLE]);
-            compo_textbox_set_forecolor(period_txt, make_color(253,94,181));
-            compo_textbox_set_visible(period_txt, true);
-
-            memset(tmp_buf, 0, sizeof(tmp_buf));
-            memset(tmp_buf_number,0,sizeof(tmp_buf_number));
-            snprintf(tmp_buf_number,sizeof(tmp_buf_number),"%d",diffDays);
-            uteModuleCharencodeReplaceSubString( i18n[STR_DAY],tmp_buf,"##",tmp_buf_number);
-            compo_textbox_set(date_txt, tmp_buf);
-            compo_textbox_set_visible(date_txt, true);
-
-            memset(tmp_buf, 0, sizeof(tmp_buf));
-            memset(tmp_buf_number,0,sizeof(tmp_buf_number));
-            snprintf(tmp_buf_number,sizeof(tmp_buf_number),"%d",(periodParam.cycleDays - 19) - diffDays + 1);
-            uteModuleCharencodeReplaceSubString( i18n[STR_DAYS_TO_FERTILE_WINDOWS],tmp_buf,"##",tmp_buf_number);
-            compo_textbox_set(date_next_txt, tmp_buf);
-            compo_textbox_set_visible(date_next_txt, true);
-            compo_textbox_set_location(date_next_txt, GUI_SCREEN_CENTER_X,
-                                       40*4 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
-                                       GUI_SCREEN_WIDTH-30, widget_text_get_height());
-
-        }
-        else if ((diffDays > (periodParam.cycleDays - 19)) && (diffDays <= (periodParam.cycleDays - 9)))
-        {
-            compo_textbox_set(period_txt, i18n[STR_PREGNANCY]);
-            compo_textbox_set_forecolor(period_txt, make_color(145,108,252));
-            compo_textbox_set_visible(period_txt, true);
-
-            memset(tmp_buf, 0, sizeof(tmp_buf));
-            memset(tmp_buf_number,0,sizeof(tmp_buf_number));
-            snprintf(tmp_buf_number,sizeof(tmp_buf_number),"%d",diffDays - (periodParam.cycleDays - 19));
-            uteModuleCharencodeReplaceSubString( i18n[STR_DAY],tmp_buf,"##",tmp_buf_number);
-
-            compo_textbox_set(date_txt, tmp_buf);
-            compo_textbox_set_visible(date_txt, true);
-
-            memset(tmp_buf, 0, sizeof(tmp_buf));
-            memset(tmp_buf_number,0,sizeof(tmp_buf_number));
-            snprintf(tmp_buf_number,sizeof(tmp_buf_number),"%d",periodParam.cycleDays - (diffDays) + 1);
-            uteModuleCharencodeReplaceSubString( i18n[STR_DAYS_TO_NEXT_PERIOD],tmp_buf,"##",tmp_buf_number);
-
-            compo_textbox_set(date_next_txt, tmp_buf);
-            compo_textbox_set_visible(date_next_txt, true);
-            compo_textbox_set_location(date_next_txt, GUI_SCREEN_CENTER_X,
-                                       40*4 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
-                                       GUI_SCREEN_WIDTH-30, widget_text_get_height());
-
-        }
-        else if(diffDays > (periodParam.cycleDays - 9) && (diffDays <= periodParam.cycleDays))
-        {
-            memset(tmp_buf, 0, sizeof(tmp_buf));
-            memset(tmp_buf_number,0,sizeof(tmp_buf_number));
-            snprintf(tmp_buf_number,sizeof(tmp_buf_number),"%d",periodParam.cycleDays - (diffDays) + 1);
-            uteModuleCharencodeReplaceSubString( i18n[STR_DAYS_TO_NEXT_PERIOD],tmp_buf,"##",tmp_buf_number);
-
-            compo_textbox_set(date_next_txt, tmp_buf);
-            compo_textbox_set_visible(date_next_txt, true);
-            compo_textbox_set_forecolor(date_next_txt, make_color(255, 87, 165));
-            compo_textbox_set_location(date_next_txt, GUI_SCREEN_CENTER_X,
-                                       40*3 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
-                                       GUI_SCREEN_WIDTH-30, widget_text_get_height());
-            compo_textbox_set_visible(date_txt, false);
-            compo_textbox_set_visible(period_txt, false);
+            diffDays = diffDays % periodParam.cycleDays + 1;
         }
         else
         {
-            memset(tmp_buf, 0, sizeof(tmp_buf));
-            memset(tmp_buf_number,0,sizeof(tmp_buf_number));
-            snprintf(tmp_buf_number,sizeof(tmp_buf_number),"%d",1 - diffDays);
-            uteModuleCharencodeReplaceSubString( i18n[STR_DAYS_TO_PERIOD],tmp_buf,"##",tmp_buf_number);
-            compo_textbox_set(date_txt, tmp_buf);
-            compo_textbox_set_forecolor(date_txt, make_color(253,94,181));
-            compo_textbox_set_visible(date_txt, true);
-            compo_textbox_set(period_txt, " ");
-            compo_textbox_set_visible(period_txt, false);
-            compo_textbox_set(date_next_txt, " ");
-            compo_textbox_set_visible(date_next_txt, false);
+            diffDays = (periodParam.cycleDays - (abs(diffDays) % periodParam.cycleDays)) % periodParam.cycleDays + 1;
         }
-    }
+        uint16_t mon_day_count_btn_id = mon_day_count - 1 + COMPO_ID_BTN_DATE;
 
-    //日期文本更新
-    if (day > 0 && day <= 31)
-    {
-        ;
+        compo_textbox_t* period_txt = compo_getobj_byid(COMPO_ID_PERIOD_TEXT);          //易孕期、月经期文本
+        compo_textbox_t* date_txt = compo_getobj_byid(COMPO_ID_PERIOD_DATE_TEXT);       //第X天 文本
+        compo_textbox_t* date_next_txt = compo_getobj_byid(COMPO_ID_PERIOD_DATE_NEXT_TEXT); //距离XX期X天 文本
+
+        compo_textbox_t* no_data_text = compo_getobj_byid(COMPO_ID_NO_DATA_TEXT);
+        compo_textbox_t* sync_data_text = compo_getobj_byid(COMPO_ID_SYNC_DATA_TEXT);
+        if (func_cb.sta != FUNC_WOMEN_HEALTH)
+        {
+            //printf("[error] func_cb.sta != FUNC_WOMEN_HEALTH\n");
+            return;
+        }
+
+        if (current_checked_btn_id >= COMPO_ID_BTN_DATE && current_checked_btn_id < COMPO_ID_BTN_DATE + mon_day_count)
+        {
+            ;
+        }
+        else
+        {
+            //printf("[error] current_checked_btn_id err:%d",current_checked_btn_id);
+            return;
+        }
+
+        //文本描述更新
+        if (periodParam.keepDays == 0 || periodParam.lastTimestamp[3] == 0 || periodParam.cycleDays < 28 || !uteModuleMenstrualCycleIsOpen())
+        {
+            compo_textbox_set_visible(no_data_text, true);
+            compo_textbox_set_visible(sync_data_text, true);
+        }
+        else
+        {
+            for(u8 i = 0; i < mon_day_count; i++)
+            {
+                u8 state = uteModuleMenstrualCycleGetStatusByTime(display_year,display_month,i+1);
+                compo_button_t *btn = compo_getobj_byid(COMPO_ID_BTN_DATE + i);
+                //         1,月经期; 2,排卵期; 3,排卵日; 4,安全期1; 5,安全期2;
+                switch(state)
+                {
+                    case 1:
+                        compo_button_set_bgimg(btn, UI_MENSTRUAL_PERIOD_RES);
+                        break;
+                    case 2:
+                    case 3:
+                        compo_button_set_bgimg(btn, UI_FERTILE_PERIOD_RES);
+                        break;
+                    case 4:
+                    case 5:
+                        break;
+                }
+            }
+
+            char tmp_buf[128] = {0};
+            char tmp_buf_number[10] = {0};
+            compo_textbox_set_forecolor(period_txt, COLOR_WHITE);
+            compo_textbox_set_forecolor(date_txt, COLOR_WHITE);
+            compo_textbox_set_forecolor(date_next_txt, COLOR_WHITE);
+
+            if((diffDays > periodParam.keepDays) && (diffDays <= (periodParam.cycleDays - 19)))
+            {
+                memset(tmp_buf, 0, sizeof(tmp_buf));
+                memset(tmp_buf_number,0,sizeof(tmp_buf_number));
+                snprintf(tmp_buf_number,sizeof(tmp_buf_number),"%d",(periodParam.cycleDays - 19) - diffDays + 1);
+                uteModuleCharencodeReplaceSubString( i18n[STR_DAYS_TO_FERTILE_WINDOWS],tmp_buf,"##",tmp_buf_number);
+                compo_textbox_set(date_txt, tmp_buf);
+                compo_textbox_set_forecolor(date_txt, make_color(145,108,252));
+                compo_textbox_set_visible(date_txt, true);
+                compo_textbox_set(period_txt, " ");
+                compo_textbox_set_visible(period_txt, false);
+                compo_textbox_set(date_next_txt, " ");
+                compo_textbox_set_visible(date_next_txt, false);
+            }
+            else if (diffDays <= periodParam.keepDays && diffDays> 0)      //当选择按钮子在 月经期区域时
+            {
+                compo_textbox_set(period_txt, i18n[STR_MENSTRUAL_CYCLE]);
+                compo_textbox_set_forecolor(period_txt, make_color(253,94,181));
+                compo_textbox_set_visible(period_txt, true);
+
+                memset(tmp_buf, 0, sizeof(tmp_buf));
+                memset(tmp_buf_number,0,sizeof(tmp_buf_number));
+                snprintf(tmp_buf_number,sizeof(tmp_buf_number),"%d",diffDays);
+                uteModuleCharencodeReplaceSubString( i18n[STR_DAY],tmp_buf,"##",tmp_buf_number);
+                compo_textbox_set(date_txt, tmp_buf);
+                compo_textbox_set_visible(date_txt, true);
+
+                memset(tmp_buf, 0, sizeof(tmp_buf));
+                memset(tmp_buf_number,0,sizeof(tmp_buf_number));
+                snprintf(tmp_buf_number,sizeof(tmp_buf_number),"%d",(periodParam.cycleDays - 19) - diffDays + 1);
+                uteModuleCharencodeReplaceSubString( i18n[STR_DAYS_TO_FERTILE_WINDOWS],tmp_buf,"##",tmp_buf_number);
+                compo_textbox_set(date_next_txt, tmp_buf);
+                compo_textbox_set_visible(date_next_txt, true);
+                compo_textbox_set_location(date_next_txt, GUI_SCREEN_CENTER_X,
+                                           40*4 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                                           318, 48);
+
+            }
+            else if ((diffDays > (periodParam.cycleDays - 19)) && (diffDays <= (periodParam.cycleDays - 9)))
+            {
+                compo_textbox_set(period_txt, i18n[STR_PREGNANCY]);
+                compo_textbox_set_forecolor(period_txt, make_color(145,108,252));
+                compo_textbox_set_visible(period_txt, true);
+
+                memset(tmp_buf, 0, sizeof(tmp_buf));
+                memset(tmp_buf_number,0,sizeof(tmp_buf_number));
+                snprintf(tmp_buf_number,sizeof(tmp_buf_number),"%d",diffDays - (periodParam.cycleDays - 19));
+                uteModuleCharencodeReplaceSubString( i18n[STR_DAY],tmp_buf,"##",tmp_buf_number);
+
+                compo_textbox_set(date_txt, tmp_buf);
+                compo_textbox_set_visible(date_txt, true);
+
+                memset(tmp_buf, 0, sizeof(tmp_buf));
+                memset(tmp_buf_number,0,sizeof(tmp_buf_number));
+                snprintf(tmp_buf_number,sizeof(tmp_buf_number),"%d",periodParam.cycleDays - (diffDays) + 1);
+                uteModuleCharencodeReplaceSubString( i18n[STR_DAYS_TO_NEXT_PERIOD],tmp_buf,"##",tmp_buf_number);
+
+                compo_textbox_set(date_next_txt, tmp_buf);
+                compo_textbox_set_visible(date_next_txt, true);
+                compo_textbox_set_location(date_next_txt, GUI_SCREEN_CENTER_X,
+                                           40*4 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                                           318, 48);
+
+            }
+            else if(diffDays > (periodParam.cycleDays - 9) && (diffDays <= periodParam.cycleDays))
+            {
+                memset(tmp_buf, 0, sizeof(tmp_buf));
+                memset(tmp_buf_number,0,sizeof(tmp_buf_number));
+                snprintf(tmp_buf_number,sizeof(tmp_buf_number),"%d",periodParam.cycleDays - (diffDays) + 1);
+                uteModuleCharencodeReplaceSubString( i18n[STR_DAYS_TO_NEXT_PERIOD],tmp_buf,"##",tmp_buf_number);
+
+                compo_textbox_set_visible(date_next_txt, true);
+                compo_textbox_set_forecolor(date_next_txt, make_color(255, 87, 165));
+                compo_textbox_set_location(date_next_txt, GUI_SCREEN_CENTER_X,
+                                           40*3 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                                           328, 48);
+                compo_textbox_set(date_next_txt, tmp_buf);
+                compo_textbox_set_visible(date_txt, false);
+                compo_textbox_set_visible(period_txt, false);
+            }
+            else
+            {
+                memset(tmp_buf, 0, sizeof(tmp_buf));
+                memset(tmp_buf_number,0,sizeof(tmp_buf_number));
+                snprintf(tmp_buf_number,sizeof(tmp_buf_number),"%d",1 - diffDays);
+                uteModuleCharencodeReplaceSubString( i18n[STR_DAYS_TO_PERIOD],tmp_buf,"##",tmp_buf_number);
+                compo_textbox_set(date_txt, tmp_buf);
+                compo_textbox_set_forecolor(date_txt, make_color(253,94,181));
+                compo_textbox_set_visible(date_txt, true);
+                compo_textbox_set(period_txt, " ");
+                compo_textbox_set_visible(period_txt, false);
+                compo_textbox_set(date_next_txt, " ");
+                compo_textbox_set_visible(date_next_txt, false);
+            }
+        }
+
+        //日期文本更新
+        if (day > 0 && day <= 31)
+        {
+            ;
+        }
+        else
+        {
+            printf("day error\n");
+            day = 1;
+        }
+        char date[128];
+        uint16_t current_day_week = CAL_DAY_OF_WEEK(display_year, display_month, day);
+        snprintf(date, sizeof(date), "  %02d/%02d  %s  ",display_month, day, i18n[week_txt[current_day_week]]);
+        compo_textbox_t* mon_text = compo_getobj_byid(COMPO_ID_MON_TEXT);
+        compo_textbox_set(mon_text, date);
     }
     else
     {
-        printf("day error\n");
-        day = 1;
+        compo_textbox_t *no_data_text = compo_getobj_byid(COMPO_ID_NO_DATA_TEXT);
+        compo_textbox_t *sync_data_text = compo_getobj_byid(COMPO_ID_SYNC_DATA_TEXT);
+
+        compo_textbox_set_visible(no_data_text, true);
+        compo_textbox_set_visible(sync_data_text, true);
     }
-    char date[128];
-    uint16_t current_day_week = CAL_DAY_OF_WEEK(display_year, display_month, day);
-    snprintf(date, sizeof(date), "  %02d/%02d  %s  ",display_month, day, i18n[week_txt[current_day_week]]);
-    compo_textbox_t* mon_text = compo_getobj_byid(COMPO_ID_MON_TEXT);
-    compo_textbox_set(mon_text, date);
-
 }
-
-
 
 //创建女性健康窗体
 compo_form_t *func_women_health_form_create(void)
@@ -474,20 +482,22 @@ compo_form_t *func_women_health_form_create(void)
                               month_txt_wid/4, widget_text_get_height()*2);
 
     //没有更新文本
-    text = compo_textbox_create(frm, 20);
+    text = compo_textbox_create(frm, strlen(i18n[STR_LONG_TIME_NO_UP]));
     compo_textbox_set_location(text, GUI_SCREEN_CENTER_X,
                                widget_text_get_height()*2 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
-                               GUI_SCREEN_WIDTH-30, widget_text_get_height());
+                               GUI_SCREEN_WIDTH-30, 48);
     compo_textbox_set(text, i18n[STR_LONG_TIME_NO_UP]);
     compo_textbox_set_visible(text, false);
     compo_setid(text, COMPO_ID_NO_DATA_TEXT);
 
     //同步数据文本
-    text = compo_textbox_create(frm, 100);
+    text = compo_textbox_create(frm, strlen(i18n[STR_PLEASE_APP_DATA]));
     compo_textbox_set_multiline(text, true);
+    widget_text_set_ellipsis(text->txt, false);
+    compo_textbox_set_align_center_top(text, true);
     compo_textbox_set_location(text, GUI_SCREEN_CENTER_X,
-                               10 + widget_text_get_height()*3/2 + widget_text_get_height()*2 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
-                               GUI_SCREEN_WIDTH - 30, widget_text_get_height()*3+5);
+                               30 + widget_text_get_height()*3/2 + widget_text_get_height()*2 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                               GUI_SCREEN_WIDTH - 30, 110);
     compo_textbox_set(text, i18n[STR_PLEASE_APP_DATA]);
     compo_textbox_set_visible(text, false);
     compo_setid(text, COMPO_ID_SYNC_DATA_TEXT);
@@ -496,7 +506,7 @@ compo_form_t *func_women_health_form_create(void)
     text = compo_textbox_create(frm, 100);
     compo_textbox_set_location(text, GUI_SCREEN_CENTER_X,
                                40*2 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
-                               GUI_SCREEN_WIDTH-30, widget_text_get_height());
+                               GUI_SCREEN_WIDTH-30, 48);
     compo_textbox_set_visible(text, false);
     // compo_textbox_set(text, "易孕期");      //test
     compo_setid(text, COMPO_ID_PERIOD_TEXT);
@@ -506,7 +516,7 @@ compo_form_t *func_women_health_form_create(void)
     text = compo_textbox_create(frm, 20);
     compo_textbox_set_location(text, GUI_SCREEN_CENTER_X,
                                40*3 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
-                               GUI_SCREEN_WIDTH-30, widget_text_get_height());
+                               GUI_SCREEN_WIDTH-30, 48);
     // compo_textbox_set(text, "第x天");           //test
     compo_textbox_set_visible(text, false);
     compo_setid(text, COMPO_ID_PERIOD_DATE_TEXT);
@@ -515,9 +525,10 @@ compo_form_t *func_women_health_form_create(void)
     text = compo_textbox_create(frm, 100);
     compo_textbox_set_location(text, GUI_SCREEN_CENTER_X,
                                40*4 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
-                               GUI_SCREEN_WIDTH-30, widget_text_get_height());
+                               318, 48);
     // compo_textbox_set(text, "距离xx期x天");     //test
     compo_textbox_set_visible(text, false);
+    widget_text_set_ellipsis(text->txt, false);
     compo_setid(text, COMPO_ID_PERIOD_DATE_NEXT_TEXT);
 
 
@@ -827,9 +838,9 @@ static void func_women_health_process(void)
 {
     f_women_health_t *f_women_health = (f_women_health_t*)func_cb.f_cb;
     static u8 cycle_temp[7] = {0};
-    if (tick_check_expire(f_women_health->tick, 100))
+    //if (tick_check_expire(f_women_health->tick, 100))
     {
-        f_women_health->tick = tick_get();
+        //f_women_health->tick = tick_get();
         ute_menstrual_cycle_param_t periodParam;
         uteModuleMenstrualCycleGetParam(&periodParam);
         u8 crc = memcmp(&periodParam,cycle_temp,sizeof(cycle_temp));
@@ -903,9 +914,9 @@ static void func_women_health_enter(void)
     total_month = time.year *12 + time.month;
     func_cb.frm_main = func_women_health_form_create();
 
-    f_women_health_t *f_women_health = (f_women_health_t*)func_cb.f_cb;
-    uteModuleMenstrualCycleGetStatus(&f_women_health->state);
-    f_women_health->open_flag = uteModuleMenstrualCycleIsOpen();
+//    f_women_health_t *f_women_health = (f_women_health_t*)func_cb.f_cb;
+//    uteModuleMenstrualCycleGetStatus(&f_women_health->state);
+//    f_women_health->open_flag = uteModuleMenstrualCycleIsOpen();
 
 }
 
