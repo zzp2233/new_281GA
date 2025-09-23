@@ -327,6 +327,8 @@ uint8_t comArray[UTE_MODULE_NOTIFY_SAVE_CNT] = {0};
 uint8_t comArray_val;
 u8 sametype_cnt;
 
+extern const f_cover_detail_msg_item_t tbl_cover_detail_msg_item[];
+
 //创建消息窗体
 compo_form_t *func_message_form_create(void)
 {
@@ -498,10 +500,11 @@ compo_form_t *func_message_form_create(void)
         widget_text_set_wordwrap(cardbox->text[1], true);
         widget_text_set_ellipsis(cardbox->text[1], true);
 
-        textbox = compo_textbox_create_for_page(frm, cardbox->page, strlen(i18n[func_cover_get_str_idx(MSGBOX_MSG_TYPE_DETAIL)]));
+        uint8_t type = ute_msg->historyNotify[msgtype_show[u]].type;
+        textbox = compo_textbox_create_for_page(frm, cardbox->page, strlen(i18n[tbl_cover_detail_msg_item[type].str_idx]));
         compo_textbox_set_location(textbox, message_card[0].pic_x + 28, message_card[0].pic_y - 16 + y_offer, 110, 48);
         compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set(textbox, i18n[func_cover_get_str_idx(MSGBOX_MSG_TYPE_DETAIL)]);
+        compo_textbox_set(textbox, i18n[tbl_cover_detail_msg_item[type].str_idx]);
 
         orderSet += 1;
     }
