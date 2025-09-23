@@ -1097,6 +1097,7 @@ void uteModuleProtocolSetWeatherData(uint8_t*receive,uint8_t length)
         uteModuleSystemtimeGetTime(&data.updateTime);
         data.currDay = data.updateTime.day;
         uteModuleWeatherSetData(data);
+        uteModuleWeatherSaveData();
     }
 #if UTE_MODULE_WEATHER_CITY_NAME_NEW_SUPPORT
     else if(receive[1]==0xff)
