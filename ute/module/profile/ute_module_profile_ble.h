@@ -41,6 +41,10 @@ bool uteModuleProfileBleSendToPhone(uint8_t *data,uint8_t size);
 bool uteModuleProfileBle50SendToPhone(uint8_t *data,uint8_t size);
 void uteModuleProfileSetPublicProtocol(bool isPublic);
 bool uteModuleProfileGetPublicProtocol(void);
+#if UTE_MODULE_PROTOCOL_HANDLER_INTO_USER_TASK_SUPPORT
+void uteModuleProfileBleProtocolHandler(void);
+#endif
+
 #ifdef __cplusplus
 }
 #endif

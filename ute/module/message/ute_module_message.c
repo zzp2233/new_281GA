@@ -264,6 +264,13 @@ void uteModuleMessageUteApplicationTaskHandler(ute_task_application_message_t *m
             uteModulePlatformUpdateConnectionParamTimeoutMsgHandler();
         }
         break;
+#if UTE_MODULE_PROTOCOL_HANDLER_INTO_USER_TASK_SUPPORT
+        case MSG_TYPE_PROTOCOL_HANDLER:
+        {
+            uteModuleProfileBleProtocolHandler();
+        }
+        break;
+#endif
         default:
             UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,unknown msg,type=%d", __func__, type);
             break;

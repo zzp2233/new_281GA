@@ -3,6 +3,7 @@
 #include "ute_application_common.h"
 #include "ute_module_protocol.h"
 #include "ute_module_appbinding.h"
+#include "ute_module_message.h"
 
 #if (USE_APP_TYPE == USE_UTE_APP)
 
@@ -340,6 +341,10 @@ static int uteModuleProfileBleWriteCallback(uint16_t con_handle, uint16_t handle
     ble_cmd_cb.cmd[wptr].handle = handle;
     ble_cmd_cb.wakeup = true;
 
+#if UTE_MODULE_PROTOCOL_HANDLER_INTO_USER_TASK_SUPPORT
+    uteModulePlatformSendMsgToAppTask(MSG_TYPE_PROTOCOL_HANDLER, 0);
+#endif
+
     return 0;
 }
 
@@ -415,6 +420,48 @@ void ble_app_blue_fit_rx_callback(u8 *ptr, u16 len)
 }
 
 //----------------------------------------------------------------------------
+
+#if UTE_MODULE_PROTOCOL_HANDLER_INTO_USER_TASK_SUPPORT
+void uteModuleProfileBleProtocolHandler(void)
+{
+    if (ble_cmd_cb.cmd_rptr == ble_cmd_cb.cmd_wptr)
+    {
+        ble_cmd_cb.wakeup = false;
+        return;
+    }
+
+    u8 rptr = ble_cmd_cb.cmd_rptr & BLE_CMD_BUF_MASK;
+    ble_cmd_cb.cmd_rptr++;
+    u8 *ptr = ble_cmd_cb.cmd[rptr].buf;
+    u8 len = ble_cmd_cb.cmd[rptr].len;
+    u16 handle = ble_cmd_cb.cmd[rptr].handle;
+
+    if (handle == gatts_ute_ble_read_write_base.handle || handle == gatts_ute_ble5_read_write_base.handle
+#if UTE_SERVICE_PUBLIC_BLE_SUPPORT
+        || handle == gatts_ute_ble_public_read_write_base.handle || handle == gatts_ute_ble5_public_read_write_base.handle
+#endif
+       )
+    {
+        bool isPublic = false;
+#if UTE_SERVICE_PUBLIC_BLE_SUPPORT
+        if (handle == gatts_ute_ble_public_read_write_base.handle || handle == gatts_ute_ble5_public_read_write_base.handle)
+        {
+            isPublic = true;
+        }
+#endif
+        uteModuleProfileSetPublicProtocol(isPublic);
+        if (len > 0)
+        {
+            uteModuleProtocolFromPhone(ptr, len, isPublic);
+        }
+    }
+}
+
+void ble_app_watch_process(void)
+{
+    return;
+}
+#else
 void ble_app_watch_process(void)
 {
     if (ble_cmd_cb.cmd_rptr == ble_cmd_cb.cmd_wptr)
@@ -449,6 +496,7 @@ void ble_app_watch_process(void)
         }
     }
 }
+#endif
 
 bool ble_app_watch_need_wakeup(void)
 {
