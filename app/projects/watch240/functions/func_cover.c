@@ -7,6 +7,7 @@
 #include "ute_module_sport.h"
 #include "ute_module_systemtime.h"
 #include "ute_module_localRingtone.h"
+#include "ute_module_music.h"
 
 #define TRACE_EN    0
 
@@ -1723,13 +1724,9 @@ void gui_set_cover_index(uint8_t index)
                     }
                 }
                 snprintf(title, sizeof(title), "%02d:%02d", hour_num, alarm_p->alarmRepeat.repeatRemindMin);
-                if (bt_is_connected())//暂停音乐
+                if (!uteModuleMusicGetPlayerPaused() && bt_a2dp_profile_completely_connected()) //暂停音乐
                 {
-                    bt_music_pause();
-                }
-                else if (ble_ams_is_connected())
-                {
-                    ble_ams_remote_ctrl(AMS_REMOTE_CMD_PAUSE);
+                    uteModuleMusicCtrlPaused(false);
                 }
 #if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
                 if(!uteModuleLocalRingtoneGetMuteStatus())
