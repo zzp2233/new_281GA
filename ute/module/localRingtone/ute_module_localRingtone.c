@@ -226,10 +226,28 @@ ute_local_ringtone_type uteModuleLocalRingtoneGetPlayRingType(void)
 void uteModuleLocalRingtonePlayRingDetail(void)
 {
     ute_local_ringtone_res_info_t *res_info = uteModuleLocalGetRingtoneResInfo(uteModuleLocalRingtoneData.ringResourceIndex);
-    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,playingRingType:%d,addr:0x%x,len:%d", __func__,uteModuleLocalRingtoneData.playingRingType, *res_info->ptr, *res_info->len);
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,playingRingType:%d,addr:0x%x,len:%d", __func__, uteModuleLocalRingtoneData.playingRingType, *res_info->ptr, *res_info->len);
     if (*res_info->len == 0 || *res_info->ptr == NULL)
     {
         return;
+    }
+    if (uteModuleLocalRingtoneData.playingRingType == RINGTON_TYPE_FACTORY)
+    {
+        xcfg_cb.warning_volume = UTE_MODULE_NEW_FACTORY_TEST_RING_VOLUME_LEVEL;
+    }
+    else if (uteModuleLocalRingtoneData.playingRingType == RINGTON_TYPE_AGING)
+    {
+        xcfg_cb.warning_volume = UTE_MODULE_NEW_FACTORY_TEST_AGING_RING_VOLUME_LEVEL;
+    }
+#if UTE_MODULE_LOCAL_RINGTONE_MAX_VOLUME_SUPPORT
+    else if (uteModuleLocalRingtoneData.playingRingType == RINGTON_TYPE_ALARM)
+    {
+        xcfg_cb.warning_volume = xcfg_cb.vol_max;
+    }
+    else
+#endif
+    {
+        xcfg_cb.warning_volume = uteModuleLocalRingtoneGetVolume();
     }
     func_bt_mp3_res_play(*res_info->ptr, *res_info->len);
 }
