@@ -565,7 +565,7 @@ void uteModulePlatformFlashNorErase(uint32_t addr)
 }
 
 #if UTE_LOG_SYSTEM_LVL
-AT(.com_text.ute_msg.val)
+AT(.com_rodata)
 char ute_msg_fail_str[]="%s,send msg fail,type=%d\n";
 #endif
 
