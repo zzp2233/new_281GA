@@ -265,7 +265,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_align_center(card, 0, true);
                 compo_cardbox_text_set_location(card, 0, 0, 40-CARD_HEIGHT/2, CARD_WIDTH - 20, 48);
 
-                if (ble_is_connect() && bt_a2dp_profile_completely_connected())
+                if (ble_is_connect() || bt_a2dp_profile_completely_connected())
                 {
                     uint16_t title_size_leng = 0;
                     uint16_t artist_size_leng = 0;
