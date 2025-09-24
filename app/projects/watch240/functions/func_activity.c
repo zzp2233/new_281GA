@@ -2313,22 +2313,26 @@ compo_form_t *func_activity_form_create(void)
     compo_textbox_t *textbox;
     area_t txt_leng;
 #define TXT_SPACING  113
+
+    pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_ELLIPSE_22_BIN);
+    compo_picturebox_set_pos(pic, 21 + 326 / 2, 326 / 2 + 84);
+
     //第一页
     int pic_dis = (targetNotifyData.todayKcalTarget!=0 )? \
                   (uteModuleSportGetCurrDayKcalData() * 1000 /targetNotifyData.todayKcalTarget) : 0;
     if(pic_dis>1000)pic_dis=1000;
 
-    compo_arc_t *arc = compo_arc_create(frm);
-    compo_arc_set_alpha(arc,150,0);
-    compo_arc_set_location(arc,21 + 326 / 2,326/2+84,146,146);
-    compo_arc_set_width(arc,34);
-    compo_arc_set_rotation(arc,1800);
-    compo_arc_set_angles(arc,0,2700);
-    compo_arc_set_color(arc,make_color(0xff,0x48,0x6b),0);
-    compo_arc_set_value(arc,1000);
-    compo_arc_set_edge_circle(arc,true,true);
+    // compo_arc_t *arc = compo_arc_create(frm);
+    // compo_arc_set_alpha(arc,150,0);
+    // compo_arc_set_location(arc,21 + 326 / 2,326/2+84,146,146);
+    // compo_arc_set_width(arc,34);
+    // compo_arc_set_rotation(arc,1800);
+    // compo_arc_set_angles(arc,0,2700);
+    // compo_arc_set_color(arc,make_color(0xff,0x48,0x6b),0);
+    // compo_arc_set_value(arc,1000);
+    // compo_arc_set_edge_circle(arc,true,true);
 
-    arc = compo_arc_create(frm);
+    compo_arc_t *arc = compo_arc_create(frm);
     compo_arc_set_alpha(arc,255,0);
     compo_arc_set_location(arc,21 + 326 / 2,326/2+84,146,146);
     compo_arc_set_width(arc,34);
@@ -2347,15 +2351,15 @@ compo_form_t *func_activity_form_create(void)
               (currDayExerciseSec / 60 * 1000 /targetNotifyData.exerciseTimeTargetSetMin) : 0;
     if(pic_dis>1000)pic_dis=1000;
 
-    arc = compo_arc_create(frm);
-    compo_arc_set_alpha(arc,150,0);
-    compo_arc_set_location(arc,21 + 326 / 2,326/2+84,326,326);
-    compo_arc_set_width(arc,34);
-    compo_arc_set_rotation(arc,1800);
-    compo_arc_set_angles(arc,0,2700);
-    compo_arc_set_color(arc,make_color(0x48,0x72,0xff),0);
-    compo_arc_set_value(arc,1000);
-    compo_arc_set_edge_circle(arc,true,true);
+    // arc = compo_arc_create(frm);
+    // compo_arc_set_alpha(arc,150,0);
+    // compo_arc_set_location(arc,21 + 326 / 2,326/2+84,326,326);
+    // compo_arc_set_width(arc,34);
+    // compo_arc_set_rotation(arc,1800);
+    // compo_arc_set_angles(arc,0,2700);
+    // compo_arc_set_color(arc,make_color(0x48,0x72,0xff),0);
+    // compo_arc_set_value(arc,1000);
+    // compo_arc_set_edge_circle(arc,true,true);
 
     arc = compo_arc_create(frm);
     compo_arc_set_alpha(arc,255,0);
@@ -2376,15 +2380,15 @@ compo_form_t *func_activity_form_create(void)
               (totalStepCnt * 1000 /uteModuleSportGetStepsTargetCnt()) : 0;
     if(pic_dis>1000)pic_dis=1000;
 
-    arc = compo_arc_create(frm);
-    compo_arc_set_alpha(arc,150,0);
-    compo_arc_set_location(arc,21 + 326 / 2,326/2+84,236,236);
-    compo_arc_set_width(arc,34);
-    compo_arc_set_rotation(arc,1800);
-    compo_arc_set_angles(arc,0,2700);
-    compo_arc_set_color(arc,make_color(0x00,0xfd,0x9e),0);
-    compo_arc_set_value(arc,1000);
-    compo_arc_set_edge_circle(arc,true,true);
+    // arc = compo_arc_create(frm);
+    // compo_arc_set_alpha(arc,150,0);
+    // compo_arc_set_location(arc,21 + 326 / 2,326/2+84,236,236);
+    // compo_arc_set_width(arc,34);
+    // compo_arc_set_rotation(arc,1800);
+    // compo_arc_set_angles(arc,0,2700);
+    // compo_arc_set_color(arc,make_color(0x00,0xfd,0x9e),0);
+    // compo_arc_set_value(arc,1000);
+    // compo_arc_set_edge_circle(arc,true,true);
 
     arc = compo_arc_create(frm);
     compo_arc_set_alpha(arc,255,0);
