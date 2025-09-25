@@ -461,7 +461,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
     memset(txt_buf,0,sizeof(txt_buf));
     if(oxygen_max > 0 && oxygen_max != 255)
     {
-        snprintf(txt_buf,sizeof(txt_buf),"%d%",oxygen_max);
+        snprintf(txt_buf,sizeof(txt_buf),"%d%%",oxygen_max);
     }
     else
     {
@@ -480,7 +480,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
     memset(txt_buf,0,sizeof(txt_buf));
     if(oxygen_min > 0 && oxygen_min != 255)
     {
-        snprintf(txt_buf,sizeof(txt_buf),"%d%",oxygen_min);
+        snprintf(txt_buf,sizeof(txt_buf),"%d%%",oxygen_min);
     }
     else
     {
@@ -657,7 +657,7 @@ static void func_blood_oxygen_date_refresh(void)
     memset(txt_buf,0,sizeof(txt_buf));
     if(oxygen_max > 0 && oxygen_max != 255)
     {
-        snprintf(txt_buf,sizeof(txt_buf),"%d%",oxygen_max);
+        snprintf(txt_buf,sizeof(txt_buf),"%d%%",oxygen_max);
     }
     else
     {
@@ -668,7 +668,7 @@ static void func_blood_oxygen_date_refresh(void)
     memset(txt_buf,0,sizeof(txt_buf));
     if(oxygen_min > 0 && oxygen_min != 255)
     {
-        snprintf(txt_buf,sizeof(txt_buf),"%d%",oxygen_min);
+        snprintf(txt_buf,sizeof(txt_buf),"%d%%",oxygen_min);
     }
     else
     {
