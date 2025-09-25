@@ -253,6 +253,7 @@ uint8_t uteModuleSystemtimeAlarmGetCancelCurrAlarmIndex(void);
 void uteModuleSystemtimeAlarmSetCancelCurrAlarmIndex(uint8_t cancelCurrAlarmIndex);
 uint8_t uteModuleSystemtimeAlarmGetCancelRepeatAlarmIndex(void);
 void uteModuleSystemtimeAlarmSetCancelRepeatAlarmIndex(uint8_t cancelRepeatAlarmIndex);
+uint8_t uteModuleSystemtimeAlarmGetRepeatRemindTimes(uint8_t index);
 #endif
 void uteModuleSystemtimeAlarmCmd(uint8_t *receive, uint8_t length);
 void uteModuleSystemtime12HSwitchStatus(bool isopen);

@@ -787,6 +787,17 @@ void uteModuleSystemtimeAlarmSetCancelRepeatAlarmIndex(uint8_t cancelRepeatAlarm
 {
     systemAlarms.cancelRepeatAlarmIndex = cancelRepeatAlarmIndex;
 }
+
+/**
+*@brief
+*@details  获取闹钟剩余提醒次数
+*@author        zhenhua.cai
+*@date        2025.09.25
+*/
+uint8_t uteModuleSystemtimeAlarmGetRepeatRemindTimes(uint8_t index)
+{
+    return systemAlarms.alarmParam[index].alarmRepeat.repeatRemindTimes;
+}
 #endif
 #if UTE_MODULE_LOCAL_ALARM_SUPPORT
 /*! 有效闹钟数,除去正在设置的闹钟 */
