@@ -2484,6 +2484,12 @@ void func_sport_list_reorder(compo_listbox_item_t *sportList)
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,success, array sorted by sportOrder!", __func__);
 }
 
+//获取列表是否需要重新排序
+bool func_sport_list_get_need_reorder_flag(void)
+{
+    return (uteModuleSportGetAppUpdateTrainingListFlag() || !func_sport_list_init_flag);
+}
+
 //根据运动模式获取对应的文本和图片
 bool func_sport_get_sport_mode_info(uint8_t sport_mode, uint16_t *str_idx, uint32_t *icon_addr)
 {
