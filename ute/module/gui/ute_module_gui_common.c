@@ -1465,6 +1465,24 @@ bool uteModuleGuiCommonIsDontNeedNotificationGuiScreen(void)
         result = true;
     }
 #endif
+#if UTE_MODULE_SCREENS_BREATHE_SUPPORT
+    if (id == FUNC_BREATHE_RUN)
+    {
+        result = true;
+    }
+#endif
+#if UTE_MODULE_SCREENS_BIRD_SUPPORT
+    if (id == FUNC_BIRD)
+    {
+        result = true;
+    }
+#endif
+#if UTE_MODULE_SCREENS_TETRIS_SUPPORT
+    if (id == FUNC_TETRIS)
+    {
+        result = true;
+    }
+#endif
     if (!uteModuleGuiCommonData.isDisplayOn)
     {
         result = false;
@@ -1777,6 +1795,24 @@ bool uteModuleGuiCommonIsAllowHandGestureDisplayOff(void)
 #endif
 #if UTE_MODULE_ONE_CLICK_MEASURE_SUPPORT
         if(id == FUNC_MEASURE && uteModuleOneClickMeasureIsTesting())
+        {
+            return false;
+        }
+#endif
+#if UTE_MODULE_SCREENS_BREATHE_SUPPORT
+        if (id == FUNC_BREATHE_RUN)
+        {
+            return false;
+        }
+#endif
+#if UTE_MODULE_SCREENS_BIRD_SUPPORT
+        if (id == FUNC_BIRD)
+        {
+            return false;
+        }
+#endif
+#if UTE_MODULE_SCREENS_TETRIS_SUPPORT
+        if (id == FUNC_TETRIS)
         {
             return false;
         }
