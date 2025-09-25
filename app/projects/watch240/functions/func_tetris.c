@@ -4,6 +4,14 @@
 #define BULLET_NUM  10
 #define ENEMY_NUM  5
 
+#define TRACE_EN    0
+
+#if TRACE_EN
+#define TRACE(...)              printf(__VA_ARGS__)
+#else
+#define TRACE(...)
+#endif
+
 static co_timer_t timer;
 
 #define BLOCK_BEGIN_X                   (18 + TETRIS_BLOCK_SIZE * 4 + TETRIS_BLOCK_SIZE / 2)
@@ -302,7 +310,7 @@ void block_pos_rotate_update(f_tetris_t *f_tetris)
             f_tetris_temp.block[i].y = f_tetris->rotate_y + tetris_offsets[shape_index][status_index][i][1] * TETRIS_BLOCK_SIZE;
             if (f_tetris->map[(f_tetris_temp.block[i].y/ TETRIS_BLOCK_SIZE)][(f_tetris_temp.block[i].x / TETRIS_BLOCK_SIZE - 1)] == 1)
             {
-                printf("error !!!\n");
+                TRACE("error !!!\n");
                 is_rotate_allow = false;
                 return;
             }
@@ -774,11 +782,11 @@ static void func_tetris_process(void)
                 {
                     for (int j = 0; j < 10; j++)
                     {
-                        printf("%d\t", f_tetris->map[i][j]);
+                        TRACE("%d\t", f_tetris->map[i][j]);
                     }
-                    printf("\n");
+                    TRACE("\n");
                 }
-                printf("\n");
+                TRACE("\n");
                 sprintf(str_buff,"+0");
                 compo_cardbox_text_set(compo_line_score, 0, str_buff);
             }
@@ -790,7 +798,7 @@ static void func_tetris_process(void)
             {
                 if (f_tetris->map[0][col] == 1)
                 {
-                    printf("game over!\n");
+                    TRACE("game over!\n");
                     widget_set_visible(f_tetris->gameover_img, true);
                     compo_picturebox_set_visible(icon_cancle, true);
                     compo_picturebox_set_visible(icon_exit, true);

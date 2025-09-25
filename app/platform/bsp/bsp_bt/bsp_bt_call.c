@@ -320,6 +320,10 @@ void hfp_hf_call_notice(uint32_t evt)
                 printf("===>>> Address Book Name: %s\n", sys_cb.pbap_result_Name);
             }
             bt_cb.number_sta = true;
+            if(bsp_bt_disp_status() == BT_STA_OUTGOING)
+            {
+                uteModuleCallSetBeforeCallStatus(0);
+            }
 #if CALL_MGR_EN
             // 三方来电 延迟更新号码
             if (!bsp_call_mgr_need_update())

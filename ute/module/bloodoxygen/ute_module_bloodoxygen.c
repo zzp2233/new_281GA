@@ -980,11 +980,6 @@ bool uteModuleBloodoxygenSetBloodoxygenHistoryGraph(uint8_t *Bloodoxygen, uint8_
     groupSize = BLOOD_OXYGEN_COUNT / BloodoxygenCount;
 #endif
 
-#if !UTE_MODULE_BLOODGXYGEN_REAL_TIME_MAX_AND_MIN_VAULE_SUPPORT
-    uteModuleBloodoxygenData.dayMaxValue = 0;
-    uteModuleBloodoxygenData.dayMinValue = 0xff;
-#endif
-
     uint8_t dayMaxValue = 0;
     uint8_t dayMinValue = 0xff;
 
@@ -1081,6 +1076,10 @@ bool uteModuleBloodoxygenGetTodayHistoryData(uint8_t *Bloodoxygen, uint8_t Blood
     uint8_t BloodoxygenHistoryData[BLOOD_OXYGEN_COUNT]; //一天24h的数据，十分钟一条，一共144条
     uint8_t tempBloodoxygenHistoryData[BLOOD_OXYGEN_COUNT + 4];
     uint16_t buffSize = BLOOD_OXYGEN_COUNT + 4;
+#if !UTE_MODULE_BLOODGXYGEN_REAL_TIME_MAX_AND_MIN_VAULE_SUPPORT
+    uteModuleBloodoxygenData.dayMaxValue = 0;
+    uteModuleBloodoxygenData.dayMinValue = 0xff;
+#endif
     ute_module_systemtime_time_t time;
     memset(&Bloodoxygen[0], 0, BloodoxygenCount);
     memset(BloodoxygenHistoryData, 0, BLOOD_OXYGEN_COUNT);
