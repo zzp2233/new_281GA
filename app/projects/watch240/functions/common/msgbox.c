@@ -4383,6 +4383,25 @@ static void msgbox_message(size_msg_t msg)
         case KU_DELAY_BACK:
             if (msg_cb->msg_type != MSGBOX_MSG_TYPE_BINDING)
             {
+                if(sys_cb.cover_index == REMIND_COVER_ALARM && msg_cb->res == MSGBOX_RES_NONE)
+                {
+                    if(uteModuleSystemtimeAlarmGetRepeatRemindTimes(uteModuleSystemtimeGetAlarmRingIndex()) == 1)
+                    {
+                        msg_cb->res = MSGBOX_RES_DELETE;
+                    }
+                    else
+                    {
+                        msg_cb->res = MSGBOX_RES_REMIND_LATER;
+                    }
+                    compo_form_destroy(msg_cb->frm);
+                    msg_cb->frm = alarm_remdind_later(msg_cb->res);
+                    msg_cb->alarm_ticks = tick_get();
+#if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
+                    uteModuleLocalRingtoneStopRing();
+                    uteDrvMotorStop();
+#endif
+                    return;
+                }
                 if (tick_check_expire(msg_cb->tick, 200))  //1s钟后才能手动退出弹窗
                 {
                     msg_cb->hand_exit_flag =true;
