@@ -236,7 +236,7 @@ compo_form_t *func_sport_history_data_form_create(void)
 compo_form_t *func_sport_history_summary_form_create(void)
 {
     compo_form_t *frm = compo_form_create(true);
-    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE & 0xFD);
+    compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_SUMMARY]);
 
     compo_picturebox_t *picbox = NULL;
