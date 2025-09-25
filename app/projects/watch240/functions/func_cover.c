@@ -1957,6 +1957,10 @@ void gui_set_cover_index(uint8_t index)
 #if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
                 uteModuleLocalRingtoneStopRing();
 #endif
+                if(uteModuleSystemtimeGetAlarmCycle(uteModuleSystemtimeGetAlarmRingIndex()) == 0x80)
+                {
+                    uteModuleSystemtimeEnableAlarm(uteModuleSystemtimeGetAlarmRingIndex(),false);
+                }
             }
         }
         else

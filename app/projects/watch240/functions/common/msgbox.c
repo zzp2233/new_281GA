@@ -4277,7 +4277,14 @@ static void msgbox_button_click(void)
 #endif
             break;
         case COMPO_ID_BTN_ALARM_LATER:
-            msg_cb->res = MSGBOX_RES_REMIND_LATER;
+            if(uteModuleSystemtimeAlarmGetRepeatRemindTimes(uteModuleSystemtimeGetAlarmRingIndex()) == 1)
+            {
+                msg_cb->res = MSGBOX_RES_DELETE;
+            }
+            else
+            {
+                msg_cb->res = MSGBOX_RES_REMIND_LATER;
+            }
             compo_form_destroy(msg_cb->frm);
             msg_cb->frm = alarm_remdind_later(msg_cb->res);
             msg_cb->alarm_ticks = tick_get();
@@ -4556,10 +4563,31 @@ static void msgbox_process(void)
 
         if (tick_check_expire(msg_cb->exit_tick, msgbox_exit_time))   //定时退出
         {
-            msg_cb->exit_tick = tick_get();
-            msg_cb->flag_animation = true;
-            msg_cb->flag_entering = false;
-            msg_cb->res = MSGBOX_RES_TIMEOUT_EXIT;
+            if (msg_cb->msg_type == MSGBOX_MSG_TYPE_REMIND_COVER && sys_cb.cover_index == REMIND_COVER_ALARM)          //闹钟覆盖界面
+            {
+                if(uteModuleSystemtimeAlarmGetRepeatRemindTimes(uteModuleSystemtimeGetAlarmRingIndex()) == 1)
+                {
+                    msg_cb->res = MSGBOX_RES_DELETE;
+                }
+                else
+                {
+                    msg_cb->res = MSGBOX_RES_REMIND_LATER;
+                }
+                compo_form_destroy(msg_cb->frm);
+                msg_cb->frm = alarm_remdind_later(msg_cb->res);
+                msg_cb->alarm_ticks = tick_get();
+#if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
+                uteModuleLocalRingtoneStopRing();
+                uteDrvMotorStop();
+#endif
+            }
+            else
+            {
+                msg_cb->exit_tick = tick_get();
+                msg_cb->flag_animation = true;
+                msg_cb->flag_entering = false;
+                msg_cb->res = MSGBOX_RES_TIMEOUT_EXIT;
+            }
         }
     }
 
