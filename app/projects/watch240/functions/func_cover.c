@@ -1571,7 +1571,7 @@ void app_msg_pop_up(uint8_t index)
     msg_enqueue(EVT_CLOCK_SUB_SIDE_EXIT);
     msg_enqueue(EVT_WATCH_MSG_POP_UP);
 }
-
+static u32 ticks = 0;
 void app_ute_msg_pop_up(uint8_t index)
 {
     sys_cb.msg_index = index;
@@ -1592,7 +1592,11 @@ void app_ute_msg_pop_up(uint8_t index)
         char time[30]= {0};
 
 #if UTE_MODULE_NOTIFY_START_MOTOR_INTO_SCREEN_SUPPORT
-        uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+        if(uteModuleHeartIsWear() && tick_check_expire(ticks, 10000))
+        {
+            uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+        }
+        ticks = tick_get();
 #endif
 
         uint8_t hour=ute_msg->historyNotify[0].hour;/*!系统时间，24小时格式的小时格式，数值为0~23 */
