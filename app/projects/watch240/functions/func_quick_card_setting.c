@@ -1,4 +1,5 @@
 #include "include.h"
+#include "ute_module_menstrualcycle.h"
 
 #if UTE_MODULE_SCREENS_QUICKLY_SET_SUPPORT
 
@@ -40,6 +41,7 @@
 
 #define CLICK_ICON_AREA_SIZE            20
 
+u8 miniTotalCnt = 0;
 typedef struct
 {
     u16 str_id;
@@ -67,10 +69,30 @@ static const card_info_t card_info_raw =
         [6]  = {STR_WEATHER,             FUNC_WEATHER},
         [7]  = {STR_SLEEP,               FUNC_SLEEP},
         [8]  = {STR_EXERCISE_RECODE,     FUNC_SPORT_HISTORY},
-        [9]  = {STR_WOMEN_HEALTH,        FUNC_WOMEN_HEALTH},
-        [10] = {STR_STOP_WATCH,          FUNC_STOPWATCH},
-        [11] = {STR_TIMER,               FUNC_TIMER},
-        [12] = {STR_WORLD_CLOCK,         FUNC_WORLD_CLOCK},
+        [9]  = {STR_STOP_WATCH,          FUNC_STOPWATCH},
+        [10] = {STR_TIMER,               FUNC_TIMER},
+        [11] = {STR_WORLD_CLOCK,         FUNC_WORLD_CLOCK},
+        [12] = {STR_WOMEN_HEALTH,        FUNC_WOMEN_HEALTH},
+    },
+};
+
+static const card_info_t card_info_raw_hidwomen =
+{
+    .added_cnt = 9,
+    .unadd_cnt = 3,
+    .card_str_sta = {
+        [0]  = {STR_EVREY_DAY_ACTIVITY,  FUNC_ACTIVITY},
+        [1]  = {STR_MUSIC,               FUNC_BT},
+        [2]  = {STR_HEART_RATE,          FUNC_HEARTRATE},
+        [3]  = {STR_BLOOD_OXYGEN,   FUNC_BLOOD_OXYGEN},
+        [4]  = {STR_STRESS,              FUNC_PRESSURE},
+        [5]  = {STR_ALARM_CLOCK,         FUNC_ALARM_CLOCK},
+        [6]  = {STR_WEATHER,             FUNC_WEATHER},
+        [7]  = {STR_SLEEP,               FUNC_SLEEP},
+        [8]  = {STR_EXERCISE_RECODE,     FUNC_SPORT_HISTORY},
+        [9]  = {STR_STOP_WATCH,          FUNC_STOPWATCH},
+        [10] = {STR_TIMER,               FUNC_TIMER},
+        [11] = {STR_WORLD_CLOCK,         FUNC_WORLD_CLOCK},
     },
 };
 
@@ -92,6 +114,7 @@ enum
 typedef struct f_card_setting_t_
 {
     page_tp_move_t *ptm;
+    bool womenFlag;
 } f_card_setting_t;
 
 
@@ -107,7 +130,14 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
     card_info_t card_info_tmp;
     if (ui_init_flag == false)
     {
-        memcpy(&card_info_tmp, &card_info_raw, sizeof(card_info_tmp));
+        if (uteModuleMenstrualCycleIsOpen())
+        {
+            memcpy(&card_info_tmp, &card_info_raw, sizeof(card_info_tmp));
+        }
+        else
+        {
+            memcpy(&card_info_tmp, &card_info_raw_hidwomen, sizeof(card_info_tmp));
+        }
     }
     else
     {
@@ -123,6 +153,10 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
     //卡片
     for (int i=0; i<COMPO_ID_CARD_END-COMPO_ID_CARD_START; i++)
     {
+        if (!uteModuleMenstrualCycleIsOpen() && i == COMPO_ID_CARD_END-COMPO_ID_CARD_START-1)
+        {
+            break;
+        }
         if (i < card_info_tmp.added_cnt)    //已添加
         {
             if (i == 0)
@@ -238,10 +272,19 @@ static void func_card_setting_process(void)
 {
     f_card_setting_t *f_card_setting = (f_card_setting_t*)func_cb.f_cb;
 
+    if (f_card_setting->womenFlag != uteModuleMenstrualCycleIsOpen())
+    {
+        msg_enqueue(MSG_CHECK_LANGUAGE);
+        return;
+    }
     func_card_setting_update_o_create(func_cb.frm_main, false);
 
     for (int i=0; i<COMPO_ID_CARD_END-COMPO_ID_CARD_START; i++)
     {
+        if (!uteModuleMenstrualCycleIsOpen() && i == COMPO_ID_CARD_END-COMPO_ID_CARD_START-1)
+        {
+            break;
+        }
         compo_cardbox_t *card = compo_getobj_byid(COMPO_ID_CARD_START + i);
         //        if (id - COMPO_ID_TEXT_QUICK_START > uteModuleQuickReplyGetTotalContentCnt() - 1)
         compo_cardbox_text_scroll_process(card, true);
@@ -267,6 +310,10 @@ static u16 func_card_setting_click_card_id(point_t pt)
     compo_cardbox_t *cardbox;
     for(i=0; i<COMPO_ID_CARD_END - COMPO_ID_CARD_START; i++)
     {
+        if (!uteModuleMenstrualCycleIsOpen() && i == COMPO_ID_CARD_END-COMPO_ID_CARD_START-1)
+        {
+            break;
+        }
         id = COMPO_ID_CARD_START + i;
         cardbox = compo_getobj_byid(id);
         rect = compo_cardbox_get_absolute(cardbox);
@@ -321,7 +368,7 @@ static void func_card_setting_click(void)
         {
             card_info.added_cnt--;
             card_info.unadd_cnt++;
-            for (int i=0; i<CARD_SETTING_ITEM_CNT; i++)
+            for (int i=0; i<miniTotalCnt; i++)
             {
                 if (card_info.card_str_sta[i].func_sta != card_info.card_str_sta[index].func_sta &&
                     card_info.card_str_sta[i].str_id != card_info.card_str_sta[index].str_id)
@@ -332,7 +379,7 @@ static void func_card_setting_click(void)
             }
             tmp_card_str[tmp_card_str_index] = card_info.card_str_sta[index];
 
-            for(int i=0; i<CARD_SETTING_ITEM_CNT; i++)
+            for(int i=0; i<miniTotalCnt; i++)
             {
                 printf("[%d,%d] ",tmp_card_str[i].str_id, tmp_card_str[i].func_sta);
                 card_info.card_str_sta[i].func_sta = tmp_card_str[i].func_sta;
@@ -340,10 +387,10 @@ static void func_card_setting_click(void)
             }
             printf("\n");
         }
-        else if (index >= card_info.added_cnt && index < CARD_SETTING_ITEM_CNT)          //可添加
+        else if (index >= card_info.added_cnt && index < miniTotalCnt)          //可添加
         {
 
-            for (int i=0; i<CARD_SETTING_ITEM_CNT; i++)
+            for (int i=0; i<miniTotalCnt; i++)
             {
                 if (i < card_info.added_cnt)
                 {
@@ -379,7 +426,7 @@ static void func_card_setting_click(void)
                 return;
             }
 
-            for(int i=0; i<CARD_SETTING_ITEM_CNT; i++)
+            for(int i=0; i<miniTotalCnt; i++)
             {
                 printf("[%d,%d] ",tmp_card_str[i].str_id, tmp_card_str[i].func_sta);
                 card_info.card_str_sta[i].func_sta = tmp_card_str[i].func_sta;
@@ -466,7 +513,7 @@ static void custom_sort(u8 *a, uint16_t a_size, card_str_t *b, uint16_t b_size, 
     printf("] size=%d\n", tmp_size);
 
     card_info.added_cnt = tmp_size;
-    card_info.unadd_cnt = CARD_SETTING_ITEM_CNT - card_info.added_cnt;
+    card_info.unadd_cnt = miniTotalCnt - card_info.added_cnt;
 
     for (uint16_t i=0; i<tmp_size; i++)
     {
@@ -485,6 +532,11 @@ static void custom_sort(u8 *a, uint16_t a_size, card_str_t *b, uint16_t b_size, 
     uint16_t result_index = tmp_size;  // 当前写入位置
     for (uint16_t i = 0; i < b_size; i++)
     {
+        if (uteModuleMenstrualCycleIsOpen() && b[i].func_sta == 0)
+        {
+            b[i].func_sta == FUNC_WOMEN_HEALTH;
+            b[i].str_id   == STR_WOMEN_HEALTH;
+        }
         if (!is_in_array(b[i], tmp, tmp_size))
         {
             result[result_index++] = b[i];
@@ -499,11 +551,20 @@ static void func_card_setting_enter(void)
     func_cb.frm_main = func_quick_card_setting_form_create();
 
     f_card_setting_t *f_card_setting = (f_card_setting_t*)func_cb.f_cb;
+    f_card_setting->womenFlag = uteModuleMenstrualCycleIsOpen();
+    if (f_card_setting->womenFlag)
+    {
+        miniTotalCnt = CARD_SETTING_ITEM_CNT;
+    }
+    else
+    {
+        miniTotalCnt = CARD_SETTING_ITEM_CNT - 1;
+    }
     f_card_setting->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
     page_move_info_t info =
     {
         .title_used = true,
-        .page_size = 1410-50,
+        .page_size = f_card_setting->womenFlag ? 1360 : 1260,
         .page_count = 1,
         .quick_jump_perc = 80,
     };
@@ -512,28 +573,29 @@ static void func_card_setting_enter(void)
     card_str_t result[CARD_SETTING_ITEM_CNT];  // 栈分配，避免 malloc
     if (ui_init_flag == false)
     {
-        memcpy(&card_info, &card_info_raw, sizeof(card_info));
-        custom_sort(func_cb.mini_tbl_sort, func_cb.mini_sort_cnt, card_info.card_str_sta, CARD_SETTING_ITEM_CNT, result);
+        if (uteModuleMenstrualCycleIsOpen())
+        {
+            memcpy(&card_info, &card_info_raw, sizeof(card_info));
+        }
+        else
+        {
+            memcpy(&card_info, &card_info_raw_hidwomen, sizeof(card_info));
+        }
+        custom_sort(func_cb.mini_tbl_sort, func_cb.mini_sort_cnt, card_info.card_str_sta, miniTotalCnt, result);
         ui_init_flag = true;
     }
     else
     {
-        custom_sort(func_cb.mini_tbl_sort, func_cb.mini_sort_cnt, card_info.card_str_sta, CARD_SETTING_ITEM_CNT, result);
+        custom_sort(func_cb.mini_tbl_sort, func_cb.mini_sort_cnt, card_info.card_str_sta, miniTotalCnt, result);
     }
 
 //    memcpy(card_info.card_str_sta, result, CARD_SETTING_ITEM_CNT);
 
-    for(int i=0; i<CARD_SETTING_ITEM_CNT; i++)
+    for(int i=0; i<miniTotalCnt; i++)
     {
         printf("[%d,%d] ",result[i].str_id, result[i].func_sta);
         card_info.card_str_sta[i].func_sta = result[i].func_sta;
         card_info.card_str_sta[i].str_id = result[i].str_id;
-    }
-    printf("\n");
-
-    for(int i=0; i<CARD_SETTING_ITEM_CNT; i++)
-    {
-        printf("[%d,%d] ",card_info.card_str_sta[i].str_id, card_info.card_str_sta[i].func_sta);
     }
     printf("\n");
 }
