@@ -1592,7 +1592,7 @@ void app_ute_msg_pop_up(uint8_t index)
         char time[30]= {0};
 
 #if UTE_MODULE_NOTIFY_START_MOTOR_INTO_SCREEN_SUPPORT
-        if(uteModuleHeartIsWear() && tick_check_expire(ticks, 10000))
+        if(tick_check_expire(ticks, 10000))
         {
             uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
         }
@@ -1957,6 +1957,10 @@ void gui_set_cover_index(uint8_t index)
 #if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
                 uteModuleLocalRingtoneStopRing();
 #endif
+                if(uteModuleSystemtimeGetAlarmCycle(uteModuleSystemtimeGetAlarmRingIndex()) == 0x80)
+                {
+                    uteModuleSystemtimeEnableAlarm(uteModuleSystemtimeGetAlarmRingIndex(),false);
+                }
             }
         }
         else
