@@ -766,7 +766,9 @@ compo_form_t *func_menu_sub_skyrer_form_create(void)
     }
 #endif
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-    if(uteModuleMenstrualCycleIsOpen())
+    ute_personal_info_t personal;
+    uteApplicationCommonGetPersonalInfo(&personal);
+    if(!personal.isMan)
     {
         tbl_menu_skyrer[MENU_SKYRER_CNT-1].func_sta = FUNC_WOMEN_HEALTH;
         tbl_menu_skyrer[MENU_SKYRER_CNT-1].res_addr = UI_BUF_I341001_2_HONEYCOMB_CIRCLE_ICON_PERIOD_BIN;

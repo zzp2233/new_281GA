@@ -234,7 +234,9 @@ compo_form_t *func_menu_sub_cum_ring2_form_create(void)
     int j, k;
     for (j=0, k=0; j<MENU_SKYRER_CNT; j++,k++)
     {
-        if ((!uteModuleMenstrualCycleIsOpen() && (coo_menu_list[j].func_sta == FUNC_WOMEN_HEALTH)) || \
+        ute_personal_info_t personal;
+        uteApplicationCommonGetPersonalInfo(&personal);
+        if ((personal.isMan && (coo_menu_list[j].func_sta == FUNC_WOMEN_HEALTH)) || \
             (!uteModuleSystemtimeGetSupportRemindSetting() && (coo_menu_list[j].func_sta == FUNC_REMIND_PRAYER)))
         {
             k--;

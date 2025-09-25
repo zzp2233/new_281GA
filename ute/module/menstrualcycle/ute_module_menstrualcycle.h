@@ -11,7 +11,7 @@
 
 #include "ute_project_config.h"
 #include "ute_module_platform.h"
-
+#include "ute_application_common.h"
 /* 女性周期数据保存 zn.zeng 2022-01-27*/
 #define UTE_MODULE_FILESYSTEM_SYSTEMPARM_MENSTRUALCYCLE_INFO  "systemparam/menstrualcycleInfo"
 
