@@ -1630,29 +1630,29 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
 
                 u8 ringIndex = uteModuleSystemtimeGetAlarmRingIndex();//标签接口
                 u8 data_len = 100;
-                char data[100] = {0};
                 char str_buff[100] = {0};
                 memset(str_buff,0,sizeof(str_buff));
-                memset(data,0,data_len);
-                uteModuleSystemtimeGetAlarmLableData(data,&data_len,ringIndex);
-                compo_textbox_t *txt_msg = compo_textbox_create(frm, data_len);
-                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
-                                           174 + 124 / 2,
-                                           GUI_SCREEN_WIDTH, 124);              //调整文本位置
-                snprintf(str_buff, sizeof(str_buff), data);
-                compo_textbox_set_multiline(txt_msg,str_buff);
-                compo_textbox_set_forecolor(txt_msg,make_color(0x66,0x66,0x66));
-                widget_text_set_ellipsis(txt_msg->txt, false);
-                compo_textbox_set(txt_msg, str_buff);
+                uteModuleSystemtimeGetAlarmLableData(str_buff,&data_len,ringIndex);
+
+                compo_textbox_t *txt_msg = NULL;
                 //msg1
-                if(data_len)
+                if (data_len)
                 {
+                    txt_msg = compo_textbox_create(frm, data_len);
+                    compo_textbox_set_location(txt_msg, data_len,
+                                               174 + 124 / 2,
+                                               GUI_SCREEN_WIDTH, 124); // 调整文本位置
+                    compo_textbox_set_multiline(txt_msg, str_buff);
+                    compo_textbox_set_forecolor(txt_msg, make_color(0x66, 0x66, 0x66));
+                    widget_text_set_ellipsis(txt_msg->txt, false);
+                    compo_textbox_set(txt_msg, str_buff);
+
                     txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
                     compo_textbox_set_location(txt_msg, 274,
                                                114 + 48 / 2,
-                                               120, 50);              //调整文本位置
-                    compo_textbox_set_forecolor(txt_msg,make_color(0x66,0x66,0x66));
-                    compo_textbox_set_align_center(txt_msg,false);
+                                               120, 50); // 调整文本位置
+                    compo_textbox_set_forecolor(txt_msg, make_color(0x66, 0x66, 0x66));
+                    compo_textbox_set_align_center(txt_msg, false);
                 }
                 else
                 {
@@ -4277,7 +4277,14 @@ static void msgbox_button_click(void)
 #endif
             break;
         case COMPO_ID_BTN_ALARM_LATER:
-            msg_cb->res = MSGBOX_RES_REMIND_LATER;
+            if(uteModuleSystemtimeAlarmGetRepeatRemindTimes(uteModuleSystemtimeGetAlarmRingIndex()) == 1)
+            {
+                msg_cb->res = MSGBOX_RES_DELETE;
+            }
+            else
+            {
+                msg_cb->res = MSGBOX_RES_REMIND_LATER;
+            }
             compo_form_destroy(msg_cb->frm);
             msg_cb->frm = alarm_remdind_later(msg_cb->res);
             msg_cb->alarm_ticks = tick_get();
@@ -4376,6 +4383,25 @@ static void msgbox_message(size_msg_t msg)
         case KU_DELAY_BACK:
             if (msg_cb->msg_type != MSGBOX_MSG_TYPE_BINDING)
             {
+                if(sys_cb.cover_index == REMIND_COVER_ALARM && msg_cb->res == MSGBOX_RES_NONE)
+                {
+                    if(uteModuleSystemtimeAlarmGetRepeatRemindTimes(uteModuleSystemtimeGetAlarmRingIndex()) == 1)
+                    {
+                        msg_cb->res = MSGBOX_RES_DELETE;
+                    }
+                    else
+                    {
+                        msg_cb->res = MSGBOX_RES_REMIND_LATER;
+                    }
+                    compo_form_destroy(msg_cb->frm);
+                    msg_cb->frm = alarm_remdind_later(msg_cb->res);
+                    msg_cb->alarm_ticks = tick_get();
+#if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
+                    uteModuleLocalRingtoneStopRing();
+                    uteDrvMotorStop();
+#endif
+                    return;
+                }
                 if (tick_check_expire(msg_cb->tick, 200))  //1s钟后才能手动退出弹窗
                 {
                     msg_cb->hand_exit_flag =true;
@@ -4556,10 +4582,31 @@ static void msgbox_process(void)
 
         if (tick_check_expire(msg_cb->exit_tick, msgbox_exit_time))   //定时退出
         {
-            msg_cb->exit_tick = tick_get();
-            msg_cb->flag_animation = true;
-            msg_cb->flag_entering = false;
-            msg_cb->res = MSGBOX_RES_TIMEOUT_EXIT;
+            if (msg_cb->msg_type == MSGBOX_MSG_TYPE_REMIND_COVER && sys_cb.cover_index == REMIND_COVER_ALARM)          //闹钟覆盖界面
+            {
+                if(uteModuleSystemtimeAlarmGetRepeatRemindTimes(uteModuleSystemtimeGetAlarmRingIndex()) == 1)
+                {
+                    msg_cb->res = MSGBOX_RES_DELETE;
+                }
+                else
+                {
+                    msg_cb->res = MSGBOX_RES_REMIND_LATER;
+                }
+                compo_form_destroy(msg_cb->frm);
+                msg_cb->frm = alarm_remdind_later(msg_cb->res);
+                msg_cb->alarm_ticks = tick_get();
+#if UTE_MODULE_LOCAL_RINGTONE_ALARM_SUPPORT
+                uteModuleLocalRingtoneStopRing();
+                uteDrvMotorStop();
+#endif
+            }
+            else
+            {
+                msg_cb->exit_tick = tick_get();
+                msg_cb->flag_animation = true;
+                msg_cb->flag_entering = false;
+                msg_cb->res = MSGBOX_RES_TIMEOUT_EXIT;
+            }
         }
     }
 

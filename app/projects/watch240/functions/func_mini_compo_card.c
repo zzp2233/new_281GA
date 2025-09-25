@@ -164,6 +164,7 @@ void removeElement(u8 *arr, u8 *size, u8 func)
 extern void func_get_world_time(ute_module_systemtime_time_t *buffer,ute_module_timezonesetting_data_t worldClockData,uint8_t index);
 extern compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM];
 extern void func_sport_list_reorder(compo_listbox_item_t *sportList);
+extern bool func_sport_list_get_need_reorder_flag(void);
 extern u32 func_sport_get_str(u8 sport_idx);
 static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_create)
 {
@@ -292,7 +293,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_align_center(card, 0, true);
                 compo_cardbox_text_set_location(card, 0, 0, 40-CARD_HEIGHT/2, CARD_WIDTH - 20, 48);
 
-                if (ble_is_connect() && bt_a2dp_profile_completely_connected())
+                if (ble_is_connect() || bt_a2dp_profile_completely_connected())
                 {
                     uint16_t title_size_leng = 0;
                     uint16_t artist_size_leng = 0;
@@ -982,7 +983,10 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 memset(tmp, 0, sizeof(tmp));
                 if (sport_type)
                 {
-                    func_sport_list_reorder(tbl_sport_list_sort);
+                    if(func_sport_list_get_need_reorder_flag())
+                    {
+                        func_sport_list_reorder(tbl_sport_list_sort);
+                    }
                     u8 index = uteModuleSportFindHundredSportIndexByMode(sport_type);
                     snprintf(tmp, sizeof(tmp), "%s", i18n[func_sport_get_str(index)]);
                 }

@@ -3680,7 +3680,7 @@ compo_form_t *func_alarm_clock_sub_set_form_create(void)
         f_alarm_clock_sub_set->time_scale = uteModuleSystemtime12HOn();
         f_alarm_clock_sub_set->hour_old = f_alarm_clock_sub_set->hour = hour_data[2];
         f_alarm_clock_sub_set->min_old  = f_alarm_clock_sub_set->min  = min_data[2];
-        f_alarm_clock_sub_set->am_pm_flag = (hour && hour<=12) ? true : false;
+        f_alarm_clock_sub_set->am_pm_flag = (hour && hour<12) ? true : false;
     }
 
     return frm;
@@ -3697,13 +3697,9 @@ static void func_alarm_clock_sub_set_button_click(void)
         case COMPO_ID_BTN_SURE:
             if(f_alarm_set->time_scale)
             {
-                if(f_alarm_set->am_pm_flag)
+                if(!f_alarm_set->am_pm_flag)
                 {
-                    if(f_alarm_set->hour==0)f_alarm_set->hour=12;
-                }
-                else
-                {
-                    if(f_alarm_set->hour!=0)f_alarm_set->hour+=12;
+                    if(f_alarm_set->hour!=12)f_alarm_set->hour+=12;
                 }
             }
             sys_cb.alarm_edit_hour = f_alarm_set->hour;

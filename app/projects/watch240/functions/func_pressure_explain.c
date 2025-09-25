@@ -203,17 +203,20 @@ compo_form_t *func_pressure_explain_form_create(void)
 
     compo_picturebox_t *picbox = compo_picturebox_create(frm, res_addre);
     compo_picturebox_set_pos(picbox,19 + 16 / 2, 105 + 186 / 2);
-    for(uint8_t i = 0; i < 4; i++)
-    {
-        textbox = compo_textbox_create(frm, strlen(i18n[str_id[i]]));
-        compo_textbox_set_align_center(textbox,false);
-        compo_textbox_set_location(textbox,58, 100 + i * 57, 100, 46);
-        compo_textbox_set(textbox,i18n[str_id[i]]);
 
-        compo_textbox_t *textnum = compo_textbox_create(frm, strlen(str_data[i]));
-        compo_textbox_set_align_center(textnum,false);
-        compo_textbox_set_location(textnum,58 + widget_text_get_area(textbox->txt).wid + 5, 100 + i * 57, 100, 46);
-        compo_textbox_set(textnum,str_data[i]);
+    char *str_tmp = NULL;
+    for (uint8_t i = 0; i < 4; i++)
+    {
+        u16 str_len = strlen(i18n[str_id[i]]) + strlen(str_data[i]) + 2;
+        str_tmp = (char *)ab_zalloc(str_len);
+        snprintf(str_tmp, str_len, "%s %s", i18n[str_id[i]], str_data[i]);
+
+        textbox = compo_textbox_create(frm, str_len);
+        compo_textbox_set_align_center(textbox, false);
+        compo_textbox_set_location(textbox, 58, 100 + i * 57, GUI_SCREEN_WIDTH - (58 + 20), 46);
+        compo_textbox_set(textbox, str_tmp);
+
+        ab_free(str_tmp);
     }
     return frm;
 }

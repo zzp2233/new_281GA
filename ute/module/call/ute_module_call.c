@@ -1199,6 +1199,7 @@ void uteModuleCallSetBeforeCallStatus(uint8_t status)
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
     memcpy(&uteModuleCallData.callData.recordTime,&time,sizeof(ute_module_systemtime_time_t));
+    UTE_MODULE_LOG(UTE_LOG_CALL_LVL, "%s,status=%d", __func__,status);
 }
 
 /**
@@ -1276,16 +1277,19 @@ void uteModuleCallUpdateRecordsData(void)
         tempData.nameUnicodeLen = uteModuleCallData.callData.nameSize;
         UTE_MODULE_LOG(UTE_LOG_CALL_LVL, "%s,nameSize=%d", __func__,uteModuleCallData.callData.nameSize);
     }
-    if(uteModuleCallData.callData.numberSize==0 && uteModuleCallData.callData.nameSize == 0)
+    if (uteModuleCallData.callData.numberSize == 0)
     {
         goto CALL_UPDATE_END;
     }
-    //save time
-    if(uteModuleCallData.callData.recordTime.year!=0)
+    // save time
+    if (uteModuleCallData.callData.recordTime.year == 0)
     {
-        //保存来电时间
-        memcpy(&tempData.callTime,&uteModuleCallData.callData.recordTime,sizeof(ute_module_systemtime_time_t));
+        goto CALL_UPDATE_END;
     }
+
+    // 保存来电时间
+    memcpy(&tempData.callTime, &uteModuleCallData.callData.recordTime, sizeof(ute_module_systemtime_time_t));
+
     uint8_t path[25];
     memset(&path[0],0,25);
     sprintf((char *)&path[0],"%s/%s",UTE_MODULE_FILESYSTEM_CALL_DATA_DIR,UTE_MODULE_FILESYSTEM_CALL_RECORDS_DIR);
@@ -1328,6 +1332,7 @@ CALL_UPDATE_END:
     uteModuleCallData.callData.callingTimeSecond = 0;
     uteModuleCallData.callData.numberSize = 0;
     uteModuleCallData.callData.nameSize = 0;
+    memset(&uteModuleCallData.callData.recordTime, 0x00, sizeof(ute_module_systemtime_time_t));
     isBtPbapNameUpdate = false;
     uteModulePlatformMemoryFree(readBuff);
 }
@@ -1362,6 +1367,7 @@ uint8_t uteModuleCallGetCallRecordsSize(ute_module_call_records_t *pData)
         for(uint8_t i=0; i<recordsCnt; i++)
         {
             memcpy((void*)&pData[i],&readBuff[callRerordsSize*(recordsCnt-i-1)],callRerordsSize);
+            UTE_MODULE_LOG(UTE_LOG_CALL_LVL, "%s,%04d-%02d-%02d %02d:%02d", __func__,pData[i].callTime.year,pData[i].callTime.month,pData[i].callTime.day, pData[i].callTime.hour,pData[i].callTime.min);
         }
     }
     UTE_MODULE_LOG(UTE_LOG_CALL_LVL, "%s,recordsCnt = %d", __func__,recordsCnt);

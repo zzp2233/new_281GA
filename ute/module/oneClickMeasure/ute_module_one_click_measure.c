@@ -118,8 +118,27 @@ void uteModuleOneClickMeasureStopSingleTesting(void)
         {
             uteModuleOneClickMeasureData.result = MEASURE_RESULT_SUCCESS;
             uteModuleHeartSetHeartValue(uteModuleOneClickMeasureData.value.heartRate);
+            uteModuleHeartAutoSaveHeartData();
             uteModuleBloodoxygenSetValue(uteModuleOneClickMeasureData.value.bloodOxygen);
-            uteModuleEmotionPressureSetEmotionPressureValue(0, uteModuleOneClickMeasureData.value.pressure, 0);
+            uteModuleBloodoxygenAutoSaveOxygenData();
+            uint8_t EmotionValue = 2;
+            if (uteModuleOneClickMeasureData.value.pressure == 0xFF)
+            {
+                EmotionValue = 0xFF;
+            }
+            else
+            {
+                if (uteModuleOneClickMeasureData.value.pressure > 80)
+                {
+                    EmotionValue = 0;
+                }
+                else if (uteModuleOneClickMeasureData.value.pressure > 30)
+                {
+                    EmotionValue = 1;
+                }
+            }
+            uteModuleEmotionPressureSetEmotionPressureValue(EmotionValue, uteModuleOneClickMeasureData.value.pressure, 0);
+            uteModuleEmotionPressureAutoSaveData();
         }
         else
         {

@@ -397,6 +397,9 @@
 /*! 闹钟铃声的序号 xjc, 2022-05-12  */
 #define UTE_MODULE_LOCAL_RINGTONE_ALARM_INDEX 0x01
 
+/*! 闹钟铃声使用最大音量播放,wang.luo 2025-09-24 */
+#define UTE_MODULE_LOCAL_RINGTONE_MAX_VOLUME_SUPPORT 1
+
 /*! 新工厂音频测试铃声时长,根据铃声长度来定，超时之后重新开始播铃声 xjc, 2022-05-16*/
 #define UTE_MODULE_NEW_FACTORY_TEST_RING_DURATION 6
 /*! 新工厂音频测试铃声响铃总时长 xjc, 2022-05-16  */

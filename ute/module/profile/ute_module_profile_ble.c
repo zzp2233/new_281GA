@@ -328,8 +328,14 @@ static int uteModuleProfileBleWriteCallback(uint16_t con_handle, uint16_t handle
 
     u8 wptr = ble_cmd_cb.cmd_wptr & BLE_CMD_BUF_MASK;
 
-//    printf("BLE_RX len[%d] handle[%d],wptr:%d,cmd_wptr:%d\n", len, handle,wptr,ble_cmd_cb.cmd_wptr);
-//    print_r(ptr, len);
+#if UTE_LOG_PROTOCOL_LVL
+    if ((ble_cmd_cb.cmd_wptr - ble_cmd_cb.cmd_rptr) >= BLE_CMD_BUF_LEN)
+    {
+        UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "BLE RX buffer overflow, data lost!");
+    }
+    printf("BLE_RX len[%d] handle[%d],wptr:%d,cmd_wptr:%d\n", len, handle, wptr, ble_cmd_cb.cmd_wptr);
+    print_r(ptr, len);
+#endif
 
     ble_cmd_cb.cmd_wptr++;
     if (len > BLE_RX_BUF_LEN)
@@ -781,11 +787,15 @@ void ble_app_watch_init(void)
 void ble_app_watch_disconnect_callback(void)
 {
     ble_app_need_wakeup_flag = false;
+    ble_cmd_cb.cmd_rptr = 0;
+    ble_cmd_cb.cmd_wptr = 0;
     uteApplicationCommonSetBleConnectState(0,false);
 }
 
 void ble_app_watch_connect_callback(void)
 {
+    ble_cmd_cb.cmd_rptr = 0;
+    ble_cmd_cb.cmd_wptr = 0;
     uteApplicationCommonSetBleConnectState(0,true);
 }
 
