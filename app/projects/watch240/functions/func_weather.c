@@ -755,7 +755,7 @@ compo_form_t *func_weather_form_create(void)
     if (cityLen > 0)
     {
         txt = compo_textbox_create(frm, cityLen);
-        compo_textbox_set_location(txt, 200, 60, 144, 50);
+        compo_textbox_set_location(txt, 200, 56, 144, 50);
         compo_textbox_set_align_center(txt, false);
         compo_textbox_set(txt, (char *)cityName);
     }

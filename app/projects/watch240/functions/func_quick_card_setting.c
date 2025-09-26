@@ -115,6 +115,8 @@ typedef struct f_card_setting_t_
 {
     page_tp_move_t *ptm;
     bool womenFlag;
+    u32 tick1;
+    bool touch_flag;
 } f_card_setting_t;
 
 
@@ -298,6 +300,20 @@ static void func_card_setting_process(void)
         compo_scroll_t* scroll = compo_getobj_byid(COMPO_ID_SCROLLBAR);
         compo_scroll_set_pos(scroll, 356, 78 - f_card_setting->ptm->move_offset);
         compo_scroll_set_value(scroll, value);
+
+        if (f_card_setting->touch_flag)
+        {
+            f_card_setting->tick1 = tick_get();
+            widget_set_visible(scroll->scroll_bg, true);
+            widget_set_visible(scroll->scroll_fg, true);
+            f_card_setting->touch_flag = false;
+        }
+        f_card_setting->touch_flag = ctp_get_dxy(&dx, &dy);
+        if(tick_check_expire(f_card_setting->tick1, 3000))
+        {
+            widget_set_visible(scroll->scroll_bg, false);
+            widget_set_visible(scroll->scroll_fg, false);
+        }
     }
     func_process();
 }
@@ -328,7 +344,7 @@ static u16 func_card_setting_click_card_id(point_t pt)
 
 static void func_card_setting_click(void)
 {
-    f_card_setting_t *f_card_setting = (f_card_setting_t*)func_cb.f_cb;
+    //f_card_setting_t *f_card_setting = (f_card_setting_t*)func_cb.f_cb;
     point_t pt = ctp_get_sxy();
     u16 compo_id = func_card_setting_click_card_id(pt);
     printf("%s -> click id:%d\n", __func__, compo_id);
@@ -474,6 +490,27 @@ static void func_card_setting_message(size_msg_t msg)
 
 }
 
+void removeArrElement(card_str_t *arr, u8 size, u8 func)
+{
+    bool haveBeen = false;
+    for (u8 i = 0; i < size; i++)
+    {
+        if (arr[i].func_sta == func)
+        {
+            haveBeen = true;
+        }
+        if (haveBeen)
+        {
+            arr[i] = arr[i + 1];
+        }
+    }
+    if (haveBeen)
+    {
+        arr[size].func_sta = 0;
+        arr[size].str_id = 0;
+    }
+}
+
 // 检查 value 是否在数组 arr 中（线性查找）
 static uint16_t is_in_array(card_str_t value, u8 *arr, uint16_t size)
 {
@@ -534,9 +571,15 @@ static void custom_sort(u8 *a, uint16_t a_size, card_str_t *b, uint16_t b_size, 
     {
         if (uteModuleMenstrualCycleIsOpen() && b[i].func_sta == 0)
         {
-            b[i].func_sta == FUNC_WOMEN_HEALTH;
-            b[i].str_id   == STR_WOMEN_HEALTH;
+            b[i].func_sta = FUNC_WOMEN_HEALTH;
+            b[i].str_id   = STR_WOMEN_HEALTH;
         }
+
+        if (!uteModuleMenstrualCycleIsOpen() && b[i].func_sta == FUNC_WOMEN_HEALTH)
+        {
+            removeArrElement(&b[i], b_size - i, FUNC_WOMEN_HEALTH);
+        }
+
         if (!is_in_array(b[i], tmp, tmp_size))
         {
             result[result_index++] = b[i];
@@ -569,6 +612,7 @@ static void func_card_setting_enter(void)
         .quick_jump_perc = 80,
     };
     compo_page_move_init(f_card_setting->ptm, func_cb.frm_main->page_body, &info);
+    f_card_setting->touch_flag = true;
 
     card_str_t result[CARD_SETTING_ITEM_CNT];  // 栈分配，避免 malloc
     if (ui_init_flag == false)
@@ -588,16 +632,16 @@ static void func_card_setting_enter(void)
     {
         custom_sort(func_cb.mini_tbl_sort, func_cb.mini_sort_cnt, card_info.card_str_sta, miniTotalCnt, result);
     }
-
+    uteModuleGuiCommonSaveMiniCardTblSort(func_cb.mini_tbl_sort, func_cb.mini_sort_cnt);
 //    memcpy(card_info.card_str_sta, result, CARD_SETTING_ITEM_CNT);
 
     for(int i=0; i<miniTotalCnt; i++)
     {
-        printf("[%d,%d] ",result[i].str_id, result[i].func_sta);
+//        printf("[%d,%d] ",result[i].str_id, result[i].func_sta);
         card_info.card_str_sta[i].func_sta = result[i].func_sta;
         card_info.card_str_sta[i].str_id = result[i].str_id;
     }
-    printf("\n");
+//    printf("\n");
 }
 
 static void func_card_setting_exit(void)
