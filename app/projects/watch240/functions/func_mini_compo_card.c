@@ -91,6 +91,7 @@ typedef struct f_mini_compo_card_t_
     s16 moveto_card;                //设定自动移到的卡片序号
     u32 tick;
     u32 tick1;
+    bool womenFlag;
 } f_mini_compo_card_t;
 
 typedef struct func_alarm_hour_format_t_
@@ -132,6 +133,32 @@ static const int press_str[] =
     STR_MEDIUM, // 中等
     STR_HIGH, // 偏高
 };
+
+void removeElement(u8 *arr, u8 *size, u8 func)
+{
+    bool haveBeen = false;
+    if (*size == 1 && arr[0] == func)
+    {
+        arr[0] = FUNC_ACTIVITY;
+        return;
+    }
+    for (u8 i = 0; i < *size; i++)
+    {
+        if (arr[i] == func)
+        {
+            haveBeen = true;
+        }
+        if (haveBeen)
+        {
+            arr[i] = arr[i + 1];
+        }
+    }
+
+    if (haveBeen)
+    {
+        (*size)--;
+    }
+}
 
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 extern void func_get_world_time(ute_module_systemtime_time_t *buffer,ute_module_timezonesetting_data_t worldClockData,uint8_t index);
@@ -218,7 +245,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 //                    snprintf(tmp, sizeof(tmp), "--");
 //                }
                 compo_cardbox_text_set_align_center(card, 0, false);
-                compo_cardbox_text_set_location(card, 0, 61-CARD_WIDTH/2, 14-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 0, 61-CARD_WIDTH/2, 14-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 0, tmp);
                 compo_cardbox_text_set_forecolor(card, 0, COLOR_RED);
 
@@ -233,7 +260,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 //                    snprintf(tmp, sizeof(tmp), "--");
 //                }
                 compo_cardbox_text_set_align_center(card, 1, false);
-                compo_cardbox_text_set_location(card, 1, 61-CARD_WIDTH/2, 60-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 1, 61-CARD_WIDTH/2, 60-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 1, tmp);
                 compo_cardbox_text_set_forecolor(card, 1, COLOR_GREEN);
 
@@ -248,7 +275,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 //                    snprintf(tmp, sizeof(tmp), "--");
 //                }
                 compo_cardbox_text_set_align_center(card, 2, false);
-                compo_cardbox_text_set_location(card, 2, 61-CARD_WIDTH/2, 106-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 2, 61-CARD_WIDTH/2, 106-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 2, tmp);
                 compo_cardbox_text_set_forecolor(card, 2, COLOR_BLUE);
             }
@@ -339,7 +366,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
 
                 compo_cardbox_text_set_align_center(card, 0, false);
-                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set_forecolor(card, 0, COLOR_RED);
                 compo_cardbox_text_set(card, 0, i18n[STR_HEART_RATE]);
 
@@ -359,7 +386,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set(card, 1, tmp);
 
                 compo_cardbox_text_set_align_center(card, 2, false);
-                compo_cardbox_text_set_location(card, 2, (24 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 70-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 2, (24 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 70-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 2, i18n[STR_PER_MINUTE]);
 
                 if (heart_rate_max > 0)
@@ -373,7 +400,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     snprintf(tmp, sizeof(tmp), "--");
                 }
                 compo_cardbox_text_set_align_center(card, 3, false);
-                compo_cardbox_text_set_location(card, 3, 41 - CARD_WIDTH/2, 109-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 3, 41 - CARD_WIDTH/2, 109-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 3, tmp);
                 compo_cardbox_text_set_forecolor(card, 3,make_color(0x66,0x66,0x66));
                 if (heart_rate_min > 0)
@@ -387,7 +414,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     snprintf(tmp, sizeof(tmp), "--");
                 }
                 compo_cardbox_text_set_align_center(card, 4, false);
-                compo_cardbox_text_set_location(card, 4, 125-CARD_WIDTH/2, 109-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 4, 125-CARD_WIDTH/2, 109-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 4, tmp);
                 compo_cardbox_text_set_forecolor(card, 4,make_color(0x66,0x66,0x66));
 
@@ -422,7 +449,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
 
                 compo_cardbox_text_set_align_center(card, 0, false);
-                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set_forecolor(card, 0, COLOR_RED);
                 compo_cardbox_text_set(card, 0, i18n[STR_BLOOD_OXYGEN]);
 
@@ -442,7 +469,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set(card, 1, tmp);
 
                 compo_cardbox_text_set_align_center(card, 2, false);
-                compo_cardbox_text_set_location(card, 2, (18 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 70-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 2, (18 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 70-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 2, "%");
 
                 if (oxy_max > 0)
@@ -456,7 +483,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     snprintf(tmp, sizeof(tmp), "--");
                 }
                 compo_cardbox_text_set_align_center(card, 3, false);
-                compo_cardbox_text_set_location(card, 3, 41 - CARD_WIDTH/2, 109-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 3, 41 - CARD_WIDTH/2, 109-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 3, tmp);
                 compo_cardbox_text_set_forecolor(card, 3,make_color(0x66,0x66,0x66));
 
@@ -471,7 +498,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     snprintf(tmp, sizeof(tmp), "--");
                 }
                 compo_cardbox_text_set_align_center(card, 4, false);
-                compo_cardbox_text_set_location(card, 4, 125-CARD_WIDTH/2, 109-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 4, 125-CARD_WIDTH/2, 109-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 4, tmp);
                 compo_cardbox_text_set_forecolor(card, 4,make_color(0x66,0x66,0x66));
 
@@ -504,7 +531,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
 
                 compo_cardbox_text_set_align_center(card, 0, false);
-                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set_forecolor(card, 0, make_color(0,255,218));
                 compo_cardbox_text_set(card, 0, i18n[STR_STRESS]);
 
@@ -524,7 +551,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set(card, 1, tmp);
 
                 compo_cardbox_text_set_align_center(card, 2, false);
-                compo_cardbox_text_set_location(card, 2, (28 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 68-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 2, (28 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 68-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 u8 index = (pressure_value < 80) ? pressure_value / 30 : 3;
                 compo_cardbox_text_set(card, 2, i18n[press_str[index]]);
                 compo_cardbox_text_set_visible(card, 2,pressure_value ? true : false);
@@ -539,7 +566,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     snprintf(tmp, sizeof(tmp), "--");
                 }
                 compo_cardbox_text_set_align_center(card, 3, false);
-                compo_cardbox_text_set_location(card, 3, 41 - CARD_WIDTH/2, 109-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 3, 41 - CARD_WIDTH/2, 109-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 3, tmp);
                 compo_cardbox_text_set_forecolor(card, 3,make_color(0x66,0x66,0x66));
                 if (pressure_min > 0)
@@ -553,7 +580,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     snprintf(tmp, sizeof(tmp), "--");
                 }
                 compo_cardbox_text_set_align_center(card, 4, false);
-                compo_cardbox_text_set_location(card, 4, 125-CARD_WIDTH/2, 109-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 4, 125-CARD_WIDTH/2, 109-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 4, tmp);
                 compo_cardbox_text_set_forecolor(card, 4,make_color(0x66,0x66,0x66));
 
@@ -574,7 +601,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
                 compo_cardbox_text_set_align_center(card, 0, false);
                 compo_cardbox_text_set_forecolor(card, 0, make_color(0, 223, 235));
-                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 0, i18n[STR_ALARM_CLOCK]);
 
                 u8 index =  uteModuleSystemtimeAlarmGetNextIndex();
@@ -642,7 +669,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 };
                 compo_cardbox_text_set_align_center(card, 2, false);
                 compo_cardbox_text_set_forecolor(card, 2,make_color(0x66,0x66,0x66));
-                compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 if (uteModuleSystemtimeGetAlarmTotalCnt() > 0)
                 {
                     if (uteModuleSystemtimeGetAlarmCycle(index) & BIT(7))
@@ -725,7 +752,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
                 compo_cardbox_text_set_align_center(card, 0, false);
                 compo_cardbox_text_set_forecolor(card, 0, make_color(67, 203, 248));
-                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 0, i18n[STR_WEATHER]);
 
                 memset(tmp, 0, sizeof(tmp));
@@ -763,7 +790,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set(card, 1, tmp);
 
                 compo_cardbox_text_set_align_center(card, 2, false);
-                compo_cardbox_text_set_location(card, 2, (18 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 66-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 2, (18 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 66-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 if(displayInfo.isFahrenheit)    //是否为华氏度
                 {
                     compo_cardbox_text_set(card, 2, "°F");
@@ -797,7 +824,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     }
                 }
                 compo_cardbox_text_set_align_center(card, 3, false);
-                compo_cardbox_text_set_location(card, 3, 18 - CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 3, 18 - CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 3, tmp);
                 compo_cardbox_text_set_forecolor(card, 3,make_color(0x66,0x66,0x66));
 
@@ -827,7 +854,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set(card, 4, i18n[weather_list[index]]);
                 area_t area_css = widget_text_get_area(card->text[4]);
                 u8 move_x = (area_css.wid < 40) ?  15 : 0;
-                compo_cardbox_text_set_location(card, 4, 250 - CARD_WIDTH/2 - move_x, 122-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 4, 250 - CARD_WIDTH/2 - move_x, 122-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 if (area_css.wid > CARD_WIDTH/2)
                 {
                     widget_text_set_right_align(card->text[4], false);
@@ -872,13 +899,13 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
                 compo_cardbox_text_set_forecolor(card, 0, make_color(192,67,255));
                 compo_cardbox_text_set_align_center(card, 0, false);
-                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 0, i18n[STR_SLEEP]);
 
                 if(!sleep_data.totalSleepMin) ///是否有睡眠时长
                 {
                     compo_cardbox_text_set_align_center(card, 1, false);
-                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 64-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 64-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                     compo_cardbox_text_set(card, 1,  i18n[STR_NODATA]);
 
                     compo_cardbox_icon_set_location(card, 0, 16+315/2-CARD_WIDTH/2, 118+20/2-CARD_HEIGHT/2, 316, 20);
@@ -895,7 +922,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     compo_cardbox_text_set(card, 1,tmp);
 
                     compo_cardbox_text_set_align_center(card, 2, false);
-                    compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2 + widget_text_get_area(card->text[1]).wid, 70-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                    compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2 + widget_text_get_area(card->text[1]).wid, 70-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                     compo_cardbox_text_set(card, 2,  i18n[STR_HOUR]);
 
                     memset(tmp, 0, sizeof(tmp));
@@ -908,7 +935,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
                     compo_cardbox_text_set_align_center(card, 4, false);
                     compo_cardbox_text_set_location(card, 4, 18-CARD_WIDTH/2 + widget_text_get_area(card->text[1]).wid + widget_text_get_area(card->text[2]).wid + \
-                                                    widget_text_get_area(card->text[3]).wid, 70-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                                                    widget_text_get_area(card->text[3]).wid, 70-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                     compo_cardbox_text_set(card, 4,  i18n[STR_MINUTE]);
 
                     u8 deep = sleep_data.deepSleepMin * 100 / sleep_data.totalSleepMin;
@@ -950,7 +977,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
                 compo_cardbox_text_set_forecolor(card, 0, make_color(160,254,0));
                 compo_cardbox_text_set_align_center(card, 0, false);
-                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 0, i18n[STR_EXERCISE_RECODE]);
 
                 memset(tmp, 0, sizeof(tmp));
@@ -968,7 +995,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     snprintf(tmp, sizeof(tmp), i18n[STR_RECORD]);
                 }
                 compo_cardbox_text_set_align_center(card, 1, false);
-                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (sport_type ? 70 : 80)-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (sport_type ? 70 : 80)-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 1, tmp);
                 memset(tmp, 0, sizeof(tmp));
                 if (sport_type)
@@ -1001,7 +1028,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     compo_cardbox_text_set_visible(card, 2, false);
                 }
                 compo_cardbox_text_set_align_center(card, 2, false);
-                compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 2, tmp);
                 compo_cardbox_text_set_forecolor(card, 2,make_color(0x66,0x66,0x66));
 
@@ -1010,73 +1037,75 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
             case FUNC_WOMEN_HEALTH:
             {
-                ute_menstrual_cycle_param_t periodParam;
-                uteModuleMenstrualCycleGetParam(&periodParam);
-
-                u8 women_state = uteModuleMenstrualCycleGetStatusByTime(time.year,time.month,time.day);
-
-                card = (is_create == true) ? compo_cardbox_create(frm, 1, 2, 3, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
-//                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
-                compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
-
-                compo_cardbox_text_set_forecolor(card, 0, make_color(246,34,199));
-                compo_cardbox_text_set_align_center(card, 0, false);
-                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-                compo_cardbox_text_set(card, 0, i18n[STR_WOMEN_HEALTH]);
-
-                memset(tmp, 0, sizeof(tmp));
-                snprintf(tmp, sizeof(tmp), "%s", i18n[STR_CURRENT_CYCLE]);
-                compo_cardbox_text_set_align_center(card, 2, false);
-                compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-                compo_cardbox_text_set(card, 2, tmp);
-                compo_cardbox_text_set_forecolor(card, 2,make_color(0x66,0x66,0x66));
-
-                memset(tmp, 0, sizeof(tmp));
-                if (periodParam.keepDays == 0 || periodParam.lastTimestamp[3] == 0 || periodParam.cycleDays < 28 || !uteModuleMenstrualCycleIsOpen())
+                if (uteModuleMenstrualCycleIsOpen())
                 {
-                    snprintf(tmp, sizeof(tmp), i18n[STR_RECORD]);
-                    compo_cardbox_text_set_visible(card, 2, false);
-                    compo_cardbox_icon_set_visible(card, 0, false);
-                    compo_cardbox_icon_set_visible(card, 1, true);
-                    compo_cardbox_icon_set_pos(card, 1, PRO_X(272 + 68 / 2), 20);
-                    compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_WOMAN_EDIT_BIN);
-                }
-                else
-                {
-                    compo_cardbox_icon_set_visible(card, 1, false);
-                    compo_cardbox_icon_set_visible(card, 0, true);
-                    compo_cardbox_text_set_visible(card, 2, true);
-                    u32 state_index[3] =
+                    ute_menstrual_cycle_param_t periodParam;
+                    uteModuleMenstrualCycleGetParam(&periodParam);
+
+                    u8 women_state = uteModuleMenstrualCycleGetStatusByTime(time.year,time.month,time.day);
+
+                    card = (is_create == true) ? compo_cardbox_create(frm, 1, 2, 3, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
+                    //                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
+                    compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
+
+                    compo_cardbox_text_set_forecolor(card, 0, make_color(246,34,199));
+                    compo_cardbox_text_set_align_center(card, 0, false);
+                    compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
+                    compo_cardbox_text_set(card, 0, i18n[STR_WOMEN_HEALTH]);
+
+                    memset(tmp, 0, sizeof(tmp));
+                    snprintf(tmp, sizeof(tmp), "%s", i18n[STR_CURRENT_CYCLE]);
+                    compo_cardbox_text_set_align_center(card, 2, false);
+                    compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
+                    compo_cardbox_text_set(card, 2, tmp);
+                    compo_cardbox_text_set_forecolor(card, 2,make_color(0x66,0x66,0x66));
+
+                    memset(tmp, 0, sizeof(tmp));
+                    if (periodParam.keepDays == 0 || periodParam.lastTimestamp[3] == 0 || periodParam.cycleDays < 28 || !uteModuleMenstrualCycleIsOpen())
                     {
-                        UI_BUF_I341001_26_WOMEN_HEALTH_00_BIN,//经期
-                        UI_BUF_I341001_26_WOMEN_HEALTH_01_BIN,//安全期
-                        UI_BUF_I341001_26_WOMEN_HEALTH_02_BIN,//易孕期
-                    };
-                    switch(women_state)
-                    {
-                        case 1:
-                            snprintf(tmp, sizeof(tmp), "%s", i18n[STR_MENSTRUAL_CYCLE]);
-                            compo_cardbox_icon_set(card, 0,state_index[0]);
-                            break;
-                        case 2:
-                        case 3:
-                            snprintf(tmp, sizeof(tmp), "%s", i18n[STR_PREGNANCY]);
-                            compo_cardbox_icon_set(card, 0,state_index[2]);
-                            break;
-                        case 4:
-                        case 5:
-                            snprintf(tmp, sizeof(tmp), "%s", i18n[STR_SAFE_PERIOD]);
-                            compo_cardbox_icon_set(card, 0,state_index[1]);
-                            break;
+                        snprintf(tmp, sizeof(tmp), i18n[STR_RECORD]);
+                        compo_cardbox_text_set_visible(card, 2, false);
+                        compo_cardbox_icon_set_visible(card, 0, false);
+                        compo_cardbox_icon_set_visible(card, 1, true);
+                        compo_cardbox_icon_set_pos(card, 1, PRO_X(272 + 68 / 2), 20);
+                        compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_WOMAN_EDIT_BIN);
                     }
-                    compo_cardbox_icon_set_location(card, 0, PRO_X(252 + 78 / 2), 20,78,78);
+                    else
+                    {
+                        compo_cardbox_icon_set_visible(card, 1, false);
+                        compo_cardbox_icon_set_visible(card, 0, true);
+                        compo_cardbox_text_set_visible(card, 2, true);
+                        u32 state_index[3] =
+                        {
+                            UI_BUF_I341001_26_WOMEN_HEALTH_00_BIN,//经期
+                            UI_BUF_I341001_26_WOMEN_HEALTH_01_BIN,//安全期
+                            UI_BUF_I341001_26_WOMEN_HEALTH_02_BIN,//易孕期
+                        };
+                        switch(women_state)
+                        {
+                            case 1:
+                                snprintf(tmp, sizeof(tmp), "%s", i18n[STR_MENSTRUAL_CYCLE]);
+                                compo_cardbox_icon_set(card, 0,state_index[0]);
+                                break;
+                            case 2:
+                            case 3:
+                                snprintf(tmp, sizeof(tmp), "%s", i18n[STR_PREGNANCY]);
+                                compo_cardbox_icon_set(card, 0,state_index[2]);
+                                break;
+                            case 4:
+                            case 5:
+                                snprintf(tmp, sizeof(tmp), "%s", i18n[STR_SAFE_PERIOD]);
+                                compo_cardbox_icon_set(card, 0,state_index[1]);
+                                break;
+                        }
+                        compo_cardbox_icon_set_location(card, 0, PRO_X(252 + 78 / 2), 20,78,78);
+
+                    }
+                    compo_cardbox_text_set_align_center(card, 1, false);
+                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (uteModuleMenstrualCycleIsOpen() ? 68 : 80)-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
+                    compo_cardbox_text_set(card, 1, tmp);
 
                 }
-                compo_cardbox_text_set_align_center(card, 1, false);
-                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (uteModuleMenstrualCycleIsOpen() ? 68 : 80)-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
-                compo_cardbox_text_set(card, 1, tmp);
-
-
             }
             break;
 
@@ -1104,13 +1133,13 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
                 compo_cardbox_text_set_align_center(card, 0, false);
                 compo_cardbox_text_set_forecolor(card, 0, make_color(255, 177, 0));
-                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 compo_cardbox_text_set(card, 0, i18n[STR_STOP_WATCH]);
                 if(sys_cb.stopwatch_sta)
                 {
                     compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_38_BIN);
                     compo_cardbox_text_set_align_center(card, 1, false);
-                    compo_cardbox_text_set_location(card, 1, 91-CARD_WIDTH/2, 92-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
+                    compo_cardbox_text_set_location(card, 1, 91-CARD_WIDTH/2, 92-CARD_HEIGHT/2, CARD_WIDTH, 48);
 
                     compo_cardbox_icon_set_location(card, 1, 18 + 68/2-CARD_WIDTH/2, 72+68/2-CARD_HEIGHT/2, 68, 68);
                     compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_STOPWATCH_CANCEL_BIN);
@@ -1139,7 +1168,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
                 compo_cardbox_text_set_align_center(card, 0, false);
                 compo_cardbox_text_set_forecolor(card, 0, make_color(34, 152, 255));
-                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH, 48);
                 compo_cardbox_text_set(card, 0, i18n[STR_TIMER]);
                 if(sys_cb.timer_sta == TIMER_STA_IDLE)
                 {
@@ -1182,7 +1211,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     snprintf(tmp, sizeof(tmp), "%02d:%02d:%02d",hour,min,sec);
                     compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_38_BIN);
                     compo_cardbox_text_set_align_center(card, 1, false);
-                    compo_cardbox_text_set_location(card, 1, 91-CARD_WIDTH/2, 92-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
+                    compo_cardbox_text_set_location(card, 1, 91-CARD_WIDTH/2, 92-CARD_HEIGHT/2, CARD_WIDTH, 48);
                     compo_cardbox_text_set(card, 1, tmp);
                     u32 res_addr = sys_cb.timer_sta == TIMER_STA_WORKING ? UI_BUF_I341001_23_WIDGETS_STOPWATCH_PLAY_BIN: UI_BUF_I341001_23_WIDGETS_STOPWATCH_PAUSE_BIN;
 
@@ -1198,7 +1227,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
                 compo_cardbox_text_set_align_center(card, 0, false);
                 compo_cardbox_text_set_forecolor(card, 0, make_color(72, 222, 255));
-                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 0, 18-CARD_WIDTH/2, 18-CARD_HEIGHT/2, CARD_WIDTH, 48);
                 compo_cardbox_text_set(card, 0, i18n[STR_WORLD_CLOCK]);
 
                 if(worldClockData.number)
@@ -1222,7 +1251,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     compo_cardbox_text_set_forecolor(card, 2,make_color(0x66,0x66,0x66));
                     if(worldClockData.number == 1)
                     {
-                        compo_cardbox_text_set_location(card,2,18-CARD_WIDTH/2,26,CARD_WIDTH - 36,widget_text_get_height());
+                        compo_cardbox_text_set_location(card,2,18-CARD_WIDTH/2,26,CARD_WIDTH - 36,48);
                         compo_cardbox_text_set_align_center(card,2, false);
                         area_t txt_leng = widget_text_get_area(card->text[2]);
                         if(txt_leng.wid < CARD_WIDTH - 36)
@@ -1243,7 +1272,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     else
                     {
                         compo_cardbox_text_set_align_center(card,2, true);
-                        compo_cardbox_text_set_location(card,2,PRO_X(90),46,150,widget_text_get_height());
+                        compo_cardbox_text_set_location(card,2,PRO_X(90),46,150,48);
 
                         memset(&get_time,0,sizeof(ute_module_systemtime_time_t));
                         func_get_world_time(&get_time,worldClockData,worldClockData.number - 2);
@@ -1255,7 +1284,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                         compo_cardbox_text_set_align_center(card,3, false);
 
                         compo_cardbox_text_set(card,4,worldClockData.info[worldClockData.number - 2].countryNameU8);
-                        compo_cardbox_text_set_location(card,4,PRO_X(268),46,150,widget_text_get_height());
+                        compo_cardbox_text_set_location(card,4,PRO_X(268),46,150,48);
                         compo_cardbox_text_set_forecolor(card, 4,make_color(0x66,0x66,0x66));
 
                         compo_cardbox_icon_set_location(card, 0, 0, 20, 2, 64);
@@ -1267,7 +1296,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     compo_cardbox_text_set_font(card,1, 0);
                     compo_cardbox_text_set(card, 1, i18n[STR_APP_ADD]);
                     compo_cardbox_text_set_align_center(card, 1, false);
-                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 80-CARD_HEIGHT/2, CARD_WIDTH - 36, widget_text_get_height());
+                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 80-CARD_HEIGHT/2, CARD_WIDTH - 36, 48);
                     for(u8 i = 2; i < 5; i++)
                     {
                         compo_cardbox_text_set(card,i,NULL);
@@ -1786,6 +1815,15 @@ static void func_mini_compo_card_process(void)
 {
     f_mini_compo_card_t *f_mini_compo_card = (f_mini_compo_card_t*)func_cb.f_cb;
 
+    if (f_mini_compo_card->womenFlag != uteModuleMenstrualCycleIsOpen() && f_mini_compo_card->womenFlag)
+    {
+        f_mini_compo_card->womenFlag = false;
+        removeElement(func_cb.mini_tbl_sort, &func_cb.mini_sort_cnt, FUNC_WOMEN_HEALTH);
+        uteModuleGuiCommonSaveMiniCardTblSort(func_cb.mini_tbl_sort, func_cb.mini_sort_cnt);
+        msg_enqueue(MSG_CHECK_LANGUAGE);
+        return;
+    }
+
     for (int i=0; i<func_cb.mini_sort_cnt; i++)
     {
         compo_cardbox_t *card = compo_getobj_byid(COMPO_ID_CARD_START + i);
@@ -2035,9 +2073,29 @@ static void func_mini_compo_card_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_mini_compo_card_t));
 
-    func_cb.frm_main = func_mini_compo_card_form_create();
-
     f_mini_compo_card_t *f_mini_compo_card = (f_mini_compo_card_t*)func_cb.f_cb;
+    if (uteModuleMenstrualCycleIsOpen())
+    {
+        for (int i=0; i<func_cb.mini_sort_cnt; i++)
+        {
+            if (func_cb.mini_tbl_sort[i] == FUNC_WOMEN_HEALTH)
+            {
+                f_mini_compo_card->womenFlag = true;
+            }
+        }
+    }
+    else
+    {
+        for (int i=0; i<func_cb.mini_sort_cnt; i++)
+        {
+            if (func_cb.mini_tbl_sort[i] == FUNC_WOMEN_HEALTH)
+            {
+                removeElement(func_cb.mini_tbl_sort, &func_cb.mini_sort_cnt, FUNC_WOMEN_HEALTH);
+                uteModuleGuiCommonSaveMiniCardTblSort(func_cb.mini_tbl_sort, func_cb.mini_sort_cnt);
+            }
+        }
+    }
+    func_cb.frm_main = func_mini_compo_card_form_create();
 
     tft_set_temode(0);
 }
