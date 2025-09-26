@@ -1168,7 +1168,7 @@ static void func_sport_list_icon_click(void)
             listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));
             compo_listbox_move_init(listbox);
             int count = (uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM) > 12 ? 12 :(uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM);
-            compo_listbox_move_init_modify(listbox, compo_listbox_gety_byidx(listbox,1), compo_listbox_gety_byidx(listbox, count-1));
+            compo_listbox_move_init_modify(listbox, compo_listbox_gety_byidx(listbox,1), compo_listbox_gety_byidx(listbox, count-1) -180);
             break;
 
         default:
@@ -2849,7 +2849,7 @@ static void func_sport_enter(void)
     {
         f_sport->page = SPORT_MORE_PAGE;
         int count = (uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM) > 12 ? 12 :(uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM);
-        compo_listbox_move_init_modify(listbox, compo_listbox_gety_byidx(listbox,1), compo_listbox_gety_byidx(listbox, count-1));
+        compo_listbox_move_init_modify(listbox, compo_listbox_gety_byidx(listbox,1), compo_listbox_gety_byidx(listbox, count-1) - 180);
 
     }
     else

@@ -105,18 +105,16 @@ static u8 func_sos_book_update(void)
     {
         address_book_cnt = uteModuleCallGetSosContactSize();
         printf("address_book_cnt:%d\n", address_book_cnt);
-        if (address_book_tbl != NULL)
+        if (address_book_tbl == NULL)
         {
-            ab_free(address_book_tbl);
-            address_book_tbl = NULL;
+            address_book_tbl = ab_zalloc(sizeof(ute_module_call_addressbook_t) * UTE_MODUEL_CALL_SOS_CONTACT_MAX);
         }
-        address_book_tbl = ab_zalloc(sizeof(ute_module_call_addressbook_t)*address_book_cnt);
         if (address_book_tbl != NULL)
         {
             uteModuleCallGetSosContact(address_book_tbl);
             //uteModuleCallGetAllAddressBookContactContent(address_book_cnt, address_book_tbl);
+            return true;
         }
-        return true;
     }
 
     return false;

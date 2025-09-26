@@ -489,7 +489,7 @@ enum
 extern bool start_testing;
 compo_form_t *func_heartrate_form_create(void)
 {
-    char txt_buf[20];
+    char txt_buf[100];
     //新建窗体
     compo_form_t *frm = compo_form_create(true);
     int heart_value = uteModuleHeartGetHeartValue();
@@ -511,7 +511,7 @@ compo_form_t *func_heartrate_form_create(void)
     widget_page_t *widget_page = widget_page_create(frm->page_body);
     widget_set_location(widget_page, GUI_SCREEN_CENTER_X,154,GUI_SCREEN_WIDTH,70);
     widget_page_scale_to(widget_page,GUI_SCREEN_WIDTH * 0.8,70 * 0.8);
-    textbox = compo_textbox_create_for_page(frm,widget_page, 30);
+    textbox = compo_textbox_create_for_page(frm,widget_page, strlen(i18n[STR_LAST_UPDATED]));
     compo_textbox_set_location(textbox,0,30,230,46);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_visible(textbox,isWoking ? false : (heart_value ? true :false));
@@ -537,7 +537,7 @@ compo_form_t *func_heartrate_form_create(void)
     }
     compo_textbox_set_visible(textbox,isWoking ? false : (heart_value ? true :false));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,10 + txt_leng.wid,30,133,46);
+    compo_textbox_set_location(textbox, 10 + (txt_leng.wid > 230 ? 230 : txt_leng.wid), 30, 133, 46);
     compo_textbox_set_alpha(textbox,180);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_TXT_TMEE);
