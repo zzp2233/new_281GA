@@ -1107,13 +1107,13 @@ uint16_t uteModuleCallGetAddressBookSize(void)
 *@author   casen
 *@date     2021-12-06
 */
-void uteModuleCallParseAddressBookContactNameAndNumber(uint8_t *data,uint8_t *name,uint8_t *nameLen,uint8_t *number,uint8_t *numberLen)
+void uteModuleCallParseAddressBookContactNameAndNumber(uint8_t *data, uint8_t *name, uint8_t *nameLen, uint8_t *number, uint8_t *numberLen)
 {
     uint8_t contactNameLen = 0, contactNumberLen = 0;
-    contactNumberLen= data[0];
-    contactNameLen = data[1];
-    memcpy(number,&data[2],contactNumberLen);
-    memcpy(name,&data[2+contactNumberLen],contactNameLen);
+    contactNumberLen = data[0] > UTE_MODULE_CALL_ADDRESSBOOK_NUMBER_MAX_LENGTH ? UTE_MODULE_CALL_ADDRESSBOOK_NUMBER_MAX_LENGTH : data[0];
+    contactNameLen = data[1] > UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH ? UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH : data[1];
+    memcpy(number, &data[2], contactNumberLen);
+    memcpy(name, &data[2 + contactNumberLen], contactNameLen);
     *nameLen = contactNameLen;
     *numberLen = contactNumberLen;
 }
@@ -1480,19 +1480,23 @@ uint16_t uteModuleCallGetSosContactSize(void)
 */
 void uteModuleCallGetSosContact(ute_module_call_addressbook_t *pData)
 {
-    char path[25];
-    memset(&path[0],0,25);
-    uint8_t tempBuff[UTE_MODULE_CALL_ADDRESSBOOK_ONCE_MAX_LENGTH];
-    sprintf(&path[0],"%s/%s",UTE_MODULE_FILESYSTEM_CALL_DATA_DIR,UTE_MODULE_FILESYSTEM_CALL_SOS_CONTACT_DATA);
-    void *file;
-    if(uteModuleFilesystemOpenFile(&path[0],&file,FS_O_RDONLY))
+    if (pData == NULL)
     {
-        uteModuleFilesystemSeek(file,2,FS_SEEK_SET);
-        uteModuleFilesystemReadData(file,&tempBuff[0],UTE_MODULE_CALL_ADDRESSBOOK_ONCE_MAX_LENGTH);
-        uteModuleCallParseAddressBookContactNameAndNumber(tempBuff,&pData->nameUnicode[0],&pData->nameUnicodeLen,&pData->numberAscii[0],&pData->numberAsciiLen);
-        UTE_MODULE_LOG(UTE_LOG_CALL_LVL, "%s,nameUnicodeLen=%d,numberAsciiLen=%d", __func__,pData->nameUnicodeLen,pData->numberAsciiLen);
+        return;
+    }
+    char path[25];
+    memset(&path[0], 0, 25);
+    uint8_t tempBuff[UTE_MODULE_CALL_ADDRESSBOOK_ONCE_MAX_LENGTH];
+    sprintf(&path[0], "%s/%s", UTE_MODULE_FILESYSTEM_CALL_DATA_DIR, UTE_MODULE_FILESYSTEM_CALL_SOS_CONTACT_DATA);
+    void *file;
+    if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file, 2, FS_SEEK_SET);
+        uteModuleFilesystemReadData(file, &tempBuff[0], UTE_MODULE_CALL_ADDRESSBOOK_ONCE_MAX_LENGTH);
+        uteModuleCallParseAddressBookContactNameAndNumber(tempBuff, &pData->nameUnicode[0], &pData->nameUnicodeLen, &pData->numberAscii[0], &pData->numberAsciiLen);
+        UTE_MODULE_LOG(UTE_LOG_CALL_LVL, "%s,nameUnicodeLen=%d,numberAsciiLen=%d", __func__, pData->nameUnicodeLen, pData->numberAsciiLen);
+        sizeof(ute_module_call_addressbook_t);
         uteModuleFilesystemCloseFile(file);
-
     }
 }
 #endif //end UTE_MODUEL_CALL_SOS_CONTACT_SUPPORT
