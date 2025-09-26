@@ -2582,6 +2582,8 @@ static void func_bt_message_do(size_msg_t msg)
             }
         }
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+        case KU_BACK:
+        case KU_DELAY_BACK:
         case MSG_CTP_SHORT_RIGHT:
             if(uteModuleSportMoreSportGetStatus() != ALL_SPORT_STATUS_CLOSE)
             {
