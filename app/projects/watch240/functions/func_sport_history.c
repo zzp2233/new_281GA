@@ -437,7 +437,7 @@ static void func_sport_history_enter(void)
         compo_listbox_t *listbox = sport_history->listbox;
         listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
         compo_listbox_move_init(listbox);
-        compo_listbox_move_init_modify(listbox, compo_listbox_gety_byidx(listbox,0) + 40, compo_listbox_gety_byidx(listbox, count - 1));
+        compo_listbox_move_init_modify(listbox, compo_listbox_gety_byidx(listbox,0) + 40, compo_listbox_gety_byidx(listbox, count - 1) - 180);
     }
 }
 
