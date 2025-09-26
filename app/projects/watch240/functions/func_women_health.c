@@ -384,9 +384,11 @@ void func_women_health_update(void)
     {
         compo_textbox_t *no_data_text = compo_getobj_byid(COMPO_ID_NO_DATA_TEXT);
         compo_textbox_t *sync_data_text = compo_getobj_byid(COMPO_ID_SYNC_DATA_TEXT);
+        compo_picturebox_t* select = compo_getobj_byid(COMPO_ID_PIC_SELECT);
 
         compo_textbox_set_visible(no_data_text, true);
         compo_textbox_set_visible(sync_data_text, true);
+        compo_picturebox_set_visible(select, false);
     }
 }
 
