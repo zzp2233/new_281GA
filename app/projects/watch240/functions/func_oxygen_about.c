@@ -71,7 +71,7 @@ compo_form_t *func_oxygen_about_form_create(void)
 
     ///设置图片
     compo_picturebox_t * picbox = compo_picturebox_create(frm, UI_BUF_I341001_7_SPO2_BLOOD_OXYGEN_SATURATION_BIN);
-    compo_picturebox_set_pos(picbox, 33 + 213 / 2, 89 + 142 / 2);
+    compo_picturebox_set_pos(picbox, 4 + 213 / 2, 89 + 142 / 2);
 
     return frm;
 }
