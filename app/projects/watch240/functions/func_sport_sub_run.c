@@ -8265,6 +8265,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
                 {
                     sport_run_page = true;
                 }
+                tft_set_temode(0);
                 func_switch_to(FUNC_BT, FUNC_SWITCH_LR_LEFT);
                 return;
             }

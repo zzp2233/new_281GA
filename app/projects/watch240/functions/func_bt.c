@@ -2724,6 +2724,7 @@ void func_bt_exit(void)
 //    bt_cb.bt_form_created = 0;
     bt_cb.rec_pause = 0;
     func_cb.last = FUNC_BT;
+    tft_set_temode(DEFAULT_TE_MODE);
 }
 
 void func_bt(void)
