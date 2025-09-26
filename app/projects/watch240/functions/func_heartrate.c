@@ -52,6 +52,8 @@ enum
 
     COMPO_ID_PIC_GIF,
     COMPO_ID_TXT_TIP,
+    COMPO_ID_TITLE,
+    COMPO_ID_TITLE_TIME,
 
     COMPO_ID_TXT_MES_FAIL,
 
@@ -67,6 +69,8 @@ enum
     COMPO_ID_PIC_STAC_BG,
 
     COMPO_ID_SCROLLBAR,
+
+    COMPO_ID_SHAPE_CHART,
 };
 
 typedef struct f_heartrate_t_
@@ -495,7 +499,8 @@ compo_form_t *func_heartrate_form_create(void)
     // //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_HEART_RATE]);
-
+    compo_setid(frm->title, COMPO_ID_TITLE);
+    compo_setid(frm->time, COMPO_ID_TITLE_TIME);
 ///设置图片
     compo_picturebox_t * picbox = compo_picturebox_create(frm, UI_BUF_I341001_6_HEART_00_BIN);
     compo_picturebox_set_pos(picbox, 25 + 60 / 2, 79 + 60 / 2);
@@ -682,6 +687,7 @@ compo_form_t *func_heartrate_form_create(void)
     textbox = compo_textbox_create(frm, strlen(i18n[STR_WEAR_CHECK]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,300,150);
     compo_textbox_set_visible(textbox,false);
+    widget_text_set_ellipsis(textbox->txt, false);
     compo_textbox_set_multiline(textbox,true);
     compo_textbox_set(textbox,i18n[STR_WEAR_CHECK]);
     compo_setid(textbox,COMPO_ID_TXT_MES_FAIL);
@@ -694,6 +700,7 @@ compo_form_t *func_heartrate_form_create(void)
     textbox = compo_textbox_create(frm, strlen(i18n[STR_PLEASE_WEAR]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,300,100);
     compo_textbox_set_visible(textbox,false);
+    widget_text_set_ellipsis(textbox->txt, false);
     compo_textbox_set_multiline(textbox,true);
     compo_textbox_set(textbox,i18n[STR_PLEASE_WEAR]);
     compo_setid(textbox,COMPO_ID_TXT_WEAR_FAIL);
@@ -786,7 +793,7 @@ compo_form_t *func_heartrate_form_create(void)
 
     uint8_t heart_week_date[7];
     uteModuleHeartrGetWeekDayStaticHeartData(heart_week_date);///获取心率
-    chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC_U, 7);///图表内的柱形图
+    chart = compo_chartbox_create(frm, CHART_TYPE_BAR, 7);///图表内的柱形图
     compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X,570 + 124 / 2,318,126);
     compo_chartbox_set_pixel(chart, 1);
     compo_setid(chart,COMPO_ID_TXT_CHART);
@@ -798,13 +805,26 @@ compo_form_t *func_heartrate_form_create(void)
     heart_week_date[1] = 0;
     heart_week_date[5] = 100;
 #endif
+    compo_shape_t *shape;
     chart_info.y = 0;
     chart_info.width = 18;   ///像素点
     for (int i=0; i<7; i++)
     {
         chart_info.x = i*chart_info.width + i*28 + 14;
         chart_info.height = heart_week_date[i]*1.26;///心率数据转换为柱形条显示数据
+        if (chart_info.height > 10)
+        {
+            chart_info.height -= 2;
+        }
         compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x74,0x00));
+        shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
+        compo_shape_set_color(shape, make_color(0xff,0x74,0x00));
+        if (heart_week_date[i] > 10)
+        {
+            compo_shape_set_location(shape, 34 + i*chart_info.width + i*28 + 14, 570 + (126 - heart_week_date[i]*1.26) + 2, 18, 4);
+        }
+        compo_shape_set_radius(shape, 2);
+        compo_setid(shape, COMPO_ID_SHAPE_CHART + i);
     }
 
     compo_scroll_t* scroll = compo_scroll_create(frm, SCROLL_TYPE_VERTICAL);
@@ -833,6 +853,7 @@ static void func_blood_heart_date_refresh(void)
     compo_textbox_t *text_uint = compo_getobj_byid(COMPO_ID_PIC_UNIT);
 
     compo_textbox_t *text_sta_value = compo_getobj_byid(COMPO_ID_HEART_STATIC_VALUE_TXT);
+    compo_textbox_t *text_sta_value_unit = compo_getobj_byid(COMPO_ID_HEART_STATIC_BPM_TXT);
     compo_textbox_t *text_static_value = compo_getobj_byid(COMPO_ID_TXT_DATE);
     char txt_buf[20];
     uint8_t heart_max;
@@ -918,6 +939,8 @@ static void func_blood_heart_date_refresh(void)
     }
     compo_textbox_set_visible(text_sta_value, true);
     compo_textbox_set(text_sta_value,txt_buf);
+    compo_textbox_set_location(text_sta_value_unit, 37 + widget_text_get_area(text_sta_value->txt).wid, 512, 100, widget_text_get_max_height());
+
     memset(txt_buf,0,sizeof(txt_buf));
     if( uteModuleHeartrGetLast7DayAvgStaticHeartData() > 0 && uteModuleHeartrGetLast7DayAvgStaticHeartData() != 255)
     {
@@ -932,6 +955,15 @@ static void func_blood_heart_date_refresh(void)
 
 }
 
+void func_shape_update(bool visible)
+{
+    u8 i;
+    for (i = 0; i< 7; i++)
+    {
+        compo_shape_t *shape = compo_getobj_byid(COMPO_ID_SHAPE_CHART + i);
+        compo_shape_set_visible(shape, visible);
+    }
+}
 
 static void func_heart_layout_init(u8 state)
 {
@@ -969,6 +1001,8 @@ static void func_heart_layout_init(u8 state)
     compo_textbox_t *text_static_value = compo_getobj_byid(COMPO_ID_TXT_DATE);
     compo_textbox_t *txt_uint1 = compo_getobj_byid(COMPO_ID_TXT_UINT);
     compo_chartbox_t* chart_sta  = compo_getobj_byid(COMPO_ID_TXT_CHART);
+    compo_textbox_t *txt_title = compo_getobj_byid(COMPO_ID_TITLE);
+    compo_textbox_t *txt_time = compo_getobj_byid(COMPO_ID_TITLE_TIME);
     area_t txt_leng = {0};
     switch (state)
     {
@@ -990,6 +1024,8 @@ static void func_heart_layout_init(u8 state)
             compo_picturebox_set_visible(picbox_chart,true);
             compo_textbox_set_visible(txt_nodate,true);
             widget_set_visible(chart->chart, true);
+            compo_textbox_set_visible(txt_title,true);
+            compo_textbox_set_visible(txt_time,true);
 
             compo_textbox_set_visible(text_sta_value,true);
             compo_picturebox_set_visible(picbox_sta_bg,true);
@@ -999,6 +1035,7 @@ static void func_heart_layout_init(u8 state)
             compo_textbox_set_visible(text_static_value,true);
             compo_textbox_set_visible(txt_uint1,true);
             widget_set_visible(chart_sta->chart,true);
+            func_shape_update(true);
 
             compo_picturebox_set_visible(picbox_gif,false);
             compo_textbox_set_visible(txt_test,false);
@@ -1024,6 +1061,8 @@ static void func_heart_layout_init(u8 state)
             compo_textbox_set_visible(txt_nodate,false);
             widget_set_visible(chart->chart, false);
             compo_textbox_set_visible(text_uint,false);
+            compo_textbox_set_visible(txt_title,true);
+            compo_textbox_set_visible(txt_time,true);
 
             compo_textbox_set_visible(text_sta_value,false);
             compo_picturebox_set_visible(picbox_sta_bg,false);
@@ -1033,6 +1072,7 @@ static void func_heart_layout_init(u8 state)
             compo_textbox_set_visible(text_static_value,false);
             compo_textbox_set_visible(txt_uint1,false);
             widget_set_visible(chart_sta->chart,false);
+            func_shape_update(false);
 
             compo_textbox_set_visible(txt_fail,false);
             compo_textbox_set_visible(txt_w_fail,false);
@@ -1060,6 +1100,8 @@ static void func_heart_layout_init(u8 state)
             compo_picturebox_set_visible(picbox_chart,true);
             compo_textbox_set_visible(txt_nodate,true);
             widget_set_visible(chart->chart, true);
+            compo_textbox_set_visible(txt_title,true);
+            compo_textbox_set_visible(txt_time,true);
 
             compo_textbox_set_visible(text_sta_value,true);
             compo_picturebox_set_visible(picbox_sta_bg,true);
@@ -1069,6 +1111,7 @@ static void func_heart_layout_init(u8 state)
             compo_textbox_set_visible(text_static_value,true);
             compo_textbox_set_visible(txt_uint1,true);
             widget_set_visible(chart_sta->chart,true);
+            func_shape_update(true);
 
             compo_textbox_set_visible(txt_fail,false);
             compo_textbox_set_visible(txt_w_fail,false);
@@ -1103,10 +1146,13 @@ static void func_heart_layout_init(u8 state)
             compo_textbox_set_visible(text_static_value,false);
             compo_textbox_set_visible(txt_uint1,false);
             widget_set_visible(chart_sta->chart,false);
+            func_shape_update(false);
 
             compo_textbox_set_visible(txt_fail,true);
             compo_textbox_set_visible(txt_w_fail,false);
             compo_button_set_visible(btn_rstart, true);
+            compo_textbox_set_visible(txt_title,false);
+            compo_textbox_set_visible(txt_time, false);
 
             compo_picturebox_set_visible(picbox_gif,false);
             compo_textbox_set_visible(txt_test,false);
@@ -1127,6 +1173,8 @@ static void func_heart_layout_init(u8 state)
             compo_picturebox_set_visible(picbox_chart,false);
             compo_textbox_set_visible(txt_nodate,false);
             widget_set_visible(chart->chart, false);
+            compo_textbox_set_visible(txt_title,false);
+            compo_textbox_set_visible(txt_time,false);
 
             compo_textbox_set_visible(text_sta_value,false);
             compo_picturebox_set_visible(picbox_sta_bg,false);
@@ -1136,6 +1184,7 @@ static void func_heart_layout_init(u8 state)
             compo_textbox_set_visible(text_static_value,false);
             compo_textbox_set_visible(txt_uint1,false);
             widget_set_visible(chart_sta->chart,false);
+            func_shape_update(false);
 
             compo_textbox_set_visible(txt_fail,false);
             compo_textbox_set_visible(txt_w_fail,true);
@@ -3413,7 +3462,9 @@ static void func_heartrate_message(size_msg_t msg)
             }
             else
             {
+                func_shape_update(false);
                 func_message(msg);
+                func_shape_update(true);
             }
         }
         break;

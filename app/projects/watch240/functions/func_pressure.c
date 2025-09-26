@@ -49,6 +49,9 @@ enum
     COMPO_ID_PIC_GIF,
     COMPO_ID_TXT_TIP,
 
+    COMPO_ID_TITLE_TIME,
+    COMPO_ID_TITLE,
+
     COMPO_ID_TXT_MES_FAIL,
 
     COMPO_ID_TXT_WEAR_FAIL,
@@ -391,6 +394,8 @@ compo_form_t *func_pressure_form_create(void)
     // //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_STRESS]);
+    compo_setid(frm->title, COMPO_ID_TITLE);
+    compo_setid(frm->time, COMPO_ID_TITLE_TIME);
 
     ///设置图片
     compo_picturebox_t * picbox = compo_picturebox_create(frm, UI_BUF_I341001_16_PRESSURE_ICON_BIN);
@@ -755,6 +760,9 @@ static void func_press_layout_init(u8 state)
     compo_textbox_t *txt_w_fail = compo_getobj_byid(COMPO_ID_TXT_WEAR_FAIL);
     compo_button_t *btn_rstart = compo_getobj_byid(COMPO_ID_BTN_RSTART);
 
+    compo_textbox_t *txt_title = compo_getobj_byid(COMPO_ID_TITLE);
+    compo_textbox_t *txt_time = compo_getobj_byid(COMPO_ID_TITLE_TIME);
+
     switch (state)
     {
         case PRESS_STA_IDLE:
@@ -774,6 +782,8 @@ static void func_press_layout_init(u8 state)
             compo_picturebox_set_visible(picbox_chart,true);
             compo_textbox_set_visible(txt_nodate,true);
             widget_set_visible(chart->chart, true);
+            compo_textbox_set_visible(txt_title,true);
+            compo_textbox_set_visible(txt_time,true);
 
             compo_picturebox_set_visible(picbox_gif,false);
             compo_textbox_set_visible(txt_test,false);
@@ -799,6 +809,9 @@ static void func_press_layout_init(u8 state)
             compo_picturebox_set_visible(picbox_chart,false);
             compo_textbox_set_visible(txt_nodate,false);
             widget_set_visible(chart->chart, false);
+
+            compo_textbox_set_visible(txt_title,true);
+            compo_textbox_set_visible(txt_time,true);
 
             compo_textbox_set_visible(txt_fail,false);
             compo_textbox_set_visible(txt_w_fail,false);
@@ -830,6 +843,9 @@ static void func_press_layout_init(u8 state)
             compo_textbox_set_visible(txt_w_fail,false);
             compo_button_set_visible(btn_rstart, false);
 
+            compo_textbox_set_visible(txt_title,true);
+            compo_textbox_set_visible(txt_time,true);
+
             compo_picturebox_set_visible(picbox_gif,false);
             compo_textbox_set_visible(txt_test,false);
             compo_textbox_set_visible(txt_tip,false);
@@ -856,6 +872,9 @@ static void func_press_layout_init(u8 state)
             compo_textbox_set_visible(txt_w_fail,false);
             compo_button_set_visible(btn_rstart, true);
 
+            compo_textbox_set_visible(txt_title,false);
+            compo_textbox_set_visible(txt_time, false);
+
             compo_picturebox_set_visible(picbox_gif,false);
             compo_textbox_set_visible(txt_test,false);
             compo_textbox_set_visible(txt_tip,false);
@@ -876,6 +895,9 @@ static void func_press_layout_init(u8 state)
             compo_picturebox_set_visible(picbox_chart,false);
             compo_textbox_set_visible(txt_nodate,false);
             widget_set_visible(chart->chart, false);
+
+            compo_textbox_set_visible(txt_title,false);
+            compo_textbox_set_visible(txt_time, false);
 
             compo_textbox_set_visible(txt_fail,false);
             compo_textbox_set_visible(txt_w_fail,true);
@@ -2278,7 +2300,7 @@ static void func_pressure_message(size_msg_t msg)
         case KU_BACK:
         case KU_DELAY_BACK:
         {
-            if(f_pressure->press_state == PRESS_STA_TESTING)
+            if(f_pressure->press_state == PRESS_STA_TESTING || f_pressure->press_state == PRESS_STA_FAIL || f_pressure->press_state == PRESS_STA_UNWEAR)
             {
                 f_pressure->press_state = PRESS_STA_IDLE;
                 uteModuleEmotionPressureStopSingleTesting(EP_STOP_REASION_INITIATIVE_QUIT);
