@@ -3075,6 +3075,7 @@ enum
 static compo_form_t *func_sport_sub_target_remind_form_create(u8 index)
 {
     char txt_buf[30];
+    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,0xff);
     ute_module_more_sports_data_t *data = ab_zalloc(sizeof(ute_module_more_sports_data_t));
     uteModuleSportGetMoreSportsDatas(data);
     int heart_value = (uteModuleHeartGetHeartValue() < uteModuleHeartGetHeartWaringMaxValue()) ? uteModuleHeartGetHeartWaringMaxValue() : uteModuleHeartGetHeartValue();
@@ -3729,25 +3730,6 @@ static void func_sport_sub_run_updata(void)
             memset(txt_buf,0,sizeof(txt_buf));
             snprintf(txt_buf,sizeof(txt_buf),"%02d:%02d:%02d",(uint16_t)data->totalSportTime / 3600,(uint16_t)((data->totalSportTime) % 3600) / 60,(uint16_t)(data->totalSportTime) % 60);
             compo_textbox_set(txt_time, txt_buf);
-            static u8 hour_temp = 0;
-
-            if((((data->totalSportTime % 3600) / 60 >= uteModuleSportTargetGetTimeGoal() /60) &&uteModuleSportTargetGetTimeGoal() != 0) && uteModuleSportTargetGetIsNoTarget())
-            {
-                if(!uteModuleSportTargetGetTimeGoalNotify())
-                {
-                    compo_form_destroy(func_cb.frm_main);
-                    func_cb.frm_main = func_sport_sub_target_remind_form_create(TIME_TARGET_ACHIEVEMENT);
-                    return;
-                }
-            }
-            else if((data->totalSportTime / 3600 > 0) && (hour_temp != data->totalSportTime / 3600))
-            {
-
-                hour_temp = data->totalSportTime / 3600;
-                compo_form_destroy(func_cb.frm_main);
-                func_cb.frm_main = func_sport_sub_target_remind_form_create(LAST_KCAL_REMID);
-                return;
-            }
         }
 
         if(txt_heart != NULL && uint_heart != NULL)
@@ -3791,15 +3773,6 @@ static void func_sport_sub_run_updata(void)
             {
                 compo_textbox_set_pos(unit_kcal,30 + leng_size.wid,82 + 80 / 2);
             }
-            if(((data->saveData.sportCaloire >= uteModuleSportTargetGetKcalGoal() ) &&uteModuleSportTargetGetKcalGoal() != 0) && uteModuleSportTargetGetIsNoTarget())
-            {
-                if(!uteModuleSportTargetGetKcalGoalNotify())
-                {
-                    compo_form_destroy(func_cb.frm_main);
-                    func_cb.frm_main = func_sport_sub_target_remind_form_create(KCAL_TARGET_ACHIEVEMENT);
-                    return;
-                }
-            }
 
         }
         if(txt_km != NULL)
@@ -3816,23 +3789,6 @@ static void func_sport_sub_run_updata(void)
             memset(txt_buf,0,sizeof(txt_buf));
             snprintf(txt_buf,sizeof(txt_buf),"%d.%02d",km_integer,km_decimals);
             compo_textbox_set(txt_km, txt_buf);
-            static u8 km_temp = 0;
-            if((data->saveData.sportDistanceInteger * 1000 + data->saveData.sportDistanceDecimals *10) >= uteModuleSportTargetGetDistanceGoal() &&uteModuleSportTargetGetDistanceGoal() > 4)
-            {
-                if(!uteModuleSportTargetGetDistanceGoalNotify())
-                {
-                    compo_form_destroy(func_cb.frm_main);
-                    func_cb.frm_main = func_sport_sub_target_remind_form_create(DANST_TARGET_ACHIEVEMENT);
-                    return;
-                }
-            }
-            else if(km_integer > 0 && (km_temp != km_integer))
-            {
-                km_temp = km_integer;
-                compo_form_destroy(func_cb.frm_main);
-                func_cb.frm_main = func_sport_sub_target_remind_form_create(LAST_SPEED_REMIND);
-                return;
-            }
         }
         if(uint_km != NULL)
         {

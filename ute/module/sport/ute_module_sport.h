@@ -187,14 +187,12 @@ typedef struct
     uint16_t speedTotalCnt;
     uint32_t speedTotalSum;
 #endif
-#if UTE_MODULE_SCREENS_TARGET_SELECT_SUPPORT
     uint8_t lastKM;
     uint8_t lastKMPaceMinute;
     uint8_t lastKMPaceSecond;
     uint16_t lastKcal;
     uint16_t increaseKcal;
     uint32_t lasttotalSportTime;
-#endif
 } ute_module_more_sports_data_t;
 
 #if 1//APP_STAND_SPORT_STEP_KCAL_DISTANCE_NOTIFY_SUPPORT
@@ -731,10 +729,8 @@ void uteModuleSportMoreSportsCalcSpaceSize(void);
 uint16_t uteModuleSportGetCurrDayDistanceDataWithKM(void);
 uint32_t uteModuleSportGetCurrDayTotalStepCnt(void);
 
-#if UTE_MODULE_SCREENS_TARGET_SELECT_SUPPORT
 uint16_t uteModuleSportMoreSportsGetLastKMPace(void);
 uint16_t uteModuleSportMoreSportsGetLastHourKcal(void);
-#endif
 #if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
 void uteModuleSportReadStepSyncTimeInfo(void);
 void uteModuleSportSaveStepSyncTimeInfo(void);

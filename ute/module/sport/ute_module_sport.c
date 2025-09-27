@@ -4939,6 +4939,10 @@ void uteModuleSportStopMoreSportsMsgHandler(void)
     uteModuleHeartSetSportHeartWaringSecond(0);
     uteModuleHeartSetSportHeartWaringIsFristHasNotify(false);
 #endif
+    uteModuleSprotData.moreSportData.increaseKcal = 0;
+    uteModuleSprotData.moreSportData.lastKcal = 0;
+    uteModuleSprotData.moreSportData.lastKMPaceMinute = 0;
+    uteModuleSprotData.moreSportData.lastKMPaceSecond = 0;
     uteTaskGuiStackRemoveScreenId(FUNC_SPORT_SUB_RUN);
 }
 /**
@@ -6468,6 +6472,77 @@ void uteModuleSportTodayTargetHandler(void)
 #endif
         }
 #endif
+
+        if(uteModuleSportMoreSportGetStatus() == ALL_SPORT_STATUS_CONTINUE || uteModuleSportMoreSportGetStatus() == ALL_SPORT_STATUS_OPEN)
+        {
+            if((((uteModuleSprotData.moreSportData.totalSportTime % 3600) / 60 >= uteModuleSportTargetGetTimeGoal() /60) &&uteModuleSportTargetGetTimeGoal() != 0) && uteModuleSportTargetGetIsNoTarget())
+            {
+                if(!uteModuleSportTargetGetTimeGoalNotify())
+                {
+                    uteModuleSportTargetSetTimeGoalNotify(true);
+                    sys_cb.cover_index = REMIND_SPORT_TIME_TARGET;
+                    sys_cb.remind_tag = true;
+                    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+
+                }
+            }
+            else if(((uteModuleSprotData.moreSportData.saveData.sportCaloire >= uteModuleSportTargetGetKcalGoal() ) &&uteModuleSportTargetGetKcalGoal() != 0) && uteModuleSportTargetGetIsNoTarget())
+            {
+                if(!uteModuleSportTargetGetKcalGoalNotify())
+                {
+                    uteModuleSportTargetSetKcalGoalNotify(true);
+                    sys_cb.cover_index = REMIND_SPORT_KCAL_TARGET;
+                    sys_cb.remind_tag = true;
+                }
+            }
+            else if((uteModuleSprotData.moreSportData.saveData.sportDistanceInteger * 1000 + uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals *10) >= uteModuleSportTargetGetDistanceGoal() &&uteModuleSportTargetGetDistanceGoal() > 4)
+            {
+                if(!uteModuleSportTargetGetDistanceGoalNotify())
+                {
+                    uteModuleSportTargetSetDistanceGoalNotify(true);
+                    sys_cb.cover_index = REMIND_SPORT_DANST_TARGET;
+                    sys_cb.remind_tag = true;
+                }
+            }
+            else if(uteModuleSprotData.moreSportData.saveData.sportDistanceInteger / 1000 > 0 && (uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals % 1000 / 10 == 0) \
+                    && (uteModuleSprotData.moreSportData.totalSportTime / 60 == 0))
+            {
+                uteModuleSportTargetSetOneHourNotify(true);
+            }
+
+            else if(uteModuleSprotData.moreSportData.totalSportTime > 0 && (uteModuleSprotData.moreSportData.saveData.sportDistanceInteger > 0) \
+                    && (uteModuleSprotData.moreSportData.lastKM != uteModuleSprotData.moreSportData.saveData.sportDistanceInteger))
+            {
+                uteModuleSportTargetSetOneKmNotify(true);
+                uteModuleSprotData.moreSportData.lastKM = uteModuleSprotData.moreSportData.saveData.sportDistanceInteger;
+
+            }
+
+
+            if(uteModuleSportTargetGetOneHourNotify())
+            {
+                uteModuleSportTargetSetOneHourNotify(false);
+                uteModuleSprotData.moreSportData.increaseKcal = uteModuleSprotData.moreSportData.saveData.sportCaloire - uteModuleSprotData.moreSportData.lastKcal;
+                uteModuleSprotData.moreSportData.lastKcal = uteModuleSprotData.moreSportData.saveData.sportCaloire;
+
+                sys_cb.cover_index = REMIND_SPORT_LAST_KCAL;
+                sys_cb.remind_tag = true;
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+
+            }
+            else if(uteModuleSportTargetGetOneKmNotify())
+            {
+                uteModuleSportTargetSetOneKmNotify(false);
+                uint32_t pastTime = uteModuleSprotData.moreSportData.totalSportTime - uteModuleSprotData.moreSportData.lasttotalSportTime;
+                uteModuleSprotData.moreSportData.lastKMPaceMinute = pastTime / 60;
+                uteModuleSprotData.moreSportData.lastKMPaceSecond = pastTime % 60;
+                uteModuleSprotData.moreSportData.lasttotalSportTime = uteModuleSprotData.moreSportData.totalSportTime;
+
+                sys_cb.cover_index = REMIND_SPORT_LAST_SPEED;
+                sys_cb.remind_tag = true;
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+            }
+        }
     }
     if((time.hour==0)&&(time.min==0)&&(time.sec==0))
     {
@@ -7486,6 +7561,28 @@ uint32_t uteModuleSportLoadWeekDayStepHistoryData(uint32_t *weekDayStep, uint32_
     return intStep1000;
 }
 #endif
+
+/**
+*@brief        获取上一公里配速
+*@details
+*@author      wuhuowang
+*@date       2022-12-08
+*/
+uint16_t uteModuleSportMoreSportsGetLastKMPace(void)
+{
+    return uteModuleSprotData.moreSportData.lastKMPaceMinute * 60 + uteModuleSprotData.moreSportData.lastKMPaceSecond;
+}
+
+/**
+*@brief        获取上一小时消耗
+*@details
+*@author      wuhuowang
+*@date       2022-12-08
+*/
+uint16_t uteModuleSportMoreSportsGetLastHourKcal(void)
+{
+    return uteModuleSprotData.moreSportData.increaseKcal;
+}
 
 #if UTE_MODULE_SCREENS_SPORT_TARGET_NOTIFY_SUPPORT
 /**
