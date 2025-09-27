@@ -8217,7 +8217,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
             }
             if((msg == MSG_CTP_SHORT_LEFT) &&(page_type == MAIN_PAGE) && (f_sport_sub_run->page_num == PAGE_1))
             {
-                if (uteModuleSportMoreSportGetStatus() == ALL_SPORT_STATUS_PAUSE)
+                //if (uteModuleSportMoreSportGetStatus() == ALL_SPORT_STATUS_PAUSE)
                 {
                     sport_run_page = true;
                 }
