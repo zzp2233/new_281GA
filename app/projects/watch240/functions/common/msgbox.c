@@ -1862,6 +1862,76 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 }
             }
 #endif
+            else if((sys_cb.cover_index >= REMIND_SPORT_LAST_SPEED) && (sys_cb.cover_index <= REMIND_SPORT_DANST_TARGET))
+            {
+                u16 totalWid = 0;
+                compo_form_add_image(frm, func_cover_get_pic_res_addr(msg_type),
+                                     GUI_SCREEN_CENTER_X,
+                                     func_cover_get_pic_y(msg_type));  //需要更替为弹窗图标
+
+                compo_textbox_t *txt_beind = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
+                compo_textbox_set_pos(txt_beind, GUI_SCREEN_CENTER_X,
+                                      func_cover_get_title_txt_y(msg_type));
+                compo_textbox_set_align_center(txt_beind, false);
+                if (sys_cb.cover_index == REMIND_SPORT_DANST_TARGET)
+                {
+                    compo_form_add_image(frm, UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_DIS_BIN, GUI_SCREEN_CENTER_X, 146);
+                    compo_textbox_set(txt_beind, uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KM]);
+                }
+                else if (sys_cb.cover_index == REMIND_SPORT_TIME_TARGET)
+                {
+                    compo_form_add_image(frm, UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_TIMES_BIN, GUI_SCREEN_CENTER_X, 146);
+                    compo_textbox_set(txt_beind, i18n[STR_MIN]);
+                }
+                else if (sys_cb.cover_index == REMIND_SPORT_KCAL_TARGET)
+                {
+                    compo_form_add_image(frm, UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_KCAL_BIN, GUI_SCREEN_CENTER_X, 146);
+                    compo_textbox_set(txt_beind, i18n[STR_KCAL]);
+                }
+                else if (sys_cb.cover_index == REMIND_SPORT_LAST_SPEED)
+                {
+                    compo_form_add_image(frm, UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_DIS_BIN, GUI_SCREEN_CENTER_X, 146);
+                    char text_bux[20] = {0};
+                    snprintf(text_bux,sizeof(text_bux),"%c%s",'/',uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KM]);
+                    compo_textbox_set(txt_beind, text_bux);
+                }
+                else if (sys_cb.cover_index == REMIND_SPORT_LAST_KCAL)
+                {
+                    compo_form_add_image(frm, UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_KCAL_BIN, GUI_SCREEN_CENTER_X, 146);
+                    compo_textbox_set(txt_beind, i18n[STR_KCAL]);
+                }
+                //msg1
+                compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
+                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
+                                           func_cover_get_txt_y(msg_type) + 20,
+                                           GUI_SCREEN_WIDTH/1.1, widget_text_get_max_height());              //调整文本位置
+                compo_textbox_set_forecolor(txt_msg, COLOR_GRAY);
+                compo_textbox_set(txt_msg, msg);
+
+                //title
+                compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本
+                compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X,
+                                      func_cover_get_title_txt_y(msg_type));
+                compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_64_BIN);
+                compo_textbox_set_align_center(txt_title, false);
+                compo_textbox_set(txt_title, title);
+
+                totalWid = widget_text_get_area(txt_beind->txt).wid + widget_text_get_area(txt_title->txt).wid;
+                if (totalWid > 360)
+                {
+                    compo_textbox_set_pos(txt_title, 15,
+                                          func_cover_get_title_txt_y(msg_type) - 46);
+                    compo_textbox_set_location(txt_beind, GUI_SCREEN_CENTER_X - totalWid/2 + widget_text_get_area(txt_title->txt).wid + 4,
+                                               func_cover_get_title_txt_y(msg_type) - 5, 330 - widget_text_get_area(txt_title->txt).wid, widget_text_get_max_height());
+                }
+                else
+                {
+                    compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X - totalWid/2 - 4,
+                                          func_cover_get_title_txt_y(msg_type) - 46);
+                    compo_textbox_set_pos(txt_beind, GUI_SCREEN_CENTER_X - totalWid/2 + widget_text_get_area(txt_title->txt).wid + 4,
+                                          func_cover_get_title_txt_y(msg_type) - 5);
+                }
+            }
             else
             {
                 compo_form_add_image(frm, func_cover_get_pic_res_addr(msg_type),

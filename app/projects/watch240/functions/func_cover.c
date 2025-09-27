@@ -227,7 +227,12 @@ const f_cover_remind_item_t tbl_cover_remind_item[] =
     [REMIND_COVER_FAIL]             = {UI_BUF_I341001_1_START_FAIL_BIN,        STR_QUICK_FAIL,           102 + 72,                   GUI_SCREEN_CENTER_Y+80,     0},
     [REMIND_COVER_LOW_BATTERY]      = {UI_BUF_I341001_CHARGE_LOW_BATTERY20_BIN,STR_NULL,                 0,                          0,                          0},  //自定义
     [REMIND_COVER_TIMER_FINISH]     = {NULL,                                   STR_NULL,                 0,                          0,                          0},  //自定义
-
+    [REMIND_SPORT_TIME_TARGET]      = {UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN,     STR_GOAL_ACHIEVE,          22 + 130,        GUI_SCREEN_HEIGHT*5/6,      318},
+    [REMIND_SPORT_KCAL_TARGET]      = {UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN,     STR_GOAL_ACHIEVE,          22 + 130,        GUI_SCREEN_HEIGHT*5/6,      318},
+    [REMIND_SPORT_TIME_TARGET]      = {UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN,     STR_GOAL_ACHIEVE,          22 + 130,        GUI_SCREEN_HEIGHT*5/6,      318},
+    [REMIND_SPORT_DANST_TARGET]      = {UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN,     STR_GOAL_ACHIEVE,          22 + 130,        GUI_SCREEN_HEIGHT*5/6,      318},
+    [REMIND_SPORT_LAST_SPEED]      = {UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN,     STR_PACE_IN_LAST,          22 + 130,        GUI_SCREEN_HEIGHT*5/6,      318},
+    [REMIND_SPORT_LAST_KCAL]      = {UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN,     STR_LAST_HOUR_BURN,          22 + 130,        GUI_SCREEN_HEIGHT*5/6,      318},
 };
 
 ///消息弹窗界面（简略）
@@ -1821,6 +1826,26 @@ void gui_set_cover_index(uint8_t index)
             {
                 snprintf(title, sizeof(title), "%d", uteModuleSportGetStepsTargetCnt());
             }
+        }
+        else if(sys_cb.cover_index == REMIND_SPORT_TIME_TARGET)
+        {
+            snprintf(title, sizeof(title), "%d", uteModuleSportTargetGetTimeGoal() / 60);
+        }
+        else if(sys_cb.cover_index == REMIND_SPORT_KCAL_TARGET)
+        {
+            snprintf(title, sizeof(title), "%d", uteModuleSportTargetGetKcalGoal());
+        }
+        else if(sys_cb.cover_index == REMIND_SPORT_DANST_TARGET)
+        {
+            snprintf(title, sizeof(title), "%d.%d", uteModuleSportTargetGetDistanceGoal() / 1000,uteModuleSportTargetGetDistanceGoal() % 1000 / 100);
+        }
+        else if(sys_cb.cover_index == REMIND_SPORT_LAST_KCAL)
+        {
+            snprintf(title, sizeof(title), "%d", uteModuleSportMoreSportsGetLastHourKcal());
+        }
+        else if(sys_cb.cover_index == REMIND_SPORT_LAST_SPEED)
+        {
+            snprintf(title,sizeof(title),"%d%c%d%c",uteModuleSportMoreSportsGetLastKMPace() / 60,'\'',uteModuleSportMoreSportsGetLastKMPace() % 60,'"');
         }
 #endif
         int res=0;
