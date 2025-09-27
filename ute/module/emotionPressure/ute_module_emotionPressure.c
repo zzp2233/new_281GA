@@ -147,6 +147,7 @@ void uteModuleEmotionPressureInit(void)
     uteModuleEmotionPressureData.curDayPressureAvgValue = 0;
     uteModuleEmotionPressureData.lastPressureValue = 0;
 #endif
+    uteModuleEmotionPressureReadLastTestInfo();
     uteModuleSystemtimeRegisterSecond(uteModuleEmotionPressureEverySecond);
 
 #if !UTE_MODULE_VK_EMOTION_PRESSURE_SUPPORT // add by pcm 2023-07-28 维客算法不调用
@@ -559,14 +560,6 @@ void uteModuleEmotionPressureStopSingleTestingMsgHandler(uint32_t param)
     uteModuleEmotionPressureData.stopSendMidValue = true;
     uteModuleHeartStopSingleTestingMsgHandler((uint32_t)TYPE_EMOTION_PRESSURE);
 #endif
-    ute_module_systemtime_time_t time;
-    uteModuleSystemtimeGetTime(&time);
-    uteModuleEmotionPressureData.lastTestTime.year = time.year;
-    uteModuleEmotionPressureData.lastTestTime.month = time.month;
-    uteModuleEmotionPressureData.lastTestTime.day = time.day;
-    uteModuleEmotionPressureData.lastTestTime.hour = time.hour;
-    uteModuleEmotionPressureData.lastTestTime.min = time.min;
-    uteModuleEmotionPressureData.lastTestTime.sec = time.sec;
 }
 /**
  *@brief        是否佩戴
@@ -591,6 +584,78 @@ EMOTION_PRESSURE_STOP_REASION_T uteModuleEmotionPressureGetStopReasion(void)
 {
     UTE_MODULE_LOG(UTE_LOG_EMOTION_PRESSURE_LVL, "%s,stopReasion=%d", __func__, uteModuleEmotionPressureData.stopReasion);
     return uteModuleEmotionPressureData.stopReasion;
+}
+
+
+/**
+ * @brief        保存最后一次血氧测量信息
+ * @details
+ * @param[in]    bloodoxygenValue 血氧值
+ * @param[in]    time 时间
+ * @author       Wang.Luo
+ * @date         2025-09-26
+ */
+void uteModuleEmotionPressureSetLastTestInfo(uint8_t lastEmotionValue, uint8_t lastPressureValue, uint8_t lastFatigueValue, ute_module_systemtime_time_t time)
+{
+    uteModuleEmotionPressureData.lastTestInfo.lastEmotionValue = lastEmotionValue;
+    uteModuleEmotionPressureData.lastTestInfo.lastPressureValue = lastPressureValue;
+    uteModuleEmotionPressureData.lastTestInfo.lastFatigueValue = lastFatigueValue;
+    uteModuleEmotionPressureData.lastTestInfo.lastTestTime.year = time.year;
+    uteModuleEmotionPressureData.lastTestInfo.lastTestTime.month = time.month;
+    uteModuleEmotionPressureData.lastTestInfo.lastTestTime.day = time.day;
+    uteModuleEmotionPressureData.lastTestInfo.lastTestTime.hour = time.hour;
+    uteModuleEmotionPressureData.lastTestInfo.lastTestTime.min = time.min;
+    uteModuleEmotionPressureData.lastTestInfo.lastTestTime.sec = time.sec;
+
+    void *file;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_EMOTION_PRESSURE_LAST_INFO, &file, FS_O_WRONLY | FS_O_CREAT | FS_O_TRUNC))
+    {
+        uteModuleFilesystemWriteData(file, &uteModuleEmotionPressureData.lastTestInfo, sizeof(ute_module_emotion_pressure_test_last_info_t));
+        uteModuleFilesystemCloseFile(file);
+    }
+
+    UTE_MODULE_LOG(UTE_LOG_HEART_LVL, "%s,lastValue=%d,year=%d,month=%d,day=%d,hour=%d,min=%d,sec=%d", __func__, bloodoxygenValue, time.year, time.month, time.day, time.hour, time.min, time.sec);
+}
+
+/**
+ * @brief        读取最后一次血氧测量信息
+ * @details
+ * @author       Wang.Luo
+ * @date         2025-09-26
+ */
+void uteModuleEmotionPressureReadLastTestInfo(void)
+{
+    uteModuleEmotionPressureData.lastTestInfo.lastEmotionValue = 0;
+    uteModuleEmotionPressureData.lastTestInfo.lastPressureValue = 0;
+    uteModuleEmotionPressureData.lastTestInfo.lastFatigueValue = 0;
+    uteModuleEmotionPressureData.lastTestInfo.lastTestTime.year = 0;
+    uteModuleEmotionPressureData.lastTestInfo.lastTestTime.month = 0;
+    uteModuleEmotionPressureData.lastTestInfo.lastTestTime.day = 0;
+    uteModuleEmotionPressureData.lastTestInfo.lastTestTime.hour = 0;
+    uteModuleEmotionPressureData.lastTestInfo.lastTestTime.min = 0;
+    uteModuleEmotionPressureData.lastTestInfo.lastTestTime.sec = 0;
+
+    void *file;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_EMOTION_PRESSURE_LAST_INFO, &file, FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemReadData(file, &uteModuleEmotionPressureData.lastTestInfo, sizeof(ute_module_emotion_pressure_test_last_info_t));
+        uteModuleFilesystemCloseFile(file);
+    }
+
+    UTE_MODULE_LOG(UTE_LOG_HEART_LVL, "%s,lastEmotionValue=%d,lastPressureValue=%d,lastFatigueValue=%d,year=%d,month=%d,day=%d,hour=%d,min=%d,sec=%d", __func__, uteModuleEmotionPressureData.lastTestInfo.lastEmotionValue, uteModuleEmotionPressureData.lastTestInfo.lastPressureValue, uteModuleEmotionPressureData.lastTestInfo.lastFatigueValue, uteModuleEmotionPressureData.lastTestInfo.lastTestTime.year, uteModuleEmotionPressureData.lastTestInfo.lastTestTime.month, uteModuleEmotionPressureData.lastTestInfo.lastTestTime.day, uteModuleEmotionPressureData.lastTestInfo.lastTestTime.hour, uteModuleEmotionPressureData.lastTestInfo.lastTestTime.min, uteModuleEmotionPressureData.lastTestInfo.lastTestTime.sec);
+}
+
+/**
+* @brief        获取最后一次血氧测量信息
+* @details
+* @param info   存储最后一次血氧测量信息
+* @author       Wang.Luo
+* @date         2025-09-26
+*/
+void uteModuleEmotionPressureGetLastTestInfo(ute_module_emotion_pressure_test_last_info_t *info)
+{
+    memcpy(info, &uteModuleEmotionPressureData.lastTestInfo, sizeof(ute_module_emotion_pressure_test_last_info_t));
 }
 
 #if !UTE_MODULE_VK_EMOTION_PRESSURE_SUPPORT // add by pcm 2023-07-28 维客算法跳过激活流程
@@ -877,6 +942,8 @@ void uteModuleEmotionPressureAutoSaveData(void)
     }
     uteModulePlatformMemoryFree(readBuff);
     uteModulePlatformMemoryFree(dirInfo);
+
+    uteModuleEmotionPressureSetLastTestInfo(uteModuleEmotionPressureData.emotionValue, uteModuleEmotionPressureData.pressureValue, uteModuleEmotionPressureData.fatigueValue, time);
 }
 /**
  *@brief        开始发送24小时情绪压力数据
@@ -2185,17 +2252,5 @@ void uteModuleEmotionPressureCalculateGetPressurePercent(emotion_pressure_result
     memcpy(param, &uteModuleEmotionPressureData.result, sizeof(emotion_pressure_result_data_t));
 }
 #endif
-
-/**
- * @brief        获取上次测试时间
- * @details
- * @return       void*
- * @author       Wang.Luo
- * @date         2025-08-04
- */
-void uteModuleEmotionPressureGetLastTestTime(ute_module_systemtime_measure_time_t *time)
-{
-    memcpy(time, &uteModuleEmotionPressureData.lastTestTime, sizeof(ute_module_systemtime_measure_time_t));
-}
 
 #endif

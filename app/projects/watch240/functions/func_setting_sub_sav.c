@@ -271,7 +271,7 @@ compo_form_t *func_set_sub_sav_form_create(void)
     compo_cardbox_text_scroll_process(cardbox, true);
 
     compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_SILENT_MODE_PROMAT]));
-    compo_textbox_set_location(textbox, 24, 386+50, 320, 110);
+    compo_textbox_set_location(textbox, 24, 386, 320, 110);
     compo_textbox_set_multiline(textbox, true);
     compo_textbox_set_align_center(textbox, false);
     widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况
@@ -299,7 +299,7 @@ compo_form_t *func_set_sub_sav_form_create(void)
     compo_cardbox_text_scroll_process(cardbox, true);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_MEDIA_SWITCH]));
-    compo_textbox_set_location(textbox, 24, 560+88, 320, 110);
+    compo_textbox_set_location(textbox, 24, 610, 320, 110);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_multiline(textbox, true);
     widget_text_set_ellipsis(textbox->txt, false);      //避免既有滚动又有省略号的情况

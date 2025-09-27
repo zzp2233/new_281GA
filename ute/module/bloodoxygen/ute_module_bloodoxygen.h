@@ -17,7 +17,8 @@
 #define UTE_MODULE_FILESYSTEM_SYSTEMPARM_BLOODOXYGEN_SET_INFO "systemparam/bloodoxygenSetInfo"
 /*! 心率24小时自动测试数据保存目录 zn.zeng, 2021-08-30  */
 #define UTE_MODULE_FILESYSTEM_BLOODOXYGEN_AUTO_DATA_DIR "bloodoxygenAutoData"
-
+/*! 最后一次血氧测量信息,wang.luo 2025-09-27 */
+#define UTE_MODULE_FILESYSTEM_SYSTEMPARM_BLOODOXYGEN_LAST_INFO "systemparam/bloodoxygenLastInfo"
 #if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
 /*!同步时间*/
 #define UTE_MODULE_FILESYSTEM_SYSTEMPARM_BLOODOXYGEN_SYNC_TIME_INFO "systemparam/bloodoxygenSyncTime"
@@ -25,13 +26,9 @@
 
 typedef struct
 {
-    uint16_t year;
-    uint8_t month;
-    uint8_t day;
-    uint8_t hour;
-    uint8_t min;
-    uint8_t sec;
-} ute_module_bloodoxygen_test_time_t;
+    uint8_t lastValue;
+    ute_module_systemtime_measure_time_t lastTestTime;
+} ute_module_bloodoxygen_test_last_info_t;
 
 /*! 血氧数据结构zn.zeng, 2021-07-21  */
 typedef struct
@@ -48,7 +45,7 @@ typedef struct
     uint8_t dayMinValue;
     uint8_t dayMaxValue;
     uint8_t lastValue;
-    ute_module_bloodoxygen_test_time_t lastTestTime;
+    ute_module_bloodoxygen_test_last_info_t lastTestInfo;
     uint8_t notWearSecond;
 #if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
     ute_module_systemtime_measure_time_t syncTime;
@@ -74,7 +71,9 @@ void uteModuleBloodoxygenSetFirstEnterAppFlag(bool flag);
 void uteModuleBloodoxygenGetMinMaxValue(uint8_t *min,uint8_t *max);
 bool uteModuleBloodoxygenGetTodayHistoryData(uint8_t *Bloodoxygen, uint8_t BloodoxygenCount);
 void uteModuleBloodoxygenSetBloodOxygenAutoTesting(bool isAutoTest);
-void uteModuleBloodoxygenGetLastTestTime(ute_module_bloodoxygen_test_time_t *time);
+uint8_t uteModuleBloodoxygenSetLastTestInfo(uint8_t bloodoxygenValue, ute_module_systemtime_time_t time);
+void uteModuleBloodoxygenReadLastTestInfo(void);
+void uteModuleBloodoxygenGetLastTestInfo(ute_module_bloodoxygen_test_last_info_t *info);
 #if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
 void uteModuleBloodoxygenReadSyncTimeInfo(void);
 void uteModuleBloodoxygenSaveSyncTimeInfo(void);

@@ -62,6 +62,7 @@ void uteModuleHeartInit(void)
 #if UTE_DRV_HEART_VCXX_SUPPORT
     uteDrvHeartVcxxInit();
 #else
+    uteModuleHeartReadLastTestInfo();
     if(uteModuleHeartIsAutoTesting())
     {
         uteModuleHeartStartSingleTesting(TYPE_HEART);
@@ -563,6 +564,73 @@ uint8_t uteModuleHeartGetAvgHeartValue(void)
 }
 
 /**
+ * @brief        保存最后一次心率测量信息
+ * @details
+ * @param[in]    heartValue 心率值
+ * @param[in]    time 时间
+ * @author       Wang.Luo
+ * @date         2025-09-26
+ */
+uint8_t uteModuleHeartSetLastTestInfo(uint8_t heartValue, ute_module_systemtime_time_t time)
+{
+    uteModuleHeartData.lastTestInfo.lastValue = heartValue;
+    uteModuleHeartData.lastTestInfo.lastTestTime.year = time.year;
+    uteModuleHeartData.lastTestInfo.lastTestTime.month = time.month;
+    uteModuleHeartData.lastTestInfo.lastTestTime.day = time.day;
+    uteModuleHeartData.lastTestInfo.lastTestTime.hour = time.hour;
+    uteModuleHeartData.lastTestInfo.lastTestTime.min = time.min;
+    uteModuleHeartData.lastTestInfo.lastTestTime.sec = time.sec;
+
+    void *file;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_HEART_LAST_INFO, &file, FS_O_WRONLY | FS_O_CREAT | FS_O_TRUNC))
+    {
+        uteModuleFilesystemWriteData(file, &uteModuleHeartData.lastTestInfo, sizeof(ute_module_heart_test_last_info_t));
+        uteModuleFilesystemCloseFile(file);
+    }
+
+    UTE_MODULE_LOG(UTE_LOG_HEART_LVL, "%s,lastValue=%d,year=%d,month=%d,day=%d,hour=%d,min=%d,sec=%d", __func__, heartValue, time.year, time.month, time.day, time.hour, time.min, time.sec);
+}
+
+/**
+ * @brief        读取最后一次心率测量信息
+ * @details
+ * @author       Wang.Luo
+ * @date         2025-09-26
+ */
+void uteModuleHeartReadLastTestInfo(void)
+{
+    uteModuleHeartData.lastTestInfo.lastValue = 0;
+    uteModuleHeartData.lastTestInfo.lastTestTime.year = 0;
+    uteModuleHeartData.lastTestInfo.lastTestTime.month = 0;
+    uteModuleHeartData.lastTestInfo.lastTestTime.day = 0;
+    uteModuleHeartData.lastTestInfo.lastTestTime.hour = 0;
+    uteModuleHeartData.lastTestInfo.lastTestTime.min = 0;
+    uteModuleHeartData.lastTestInfo.lastTestTime.sec = 0;
+
+    void *file;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_HEART_LAST_INFO, &file, FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemReadData(file, &uteModuleHeartData.lastTestInfo, sizeof(ute_module_heart_test_last_info_t));
+        uteModuleFilesystemCloseFile(file);
+    }
+
+    UTE_MODULE_LOG(UTE_LOG_HEART_LVL, "%s,lastValue=%d,year=%d,month=%d,day=%d,hour=%d,min=%d,sec=%d", __func__, uteModuleHeartData.lastTestInfo.lastValue, uteModuleHeartData.lastTestInfo.lastTestTime.year, uteModuleHeartData.lastTestInfo.lastTestTime.month, uteModuleHeartData.lastTestInfo.lastTestTime.day, uteModuleHeartData.lastTestInfo.lastTestTime.hour, uteModuleHeartData.lastTestInfo.lastTestTime.min, uteModuleHeartData.lastTestInfo.lastTestTime.sec);
+}
+
+/**
+* @brief        获取最后一次心率测量信息
+* @details
+* @param info   存储最后一次心率测量信息
+* @author       Wang.Luo
+* @date         2025-09-26
+*/
+void uteModuleHeartGetLastTestInfo(ute_module_heart_test_last_info_t *info)
+{
+    memcpy(info, &uteModuleHeartData.lastTestInfo, sizeof(ute_module_heart_test_last_info_t));
+}
+
+/**
 *@brief        开始单次测试
 *@details
 *@param ute_module_heart_type_t type 启动类型
@@ -798,12 +866,6 @@ void uteModuleHeartStopSingleTestingMsgHandler(uint32_t param)
             {
                 uteModuleProfileBleSendToPhone(&stopCmd[0],2);
             }
-            uteModuleHeartData.lastTestTime.year = time.year;
-            uteModuleHeartData.lastTestTime.month = time.month;
-            uteModuleHeartData.lastTestTime.day = time.day;
-            uteModuleHeartData.lastTestTime.hour = time.hour;
-            uteModuleHeartData.lastTestTime.min = time.min;
-            uteModuleHeartData.lastTestTime.sec = time.sec;
         }
         else
         {
@@ -1180,6 +1242,8 @@ void uteModuleHeartAutoSaveHeartData(void)
     }
     uteModulePlatformMemoryFree(readBuff);
     uteModulePlatformMemoryFree(dirInfo);
+
+    uteModuleHeartSetLastTestInfo(uteModuleHeartData.heartValue, time);
 }
 /**
 *@brief        开始发送24小时心率数据
@@ -1425,6 +1489,7 @@ void uteModuleHeartAutoSaveHeartData(void)
     }
     uteModulePlatformMemoryFree(readBuff);
     uteModulePlatformMemoryFree(dirInfo);
+    uteModuleHeartSetLastTestInfo(uteModuleHeartData.heartValue, time);
 }
 /**
 *@brief        开始发送24小时心率数据
@@ -2416,18 +2481,6 @@ void uteModuleHeartSendHistoryRestingHeartData(void)
     }
 }
 #endif
-
-/**
- * @brief        获取心率最后一次测量时间
- * @details
- * @param[out]   time 返回时间
- * @author       Wang.Luo
- * @date         2025-07-03
- */
-void uteModuleHeartGetLastTestTime(ute_module_heart_test_time_t *time)
-{
-    memcpy(time, &uteModuleHeartData.lastTestTime, sizeof(ute_module_heart_test_time_t));
-}
 
 #if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
 /**

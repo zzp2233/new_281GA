@@ -492,8 +492,10 @@ compo_form_t *func_heartrate_form_create(void)
     char txt_buf[100];
     //新建窗体
     compo_form_t *frm = compo_form_create(true);
-    int heart_value = uteModuleHeartGetHeartValue();
-    ute_module_heart_test_time_t time;
+
+    ute_module_heart_test_last_info_t lastInfo;
+    uteModuleHeartGetLastTestInfo(&lastInfo);
+    int heart_value = lastInfo.lastValue;
 
     bool isWoking = (start_testing && !uteModuleHeartIsAutoTestFlag());//(uteModuleHeartGetWorkMode() == HR_WORK_MODE_HR) ? true :false;
     // //设置标题栏
@@ -511,7 +513,7 @@ compo_form_t *func_heartrate_form_create(void)
     widget_page_t *widget_page = widget_page_create(frm->page_body);
     widget_set_location(widget_page, GUI_SCREEN_CENTER_X,154,GUI_SCREEN_WIDTH,70);
     widget_page_scale_to(widget_page,GUI_SCREEN_WIDTH * 0.8,70 * 0.8);
-    textbox = compo_textbox_create_for_page(frm,widget_page, strlen(i18n[STR_LAST_UPDATED]));
+    textbox = compo_textbox_create_for_page(frm,widget_page, strlen(i18n[STR_LAST_UPDATED]) + 2);
     compo_textbox_set_location(textbox,0,30,230,46);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_visible(textbox,isWoking ? false : (heart_value ? true :false));
@@ -522,19 +524,44 @@ compo_form_t *func_heartrate_form_create(void)
     compo_setid(textbox,COMPO_ID_TXT_TMEE_TIP);
     area_t txt_leng = widget_text_get_area(textbox->txt);
 
-    textbox = compo_textbox_create_for_page(frm,widget_page, 20);
-    uteModuleHeartGetLastTestTime(&time);
     ute_module_systemtime_time_t sysTime;
     uteModuleSystemtimeGetTime(&sysTime);
+
     memset(txt_buf,0,sizeof(txt_buf));
-    if(time.day == sysTime.day)
+    if (lastInfo.lastTestTime.day == sysTime.day)
     {
-        snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
+        if (sysTime.is12HourTime)
+        {
+            uint8_t hour = lastInfo.lastTestTime.hour;
+            hour = hour % 12;
+            hour = hour ? hour : 12;
+            if (lastInfo.lastTestTime.hour >= 12)
+            {
+                snprintf(txt_buf, sizeof(txt_buf), "%02d:%02d %s", hour, lastInfo.lastTestTime.min, i18n[STR_PM]);
+            }
+            else
+            {
+                snprintf(txt_buf, sizeof(txt_buf), "%02d:%02d %s", hour, lastInfo.lastTestTime.min, i18n[STR_AM]);
+            }
+        }
+        else
+        {
+            snprintf(txt_buf, sizeof(txt_buf), "%02d:%02d", lastInfo.lastTestTime.hour, lastInfo.lastTestTime.min);
+        }
     }
     else
     {
-        snprintf(txt_buf,sizeof(txt_buf),"%02d/%02d",time.month,time.day);
+        if (lastInfo.lastTestTime.year == sysTime.year)
+        {
+            snprintf(txt_buf, sizeof(txt_buf), "%02d/%02d", lastInfo.lastTestTime.month, lastInfo.lastTestTime.day);
+        }
+        else
+        {
+            snprintf(txt_buf, sizeof(txt_buf), "%04d/%02d/%02d", lastInfo.lastTestTime.year, lastInfo.lastTestTime.month, lastInfo.lastTestTime.day);
+        }
     }
+
+    textbox = compo_textbox_create_for_page(frm,widget_page, strlen(txt_buf));
     compo_textbox_set_visible(textbox,isWoking ? false : (heart_value ? true :false));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox, 10 + (txt_leng.wid > 230 ? 230 : txt_leng.wid), 30, 133, 46);
@@ -855,11 +882,14 @@ static void func_blood_heart_date_refresh(void)
     compo_textbox_t *text_sta_value = compo_getobj_byid(COMPO_ID_HEART_STATIC_VALUE_TXT);
     compo_textbox_t *text_sta_value_unit = compo_getobj_byid(COMPO_ID_HEART_STATIC_BPM_TXT);
     compo_textbox_t *text_static_value = compo_getobj_byid(COMPO_ID_TXT_DATE);
-    char txt_buf[20];
+    char txt_buf[100];
     uint8_t heart_max;
     uint8_t heart_min;
-    int heart_val = uteModuleHeartGetHeartValue();
-    ute_module_heart_test_time_t time;
+
+    ute_module_heart_test_last_info_t lastInfo;
+    uteModuleHeartGetLastTestInfo(&lastInfo);
+
+    int heart_val = lastInfo.lastValue;
 
     if(heart_val)
     {
@@ -875,15 +905,50 @@ static void func_blood_heart_date_refresh(void)
     compo_textbox_set_visible(text_uint,heart_val ? true : false);
 
     compo_textbox_set_visible(text_tip,heart_val ? true : false);
-    memset(txt_buf,0,sizeof(txt_buf));
-    uteModuleHeartGetLastTestTime(&time);
-    snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
+
+    ute_module_systemtime_time_t sysTime;
+    uteModuleSystemtimeGetTime(&sysTime);
+
+    memset(txt_buf, 0, sizeof(txt_buf));
+    if (lastInfo.lastTestTime.day == sysTime.day)
+    {
+        if (sysTime.is12HourTime)
+        {
+            uint8_t hour = lastInfo.lastTestTime.hour;
+            hour = hour % 12;
+            hour = hour ? hour : 12;
+            if (lastInfo.lastTestTime.hour >= 12)
+            {
+                snprintf(txt_buf, sizeof(txt_buf), "%02d:%02d %s", hour, lastInfo.lastTestTime.min, i18n[STR_PM]);
+            }
+            else
+            {
+                snprintf(txt_buf, sizeof(txt_buf), "%02d:%02d %s", hour, lastInfo.lastTestTime.min, i18n[STR_AM]);
+            }
+        }
+        else
+        {
+            snprintf(txt_buf, sizeof(txt_buf), "%02d:%02d", lastInfo.lastTestTime.hour, lastInfo.lastTestTime.min);
+        }
+    }
+    else
+    {
+        if (lastInfo.lastTestTime.year == sysTime.year)
+        {
+            snprintf(txt_buf, sizeof(txt_buf), "%02d/%02d", lastInfo.lastTestTime.month, lastInfo.lastTestTime.day);
+        }
+        else
+        {
+            snprintf(txt_buf, sizeof(txt_buf), "%04d/%02d/%02d", lastInfo.lastTestTime.year, lastInfo.lastTestTime.month, lastInfo.lastTestTime.day);
+        }
+    }
+
     compo_textbox_set(text_time,txt_buf);
     compo_textbox_set_visible(text_time,heart_val ? true : false);
     memset(txt_buf,0,sizeof(txt_buf));
-    if(uteModuleHeartGetMaxHeartValue() > 0 && uteModuleHeartGetMaxHeartValue() != 255)
+    if(heart_val > 0 && heart_val != 255)
     {
-        snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleHeartGetMaxHeartValue());
+        snprintf(txt_buf,sizeof(txt_buf),"%d",heart_val);
     }
     else
     {
