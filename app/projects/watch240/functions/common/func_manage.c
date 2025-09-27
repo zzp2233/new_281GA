@@ -695,7 +695,20 @@ const static func_item_info_t func_item_tbl[] =
 #endif // UTE_MODULE_SCREENS_SETTING_SUPPORT
     {FUNC_SUB_SOS,                  UI_BUF_I342001_2_HONEYCOMB_CIRCLE_SOS_BIN,                    STR_SOS},               //SOS
 };
-
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+#define FUNC_ITEM_CNT   (sizeof(func_item_tbl) / sizeof(func_item_tbl[0]))
+const static func_item_info_t func_item_tbl[] =
+{
+    {FUNC_ACTIVITY, UI_BUF_I341001_CUBE_ZH_00_ACTIVITY_BIN, NULL},
+    {FUNC_HEARTRATE, UI_BUF_I341001_CUBE_ZH_01_HEART_BIN, NULL},
+    {FUNC_BLOOD_OXYGEN, UI_BUF_I341001_CUBE_ZH_02_SPO2_BIN, NULL},
+    {FUNC_PRESSURE, UI_BUF_I341001_CUBE_ZH_03_PRESSURE_BIN, NULL},
+    {FUNC_SLEEP, UI_BUF_I341001_CUBE_ZH_04_SLEEP_BIN, NULL},
+    {FUNC_WEATHER, UI_BUF_I341001_CUBE_ZH_05_WEATHER_BIN, NULL},
+    {FUNC_BT, UI_BUF_I341001_CUBE_ZH_06_MUSIC_BIN, NULL},
+    {FUNC_CALL, UI_BUF_I341001_CUBE_ZH_07_CALL_BIN, NULL},
+    {FUNC_SPORT, UI_BUF_I341001_CUBE_ZH_08_SPORT_BIN, NULL},
+};
 #else
 #define FUNC_ITEM_CNT   (sizeof(func_item_tbl) / sizeof(func_item_tbl[0]))
 const static func_item_info_t func_item_tbl[] =

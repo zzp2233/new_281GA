@@ -93,17 +93,21 @@ compo_form_t *func_tbl_sort_cube_form_create(void)
     {
         cube_item_tbl_tmp = cube_item_tbl_zh;
     }
+
     // 用于标记cube_item_tbl_tmp中哪些项已被使用
     bool used_items[CUBE_ITEM_TBL_CNT] = {false};
     u8 curr_cnt = 0;
 
-    // 首先从func_cb.tbl_sort中填充
-    for (int i = 0; i < (func_cb.sort_cnt - 1) && curr_cnt < 6; i++)
+    // 首先从历史任务中填充（最多6个）
+    int history_count = latest_task_count();
+    for (int i = 0; i < history_count && curr_cnt < 6; i++)
     {
+        u8 func_id = latest_task_get(i);
+
         // 在cube_item_tbl_tmp中查找对应的项
         for (int j = 0; j < CUBE_ITEM_TBL_CNT; j++)
         {
-            if (cube_item_tbl_tmp[j].func_sta == func_cb.tbl_sort[i + 1])
+            if (cube_item_tbl_tmp[j].func_sta == func_id)
             {
                 cube_item_tbl_curr[curr_cnt] = cube_item_tbl_tmp[j];
                 used_items[j] = true; // 标记为已使用
@@ -118,9 +122,23 @@ compo_form_t *func_tbl_sort_cube_form_create(void)
     {
         if (!used_items[i])
         {
-            // 如果该项未被使用
-            cube_item_tbl_curr[curr_cnt] = cube_item_tbl_tmp[i];
-            curr_cnt++;
+            // 检查该项是否已经在cube_item_tbl_curr中，避免重复
+            bool is_duplicate = false;
+            for (int k = 0; k < curr_cnt; k++)
+            {
+                if (cube_item_tbl_curr[k].func_sta == cube_item_tbl_tmp[i].func_sta)
+                {
+                    is_duplicate = true;
+                    break;
+                }
+            }
+
+            // 如果该项未被使用且不重复
+            if (!is_duplicate)
+            {
+                cube_item_tbl_curr[curr_cnt] = cube_item_tbl_tmp[i];
+                curr_cnt++;
+            }
         }
     }
 
