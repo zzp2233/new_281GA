@@ -598,49 +598,41 @@ compo_form_t *func_weather_form_create(void)
             }
         }
 
+        //背景选择
+        u8 get_weather_typeBg = weather_date.DayWeather[0]>>8;
+        if (get_weather_typeBg <= WEATHER_TYPE_OVERCAST)
+        {
+            weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_SUNNY_BIN;
+        }
+        else if (get_weather_typeBg <= WEATHER_TYPE_SNOW)
+        {
+            weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_CLOUDY_SHOWERS_BIN;
+        }
+        else if (get_weather_typeBg <= WEATHER_TYPE_WIND)
+        {
+            weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_EXTREME_WEATHER_BIN;
+        }
+
         for(int i=0; i<7; i++) //获取一周的天气
         {
             get_weather_id[i] = weather_date.DayWeather[i]>>8;//赋值排序天气状态
-            //背景选择
-            if (get_weather_id[0] <= WEATHER_TYPE_CLOUDY)
-            {
-                weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_SUNNY_BIN;
-            }
-            else if (get_weather_id[0] <= WEATHER_TYPE_SNOW)
-            {
-                weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_CLOUDY_SHOWERS_BIN;
-            }
-            else if (get_weather_id[0] <= WEATHER_TYPE_WIND)
-            {
-                weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_EXTREME_WEATHER_BIN;
-            }
-
             if(uteModuleSystemtimeIsNight()) //是否为夜间
             {
                 switch(get_weather_id[i])
                 {
                     case WEATHER_TYPE_SUNNY:
-                    {
                         get_weather_id[i] = 13;
-                        weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_SUNNY_BIN;
-                    }
-                    break;
+                        break;
                     case WEATHER_TYPE_CLOUDY:
-                    {
                         get_weather_id[i] = 14;
-                        weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_SUNNY_BIN;
-                    }
-                    break;
+                        break;
                     case WEATHER_TYPE_SHOWER_RAIN:
                     case WEATHER_TYPE_THUNDERSHOWER_RAIN:
                     case WEATHER_TYPE_RAIN_SNOW:         //雨夹雪
                     case WEATHER_TYPE_LIGHT_RAIN:        //小雨
                     case WEATHER_TYPE_HEAVY_RAIN:        //大雨
-                    {
                         get_weather_id[i] = 15;
-                        weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_CLOUDY_SHOWERS_BIN;
-                    }
-                    break;
+                        break;
                 }
             }
         }
