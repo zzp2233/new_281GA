@@ -46,6 +46,7 @@ void uteModuleBloodoxygenInit(void)
     uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_BLOODOXYGEN_AUTO_DATA_DIR, NULL, NULL);
 #endif
     memset(&uteModuleBloodoxygenData,0,sizeof(ute_module_bloodoxygen_data_t));
+    uteModuleBloodoxygenReadLastTestInfo();
     uteModuleSystemtimeRegisterSecond(uteModuleBloodoxygenEverySecond);
 }
 /**
@@ -276,7 +277,7 @@ void uteModuleBloodoxygenStopSingleTesting(void)
     stopCmd[1] =0x00;
     uteModuleBloodoxygenData.value = uteModuleHeartGetBloodOxygenValue();
     UTE_MODULE_LOG(UTE_LOG_OXYGEN_LVL,"%s,.value=%d",__func__,uteModuleBloodoxygenData.value);
-    if(uteModuleBloodoxygenData.value > 0)
+    if(uteModuleBloodoxygenData.value > 0 && uteModuleBloodoxygenData.value < 0xff)
     {
         stopCmd[2] =0x00;
         stopCmd[3] =uteModuleBloodoxygenData.value ;
@@ -295,6 +296,8 @@ void uteModuleBloodoxygenStopSingleTesting(void)
             uteModuleBloodoxygenData.dayMinValue = uteModuleBloodoxygenData.lastValue;
         }
 #endif
+        /*! 保存数据zn.zeng, 2021-07-23  */
+        uteModuleBloodoxygenAutoSaveOxygenData();
     }
     else
     {
@@ -306,8 +309,6 @@ void uteModuleBloodoxygenStopSingleTesting(void)
     {
         uteModuleProfileBleSendToPhone(&stopCmd[0],4);
     }
-    /*! 保存数据zn.zeng, 2021-07-23  */
-    uteModuleBloodoxygenAutoSaveOxygenData();
     uteModuleBloodoxygenData.isSingleTesting = false;
     uteModuleBloodoxygenData.isBloodOxygenAutoTestFlag = false;
     // uteModuleBloodoxygenData.testingSecond = 0;
@@ -315,12 +316,6 @@ void uteModuleBloodoxygenStopSingleTesting(void)
 
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
-    uteModuleBloodoxygenData.lastTestTime.year = time.year;
-    uteModuleBloodoxygenData.lastTestTime.month = time.month;
-    uteModuleBloodoxygenData.lastTestTime.day = time.day;
-    uteModuleBloodoxygenData.lastTestTime.hour = time.hour;
-    uteModuleBloodoxygenData.lastTestTime.min = time.min;
-    uteModuleBloodoxygenData.lastTestTime.sec = time.sec;
 }
 /**
 *@brief        是否佩戴
@@ -496,6 +491,7 @@ void uteModuleBloodoxygenAutoSaveOxygenData(void)
     }
     uteModulePlatformMemoryFree(readBuff);
     uteModulePlatformMemoryFree(dirInfo);
+    uteModuleBloodoxygenSetLastTestInfo(uteModuleBloodoxygenData.value, time);
 }
 /**
 *@brief        开始发送24小时血氧数据
@@ -747,6 +743,7 @@ void uteModuleBloodoxygenAutoSaveOxygenData(void)
     }
     uteModulePlatformMemoryFree(readBuff);
     uteModulePlatformMemoryFree(dirInfo);
+    uteModuleBloodoxygenSetLastTestInfo(uteModuleBloodoxygenData.value, time);
 }
 /**
 *@brief        开始发送24小时血氧数据
@@ -948,6 +945,73 @@ uint8_t uteModuleBloodoxygenGetTestingSecond(void)
     return uteModuleBloodoxygenData.testingSecond;
 }
 
+/**
+ * @brief        保存最后一次血氧测量信息
+ * @details
+ * @param[in]    bloodoxygenValue 血氧值
+ * @param[in]    time 时间
+ * @author       Wang.Luo
+ * @date         2025-09-26
+ */
+uint8_t uteModuleBloodoxygenSetLastTestInfo(uint8_t bloodoxygenValue, ute_module_systemtime_time_t time)
+{
+    uteModuleBloodoxygenData.lastTestInfo.lastValue = bloodoxygenValue;
+    uteModuleBloodoxygenData.lastTestInfo.lastTestTime.year = time.year;
+    uteModuleBloodoxygenData.lastTestInfo.lastTestTime.month = time.month;
+    uteModuleBloodoxygenData.lastTestInfo.lastTestTime.day = time.day;
+    uteModuleBloodoxygenData.lastTestInfo.lastTestTime.hour = time.hour;
+    uteModuleBloodoxygenData.lastTestInfo.lastTestTime.min = time.min;
+    uteModuleBloodoxygenData.lastTestInfo.lastTestTime.sec = time.sec;
+
+    void *file;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_BLOODOXYGEN_LAST_INFO, &file, FS_O_WRONLY | FS_O_CREAT | FS_O_TRUNC))
+    {
+        uteModuleFilesystemWriteData(file, &uteModuleBloodoxygenData.lastTestInfo, sizeof(ute_module_bloodoxygen_test_last_info_t));
+        uteModuleFilesystemCloseFile(file);
+    }
+
+    UTE_MODULE_LOG(UTE_LOG_HEART_LVL, "%s,lastValue=%d,year=%d,month=%d,day=%d,hour=%d,min=%d,sec=%d", __func__, bloodoxygenValue, time.year, time.month, time.day, time.hour, time.min, time.sec);
+}
+
+/**
+ * @brief        读取最后一次血氧测量信息
+ * @details
+ * @author       Wang.Luo
+ * @date         2025-09-26
+ */
+void uteModuleBloodoxygenReadLastTestInfo(void)
+{
+    uteModuleBloodoxygenData.lastTestInfo.lastValue = 0;
+    uteModuleBloodoxygenData.lastTestInfo.lastTestTime.year = 0;
+    uteModuleBloodoxygenData.lastTestInfo.lastTestTime.month = 0;
+    uteModuleBloodoxygenData.lastTestInfo.lastTestTime.day = 0;
+    uteModuleBloodoxygenData.lastTestInfo.lastTestTime.hour = 0;
+    uteModuleBloodoxygenData.lastTestInfo.lastTestTime.min = 0;
+    uteModuleBloodoxygenData.lastTestInfo.lastTestTime.sec = 0;
+
+    void *file;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_BLOODOXYGEN_LAST_INFO, &file, FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemReadData(file, &uteModuleBloodoxygenData.lastTestInfo, sizeof(ute_module_bloodoxygen_test_last_info_t));
+        uteModuleFilesystemCloseFile(file);
+    }
+
+    UTE_MODULE_LOG(UTE_LOG_HEART_LVL, "%s,lastValue=%d,year=%d,month=%d,day=%d,hour=%d,min=%d,sec=%d", __func__, uteModuleBloodoxygenData.lastTestInfo.lastValue, uteModuleBloodoxygenData.lastTestInfo.lastTestTime.year, uteModuleBloodoxygenData.lastTestInfo.lastTestTime.month, uteModuleBloodoxygenData.lastTestInfo.lastTestTime.day, uteModuleBloodoxygenData.lastTestInfo.lastTestTime.hour, uteModuleBloodoxygenData.lastTestInfo.lastTestTime.min, uteModuleBloodoxygenData.lastTestInfo.lastTestTime.sec);
+}
+
+/**
+* @brief        获取最后一次血氧测量信息
+* @details
+* @param info   存储最后一次血氧测量信息
+* @author       Wang.Luo
+* @date         2025-09-26
+*/
+void uteModuleBloodoxygenGetLastTestInfo(ute_module_bloodoxygen_test_last_info_t *info)
+{
+    memcpy(info, &uteModuleBloodoxygenData.lastTestInfo, sizeof(ute_module_bloodoxygen_test_last_info_t));
+}
+
 #if UTE_DISPLAY_BLOODGXYGEN_HISTORY_HISTOGRAM_SUPPORT
 
 /*! 血氧画图的最小值，例如：要画的图表范围从85~100，则MINIMUM=85,wang.luo 2023-03-15 */
@@ -1103,18 +1167,6 @@ bool uteModuleBloodoxygenGetTodayHistoryData(uint8_t *Bloodoxygen, uint8_t Blood
     }
 }
 #endif
-
-/**
- * @brief        获取最后一次测量的血氧时间
- * @details
- * @return       void*
- * @author       Wang.Luo
- * @date         2025-07-03
- */
-void uteModuleBloodoxygenGetLastTestTime(ute_module_bloodoxygen_test_time_t *time)
-{
-    memcpy(time, &uteModuleBloodoxygenData.lastTestTime, sizeof(ute_module_bloodoxygen_test_time_t));
-}
 
 #if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
 /**

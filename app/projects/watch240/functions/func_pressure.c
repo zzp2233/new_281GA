@@ -377,16 +377,19 @@ extern bool start_testing;
 //创建压力窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
 compo_form_t *func_pressure_form_create(void)
 {
-    char txt_buf[20];
+    char txt_buf[100];
     uint8_t test_date[24];
     bool isWoking = (start_testing && !uteModuleEmotionPressureIsEmotionPressureAutoTesting());
     uint8_t max_val= uteModuleEmotionPressureGetEmotionPressureMaxValue();
     uint8_t min_val= uteModuleEmotionPressureGetEmotionPressureMinValue();
 
     bool had_date = uteModuleEmotionPressureGetTodayPressureHistoryData(test_date, 24);
-    u8 Pressure_val = uteModuleEmotionPressureGetPressureValue();
+
+    ute_module_emotion_pressure_test_last_info_t lastInfo;
+    uteModuleEmotionPressureGetLastTestInfo(&lastInfo);
+
+    u8 Pressure_val = lastInfo.lastPressureValue;
     bool press_vaule_flage = (Pressure_val!=255 && Pressure_val) ? true :false;
-    ute_module_systemtime_measure_time_t time;
 
     //新建窗体
     compo_form_t *frm = compo_form_create(true);
@@ -408,7 +411,7 @@ compo_form_t *func_pressure_form_create(void)
     widget_set_location(widget_page, GUI_SCREEN_CENTER_X,154,GUI_SCREEN_WIDTH,70);
     widget_page_scale_to(widget_page,GUI_SCREEN_WIDTH * 0.8,70 * 0.8);
 
-    textbox = compo_textbox_create_for_page(frm,widget_page, 30);
+    textbox = compo_textbox_create_for_page(frm,widget_page, strlen(i18n[STR_LAST_UPDATED]) + 2);
     compo_textbox_set_location(textbox,0,30,230,46);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_visible(textbox,isWoking ? false : (press_vaule_flage ? true :false));
@@ -419,22 +422,47 @@ compo_form_t *func_pressure_form_create(void)
     compo_setid(textbox,COMPO_ID_TXT_TMEE_TIP);
     area_t txt_leng = widget_text_get_area(textbox->txt);
 
-    textbox = compo_textbox_create_for_page(frm,widget_page, 20);
-    uteModuleEmotionPressureGetLastTestTime(&time);
     ute_module_systemtime_time_t sysTime;
     uteModuleSystemtimeGetTime(&sysTime);
-    memset(txt_buf,0,sizeof(txt_buf));
-    if(time.day == sysTime.day)
+
+    memset(txt_buf, 0, sizeof(txt_buf));
+    if (lastInfo.lastTestTime.day == sysTime.day)
     {
-        snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
+        if (sysTime.is12HourTime)
+        {
+            uint8_t hour = lastInfo.lastTestTime.hour;
+            hour = hour % 12;
+            hour = hour ? hour : 12;
+            if (lastInfo.lastTestTime.hour >= 12)
+            {
+                snprintf(txt_buf, sizeof(txt_buf), "%02d:%02d %s", hour, lastInfo.lastTestTime.min, i18n[STR_PM]);
+            }
+            else
+            {
+                snprintf(txt_buf, sizeof(txt_buf), "%02d:%02d %s", hour, lastInfo.lastTestTime.min, i18n[STR_AM]);
+            }
+        }
+        else
+        {
+            snprintf(txt_buf, sizeof(txt_buf), "%02d:%02d", lastInfo.lastTestTime.hour, lastInfo.lastTestTime.min);
+        }
     }
     else
     {
-        snprintf(txt_buf,sizeof(txt_buf),"%02d/%02d",time.month,time.day);
+        if (lastInfo.lastTestTime.year == sysTime.year)
+        {
+            snprintf(txt_buf, sizeof(txt_buf), "%02d/%02d", lastInfo.lastTestTime.month, lastInfo.lastTestTime.day);
+        }
+        else
+        {
+            snprintf(txt_buf, sizeof(txt_buf), "%04d/%02d/%02d", lastInfo.lastTestTime.year, lastInfo.lastTestTime.month, lastInfo.lastTestTime.day);
+        }
     }
+
+    textbox = compo_textbox_create_for_page(frm,widget_page, strlen(txt_buf));
     compo_textbox_set_visible(textbox,isWoking ? false : (press_vaule_flage ? true :false));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,10 + txt_leng.wid,30,133,46);
+    compo_textbox_set_location(textbox,10 + (txt_leng.wid > 230 ? 230 : txt_leng.wid),30,133,46);
     compo_textbox_set_alpha(textbox,180);
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_TXT_TMEE);
@@ -628,7 +656,10 @@ compo_form_t *func_pressure_form_create(void)
 }
 static void func_press_date_refresh(void)
 {
-    u8 Pressure_val = uteModuleEmotionPressureGetPressureValue();
+    ute_module_emotion_pressure_test_last_info_t lastInfo;
+    uteModuleEmotionPressureGetLastTestInfo(&lastInfo);
+
+    u8 Pressure_val = lastInfo.lastPressureValue;
     bool press_vaule_flage = (Pressure_val!=255 && Pressure_val) ? true :false;
 
     uint8_t test_date[24];
@@ -645,9 +676,7 @@ static void func_press_date_refresh(void)
     compo_textbox_t *text_tip = compo_getobj_byid(COMPO_ID_TXT_TMEE_TIP);
     compo_textbox_t *text_time = compo_getobj_byid(COMPO_ID_TXT_TMEE);
 
-    char txt_buf[20];
-    ute_module_systemtime_measure_time_t time;
-    uteModuleEmotionPressureGetLastTestTime(&time);
+    char txt_buf[100];
 
     if(press_vaule_flage)
     {
@@ -660,8 +689,44 @@ static void func_press_date_refresh(void)
     compo_textbox_set(text_value,txt_buf);
     compo_textbox_set_visible(text_tip,press_vaule_flage ? true : false);
 
-    snprintf(txt_buf,sizeof(txt_buf),"%02d : %02d",time.hour,time.min);
-    compo_textbox_set(text_time,txt_buf);
+    ute_module_systemtime_time_t sysTime;
+    uteModuleSystemtimeGetTime(&sysTime);
+
+    memset(txt_buf, 0, sizeof(txt_buf));
+    if (lastInfo.lastTestTime.day == sysTime.day)
+    {
+        if (sysTime.is12HourTime)
+        {
+            uint8_t hour = lastInfo.lastTestTime.hour;
+            hour = hour % 12;
+            hour = hour ? hour : 12;
+            if (lastInfo.lastTestTime.hour >= 12)
+            {
+                snprintf(txt_buf, sizeof(txt_buf), "%02d:%02d %s", hour, lastInfo.lastTestTime.min, i18n[STR_PM]);
+            }
+            else
+            {
+                snprintf(txt_buf, sizeof(txt_buf), "%02d:%02d %s", hour, lastInfo.lastTestTime.min, i18n[STR_AM]);
+            }
+        }
+        else
+        {
+            snprintf(txt_buf, sizeof(txt_buf), "%02d:%02d", lastInfo.lastTestTime.hour, lastInfo.lastTestTime.min);
+        }
+    }
+    else
+    {
+        if (lastInfo.lastTestTime.year == sysTime.year)
+        {
+            snprintf(txt_buf, sizeof(txt_buf), "%02d/%02d", lastInfo.lastTestTime.month, lastInfo.lastTestTime.day);
+        }
+        else
+        {
+            snprintf(txt_buf, sizeof(txt_buf), "%04d/%02d/%02d", lastInfo.lastTestTime.year, lastInfo.lastTestTime.month, lastInfo.lastTestTime.day);
+        }
+    }
+    compo_textbox_set(text_time, txt_buf);
+
     compo_textbox_set_visible(text_time,press_vaule_flage ? true : false);
 
     memset(txt_buf,0,sizeof(txt_buf));

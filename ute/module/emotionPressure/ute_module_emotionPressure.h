@@ -15,6 +15,7 @@
 #if UTE_MODULE_VK_EMOTION_PRESSURE_SUPPORT
 #include "StressEst.h"
 #endif
+#include "ute_module_systemtime.h"
 
 #if UTE_MODULE_EMOTION_PRESSURE_SUPPORT
 /*!写入情绪压力测试参数 xjc, 2022-02-15  */
@@ -27,6 +28,8 @@
 // #define UTE_MODULE_FILESYSTEM_SYSTEMPARM_EMOTION_PRESSURE_ALGO_ACTIVE "systemparam/EPAlgoActive"
 /*! 情绪压力24小时自动测试数据保存目录 xjc, 2022-02-15  */
 #define UTE_MODULE_FILESYSTEM_EMOTION_PRESSURE_AUTO_DATA_DIR "EPAutoData"
+/*! 最后一次血氧测量信息,wang.luo 2025-09-27 */
+#define UTE_MODULE_FILESYSTEM_SYSTEMPARM_EMOTION_PRESSURE_LAST_INFO "systemparam/EPLastInfo"
 
 #if !UTE_MODULE_VK_EMOTION_PRESSURE_SUPPORT
 #define EMOTION_PRESSURE_DEFAULT_KEY_CODE "ElMSEkzC9IkWUmFYiBELzBygiF+rJ5CYr9NBiuXXsOYa5kDqsRxCrEIc3kLIymAZgL4SMwq/3Lif88er7PcHfw=="
@@ -73,6 +76,14 @@ typedef struct
 #endif
 } emotion_pressure_ppg_data_t;
 #endif
+
+typedef struct
+{
+    uint8_t lastEmotionValue;
+    uint8_t lastPressureValue;
+    uint8_t lastFatigueValue;
+    ute_module_systemtime_measure_time_t lastTestTime;
+} ute_module_emotion_pressure_test_last_info_t;
 
 typedef struct
 {
@@ -127,7 +138,7 @@ typedef struct
     uint8_t lastFatigueValue;
 #endif
     emotion_pressure_result_data_t result;
-    ute_module_systemtime_measure_time_t lastTestTime;
+    ute_module_emotion_pressure_test_last_info_t lastTestInfo;
     uint8_t stopReasion;
 } ute_module_emotion_pressure_data_t;
 
@@ -197,14 +208,16 @@ uint8_t uteModuleEmotionPressureGetEmotionPressureAvgValue(void);
 bool uteModuleEmotionPressureCalculatePressurePercent(void);
 void uteModuleEmotionPressureCalculateGetPressurePercent(emotion_pressure_result_data_t *param);
 
+void uteModuleEmotionPressureSetLastTestInfo(uint8_t lastEmotionValue, uint8_t lastPressureValue, uint8_t lastFatigueValue, ute_module_systemtime_time_t time);
+void uteModuleEmotionPressureReadLastTestInfo(void);
+void uteModuleEmotionPressureGetLastTestInfo(ute_module_emotion_pressure_test_last_info_t *info);
+
 #if UTE_MODULE_VK_EMOTION_PRESSURE_SUPPORT
 void uteDrvHeartVcxxStartPressureSample(void);
 void uteDrvHeartVcxxStopPressureSample(uint8_t stopReasion);
 bool uteDrvHeartVcxxIsPressureTesting(void);
 uint8_t uteDrvHeartVcxxGetVkPressureValue(void);
 #endif
-
-void uteModuleEmotionPressureGetLastTestTime(ute_module_systemtime_measure_time_t *time);
 
 #endif
 #endif //_UTE_MODULE_EMOTION_PRESSURE_H_

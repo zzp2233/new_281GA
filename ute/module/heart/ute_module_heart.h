@@ -29,6 +29,9 @@
 #define UTE_MODULE_FILESYSTEM_WEEK_DAY_STATIC_HEART_DIR "weekDayStaticHeart"
 #define UTE_MODULE_FILESYSTEM_WEEK_DAY_STATIC_HEART_MAX_FILE 10
 
+/*! 最后一次心率测量信息,wang.luo 2025-09-26 */
+#define UTE_MODULE_FILESYSTEM_SYSTEMPARM_HEART_LAST_INFO "systemparam/heartLastInfo"
+
 #if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
 /*! 心率同步时间 dengli.lu, 2023-03-15  */
 #define UTE_MODULE_FILESYSTEM_SYSTEMPARM_HEART_SYNC_TIME_INFO "systemparam/heartSyncTime"
@@ -79,13 +82,9 @@ typedef enum
 
 typedef struct
 {
-    uint16_t year;
-    uint8_t month;
-    uint8_t day;
-    uint8_t hour;
-    uint8_t min;
-    uint8_t sec;
-} ute_module_heart_test_time_t;
+    uint8_t lastValue;
+    ute_module_systemtime_measure_time_t lastTestTime;
+} ute_module_heart_test_last_info_t;
 
 /*! 心率数据结构zn.zeng, 2021-07-13  */
 typedef struct
@@ -116,7 +115,7 @@ typedef struct
     uint8_t maxHourheartValue;
     uint8_t minHourheartValue;
 #endif
-    ute_module_heart_test_time_t lastTestTime;
+    ute_module_heart_test_last_info_t lastTestInfo;
 #if UTE_MODULE_HEART_WEAR_DETECTION_OPTIMIZATION_SUPPORT
     uint8_t wearTestSecond;
     bool isWearTesting;
@@ -186,9 +185,10 @@ void uteModuleHeartRestingHeartrateSend(void);
 void uteModuleHeartSendEveryHourMaxMInHeartData(uint8_t hour);
 void uteModuleHeartSendHistoryRestingHeartData(void);
 #endif
-void uteModuleHeartGetLastTestTime(ute_module_heart_test_time_t *time);
 void uteModuleHeartExternalStartAutoTesting(void);
-
+uint8_t uteModuleHeartSetLastTestInfo(uint8_t heartValue, ute_module_systemtime_time_t time);
+void uteModuleHeartReadLastTestInfo(void);
+void uteModuleHeartGetLastTestInfo(ute_module_heart_test_last_info_t *info);
 #if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
 void uteModuleHeartReadSyncTimeInfo(void);
 void uteModuleHeartSaveSyncTimeInfo(void);
