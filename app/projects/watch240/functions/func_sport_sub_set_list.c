@@ -285,10 +285,12 @@ static compo_form_t* set_dans_list_creat(void)
         compo_textbox_set(txt,txt_buf);
         compo_textbox_set_forecolor(txt,idx==COMPO_ID_TXT_3 ? COLOR_WHITE : COLOR_GRAY);
     }
+    bool unit_vis = (txt_data[2] > 200) ? false : true;
     compo_textbox_t *txt = compo_textbox_create(frm,strlen(i18n[STR_KM]));
     compo_textbox_set_align_center(txt,false);
     compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X + 50,SPORT_TIME_TXT_Y[2] + 75);
     compo_textbox_set(txt,i18n[STR_KM]);
+    compo_textbox_set_visible(txt,unit_vis);
     compo_setid(txt,COMPO_ID_TXT_UINT_KM);
 
     compo_button_t * btn_min = compo_button_create(frm);///分钟滑动按钮
@@ -371,6 +373,7 @@ static void func_sport_set_time_move(void)
             for(int idx=COMPO_ID_TXT_1; idx<=COMPO_ID_TXT_5; idx++) ///创建滑动文本
             {
                 compo_textbox_t *txt = compo_getobj_byid(idx);
+                compo_textbox_t *uint_txt = compo_getobj_byid(COMPO_ID_TXT_UINT_KM);
                 memset(txt_buf,0,sizeof(txt_buf));
                 if (page_type == DANS_PAGE)
                 {
@@ -392,6 +395,8 @@ static void func_sport_set_time_move(void)
                         compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X,SPORT_TIME_TXT_Y[idx-COMPO_ID_TXT_1] + f_sport_sub_set_list->move_dy);
                         snprintf(txt_buf,sizeof(txt_buf),"%d.%d",f_sport_sub_set_list->breathe_min[idx-COMPO_ID_TXT_1] / 10,f_sport_sub_set_list->breathe_min[idx-COMPO_ID_TXT_1] % 10);
                     }
+                    bool unit_vis = (f_sport_sub_set_list->breathe_min[2] > 200) ? false : true;
+                    compo_textbox_set_visible(uint_txt,unit_vis);
                 }
                 else
                 {
