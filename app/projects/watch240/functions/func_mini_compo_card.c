@@ -830,21 +830,22 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
                 const u8 weather_list[] =
                 {
-                    STR_UNKNOWN,           //0 },                //未知
+                    STR_UNKNOWN,           //0  },                //未知
                     STR_SUNNY,             //1  },                //晴天
-                    STR_CLOUDY,            //2  },                //多云
-                    STR_OVERCAST,          //3  },                //阴天
+                    STR_SUN_CLOUDY,        //2  },                //多云
+                    STR_CLOUDY,            //3  },                //阴天
                     STR_MODERATE_RAIN,     //4  },                //阵雨
                     STR_RAINY_SHOWERS,     //5  },                //雷阵雨
                     STR_SLEET,             //6  },                //雨夹雪
                     STR_DRIZZLE,           //7  },                //小雨
                     STR_HEAVY_RAIN,        //8  },                //大雨
-                    STR_SNOWY,             //9  },                //雪
+                    STR_SNOW_WEAK,         //9  },                //小雪
+                    //STR_SNOW_HAV,         },                //大雪
                     STR_SAND_AND_DUST,     //10  },                //沙尘暴
                     STR_HAZE,              //11  },                //雾霾
                     STR_WINDY,             //12  },                //大风
                     STR_SUNNY,             //13  },                //明夜
-                    STR_CLOUDY,            //14  },                //云遮月
+                    STR_SUN_CLOUDY,        //14  },                //云遮月
                     STR_MODERATE_RAIN,     //15  },                //阵雨夜
                     STR_RAINY_SHOWERS,     //16  },                //阵雨夜
                 };
