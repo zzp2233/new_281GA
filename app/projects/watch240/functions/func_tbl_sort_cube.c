@@ -82,6 +82,11 @@ compo_form_t *func_tbl_sort_cube_form_create(void)
     compo_shape_t *rect = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
     compo_shape_set_color(rect, make_color(0x22, 0x22, 0x22));
     compo_shape_set_location(rect, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT);
+#if UTE_DRV_AMOLED_S368X448_GC3A71_193WG2014V1_QSPI_SUPPORT
+    compo_shape_set_radius(rect, 74);
+#else
+    compo_shape_set_radius(rect, UTE_MODULE_WATCHONLINNE_R_VALUE);
+#endif
 
     compo_cube_item_t *cube_item_tbl_tmp = cube_item_tbl_en;
     if (uteModuleSystemtimeReadLanguage() == CHINESE_LANGUAGE_ID)

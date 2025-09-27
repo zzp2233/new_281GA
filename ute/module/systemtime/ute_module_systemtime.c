@@ -1632,7 +1632,34 @@ void uteModuleSystemtimeInputDateIncreaseDecreaseDay(ute_module_systemtime_time_
     time->day = timeptr.day;
     time->week = timeptr.weekday;
 }
-
+/**
+*@brief
+*@details 计算指定日期开始增加减少天数的日期
+*@param[out] ute_module_systemtime_time_t *time  时间变量指针
+*@param[in] int  增加减少的具体天数，正为增加，负为减少，0为不操作
+*@author        wuhuowang
+*@date        2023-02-19
+*/
+void uteModuleSystemtimeFixDateIncreaseDecreaseDay(ute_module_systemtime_time_t *time, int day)
+{
+    tm_t timeptr;
+    tm_t timeout;
+    time_t timestamp = 0;
+    timeptr.year = time->year;
+    timeptr.mon = time->month;
+    timeptr.day = time->day;
+    timeptr.hour = 0;
+    timeptr.min = 0;
+    timeptr.sec = 0;
+    time_t tmp = tm_to_time(timeptr);
+    timestamp = tmp + day * 86400;
+    timeout = time_to_tm(&timestamp);
+    timeout.weekday = get_weekday(timeout.year, timeout.mon, timeout.day);
+    time->year = timeout.year;
+    time->month = timeout.mon;
+    time->day = timeout.day;
+    time->week = timeout.weekday;
+}
 /**
  *@brief
  *@details 计算两个指点日期相差天数

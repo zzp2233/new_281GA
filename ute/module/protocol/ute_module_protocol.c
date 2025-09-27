@@ -1000,6 +1000,14 @@ void uteModuleProtocolReadTheoryBloodpressureHistoryData(uint8_t*receive,uint8_t
 #endif
 }
 
+#if APP_MODULE_WEATHER_HOURS_INFO_SUPPORT
+static uint8_t weathercrcvalue = 0;
+static uint16_t weatherReceiveLen = 0;
+#if !APP_MODULE_RECEIVE_SAVE_TO_FILESYS_SUPPORT
+static uint8_t weatherReceiveBuf[9+120+48];//24小时+最多6天+当天
+#endif
+#endif
+
 /**
 *@brief        设置7天天气数据
 *@details
@@ -1012,6 +1020,184 @@ void uteModuleProtocolSetWeatherData(uint8_t*receive,uint8_t length)
 {
     ute_module_weather_data_t data;
     uteModuleWeatherGetData(&data);
+#if APP_MODULE_WEATHER_HOURS_INFO_SUPPORT
+    if (receive[1] >= 0x01 && receive[1] < 0xF0)
+    {
+        if (receive[1] == 0x01)
+        {
+            weathercrcvalue = 0;
+            weatherReceiveLen = 0;
+        }
+#if APP_MODULE_RECEIVE_SAVE_TO_FILESYS_SUPPORT
+        if (receive[1] == 0x01)
+            uteModuleSystemTimeSaveReceiveData(&receive[2], length - 2, 0x03, true);
+        else
+            uteModuleSystemTimeSaveReceiveData(&receive[2], length - 2, 0x03, false);
+#else
+        if (receive[1] == 0x01)
+            memset(&weatherReceiveBuf[0], 0, sizeof(weatherReceiveBuf));
+        memcpy(&weatherReceiveBuf[weatherReceiveLen], &receive[2], (length - 2));
+#endif
+        uteModuleCrc8Bit(&weathercrcvalue, &receive[1], (length - 1));
+        weatherReceiveLen += (length - 2);
+    }
+    else if (receive[1] == 0xFD)
+    {
+        uint8_t response[10];
+
+        response[0] = receive[0];
+        if (receive[2] == weathercrcvalue)
+        {
+            response[1] = 0xFD;
+#if APP_MODULE_RECEIVE_SAVE_TO_FILESYS_SUPPORT
+            {
+                uint8_t path[30];
+                uint8_t *readBuff = uteModulePlatformMemoryAlloc(200);
+                void *file;
+                int32_t fileSize = 0;
+
+                memset(&path[0], 0, 30);
+                sprintf((char *)&path[0], "%s/%02d", UTE_MODULE_FILESYSTEM_PROTOCAL_RECEIVE_DIR, 0x03);
+                if (uteModuleFilesystemOpenFile(&path[0], &file, FS_O_RDONLY))
+                {
+                    uteModuleFilesystemSeek(file, 0, FS_SEEK_END);
+                    fileSize = (uint32_t)uteModuleFilesystemGetFileSize(file);
+                    UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,fileSize=%d %d", __func__, fileSize, weatherReceiveLen);
+                    uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+                    uteModuleFilesystemReadData(file, &readBuff[0], fileSize);
+                    uteModuleFilesystemCloseFile(file);
+                    if (weatherReceiveLen == fileSize && weatherReceiveLen >= 169)
+                        uteModuleWeatherSaveAllWeatherInfo(readBuff, weatherReceiveLen);
+                }
+                uteModulePlatformMemoryFree(readBuff);
+            }
+#else
+            uteModuleWeatherSaveAllWeatherInfo(weatherReceiveBuf, weatherReceiveLen);
+#endif
+        }
+        else
+        {
+            response[1] = 0xFE;
+        }
+        uteModuleProfileBleSendToPhone((uint8_t *)&response[0], 2);
+        return;
+    }
+    /*if (receive[1] == 0x01)
+    {
+        data.DayWeather[0] = (receive[2] << 8) | receive[3];
+        data.fristDayPm25 = (receive[7] << 8) | receive[8];
+        data.fristDayAqi= (receive[9] << 8) | receive[10];
+        if (receive[4] & 0x80)
+        {
+            data.fristDayCurrTemperature = -(receive[4] & ~0x80);
+        }
+        else
+        {
+            data.fristDayCurrTemperature = receive[4];
+        }
+        if (receive[5] & 0x80)
+        {
+            data.dayTemperatureMax[0] = -(receive[5] & ~0x80);
+        }
+        else
+        {
+            data.dayTemperatureMax[0] = receive[5];
+        }
+        if (receive[6] & 0x80)
+        {
+            data.dayTemperatureMin[0] = -(receive[6] & ~0x80);
+        }
+        else
+        {
+            data.dayTemperatureMin[0] = receive[6];
+        }
+    }
+    else if (receive[1] == 0x02 || receive[1] == 0x03 || receive[1] == 0x04 || receive[1] == 0x05
+            || receive[1] == 0x06 || receive[1] == 0x07 || receive[1] == 0x08 || receive[1] == 0x09)
+    {
+        uint8_t i = 0;
+        uint8_t index = 0;
+
+        index  = receive[1] - 2;
+        for (i = 0; i < 3 ; i ++)
+        {
+            if (receive[i * 5 + 2] & 0x80)
+                data.hourTemperature[index * 3 + i] = -(receive[i * 5 + 2] & (~0x80));
+            else
+                data.hourTemperature[index * 3 + i] = receive[i * 5 + 2];
+            data.hourHumidity[index * 3 + i] = receive[i * 5 + 3];
+            data.hourUltraviolet[index * 3 + i] = receive[i * 5 + 4];
+            data.hourWeather[index * 3 + i] = (receive[i * 5 + 5] << 8) | receive[i * 5 + 6];
+            if (index * 3 + i == 0)
+            {
+                data.dayHumidity[0] = receive[i * 5 + 3];
+                data.nightHumidity[0] = receive[i * 5 + 3];
+                data.dayUltraviolet[0] = receive[i * 5 + 4];
+                data.nightUltraviolet[0] = receive[i * 5 + 4];
+            }
+        }
+        uteModuleSystemtimeGetTime(&data.updateTime);
+        data.currHour = data.updateTime.hour;
+    }
+    else if (receive[1] == 0x0A || receive[1] == 0x0B)
+    {
+        uint8_t j = 0;
+        uint8_t index0 = 0;
+
+        index0  = receive[1] - 10;
+        for (j = 0; j < 2; j ++)
+        {
+            data.DayWeather[index0 * 2 + j + 1] = (receive[2 + 8 * j] << 8) | receive[2 + 8 * j + 1];
+            if (receive[2 + 8 * j + 2] & 0x80)
+            {
+                data.dayTemperatureMax[index0 * 2 + j + 1] = -(receive[2 + 8 * j + 2] & (~0x80));
+            }
+            else
+            {
+                data.dayTemperatureMax[index0 * 2 + j + 1] = receive[2 + 8 * j + 2];
+            }
+            if (receive[2 + 8 * j + 3] & 0x80)
+            {
+                data.dayTemperatureMin[index0 * 2 + j + 1] = -(receive[2 + 8 * j + 3] & (~0x80));
+            }
+            else
+            {
+                data.dayTemperatureMin[index0 * 2 + j + 1] = receive[2 + 8 * j + 3];
+            }
+            data.dayHumidity[index0 * 2 + j + 1] = receive[2 + 8 * j + 4];
+            data.nightHumidity[index0 * 2 + j + 1] = receive[2 + 8 * j + 5];
+            data.dayUltraviolet[index0 * 2 + j + 1] = receive[2 + 8 * j + 6];
+            data.nightUltraviolet[index0 * 2 + j + 1] = receive[2 + 8 * j + 7];
+        }
+    }
+    else if (receive[1] == 0x0C)
+    {
+        data.DayWeather[5] = (receive[2] << 8) | receive[3];
+        if (receive[4] & 0x80)
+        {
+            data.dayTemperatureMax[5] = -(receive[4] & (~0x80));
+        }
+        else
+        {
+            data.dayTemperatureMax[5] = receive[4];
+        }
+        if (receive[5] & 0x80)
+        {
+            data.dayTemperatureMin[5] = -(receive[5] & (~0x80));
+        }
+        else
+        {
+            data.dayTemperatureMin[5] = receive[5];
+        }
+        data.dayHumidity[5] = receive[6];
+        data.nightHumidity[5] = receive[7];
+        data.dayUltraviolet[5] = receive[8];
+        data.nightUltraviolet[5] = receive[9];
+        uteModuleSystemtimeGetTime(&data.updateTime);
+        data.currDay = data.updateTime.day;
+    }
+    uteModuleWeatherSetData(data);*/
+#else
     if(receive[1]==0x01)
     {
         data.DayWeather[0] = receive[2]<<8|receive[3];
@@ -1099,6 +1285,7 @@ void uteModuleProtocolSetWeatherData(uint8_t*receive,uint8_t length)
         uteModuleWeatherSetData(data);
         uteModuleWeatherSaveData();
     }
+#endif
 #if UTE_MODULE_WEATHER_CITY_NAME_NEW_SUPPORT
     else if(receive[1]==0xff)
     {

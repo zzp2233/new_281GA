@@ -215,7 +215,11 @@ compo_form_t *func_flashlight_form_create(void)
     compo_shape_t * shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
     compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT);
     compo_shape_set_color(shape, COLOR_WHITE);
-    compo_shape_set_radius(shape,102);
+#if UTE_DRV_AMOLED_S368X448_GC3A71_193WG2014V1_QSPI_SUPPORT
+    compo_shape_set_radius(shape, 74);
+#else
+    compo_shape_set_radius(shape, UTE_MODULE_WATCHONLINNE_R_VALUE);
+#endif
     compo_setid(shape,COMPO_ID_BG_SHAPE);
     compo_shape_set_visible(shape, true);
 

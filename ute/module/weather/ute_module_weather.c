@@ -78,6 +78,14 @@ void uteModuleWeatherGetData(ute_module_weather_data_t *data)
 {
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
+#if APP_MODULE_WEATHER_HOURS_INFO_SUPPORT
+    uint8_t index = 0;
+    ute_module_systemtime_time_t nextTime;
+
+    memset(&nextTime, 0, sizeof(ute_module_systemtime_time_t));
+    memcpy(&nextTime, &uteModuleWeatherData.updateTime, sizeof(ute_module_systemtime_time_t));
+    uteModuleSystemtimeFixDateIncreaseDecreaseDay(&nextTime, 1);
+#endif
     /*! 跨天更新天气数zn.zeng, 2021-08-26  */
     uteModulePlatformTakeMutex(uteModuleWeatherMute);
     if((time.day!=uteModuleWeatherData.currDay)&&(uteModuleWeatherData.currDay!=0))
@@ -87,21 +95,66 @@ void uteModuleWeatherGetData(ute_module_weather_data_t *data)
             uteModuleWeatherData.DayWeather[i] = uteModuleWeatherData.DayWeather[i+1];
             uteModuleWeatherData.dayTemperatureMin[i] = uteModuleWeatherData.dayTemperatureMin[i+1];
             uteModuleWeatherData.dayTemperatureMax[i] = uteModuleWeatherData.dayTemperatureMax[i+1];
+#if APP_MODULE_WEATHER_HOURS_INFO_SUPPORT
+            uteModuleWeatherData.dayHumidity[i] = uteModuleWeatherData.dayHumidity[i + 1];
+            uteModuleWeatherData.nightHumidity[i] = uteModuleWeatherData.nightHumidity[i + 1];
+            uteModuleWeatherData.dayUltraviolet[i] = uteModuleWeatherData.dayUltraviolet[i + 1];
+            uteModuleWeatherData.nightUltraviolet[i] = uteModuleWeatherData.nightUltraviolet[i + 1];
+#endif
         }
         uteModuleWeatherData.fristDayCurrTemperature = (uteModuleWeatherData.dayTemperatureMin[0]+uteModuleWeatherData.dayTemperatureMax[0])/2;
         uteModuleWeatherData.DayWeather[6] = 0;
         uteModuleWeatherData.dayTemperatureMin[6] = 0;
         uteModuleWeatherData.dayTemperatureMax[6] = 0;
+#if APP_MODULE_WEATHER_HOURS_INFO_SUPPORT
+        uteModuleWeatherData.dayHumidity[6] = 0;
+        uteModuleWeatherData.nightHumidity[6] = 0;
+        uteModuleWeatherData.dayUltraviolet[6] = 0;
+        uteModuleWeatherData.nightUltraviolet[6] = 0;
+#endif
         uteModuleWeatherData.currDay = time.day;
         if(uteModuleWeatherData.DayWeather[0]==0)
         {
             uteModuleWeatherData.currDay = 0;
         }
     }
-#if UTE_MODULE_WEATHER_CITY_NAME_NEW_SUPPORT
-    UTE_MODULE_LOG(UTE_LOG_WEATHER_LVL,"%s,cityName:", __func__);
-    UTE_MODULE_LOG_BUFF(UTE_LOG_WEATHER_LVL,&uteModuleWeatherData.cityString[0],uteModuleWeatherData.cityNameLen);
+#if APP_MODULE_WEATHER_HOURS_INFO_SUPPORT
+    if (time.hour != uteModuleWeatherData.currHour && uteModuleWeatherData.currHour < 24 && time.day == uteModuleWeatherData.updateTime.day)//at the same day
+    {
+        if (time.hour > uteModuleWeatherData.currHour)//must bigger than the sync hour
+        {
+            index = time.hour - uteModuleWeatherData.currHour - 1;
+            uteModuleWeatherData.fristDayCurrTemperature = uteModuleWeatherData.hourTemperature[index];
+            uteModuleWeatherData.fristDayWeatherHumidity = uteModuleWeatherData.hourHumidity[index];
+            uteModuleWeatherData.fristDayWeatherUltraviolet = uteModuleWeatherData.hourUltraviolet[index];
+            uteModuleWeatherData.DayWeather[0] = uteModuleWeatherData.hourWeather[index];
+            if (uteModuleWeatherData.fristDayCurrTemperature < uteModuleWeatherData.dayTemperatureMin[0])
+                uteModuleWeatherData.fristDayCurrTemperature = uteModuleWeatherData.dayTemperatureMin[0];
+            if (uteModuleWeatherData.fristDayCurrTemperature > uteModuleWeatherData.dayTemperatureMax[0])
+                uteModuleWeatherData.fristDayCurrTemperature = uteModuleWeatherData.dayTemperatureMax[0];
+        }
+    }
+    else if (time.day == nextTime.day && uteModuleWeatherData.currHour < 24)//the next day base on the sync day
+    {
+        if (time.hour < uteModuleWeatherData.currHour)
+        {
+            index = 23 - uteModuleWeatherData.currHour + time.hour;
+            if (index < 24)
+            {
+                uteModuleWeatherData.fristDayCurrTemperature = uteModuleWeatherData.hourTemperature[index];
+                uteModuleWeatherData.fristDayWeatherHumidity = uteModuleWeatherData.hourHumidity[index];
+                uteModuleWeatherData.fristDayWeatherUltraviolet = uteModuleWeatherData.hourUltraviolet[index];
+                uteModuleWeatherData.DayWeather[0] = uteModuleWeatherData.hourWeather[index];
+                if (uteModuleWeatherData.fristDayCurrTemperature < uteModuleWeatherData.dayTemperatureMin[0])
+                    uteModuleWeatherData.fristDayCurrTemperature = uteModuleWeatherData.dayTemperatureMin[0];
+                if (uteModuleWeatherData.fristDayCurrTemperature > uteModuleWeatherData.dayTemperatureMax[0])
+                    uteModuleWeatherData.fristDayCurrTemperature = uteModuleWeatherData.dayTemperatureMax[0];
+            }
+        }
+    }
 #endif
+//    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"%s,cityName:", __func__);
+//    UTE_MODULE_LOG_BUFF(UTE_LOG_SYSTEM_LVL,&uteModuleWeatherData.cityString[0],uteModuleWeatherData.cityNameLen);
     memcpy(data,&uteModuleWeatherData,sizeof(ute_module_weather_data_t));
     uteModulePlatformGiveMutex(uteModuleWeatherMute);
 }
@@ -128,7 +181,7 @@ uint8_t uteModuleWeatherGetCurrDay(void)
 {
     return uteModuleWeatherData.currDay;
 }
-#if UTE_MODULE_WEATHER_HUMIDITY_ULTRAVIOLET_SUPPORT
+#if UTE_MODULE_WEATHER_HUMIDITY_ULTRAVIOLET_SUPPORT || APP_MODULE_WEATHER_HOURS_INFO_SUPPORT
 /**
 *@brief         紫外数据转换为等级
 *@details
@@ -196,5 +249,108 @@ void uteModuleWeatherGetCityName(uint8_t *WeatherData,uint16_t *size)
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"%s,cityNameLen=%d,size=%d", __func__,data.cityNameLen,*size);
     UTE_MODULE_LOG_BUFF(UTE_LOG_SYSTEM_LVL,&data.cityString[0],data.cityNameLen);
     UTE_MODULE_LOG_BUFF(UTE_LOG_SYSTEM_LVL,WeatherData,*size);
+}
+#endif
+#if APP_MODULE_WEATHER_HOURS_INFO_SUPPORT
+/**
+*@brief         获取未来24小时天气的起始时间
+*@details
+*@author        wuhuowang
+*@date        2022-11-19
+*/
+uint8_t uteModuleWeatherGetCurrHour(void)
+{
+    return uteModuleWeatherData.currHour;
+}
+
+/**
+*@brief  保存所有天气
+*@details
+*@param[in] uint8_t *WeatherData 天气数据
+*@param[in] uint16_t length 数据长度
+*@author        wuhuowang
+*@date        2022-12-19
+*/
+void uteModuleWeatherSaveAllWeatherInfo(uint8_t *WeatherData, uint16_t length)
+{
+    uint8_t i = 0;
+    uint8_t dayCnt = 0;
+
+    uteModuleSystemtimeGetTime(&uteModuleWeatherData.updateTime);
+    uteModuleWeatherData.currDay = uteModuleWeatherData.updateTime.day;
+    uteModuleWeatherData.currHour = uteModuleWeatherData.updateTime.hour;
+    uteModuleWeatherData.DayWeather[0] = (WeatherData[0] << 8) | WeatherData[1];
+    uteModuleWeatherData.fristDayPm25 = (WeatherData[5] << 8) | WeatherData[6];
+    uteModuleWeatherData.fristDayAqi= (WeatherData[7] << 8) | WeatherData[8];
+    if (WeatherData[2] & 0x80)
+    {
+        uteModuleWeatherData.fristDayCurrTemperature = -(WeatherData[2] & ~0x80);
+    }
+    else
+    {
+        uteModuleWeatherData.fristDayCurrTemperature = WeatherData[2];
+    }
+    if (WeatherData[3] & 0x80)
+    {
+        uteModuleWeatherData.dayTemperatureMax[0] = -(WeatherData[3] & ~0x80);
+    }
+    else
+    {
+        uteModuleWeatherData.dayTemperatureMax[0] = WeatherData[3];
+    }
+    if (WeatherData[4] & 0x80)
+    {
+        uteModuleWeatherData.dayTemperatureMin[0] = -(WeatherData[4] & ~0x80);
+    }
+    else
+    {
+        uteModuleWeatherData.dayTemperatureMin[0] = WeatherData[4];
+    }
+    for (i = 0; i < 24; i ++)
+    {
+        if (WeatherData[i * 5 + 9] & 0x80)
+            uteModuleWeatherData.hourTemperature[i] = -(WeatherData[i * 5 + 9] & (~0x80));
+        else
+            uteModuleWeatherData.hourTemperature[i] = WeatherData[i * 5 + 9];
+        uteModuleWeatherData.hourHumidity[i] = WeatherData[i * 5 + 10];
+        uteModuleWeatherData.hourUltraviolet[i] = WeatherData[i * 5 + 11];
+        uteModuleWeatherData.hourWeather[i] = (WeatherData[i * 5 + 12] << 8) | WeatherData[i * 5 + 13];
+        if (i == 0)
+        {
+            uteModuleWeatherData.dayHumidity[0] = WeatherData[i * 5 + 10];
+            uteModuleWeatherData.nightHumidity[0] = WeatherData[i * 5 + 10];
+            uteModuleWeatherData.dayUltraviolet[0] = WeatherData[i * 5 + 11];
+            uteModuleWeatherData.nightUltraviolet[0] = WeatherData[i * 5 + 11];
+        }
+    }
+    uteModuleWeatherData.fristDayWeatherHumidity = uteModuleWeatherData.hourHumidity[0];
+    uteModuleWeatherData.fristDayWeatherUltraviolet = uteModuleWeatherData.hourUltraviolet[0];
+    dayCnt = (length - 129) / 8;
+    if (dayCnt > 6)
+        dayCnt = 6;
+    for (i = 0; i < dayCnt; i ++)
+    {
+        uteModuleWeatherData.DayWeather[i + 1] = (WeatherData[i * 8 + 129] << 8) | WeatherData[i * 8 + 130];
+        if (WeatherData[i * 8 + 131] & 0x80)
+        {
+            uteModuleWeatherData.dayTemperatureMax[i + 1] = -(WeatherData[i * 8 + 131] & (~0x80));
+        }
+        else
+        {
+            uteModuleWeatherData.dayTemperatureMax[i + 1] = WeatherData[i * 8 + 131];
+        }
+        if (WeatherData[i * 8 + 132] & 0x80)
+        {
+            uteModuleWeatherData.dayTemperatureMin[i + 1] = -(WeatherData[i * 8 + 132] & (~0x80));
+        }
+        else
+        {
+            uteModuleWeatherData.dayTemperatureMin[i + 1] = WeatherData[i * 8 + 132];
+        }
+        uteModuleWeatherData.dayHumidity[i + 1] = WeatherData[i * 8 + 133];
+        uteModuleWeatherData.nightHumidity[i + 1] = WeatherData[i * 8 + 134];
+        uteModuleWeatherData.dayUltraviolet[i + 1] = WeatherData[i * 8 + 135];
+        uteModuleWeatherData.nightUltraviolet[i + 1] = WeatherData[i * 8 + 136];
+    }
 }
 #endif
