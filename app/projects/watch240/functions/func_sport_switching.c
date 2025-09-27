@@ -717,6 +717,7 @@ static void func_sport_animation(void)
     static u8 count = 0;
     if(tick_check_expire(ticks, 50))
     {
+        reset_guioff_delay();
         count++;
         ticks = tick_get();
         if(index == 0)
