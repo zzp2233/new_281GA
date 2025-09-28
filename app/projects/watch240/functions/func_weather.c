@@ -458,19 +458,20 @@ static const f_weather_t weather_list[] =
 {
     {STR_UNKNOWN,           0  },                //未知
     {STR_SUNNY,             1  },                //晴天
-    {STR_CLOUDY,            2  },                //多云
-    {STR_OVERCAST,          3  },                //阴天
+    {STR_SUN_CLOUDY,        2  },                //晴间多云
+    {STR_CLOUDY,            3  },                //阴天
     {STR_MODERATE_RAIN,     4  },                //阵雨
     {STR_RAINY_SHOWERS,     5  },                //雷阵雨
     {STR_SLEET,             6  },                //雨夹雪
     {STR_DRIZZLE,           7  },                //小雨
     {STR_HEAVY_RAIN,        8  },                //大雨
-    {STR_SNOWY,             9  },                //雪
+    {STR_SNOW_WEAK,         9  },                //小雪
+//    {STR_SNOW_HAV,          9  },                //大雪
     {STR_SAND_AND_DUST,     10  },                //沙尘暴
     {STR_HAZE,              11  },                //雾霾
     {STR_WINDY,             12  },                //大风
     {STR_SUNNY,             13  },                //明夜
-    {STR_CLOUDY,            14  },                //云遮月
+    {STR_SUN_CLOUDY,        14  },                //云遮月
     {STR_MODERATE_RAIN,     15  },                //阵雨夜
     {STR_RAINY_SHOWERS,     16  },                //阵雨夜
 };
@@ -597,23 +598,24 @@ compo_form_t *func_weather_form_create(void)
             }
         }
 
+        //背景选择
+        u8 get_weather_typeBg = weather_date.DayWeather[0]>>8;
+        if (get_weather_typeBg <= WEATHER_TYPE_OVERCAST)
+        {
+            weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_SUNNY_BIN;
+        }
+        else if (get_weather_typeBg <= WEATHER_TYPE_SNOW)
+        {
+            weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_CLOUDY_SHOWERS_BIN;
+        }
+        else if (get_weather_typeBg <= WEATHER_TYPE_WIND)
+        {
+            weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_EXTREME_WEATHER_BIN;
+        }
+
         for(int i=0; i<7; i++) //获取一周的天气
         {
             get_weather_id[i] = weather_date.DayWeather[i]>>8;//赋值排序天气状态
-            //背景选择
-            if (get_weather_id[0] <= WEATHER_TYPE_CLOUDY)
-            {
-                weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_SUNNY_BIN;
-            }
-            else if (get_weather_id[0] <= WEATHER_TYPE_SNOW)
-            {
-                weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_CLOUDY_SHOWERS_BIN;
-            }
-            else if (get_weather_id[0] <= WEATHER_TYPE_WIND)
-            {
-                weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_EXTREME_WEATHER_BIN;
-            }
-
             if(uteModuleSystemtimeIsNight()) //是否为夜间
             {
                 switch(get_weather_id[i])
@@ -871,13 +873,13 @@ compo_form_t *func_weather_form_create(void)
 
         //星期 txt
         txt = compo_textbox_create(frm, 20);
-        compo_textbox_set_pos(txt, 19, pageHei);
+        compo_textbox_set_location(txt, 19, pageHei, 132, 48);
         compo_textbox_set_align_center(txt, false);
         compo_textbox_set(txt, i18n[week_sort[(time.week+i)%7]]);/// 星期
 
         //天气 icon
         picbox = compo_picturebox_create(frm, future_weather_icon[get_weather_id[i]]);
-        compo_picturebox_set_pos(picbox, 147+28, pageHei + 18);
+        compo_picturebox_set_pos(picbox, 150+28, pageHei + 18);
         compo_picturebox_set_size(picbox, 46, 46);
 
         txt = compo_textbox_create(frm, strlen(str_buff));

@@ -349,6 +349,7 @@ static void func_card_setting_click(void)
     u16 compo_id = func_card_setting_click_card_id(pt);
     printf("%s -> click id:%d\n", __func__, compo_id);
     compo_cardbox_t* card = compo_getobj_byid(compo_id);
+    compo_cardbox_t* cardup = compo_getobj_byid(compo_id-1);
     rect_t up_icon_pos = compo_cardbox_get_icon_absolute(card, 0);
     rect_t add_del_icon_pos = compo_cardbox_get_icon_absolute(card, 1);
 
@@ -371,6 +372,8 @@ static void func_card_setting_click(void)
             card_info.card_str_sta[index].func_sta = tmp_card_str.func_sta;
             card_info.card_str_sta[index].str_id = tmp_card_str.str_id;
         }
+        compo_cardbox_text_scroll_reset(card);
+        compo_cardbox_text_scroll_reset(cardup);
     }
 
     if (compo_cardbox_icon_get_visible(card, 1) &&(abs_s(pt.x - add_del_icon_pos.x) * 2 <= (add_del_icon_pos.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - add_del_icon_pos.y) * 2 <= (add_del_icon_pos.hei + CLICK_ICON_AREA_SIZE)))
@@ -449,6 +452,16 @@ static void func_card_setting_click(void)
                 card_info.card_str_sta[i].str_id = tmp_card_str[i].str_id;
             }
             printf("\n");
+        }
+
+        for (int i=0; i<COMPO_ID_CARD_END-COMPO_ID_CARD_START; i++)
+        {
+            if (!uteModuleMenstrualCycleIsOpen() && i == COMPO_ID_CARD_END-COMPO_ID_CARD_START-1)
+            {
+                break;
+            }
+            compo_cardbox_t *cardscroll = compo_getobj_byid(COMPO_ID_CARD_START + i);
+            compo_cardbox_text_scroll_reset(cardscroll);
         }
     }
 

@@ -83,7 +83,7 @@ typedef struct f_sport_sub_set_list_t_
 static compo_form_t* __this = NULL;
 static u8 page_type = 0;
 extern u32 func_sport_get_str(u8 sport_idx);
-compo_form_t *func_sport_sub_set_form_create(void)
+compo_form_t *func_sport_sub_set_main_form_create(void)
 {
     //新建窗体和背景
     compo_form_t *frm = compo_form_create(true);
@@ -233,6 +233,25 @@ compo_form_t *func_sport_sub_target_form_create(void)
 
     __this = frm;
     page_type = SET_PAGE;
+    return frm;
+}
+
+compo_form_t *func_sport_sub_set_form_create(void)
+{
+    compo_form_t *frm = NULL;
+    extern u8 sport_target_page;
+    switch(sport_target_page)
+    {
+        case 0:
+            frm = func_sport_sub_set_main_form_create();
+            break;
+        case 1:
+            frm = func_sport_sub_target_form_create();
+            break;
+        default:
+            func_sport_sub_set_main_form_create();
+            break;
+    }
     return frm;
 }
 
@@ -388,7 +407,7 @@ static void func_sport_sub_set_process(void)
                 {
                     f_sport_sub_set->sport_gps_time = 0;
                     compo_form_destroy(__this);
-                    func_cb.frm_main = func_sport_sub_set_form_create();
+                    func_cb.frm_main = func_sport_sub_set_main_form_create();
                 }
             }
             break;
@@ -407,7 +426,7 @@ static void func_sport_sub_set_process(void)
                         {
                             f_sport_sub_set->sport_gps_time = 0;
                             compo_form_destroy(__this);
-                            func_cb.frm_main = func_sport_sub_set_form_create();
+                            func_cb.frm_main = func_sport_sub_set_main_form_create();
 
                         }
                         break;
@@ -463,7 +482,7 @@ static void func_sport_sub_set_process(void)
                         {
                             f_sport_sub_set->sport_gps_time = 0;
                             compo_form_destroy(__this);
-                            func_cb.frm_main = func_sport_sub_set_form_create();
+                            func_cb.frm_main = func_sport_sub_set_main_form_create();
 
                         }
                         break;
@@ -563,7 +582,7 @@ static void func_sport_set_page_click()
         case COMPO_ID_BTN_NOGOL:
             uteModuleSportTargetSetIsNoTarget(false);
             compo_form_destroy(func_cb.frm_main);
-            func_cb.frm_main = func_sport_sub_set_form_create();
+            func_cb.frm_main = func_sport_sub_set_main_form_create();
             break;
     }
 }
@@ -647,7 +666,7 @@ static void func_sport_tip_page_click()
                 else
                 {
                     compo_form_destroy(__this);
-                    func_cb.frm_main = func_sport_sub_set_form_create();
+                    func_cb.frm_main = func_sport_sub_set_main_form_create();
                     return;
                 }
             }
@@ -655,7 +674,7 @@ static void func_sport_tip_page_click()
         case COMPO_ID_BTN_NO:
         {
             compo_form_destroy(__this);
-            func_cb.frm_main = func_sport_sub_set_form_create();
+            func_cb.frm_main = func_sport_sub_set_main_form_create();
             return;
         }
         break;
@@ -691,7 +710,7 @@ static void func_sport_sub_set_message(size_msg_t msg)
             if(page_type == SET_PAGE || page_type == TIP_PAGE || page_type == FAIL_WEAR)
             {
                 compo_form_destroy(__this);
-                func_cb.frm_main = func_sport_sub_set_form_create();
+                func_cb.frm_main = func_sport_sub_set_main_form_create();
                 return;
             }
             else
@@ -713,16 +732,7 @@ static void func_sport_sub_set_message(size_msg_t msg)
 static void func_sport_sub_set_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_sport_sub_set_list_t));
-    extern u8 sport_target_page;
-    if(sport_target_page)
-    {
-        sport_target_page = 0;
-        func_cb.frm_main = func_sport_sub_target_form_create();
-    }
-    else
-    {
-        func_cb.frm_main = func_sport_sub_set_form_create();
-    }
+    func_cb.frm_main = func_sport_sub_set_form_create();
     uteModuleSportMoreSportsCalcSpaceSize();
     uteModuleHeartStartSingleTesting(TYPE_HEART);
     uteModuleGuiCommonDisplayOffAllowGoBack(false);

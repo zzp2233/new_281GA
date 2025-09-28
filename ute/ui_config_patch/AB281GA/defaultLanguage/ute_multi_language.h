@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-09-22 09:53:55
+*@date   2025-09-27 17:26:48
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -117,9 +117,10 @@ enum
     STR_SATURDAY, // 周六
     STR_CLOUDY, // 多云
     STR_SUNNY, // 晴
-    STR_SNOWY, // 雪
+    STR_SNOW_WEAK, // 小雪
+    STR_SNOW_HAV, // 大雪
     STR_RAINY, // 雨
-    STR_OVERCAST, // 阴
+    STR_SUN_CLOUDY, // 晴间多云（白天&晚上）
     STR_SAND_AND_DUST, // 沙尘
     STR_WINDY, // 大风
     STR_HAZE, // 雾霾
@@ -307,7 +308,7 @@ enum
     STR_BINDING_SUCC, // 绑定成功
     STR_BINDING_FAIL, // 绑定失败
     STR_BATTER_REMIND, // 开启后，将缩短电池续航时间。
-    STR_AOD_DAIL, // 息屏表盘
+    STR_AOD_DAIL, // 熄屏表盘
     STR_EFFECT, // 生效时段
     STR_CHARGING, // 充电中
     STR_CHARGING_COMPLETED, // 充电完成
@@ -494,7 +495,7 @@ enum
     STR_QUICK_CARD, // 快捷卡片
     STR_EIXT, // 是否退出游戏？
     STR_HIGHT_RECORD, // 最高记录
-    STR_ALWAS_DISPLAY, // 息屏显示
+    STR_ALWAS_DISPLAY, // 熄屏显示
     STR_SPEED, // 速度
     STR_SETTING_CARD, // 卡片设置
     STR_BRIGHTNESS, // 亮度
