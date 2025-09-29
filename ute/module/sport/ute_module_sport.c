@@ -5539,7 +5539,7 @@ void uteModuleSportSedentaryMsg(void)
     // uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SEDENTARY_REMIND_ID);           //久坐提醒界面
     sys_cb.cover_index = REMIND_COVER_HEALTH_SEDENTARY;
     sys_cb.remind_tag = true;
-    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+    //uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);  //振动放到弹窗界面中，以防某些原因导致不振动
 }
 /**
 *@brief    从未佩戴到佩戴切换

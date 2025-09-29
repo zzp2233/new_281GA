@@ -1934,6 +1934,10 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             }
             else
             {
+                if (sys_cb.cover_index = REMIND_COVER_HEALTH_SEDENTARY)
+                {
+                    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+                }
                 compo_form_add_image(frm, func_cover_get_pic_res_addr(msg_type),
                                      GUI_SCREEN_CENTER_X,
                                      func_cover_get_pic_y(msg_type)-20);  //需要更替为弹窗图标
