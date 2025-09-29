@@ -176,6 +176,12 @@ void compo_set_bonddata(component_t *compo, tm_t tm)
     sys_cb.temperature[0] = weatherData.dayTemperatureMin[0];
     sys_cb.temperature[1] = weatherData.dayTemperatureMax[0];
 
+#if APP_MODULE_WEATHER_TYPE_EXTEND_SUPPORT
+    if (sys_cb.weather_idx == WEATHER_TYPE_HEAVY_SNOW || sys_cb.weather_idx == WEATHER_TYPE_LIGHT_SNOW)
+    {
+        sys_cb.weather_idx = WEATHER_TYPE_SNOW;
+    }
+#endif
     if (uteModuleSystemtimeIsNight())
     {
         if (sys_cb.weather_idx == WEATHER_TYPE_SUNNY)
