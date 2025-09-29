@@ -68,7 +68,7 @@ compo_form_t *func_measuring_form_create(void)
     compo_textbox_t *textbox = compo_textbox_create(frm, strlen(txt_buf));
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_64_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X - 55,256,100,90);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X - 55,256 + 20,100,90);
     compo_textbox_set(textbox, txt_buf);
     compo_setid(textbox,COMPO_ID_NUM_TIME);
     area_t txt_leng = widget_text_get_area(textbox->txt);

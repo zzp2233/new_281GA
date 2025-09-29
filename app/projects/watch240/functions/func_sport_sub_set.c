@@ -109,7 +109,7 @@ compo_form_t *func_sport_sub_set_main_form_create(void)
 
     compo_textbox_t *textbox = compo_textbox_create(frm, 3);/// 数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_64_BIN);
-    compo_textbox_set_pos(textbox,146,98);
+    compo_textbox_set_pos(textbox,146,98 + 20);
     compo_textbox_set_align_center(textbox, false);
     if(heart_value)
     {

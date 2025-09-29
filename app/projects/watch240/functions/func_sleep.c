@@ -458,7 +458,7 @@ compo_form_t *func_sleep_form_create(void)
         snprintf(buf, sizeof(buf), "%02d", sleep_data->totalSleepMin/60);///* 总睡眠小时*/
         txt = compo_textbox_create(frm,strlen(buf));
         compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_64_BIN);
-        compo_textbox_set_pos(txt, 75+32, 157+32);
+        compo_textbox_set_pos(txt, 75+32, 157+32 + 20);
         compo_textbox_set(txt, buf);
     }
     else
@@ -479,7 +479,7 @@ compo_form_t *func_sleep_form_create(void)
         snprintf(buf, sizeof(buf), "%02d", sleep_data->totalSleepMin%60);///* 总睡眠分钟*/
         txt = compo_textbox_create(frm,strlen(buf));
         compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_64_BIN);
-        compo_textbox_set_pos(txt, 203+32, 157+32);
+        compo_textbox_set_pos(txt, 203+32, 157+32 + 20);
         compo_textbox_set(txt, buf);
     }
     else
