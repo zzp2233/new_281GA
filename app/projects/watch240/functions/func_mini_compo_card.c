@@ -856,7 +856,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set(card, 4, i18n[weather_list[index]]);
                 area_t area_css = widget_text_get_area(card->text[4]);
                 u8 move_x = (area_css.wid < 40) ?  15 : 0;
-                compo_cardbox_text_set_location(card, 4, 250 - CARD_WIDTH/2 - move_x, 122-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
+                compo_cardbox_text_set_location(card, 4, 250 - CARD_WIDTH/2 - move_x, 132-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 if (area_css.wid > CARD_WIDTH/2)
                 {
                     widget_text_set_right_align(card->text[4], false);
