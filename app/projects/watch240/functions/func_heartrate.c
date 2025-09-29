@@ -830,6 +830,7 @@ compo_form_t *func_heartrate_form_create(void)
         heart_week_date[i] = get_random(101);
     }
     heart_week_date[1] = 0;
+    heart_week_date[3] = 150;
     heart_week_date[5] = 100;
 #endif
     compo_shape_t *shape;
@@ -837,6 +838,10 @@ compo_form_t *func_heartrate_form_create(void)
     chart_info.width = 18;   ///像素点
     for (int i=0; i<7; i++)
     {
+        if (heart_week_date[i] > 100)
+        {
+            heart_week_date[i] = 100;
+        }
         chart_info.x = i*chart_info.width + i*28 + 14;
         chart_info.height = heart_week_date[i]*1.26;///心率数据转换为柱形条显示数据
         if (chart_info.height > 10)
