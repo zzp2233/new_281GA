@@ -1675,10 +1675,13 @@ static void func_mini_compo_card_click(void)
                 }
                 else if (abs_s(pt.x - stopwatch_rest.x) * 2 <= (stopwatch_rest.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - stopwatch_rest.y) * 2 <= (stopwatch_rest.hei + CLICK_ICON_AREA_SIZE))
                 {
-                    co_timer_del(&stopwatch_timer);
-                    sys_cb.stopwatch_rec_cnt = 0;
-                    sys_cb.stopwatch_total_msec = 0;
-                    sys_cb.stopwatch_sta = 0;
+                    if(sys_cb.stopwatch_sta)
+                    {
+                        co_timer_del(&stopwatch_timer);
+                        sys_cb.stopwatch_rec_cnt = 0;
+                        sys_cb.stopwatch_total_msec = 0;
+                        sys_cb.stopwatch_sta = 0;
+                    }
                 }
                 else
                 {
