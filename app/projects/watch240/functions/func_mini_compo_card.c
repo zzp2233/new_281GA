@@ -167,6 +167,7 @@ extern compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_DISPLAY_MAX_SPO
 extern void func_sport_list_reorder(compo_listbox_item_t *sportList);
 extern bool func_sport_list_get_need_reorder_flag(void);
 extern u32 func_sport_get_str(u8 sport_idx);
+static u16 music_len = 0;
 static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_create)
 {
     ute_module_sports_record_data_t sportsHistoryRecordData;
@@ -285,7 +286,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
             case FUNC_BT:
             {
                 card = (is_create == true) ? compo_cardbox_create(frm, 1, 4, 1, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
-//                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
+
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
 
                 compo_cardbox_icon_set_location(card, 0, 0, 5, CARD_WIDTH, CARD_HEIGHT+13);
@@ -302,6 +303,15 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     char artist_buf[UTE_MUSIC_ARTLIST_MAX_SIZE] = {0};
                     uteModuleMusicGetPlayerTitle((uint8_t *)title_buf, &title_size_leng);
                     uteModuleMusicGetPlayerArtistSize((uint8_t *)artist_buf, &artist_size_leng);
+
+                    widget_text_t* txt = card->text[0];
+                    if (txt && (music_len != title_size_leng))
+                    {
+                        music_len = title_size_leng;
+                        card->roll_cb[0].mode = TEXT_AUTOROLL_MODE_NULL;
+                        widget_text_set_client(txt,0, 0);
+                    }
+
                     if (title_size_leng == 0)
                     {
                         if (uteModuleMusicGetPlayerPaused())
@@ -331,6 +341,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 }
                 else
                 {
+                    card->roll_cb[0].mode = TEXT_AUTOROLL_MODE_NULL;
                     compo_cardbox_text_set(card, 0, i18n[STR_VOICE_BT_NOT_CONNECT]);
                 }
 
