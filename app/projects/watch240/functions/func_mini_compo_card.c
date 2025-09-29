@@ -856,7 +856,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set(card, 4, i18n[weather_list[index]]);
                 area_t area_css = widget_text_get_area(card->text[4]);
                 u8 move_x = (area_css.wid < 40) ?  15 : 0;
-                compo_cardbox_text_set_location(card, 4, 250 - CARD_WIDTH/2 - move_x, 122-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
+                compo_cardbox_text_set_location(card, 4, 250 - CARD_WIDTH/2 - move_x, 132-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 if (area_css.wid > CARD_WIDTH/2)
                 {
                     widget_text_set_right_align(card->text[4], false);
@@ -1280,10 +1280,10 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                         func_get_world_time(&get_time,worldClockData,worldClockData.number - 2);
 
                         snprintf(tmp, sizeof(tmp), "%02d:%02d", get_time.hour, get_time.min);
-                        compo_cardbox_text_set(card,3,tmp);
                         compo_cardbox_text_set_location(card,3,PRO_X(220),- 20,150,50);
                         compo_cardbox_text_set_font(card,3, UI_BUF_0FONT_FONT_NUM_48_BIN);
                         compo_cardbox_text_set_align_center(card,3, false);
+                        compo_cardbox_text_set(card,3,tmp);
 
                         compo_cardbox_text_set(card,4,worldClockData.info[worldClockData.number - 2].countryNameU8);
                         compo_cardbox_text_set_location(card,4,PRO_X(268),46,150,48);
@@ -1675,10 +1675,13 @@ static void func_mini_compo_card_click(void)
                 }
                 else if (abs_s(pt.x - stopwatch_rest.x) * 2 <= (stopwatch_rest.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - stopwatch_rest.y) * 2 <= (stopwatch_rest.hei + CLICK_ICON_AREA_SIZE))
                 {
-                    co_timer_del(&stopwatch_timer);
-                    sys_cb.stopwatch_rec_cnt = 0;
-                    sys_cb.stopwatch_total_msec = 0;
-                    sys_cb.stopwatch_sta = 0;
+                    if(sys_cb.stopwatch_sta)
+                    {
+                        co_timer_del(&stopwatch_timer);
+                        sys_cb.stopwatch_rec_cnt = 0;
+                        sys_cb.stopwatch_total_msec = 0;
+                        sys_cb.stopwatch_sta = 0;
+                    }
                 }
                 else
                 {

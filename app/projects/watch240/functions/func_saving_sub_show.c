@@ -90,7 +90,7 @@ compo_form_t *func_saving_sub_show_form_create(void)
     compo_number_set_pos(num, GUI_SCREEN_CENTER_X/2 + 10, GUI_SCREEN_CENTER_Y + 20);
     compo_setid(num, COMPO_ID_TIME_HOUR);
     textbox = compo_textbox_create(frm, 2);
-    compo_textbox_set_pos(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
+    compo_textbox_set_pos(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y + 20);
     compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_64_BIN);
     compo_textbox_set(textbox, (char *)":");
     num = compo_number_create(frm, UI_BUF_I341001_12_WEATHER_102_56X76_BIN, 2);

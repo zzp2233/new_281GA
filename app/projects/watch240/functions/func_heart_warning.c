@@ -419,7 +419,7 @@ compo_form_t *func_heart_warning_form_create(void)
     compo_textbox_t *textbox = compo_textbox_create(frm, 3);
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_64_BIN);
     compo_textbox_set_align_center(textbox,false);
-    compo_textbox_set_location(textbox,100,196 + 76 / 2, 180, 90);
+    compo_textbox_set_location(textbox,100,196 + 76 / 2 + 20, 180, 90);
     compo_textbox_set(textbox,txt_buf);
     compo_textbox_set_align_center(textbox, false);
     compo_setid(textbox,COMPO_ID_TEXT_HEART_VALUE);

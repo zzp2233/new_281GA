@@ -722,7 +722,7 @@ compo_form_t *func_weather_form_create(void)
     txt = compo_textbox_create(frm,strlen(str_buff));
     compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_64_BIN);
     compo_textbox_set_align_center(txt, false);
-    compo_textbox_set_pos(txt, 200, 71);
+    compo_textbox_set_pos(txt, 200, 71 + 20);
     compo_textbox_set(txt, str_buff);
     picbox = compo_picturebox_create(frm, displayInfo.isFahrenheit ? UI_BUF_I341001_12_WEATHER_01_BIN : UI_BUF_I341001_12_WEATHER_00_BIN);
     compo_picturebox_set_pos(picbox, 200+widget_text_get_area(txt->txt).wid+22, 113);
