@@ -1280,10 +1280,10 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                         func_get_world_time(&get_time,worldClockData,worldClockData.number - 2);
 
                         snprintf(tmp, sizeof(tmp), "%02d:%02d", get_time.hour, get_time.min);
-                        compo_cardbox_text_set(card,3,tmp);
                         compo_cardbox_text_set_location(card,3,PRO_X(220),- 20,150,50);
                         compo_cardbox_text_set_font(card,3, UI_BUF_0FONT_FONT_NUM_48_BIN);
                         compo_cardbox_text_set_align_center(card,3, false);
+                        compo_cardbox_text_set(card,3,tmp);
 
                         compo_cardbox_text_set(card,4,worldClockData.info[worldClockData.number - 2].countryNameU8);
                         compo_cardbox_text_set_location(card,4,PRO_X(268),46,150,48);
