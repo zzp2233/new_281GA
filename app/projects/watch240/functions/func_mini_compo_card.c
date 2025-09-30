@@ -619,15 +619,17 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 u8 index =  uteModuleSystemtimeAlarmGetNextIndex();
                 if (uteModuleSystemtimeGetAlarmTotalCnt() > 0)
                 {
+                    u8 hour = uteModuleSystemtimeGetAlarmHour(index);
+                    func_alarm_hour_format_t clock_time = func_alarm_convert_to_12hour(hour);
+                    hour = clock_time.hour;
                     memset(tmp, 0, sizeof(tmp));
-                    snprintf(tmp, sizeof(tmp), "%02d:%02d", uteModuleSystemtimeGetAlarmHour(index), uteModuleSystemtimeGetAlarmMin(index));
+                    snprintf(tmp, sizeof(tmp), "%02d:%02d", hour, uteModuleSystemtimeGetAlarmMin(index));
                     compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_38_BIN);
                     compo_cardbox_text_set_align_center(card, 1, false);
                     compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 65-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_height());
                     compo_cardbox_text_set(card, 1, tmp);
 
                     memset(tmp,0,sizeof(tmp));
-                    func_alarm_hour_format_t clock_time = func_alarm_convert_to_12hour(uteModuleSystemtimeGetAlarmHour(index));
                     snprintf(tmp, sizeof(tmp), "%s", clock_time.am_pm ? (clock_time.am_pm ==1 ? i18n[STR_AM] : i18n[STR_PM]) : " ");
                     compo_cardbox_text_set_align_center(card, 3, false);
                     compo_cardbox_text_set_location(card, 3, 28-CARD_WIDTH/2 + 100, 65-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_height());
