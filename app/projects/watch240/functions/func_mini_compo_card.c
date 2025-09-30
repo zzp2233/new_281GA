@@ -349,10 +349,18 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 if(ble_is_connect() || bt_a2dp_profile_completely_connected())
                 {
                     compo_cardbox_icon_set(card, 1, !uteModuleMusicGetPlayerPaused() ? UI_BUF_I341001_23_WIDGETS_MUSIC_PLAY_BIN : UI_BUF_I341001_23_WIDGETS_MUSIC_PAUSE_BIN);
+                    widget_set_alpha(card->icon[0],0xff);
+                    widget_set_alpha(card->icon[1],0xff);
+                    widget_set_alpha(card->icon[2],0xff);
+                    widget_set_alpha(card->icon[3],0xff);
                 }
                 else
                 {
                     compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_MUSIC_PAUSE_BIN);
+                    widget_set_alpha(card->icon[0],120);
+                    widget_set_alpha(card->icon[1],120);
+                    widget_set_alpha(card->icon[2],120);
+                    widget_set_alpha(card->icon[3],120);
                 }
 
                 compo_cardbox_icon_set_location(card, 2, 52+40/2-CARD_WIDTH/2, 90+40/2-CARD_HEIGHT/2, 40, 40);
