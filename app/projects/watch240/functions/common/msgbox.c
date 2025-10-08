@@ -1816,7 +1816,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 else if (todayTarget.todayTargetNotifyType.isTodayExerciseTimeTargetNotify)
                 {
                     compo_form_add_image(frm, UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_TIMES_BIN, GUI_SCREEN_CENTER_X, 146);
-                    compo_textbox_set(txt_beind, i18n[STR_MIN]);
+                    compo_textbox_set(txt_beind, i18n[STR_MINUTE]);
                 }
                 else if (todayTarget.todayTargetNotifyType.isTodayKcalTargetNotify)
                 {
@@ -1881,7 +1881,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 else if (sys_cb.cover_index == REMIND_SPORT_TIME_TARGET)
                 {
                     compo_form_add_image(frm, UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_TIMES_BIN, GUI_SCREEN_CENTER_X, 146);
-                    compo_textbox_set(txt_beind, i18n[STR_MIN]);
+                    compo_textbox_set(txt_beind, i18n[STR_MINUTE]);
                 }
                 else if (sys_cb.cover_index == REMIND_SPORT_KCAL_TARGET)
                 {
