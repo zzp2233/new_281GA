@@ -774,14 +774,14 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                             index = WEATHER_TYPE_NIGHT;
                             break;
                         case WEATHER_TYPE_CLOUDY:
-                            index = 14;
+                            index = WEATHER_TYPE_NIGHT + 1;
                             break;
                         case WEATHER_TYPE_SHOWER_RAIN:
                         case WEATHER_TYPE_THUNDERSHOWER_RAIN:
                         case WEATHER_TYPE_RAIN_SNOW:         //雨夹雪
                         case WEATHER_TYPE_LIGHT_RAIN:        //小雨
                         case WEATHER_TYPE_HEAVY_RAIN:        //大雨
-                            index = 15;
+                            index = WEATHER_TYPE_NIGHT + 2;
                             break;
                     }
                 }
@@ -831,24 +831,24 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
                 const u8 weather_list[] =
                 {
-                    STR_UNKNOWN,           //0  },                //未知
-                    STR_SUNNY,             //1  },                //晴天
-                    STR_SUN_CLOUDY,        //2  },                //多云
-                    STR_CLOUDY,            //3  },                //阴天
-                    STR_MODERATE_RAIN,     //4  },                //阵雨
-                    STR_RAINY_SHOWERS,     //5  },                //雷阵雨
-                    STR_SLEET,             //6  },                //雨夹雪
-                    STR_DRIZZLE,           //7  },                //小雨
-                    STR_HEAVY_RAIN,        //8  },                //大雨
-                    STR_SNOW_WEAK,         //9  },                //小雪
-                    //STR_SNOW_HAV,         },                //大雪
-                    STR_SAND_AND_DUST,     //10  },                //沙尘暴
-                    STR_HAZE,              //11  },                //雾霾
-                    STR_WINDY,             //12  },                //大风
-                    STR_SUNNY,             //13  },                //明夜
-                    STR_SUN_CLOUDY,        //14  },                //云遮月
-                    STR_MODERATE_RAIN,     //15  },                //阵雨夜
-                    STR_RAINY_SHOWERS,     //16  },                //阵雨夜
+                    STR_UNKNOWN,       // 未知
+                    STR_SUNNY,         // 晴天
+                    STR_SUN_CLOUDY,    // 晴间多云
+                    STR_CLOUDY,        // 阴天
+                    STR_MODERATE_RAIN, // 阵雨
+                    STR_RAINY_SHOWERS, // 雷阵雨
+                    STR_SLEET,         // 雨夹雪
+                    STR_DRIZZLE,       // 小雨
+                    STR_HEAVY_RAIN,    // 大雨
+                    STR_SNOW_WEAK,     // 小雪
+                    STR_SAND_AND_DUST, // 沙尘暴
+                    STR_HAZE,          // 雾霾
+                    STR_WINDY,         // 大风
+                    STR_SNOW_WEAK,     // 小雪
+                    STR_SNOW_HAV,      // 大雪
+                    STR_SUNNY,         // 晴天
+                    STR_SUN_CLOUDY,    // 晴间多云
+                    STR_MODERATE_RAIN, // 阵雨夜
                 };
                 //compo_cardbox_text_set_align_center(card, 4, false);
                 compo_cardbox_text_set_forecolor(card, 4, make_color(0x66,0x66,0x66));
@@ -862,7 +862,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     widget_text_set_right_align(card->text[4], false);
                     compo_cardbox_text_set(card, 4, i18n[weather_list[index]]);
                 }
-                const u32 future_weather_icon[16] =
+                const u32 future_weather_icon[] =
                 {
                     UI_BUF_I341001_12_WEATHER_WEATHER_00_UNKNOWEN_BIN,
                     UI_BUF_I341001_12_WEATHER_WEATHER_01_SUNNY_BIN,
@@ -877,9 +877,11 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     UI_BUF_I341001_12_WEATHER_WEATHER_10_SAND_STORM_BIN,
                     UI_BUF_I341001_12_WEATHER_WEATHER_11_HAZE_BIN,
                     UI_BUF_I341001_12_WEATHER_WEATHER_12_WINDY_BIN,
-                    UI_BUF_I341001_12_WEATHER_WEATHER_13_NIGHT_SUNNY_BIN,
-                    UI_BUF_I341001_12_WEATHER_WEATHER_14_NIGHT_CLOUDY_BIN,
-                    UI_BUF_I341001_12_WEATHER_WEATHER_15_NIGHT_RAIN_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_13_MINOR_SNOW_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_14_HEAVY_SNOW_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_15_NIGHT_SUNNY_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_16_NIGHT_CLOUDY_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_17_NIGHT_RAIN_BIN
                 };
                 compo_cardbox_icon_set(card, 0, future_weather_icon[index]);
                 compo_cardbox_icon_set_location(card, 0, 288+40/2-CARD_WIDTH/2, 61+40/2-CARD_HEIGHT/2, 40, 40);

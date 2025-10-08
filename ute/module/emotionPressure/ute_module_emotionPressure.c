@@ -614,7 +614,7 @@ void uteModuleEmotionPressureSetLastTestInfo(uint8_t lastEmotionValue, uint8_t l
         uteModuleFilesystemCloseFile(file);
     }
 
-    UTE_MODULE_LOG(UTE_LOG_HEART_LVL, "%s,lastValue=%d,year=%d,month=%d,day=%d,hour=%d,min=%d,sec=%d", __func__, bloodoxygenValue, time.year, time.month, time.day, time.hour, time.min, time.sec);
+    UTE_MODULE_LOG(UTE_LOG_HEART_LVL, "%s,lastEmotionValue=%d,lastPressureValue=%d,lastFatigueValue=%d,year=%d,month=%d,day=%d,hour=%d,min=%d,sec=%d", __func__, lastEmotionValue, lastPressureValue, lastFatigueValue, time.year, time.month, time.day, time.hour, time.min, time.sec);
 }
 
 /**
