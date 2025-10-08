@@ -1236,7 +1236,7 @@ compo_form_t *func_sport_finish_form_create(void)
     compo_picturebox_t *picbox;
 
     //设置标题栏
-    compo_form_set_title(frm,"运动结束");
+    compo_form_set_title(frm,i18n[STR_SPORT_EXIT_MSG1]);
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
 
     //第一页

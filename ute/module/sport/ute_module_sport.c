@@ -4418,6 +4418,8 @@ void uteModuleSportStartMoreSportsMsgHandler(uint32_t param)
     uteModuleSprotData.moreSportData.countZeroIndex = UTE_MODULE_SPROT_MORE_SPORT_COUNT_ZORE;
     uteModuleSprotData.dailyActivity.sportChangeHourSteps = 0;
     uteModuleSprotData.dailyActivity.sportChangeHourKcal = 0;
+    uteModuleSprotData.moreSportData.heartTotalSum = 0;
+    uteModuleSprotData.moreSportData.heartTotalCnt = 0;
 #if UTE_SPORTS_HEART_MAX_MIN_WARNING_NOTIFY_SUPPORT
     uteModuleHeartSetSportHeartWaringSecond(0);
     uteModuleHeartSetSportHeartWaringIsFristHasNotify(false);
