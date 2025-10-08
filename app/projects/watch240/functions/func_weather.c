@@ -454,26 +454,26 @@ static func_12hour_convert_t func_convert_to_12hour(u8 time)
     return hour12;
 }
 
-static const f_weather_t weather_list[] =
+static const u8 weather_list[] =
 {
-    {STR_UNKNOWN,           0  },                //未知
-    {STR_SUNNY,             1  },                //晴天
-    {STR_SUN_CLOUDY,        2  },                //晴间多云
-    {STR_CLOUDY,            3  },                //阴天
-    {STR_MODERATE_RAIN,     4  },                //阵雨
-    {STR_RAINY_SHOWERS,     5  },                //雷阵雨
-    {STR_SLEET,             6  },                //雨夹雪
-    {STR_DRIZZLE,           7  },                //小雨
-    {STR_HEAVY_RAIN,        8  },                //大雨
-    {STR_SNOW_WEAK,         9  },                //小雪
-//    {STR_SNOW_HAV,          9  },                //大雪
-    {STR_SAND_AND_DUST,     10  },                //沙尘暴
-    {STR_HAZE,              11  },                //雾霾
-    {STR_WINDY,             12  },                //大风
-    {STR_SUNNY,             13  },                //明夜
-    {STR_SUN_CLOUDY,        14  },                //云遮月
-    {STR_MODERATE_RAIN,     15  },                //阵雨夜
-    {STR_RAINY_SHOWERS,     16  },                //阵雨夜
+    STR_UNKNOWN,       // 未知
+    STR_SUNNY,         // 晴天
+    STR_SUN_CLOUDY,    // 晴间多云
+    STR_CLOUDY,        // 阴天
+    STR_MODERATE_RAIN, // 阵雨
+    STR_RAINY_SHOWERS, // 雷阵雨
+    STR_SLEET,         // 雨夹雪
+    STR_DRIZZLE,       // 小雨
+    STR_HEAVY_RAIN,    // 大雨
+    STR_SNOW_WEAK,     // 雪
+    STR_SAND_AND_DUST, // 沙尘暴
+    STR_HAZE,          // 雾霾
+    STR_WINDY,         // 大风
+    STR_SNOW_WEAK,     // 小雪
+    STR_SNOW_HAV,      // 大雪
+    STR_SUNNY,         // 夜间晴天
+    STR_SUN_CLOUDY,    // 夜间晴间多云
+    STR_MODERATE_RAIN, // 夜间雨
 };
 static const u16 weather_uv[5] =
 {
@@ -483,7 +483,7 @@ static const u16 weather_uv[5] =
     STR_UV_STRONG, // 强
     STR_UV_VERY_STRONG, // 很强
 };
-static const u32 future_weather_icon[16] =
+static const u32 future_weather_icon[] =
 {
     UI_BUF_I341001_12_WEATHER_WEATHER_00_UNKNOWEN_BIN,
     UI_BUF_I341001_12_WEATHER_WEATHER_01_SUNNY_BIN,
@@ -498,9 +498,11 @@ static const u32 future_weather_icon[16] =
     UI_BUF_I341001_12_WEATHER_WEATHER_10_SAND_STORM_BIN,
     UI_BUF_I341001_12_WEATHER_WEATHER_11_HAZE_BIN,
     UI_BUF_I341001_12_WEATHER_WEATHER_12_WINDY_BIN,
-    UI_BUF_I341001_12_WEATHER_WEATHER_13_NIGHT_SUNNY_BIN,
-    UI_BUF_I341001_12_WEATHER_WEATHER_14_NIGHT_CLOUDY_BIN,
-    UI_BUF_I341001_12_WEATHER_WEATHER_15_NIGHT_RAIN_BIN,
+    UI_BUF_I341001_12_WEATHER_WEATHER_13_MINOR_SNOW_BIN,
+    UI_BUF_I341001_12_WEATHER_WEATHER_14_HEAVY_SNOW_BIN,
+    UI_BUF_I341001_12_WEATHER_WEATHER_15_NIGHT_SUNNY_BIN,
+    UI_BUF_I341001_12_WEATHER_WEATHER_16_NIGHT_CLOUDY_BIN,
+    UI_BUF_I341001_12_WEATHER_WEATHER_17_NIGHT_RAIN_BIN
 };
 static void weather_refresh(void)
 {
@@ -599,18 +601,18 @@ compo_form_t *func_weather_form_create(void)
         }
 
         //背景选择
-        u8 get_weather_typeBg = weather_date.DayWeather[0]>>8;
-        if (get_weather_typeBg <= WEATHER_TYPE_OVERCAST)
-        {
-            weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_SUNNY_BIN;
-        }
-        else if (get_weather_typeBg <= WEATHER_TYPE_SNOW)
+        u8 get_weather_typeBg = weather_date.DayWeather[0] >> 8;
+        if (get_weather_typeBg > WEATHER_TYPE_CLOUDY && get_weather_typeBg < WEATHER_TYPE_SNOW)
         {
             weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_CLOUDY_SHOWERS_BIN;
         }
-        else if (get_weather_typeBg <= WEATHER_TYPE_WIND)
+        else if (get_weather_typeBg > WEATHER_TYPE_HEAVY_RAIN && get_weather_typeBg < WEATHER_TYPE_NIGHT)
         {
             weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_EXTREME_WEATHER_BIN;
+        }
+        else
+        {
+            weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_SUNNY_BIN;
         }
 
         for(int i=0; i<7; i++) //获取一周的天气
@@ -618,20 +620,20 @@ compo_form_t *func_weather_form_create(void)
             get_weather_id[i] = weather_date.DayWeather[i]>>8;//赋值排序天气状态
             if(uteModuleSystemtimeIsNight()) //是否为夜间
             {
-                switch(get_weather_id[i])
+                switch (get_weather_id[i])
                 {
                     case WEATHER_TYPE_SUNNY:
-                        get_weather_id[i] = 13;
+                        get_weather_id[i] = WEATHER_TYPE_NIGHT;
                         break;
                     case WEATHER_TYPE_CLOUDY:
-                        get_weather_id[i] = 14;
+                        get_weather_id[i] = WEATHER_TYPE_NIGHT + 1;
                         break;
                     case WEATHER_TYPE_SHOWER_RAIN:
                     case WEATHER_TYPE_THUNDERSHOWER_RAIN:
-                    case WEATHER_TYPE_RAIN_SNOW:         //雨夹雪
-                    case WEATHER_TYPE_LIGHT_RAIN:        //小雨
-                    case WEATHER_TYPE_HEAVY_RAIN:        //大雨
-                        get_weather_id[i] = 15;
+                    case WEATHER_TYPE_RAIN_SNOW:  // 雨夹雪
+                    case WEATHER_TYPE_LIGHT_RAIN: // 小雨
+                    case WEATHER_TYPE_HEAVY_RAIN: // 大雨
+                        get_weather_id[i] = WEATHER_TYPE_NIGHT + 2;
                         break;
                 }
             }
@@ -707,7 +709,7 @@ compo_form_t *func_weather_form_create(void)
 //    compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y + GUI_SCREEN_HEIGHT - 24, GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT + 60);
 //    compo_shape_set_color(shape, make_color(84, 110, 130));
 
-    picbox = compo_picturebox_create(frm, future_weather_icon[weather_list[get_weather_id[0]].res_addr]);///
+    picbox = compo_picturebox_create(frm, future_weather_icon[get_weather_id[0]]);
     compo_picturebox_set_pos(picbox, 22+61, 98+61);
 
     memset(str_buff,0,sizeof(str_buff));
@@ -748,10 +750,10 @@ compo_form_t *func_weather_form_create(void)
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set(txt, str_buff);
 
-    txt = compo_textbox_create(frm, strlen(i18n[weather_list[get_weather_id[0]].txt_num]));
+    txt = compo_textbox_create(frm, strlen(i18n[weather_list[get_weather_id[0]]]));
     compo_textbox_set_location(txt, 200, 202, 150, 48);
     compo_textbox_set_align_center(txt, false);
-    compo_textbox_set(txt, i18n[weather_list[get_weather_id[0]].txt_num]);
+    compo_textbox_set(txt, i18n[weather_list[get_weather_id[0]]]);
 
     //城市名
     if (cityLen > 0)
