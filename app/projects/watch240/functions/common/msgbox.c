@@ -1832,7 +1832,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 //msg1
                 compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
                 compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
-                                           func_cover_get_txt_y(msg_type) + 20,
+                                           func_cover_get_txt_y(msg_type),
                                            GUI_SCREEN_WIDTH/1.1, widget_text_get_max_height());              //调整文本位置
                 compo_textbox_set_forecolor(txt_msg, COLOR_GRAY);
                 compo_textbox_set(txt_msg, msg);
@@ -1849,14 +1849,14 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 if (totalWid > 360)
                 {
                     compo_textbox_set_pos(txt_title, 15,
-                                          func_cover_get_title_txt_y(msg_type) - 46);
+                                          func_cover_get_title_txt_y(msg_type) - 46 + 20);
                     compo_textbox_set_location(txt_beind, GUI_SCREEN_CENTER_X - totalWid/2 + widget_text_get_area(txt_title->txt).wid + 4,
                                                func_cover_get_title_txt_y(msg_type) - 5, 330 - widget_text_get_area(txt_title->txt).wid, widget_text_get_max_height());
                 }
                 else
                 {
                     compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X - totalWid/2 - 4,
-                                          func_cover_get_title_txt_y(msg_type) - 46);
+                                          func_cover_get_title_txt_y(msg_type) - 46 + 20);
                     compo_textbox_set_pos(txt_beind, GUI_SCREEN_CENTER_X - totalWid/2 + widget_text_get_area(txt_title->txt).wid + 4,
                                           func_cover_get_title_txt_y(msg_type) - 5);
                 }
@@ -1903,7 +1903,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 //msg1
                 compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
                 compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
-                                           func_cover_get_txt_y(msg_type) + 20,
+                                           func_cover_get_txt_y(msg_type),
                                            GUI_SCREEN_WIDTH/1.1, widget_text_get_max_height());              //调整文本位置
                 compo_textbox_set_forecolor(txt_msg, COLOR_GRAY);
                 compo_textbox_set(txt_msg, msg);
@@ -1920,14 +1920,14 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 if (totalWid > 360)
                 {
                     compo_textbox_set_pos(txt_title, 15,
-                                          func_cover_get_title_txt_y(msg_type) - 46);
+                                          func_cover_get_title_txt_y(msg_type) - 46 + 20);
                     compo_textbox_set_location(txt_beind, GUI_SCREEN_CENTER_X - totalWid/2 + widget_text_get_area(txt_title->txt).wid + 4,
                                                func_cover_get_title_txt_y(msg_type) - 5, 330 - widget_text_get_area(txt_title->txt).wid, widget_text_get_max_height());
                 }
                 else
                 {
                     compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X - totalWid/2 - 4,
-                                          func_cover_get_title_txt_y(msg_type) - 46);
+                                          func_cover_get_title_txt_y(msg_type) - 46 + 20);
                     compo_textbox_set_pos(txt_beind, GUI_SCREEN_CENTER_X - totalWid/2 + widget_text_get_area(txt_title->txt).wid + 4,
                                           func_cover_get_title_txt_y(msg_type) - 5);
                 }
