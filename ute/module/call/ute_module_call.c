@@ -378,6 +378,8 @@ void uteModuleCallInit(void)
     uteModuleCallEntertranmentVoiceSwitchReadConfig();
 #endif
 
+    uteModuleCallData.callData.beforeCallStatus = CALL_INVALID;
+
     if(uteModuleCallData.isPowerOn || uteModuleCallData.isBtAutoClose)
     {
         uteModuleCallBtPowerOn(UTE_BT_POWER_ON_NORMAL);
@@ -1200,6 +1202,19 @@ void uteModuleCallSetBeforeCallStatus(uint8_t status)
     uteModuleSystemtimeGetTime(&time);
     memcpy(&uteModuleCallData.callData.recordTime,&time,sizeof(ute_module_systemtime_time_t));
     UTE_MODULE_LOG(UTE_LOG_CALL_LVL, "%s,status=%d", __func__,status);
+}
+
+/**
+ * @brief        获取通话状态
+ * @details
+ * @return       CALL_STATUS_T 来电或去电
+ * @author       Wang.Luo
+ * @date         2024-11-14
+ */
+uint8_t uteModuleCallGetBeforeCallStatus(void)
+{
+    UTE_MODULE_LOG(UTE_LOG_CALL_LVL, "%s,status=%d", __func__,uteModuleCallData.callData.beforeCallStatus);
+    return uteModuleCallData.callData.beforeCallStatus;
 }
 
 /**

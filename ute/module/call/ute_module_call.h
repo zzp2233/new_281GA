@@ -286,6 +286,7 @@ void uteModuleCallSyncAddressBookStart(void);
 void uteModuleCallClearNumberAndName(void);
 bool uteModuleCallGetAddressBookContactName(uint8_t *number,uint8_t numberSize,uint8_t *name,uint8_t *nameLen);
 void uteModuleCallSetBeforeCallStatus(uint8_t status);
+uint8_t uteModuleCallGetBeforeCallStatus(void);
 void uteModuleCallResetCallingTimeSecond(void);
 uint32_t uteModuleCallGetCallingTimeSecond(void);
 void uteModuleCallGetData(ute_bt_call_data_t *data);

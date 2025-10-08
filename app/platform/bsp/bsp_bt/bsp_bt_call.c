@@ -310,19 +310,38 @@ void hfp_hf_call_notice(uint32_t evt)
             break;
         case BT_NOTICE_CALL_NUMBER:
         {
-            printf("===>>> Number: %s\n", hfp_get_last_call_number(0));
-            uteModuleCallSetContactsNumberAndName((uint8_t*)hfp_get_last_call_number(0), strlen(hfp_get_last_call_number(0)), NULL, 0);
-            if(strlen(sys_cb.pbap_result_Name) == 0)
+            const char *last_number = hfp_get_last_call_number(0);
+            printf("===>>> Number: %s\n", last_number);
+            uteModuleCallSetContactsNumberAndName((uint8_t *)last_number, strlen(last_number), NULL, 0);
+            if (strlen(sys_cb.pbap_result_Name) == 0)
             {
                 uint8_t nameLen;
-                uteModuleCallGetAddressBookContactName((uint8_t*)hfp_get_last_call_number(0),strlen(hfp_get_last_call_number(0)),(uint8_t *)&sys_cb.pbap_result_Name[0],&nameLen);
-                uteModuleCallSetContactsNumberAndName(NULL, 0, (uint8_t*)sys_cb.pbap_result_Name, strlen(sys_cb.pbap_result_Name));
+                uteModuleCallGetAddressBookContactName((uint8_t *)last_number, strlen(last_number), (uint8_t *)&sys_cb.pbap_result_Name[0], &nameLen);
+                uteModuleCallSetContactsNumberAndName(NULL, 0, (uint8_t *)sys_cb.pbap_result_Name, strlen(sys_cb.pbap_result_Name));
                 printf("===>>> Address Book Name: %s\n", sys_cb.pbap_result_Name);
             }
             bt_cb.number_sta = true;
-            if(bsp_bt_disp_status() == BT_STA_OUTGOING)
+            if (bt_cb.disp_status == BT_STA_OUTGOING)
             {
-                uteModuleCallSetBeforeCallStatus(0);
+                if(uteModuleCallGetBeforeCallStatus() == 2)
+                {
+                    uteModuleCallSetBeforeCallStatus(0);
+                }
+            }
+            else if (bt_cb.disp_status == BT_STA_INCOMING)
+            {
+                printf("===>>> InComing, call_type:%d\n", bt_cb.call_type);
+                if (bt_cb.call_type != CALL_TYPE_PHONE)
+                {
+                    if (strlen(last_number) > 0 && strncmp(last_number, "10000000", 8) != 0) // 10000000为网络来电
+                    {
+                        bt_cb.call_type = CALL_TYPE_PHONE;
+                        if (uteModuleCallGetBeforeCallStatus() == 2)
+                        {
+                            uteModuleCallSetBeforeCallStatus(1);
+                        }
+                    }
+                }
             }
 #if CALL_MGR_EN
             // 三方来电 延迟更新号码

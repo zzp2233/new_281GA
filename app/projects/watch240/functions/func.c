@@ -1173,7 +1173,17 @@ AT(.text.func.process)
 void func_watch_bt_process(void)
 {
     uint disp_status = bsp_bt_disp_status();
-
+#if UTE_LOG_CALL_LVL
+    if (disp_status > BT_STA_PLAYING)
+    {
+        static uint last_disp_status = 0;
+        if (disp_status != last_disp_status)
+        {
+            last_disp_status = disp_status;
+            printf("%s, disp_status = %d, call_type = %d, sta = %d\n", __func__, disp_status, bt_cb.call_type, func_cb.sta);
+        }
+    }
+#endif
     if (disp_status == BT_STA_OTA)
     {
         sfunc_bt_ota();
