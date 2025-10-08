@@ -3715,7 +3715,7 @@ static void func_sport_sub_run_updata(void)
         if(txt_arve_step != NULL)
         {
             memset(txt_buf,0,sizeof(txt_buf));
-            snprintf(txt_buf,sizeof(txt_buf),"%d", data->realTimeStepfrequency);
+            snprintf(txt_buf,sizeof(txt_buf),"%d", data->saveData.avgStepfrequency);
             compo_textbox_set(txt_arve_step, txt_buf);
             area_t leng_size = widget_text_get_area(txt_arve_step->txt);
             compo_textbox_set_pos(txt_step_uint1,123 + leng_size.wid,260 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
