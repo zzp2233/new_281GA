@@ -638,9 +638,8 @@ uint16_t uteModuleSportLoadTodayEveryHourStandTimeHistoryData(uint16_t *everyHou
 void uteModuleSportReadWeekDayStep(void);
 uint32_t uteModuleSportLoadWeekDayStepHistoryData(uint32_t *weekDayStep, uint32_t *totalStep);
 #endif
-
-#if UTE_MODULE_SCREENS_SPORT_TARGET_NOTIFY_SUPPORT
 void uteModuleSportMoreSportsTargetInit(void);
+#if UTE_MODULE_SCREENS_SPORT_TARGET_NOTIFY_SUPPORT
 void uteModuleSportMoreSportsTargetReadConfig(void);
 void uteModuleSportMoreSportsTargetSaveData(void);
 void uteModuleSportSetMoreSportsTargetData(ute_module_sports_target_data_t setMoreSportsTarget);

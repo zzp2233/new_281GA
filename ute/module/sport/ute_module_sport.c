@@ -4947,9 +4947,7 @@ void uteModuleSportStopMoreSportsMsgHandler(void)
 //        sys_cb.remind_tag = true;
 #endif
     }
-#if UTE_MODULE_SCREENS_SPORT_TARGET_NOTIFY_SUPPORT
     uteModuleSportMoreSportsTargetInit();
-#endif
 #if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
     uteModuleSprotData.lastMinuteStepCnt = uteModuleSprotData.currDayTotalStep;
 #endif
@@ -7602,7 +7600,6 @@ uint16_t uteModuleSportMoreSportsGetLastHourKcal(void)
     return uteModuleSprotData.moreSportData.increaseKcal;
 }
 
-#if UTE_MODULE_SCREENS_SPORT_TARGET_NOTIFY_SUPPORT
 /**
 *@brief  多运动目标提醒初始化函数
 *@details
@@ -7611,15 +7608,11 @@ uint16_t uteModuleSportMoreSportsGetLastHourKcal(void)
 */
 void uteModuleSportMoreSportsTargetInit(void)
 {
-#if UTE_MODULE_SCREENS_TARGET_SELECT_SUPPORT
     uteModuleSportTargetInit();
-#else
-    memset(&uteModuleSprotData.moreSportsTarget,0,sizeof(ute_module_sports_target_data_t));
-#if UTE_MORE_SPORTS_TARGET_SAVE_SUPPORT
-    uteModuleSportMoreSportsTargetReadConfig();
-#endif
-#endif
 }
+
+#if UTE_MODULE_SCREENS_SPORT_TARGET_NOTIFY_SUPPORT
+
 #if UTE_MODULE_SCREENS_TARGET_SELECT_SUPPORT
 /**
 *@brief        获取上一公里配速
