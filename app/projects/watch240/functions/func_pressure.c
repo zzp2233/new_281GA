@@ -380,11 +380,10 @@ compo_form_t *func_pressure_form_create(void)
     char txt_buf[100];
     uint8_t test_date[24];
     bool isWoking = (start_testing && !uteModuleEmotionPressureIsEmotionPressureAutoTesting());
-    uint8_t max_val= uteModuleEmotionPressureGetEmotionPressureMaxValue();
-    uint8_t min_val= uteModuleEmotionPressureGetEmotionPressureMinValue();
 
     bool had_date = uteModuleEmotionPressureGetTodayPressureHistoryData(test_date, 24);
-
+    uint8_t max_val= uteModuleEmotionPressureGetEmotionPressureMaxValue();
+    uint8_t min_val= uteModuleEmotionPressureGetEmotionPressureMinValue();
     ute_module_emotion_pressure_test_last_info_t lastInfo;
     uteModuleEmotionPressureGetLastTestInfo(&lastInfo);
 

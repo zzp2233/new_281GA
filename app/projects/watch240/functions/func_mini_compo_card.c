@@ -374,7 +374,10 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
             case FUNC_HEARTRATE:
             {
                 //用户数据接口
-                u16 heart_rate_value = uteModuleHeartGetHeartValue();
+                ute_module_heart_test_last_info_t lastInfo;
+                uteModuleHeartGetLastTestInfo(&lastInfo);
+                u16 heart_rate_value = lastInfo.lastValue;
+
                 heart_rate_value = (heart_rate_value == 0xff) ? 0 : heart_rate_value;
                 u16 heart_rate_max = uteModuleHeartGetMaxHeartValue();
                 heart_rate_max = (heart_rate_max == 0xff) ? 0 : heart_rate_max;
@@ -457,7 +460,9 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     uint8_t oxygen_date[24]= {0};
                     uteModuleBloodoxygenGetTodayHistoryData(oxygen_date,24);///获取一天的血氧
                 }
-                int oxy_value = uteModuleBloodoxygenGetValue();
+                ute_module_bloodoxygen_test_last_info_t lastInfo;
+                uteModuleBloodoxygenGetLastTestInfo(&lastInfo);
+                int oxy_value = lastInfo.lastValue;
                 oxy_value = (oxy_value == 0xff) ? 0 : oxy_value;
                 int oxy_max = 0;
                 int oxy_min = 0;
@@ -540,7 +545,10 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     uint8_t dateBuf[24];
                     bool had_date = uteModuleEmotionPressureGetTodayPressureHistoryData(dateBuf, 24);
                 }
-                u16 pressure_value = uteModuleEmotionPressureGetPressureValue();
+                ute_module_emotion_pressure_test_last_info_t lastInfo;
+                uteModuleEmotionPressureGetLastTestInfo(&lastInfo);
+
+                u16 pressure_value = lastInfo.lastPressureValue;
                 pressure_value = (pressure_value == 0xff) ? 0 : pressure_value;
                 u16 pressure_max = uteModuleEmotionPressureGetEmotionPressureMaxValue();
                 pressure_max = (pressure_max == 0xff) ? 0 : pressure_max;

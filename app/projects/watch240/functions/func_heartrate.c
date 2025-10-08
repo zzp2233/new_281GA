@@ -497,6 +497,9 @@ compo_form_t *func_heartrate_form_create(void)
     uteModuleHeartGetLastTestInfo(&lastInfo);
     int heart_value = lastInfo.lastValue;
 
+    uint8_t heart_date[24];
+    uteModuleHeartGetTodayHistoryData(heart_date,24);///获取一天的心率
+
     bool isWoking = (start_testing && !uteModuleHeartIsAutoTestFlag());//(uteModuleHeartGetWorkMode() == HR_WORK_MODE_HR) ? true :false;
     // //设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
@@ -654,8 +657,6 @@ compo_form_t *func_heartrate_form_create(void)
     compo_picturebox_set_visible(picbox,!isWoking);
     compo_setid(picbox,COMPO_ID_PIC_CHART);
 
-    uint8_t heart_date[24];
-    uteModuleHeartGetTodayHistoryData(heart_date,24);///获取一天的心率
 #if DATE_DEBUG
     for (int i=0; i<24; i++)
     {
@@ -896,6 +897,9 @@ static void func_blood_heart_date_refresh(void)
 
     int heart_val = lastInfo.lastValue;
 
+    uint8_t heart_date[24];
+    uteModuleHeartGetTodayHistoryData(heart_date,24);///获取一天的血氧
+
     if(heart_val)
     {
         snprintf(txt_buf,sizeof(txt_buf),"%d",heart_val);
@@ -972,8 +976,6 @@ static void func_blood_heart_date_refresh(void)
     }
     compo_textbox_set(min_value,txt_buf);
 
-    uint8_t heart_date[24];
-    uteModuleHeartGetTodayHistoryData(heart_date,24);///获取一天的血氧
 #if DATE_DEBUG
     for (int i=0; i<24; i++)
     {
