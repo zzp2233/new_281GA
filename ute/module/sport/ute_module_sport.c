@@ -41,7 +41,7 @@ ute_step_sleep_param_t mStepSleepParam;
 
 /*! sport的数据 zn.zeng, 2021-10-23  */
 ute_module_sport_data_t uteModuleSprotData;
-uint8_t uteModuleSportMoreSportSyncDataBuff[170];
+uint8_t uteModuleSportMoreSportSyncDataBuff[SPORTS_SEND_DATA_READ_LENGTH];
 /* 运动互斥量 zn.zeng 2022-02-14*/
 void *uteModuleSprotMute;
 /* 运动倒计时定时器 xjc 2022-05-31*/
@@ -1659,7 +1659,7 @@ void uteModuleSportSedentaryHandler(ute_module_systemtime_time_t time)
 {
     bool needNotify = false;
     /*! 运动中久坐提醒时间清零, xjc 2022-03-21*/
-    if(uteModuleSprotData.moreSportData.status!=ALL_SPORT_STATUS_CLOSE || !uteModuleHeartIsWear())
+    if(uteModuleSprotData.moreSportData.status!=ALL_SPORT_STATUS_CLOSE)
     {
         uteModuleSprotData.sedentary.sedentaryRemindSecCnt = 0;
         return;
@@ -3267,6 +3267,15 @@ void uteModuleSportGetCurrDayStepCnt(uint32_t *total,uint32_t *walk,uint32_t *ru
             *total=9;
         }
 #endif
+#if APP_CUSTOM_NOT_DISPLAY_STEP_SUPPORT
+        if (!uteApplicationCommonIsHasConnectOurApp())
+        {
+            if (*total < 50)
+            {
+                *total = 0;
+            }
+        }
+#endif
     }
     if (walk != NULL)
     {
@@ -4135,8 +4144,15 @@ void uteModuleSportMoreSportsEverySecond(ute_module_systemtime_time_t *time)
                 }
 #endif
             }
+#if APP_MODULE_SPORT_HEARTRATE_RANGE_SUPPORT
+            //计算每10秒的步频等数据
+            uteModuleSportMoreSportsOtherDataHandler();
+#endif
 #if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
             uteModuleSportMoreSportsExerciseDataHandler();
+#endif
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+            uteModuleSportGPSDataEverySecond();
 #endif
             //心率数据
             uteModuleSportMoreSportsHeartDataHandler();
@@ -5236,7 +5252,7 @@ void uteModuleSportSendMoreSportHistoryData(void)
                     sendParam->currSendFileSize = (uint32_t)uteModuleFilesystemGetFileSize(file);
                     uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
                     memset(&uteModuleSportMoreSportSyncDataBuff[0],0,sendParam->dataBuffSize);
-                    uteModuleFilesystemReadData(file,&uteModuleSportMoreSportSyncDataBuff[0],33);
+                    uteModuleFilesystemReadData(file,&uteModuleSportMoreSportSyncDataBuff[0],SPORTS_HEAD_DATAS_LENGTH);
                     uteModuleFilesystemCloseFile(file);
                     sendParam->currSendFileDataOffset = 17;
                     sendSize = 20;
@@ -5269,7 +5285,7 @@ void uteModuleSportSendMoreSportHistoryData(void)
             }
             else if(sendParam->currSendMinIndex == 1)
             {
-                sendParam->currSendFileDataOffset = 33;
+                sendParam->currSendFileDataOffset = SPORTS_HEAD_DATAS_LENGTH;
                 sendSize = 18;
                 response[1] = 0;
                 response[2] = sendParam->currSendMinIndex;
@@ -5527,7 +5543,7 @@ void uteModuleSportSedentaryMsg(void)
 {
     UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s", __func__);
 #if UTE_MODULE_GUI_CHARGERING_NOT_GOTO_NOTIFICATION_SCREEN_SUPPORT
-    if(uteDrvBatteryCommonGetChargerStatus() == BAT_STATUS_NO_CHARGE)
+    if(uteDrvBatteryCommonGetChargerStatus() != BAT_STATUS_NO_CHARGE)
     {
         return;
     }
@@ -8700,9 +8716,14 @@ void uteModuleSportMoreSportsOtherDataHandler(void)
             {
                 uteModuleSprotData.moreSportData.stepfrequencyTotalCnt ++;
                 uteModuleSprotData.moreSportData.stepfrequencyTotalSum += uteModuleSprotData.moreSportData.realTimeStepfrequency;
-                uteModuleSprotData.moreSportData.saveData.avgStepfrequency = uteModuleSprotData.moreSportData.stepfrequencyTotalSum / uteModuleSprotData.moreSportData.stepfrequencyTotalCnt;
+                //uteModuleSprotData.moreSportData.saveData.avgStepfrequency = uteModuleSprotData.moreSportData.stepfrequencyTotalSum / uteModuleSprotData.moreSportData.stepfrequencyTotalCnt;
             }
             uteModuleSprotData.moreSportsCalc.lastSportStepCnt = uteModuleSprotData.moreSportData.saveData.sportStep;
+        }
+        if (uteModuleSprotData.moreSportData.saveData.sportStep > 0 && uteModuleSprotData.moreSportData.totalSportTime > 0
+            && (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x01 || uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x02))
+        {
+            uteModuleSprotData.moreSportData.saveData.avgStepfrequency = uteModuleSprotData.moreSportData.saveData.sportStep * 60 / uteModuleSprotData.moreSportData.totalSportTime;
         }
         if (uteModuleSprotData.moreSportData.totalSportTime % 10 == 0)
         {
