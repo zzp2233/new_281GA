@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 波斯语(伊朗）
 *@author
-*@date   2025-09-27 17:26:58
+*@date   2025-10-08 11:54:56
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 

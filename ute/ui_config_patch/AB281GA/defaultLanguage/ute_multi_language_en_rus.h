@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 英语(美国）
 *@author
-*@date   2025-09-27 17:26:50
+*@date   2025-10-08 11:54:48
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -120,7 +120,7 @@ const char * const i18n_en_rus[] =
     [STR_SNOW_WEAK] = "\x4c\x69\x67\x68\x74\x20\x53\x6e\x6f\x77\x00", // [104] Light Snow
     [STR_SNOW_HAV] = "\x48\x65\x61\x76\x79\x20\x73\x6e\x6f\x77\x00", // [105] Heavy snow
     [STR_RAINY] = "\x52\x61\x69\x6e\x00", // [106] Rain
-    [STR_SUN_CLOUDY] = "\x4d\x6f\x73\x74\x6c\x79\x20\x73\x75\x6e\x6e\x79\x20\x28\x64\x61\x79\x20\x26\x20\x6e\x69\x67\x68\x74\x29\x00", // [107] Mostly sunny (day & night)
+    [STR_SUN_CLOUDY] = "\x4d\x6f\x73\x74\x6c\x79\x20\x73\x75\x6e\x6e\x79\x00", // [107] Mostly sunny
     [STR_SAND_AND_DUST] = "\x44\x75\x73\x74\x00", // [108] Dust
     [STR_WINDY] = "\x53\x74\x72\x6f\x6e\x67\x20\x77\x69\x6e\x64\x00", // [109] Strong wind
     [STR_HAZE] = "\x53\x6d\x6f\x67\x00", // [110] Smog

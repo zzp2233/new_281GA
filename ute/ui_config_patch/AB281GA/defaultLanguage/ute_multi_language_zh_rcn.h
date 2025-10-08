@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 中文(简体）
 *@author
-*@date   2025-09-27 17:26:49
+*@date   2025-10-08 11:54:47
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -120,7 +120,7 @@ const char * const i18n_zh_rcn[] =
     [STR_SNOW_WEAK] = "\xe5\xb0\x8f\xe9\x9b\xaa\x00", // [104] 小雪
     [STR_SNOW_HAV] = "\xe5\xa4\xa7\xe9\x9b\xaa\x00", // [105] 大雪
     [STR_RAINY] = "\xe9\x9b\xa8\x00", // [106] 雨
-    [STR_SUN_CLOUDY] = "\xe6\x99\xb4\xe9\x97\xb4\xe5\xa4\x9a\xe4\xba\x91\xef\xbc\x88\xe7\x99\xbd\xe5\xa4\xa9\x26\xe6\x99\x9a\xe4\xb8\x8a\xef\xbc\x89\x00", // [107] 晴间多云（白天&晚上）
+    [STR_SUN_CLOUDY] = "\xe6\x99\xb4\xe9\x97\xb4\xe5\xa4\x9a\xe4\xba\x91\x00", // [107] 晴间多云
     [STR_SAND_AND_DUST] = "\xe6\xb2\x99\xe5\xb0\x98\x00", // [108] 沙尘
     [STR_WINDY] = "\xe5\xa4\xa7\xe9\xa3\x8e\x00", // [109] 大风
     [STR_HAZE] = "\xe9\x9b\xbe\xe9\x9c\xbe\x00", // [110] 雾霾
