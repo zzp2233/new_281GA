@@ -463,8 +463,7 @@ compo_form_t *func_bird_form_create(void)
     compo_picturebox_set_visible((compo_picturebox_t *)compo, false);
 
     textbox = compo_textbox_create(frm, 20);
-    compo_textbox_set_location(textbox,80,210,200,46);
-    compo_textbox_set_align_center(textbox, false);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,228,200,46);
     compo_textbox_set_visible(textbox,false);
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%s:%d%s",i18n[STR_SCORE],0,i18n[STR_POINT]);
@@ -632,6 +631,7 @@ static void func_bird_runing(void)
             bird->score++;
             memset(txt_buf,0,sizeof(txt_buf));
             compo_textbox_t* textbox  = compo_getobj_byid(COMPO_ID_COUNT_SCORE);
+            compo_textbox_set_visible(textbox,bird->score ? true :false);
             snprintf(txt_buf,sizeof(txt_buf),"%d",bird->score);
             compo_textbox_set(textbox,txt_buf);
         }
@@ -1696,11 +1696,6 @@ static void func_bird_click(void)
                 compo_picturebox_set_visible(compo, true);
             }
         }
-        compo_textbox_t* textbox  = compo_getobj_byid(COMPO_ID_COUNT_SCORE);
-        if(textbox)
-        {
-            compo_textbox_set_visible(textbox,true);
-        }
         if(page_type == GAME_RUNNING_PAGE)
         {
             bird->status = BIRD_STATUS_RUNING;
@@ -1772,11 +1767,6 @@ static void func_bird_click(void)
                 {
                     compo_picturebox_set_visible(compo, true);
                 }
-            }
-            compo_textbox_t* textbox  = compo_getobj_byid(COMPO_ID_COUNT_SCORE);
-            if(textbox)
-            {
-                compo_textbox_set_visible(textbox,true);
             }
             delay_ms(40);
             bird->status = BIRD_STATUS_RUNING;
