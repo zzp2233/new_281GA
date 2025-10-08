@@ -3597,10 +3597,10 @@ compo_form_t *func_alarm_clock_sub_set_form_create(void)
         compo_textbox_set(txt_pm,i18n[STR_PM]);
         compo_setid(txt_pm,COMPO_ID_TXT_PM_BG);
 
-        compo_textbox_set_pos(txt_am,50+34,(hour && hour<=12) ? TXT_Y[2]+10 : TXT_Y[3]+10);
-        compo_textbox_set_pos(txt_pm,50+34,(hour && hour<=12) ? TXT_Y[1]+10 : TXT_Y[2]+10);
-        compo_textbox_set_forecolor(txt_am,(hour && hour<=12) ? COLOR_WHITE : COLOR_GRAY);
-        compo_textbox_set_forecolor(txt_pm,!(hour && hour<=12) ? COLOR_WHITE : COLOR_GRAY);
+        compo_textbox_set_pos(txt_am,50+34,(hour && hour<12) ? TXT_Y[2]+10 : TXT_Y[3]+10);
+        compo_textbox_set_pos(txt_pm,50+34,(hour && hour<12) ? TXT_Y[1]+10 : TXT_Y[2]+10);
+        compo_textbox_set_forecolor(txt_am,(hour && hour<12) ? COLOR_WHITE : COLOR_GRAY);
+        compo_textbox_set_forecolor(txt_pm,!(hour && hour<12) ? COLOR_WHITE : COLOR_GRAY);
 
         func_alarm_clock_sub_get_timer(1,0,hour,hour_data);///获取时间
         func_alarm_clock_sub_get_timer(1,1,min,min_data);
@@ -3893,6 +3893,8 @@ static void func_set_alarm_sub_move(void)
             }
             else if(f_disturd_set->set_num_flag == SET_AM_PS)//上下午
             {
+                printf("f_disturd_set->am_pm_flag = %d,f_disturd_set->move_am_pm_dy = %d\n",\
+                       f_disturd_set->am_pm_flag,f_disturd_set->move_am_pm_dy);
                 if(f_disturd_set->am_pm_flag == true)
                 {
                     if(f_disturd_set->move_am_pm_dy == TXT_SPACING)

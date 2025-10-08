@@ -1005,7 +1005,14 @@ void bt_incall_time_update(void)
     u8 hours   = call_times / 3600;
     u8 minutes = (call_times % 3600) / 60;
     u8 seconds = call_times % 60;
-    sprintf(call_time_str, "%02d:%02d:%02d", hours, minutes, seconds);
+    if (hours > 0)
+    {
+        sprintf(call_time_str, "%02d:%02d:%02d", hours, minutes, seconds);
+    }
+    else
+    {
+        sprintf(call_time_str, "%02d:%02d", minutes, seconds);
+    }
 //    printf("call_time_str: %s\n", call_time_str);
 
     compo_textbox_t *time_txt = compo_getobj_byid(COMPO_ID_TXT_TIME);

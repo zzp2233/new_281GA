@@ -856,6 +856,7 @@ static void func_press_layout_init(u8 state)
 
             compo_textbox_set_visible(txt_fail,false);
             compo_textbox_set_visible(txt_w_fail,false);
+            compo_button_set_visible(btn_rstart, false);
             func_press_date_refresh();
             break;
         case PRESS_STA_TESTING:

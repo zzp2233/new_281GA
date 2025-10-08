@@ -449,11 +449,11 @@ void compo_cardbox_text_scroll_process(compo_cardbox_t* cardbox, bool auto_scrol
                         cardbox->roll_cb[i].tick = tick_get();
                         cardbox->roll_cb[i].mode = TEXT_AUTOROLL_MODE_SROLL_CIRC;
                         cardbox->roll_cb[i].direction = -1;
-                        if (widget_get_align_center(txt))
-                        {
-                            cardbox->roll_cb[i].offset = text_area.wid/2 - textbox_rect.wid/2;
-                            widget_text_set_client(txt, cardbox->roll_cb[i].offset, 0);
-                        }
+                        //if (widget_get_align_center(txt))
+                        //{
+                        cardbox->roll_cb[i].offset = 0;//text_area.wid/2 - textbox_rect.wid/2;
+                        widget_text_set_client(txt, cardbox->roll_cb[i].offset, 0);
+                        //}
                         widget_text_set_autoroll_mode(txt, TEXT_AUTOROLL_MODE_SROLL_CIRC);
                     }
                     else

@@ -167,6 +167,7 @@ extern compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_DISPLAY_MAX_SPO
 extern void func_sport_list_reorder(compo_listbox_item_t *sportList);
 extern bool func_sport_list_get_need_reorder_flag(void);
 extern u32 func_sport_get_str(u8 sport_idx);
+static u16 music_len = 0;
 static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_create)
 {
     ute_module_sports_record_data_t sportsHistoryRecordData;
@@ -285,7 +286,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
             case FUNC_BT:
             {
                 card = (is_create == true) ? compo_cardbox_create(frm, 1, 4, 1, CARD_WIDTH, CARD_HEIGHT) : compo_getobj_byid(COMPO_ID_CARD_START+i);
-//                compo_cardbox_rect_set_color(card, 0, COLOR_GRAY);
+
                 compo_cardbox_rect_set_location(card, 0, 0, 0, CARD_WIDTH, CARD_HEIGHT, 38);
 
                 compo_cardbox_icon_set_location(card, 0, 0, 5, CARD_WIDTH, CARD_HEIGHT+13);
@@ -302,6 +303,15 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     char artist_buf[UTE_MUSIC_ARTLIST_MAX_SIZE] = {0};
                     uteModuleMusicGetPlayerTitle((uint8_t *)title_buf, &title_size_leng);
                     uteModuleMusicGetPlayerArtistSize((uint8_t *)artist_buf, &artist_size_leng);
+
+                    widget_text_t* txt = card->text[0];
+                    if (txt && (music_len != title_size_leng))
+                    {
+                        music_len = title_size_leng;
+                        card->roll_cb[0].mode = TEXT_AUTOROLL_MODE_NULL;
+                        widget_text_set_client(txt,0, 0);
+                    }
+
                     if (title_size_leng == 0)
                     {
                         if (uteModuleMusicGetPlayerPaused())
@@ -331,6 +341,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 }
                 else
                 {
+                    card->roll_cb[0].mode = TEXT_AUTOROLL_MODE_NULL;
                     compo_cardbox_text_set(card, 0, i18n[STR_VOICE_BT_NOT_CONNECT]);
                 }
 
@@ -338,10 +349,18 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 if(ble_is_connect() || bt_a2dp_profile_completely_connected())
                 {
                     compo_cardbox_icon_set(card, 1, !uteModuleMusicGetPlayerPaused() ? UI_BUF_I341001_23_WIDGETS_MUSIC_PLAY_BIN : UI_BUF_I341001_23_WIDGETS_MUSIC_PAUSE_BIN);
+                    widget_set_alpha(card->icon[0],0xff);
+                    widget_set_alpha(card->icon[1],0xff);
+                    widget_set_alpha(card->icon[2],0xff);
+                    widget_set_alpha(card->icon[3],0xff);
                 }
                 else
                 {
                     compo_cardbox_icon_set(card, 1, UI_BUF_I341001_23_WIDGETS_MUSIC_PAUSE_BIN);
+                    widget_set_alpha(card->icon[0],120);
+                    widget_set_alpha(card->icon[1],120);
+                    widget_set_alpha(card->icon[2],120);
+                    widget_set_alpha(card->icon[3],120);
                 }
 
                 compo_cardbox_icon_set_location(card, 2, 52+40/2-CARD_WIDTH/2, 90+40/2-CARD_HEIGHT/2, 40, 40);
@@ -608,18 +627,20 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 u8 index =  uteModuleSystemtimeAlarmGetNextIndex();
                 if (uteModuleSystemtimeGetAlarmTotalCnt() > 0)
                 {
+                    u8 hour = uteModuleSystemtimeGetAlarmHour(index);
+                    func_alarm_hour_format_t clock_time = func_alarm_convert_to_12hour(hour);
+                    hour = clock_time.hour;
                     memset(tmp, 0, sizeof(tmp));
-                    snprintf(tmp, sizeof(tmp), "%02d:%02d", uteModuleSystemtimeGetAlarmHour(index), uteModuleSystemtimeGetAlarmMin(index));
+                    snprintf(tmp, sizeof(tmp), "%02d:%02d", hour, uteModuleSystemtimeGetAlarmMin(index));
                     compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_38_BIN);
                     compo_cardbox_text_set_align_center(card, 1, false);
                     compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 65-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_height());
                     compo_cardbox_text_set(card, 1, tmp);
 
                     memset(tmp,0,sizeof(tmp));
-                    func_alarm_hour_format_t clock_time = func_alarm_convert_to_12hour(uteModuleSystemtimeGetAlarmHour(index));
                     snprintf(tmp, sizeof(tmp), "%s", clock_time.am_pm ? (clock_time.am_pm ==1 ? i18n[STR_AM] : i18n[STR_PM]) : " ");
                     compo_cardbox_text_set_align_center(card, 3, false);
-                    compo_cardbox_text_set_location(card, 3, 18-CARD_WIDTH/2 + 100, 65-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_height());
+                    compo_cardbox_text_set_location(card, 3, 28-CARD_WIDTH/2 + 100, 65-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_height());
                     compo_cardbox_text_set(card, 3, tmp);
                 }
                 else
@@ -791,7 +812,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set(card, 1, tmp);
 
                 compo_cardbox_text_set_align_center(card, 2, false);
-                compo_cardbox_text_set_location(card, 2, (18 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 66-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
+                compo_cardbox_text_set_location(card, 2, (20 + widget_text_get_area(card->text[1]).wid) - CARD_WIDTH/2, 66-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
                 if(displayInfo.isFahrenheit)    //是否为华氏度
                 {
                     compo_cardbox_text_set(card, 2, "°F");
@@ -856,7 +877,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set(card, 4, i18n[weather_list[index]]);
                 area_t area_css = widget_text_get_area(card->text[4]);
                 u8 move_x = (area_css.wid < 40) ?  15 : 0;
-                compo_cardbox_text_set_location(card, 4, 250 - CARD_WIDTH/2 - move_x, 122-CARD_HEIGHT/2, CARD_WIDTH/2, 48);
+                compo_cardbox_text_set_location(card, 4, 250 - CARD_WIDTH/2 - move_x, 132-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
                 if (area_css.wid > CARD_WIDTH/2)
                 {
                     widget_text_set_right_align(card->text[4], false);
@@ -1282,10 +1303,10 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                         func_get_world_time(&get_time,worldClockData,worldClockData.number - 2);
 
                         snprintf(tmp, sizeof(tmp), "%02d:%02d", get_time.hour, get_time.min);
-                        compo_cardbox_text_set(card,3,tmp);
                         compo_cardbox_text_set_location(card,3,PRO_X(220),- 20,150,50);
                         compo_cardbox_text_set_font(card,3, UI_BUF_0FONT_FONT_NUM_48_BIN);
                         compo_cardbox_text_set_align_center(card,3, false);
+                        compo_cardbox_text_set(card,3,tmp);
 
                         compo_cardbox_text_set(card,4,worldClockData.info[worldClockData.number - 2].countryNameU8);
                         compo_cardbox_text_set_location(card,4,PRO_X(268),46,150,48);
@@ -1677,10 +1698,13 @@ static void func_mini_compo_card_click(void)
                 }
                 else if (abs_s(pt.x - stopwatch_rest.x) * 2 <= (stopwatch_rest.wid + CLICK_ICON_AREA_SIZE) && abs_s(pt.y - stopwatch_rest.y) * 2 <= (stopwatch_rest.hei + CLICK_ICON_AREA_SIZE))
                 {
-                    co_timer_del(&stopwatch_timer);
-                    sys_cb.stopwatch_rec_cnt = 0;
-                    sys_cb.stopwatch_total_msec = 0;
-                    sys_cb.stopwatch_sta = 0;
+                    if(sys_cb.stopwatch_sta)
+                    {
+                        co_timer_del(&stopwatch_timer);
+                        sys_cb.stopwatch_rec_cnt = 0;
+                        sys_cb.stopwatch_total_msec = 0;
+                        sys_cb.stopwatch_sta = 0;
+                    }
                 }
                 else
                 {

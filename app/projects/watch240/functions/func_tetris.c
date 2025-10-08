@@ -308,6 +308,11 @@ void block_pos_rotate_update(f_tetris_t *f_tetris)
         {
             f_tetris_temp.block[i].x = f_tetris->rotate_x + tetris_offsets[shape_index][status_index][i][0] * TETRIS_BLOCK_SIZE;
             f_tetris_temp.block[i].y = f_tetris->rotate_y + tetris_offsets[shape_index][status_index][i][1] * TETRIS_BLOCK_SIZE;
+            if(f_tetris_temp.block[i].y > BOTTOM_Y)
+            {
+                is_rotate_allow = false;
+                return;
+            }
             if (f_tetris->map[(f_tetris_temp.block[i].y/ TETRIS_BLOCK_SIZE)][(f_tetris_temp.block[i].x / TETRIS_BLOCK_SIZE - 1)] == 1)
             {
                 TRACE("error !!!\n");

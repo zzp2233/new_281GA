@@ -228,6 +228,7 @@ static void func_remind_prayer_process(void)
     if (f_remind_prayer->praySta != uteModuleSystemtimeGetSupportRemindSetting())
     {
         msg_enqueue(MSG_CHECK_LANGUAGE);
+        return;
     }
 
     if(f_remind_prayer->ptm)
