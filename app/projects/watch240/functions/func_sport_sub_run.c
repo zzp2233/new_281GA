@@ -8374,6 +8374,9 @@ static void func_sport_sub_run_enter(void)
     func_cb.f_cb = func_zalloc(sizeof(f_sport_sub_run_t));
     func_sport_sub_run_init();
     func_sport_sub_run_updata();//优化app更换语言时，再暂停状态闪现出运动状态问题
+#if UTE_MODULE_SCREENS_SPORT_SET_SUPPORT
+    uteTaskGuiStackRemoveScreenId(FUNC_SPORT_SUB_SET);
+#endif
 }
 
 //退出室内跑步功能
