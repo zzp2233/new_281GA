@@ -618,6 +618,10 @@ compo_form_t *func_weather_form_create(void)
         for(int i=0; i<7; i++) //获取一周的天气
         {
             get_weather_id[i] = weather_date.DayWeather[i]>>8;//赋值排序天气状态
+            if (get_weather_id[i] >= WEATHER_TYPE_NIGHT)
+            {
+                get_weather_id[i] = WEATHER_TYPE_UNKNOWN;
+            }
             if(uteModuleSystemtimeIsNight()) //是否为夜间
             {
                 switch (get_weather_id[i])

@@ -795,6 +795,10 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     snprintf(tmp, sizeof(tmp), "--");
                 }
                 u8 index = weater_data.DayWeather[0] >> 8;
+                if (index >= WEATHER_TYPE_NIGHT)
+                {
+                    index = WEATHER_TYPE_UNKNOWN;
+                }
                 if(uteModuleSystemtimeIsNight()) //是否为夜间
                 {
                     switch(index)

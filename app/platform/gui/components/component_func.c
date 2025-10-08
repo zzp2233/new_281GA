@@ -284,6 +284,11 @@ void compo_set_bonddata(component_t *compo, tm_t tm)
 
         case COMPO_BOND_IMAGE_WEATHER:
             value = sys_cb.weather_idx;
+            u8 radix = ((compo_picturebox_t *)compo)->radix - 1;
+            if (value > radix)
+            {
+                value = 0;
+            }
             sprintf(value_str, "%d", value);
             break;
 
