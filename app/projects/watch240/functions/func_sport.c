@@ -26,6 +26,7 @@ typedef struct f_sport_list_t_
 {
     compo_listbox_t *listbox;
     u8 page;
+    u8 count;
 
 } f_sport_list_t;
 
@@ -1167,7 +1168,8 @@ static void func_sport_list_icon_click(void)
             f_sport->page = SPORT_MORE_PAGE;
             listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));
             compo_listbox_move_init(listbox);
-            int count = (uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM) > 12 ? 12 :(uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM);
+            f_sport->count = uteModuleSportGetHundredSportValidNumber();
+            int count = (f_sport->count - SPORT_MAIN_NUM) > 12 ? 12 :(f_sport->count - SPORT_MAIN_NUM);
             compo_listbox_move_init_modify(listbox, compo_listbox_gety_byidx(listbox,1), compo_listbox_gety_byidx(listbox, count-1) -180);
             break;
 
@@ -2677,7 +2679,10 @@ static void func_sport_process(void)
     }
     else
     {
-        compo_listbox_move(f_sport->listbox);
+        if(f_sport->count > 11)
+        {
+            compo_listbox_move(f_sport->listbox);
+        }
         if(uteModuleSportGetAppUpdateTrainingListFlag())
         {
             func_sport_list_reorder(tbl_sport_list_sort);
@@ -2693,9 +2698,12 @@ static void func_sport_message(size_msg_t msg)
     f_sport_list_t *f_sport = (f_sport_list_t *)func_cb.f_cb;
     compo_listbox_t *listbox = f_sport->listbox;
 
-    if (compo_listbox_message(listbox, msg))
+    if(f_sport->count > 11 || (f_sport->page == SPORT_MAIN_PAGE))
     {
-        return;                                         //处理列表框信息
+        if (compo_listbox_message(listbox, msg))
+        {
+            return;                                         //处理列表框信息
+        }
     }
     switch (msg)
     {
@@ -2846,11 +2854,12 @@ static void func_sport_enter(void)
     }
     listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
     compo_listbox_move_init(listbox);
+    f_sport->count = uteModuleSportGetHundredSportValidNumber();
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     if(uteModuleSportFindHundredSportIndexByMode(sys_cb.sport_idx) > SPORT_MAIN_NUM && func_cb.last == FUNC_SPORT_SUB_SET)
     {
         f_sport->page = SPORT_MORE_PAGE;
-        int count = (uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM) > 12 ? 12 :(uteModuleSportGetHundredSportValidNumber() - SPORT_MAIN_NUM);
+        int count = (f_sport->count - SPORT_MAIN_NUM) > 12 ? 12 :(f_sport->count - SPORT_MAIN_NUM);
         compo_listbox_move_init_modify(listbox, compo_listbox_gety_byidx(listbox,1), compo_listbox_gety_byidx(listbox, count-1) - 180);
 
     }
