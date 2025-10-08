@@ -1609,7 +1609,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 min = SEC_TO_MIN(sys_cb.timer_total_sec);
                 sec = SEC_TO_SEC(sys_cb.timer_total_sec);
                 txt = compo_textbox_create(frm, 12);
-                compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X, 188);
+                compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X, 188 + 20);
                 compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_64_BIN);
                 snprintf(str_buff, sizeof(str_buff), "%02d:%02d:%02d", hour, min, sec);
                 compo_textbox_set(txt, str_buff);
@@ -1677,7 +1677,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
 
                 //title
                 compo_textbox_t *txt_title = compo_textbox_create(frm, 10);   //创建文本
-                compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X, data_len ? (100 + 64 / 2) :(113 + 64 / 2));
+                compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X, data_len ? (100 + 64 / 2 + 20) :(113 + 64 / 2 + 20));
                 compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_64_BIN);
                 compo_textbox_set(txt_title, title);
             }
@@ -1698,7 +1698,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
 
                 //msg1
                 compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
-                compo_textbox_set_pos(txt_msg, GUI_SCREEN_CENTER_X, 303);  //调整文本位置
+                compo_textbox_set_pos(txt_msg, GUI_SCREEN_CENTER_X, 303 + 20);  //调整文本位置
                 compo_textbox_set_font(txt_msg, UI_BUF_0FONT_FONT_NUM_64_BIN);
 
                 for (uint8_t i = 0; i < APP_CUSTOM_REMIND_SETTING_DAY_CNT; i++)
@@ -1840,7 +1840,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 //title
                 compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本
                 compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X,
-                                      func_cover_get_title_txt_y(msg_type));
+                                      func_cover_get_title_txt_y(msg_type) + 20);
                 compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_64_BIN);
                 compo_textbox_set_align_center(txt_title, false);
                 compo_textbox_set(txt_title, title);
@@ -1911,7 +1911,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 //title
                 compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本
                 compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X,
-                                      func_cover_get_title_txt_y(msg_type));
+                                      func_cover_get_title_txt_y(msg_type) + 20);
                 compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_64_BIN);
                 compo_textbox_set_align_center(txt_title, false);
                 compo_textbox_set(txt_title, title);

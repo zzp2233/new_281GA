@@ -2493,7 +2493,7 @@ compo_form_t *func_sport_sub_run_form_create(void)
         compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_64_BIN);
         compo_textbox_set_align_center(txt, false);
         compo_textbox_set_forecolor(txt, make_color(0x97,0xFF,0x00));
-        compo_textbox_set_location(txt,20, 82, 180, 94);
+        compo_textbox_set_location(txt,20, 82 + 20, 180, 94);
         u8 km_integer = data->saveData.sportDistanceInteger;                 //距离 整数
         u8 km_decimals = data->saveData.sportDistanceDecimals;               //距离 小数
         if(uteModuleSystemtimeGetDistanceMiType())//英里
@@ -2523,7 +2523,7 @@ compo_form_t *func_sport_sub_run_form_create(void)
     {
         txt = compo_textbox_create(frm, 4);///卡路里数据文本
         compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_64_BIN);
-        compo_textbox_set_location(txt,20, 82, 180, 94);
+        compo_textbox_set_location(txt,20, 82 + 20, 180, 94);
         compo_textbox_set_align_center(txt, false);
         compo_textbox_set_forecolor(txt, make_color(0x97,0xFF,0x00));
         memset(txt_buf, 0, sizeof(txt_buf));
@@ -2599,7 +2599,7 @@ compo_form_t *func_sport_sub_run_form_create(void)
     txt = compo_textbox_create(frm, 8);///运动时长
     compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_64_BIN);
     compo_textbox_set_align_center(txt, false);
-    compo_textbox_set_location(txt, 77,210 + MOVE_Y * 2, 290, 82);
+    compo_textbox_set_location(txt, 77,210 + MOVE_Y * 2 + 20, 290, 82);
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%02d:%02d:%02d",(uint16_t)data->totalSportTime / 3600,(uint16_t)((data->totalSportTime) % 3600) / 60,(uint16_t)(data->totalSportTime) % 60);
     compo_textbox_set(txt, txt_buf);
@@ -2897,7 +2897,7 @@ compo_form_t *func_sport_sub_run_form_create(void)
 
     txt = compo_textbox_create_for_page(frm,frm->page, 8);///运动时长
     compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_64_BIN);
-    compo_textbox_set_pos(txt, -(GUI_SCREEN_CENTER_X), GUI_SCREEN_CENTER_Y-30);
+    compo_textbox_set_pos(txt, -(GUI_SCREEN_CENTER_X), GUI_SCREEN_CENTER_Y-30 + 20);
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%02d:%02d:%02d",(u16)(data->totalSportTime / 3600),(u16)(((data->totalSportTime) % 3600) / 60),(u16)((data->totalSportTime) % 60));
     compo_textbox_set(txt, txt_buf);
@@ -3502,8 +3502,6 @@ static void func_sport_sub_run_click_handler(void)
 static void func_sport_sub_run_updata(void)
 {
     f_sport_sub_run_t *f_sleep = (f_sport_sub_run_t *)func_cb.f_cb;
-    static u8 herat_alarm = 0; //10秒一次
-    herat_alarm = herat_alarm > 40 ? 0 : herat_alarm + 1;
     u8 sport_type = uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType());
 
     if(page_type == HEART_ABOUT || page_type == TARGET_REMIND || page_type == GPS_CONNECT)
@@ -3744,10 +3742,9 @@ static void func_sport_sub_run_updata(void)
             area_t leng_size_uint = widget_text_get_area(uint_heart->txt);
             compo_picturebox_set_pos(pic_heart_about,110 + leng_size.wid + leng_size_uint.wid + 30 / 2, 240 + 32/2);
             compo_button_set_pos(btn_heart_about,100 + leng_size.wid + leng_size_uint.wid + 30 / 2, 240 + 32/2);
-
-            if(heart_value >= uteModuleHeartGetHeartWaringMaxValue() && heart_value != 0xff && uteModuleHeartWaringOpenCtrl(false,false) && herat_alarm > 20)
+            extern bool sport_heart_waring;
+            if(sport_heart_waring)
             {
-                herat_alarm = 0;
                 compo_form_destroy(func_cb.frm_main);
                 func_cb.frm_main = func_sport_sub_target_remind_form_create(HEART_ALARM);
                 return;
@@ -8210,6 +8207,9 @@ static void func_sport_sub_run_message(size_msg_t msg)
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             if((msg == MSG_CTP_LONG_RIGHT) &&(page_type == HEART_ABOUT || page_type == TARGET_REMIND || page_type == GPS_CONNECT))
             {
+                extern bool sport_heart_waring;
+                uteDrvMotorStop();
+                sport_heart_waring = false;
                 compo_form_destroy(func_cb.frm_main);
                 func_cb.frm_main = func_sport_sub_run_form_create();
                 func_sport_sub_run_updata();

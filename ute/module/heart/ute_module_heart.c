@@ -34,6 +34,7 @@
 #if UTE_MODULE_HEART_SUPPORT
 // #include "ute_module_sleep.h"
 /*! 心率模块数据zn.zeng, 2021-07-13  */
+bool sport_heart_waring = false;
 ute_module_heart_data_t uteModuleHeartData;
 /**
 *@brief         心率初始化
@@ -268,6 +269,10 @@ void uteModuleHeartEverySecond(void)
                 uteModuleHeartAutoSaveHeartData();
             }
         }
+        if(uteModuleSportMoreSportGetStatus() == ALL_SPORT_STATUS_OPEN || uteModuleSportMoreSportGetStatus() == ALL_SPORT_STATUS_CONTINUE)
+        {
+            uteModuleHeartData.isAutoTestFlag = true;
+        }
 
         if(uteModuleHeartData.isAutoTestFlag)
         {
@@ -284,6 +289,10 @@ void uteModuleHeartEverySecond(void)
             {
                 uteModuleHeartStopSingleTesting(TYPE_HEART);
                 uteModuleHeartData.isAutoTestFlag = false;
+                uteModuleHeartData.autoTestSecond = 0;
+            }
+            else if (sport_heart_waring == true)
+            {
                 uteModuleHeartData.autoTestSecond = 0;
             }
             else
@@ -1080,6 +1089,18 @@ void uteModuleHeartMinMaxWarningValueProcess(void)
                     }
                 }
 #endif
+            }
+        }
+    }
+    else if(uteModuleHeartIsWear() && (heart > 0) && uteModuleHeartData.warning.isOpen && (heart != 255) && uteModuleSportMoreSportIsRuning() && uteModuleHeartData.autoTestSecond >= 10)
+    {
+        if ((heart < uteModuleHeartData.warning.setMinHeart) || (heart > uteModuleHeartData.warning.setMaxHeart))
+        {
+            uteModuleHeartData.autoTestSecond = 0;
+            sport_heart_waring = true;
+            if (sys_cb.gui_sleep_sta)
+            {
+                sys_cb.gui_need_wakeup = 1;
             }
         }
     }
