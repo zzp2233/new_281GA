@@ -359,6 +359,9 @@ compo_form_t *func_blood_oxygen_form_create(void)
     ute_module_bloodoxygen_test_last_info_t lastInfo;
     uteModuleBloodoxygenGetLastTestInfo(&lastInfo);
 
+    uint8_t oxygen_date[24];
+    uteModuleBloodoxygenGetTodayHistoryData(oxygen_date,24);///获取一天的血氧
+
     uint8_t oxygen_max;
     uint8_t oxygen_min;
     uint8_t oxygen_val = (lastInfo.lastValue == 255) ? 0 : lastInfo.lastValue;
@@ -538,8 +541,6 @@ compo_form_t *func_blood_oxygen_form_create(void)
     compo_picturebox_set_visible(picbox,!isWoking);
     compo_setid(picbox,COMPO_ID_PIC_CHART);
 
-    uint8_t oxygen_date[24];
-    uteModuleBloodoxygenGetTodayHistoryData(oxygen_date,24);///获取一天的血氧
 #if DATE_DEBUG
     for (int i=0; i<24; i++)
     {
