@@ -2424,6 +2424,7 @@ typedef struct f_sport_sub_run_t_
     bool        sport_less_time;
     bool        ble_is_connect;
     int         ble_connect_count;
+    bool        touch;
 } f_sport_sub_run_t;
 
 enum
@@ -7904,7 +7905,11 @@ static void func_sport_sub_run_process(void)
     if(tick_check_expire(f_sport_sub_run->tick1, 50))
     {
         compo_arc_t *arc = compo_getobj_byid(COMPO_ID_ARC_FINISH);
-        point_t point = ctp_get_sxy();
+        point_t point = {0};
+        if(f_sport_sub_run->touch)
+        {
+            point = ctp_get_sxy();
+        }
         if(abs_s(48 + 110 / 2 - point.x) < 110 && abs_s(110/2+294 - point.y) < 110 && f_sport_sub_run->touch_flag &&(f_sport_sub_run->page_num == PAGE_2))
         {
             compo_arc_set_visible(arc,true);
@@ -8001,6 +8006,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
                 f_sport_sub_run->touch_flag = true;
             }
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+            f_sport_sub_run->touch = true;
             if(page_type == HEART_ABOUT ||page_type == TARGET_REMIND || page_type == GPS_CONNECT)
             {
                 f_sport_sub_run->touch_flag = false;
@@ -8078,6 +8084,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
         case MSG_CTP_SHORT_RIGHT:
         case MSG_CTP_LONG_RIGHT:
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+            f_sport_sub_run->touch = false;
             if((msg == MSG_CTP_LONG_RIGHT) &&(page_type == HEART_ABOUT || page_type == TARGET_REMIND || page_type == GPS_CONNECT))
             {
                 extern bool sport_heart_waring;
