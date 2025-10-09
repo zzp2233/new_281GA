@@ -3142,7 +3142,7 @@ static compo_form_t *func_sport_sub_gps_connect_remind_form_create(u8 index)
             }
             else
             {
-                compo_textbox_set(txt_remind,"手机断连，无法计算距离");
+                compo_textbox_set(txt_remind,i18n[STR_PHONE_DIS_DISTANCE]);
             }
             break;
         case 1: //ble连接
@@ -3152,7 +3152,7 @@ static compo_form_t *func_sport_sub_gps_connect_remind_form_create(u8 index)
             }
             else
             {
-                compo_textbox_set(txt_remind,"手机已连接（定位成功之前将无法计算距离）");
+                compo_textbox_set(txt_remind,i18n[STR_PHONE_CONNECT_DISTANCE]);
             }
             break;
     }

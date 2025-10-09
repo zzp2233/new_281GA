@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-08 11:54:46
+*@date   2025-10-09 21:02:43
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -552,6 +552,9 @@ enum
     STR_MES_BUSIN, // Business
     STR_MES_OTHER, // 其他
     STR_FIND_DEVICE, // 找设备
+    STR_EQUESTRIAN, // 马术
+    STR_PHONE_DIS_DISTANCE, // 手机断连，无法计算距离
+    STR_PHONE_CONNECT_DISTANCE, // 手机已连接（定位成功之前将无法计算距离）
 };
 
 extern const char * const *i18n;
