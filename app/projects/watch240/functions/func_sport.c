@@ -738,7 +738,7 @@ static const compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM]
     {.vidx = SPORT_TYPE_STEP_TRAINING,          .str_idx = STR_STEPER,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_029STEPPING_BIN},
 #endif
 #if UTE_MODULE_SPORT_HORSE_RIDING_SUPPORT
-    {.vidx = SPORT_TYPE_HORSE_RIDING,           .str_idx = NULL,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_030HORSE_RIDING_BIN },
+    {.vidx = SPORT_TYPE_HORSE_RIDING,           .str_idx = STR_EQUESTRIAN,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_030HORSE_RIDING_BIN },
 #endif
 #if UTE_MODULE_SPORT_TAI_CHI_SUPPORT
     {.vidx = SPORT_TYPE_TAI_CHI,                .str_idx = STR_TAI_CHI,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_032TAI_CHI_BIN },
