@@ -832,57 +832,65 @@ static void func_wrist_card_click(void)
     {
         if (compo_id == ui_handle.wrist_all_card.id)              //全天翻腕
         {
-            if (uteModuleLiftWristIsOpen() == false)
+            rect_t play_rect = compo_cardbox_get_icon_absolute(cardbox, 0);
+            if (abs_s(pt.x - play_rect.x) * 2 <= (play_rect.wid + 20) && abs_s(pt.y - play_rect.y) * 2 <= (play_rect.hei + 20))
             {
-                //if (msgbox((char *)i18n[STR_WRIST_TIM_CTT], NULL, NULL, MSGBOX_MODE_BTN_OKCANCEL, MSGBOX_MSG_TYPE_NONE) == MSGBOX_RES_OK)
+                if (uteModuleLiftWristIsOpen() == false)
                 {
-                    uteModuleLiftWristSetOpenStatus(true);
-                    uteModuleLiftWristSetScheduled(false);
-                    uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_ALLDAY_OPEN);
+                    //if (msgbox((char *)i18n[STR_WRIST_TIM_CTT], NULL, NULL, MSGBOX_MODE_BTN_OKCANCEL, MSGBOX_MSG_TYPE_NONE) == MSGBOX_RES_OK)
+                    {
+                        uteModuleLiftWristSetOpenStatus(true);
+                        uteModuleLiftWristSetScheduled(false);
+                        uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_ALLDAY_OPEN);
+                    }
                 }
-            }
-            else
-            {
-                uteModuleLiftWristSetOpenStatus(false);
-                uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_CLOSE);
-            }
+                else
+                {
+                    uteModuleLiftWristSetOpenStatus(false);
+                    uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_CLOSE);
+                }
 #if 0//UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
-            if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_WRIST))
-            {
-                uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_WRIST);
-                uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
-            }
+                if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_WRIST))
+                {
+                    uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_WRIST);
+                    uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
+                }
 #endif
+            }
         }
         else if (compo_id == ui_handle.wrist_def_card.id)         //定时翻腕
         {
-            if (uteModuleLiftWristIsOpenScheduled() == false)
+            rect_t play_rect = compo_cardbox_get_icon_absolute(cardbox, 0);
+            if (abs_s(pt.x - play_rect.x) * 2 <= (play_rect.wid + 20) && abs_s(pt.y - play_rect.y) * 2 <= (play_rect.hei + 20))
             {
-                //if (msgbox((char *)i18n[STR_WRIST_TIM_CTT], NULL, NULL, MSGBOX_MODE_BTN_OKCANCEL, MSGBOX_MSG_TYPE_NONE) == MSGBOX_RES_OK)
+                if (uteModuleLiftWristIsOpenScheduled() == false)
                 {
-                    uteModuleLiftWristSetScheduled(true);
-                    uteModuleLiftWristSetOpenStatus(false);
-                    uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_SCHEDULED_OPEN);
+                    //if (msgbox((char *)i18n[STR_WRIST_TIM_CTT], NULL, NULL, MSGBOX_MODE_BTN_OKCANCEL, MSGBOX_MSG_TYPE_NONE) == MSGBOX_RES_OK)
+                    {
+                        uteModuleLiftWristSetScheduled(true);
+                        uteModuleLiftWristSetOpenStatus(false);
+                        uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_SCHEDULED_OPEN);
+                    }
                 }
-            }
-            else
-            {
-                uteModuleLiftWristSetScheduled(false);
-                uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_CLOSE);
-                //uteModuleNotDisturbScheduledSwitch();
-                uteModuleLiftWristSetTimeStatus(LIFT_WRIST_START_TIME);
-                uteModuleLiftWristSetTime(0x800);
-                uteModuleLiftWristSetTimeStatus(LIFT_WRIST_END_TIME);
-                uteModuleLiftWristSetTime(0x1600);
-                msg_enqueue(MSG_CHECK_LANGUAGE);//使用切换语言中断，重新刷新数据
-            }
+                else
+                {
+                    uteModuleLiftWristSetScheduled(false);
+                    uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_CLOSE);
+                    //uteModuleNotDisturbScheduledSwitch();
+                    uteModuleLiftWristSetTimeStatus(LIFT_WRIST_START_TIME);
+                    uteModuleLiftWristSetTime(0x800);
+                    uteModuleLiftWristSetTimeStatus(LIFT_WRIST_END_TIME);
+                    uteModuleLiftWristSetTime(0x1600);
+                    msg_enqueue(MSG_CHECK_LANGUAGE);//使用切换语言中断，重新刷新数据
+                }
 #if 0//UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
-            if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_WRIST))
-            {
-                uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_WRIST);
-                uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
-            }
+                if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_WRIST))
+                {
+                    uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_WRIST);
+                    uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
+                }
 #endif
+            }
         }
         else if (compo_id == ui_handle.wrist_start_time.id)      //开始时间
         {

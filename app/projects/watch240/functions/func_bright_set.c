@@ -261,8 +261,15 @@ void func_bright_set_icon_click(void)
             uteTaskGuiStartScreen(FUNC_SET_SUB_DOUSING, 0, __func__);
             break;
         case COMPO_ID_CLOCK_SWITCH:
-            uteModuleGuiCommonScreenSaverSetSwitch();
-            break;
+        {
+            compo_cardbox_t* card = compo_getobj_byid(compo_id);
+            rect_t play_rect = compo_cardbox_get_icon_absolute(card, 0);
+            if (abs_s(pt.x - play_rect.x) * 2 <= (play_rect.wid + 20) && abs_s(pt.y - play_rect.y) * 2 <= (play_rect.hei + 20))
+            {
+                uteModuleGuiCommonScreenSaverSetSwitch();
+            }
+        }
+        break;
         case COMPO_ID_CLOCK_STYLE:
             uteTaskGuiStartScreen(FUNC_CLOCK_SAVER_PREVIEW, 0, __func__);
             break;

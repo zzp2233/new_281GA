@@ -144,7 +144,12 @@ static void func_cover_screen_button_click(void)
     {
         if (compo_id == COMPO_CARD_1)
         {
-            uteModuleGuiCommonSetCoverDisplayOffSwitch(!uteModuleGuiCommonGetCoverDisplayOffSwitch());
+            compo_cardbox_t* card = compo_getobj_byid(compo_id);
+            rect_t play_rect = compo_cardbox_get_icon_absolute(card, 0);
+            if (abs_s(pt.x - play_rect.x) * 2 <= (play_rect.wid + 20) && abs_s(pt.y - play_rect.y) * 2 <= (play_rect.hei + 20))
+            {
+                uteModuleGuiCommonSetCoverDisplayOffSwitch(!uteModuleGuiCommonGetCoverDisplayOffSwitch());
+            }
         }
     }
 

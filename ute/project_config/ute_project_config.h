@@ -1887,9 +1887,14 @@
 #define UTE_MODULE_NEW_FACTORY_TEST_AGING_RING_VOLUME_LEVEL 12
 #endif
 
-/*! 新工厂模式使用旧老化测试 yin, 2025-06-28  */
+/*! 使用三种模式的老化测试 yin, 2025-06-28  */
 #ifndef UTE_MODULE_NEW_FACTORY_MODULE_USE_OLD_AGING_TEST
 #define UTE_MODULE_NEW_FACTORY_MODULE_USE_OLD_AGING_TEST 1
+#endif
+
+/*! 默认打开手动滑动多行文本到达底部后会自动返回顶部 yin, 2025-10-9  */
+#ifndef UTE_MODULE_TEXT_IS_DRAG_OFFSET_AUTO_BACK
+#define UTE_MODULE_TEXT_IS_DRAG_OFFSET_AUTO_BACK 1
 #endif
 
 /*! 咪头喇叭测试的时候，播放音量, 2022-06-15  */

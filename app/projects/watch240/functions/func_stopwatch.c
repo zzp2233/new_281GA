@@ -873,7 +873,7 @@ compo_form_t *func_stopwatch_form_create(void)
     compo_button_set_pos(btn, (sys_cb.stopwatch_total_msec == 0) ? GUI_SCREEN_CENTER_X : GUI_SCREEN_WIDTH*3/4-5,
                          GUI_SCREEN_HEIGHT - 40 - 24);
 
-    res_addr = (sys_cb.stopwatch_sta ? SART_MODE_COUNT_PIC : PAUSE_MODE_RESET_PIC);//复位/计次
+    res_addr = sys_cb.stopwatch_sta ? (sys_cb.stopwatch_rec_cnt < STOPWATCH_REC_NUM_MAX ? SART_MODE_COUNT_PIC : UI_BUF_I341001_27_MORE_STOPWATCH_GRAY_STOPWATCH_BIN) : PAUSE_MODE_RESET_PIC;//复位/计次
     btn = compo_button_create_page_by_image(frm,frm->page,res_addr);
     compo_setid(btn, COMPO_ID_BTN_RECORD_REST);
     compo_button_set_pos(btn, GUI_SCREEN_WIDTH/4+5,GUI_SCREEN_HEIGHT - 40 - 24);
