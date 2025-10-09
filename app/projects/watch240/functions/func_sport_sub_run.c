@@ -3089,11 +3089,10 @@ static compo_form_t *func_sport_sub_target_remind_form_create(u8 index)
     compo_textbox_t *txt_data = compo_textbox_create(frm,20);
     compo_textbox_t *txt_mess = compo_textbox_create(frm,20);
     memset(txt_buf,0,sizeof(txt_buf));
-    compo_textbox_set_font(txt_data, UI_BUF_0FONT_FONT_NUM_54_BIN);
+    compo_textbox_set_font(txt_data, UI_BUF_0FONT_FONT_NUM_64_BIN);
     compo_textbox_set_align_center(txt_data, false);
-    compo_textbox_set_location(txt_data,105,245 + 76 / 2, 180, 90);
-
-    compo_textbox_set_location(txt_mess,GUI_SCREEN_CENTER_X,360 + 48 / 2, 340, 48);
+    compo_textbox_set_location(txt_data,100,196 + 76 / 2 + 20, 180, 90);
+    compo_textbox_set_location(txt_mess,GUI_SCREEN_CENTER_X,357 + 48 / 2, 340, 48);
     compo_textbox_set_forecolor(txt_mess,make_color(0x66,0x66,0x66));
 
     switch(index)
@@ -3103,16 +3102,12 @@ static compo_form_t *func_sport_sub_target_remind_form_create(u8 index)
             snprintf(txt_buf, sizeof(txt_buf), "%d", heart_value);
             compo_textbox_set(txt_data, txt_buf);
             area_t leng_size = widget_text_get_area(txt_data->txt);
-
-            compo_textbox_set_location(txt_uint,115 +leng_size.wid,276 + 76 / 2, 180, 40);
+            compo_textbox_set_location(txt_uint,123 +leng_size.wid,238 + 76 / 2, 130, 40);
             compo_textbox_set(txt_uint, i18n[STR_PER_MINUTE]);
-            area_t leng_size_uint = widget_text_get_area(txt_uint->txt);
 
-            u16 totolWid = leng_size.wid + leng_size_uint.wid;  //重新调整文本位置
-            compo_textbox_set_location(txt_data, (GUI_SCREEN_WIDTH - totolWid)/2, 245 + 76 / 2, 180, 90);
-            compo_textbox_set_location(txt_uint, 10 + (GUI_SCREEN_WIDTH - totolWid)/2 + leng_size.wid, 276 + 76 / 2, 180, 40);
-
-            compo_textbox_set(txt_mess, i18n[STR_HEART_HIGHT]);
+            memset(txt_buf,0,sizeof(txt_buf));
+            snprintf(txt_buf, sizeof(txt_buf), "%s%c", i18n[STR_HEART_HIGHT],'!');
+            compo_textbox_set(txt_mess, txt_buf);
             compo_textbox_set_forecolor(txt_mess,make_color(0xf9,0x34,0x34));
         }
         break;

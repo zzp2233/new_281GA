@@ -261,10 +261,10 @@ static compo_form_t *func_sport_sub_fail_wear_form_create(void)
 
     compo_picturebox_t *pic;
     pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_2_MOTION_TARGET_ICON_BIN);
-    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 66 + 180 / 2);
+    compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 70 + 180 / 2);
 
     compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_WEAR_DETECTION]));/// 数据
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,265 + 150 / 2,330,150);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,250 + 150 / 2,330,150);
     compo_textbox_set_multiline(textbox,true);
     compo_textbox_set(textbox,i18n[STR_WEAR_DETECTION]);
     page_type = FAIL_WEAR;
