@@ -124,10 +124,16 @@ void uteModuleWeatherGetData(ute_module_weather_data_t *data)
         if (time.hour > uteModuleWeatherData.currHour)//must bigger than the sync hour
         {
             index = time.hour - uteModuleWeatherData.currHour - 1;
-            uteModuleWeatherData.fristDayCurrTemperature = uteModuleWeatherData.hourTemperature[index];
-            uteModuleWeatherData.fristDayWeatherHumidity = uteModuleWeatherData.hourHumidity[index];
-            uteModuleWeatherData.fristDayWeatherUltraviolet = uteModuleWeatherData.hourUltraviolet[index];
-            uteModuleWeatherData.DayWeather[0] = uteModuleWeatherData.hourWeather[index];
+            // 检查小时天气数据是否有效，只有有效时才更新当前天气
+            if (uteModuleWeatherData.hourTemperature[index] != 0xFF)
+                uteModuleWeatherData.fristDayCurrTemperature = uteModuleWeatherData.hourTemperature[index];
+            if (uteModuleWeatherData.hourHumidity[index] != 0xFF)
+                uteModuleWeatherData.fristDayWeatherHumidity = uteModuleWeatherData.hourHumidity[index];
+            if (uteModuleWeatherData.hourUltraviolet[index] != 0xFF)
+                uteModuleWeatherData.fristDayWeatherUltraviolet = uteModuleWeatherData.hourUltraviolet[index];
+            if (uteModuleWeatherData.hourWeather[index] != 0xFF)
+                uteModuleWeatherData.DayWeather[0] = uteModuleWeatherData.hourWeather[index];
+
             if (uteModuleWeatherData.fristDayCurrTemperature < uteModuleWeatherData.dayTemperatureMin[0])
                 uteModuleWeatherData.fristDayCurrTemperature = uteModuleWeatherData.dayTemperatureMin[0];
             if (uteModuleWeatherData.fristDayCurrTemperature > uteModuleWeatherData.dayTemperatureMax[0])
@@ -141,10 +147,16 @@ void uteModuleWeatherGetData(ute_module_weather_data_t *data)
             index = 23 - uteModuleWeatherData.currHour + time.hour;
             if (index < 24)
             {
-                uteModuleWeatherData.fristDayCurrTemperature = uteModuleWeatherData.hourTemperature[index];
-                uteModuleWeatherData.fristDayWeatherHumidity = uteModuleWeatherData.hourHumidity[index];
-                uteModuleWeatherData.fristDayWeatherUltraviolet = uteModuleWeatherData.hourUltraviolet[index];
-                uteModuleWeatherData.DayWeather[0] = uteModuleWeatherData.hourWeather[index];
+                // 检查小时天气数据是否有效，只有有效时才更新当前天气
+                if (uteModuleWeatherData.hourTemperature[index] != 0xFF)
+                    uteModuleWeatherData.fristDayCurrTemperature = uteModuleWeatherData.hourTemperature[index];
+                if (uteModuleWeatherData.hourHumidity[index] != 0xFF)
+                    uteModuleWeatherData.fristDayWeatherHumidity = uteModuleWeatherData.hourHumidity[index];
+                if (uteModuleWeatherData.hourUltraviolet[index] != 0xFF)
+                    uteModuleWeatherData.fristDayWeatherUltraviolet = uteModuleWeatherData.hourUltraviolet[index];
+                if (uteModuleWeatherData.hourWeather[index] != 0xFF)
+                    uteModuleWeatherData.DayWeather[0] = uteModuleWeatherData.hourWeather[index];
+
                 if (uteModuleWeatherData.fristDayCurrTemperature < uteModuleWeatherData.dayTemperatureMin[0])
                     uteModuleWeatherData.fristDayCurrTemperature = uteModuleWeatherData.dayTemperatureMin[0];
                 if (uteModuleWeatherData.fristDayCurrTemperature > uteModuleWeatherData.dayTemperatureMax[0])

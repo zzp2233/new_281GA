@@ -268,7 +268,12 @@ void hfp_hf_call_notice(uint32_t evt)
                 bt_pbap_connect();
             }
             printf("===>>> InComing, is 3way:%d\n", hfp_hf_check_is_3way());
-            uteModuleCallSetBeforeCallStatus(1);
+#if !UTE_BT_CALL_THREE_WAY_SUPPORT
+            if (!hfp_hf_check_is_3way())
+#endif
+            {
+                uteModuleCallSetBeforeCallStatus(1);
+            }
             bsp_call_mgr_send(CALL_MGR_BT_INCOM);
             break;
         case BT_NOTICE_OUTGOING:
@@ -277,12 +282,17 @@ void hfp_hf_call_notice(uint32_t evt)
                 bt_pbap_connect();
             }
             printf("===>>> OutGoing, is 3way:%d\n", hfp_hf_check_is_3way());
-            uteModuleCallSetBeforeCallStatus(0);
+#if !UTE_BT_CALL_THREE_WAY_SUPPORT
+            if (!hfp_hf_check_is_3way())
+#endif
+            {
+                uteModuleCallSetBeforeCallStatus(0);
+            }
+
             bsp_call_mgr_send(CALL_MGR_BT_OUTGO);
             break;
         case BT_NOTICE_INCALL:
             printf("===>>> InCall,   is 3way:%d\n", hfp_hf_check_is_3way());
-            uteModuleCallResetCallingTimeSecond();
 #if CALL_MGR_EN
             bt_cb.incall_flag = 1;
 #endif
@@ -311,7 +321,13 @@ void hfp_hf_call_notice(uint32_t evt)
         case BT_NOTICE_CALL_NUMBER:
         {
             const char *last_number = hfp_get_last_call_number(0);
-            printf("===>>> Number: %s\n", last_number);
+            printf("===>>> Number: %s, is 3way:%d\n", last_number, hfp_hf_check_is_3way());
+#if !UTE_BT_CALL_THREE_WAY_SUPPORT
+            if (hfp_hf_check_is_3way())
+            {
+                break;
+            }
+#endif
             uteModuleCallSetContactsNumberAndName((uint8_t *)last_number, strlen(last_number), NULL, 0);
             if (strlen(sys_cb.pbap_result_Name) == 0)
             {
