@@ -114,7 +114,6 @@ static compo_form_t* set_time_list_creat(void)
     char txt_buf[20];
     int txt_data[5];
     int set_time = uteModuleSportTargetGetTimeGoal() / 60 - 10;
-    printf("set_time %d\n",set_time);
     ///设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[STR_CUSTOM_TIME]);
