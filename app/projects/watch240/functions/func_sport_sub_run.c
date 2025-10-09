@@ -2321,7 +2321,7 @@ static void func_sport_sub_run_exit_data(void)
 }
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-bool sport_run_page = false;
+bool sport_run_page = true;
 static const u32 heart_pic_line[] =
 {
     UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_HEART_RATE_ZONES_00_BIN,
