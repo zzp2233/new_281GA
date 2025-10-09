@@ -353,10 +353,10 @@ static void func_sport_history_button_click(void)
             if(listbox->mcb != NULL)
             {
                 func_free(listbox->mcb);
-                listbox->mcb = NULL;
             }
             compo_form_destroy(func_cb.frm_main);
             func_cb.frm_main = func_sport_history_summary_form_create();
+            listbox->mcb = NULL;
             return;
     }
 
@@ -447,13 +447,10 @@ static void func_sport_history_exit(void)
     sport_history_t *sport_history = (sport_history_t *)func_cb.f_cb;
     func_cb.last = FUNC_SPORT_HISTORY;
     uteModuleSportsHistoryRecordSetIsHistoryRecordData(false);
-    if(sport_history != NULL && sport_history->listbox != NULL)  // 空指针保护
+    if(sport_history->listbox->mcb != NULL)
     {
-        if(sport_history->listbox->mcb != NULL)
-        {
-            func_free(sport_history->listbox->mcb);
-            sport_history->listbox->mcb = NULL;
-        }
+        func_free(sport_history->listbox->mcb);
+        sport_history->listbox->mcb = NULL;
     }
 }
 #else
