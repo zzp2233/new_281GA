@@ -1066,6 +1066,7 @@ compo_form_t *func_bt_call_form_create(void)
 
     compo_textbox_t *time_txt = compo_textbox_create(frm, 10);
     compo_textbox_set_location(time_txt, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y/1.5+GUI_SCREEN_CENTER_Y/6+16, GUI_SCREEN_WIDTH/1.2, widget_text_get_max_height());
+    compo_textbox_set(time_txt, "00:00");
     compo_setid(time_txt, COMPO_ID_TXT_TIME);
     compo_textbox_set_forecolor(time_txt, COLOR_WHITE);
 
