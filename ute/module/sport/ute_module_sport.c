@@ -10670,9 +10670,7 @@ void uteModuleSportMoreSportsCalcSpaceSize(void)
 #endif
     if (/*dirInfo->filesCnt*/recordCnt >= UTE_MODULE_SPORT_MORE_SPORTS_DATA_MAX_CNT)
     {
-        printf("line %d ,uteModuleSportGetMemoryFullType() = %d\n",__LINE__,uteModuleSportGetMemoryFullType());
         uteModuleSportSetMemoryFullType(FULL_TYPE_MAX_NUM);
-        printf("line %d ,uteModuleSportGetMemoryFullType() = %d\n",__LINE__,uteModuleSportGetMemoryFullType());
     }
     else if (dirInfo->totalSize >= 198 * 1024)//todo
     {
