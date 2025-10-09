@@ -3893,9 +3893,12 @@ void uteModuleSportMoreSportsHeartDataHandler(void)
         {
             uteModuleSprotData.moreSportData.saveData.minHeartRate = heart;
         }
-        uteModuleSprotData.moreSportData.heartTotalSum += heart;
-        uteModuleSprotData.moreSportData.heartTotalCnt ++;
-        uteModuleSprotData.moreSportData.saveData.avgHeartRate = uteModuleSprotData.moreSportData.heartTotalSum / uteModuleSprotData.moreSportData.heartTotalCnt;
+        if (heart > 0)
+        {
+            uteModuleSprotData.moreSportData.heartTotalSum += heart;
+            uteModuleSprotData.moreSportData.heartTotalCnt ++;
+            uteModuleSprotData.moreSportData.saveData.avgHeartRate = uteModuleSprotData.moreSportData.heartTotalSum / uteModuleSprotData.moreSportData.heartTotalCnt;
+        }
         uteModulePlatformGiveMutex(uteModuleSprotMute);
     }
     if (uteModuleSprotData.moreSportData.status != ALL_SPORT_STATUS_PAUSE)
@@ -4420,6 +4423,7 @@ void uteModuleSportStartMoreSportsMsgHandler(uint32_t param)
     uteModuleSprotData.dailyActivity.sportChangeHourKcal = 0;
     uteModuleSprotData.moreSportData.heartTotalSum = 0;
     uteModuleSprotData.moreSportData.heartTotalCnt = 0;
+    uteModuleSprotData.moreSportData.saveData.avgHeartRate = 0;
 #if UTE_SPORTS_HEART_MAX_MIN_WARNING_NOTIFY_SUPPORT
     uteModuleHeartSetSportHeartWaringSecond(0);
     uteModuleHeartSetSportHeartWaringIsFristHasNotify(false);
