@@ -642,13 +642,13 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     snprintf(tmp, sizeof(tmp), "%02d:%02d", hour, uteModuleSystemtimeGetAlarmMin(index));
                     compo_cardbox_text_set_font(card, 1, UI_BUF_0FONT_FONT_NUM_38_BIN);
                     compo_cardbox_text_set_align_center(card, 1, false);
-                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 65-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_height());
+                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 65-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_max_height());
                     compo_cardbox_text_set(card, 1, tmp);
 
                     memset(tmp,0,sizeof(tmp));
                     snprintf(tmp, sizeof(tmp), "%s", clock_time.am_pm ? (clock_time.am_pm ==1 ? i18n[STR_AM] : i18n[STR_PM]) : " ");
                     compo_cardbox_text_set_align_center(card, 3, false);
-                    compo_cardbox_text_set_location(card, 3, 28-CARD_WIDTH/2 + 100, 65-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_height());
+                    compo_cardbox_text_set_location(card, 3, 28-CARD_WIDTH/2 + 100, 65-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_max_height());
                     compo_cardbox_text_set(card, 3, tmp);
                 }
                 else
@@ -657,7 +657,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     memset(tmp, 0, sizeof(tmp));
                     snprintf(tmp, sizeof(tmp), i18n[STR_NO_CLOCK]);
                     compo_cardbox_text_set_align_center(card, 1, false);
-                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 65-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_height());
+                    compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, 65-CARD_HEIGHT/2, CARD_WIDTH/2, uteModuleSystemtimeGetAlarmTotalCnt() ? 38 : widget_text_get_max_height());
                     compo_cardbox_text_set(card, 1, tmp);
                     compo_cardbox_text_set(card, 3, NULL);
                 }
@@ -889,7 +889,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set(card, 4, i18n[weather_list[index]]);
                 area_t area_css = widget_text_get_area(card->text[4]);
                 u8 move_x = (area_css.wid < 40) ?  15 : 0;
-                compo_cardbox_text_set_location(card, 4, 250 - CARD_WIDTH/2 - move_x, 132-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_height());
+                compo_cardbox_text_set_location(card, 4, 250 - CARD_WIDTH/2 - move_x, 140-CARD_HEIGHT/2, CARD_WIDTH/2, widget_text_get_max_height());
                 if (area_css.wid > CARD_WIDTH/2)
                 {
                     widget_text_set_right_align(card->text[4], false);
@@ -1235,7 +1235,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     }
                     for(int i=1; i<5; i++)
                     {
-                        compo_cardbox_text_set_location(card, i, 17+68/2+80*(i-1)-CARD_WIDTH/2, 71+68/2-CARD_HEIGHT/2, 68, widget_text_get_height());
+                        compo_cardbox_text_set_location(card, i, 17+68/2+80*(i-1)-CARD_WIDTH/2, 71+68/2-CARD_HEIGHT/2, 68, widget_text_get_max_height());
                         compo_cardbox_text_set(card, i, NULL);
                     }
                     compo_cardbox_icon_set_location(card, 1, 18 + 68/2-CARD_WIDTH/2, 72+68/2-CARD_HEIGHT/2, 68, 68);

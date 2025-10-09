@@ -1,6 +1,7 @@
 #include "include.h"
 #include "func_cover.h"
 #include "ute_project_config.h"
+#include "ute_module_localRingtone.h"
 #include "ute_drv_battery_common.h"
 #include "ute_drv_motor.h"
 #include "ute_module_message.h"
@@ -1639,33 +1640,23 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 if (data_len)
                 {
                     txt_msg = compo_textbox_create(frm, data_len);
-                    compo_textbox_set_location(txt_msg, data_len,
+                    compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
                                                174 + 124 / 2,
                                                GUI_SCREEN_WIDTH, 124); // 调整文本位置
-                    compo_textbox_set_multiline(txt_msg, str_buff);
+                    compo_textbox_set_multiline(txt_msg, true);
                     compo_textbox_set_forecolor(txt_msg, make_color(0x66, 0x66, 0x66));
                     widget_text_set_ellipsis(txt_msg->txt, false);
                     compo_textbox_set(txt_msg, str_buff);
 
-                    txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
-                    compo_textbox_set_location(txt_msg, 274,
-                                               114 + 48 / 2,
-                                               120, 50); // 调整文本位置
-                    compo_textbox_set_forecolor(txt_msg, make_color(0x66, 0x66, 0x66));
-                    compo_textbox_set_align_center(txt_msg, false);
+//                    txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
+//                    compo_textbox_set_location(txt_msg, 274,
+//                                               114 + 48 / 2,
+//                                               120, 50); // 调整文本位置
+//                    compo_textbox_set_forecolor(txt_msg, make_color(0x66, 0x66, 0x66));
+//                    compo_textbox_set_align_center(txt_msg, false);
                 }
-                else
-                {
-                    txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
-                    compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
-                                               206 + 48 / 2,
-                                               GUI_SCREEN_WIDTH, 50);              //调整文本位置
-                    compo_textbox_set_forecolor(txt_msg,make_color(0xff,0xff,0xff));
-                    compo_textbox_set_align_center(txt_msg,true);
-                }
-                compo_textbox_set(txt_msg, msg);//上下午
 
-                if(txt_msg != NULL)
+                //if(txt_msg != NULL)
                 {
                     u8 index = ute_moduleSystemtimeAlarmGetLabel(uteModuleSystemtimeGetAlarmRingIndex());//标签接口
                     txt_msg = compo_textbox_create(frm, strlen(i18n[label[index]]));
@@ -1677,9 +1668,21 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
 
                 //title
                 compo_textbox_t *txt_title = compo_textbox_create(frm, 10);   //创建文本
-                compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X, data_len ? (100 + 64 / 2 + 20) :(113 + 64 / 2 + 20));
+                compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X, data_len ? (100 + 64 / 2 + 20) : (113 + 64 / 2 + 20));
                 compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_64_BIN);
                 compo_textbox_set(txt_title, title);
+                //printf("alarm time = %s\n", title);
+
+                if (msg != NULL)
+                {
+                    txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
+                    compo_textbox_set_location(txt_msg, 8 + GUI_SCREEN_CENTER_X + widget_text_get_area(txt_title->txt).wid/2,
+                                               data_len ? (94 + 64 / 2 + 20) : (107 + 64 / 2 + 20),
+                                               100, 50);              //调整文本位置
+                    compo_textbox_set_forecolor(txt_msg, make_color(0xff,0xff,0xff));
+                    compo_textbox_set_align_center(txt_msg, false);
+                    compo_textbox_set(txt_msg, msg);//上下午
+                }
             }
 #if APP_CUSTOM_REMIND_SETTING_SUPPORT
             else if (sys_cb.cover_index == REMIND_COVER_PRAY)
@@ -1689,6 +1692,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 char str_buff[20] = {0};
                 ute_module_systemtime_custom_remind_t RemindData;
                 uteModuleSystemtimeGetRemindData(&RemindData);
+                extern uint8_t uteModuleScreenGetRemindSettingIndex(void);
                 uint8_t RemindIndex = uteModuleScreenGetRemindSettingIndex();
                 uint8_t hour_num = 0, min_num = 0, type = 0;
                 ute_module_systemtime_time_t time;
@@ -1934,7 +1938,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             }
             else
             {
-                if (sys_cb.cover_index = REMIND_COVER_HEALTH_SEDENTARY)
+                if (sys_cb.cover_index == REMIND_COVER_HEALTH_SEDENTARY)
                 {
                     uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
                 }
