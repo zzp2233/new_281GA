@@ -568,12 +568,12 @@ compo_form_t *func_tetris_form_create(void)
 
     //总分数
     f_tetris->total_score = 0;
-    cardbox = compo_cardbox_create(frm, 0, 2, 4, 130, 50);
+    cardbox = compo_cardbox_create(frm, 0, 2, 4, 140, 50);
     compo_setid(cardbox, COMPO_ID_CARDBOX_TOTAL_SCORE);
     memset(str_buff,0,sizeof(str_buff));
     snprintf(str_buff,sizeof(str_buff),"%d",f_tetris->total_score);
     compo_cardbox_text_set(cardbox, 0, str_buff);
-    compo_cardbox_text_set_location(cardbox, 0, 0, -7, 80, 46);
+    compo_cardbox_text_set_location(cardbox, 0, 0, -7, 140, 50);
     compo_cardbox_set_pos(cardbox, 262 + 100 / 2, 235 + 66 / 2);
     compo_cardbox_set_visible(cardbox,1);
     tetris_set_score_max(sys_cb.max_score);

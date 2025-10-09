@@ -8436,7 +8436,7 @@ uint8_t uteModuleSportGetCurrSportShowDataType(uint8_t type)
     else if (sportType == SPORT_TYPE_TREADMILL
 #if UTE_MODULE_SPORT_HUNDRED_SUPPORT
              || sportType == SPORT_TYPE_INDOOR_WALK
-             //|| sportType == SPORT_TYPE_INDOOR_RUN
+             || sportType == SPORT_TYPE_INDOOR_RUN
              //|| sportType == SPORT_TYPE_STEP_TRAINING
              //|| sportType == SPORT_TYPE_PARKOUR
 #endif

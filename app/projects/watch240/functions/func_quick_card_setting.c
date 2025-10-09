@@ -615,8 +615,6 @@ static void func_card_setting_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_card_setting_t));
 
-    func_cb.frm_main = func_quick_card_setting_form_create();
-
     f_card_setting_t *f_card_setting = (f_card_setting_t*)func_cb.f_cb;
     ute_personal_info_t personal;
     uteApplicationCommonGetPersonalInfo(&personal);
@@ -634,16 +632,6 @@ static void func_card_setting_enter(void)
     {
         miniTotalCnt = CARD_SETTING_ITEM_CNT;
     }
-    f_card_setting->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
-    page_move_info_t info =
-    {
-        .title_used = true,
-        .page_size = personal.isMan ? 1260 : 1360,
-        .page_count = 1,
-        .quick_jump_perc = 80,
-    };
-    compo_page_move_init(f_card_setting->ptm, func_cb.frm_main->page_body, &info);
-    f_card_setting->touch_flag = true;
 
     card_str_t result[CARD_SETTING_ITEM_CNT];  // 栈分配，避免 malloc
     if (ui_init_flag == false)
@@ -668,11 +656,22 @@ static void func_card_setting_enter(void)
 
     for(int i=0; i<miniTotalCnt; i++)
     {
-//        printf("[%d,%d] ",result[i].str_id, result[i].func_sta);
+//        printf("[%d,%d]\n",result[i].str_id, result[i].func_sta);
         card_info.card_str_sta[i].func_sta = result[i].func_sta;
         card_info.card_str_sta[i].str_id = result[i].str_id;
     }
-//    printf("\n");
+
+    func_cb.frm_main = func_quick_card_setting_form_create();
+    f_card_setting->ptm = (page_tp_move_t *)func_zalloc(sizeof(page_tp_move_t));
+    page_move_info_t info =
+    {
+        .title_used = true,
+        .page_size = personal.isMan ? 1260 : 1360,
+        .page_count = 1,
+        .quick_jump_perc = 80,
+    };
+    compo_page_move_init(f_card_setting->ptm, func_cb.frm_main->page_body, &info);
+    f_card_setting->touch_flag = true;
 }
 
 static void func_card_setting_exit(void)
