@@ -755,7 +755,14 @@ static void compo_set_roll(compo_roll_cb_t *rcb, widget_text_t *txt, bool multil
                 rcb->sta = COMPO_ROLL_STA_IDLE;
                 if (multiline)
                 {
+#if UTE_MODULE_TEXT_IS_DRAG_OFFSET_AUTO_BACK
+                    if (!rcb->is_drag)
+                    {
+                        rcb->offset = 0;
+                    }
+#else
                     rcb->offset = 0;
+#endif
                     widget_text_set_client(txt, client_x, rcb->offset);
                 }
                 else

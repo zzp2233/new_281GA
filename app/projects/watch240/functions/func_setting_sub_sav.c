@@ -672,25 +672,39 @@ static void func_sav_button_click(void)
     switch(compo_id)
     {
         case COMPO_ID_SAV:
-            uteModuleCallChangeEntertranmentVoiceSwitchStatus();
-            break;
+        {
+            compo_cardbox_t* card = compo_getobj_byid(compo_id);
+            rect_t play_rect = compo_cardbox_get_icon_absolute(card, 0);
+            if (abs_s(pt.x - play_rect.x) * 2 <= (play_rect.wid + 20) && abs_s(pt.y - play_rect.y) * 2 <= (play_rect.hei + 20))
+            {
+                uteModuleCallChangeEntertranmentVoiceSwitchStatus();
+            }
+        }
+        break;
         case COMPO_ID_MUTE:
-            if(uteModuleLocalRingtoneGetMuteStatus())
+        {
+            compo_cardbox_t* card = compo_getobj_byid(compo_id);
+            rect_t play_rect = compo_cardbox_get_icon_absolute(card, 0);
+            if (abs_s(pt.x - play_rect.x) * 2 <= (play_rect.wid + 20) && abs_s(pt.y - play_rect.y) * 2 <= (play_rect.hei + 20))
             {
-                uteModuleLocalRingtoneSetMuteStatus(false,true);
-            }
-            else
-            {
-                uteModuleLocalRingtoneSetMuteStatus(true,true);
-            }
+                if(uteModuleLocalRingtoneGetMuteStatus())
+                {
+                    uteModuleLocalRingtoneSetMuteStatus(false,true);
+                }
+                else
+                {
+                    uteModuleLocalRingtoneSetMuteStatus(true,true);
+                }
 #if 0//UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
-            if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_MUTE))
-            {
-                uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_MUTE);
-                uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
-            }
+                if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_MUTE))
+                {
+                    uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_MUTE);
+                    uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
+                }
 #endif
-            break;
+            }
+        }
+        break;
 #if UTE_MODULE_SCREENS_MOTOR_GRADE_SUPPORT
         case COMPO_ID_MOTOR_GRADE:
             uteTaskGuiStartScreen(FUNC_MOTOR_GRADE, 0, __func__);

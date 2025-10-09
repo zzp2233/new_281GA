@@ -2938,53 +2938,61 @@ static void func_disturd_card_click(void)
     {
         if (compo_id == ui_handle.disturd_all_card.id)              //全天勿扰
         {
-            if (sys_cb.disturd_adl == 0)
+            rect_t play_rect = compo_cardbox_get_icon_absolute(cardbox, 0);
+            if (abs_s(pt.x - play_rect.x) * 2 <= (play_rect.wid + 20) && abs_s(pt.y - play_rect.y) * 2 <= (play_rect.hei + 20))
             {
-                if (msgbox((char *)i18n[STR_DISTURD_TIM_CTT], NULL, NULL, MSGBOX_MODE_BTN_YESNO, MSGBOX_MSG_TYPE_NONE) == MSGBOX_RES_OK)
+                if (sys_cb.disturd_adl == 0)
                 {
-                    if (sys_cb.disturd_tim)
+                    if (msgbox((char *)i18n[STR_DISTURD_TIM_CTT], NULL, NULL, MSGBOX_MODE_BTN_YESNO, MSGBOX_MSG_TYPE_NONE) == MSGBOX_RES_OK)
                     {
-                        uteModuleNotDisturbScheduledSwitch();
+                        if (sys_cb.disturd_tim)
+                        {
+                            uteModuleNotDisturbScheduledSwitch();
+                        }
+                        sys_cb.disturd_adl = 1;
+                        sys_cb.disturd_tim = 0;
+                        scheduleOldState = 0;
+                        uteModuleNotDisturbAllDaySwitch();
                     }
-                    sys_cb.disturd_adl = 1;
-                    sys_cb.disturd_tim = 0;
-                    scheduleOldState = 0;
+                }
+                else
+                {
+                    sys_cb.disturd_adl = 0;
                     uteModuleNotDisturbAllDaySwitch();
                 }
-            }
-            else
-            {
-                sys_cb.disturd_adl = 0;
-                uteModuleNotDisturbAllDaySwitch();
             }
         }
         else if (compo_id == ui_handle.disturd_def_card.id)         //定时勿扰
         {
-            if (sys_cb.disturd_tim == 0)
+            rect_t play_rect = compo_cardbox_get_icon_absolute(cardbox, 0);
+            if (abs_s(pt.x - play_rect.x) * 2 <= (play_rect.wid + 20) && abs_s(pt.y - play_rect.y) * 2 <= (play_rect.hei + 20))
             {
-                if (msgbox((char *)i18n[STR_DISTURD_TIM_CTT], NULL, NULL, MSGBOX_MODE_BTN_YESNO, MSGBOX_MSG_TYPE_NONE) == MSGBOX_RES_OK)
+                if (sys_cb.disturd_tim == 0)
                 {
-                    if (sys_cb.disturd_adl)
+                    if (msgbox((char *)i18n[STR_DISTURD_TIM_CTT], NULL, NULL, MSGBOX_MODE_BTN_YESNO, MSGBOX_MSG_TYPE_NONE) == MSGBOX_RES_OK)
                     {
-                        uteModuleNotDisturbAllDaySwitch();
+                        if (sys_cb.disturd_adl)
+                        {
+                            uteModuleNotDisturbAllDaySwitch();
+                        }
+                        sys_cb.disturd_tim = 1;
+                        sys_cb.disturd_adl = 0;
+                        scheduleOldState = 1;
+                        uteModuleNotDisturbScheduledSwitch();
                     }
-                    sys_cb.disturd_tim = 1;
-                    sys_cb.disturd_adl = 0;
-                    scheduleOldState = 1;
-                    uteModuleNotDisturbScheduledSwitch();
                 }
-            }
-            else
-            {
-                sys_cb.disturd_tim = 0;
-                uteModuleNotDisturbScheduledSwitch();
-                uteModuleNotDisturbSetTimeStatus(NOT_DISTURB_START_TIME);
-                uteModuleNotDisturbSetTime(22*60);
-                uteModuleNotDisturbSetTimeStatus(NOT_DISTURB_END_TIME);
-                uteModuleNotDisturbSetTime(8*60);
-                sys_cb.disturd_start_time_sec = uteModuleNotDisturbGetTime(NOT_DISTURB_START_TIME) * 60;
-                sys_cb.disturd_end_time_sec = uteModuleNotDisturbGetTime(NOT_DISTURB_END_TIME) * 60;
-                msg_enqueue(MSG_CHECK_LANGUAGE);//使用切换语言中断，重新刷新数据
+                else
+                {
+                    sys_cb.disturd_tim = 0;
+                    uteModuleNotDisturbScheduledSwitch();
+                    uteModuleNotDisturbSetTimeStatus(NOT_DISTURB_START_TIME);
+                    uteModuleNotDisturbSetTime(22*60);
+                    uteModuleNotDisturbSetTimeStatus(NOT_DISTURB_END_TIME);
+                    uteModuleNotDisturbSetTime(8*60);
+                    sys_cb.disturd_start_time_sec = uteModuleNotDisturbGetTime(NOT_DISTURB_START_TIME) * 60;
+                    sys_cb.disturd_end_time_sec = uteModuleNotDisturbGetTime(NOT_DISTURB_END_TIME) * 60;
+                    msg_enqueue(MSG_CHECK_LANGUAGE);//使用切换语言中断，重新刷新数据
+                }
             }
         }
         else if (compo_id == ui_handle.disturd_start_time.id)      //开始时间
