@@ -151,7 +151,7 @@ void get_sport_history_time(u8 i,char *txt)
 
 void get_sport_history_uint(u8 i,char *txt)
 {
-    char txt_buf[20];
+    char txt_buf[30];
     u8 mode = sportsHistoryRecordData.oneHistoryRecordData[i].sportsType;
     int txt_index = (uteModuleSportGetCurrSportShowDataType(mode)!= NO_DATA) ? STR_KM :STR_KCAL;
     memset(txt_buf,0,sizeof(txt_buf));
@@ -161,7 +161,7 @@ void get_sport_history_uint(u8 i,char *txt)
 
 void get_sport_history_pm(u8 i,char *txt)
 {
-    char txt_buf[20];
+    char txt_buf[30];
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
     if(sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.day == time.day)
@@ -180,7 +180,7 @@ void get_sport_history_pm(u8 i,char *txt)
 
 compo_form_t *func_sport_history_data_form_create(void)
 {
-    char txt_buf[20];
+    char txt_buf[30];
     //新建窗体和背景
     compo_form_t *frm = compo_form_create(true);
     ///设置标题栏
