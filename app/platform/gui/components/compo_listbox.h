@@ -141,6 +141,8 @@ typedef struct compo_listbox_t_
     widget_icon_t *item_icon[LISTBOX_ITEM_CNT];
     widget_text_t *item_text[LISTBOX_ITEM_CNT];
     widget_text_t *item_text2[LISTBOX_ITEM_CNT];
+    widget_text_t *item_text3[LISTBOX_ITEM_CNT];
+    widget_text_t *item_text4[LISTBOX_ITEM_CNT];
     widget_icon_t *item_icon2[LISTBOX_ITEM_CNT];
     compo_roll_cb_t roll_cb[LISTBOX_ITEM_CNT];
     compo_roll_cb_t roll_cb2[LISTBOX_ITEM_CNT];

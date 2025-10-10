@@ -67,6 +67,14 @@ compo_listbox_t *compo_listbox_create(compo_form_t *frm, u32 style)
         listbox->item_text[i] = item_text;
         listbox->item_text2[i] = item_text2;
         listbox->item_icon2[i] = item_icon2;
+
+        if(style == COMPO_LISTBOX_STYLE_SPORT_HISTORY_LIST)
+        {
+            widget_text_t *item_text3 = widget_text_create(item_page, 10);
+            widget_text_t *item_text4 = widget_text_create(item_page, 10);
+            listbox->item_text3[i] = item_text3;
+            listbox->item_text4[i] = item_text4;
+        }
     }
 
     switch (style)
@@ -561,6 +569,21 @@ void compo_listbox_update(compo_listbox_t *listbox)
                 widget_text_set_font(listbox->item_text2[i], UI_BUF_0FONT_FONT_NUM_28_BIN);
                 widget_text_set(listbox->item_text2[i],text_box);
 
+                area_t leng_size = widget_text_get_area(listbox->item_text[i]);
+                memset(text_box,0,sizeof(text_box));
+                extern void get_sport_history_uint(u8 i,char *txt);
+                u8 len = 0;
+                get_sport_history_uint(listbox->item_idx[i],text_box);
+                widget_set_location(listbox->item_text3[i], 100 + leng_size.wid + 10,36, 180, 46);
+                widget_set_align_center(listbox->item_text3[i], false);
+                widget_text_set(listbox->item_text3[i],text_box);
+
+                memset(text_box,0,sizeof(text_box));
+                extern void get_sport_history_pm(u8 i,char *txt);
+                get_sport_history_pm(listbox->item_idx[i],text_box);
+                widget_set_location(listbox->item_text4[i], 160,listbox->line_height / 2 + 15, 180, 46);
+                widget_set_align_center(listbox->item_text4[i], false);
+                widget_text_set(listbox->item_text4[i],text_box);
             }
             else
             {
