@@ -648,7 +648,7 @@ compo_form_t *func_voice_form_create(void)
 static void func_voice_animation_playing(bool en)
 {
     u8 buf[3]= {0};
-    compo_textbox_t* txt = compo_getobj_byid(ui_handle.text.id);
+    compo_textbox_t *txt = compo_getobj_byid(ui_handle.text.id);
     compo_animation_t *animation = compo_getobj_byid(ui_handle.animation.id);
     if (en)
     {
@@ -658,10 +658,10 @@ static void func_voice_animation_playing(bool en)
             f_voice->voice_count_tick = tick_get();
             if (f_voice->siri_Countdown)
             {
+                f_voice->siri_Countdown--;
                 snprintf(buf, sizeof(buf), "%d", f_voice->siri_Countdown);
                 compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_48_BIN);
                 compo_textbox_set(txt, (char *)buf);
-                f_voice->siri_Countdown--;
             }
         }
         compo_animation_set_interval(animation, ui_handle.animation.interval);
@@ -688,6 +688,7 @@ static void func_voice_frist_check(void)
 
 static void func_voice_start_siri(void)
 {
+    compo_textbox_t *txt = compo_getobj_byid(ui_handle.text.id);
     f_voice_t *f_voice = (f_voice_t *)func_cb.f_cb;
     if (bt_is_connected())
     {
@@ -698,6 +699,8 @@ static void func_voice_start_siri(void)
             f_voice->voice_count_tick = tick_get();
             f_voice->voice_over_tick = tick_get();
             bt_hfp_siri_switch();
+            compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_48_BIN);
+            compo_textbox_set(txt, (char *)"6");
         }
         else
         {
