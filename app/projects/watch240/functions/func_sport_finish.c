@@ -1278,9 +1278,9 @@ compo_form_t *func_sport_finish_form_create(void)
         snprintf(txt_buf,sizeof(txt_buf),"%02ld:%02ld:%02ld",sport_data.totalSportTime/60/60,sport_data.totalSportTime/60%60,sport_data.totalSportTime%60);
     }
     textbox = compo_textbox_create(frm, strlen(txt_buf));
-    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_pos(textbox,113,246 + 27);
+    compo_textbox_set_pos(textbox,113,246 - 5 + 27);
     compo_textbox_set(textbox, txt_buf);
 
     compo_shape_t * shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1315,9 +1315,9 @@ compo_form_t *func_sport_finish_form_create(void)
 
         snprintf(txt_buf,sizeof(txt_buf),"%d.%02d",km_integer,km_decimals);
         textbox = compo_textbox_create(frm, strlen(txt_buf));
-        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
         compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_pos(textbox,113,246 + 27 + TXT_SPACING * index_space);
+        compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
         compo_textbox_set(textbox, txt_buf);
 
         area_t txt_leng = widget_text_get_area(textbox->txt);
@@ -1325,7 +1325,7 @@ compo_form_t *func_sport_finish_form_create(void)
         snprintf(txt_buf,sizeof(txt_buf),"%s",uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KM]);
         textbox = compo_textbox_create(frm, strlen(txt_buf));
         compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_location(textbox,113+8+txt_leng.wid,246 + 27+TXT_SPACING * index_space,88,40);
+        compo_textbox_set_location(textbox,113+8+txt_leng.wid,246 + 5 + 27+TXT_SPACING * index_space,88,40);
         compo_textbox_set(textbox, txt_buf);
 
 
@@ -1348,15 +1348,15 @@ compo_form_t *func_sport_finish_form_create(void)
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%d",sport_data.saveData.sportCaloire);
     textbox = compo_textbox_create(frm, strlen(txt_buf));
-    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_pos(textbox,113,246 + 27 + TXT_SPACING * index_space);
+    compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
     compo_textbox_set(textbox, txt_buf);
 
     area_t txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, strlen(i18n[STR_KCAL]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,113+8+txt_leng.wid,246 + 27+TXT_SPACING * index_space,88,40);
+    compo_textbox_set_location(textbox,113+8+txt_leng.wid,246 + 5 + 27+TXT_SPACING * index_space,88,40);
     compo_textbox_set(textbox, i18n[STR_KCAL]);
 
     shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1380,15 +1380,15 @@ compo_form_t *func_sport_finish_form_create(void)
         memset(txt_buf,0,sizeof(txt_buf));
         snprintf(txt_buf,sizeof(txt_buf),"%d",sport_data.saveData.sportStep);
         textbox = compo_textbox_create(frm, strlen(txt_buf));
-        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
         compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_pos(textbox,113,246 + 27 + TXT_SPACING * index_space);
+        compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
         compo_textbox_set(textbox, txt_buf);
 
         txt_leng = widget_text_get_area(textbox->txt);
         textbox = compo_textbox_create(frm, strlen(i18n[STR_STEP]));
         compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_location(textbox,113+8+txt_leng.wid,246 + 27+TXT_SPACING * index_space,88,40);
+        compo_textbox_set_location(textbox,113+8+txt_leng.wid,246 + 5 + 27+TXT_SPACING * index_space,88,40);
         compo_textbox_set(textbox, i18n[STR_STEP]);
 
         shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1410,9 +1410,9 @@ compo_form_t *func_sport_finish_form_create(void)
         compo_textbox_set(textbox, i18n[STR_AVG_PACE]);
 
         textbox = compo_textbox_create(frm, 3);///配速数据文本
-        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
         compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_pos(textbox,113,246 + 27 + TXT_SPACING * index_space);
+        compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
         memset(txt_buf,0,sizeof(txt_buf));
         if(sport_data.saveData.avgTimeSecond)
         {
@@ -1429,9 +1429,9 @@ compo_form_t *func_sport_finish_form_create(void)
         ute_compo_shape_set(shape,117 + txt_leng.wid,250 + 27 + TXT_SPACING * index_space, 2,8,0,0XFF,make_color(0xff,0xff,0xff));
 
         textbox = compo_textbox_create(frm, 6);///配速数据文本
-        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
         compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_location(textbox,120 + txt_leng.wid,246 + 27 + TXT_SPACING * index_space, 130, 40);
+        compo_textbox_set_location(textbox,120 + txt_leng.wid,246 - 5 + 27 + TXT_SPACING * index_space, 130, 40);
         memset(txt_buf,0,sizeof(txt_buf));
         if(sport_data.saveData.avgTimeSecond)
         {
@@ -1448,7 +1448,7 @@ compo_form_t *func_sport_finish_form_create(void)
         snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KM]);
         textbox = compo_textbox_create(frm, strlen(txt_buf));///配速文本
         compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_location(textbox,123 + txt_leng.wid + leng_size.wid,246 + 27 + TXT_SPACING * index_space, 130, 40);
+        compo_textbox_set_location(textbox,123 + txt_leng.wid + leng_size.wid,246 + 5 + 27 + TXT_SPACING * index_space, 130, 40);
         compo_textbox_set(textbox, txt_buf);
 
         shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1466,9 +1466,9 @@ compo_form_t *func_sport_finish_form_create(void)
         compo_textbox_set(textbox, i18n[STR_FAST_PACE]);
 
         textbox = compo_textbox_create(frm, 3);///配速数据文本
-        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
         compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_pos(textbox,113,246 + 27 + TXT_SPACING * index_space);
+        compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
         memset(txt_buf,0,sizeof(txt_buf));
         if(sport_data.saveData.maxTimeSecond)
         {
@@ -1485,9 +1485,9 @@ compo_form_t *func_sport_finish_form_create(void)
         ute_compo_shape_set(shape,117 + txt_leng.wid,250 + 27 + TXT_SPACING * index_space, 2,8,0,0XFF,make_color(0xff,0xff,0xff));
 
         textbox = compo_textbox_create(frm, 6);///配速数据文本
-        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
         compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_location(textbox,120 + txt_leng.wid,246 + 27 + TXT_SPACING * index_space, 130, 40);
+        compo_textbox_set_location(textbox,120 + txt_leng.wid,246 - 5 + 27 + TXT_SPACING * index_space, 130, 40);
         memset(txt_buf,0,sizeof(txt_buf));
         if(sport_data.saveData.maxTimeSecond)
         {
@@ -1504,7 +1504,7 @@ compo_form_t *func_sport_finish_form_create(void)
         snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KM]);
         textbox = compo_textbox_create(frm, strlen(txt_buf));///配速文本
         compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_location(textbox,123 + txt_leng.wid + leng_size.wid,246 + 27 + TXT_SPACING * index_space, 130, 40);
+        compo_textbox_set_location(textbox,123 + txt_leng.wid + leng_size.wid,246 + 5 + 27 + TXT_SPACING * index_space, 130, 40);
         compo_textbox_set(textbox, txt_buf);
 
         shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1523,9 +1523,9 @@ compo_form_t *func_sport_finish_form_create(void)
         compo_textbox_set(textbox, i18n[STR_SLOW_PACE]);
 
         textbox = compo_textbox_create(frm, 3);///配速数据文本
-        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
         compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_pos(textbox,113,246 + 27 + TXT_SPACING * index_space);
+        compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
         memset(txt_buf,0,sizeof(txt_buf));
         if(sport_data.saveData.minTimeSecond)
         {
@@ -1542,9 +1542,9 @@ compo_form_t *func_sport_finish_form_create(void)
         ute_compo_shape_set(shape,117 + txt_leng.wid,250 + 27 + TXT_SPACING * index_space, 2,8,0,0XFF,make_color(0xff,0xff,0xff));
 
         textbox = compo_textbox_create(frm, 6);///配速数据文本
-        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
         compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_location(textbox,120 + txt_leng.wid,246 + 27 + TXT_SPACING * index_space, 130, 40);
+        compo_textbox_set_location(textbox,120 + txt_leng.wid,246 - 5 + 27 + TXT_SPACING * index_space, 130, 40);
         memset(txt_buf,0,sizeof(txt_buf));
         if(sport_data.saveData.minTimeSecond)
         {
@@ -1561,7 +1561,7 @@ compo_form_t *func_sport_finish_form_create(void)
         snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KM]);
         textbox = compo_textbox_create(frm, strlen(txt_buf));///配速文本
         compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_location(textbox,123 + txt_leng.wid + leng_size.wid,246 + 27 + TXT_SPACING * index_space, 130, 40);
+        compo_textbox_set_location(textbox,123 + txt_leng.wid + leng_size.wid,246 + 5 + 27 + TXT_SPACING * index_space, 130, 40);
         compo_textbox_set(textbox, txt_buf);
 
         shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1582,9 +1582,9 @@ compo_form_t *func_sport_finish_form_create(void)
             compo_textbox_set(textbox, i18n[STR_AVG_SPEED]);
 
             textbox = compo_textbox_create(frm, 6);
-            compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+            compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
             compo_textbox_set_align_center(textbox, false);
-            compo_textbox_set_pos(textbox,113,246 + 27 + TXT_SPACING * index_space);
+            compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
             memset(txt_buf,0,sizeof(txt_buf));
             snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", sport_data.avgSpeed / 100,'.',sport_data.avgSpeed % 100);
             compo_textbox_set(textbox, txt_buf);
@@ -1592,7 +1592,7 @@ compo_form_t *func_sport_finish_form_create(void)
 
             textbox = compo_textbox_create(frm, strlen(i18n[STR_PACE_UINT]));
             compo_textbox_set_align_center(textbox, false);
-            compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + 27 + TXT_SPACING * index_space);
+            compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + 5 + 27 + TXT_SPACING * index_space);
             compo_textbox_set(textbox, i18n[STR_PACE_UINT]);
 
             shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1611,9 +1611,9 @@ compo_form_t *func_sport_finish_form_create(void)
             compo_textbox_set(textbox, i18n[STR_MAX_SPEED]);
 
             textbox = compo_textbox_create(frm, 6);
-            compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+            compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
             compo_textbox_set_align_center(textbox, false);
-            compo_textbox_set_pos(textbox,113,246 + 27 + TXT_SPACING * index_space);
+            compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
             memset(txt_buf,0,sizeof(txt_buf));
 
             uint16_t max_speed = (sport_data.saveData.minTimeMinute == 0 && sport_data.saveData.minTimeSecond == 0) \
@@ -1625,7 +1625,7 @@ compo_form_t *func_sport_finish_form_create(void)
 
             textbox = compo_textbox_create(frm, strlen(i18n[STR_PACE_UINT]));
             compo_textbox_set_align_center(textbox, false);
-            compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + 27 + TXT_SPACING * index_space);
+            compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + 5 + 27 + TXT_SPACING * index_space);
             compo_textbox_set(textbox, i18n[STR_PACE_UINT]);
 
             shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1644,9 +1644,9 @@ compo_form_t *func_sport_finish_form_create(void)
             compo_textbox_set(textbox, i18n[STR_MIN_SPEED]);
 
             textbox = compo_textbox_create(frm, 6);
-            compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+            compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
             compo_textbox_set_align_center(textbox, false);
-            compo_textbox_set_pos(textbox,113,246 + 27 + TXT_SPACING * index_space);
+            compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
             memset(txt_buf,0,sizeof(txt_buf));
 
             uint16_t min_speed = (sport_data.saveData.maxTimeMinute  == 0 && sport_data.saveData.maxTimeSecond == 0) \
@@ -1659,7 +1659,7 @@ compo_form_t *func_sport_finish_form_create(void)
 
             textbox = compo_textbox_create(frm, strlen(i18n[STR_PACE_UINT]));
             compo_textbox_set_align_center(textbox, false);
-            compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + 27 + TXT_SPACING * index_space);
+            compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + 5 + 27 + TXT_SPACING * index_space);
             compo_textbox_set(textbox, i18n[STR_PACE_UINT]);
 
             shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1680,9 +1680,9 @@ compo_form_t *func_sport_finish_form_create(void)
             compo_textbox_set(textbox, i18n[STR_AVG_CADENCE]);
 
             textbox = compo_textbox_create(frm, 6);
-            compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+            compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
             compo_textbox_set_align_center(textbox, false);
-            compo_textbox_set_pos(textbox,113,246 + 27 + TXT_SPACING * index_space);
+            compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
             memset(txt_buf,0,sizeof(txt_buf));
             snprintf(txt_buf,sizeof(txt_buf),"%d", sport_data.saveData.avgStepfrequency);
             compo_textbox_set(textbox, txt_buf);
@@ -1690,7 +1690,7 @@ compo_form_t *func_sport_finish_form_create(void)
 
             textbox = compo_textbox_create(frm, strlen(i18n[STR_CADENCE_UINT]));
             compo_textbox_set_align_center(textbox, false);
-            compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + 27 + TXT_SPACING * index_space);
+            compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + 5 + 27 + TXT_SPACING * index_space);
             compo_textbox_set(textbox, i18n[STR_CADENCE_UINT]);
 
             shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1709,9 +1709,9 @@ compo_form_t *func_sport_finish_form_create(void)
             compo_textbox_set(textbox, i18n[STR_MAX_CADENCE]);
 
             textbox = compo_textbox_create(frm, 6);
-            compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+            compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
             compo_textbox_set_align_center(textbox, false);
-            compo_textbox_set_pos(textbox,113,246 + 27 + TXT_SPACING * index_space);
+            compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
             memset(txt_buf,0,sizeof(txt_buf));
             snprintf(txt_buf,sizeof(txt_buf),"%d", sport_data.saveData.maxStepfrequency);
             compo_textbox_set(textbox, txt_buf);
@@ -1719,7 +1719,7 @@ compo_form_t *func_sport_finish_form_create(void)
 
             textbox = compo_textbox_create(frm, strlen(i18n[STR_CADENCE_UINT]));
             compo_textbox_set_align_center(textbox, false);
-            compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + 27 + TXT_SPACING * index_space);
+            compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + 5 + 27 + TXT_SPACING * index_space);
             compo_textbox_set(textbox, i18n[STR_CADENCE_UINT]);
 
             shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1738,9 +1738,9 @@ compo_form_t *func_sport_finish_form_create(void)
             compo_textbox_set(textbox, i18n[STR_MIN_CADENCE]);
 
             textbox = compo_textbox_create(frm, 6);
-            compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+            compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
             compo_textbox_set_align_center(textbox, false);
-            compo_textbox_set_pos(textbox,113,246 + 27 + TXT_SPACING * index_space);
+            compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
             memset(txt_buf,0,sizeof(txt_buf));
             snprintf(txt_buf,sizeof(txt_buf),"%d", sport_data.saveData.maxStepfrequency);
             compo_textbox_set(textbox, txt_buf);
@@ -1748,7 +1748,7 @@ compo_form_t *func_sport_finish_form_create(void)
 
             textbox = compo_textbox_create(frm, strlen(i18n[STR_CADENCE_UINT]));
             compo_textbox_set_align_center(textbox, false);
-            compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + 27 + TXT_SPACING * index_space);
+            compo_textbox_set_pos(textbox,123 + leng_size.wid,246 + 5 + 27 + TXT_SPACING * index_space);
             compo_textbox_set(textbox, i18n[STR_CADENCE_UINT]);
 
             shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1771,9 +1771,9 @@ compo_form_t *func_sport_finish_form_create(void)
     compo_textbox_set(textbox, i18n[STR_AVG_HEART_RATE]);
 
     textbox = compo_textbox_create(frm, 6);
-    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_pos(textbox,113,246 + 27 + TXT_SPACING * index_space);
+    compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%d", sport_data.saveData.avgHeartRate);
     compo_textbox_set(textbox, txt_buf);
@@ -1800,9 +1800,9 @@ compo_form_t *func_sport_finish_form_create(void)
     compo_textbox_set(textbox, i18n[STR_MAX_HEART]);
 
     textbox = compo_textbox_create(frm, 6);
-    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_pos(textbox,113,246 + 27 + TXT_SPACING * index_space);
+    compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%d", sport_data.saveData.maxHeartRate);
     compo_textbox_set(textbox, txt_buf);
@@ -1829,9 +1829,9 @@ compo_form_t *func_sport_finish_form_create(void)
     compo_textbox_set(textbox, i18n[STR_MIN_HEART]);
 
     textbox = compo_textbox_create(frm, 6);
-    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_38_BIN);
+    compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_pos(textbox,113,246 + 27 + TXT_SPACING * index_space);
+    compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf),"%d", sport_data.saveData.minHeartRate);
     compo_textbox_set(textbox, txt_buf);
