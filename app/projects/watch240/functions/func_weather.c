@@ -669,7 +669,7 @@ compo_form_t *func_weather_form_create(void)
     func_12hour_convert_t timeHour = func_convert_to_12hour(time.hour);
     if (timeHour.am_pm > 0)
     {
-        snprintf(time_buff, sizeof(time_buff), "%02d:%02d %s", timeHour.hour, time.min, timeHour.am_pm == 2 ? i18n[STR_PM] : i18n[STR_AM]);
+        snprintf(time_buff, sizeof(time_buff), "%s%02d:%02d", timeHour.am_pm == 2 ? i18n[STR_PM] : i18n[STR_AM], timeHour.hour, time.min);
     }
     else
     {
@@ -690,8 +690,9 @@ compo_form_t *func_weather_form_create(void)
         compo_textbox_set_align_center(txt, false);
         txt = compo_textbox_create(frm, 20);
         compo_textbox_set_location(txt, FORM_TITLE_RIGHT + 20, GUI_SCREEN_HEIGHT / 8 - FORM_TITLE_HEIGHT, GUI_SCREEN_WIDTH - FORM_TITLE_RIGHT - GUI_SCREEN_WIDTH/12, FORM_TITLE_HEIGHT);
-        compo_textbox_set(txt, time_buff);
         compo_textbox_set_align_center(txt, false);
+        compo_textbox_set_multiline(txt, false);
+        compo_textbox_set(txt, time_buff);
 
         picbox = compo_picturebox_create(frm, UI_BUF_I341001_12_WEATHER_ICON_NODATE_BIN);///背景图片
         compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 117+36);
@@ -846,8 +847,9 @@ compo_form_t *func_weather_form_create(void)
     compo_textbox_set_align_center(txt, false);
     txt = compo_textbox_create(frm, 20);
     compo_textbox_set_location(txt, FORM_TITLE_RIGHT + 20, GUI_SCREEN_HEIGHT / 8 - FORM_TITLE_HEIGHT, GUI_SCREEN_WIDTH - FORM_TITLE_RIGHT - GUI_SCREEN_WIDTH/12, FORM_TITLE_HEIGHT);
-    compo_textbox_set(txt, time_buff);
     compo_textbox_set_align_center(txt, false);
+    compo_textbox_set_multiline(txt, false);
+    compo_textbox_set(txt, time_buff);
 
     //第二页
     // 未来天气txt
