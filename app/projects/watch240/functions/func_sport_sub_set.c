@@ -91,6 +91,15 @@ compo_form_t *func_sport_sub_set_main_form_create(void)
     uint8_t sportType = uteModuleSportGetAPPSendGPSType();
     char txt_buf[20];
 
+    if(sportType)
+    {
+        if (uteModuleSportGetGPSStatus() != GPS_LACATION_OK)
+        {
+            uteModuleSportSetGPSStatus(GPS_LACATION_ING);
+            uteModuleSportSendMoreSportsGetGPSStatus(0x01);
+        }
+    }
+
     ///设置标题栏
     compo_form_set_mode(frm, COMPO_FORM_MODE_SHOW_TITLE | COMPO_FORM_MODE_SHOW_TIME);
     compo_form_set_title(frm, i18n[func_sport_get_str(uteModuleSportTargetGetShowIndex())]);
@@ -363,7 +372,6 @@ static void func_sport_sub_set_process(void)
             {
                 time_count++;
                 f_sport_sub_set->tick = tick_get();
-                uteModuleSportSendMoreSportsGetGPSStatus(0x01);
                 if(sportType)
                 {
                     if (uteModuleSportGetGPSStatus() == GPS_LACATION_OK)
@@ -438,6 +446,8 @@ static void func_sport_sub_set_process(void)
                             f_sport_sub_set->sport_start = true;
                             f_sport_sub_set->sport_gps_time = 0;
                             uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
+                            uteModuleSportSetGPSStatus(GPS_LACATION_IDLE);
+                            uteModuleSportSendMoreSportsGetGPSStatus(0x00);//ask APP no need send GPS
                             uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
                         }
                         break;
@@ -470,8 +480,6 @@ static void func_sport_sub_set_process(void)
                             //可点击进入
                             return;
                         }
-                        uteModuleSportSetGPSStatus(GPS_LACATION_ING);
-                        uteModuleSportSendMoreSportsGetGPSStatus(0x01);
                     }
                     break;
                     case GPS_FAIL_BACK:
@@ -736,7 +744,6 @@ static void func_sport_sub_set_enter(void)
     uteModuleSportMoreSportsCalcSpaceSize();
     uteModuleHeartStartSingleTesting(TYPE_HEART);
     uteModuleGuiCommonDisplayOffAllowGoBack(false);
-    uteModuleSportSetGPSStatus(GPS_LACATION_IDLE);
 }
 
 //退出运动功能
@@ -744,8 +751,13 @@ static void func_sport_sub_set_exit(void)
 {
     f_sport_sub_set_list_t *f_sport = (f_sport_sub_set_list_t *)func_cb.f_cb;
     func_cb.last = FUNC_SPORT_SUB_SET;
-    uteModuleHeartStopSingleTesting(TYPE_HEART);
     uteModuleGuiCommonDisplayOffAllowGoBack(true);
+    if(uteModuleSportMoreSportGetStatus() == ALL_SPORT_STATUS_CLOSE)
+    {
+        uteModuleHeartStopSingleTesting(TYPE_HEART);
+        uteModuleSportSetGPSStatus(GPS_LACATION_IDLE);
+        uteModuleSportSendMoreSportsStatusToAPPWhenChange(0x00);
+    }
 }
 
 //运动功能

@@ -10393,8 +10393,8 @@ void uteModuleSportGPSMsgHandler(uint32_t param)
             {
                 uteModuleSportGPSDataInit();
                 uteModuleSportSetGPSStatus(GPS_LACATION_OK);//定位成功
-                uteModuleHeartStartSingleTesting(TYPE_HEART);
-                uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
+                // uteModuleHeartStartSingleTesting(TYPE_HEART);
+                // uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
             }
             break;
 
