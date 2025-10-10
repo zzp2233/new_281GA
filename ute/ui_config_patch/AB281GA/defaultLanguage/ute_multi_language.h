@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-09 21:02:43
+*@date   2025-10-10 11:20:53
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -116,11 +116,11 @@ enum
     STR_FRIDAY, // 周五
     STR_SATURDAY, // 周六
     STR_CLOUDY, // 多云
-    STR_SUNNY, // 晴
+    STR_SUNNY, // 晴（白天&晚上）
     STR_SNOW_WEAK, // 小雪
     STR_SNOW_HAV, // 大雪
     STR_RAINY, // 雨
-    STR_SUN_CLOUDY, // 晴间多云
+    STR_SUN_CLOUDY, // 晴间多云（白天&晚上）
     STR_SAND_AND_DUST, // 沙尘
     STR_WINDY, // 大风
     STR_HAZE, // 雾霾
@@ -160,7 +160,7 @@ enum
     STR_CONNECT_BLUETOOTH, // 蓝牙未连接
     STR_PER_MINUTE, // 次/分
     STR_CUSTOM, // 自定义
-    STR_ONCE, // 仅一次
+    STR_ONCE, // 一次
     STR_EVERY_DAY, // 每天
     STR_NO_CLOCK, // 无闹钟
     STR_SURE_OFF, // 是否关机?
@@ -254,10 +254,10 @@ enum
     STR_SOS, // SOS
     STR_RESTING_HEART, // 静息心率
     STR_WEEK7_HEART, // 最近七天平均静息心率
-    STR_DO_DELAY_CLOCK, // 是否删除闹钟
+    STR_DO_DELAY_CLOCK, // 是否删除闹钟？
     STR_ADD_CLOCK_NO_MORE, // 当前添加闹钟个数已达上限
     STR_SYSTEM_SET, // 系统菜单
-    STR_UV, // 紫外线指数
+    STR_UV, // 紫外线(UV)
     STR_UV_VERY_WEAK, // 很弱
     STR_UV_WEAK, // 弱
     STR_UV_MODERATE, // 中等
@@ -555,6 +555,18 @@ enum
     STR_EQUESTRIAN, // 马术
     STR_PHONE_DIS_DISTANCE, // 手机断连，无法计算距离
     STR_PHONE_CONNECT_DISTANCE, // 手机已连接（定位成功之前将无法计算距离）
+    STR_HIIT, // 高强度间歇训练
+    STR_RELAXATION, // 整理放松
+    STR_CROSS_COORDINATION, // 交叉配合
+    STR_FLEXIBILITY, // 柔韧度
+    STR_CLIMBING, // 爬楼
+    STR_SKATING, // 滑冰
+    STR_SURFING, // 冲浪
+    STR_PERIOD_START, // 月经期开始
+    STR_PERIOD_END, // 月经期结束
+    STR_PERTILE_WINDOW_START, // 易孕期开始
+    STR_PERTILE_WINDOW_END, // 易孕期结束
+    STR_QUICK_REPLY, // 快捷回复
 };
 
 extern const char * const *i18n;
