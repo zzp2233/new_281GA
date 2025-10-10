@@ -509,7 +509,7 @@ typedef struct func_alarm_hour_format_t_
 static func_alarm_hour_format_t func_alarm_convert_to_12hour(s8 hour24)
 {
     // printf("time_apm%d\n",hour24);
-    u8 am_pm = (hour24 <= 12 && hour24) ? 2 : 1;    //1 PM, 2 AM
+    u8 am_pm = (hour24 < 12) ? 2 : 1;    //1 PM, 2 AM
     func_alarm_hour_format_t hour12;
     if(uteModuleSystemtime12HOn())
     {
@@ -825,7 +825,6 @@ static void func_wrist_card_click(void)
     {
         return;
     }
-//    printf("click compo_id:%d\n", compo_id);
 
     compo_cardbox_t* cardbox = compo_getobj_byid(compo_id);
     if (compo_cardbox_get_visible(cardbox))
@@ -856,6 +855,9 @@ static void func_wrist_card_click(void)
                     uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
                 }
 #endif
+                uteModuleLiftWristRecordOpenStatus();
+                func_set_sub_wrist_state_update();
+                func_set_sub_wrist_disp_update();
             }
         }
         else if (compo_id == ui_handle.wrist_def_card.id)         //定时翻腕
@@ -890,6 +892,9 @@ static void func_wrist_card_click(void)
                     uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
                 }
 #endif
+                uteModuleLiftWristRecordOpenStatus();
+                func_set_sub_wrist_state_update();
+                func_set_sub_wrist_disp_update();
             }
         }
         else if (compo_id == ui_handle.wrist_start_time.id)      //开始时间
@@ -898,7 +903,6 @@ static void func_wrist_card_click(void)
             {
                 func_cb.sta = FUNC_WRIST_SUB_SET;
                 uteModuleLiftWristSetTimeStatus(LIFT_WRIST_START_TIME);
-//                task_stack_pop();
             }
         }
         else if (compo_id == ui_handle.wrist_end_time.id)      //结束时间
@@ -907,13 +911,9 @@ static void func_wrist_card_click(void)
             {
                 func_cb.sta = FUNC_WRIST_SUB_SET;
                 uteModuleLiftWristSetTimeStatus(LIFT_WRIST_END_TIME);
-//                task_stack_pop();
             }
         }
     }
-    uteModuleLiftWristRecordOpenStatus();
-    func_set_sub_wrist_state_update();
-    func_set_sub_wrist_disp_update();
 }
 
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT

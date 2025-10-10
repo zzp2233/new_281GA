@@ -352,16 +352,17 @@ compo_form_t *func_message_form_create(void)
     message_12hour_convert_t timeHour = message_convert_to_12hour(time.hour);
     if (timeHour.am_pm > 0)
     {
-        snprintf(time_buff, sizeof(time_buff), "%02d:%02d %s", timeHour.hour, time.min, timeHour.am_pm == 2 ? i18n[STR_PM] : i18n[STR_AM]);
+        snprintf(time_buff, sizeof(time_buff), "%s%02d:%02d", timeHour.am_pm == 2 ? i18n[STR_PM] : i18n[STR_AM], timeHour.hour, time.min);
     }
     else
     {
         snprintf(time_buff, sizeof(time_buff), "%02d:%02d", timeHour.hour, time.min);
     }
-    title = compo_textbox_create_for_page(frm, frm->page, 10);
+    title = compo_textbox_create_for_page(frm, frm->page, 20);
     compo_textbox_set_location(title, FORM_TITLE_RIGHT + 20, GUI_SCREEN_HEIGHT / 8 - FORM_TITLE_HEIGHT, GUI_SCREEN_WIDTH - FORM_TITLE_RIGHT - GUI_SCREEN_WIDTH/12, FORM_TITLE_HEIGHT);
-    compo_textbox_set(title, time_buff);
     compo_textbox_set_align_center(title, false);
+    compo_textbox_set_multiline(title, false);
+    compo_textbox_set(title, time_buff);
 
     u8 msgtype_num[UTE_MODULE_NOTIFY_SAVE_CNT] = {0};
     u8 msgtype_show[UTE_MODULE_NOTIFY_SAVE_CNT] = {0};
@@ -416,7 +417,7 @@ compo_form_t *func_message_form_create(void)
         memset(str_am, 0, sizeof(str_am));
         if(uteModuleSystemtime12HOn())
         {
-            if(hour<12 && hour!=0)
+            if(hour<12)
             {
                 memcpy(str_am, i18n[STR_AM], strlen(i18n[STR_AM])+1);
             }

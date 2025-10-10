@@ -149,11 +149,38 @@ void get_sport_history_time(u8 i,char *txt)
 }
 
 
-compo_form_t *func_sport_history_data_form_create(void)
+void get_sport_history_uint(u8 i,char *txt)
 {
+    char txt_buf[30];
+    u8 mode = sportsHistoryRecordData.oneHistoryRecordData[i].sportsType;
+    int txt_index = (uteModuleSportGetCurrSportShowDataType(mode)!= NO_DATA) ? STR_KM :STR_KCAL;
+    memset(txt_buf,0,sizeof(txt_buf));
+    snprintf(txt_buf,sizeof(txt_buf), "%s", i18n[txt_index]);
+    memcpy(txt,i18n[txt_index],strlen(txt_buf));
+}
+
+void get_sport_history_pm(u8 i,char *txt)
+{
+    char txt_buf[30];
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
-    char txt_buf[20];
+    if(sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.day == time.day)
+    {
+        u8 sportsDateHour = sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.hour;
+        memset(txt_buf,0,sizeof(txt_buf));
+        int index_txt = 0;
+        if(sportsDateHour,time.is12HourTime)
+        {
+            index_txt = (sportsDateHour > 11) ? STR_PM:STR_AM;
+        }
+        snprintf(txt_buf,sizeof(txt_buf), "%s",i18n[index_txt]);
+        memcpy(txt,txt_buf,sizeof(txt_buf));
+    }
+}
+
+compo_form_t *func_sport_history_data_form_create(void)
+{
+    char txt_buf[30];
     //新建窗体和背景
     compo_form_t *frm = compo_form_create(true);
     ///设置标题栏
@@ -171,44 +198,6 @@ compo_form_t *func_sport_history_data_form_create(void)
     compo_listbox_set_item_height(listbox,118);
 
     compo_listbox_set_sta_icon(listbox,UI_BUF_I341001_4_SPORTS_RECORD_NEXT_BIN,0);
-    for(u8 i =0; i < COUNT; i++)
-    {
-        u8 mode = sportsHistoryRecordData.oneHistoryRecordData[i].sportsType;
-        u8 index = uteModuleSportFindHundredSportIndexByMode(mode);
-        int txt_index = (uteModuleSportGetCurrSportShowDataType(mode)!= NO_DATA) ? STR_KM :STR_KCAL;
-        int value = (uteModuleSportGetCurrSportShowDataType(mode) == NO_DATA) \
-                    ? sportsHistoryRecordData.oneHistoryRecordData[i].sportCaloire : \
-                    sportsHistoryRecordData.oneHistoryRecordData[i].sportDistanceInteger;
-        memset(txt_buf,0,sizeof(txt_buf));
-        snprintf(txt_buf,sizeof(txt_buf), "%d", value);
-        u8 len = (uteModuleSportGetCurrSportShowDataType(mode) == NO_DATA) ? strlen(txt_buf) :(strlen(txt_buf) + 2);
-        compo_textbox_t *txt = compo_textbox_create_for_page(frm, listbox->page,strlen(i18n[txt_index]));
-        compo_textbox_set_align_center(txt, false);
-        compo_textbox_set_location(txt,134 + 30 * len,36 + i*listbox->line_height_total, 180, 46);
-        compo_textbox_set(txt, i18n[txt_index]);
-
-        widget_page_t *widget_page = widget_page_create(listbox->page);
-        widget_set_location(widget_page, 270,98 + i*listbox->line_height_total, 180, 46);
-        widget_page_scale_to(widget_page,180 * 0.8, 46 *0.8);
-        txt = compo_textbox_create_for_page(frm, widget_page,6);
-        printf("sport_day = %d,now_day = %d\n",sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.day,time.day);
-        if(sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.day == time.day)
-        {
-            u8 sportsDateHour = sportsHistoryRecordData.oneHistoryRecordData[i].startSportTime.hour;
-            memset(txt_buf,0,sizeof(txt_buf));
-            printf("sportsDateHour = %d,time.is12HourTime= %d\n",sportsDateHour,time.is12HourTime);
-            int index_txt = 0;
-            if(sportsDateHour,time.is12HourTime)
-            {
-                index_txt = (sportsDateHour > 11) ? STR_PM:STR_AM;
-            }
-            printf("index_txt = %d\n",index_txt);
-            snprintf(txt_buf,sizeof(txt_buf), "%s",i18n[index_txt]);
-            compo_textbox_set_align_center(txt, false);
-            compo_textbox_set_location(txt,0,0, 180, 46);
-            compo_textbox_set(txt, txt_buf);
-        }
-    }
 
     //compo_listbox_set_focus_byidx(listbox, 0);
     int y = compo_listbox_gety_byidx(listbox, 0);

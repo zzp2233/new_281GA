@@ -28,6 +28,33 @@ enum
 };
 
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+
+typedef struct
+{
+    u8 hour;
+    u8 am_pm;
+} time_12hour_convert_t;
+
+time_12hour_convert_t time12Hourconversion(u8 time)
+{
+    u8 am_pm = (time >= 12) ? 2 : 1;    //2 PM, 1 AM
+    time_12hour_convert_t hour12;
+    if (time == 0)
+    {
+        hour12.hour = 12;
+    }
+    else if (time > 12)
+    {
+        hour12.hour = time - 12;
+    }
+    else
+    {
+        hour12.hour = time;
+    }
+    hour12.am_pm = am_pm;
+    return hour12;
+}
+
 extern bool savingState;
 compo_form_t *func_setting_remind_form_create(void)
 {
@@ -62,9 +89,20 @@ compo_form_t *func_setting_remind_form_create(void)
         {
             if(uteModuleLiftWristGetOldScheduledOpenStatus())
             {
-                snprintf(str_buff, 200, "%s\n%s:\n%02d:%02d-%02d:%02d", i18n[STR_WRIST_ON], i18n[STR_EFFCT_TIME], \
-                         (uteModuleLiftWristGetTime(LIFT_WRIST_START_TIME) >> 8) & 0xff, uteModuleLiftWristGetTime(LIFT_WRIST_START_TIME) & 0xff, \
-                         (uteModuleLiftWristGetTime(LIFT_WRIST_END_TIME) >> 8) & 0xff, uteModuleLiftWristGetTime(LIFT_WRIST_END_TIME) & 0xff);
+                if(uteModuleSystemtime12HOn())
+                {
+                    time_12hour_convert_t startHour = time12Hourconversion(uteModuleLiftWristGetTime(LIFT_WRIST_START_TIME) >> 8);
+                    time_12hour_convert_t endHour = time12Hourconversion(uteModuleLiftWristGetTime(LIFT_WRIST_END_TIME) >> 8);
+                    snprintf(str_buff, 200, "%s\n%s:\n%02d:%02d%s-%02d:%02d%s", i18n[STR_WRIST_ON], i18n[STR_EFFCT_TIME], \
+                             startHour.hour, uteModuleLiftWristGetTime(LIFT_WRIST_START_TIME) & 0xff, startHour.am_pm == 2 ? i18n[STR_PM] : i18n[STR_AM],\
+                             endHour.hour, uteModuleLiftWristGetTime(LIFT_WRIST_END_TIME) & 0xff, endHour.am_pm == 2 ? i18n[STR_PM] : i18n[STR_AM]);
+                }
+                else
+                {
+                    snprintf(str_buff, 200, "%s\n%s:\n%02d:%02d-%02d:%02d", i18n[STR_WRIST_ON], i18n[STR_EFFCT_TIME], \
+                             (uteModuleLiftWristGetTime(LIFT_WRIST_START_TIME) >> 8) & 0xff, uteModuleLiftWristGetTime(LIFT_WRIST_START_TIME) & 0xff, \
+                             (uteModuleLiftWristGetTime(LIFT_WRIST_END_TIME) >> 8) & 0xff, uteModuleLiftWristGetTime(LIFT_WRIST_END_TIME) & 0xff);
+                }
                 compo_textbox_set(textbox, str_buff);
             }
             else
@@ -96,9 +134,20 @@ compo_form_t *func_setting_remind_form_create(void)
         {
             if (uteModuleNotDisturbIsOpenScheduled())
             {
-                snprintf(str_buff, 200, "%s\n%s:\n%02d:%02d-%02d:%02d", i18n[STR_DISTURD_OPEN], i18n[STR_EFFCT_TIME], \
-                         (int)uteModuleNotDisturbGetTime(NOT_DISTURB_START_TIME) / 60, (int)uteModuleNotDisturbGetTime(NOT_DISTURB_START_TIME) % 60, \
-                         (int)uteModuleNotDisturbGetTime(NOT_DISTURB_END_TIME) / 60, (int)uteModuleNotDisturbGetTime(NOT_DISTURB_END_TIME) % 60);
+                if(uteModuleSystemtime12HOn())
+                {
+                    time_12hour_convert_t startHour = time12Hourconversion(uteModuleNotDisturbGetTime(NOT_DISTURB_START_TIME) / 60);
+                    time_12hour_convert_t endHour = time12Hourconversion(uteModuleNotDisturbGetTime(NOT_DISTURB_END_TIME) / 60);
+                    snprintf(str_buff, 200, "%s\n%s:\n%02d:%02d%s-%02d:%02d%s", i18n[STR_DISTURD_OPEN], i18n[STR_EFFCT_TIME], \
+                             startHour.hour, (int)uteModuleNotDisturbGetTime(NOT_DISTURB_START_TIME) % 60, startHour.am_pm == 2 ? i18n[STR_PM] : i18n[STR_AM],\
+                             endHour.hour, (int)uteModuleNotDisturbGetTime(NOT_DISTURB_END_TIME) % 60, endHour.am_pm == 2 ? i18n[STR_PM] : i18n[STR_AM]);
+                }
+                else
+                {
+                    snprintf(str_buff, 200, "%s\n%s:\n%02d:%02d-%02d:%02d", i18n[STR_DISTURD_OPEN], i18n[STR_EFFCT_TIME], \
+                             (int)uteModuleNotDisturbGetTime(NOT_DISTURB_START_TIME) / 60, (int)uteModuleNotDisturbGetTime(NOT_DISTURB_START_TIME) % 60, \
+                             (int)uteModuleNotDisturbGetTime(NOT_DISTURB_END_TIME) / 60, (int)uteModuleNotDisturbGetTime(NOT_DISTURB_END_TIME) % 60);
+                }
                 compo_textbox_set(textbox, str_buff);
             }
             else

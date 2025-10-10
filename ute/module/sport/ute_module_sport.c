@@ -10648,6 +10648,7 @@ void uteModuleSportMoreSportsCalcSpaceSize(void)
     if (uteModuleSprotData.moreSportsSyncTime.year == 0)
     {
         recordCnt = dirInfo->filesCnt;
+        printf("czh line %d,recordCnt = %d\n",__LINE__,recordCnt);
     }
     else
     {
@@ -10663,9 +10664,9 @@ void uteModuleSportMoreSportsCalcSpaceSize(void)
         {
             fileTime = atoll((const char *)&dirInfo->filesName[i][0]);
             UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,fileTime=%lld,lastSyncTimeBuff=%lld", __func__, fileTime, lastSyncTime);
-            if (fileTime >= lastSyncTime)
+            if ((fileTime - lastSyncTime) >= 0)
             {
-                recordCnt ++;
+                recordCnt++;
             }
         }
     }
