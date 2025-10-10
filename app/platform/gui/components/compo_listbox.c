@@ -218,9 +218,10 @@ static void compo_listbox_init_update(compo_listbox_t *listbox)
                 widget_set_pos(listbox->item_icon2[i], font_x, listbox->line_height / 3);
                 font_x = icon_x - listbox->icon_area.wid/2;
                 font_y = listbox->line_height / 2 + 20;
-                widget_set_location(listbox->item_text[i], font_x, font_y, font_w, listbox->line_height/2);//    widget_set_location(listbox->item_text[i], icon_x/2, listbox->line_height - font_height, font_w, listbox->line_height);
+                widget_set_location(listbox->item_text[i], font_x, font_y, 300, 50);
+                widget_text_set_wordwrap(listbox->item_text[i],false);
                 font_y = listbox->line_height / 2 + 20 + 40;
-                widget_set_location(listbox->item_text2[i], font_x, font_y, font_w, listbox->line_height/2);//    widget_set_location(listbox->item_text[i], icon_x/2, listbox->line_height - font_height, font_w, listbox->line_height);
+                widget_set_location(listbox->item_text2[i], font_x, font_y, 300, listbox->line_height/2);
                 widget_text_set_color(listbox->item_text2[i],make_color(0x97,0xff,0x00));
             }
             else if(listbox->style == COMPO_LISTBOX_STYLE_SPORT_HISTORY_LIST)
