@@ -499,7 +499,7 @@ compo_form_t *func_women_health_form_create(void)
     compo_textbox_set_align_center_top(text, true);
     compo_textbox_set_location(text, GUI_SCREEN_CENTER_X,
                                30 + widget_text_get_height()*3/2 + widget_text_get_height()*2 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
-                               GUI_SCREEN_WIDTH - 30, 110);
+                               GUI_SCREEN_WIDTH - 30, 130);
     compo_textbox_set(text, i18n[STR_PLEASE_APP_DATA]);
     compo_textbox_set_visible(text, false);
     compo_setid(text, COMPO_ID_SYNC_DATA_TEXT);

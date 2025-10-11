@@ -1500,7 +1500,7 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
         compo_textbox_set(textbox,i18n[STR_DECLARE]);
 
         snprintf(str_buff, sizeof(str_buff), "%s\0",data);
-        compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,20,300,34);
+        compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,20,300,45);
         compo_cardbox_text_set_align_center(cardbox,0, false);
         compo_cardbox_text_set(cardbox,0,str_buff);
 

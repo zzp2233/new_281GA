@@ -345,8 +345,6 @@ compo_form_t *func_alarm_clock_form_create(void)
 
     if (ALARM_ENABLE_CNT())
     {
-        u8 data_len = 20;
-        char data[20] = {0};//ab_zalloc(sizeof(char) * data_len);
 
         for(u8 i=0; i<ALARM_ENABLE_CNT(); i++)
         {
@@ -376,15 +374,16 @@ compo_form_t *func_alarm_clock_form_create(void)
             //compo_cardbox_text_set_forecolor(cardbox, 1, ALARM_GET_SWITCH(i) ? MAKE_GRAY(255) : MAKE_GRAY(128));
             compo_cardbox_text_set_align_center(cardbox,1, false);
             compo_cardbox_text_set(cardbox,1,str_buff);
-
+            u8 data_len = 10;
+            char data[12] = {0};
             memset(str_buff,0,sizeof(str_buff));
             memset(data,0,data_len);
             uteModuleSystemtimeGetAlarmLableData(data,&data_len,i);
-            if(data_len && data_len + 33 <= sizeof(str_buff))
+            if(data_len && data_len + 46 <= sizeof(str_buff))
             {
                 snprintf(str_buff, sizeof(str_buff), "%s:%s",i18n[STR_EVENT_DESCRIPTION],data);
             }
-            else if(data_len + 33 > sizeof(str_buff))
+            else if(data_len + 46 > sizeof(str_buff))
             {
                 snprintf(str_buff, sizeof(str_buff), "%s:%s...",i18n[STR_EVENT_DESCRIPTION],data);
             }
@@ -392,7 +391,7 @@ compo_form_t *func_alarm_clock_form_create(void)
             {
                 snprintf(str_buff, sizeof(str_buff), " ");
             }
-            compo_cardbox_text_set_location(cardbox,2,PRO_X(24),PRO_Y(176),300,35);
+            compo_cardbox_text_set_location(cardbox,2,PRO_X(24),PRO_Y(176),300,46);
             compo_cardbox_text_set_align_center(cardbox,2, false);
             compo_cardbox_text_set_forecolor(cardbox,2, MAKE_GRAY(128));
             compo_cardbox_text_set(cardbox,2,str_buff);
