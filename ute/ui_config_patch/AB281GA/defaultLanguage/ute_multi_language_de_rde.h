@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 德语(德国）
 *@author
-*@date   2025-10-10 11:20:59
+*@date   2025-10-11 12:01:27
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -558,7 +558,7 @@ const char * const i18n_de_rde[] =
     [STR_HIIT] = "\x48\x49\x49\x54\x00", // [542] HIIT
     [STR_RELAXATION] = "\x45\x6e\x74\x73\x70\x61\x6e\x6e\x75\x6e\x67\x20\x75\x6e\x64\x20\x4f\x72\x67\x61\x6e\x69\x73\x61\x74\x69\x6f\x6e\x00", // [543] Entspannung und Organisation
     [STR_CROSS_COORDINATION] = "\x4b\x72\x65\x75\x7a\x6b\x6f\x6f\x72\x64\x69\x6e\x61\x74\x69\x6f\x6e\x00", // [544] Kreuzkoordination
-    [STR_FLEXIBILITY] = "\x46\x6c\x65\x78\x69\x62\x69\x6c\x69\x74\xc3\xa4\x74\x00", // [545] Flexibilität
+    [STR_FLEXIBILITY] = "\x44\x65\x68\x6e\xc3\xbc\x62\x75\x6e\x67\x65\x6e\x00", // [545] Dehnübungen
     [STR_CLIMBING] = "\x54\x72\x65\x70\x70\x65\x6e\x73\x74\x65\x69\x67\x65\x6e\x00", // [546] Treppensteigen
     [STR_SKATING] = "\x53\x6b\x61\x74\x65\x6e\x00", // [547] Skaten
     [STR_SURFING] = "\x53\x75\x72\x66\x65\x6e\x00", // [548] Surfen

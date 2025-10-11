@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 中文(简体）
 *@author
-*@date   2025-10-10 11:20:54
+*@date   2025-10-11 12:01:21
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -558,7 +558,7 @@ const char * const i18n_zh_rcn[] =
     [STR_HIIT] = "\xe9\xab\x98\xe5\xbc\xba\xe5\xba\xa6\xe9\x97\xb4\xe6\xad\x87\xe8\xae\xad\xe7\xbb\x83\x00", // [542] 高强度间歇训练
     [STR_RELAXATION] = "\xe6\x95\xb4\xe7\x90\x86\xe6\x94\xbe\xe6\x9d\xbe\x00", // [543] 整理放松
     [STR_CROSS_COORDINATION] = "\xe4\xba\xa4\xe5\x8f\x89\xe9\x85\x8d\xe5\x90\x88\x00", // [544] 交叉配合
-    [STR_FLEXIBILITY] = "\xe6\x9f\x94\xe9\x9f\xa7\xe5\xba\xa6\x00", // [545] 柔韧度
+    [STR_FLEXIBILITY] = "\xe6\x8b\x89\xe4\xbc\xb8\x00", // [545] 拉伸
     [STR_CLIMBING] = "\xe7\x88\xac\xe6\xa5\xbc\x00", // [546] 爬楼
     [STR_SKATING] = "\xe6\xbb\x91\xe5\x86\xb0\x00", // [547] 滑冰
     [STR_SURFING] = "\xe5\x86\xb2\xe6\xb5\xaa\x00", // [548] 冲浪

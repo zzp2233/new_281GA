@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-10 11:20:53
+*@date   2025-10-11 12:01:20
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -558,7 +558,7 @@ enum
     STR_HIIT, // 高强度间歇训练
     STR_RELAXATION, // 整理放松
     STR_CROSS_COORDINATION, // 交叉配合
-    STR_FLEXIBILITY, // 柔韧度
+    STR_FLEXIBILITY, // 拉伸
     STR_CLIMBING, // 爬楼
     STR_SKATING, // 滑冰
     STR_SURFING, // 冲浪

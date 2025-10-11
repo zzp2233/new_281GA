@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 英语(美国）
 *@author
-*@date   2025-10-10 11:20:55
+*@date   2025-10-11 12:01:23
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -558,7 +558,7 @@ const char * const i18n_en_rus[] =
     [STR_HIIT] = "\x48\x49\x49\x54\x00", // [542] HIIT
     [STR_RELAXATION] = "\x52\x65\x6c\x61\x78\x61\x74\x69\x6f\x6e\x20\x61\x6e\x64\x20\x4f\x72\x67\x61\x6e\x69\x7a\x61\x74\x69\x6f\x6e\x00", // [543] Relaxation and Organization
     [STR_CROSS_COORDINATION] = "\x43\x72\x6f\x73\x73\x2d\x43\x6f\x6f\x72\x64\x69\x6e\x61\x74\x69\x6f\x6e\x00", // [544] Cross-Coordination
-    [STR_FLEXIBILITY] = "\x46\x6c\x65\x78\x69\x62\x69\x6c\x69\x74\x79\x00", // [545] Flexibility
+    [STR_FLEXIBILITY] = "\x53\x74\x72\x65\x74\x63\x68\x00", // [545] Stretch
     [STR_CLIMBING] = "\x43\x6c\x69\x6d\x62\x69\x6e\x67\x20\x53\x74\x61\x69\x72\x73\x00", // [546] Climbing Stairs
     [STR_SKATING] = "\x53\x6b\x61\x74\x69\x6e\x67\x00", // [547] Skating
     [STR_SURFING] = "\x53\x75\x72\x66\x69\x6e\x67\x00", // [548] Surfing
