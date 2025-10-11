@@ -1767,7 +1767,9 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             else if (sys_cb.cover_index == REMIND_COVER_MENSTRUAL)
             {
                 char buf[30] = {0};
-                if (uteModuleMenstrualCycleGetRemindStatus() == REMIND_MENSTRUAL)
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+                u8 type = uteModuleMenstrualCycleGetRemindStatus();
+                if (type == 1 || (type == 2))
                 {
                     compo_form_add_image(frm,  UI_BUF_I341001_26_WOMEN_HEALTH_00_BIN,
                                          GUI_SCREEN_CENTER_X,
@@ -1778,10 +1780,10 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                     compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
                                                func_cover_get_txt_y(msg_type),
                                                GUI_SCREEN_WIDTH/1.1, widget_text_get_max_height()); //调整文本位置
-                    snprintf(buf, 30, "%s%s", i18n[STR_MENSTRUAL_CYCLE], i18n[STR_START]);
+                    snprintf(buf, 30, "%s", (type == 1) ? i18n[STR_PERIOD_START] : i18n[STR_PERIOD_END]);
                     compo_textbox_set(txt_msg, buf);
                 }
-                else
+                else if (type == 3 || (type == 4))
                 {
                     compo_form_add_image(frm,  UI_BUF_I341001_26_WOMEN_HEALTH_02_BIN,
                                          GUI_SCREEN_CENTER_X,
@@ -1792,7 +1794,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                     compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
                                                func_cover_get_txt_y(msg_type),
                                                GUI_SCREEN_WIDTH/1.1, widget_text_get_max_height());  //调整文本位置
-                    snprintf(buf, 30, "%s%s", i18n[STR_PREGNANCY], i18n[STR_START]);
+                    snprintf(buf, 30, "%s", (type == 3) ? i18n[STR_PERTILE_WINDOW_START] : i18n[STR_PERTILE_WINDOW_END]);
                     compo_textbox_set(txt_msg, buf);
                 }
             }

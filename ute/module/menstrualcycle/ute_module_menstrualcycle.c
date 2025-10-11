@@ -458,11 +458,31 @@ void uteModuleMenstrualCycleRemindCb(void)
         }
         else
         {
-            //uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_MENSTRUAL_NOTIFY_ID);
-            sys_cb.cover_index = REMIND_COVER_MENSTRUAL;
-            sys_cb.remind_tag = true;
-            uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
-            remindStatus = uteModuleMenstrualCycleGetStatusByTime(time.year,time.month,time.day);;
+            u8 menstrualStatus = uteModuleMenstrualCycleGetStatusByTime(time.year,time.month,time.day);
+            if(remainday == uteModuleMenstrualCycleData.cycleDays && (menstrualStatus == 1))
+            {
+                sys_cb.cover_index = REMIND_COVER_MENSTRUAL;
+                remindStatus = 1;
+                sys_cb.remind_tag = true;
+            }
+            else if(remainday == (uteModuleMenstrualCycleData.cycleDays - uteModuleMenstrualCycleData.keepDays + 1) && (menstrualStatus == 1))
+            {
+                sys_cb.cover_index = REMIND_COVER_MENSTRUAL;
+                remindStatus = 2;
+                sys_cb.remind_tag = true;
+            }
+            else if(remainday == (uteModuleMenstrualCycleData.cycleDays - 9) && (menstrualStatus == 2))
+            {
+                sys_cb.cover_index = REMIND_COVER_MENSTRUAL;
+                remindStatus = 3;
+                sys_cb.remind_tag = true;
+            }
+            else if(remainday == (uteModuleMenstrualCycleData.cycleDays - 19 + 1) && (menstrualStatus == 2))
+            {
+                sys_cb.cover_index = REMIND_COVER_MENSTRUAL;
+                remindStatus = 4;
+                sys_cb.remind_tag = true;
+            }
         }
     }
 }
