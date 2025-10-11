@@ -374,8 +374,8 @@ compo_form_t *func_alarm_clock_form_create(void)
             //compo_cardbox_text_set_forecolor(cardbox, 1, ALARM_GET_SWITCH(i) ? MAKE_GRAY(255) : MAKE_GRAY(128));
             compo_cardbox_text_set_align_center(cardbox,1, false);
             compo_cardbox_text_set(cardbox,1,str_buff);
-            u8 data_len = 10;
-            char data[12] = {0};
+            u8 data_len = 9;
+            char data[10] = {0};
             memset(str_buff,0,sizeof(str_buff));
             memset(data,0,data_len);
             uteModuleSystemtimeGetAlarmLableData(data,&data_len,i);
@@ -391,7 +391,7 @@ compo_form_t *func_alarm_clock_form_create(void)
             {
                 snprintf(str_buff, sizeof(str_buff), " ");
             }
-            compo_cardbox_text_set_location(cardbox,2,PRO_X(24),PRO_Y(176),300,46);
+            compo_cardbox_text_set_location(cardbox,2,PRO_X(24),PRO_Y(176),GUI_SCREEN_WIDTH,46);
             compo_cardbox_text_set_align_center(cardbox,2, false);
             compo_cardbox_text_set_forecolor(cardbox,2, MAKE_GRAY(128));
             compo_cardbox_text_set(cardbox,2,str_buff);
