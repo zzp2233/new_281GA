@@ -1631,7 +1631,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
 
                 u8 ringIndex = uteModuleSystemtimeGetAlarmRingIndex();//标签接口
                 u8 data_len = 100;
-                char str_buff[100] = {0};
+                char str_buff[101] = {0};
                 memset(str_buff,0,sizeof(str_buff));
                 uteModuleSystemtimeGetAlarmLableData(str_buff,&data_len,ringIndex);
 
@@ -1641,13 +1641,13 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 {
                     txt_msg = compo_textbox_create(frm, data_len);
                     compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
-                                               174 + 124 / 2,
-                                               GUI_SCREEN_WIDTH, 124); // 调整文本位置
+                                               184 + 120 / 2,
+                                               GUI_SCREEN_WIDTH, 120); // 调整文本位置
                     compo_textbox_set_multiline(txt_msg, true);
                     compo_textbox_set_forecolor(txt_msg, make_color(0x66, 0x66, 0x66));
                     widget_text_set_ellipsis(txt_msg->txt, false);
                     compo_textbox_set(txt_msg, str_buff);
-
+                    compo_textbox_set_align_center(txt_msg,true);
 //                    txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
 //                    compo_textbox_set_location(txt_msg, 274,
 //                                               114 + 48 / 2,
