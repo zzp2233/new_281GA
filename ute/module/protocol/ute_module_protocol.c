@@ -3843,6 +3843,9 @@ void uteModuleProtocolReadFunctionSupport(uint8_t *data,uint8_t size)
 #if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
     data[1] |= 0x40;
 #endif
+#if APP_MODULE_SPORT_HEARTRATE_RANGE_SUPPORT
+    data[1] |= 0x80;
+#endif
 #if UTE_MODULE_SEDENTARY_NOTIFY_SET_NOONSLEEP_TIME
     data[2]|= 0x01;
 #endif
