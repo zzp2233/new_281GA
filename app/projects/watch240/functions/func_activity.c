@@ -2589,7 +2589,7 @@ compo_form_t *func_activity_form_create(void)
     chart_info.width = 6;   ///像素点
     for (int i=0; i<24; i++)
     {
-        chart_info.x = i*chart_info.width + i*7;
+        chart_info.x = i*chart_info.width + i*7 + 4;
         chart_info.height = step_date[i]*(140*1000/setp_y)/1000;///心率数据转换为柱形条显示数据
         compo_chartbox_set_value(chart, i, chart_info, make_color(0x00,0xfd,0x9e));
     }
@@ -2670,7 +2670,7 @@ compo_form_t *func_activity_form_create(void)
     chart_info.width = 6;   ///像素点
     for (int i=0; i<24; i++)
     {
-        chart_info.x = i*chart_info.width + i*7;
+        chart_info.x = i*chart_info.width + i*7 + 4;
         chart_info.height = kcal_date[i]*(140*1000/kcal_y)/1000;///心率数据转换为柱形条显示数据
         compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x48,0x6b));
     }
@@ -2751,7 +2751,7 @@ compo_form_t *func_activity_form_create(void)
     chart_info.width = 6;   ///像素点
     for (int i=0; i<24; i++)
     {
-        chart_info.x = i*chart_info.width + i*7;
+        chart_info.x = i*chart_info.width + i*7 + 4;
         chart_info.height = act_time[i]*(140*1000/time_y)/1000;///心率数据转换为柱形条显示数据
         compo_chartbox_set_value(chart, i, chart_info, make_color(0x48,0x72,0xff));
     }

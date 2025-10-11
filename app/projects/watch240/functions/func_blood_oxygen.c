@@ -572,7 +572,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
     chart_info.width = 6;   ///像素点
     for (int i=0; i<24; i++)
     {
-        chart_info.x = i*chart_info.width + i*7;
+        chart_info.x = i*chart_info.width + i*7 + 4;
         chart_info.height = oxygen_date[i]*1.24;///心率数据转换为柱形条显示数据
         compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x88,0x24));
     }
@@ -761,7 +761,7 @@ static void func_blood_oxygen_date_refresh(void)
     chart_info.width = 6;   ///像素点
     for (int i=0; i<24; i++)
     {
-        chart_info.x = i*chart_info.width + i*7;
+        chart_info.x = i*chart_info.width + i*7 + 4;
         chart_info.height = oxygen_date[i]*1.25;///心率数据转换为柱形条显示数据
         compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x88,0x24));
     }
