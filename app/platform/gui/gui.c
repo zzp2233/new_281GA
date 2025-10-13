@@ -103,6 +103,13 @@ void gui_sleep(void)
         sys_cb.gui_sleep_sta = 1;
         tft_cb.tft_bglight_first_set = false;
         uteModuleGuiCommonDisplayOff(true);
+
+        if (sys_cb.stopwatch_sta && (uteModuleGuiCommonGetCurrentScreenId() == FUNC_STOPWATCH))
+        {
+            func_cb.sta = FUNC_CLOCK;
+            task_stack_push(func_cb.sta);
+        }
+
 #if (!GUI_AUTO_POWER_EN && UTE_DRV_DYNAMIC_FREQUENCY_SWITCH_SUPPORT)
         sys_clk_set(SYS_24M);
 #endif

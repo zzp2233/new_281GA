@@ -267,7 +267,7 @@ compo_form_t *func_message_detail_form_create(void)
 
     //创建按钮
     compo_button_t* btn = compo_button_create_by_image(frm, UI_BUF_I341001_14_INFORMATION_DEL_BIN);
-    compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, 88 + 40 + 179*(sametype_count));
+    compo_button_set_pos(btn, GUI_SCREEN_CENTER_X, (sametype_count == 1) ? 388 : 88 + 40 + 179*(sametype_count));
     compo_setid(btn, COMPO_ID_ALL_DEL_BTN);
 
     ab_free(ute_msg);
@@ -288,7 +288,7 @@ static void func_message_detail_card_init()
     uint16_t page_height = sametype_count*179 + 62 + 80;
     if(page_height < GUI_SCREEN_HEIGHT)
     {
-        page_height = GUI_SCREEN_HEIGHT;
+        page_height = 0;
     }
 
     f_message_detail->flag_init = false;

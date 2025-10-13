@@ -744,6 +744,8 @@ enum
 typedef struct f_stopwatch_t_
 {
     compo_listbox_t *listbox;
+    bool exitFlag;
+    u32 tick;
 } f_stopwatch_t;
 
 u32 destArr[STOPWATCH_REC_NUM_MAX];
@@ -900,6 +902,7 @@ void stopwatch_50ms_pro(co_timer_t *timer, void *param)
 //单击按钮
 static void func_stopwatch_button_click(u32 key_flag)
 {
+    f_stopwatch_t *f_stopwatch = (f_stopwatch_t *)func_cb.f_cb;
     int id = ID_NULL;
     if (key_flag != 0)
     {
@@ -960,6 +963,8 @@ static void func_stopwatch_button_click(u32 key_flag)
 
             }
             compo_shape_set_visible(shape,sys_cb.stopwatch_rec_cnt ? true : false);
+            f_stopwatch->exitFlag = true;
+            f_stopwatch->tick = tick_get();
             break;
         case COMPO_ID_BTN_PAUSE_PLAY://暂停/开始
 
@@ -986,6 +991,8 @@ static void func_stopwatch_button_click(u32 key_flag)
             compo_button_set_bgimg(btn_play,res_addr);
             res_addr = sys_cb.stopwatch_sta ? (sys_cb.stopwatch_rec_cnt < STOPWATCH_REC_NUM_MAX ? SART_MODE_COUNT_PIC : UI_BUF_I341001_27_MORE_STOPWATCH_GRAY_STOPWATCH_BIN) : PAUSE_MODE_RESET_PIC;
             compo_button_set_bgimg(btn_rest,res_addr);
+            f_stopwatch->exitFlag = true;
+            f_stopwatch->tick = tick_get();
             break;
         default :
             break;
@@ -2117,6 +2124,7 @@ static void func_stopwatch_process(void)
 #elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT \
       || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT \
       || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
+    f_stopwatch_t *f_stopwatch = (f_stopwatch_t *)func_cb.f_cb;
     compo_textbox_t *num_time = compo_getobj_byid(COMPO_ID_NUM_STOPWATCH_TIME);
     if (sys_cb.stopwatch_sta)
     {
@@ -2139,15 +2147,21 @@ static void func_stopwatch_process(void)
         }
         else
         {
-            reset_sleep_delay_all();        //计时的时候不许休眠
+            if (f_stopwatch->exitFlag)
+            {
+                reset_sleep_delay_all();        //计时的时候不许休眠
+            }
         }
         memset(str_buff,0,sizeof(str_buff));
         snprintf(str_buff, sizeof(str_buff), "%02d:%02d.%02d", min, sec, msec / 10);
         compo_textbox_set(num_time, str_buff);
 
+        if (tick_check_expire(f_stopwatch->tick, (60 * 5 - uteModuleGuiCommonGetDisplayOffTime()) * 1000))
+        {
+            f_stopwatch->exitFlag = false;
+        }
     }
 
-    f_stopwatch_t *f_stopwatch = (f_stopwatch_t *)func_cb.f_cb;
     if(f_stopwatch->listbox)
     {
         compo_listbox_move(f_stopwatch->listbox);
@@ -2316,6 +2330,11 @@ static void func_stopwatch_enter(void)
     compo_listbox_move_init_modify(listbox, 85, compo_listbox_gety_byidx(listbox,sys_cb.stopwatch_rec_cnt+1)+34);
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     f_stopwatch_t *f_stopwatch = (f_stopwatch_t *)func_cb.f_cb;
+    f_stopwatch->exitFlag = true;
+    if (sys_cb.stopwatch_sta)
+    {
+        f_stopwatch->tick = tick_get();
+    }
     f_stopwatch->listbox = compo_getobj_byid(COMPO_ID_LISTBOX);
     compo_listbox_t *listbox = f_stopwatch->listbox;
     if (listbox->type != COMPO_TYPE_LISTBOX)
