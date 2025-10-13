@@ -854,20 +854,17 @@ static const compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM]
 #if UTE_MODULE_SPORT_DISC_SPORTS_SUPPORT
     {.vidx = SPORT_TYPE_DISC_SPORTS,             .str_idx = STR_FRISBEE,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_072FRISBEE_BIN },
 #endif
-#if UTE_MODULE_SPORT_RUGGER_SUPPORT
-    {.vidx = SPORT_TYPE_RUGGER,             .str_idx = STR_RUGBY,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_073GOLF_BIN },
-#endif
 #if UTE_MODULE_SPORT_GOLF_SUPPORT
-    {.vidx = SPORT_TYPE_GOLF,             .str_idx = STR_GOLF,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_074FOLK_DANCE_BIN },
+    {.vidx = SPORT_TYPE_GOLF,             .str_idx = STR_GOLF,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_073GOLF_BIN },
 #endif
 #if UTE_MODULE_SPORT_FOLK_DANCE_SUPPORT
-    {.vidx = SPORT_TYPE_FOLK_DANCE,             .str_idx = STR_NATIONAL_DANCE,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_075DOWNHILL_SKIING_BIN },
+    {.vidx = SPORT_TYPE_FOLK_DANCE,             .str_idx = STR_NATIONAL_DANCE,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_074FOLK_DANCE_BIN },
 #endif
 #if UTE_MODULE_SPORT_DOWNHILL_SKIING_SUPPORT
-    {.vidx = SPORT_TYPE_DOWNHILL_SKIING,             .str_idx = STR_ALPINE_SKIING,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_076SNOW_SPORTS_BIN },
+    {.vidx = SPORT_TYPE_DOWNHILL_SKIING,             .str_idx = STR_ALPINE_SKIING,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_075DOWNHILL_SKIING_BIN },
 #endif
 #if UTE_MODULE_SPORT_SNOW_SPORTS_SUPPORT
-    {.vidx = SPORT_TYPE_SNOW_SPORTS,             .str_idx = STR_SNOW_SPORTS,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_077CLAM_MEDIATION_SPORTS_BIN },
+    {.vidx = SPORT_TYPE_SNOW_SPORTS,             .str_idx = STR_SNOW_SPORTS,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_076SNOW_SPORTS_BIN },
 #endif
 #if UTE_MODULE_SPORT_MIND_BODY_SUPPORT
     {.vidx = SPORT_TYPE_MIND_BODY,             .str_idx = STR_MEDITATION,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_078CORE_TRAINING_BIN },
