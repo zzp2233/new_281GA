@@ -3563,14 +3563,14 @@ static void func_sport_sub_run_updata(void)
             snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", data->realTimeSpeedInteger,'.',data->realTimeSpeedDecimals);
             compo_textbox_set(txt_real_speed, txt_buf);
             area_t leng_size = widget_text_get_area(txt_real_speed->txt);
-            compo_textbox_set_pos(txt_speed_uint,123 + leng_size.wid,260 + 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
+            compo_textbox_set_pos(txt_speed_uint,123 + leng_size.wid,260 + 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);//
             index_space++;
         }
         if(txt_arve_speed != NULL)
         {
             memset(txt_buf,0,sizeof(txt_buf));
             snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", data->avgSpeed / 100,'.',data->avgSpeed % 100);
-            compo_textbox_set(txt_real_speed, txt_buf);
+            compo_textbox_set(txt_arve_speed, txt_buf);
             area_t leng_size = widget_text_get_area(txt_arve_speed->txt);
             compo_textbox_set_pos(txt_speed_uint1,123 + leng_size.wid,260 + 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
             index_space++;
