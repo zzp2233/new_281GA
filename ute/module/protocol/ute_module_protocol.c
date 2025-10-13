@@ -4156,6 +4156,9 @@ void uteModuleProtocolReadExpandFunctionSupport(uint8_t *data,uint8_t size)
 #if UTE_MODULE_SHUTANG_METABOLISM_ALGORITHM_SUPPORT
     data[15] |= 0x80;
 #endif
+#if UTE_MODULE_LOCAL_SET_MENSTRUAL_CYCLE_SUPPORT
+    data[12] |= 0x20;
+#endif
     data[2] |= 0x08; //中科平台标识
 }
 

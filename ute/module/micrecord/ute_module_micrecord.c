@@ -131,8 +131,12 @@ void uteModuleMicRecordFactoryWriteDataToFlash(void)
 {
     uint32_t write_addr = FACTORY_RECORD_DATA_START + factory_test_earphone_data.record_flash_data_write_length;
 
-    factory_record_write(record_flash_buf, write_addr, RECORD_FLASH_BUF_LENGTH);
+    if(factory_test_earphone_data.record_flash_data_write_length == 0)
+    {
+        memset(record_flash_buf, 0, 640); //16000Hz, 16bit, 单声道
+    }
 
+    factory_record_write(record_flash_buf, write_addr, RECORD_FLASH_BUF_LENGTH);
     factory_test_earphone_data.record_flash_data_write_length += RECORD_FLASH_BUF_LENGTH;
 }
 
@@ -229,6 +233,8 @@ void uteModuleMicRecordFactoryPlay(void)
     dac_spr_set(SPR_16000);
 
     factory_test_earphone_data.record_state = FACTORY_TEST_RECORD_PLAYING;
+
+    delay_5ms(5);
 
     //    u32 tick = tick_get();
     while (1)
