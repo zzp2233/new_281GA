@@ -7910,7 +7910,7 @@ static void func_sport_sub_run_process(void)
         {
             point = ctp_get_sxy();
         }
-        if(abs_s(48 + 110 / 2 - point.x) < 110 && abs_s(110/2+294 - point.y) < 110 && f_sport_sub_run->touch_flag &&(f_sport_sub_run->page_num == PAGE_2))
+        if(abs_s(48 + 110 / 2 - point.x) < 55 && abs_s(110/2+294 - point.y) < 55 && f_sport_sub_run->touch_flag &&(f_sport_sub_run->page_num == PAGE_2))
         {
             compo_arc_set_visible(arc,true);
             f_sport_sub_run->tick1 = tick_get();
