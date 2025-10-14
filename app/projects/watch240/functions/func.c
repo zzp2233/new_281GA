@@ -2261,6 +2261,10 @@ void func_exit(void)
     {
         compo_form_destroy(func_cb.frm_main);
     }
+    if(func_cb.frmAod != NULL)
+    {
+        compo_form_destroy(func_cb.frmAod);
+    }
     //释放FUNC控制结构体
     if (func_cb.f_cb != NULL)
     {

@@ -100,17 +100,16 @@ static void func_clock_saver_enter(void)
 #endif
     uteDrvScreenCommonSetBacklightInIdleMode();
     uteModuleGuiCommonSetUpdateScreenSaver(false);
-    func_cb.f_cb = func_zalloc(sizeof(f_clock_saver_t));
-    func_cb.frm_main = func_clock_saver_form_create();
+    func_cb.frmAod = func_clock_saver_form_create();
     uteModuleGuiCommonSetInScreenSaver(true);
 }
 
 //退出时钟表盘功能
 static void func_clock_saver_exit(void)
 {
-    // uteModuleGuiCommonSetInScreenSaver(false);
-    uteTaskGuiStackRemoveScreenId(FUNC_CLOCK_SAVER);
-    func_cb.last = FUNC_CLOCK_SAVER;
+    uteModuleGuiCommonSetInScreenSaver(false);
+    //uteTaskGuiStackRemoveScreenId(FUNC_CLOCK_SAVER);
+    //func_cb.last = FUNC_CLOCK_SAVER;
 }
 
 //时钟表盘功能
@@ -118,7 +117,7 @@ void func_clock_saver(void)
 {
     printf("%s\n", __func__);
     func_clock_saver_enter();
-    while (func_cb.sta == FUNC_CLOCK_SAVER)
+    while (func_cb.isAod)
     {
         func_clock_saver_process();
         func_clock_saver_message(msg_dequeue());

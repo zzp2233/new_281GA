@@ -125,15 +125,21 @@ void gui_wakeup(void)
         bool isScreenSaver = false;
         if (uteModuleGuiCommonIsInScreenSaver())
         {
-            if (uteModuleGuiCommonGetTempScreenId())
+            func_cb.isAod = false;
+            if(func_cb.frmAod != NULL)
             {
-                func_cb.sta = uteModuleGuiCommonGetTempScreenId();
-                uteModuleGuiCommonSetTempScreenId(FUNC_NULL);
+                compo_form_destroy(func_cb.frmAod);
             }
-            else
-            {
-                func_directly_back_to();
-            }
+
+            // if (uteModuleGuiCommonGetTempScreenId())
+            // {
+            //func_cb.sta = uteModuleGuiCommonGetTempScreenId();
+            // uteModuleGuiCommonSetTempScreenId(FUNC_NULL);
+            // }
+            // else
+            // {
+            // func_directly_back_to();
+            // }
             isScreenSaver = true;
             uteModuleGuiCommonSetInScreenSaver(false);
         }
