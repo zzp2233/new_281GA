@@ -204,6 +204,7 @@ void compo_listbox_set_bgimg(compo_listbox_t *listbox, u32 res_addr);
 void compo_listbox_set_bgimg_by_shape(compo_listbox_t *listbox,s16 x, s16 y, s16 width, s16 height,u16 r,u8 alpha,u16 color);
 //设置图标
 void comp_lisbox_set_icon_addr(compo_listbox_t *listbox,u8 index,u32 res_addr,s16 x,s16 y);
+void comp_lisbox_set_icon_pos(compo_listbox_t *listbox,u8 index,s16 x,s16 y);
 /**
  * @brief 设置列表框中心焦点背景（高亮效果）
           注意需要在设置背景后调用

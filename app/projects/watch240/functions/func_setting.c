@@ -289,6 +289,7 @@ compo_form_t *func_set_sub_list_form_create(void)
     compo_listbox_set(listbox, tbl_setting_list, SET_LIST_CNT);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
     compo_listbox_set_item_height(listbox, 114);
+    comp_lisbox_set_icon_pos(listbox,0,24,listbox->line_center_y);
     compo_setid(listbox, COMPO_ID_LISTBOX);
 
     compo_picturebox_t *pic;
