@@ -708,6 +708,9 @@ bool sleep_process(is_sleep_func is_sleep)
                     func_cb.isAod = true;
                     sys_cb.gui_sleep_sta = 1;
                     uteModuleGuiCommonDisplayOff(true);
+                    msg_enqueue(EVT_CLOCK_DROPDOWN_EXIT);
+                    msg_enqueue(EVT_MSGBOX_EXIT);
+                    msg_enqueue(EVT_CLOCK_SUB_SIDE_EXIT);
                     func_clock_saver();
                     reset_sleep_delay_all();
                 }
@@ -733,6 +736,9 @@ bool sleep_process(is_sleep_func is_sleep)
                     func_cb.isAod = true;
                     sys_cb.gui_sleep_sta = 1;
                     uteModuleGuiCommonDisplayOff(true);
+                    msg_enqueue(EVT_CLOCK_DROPDOWN_EXIT);
+                    msg_enqueue(EVT_MSGBOX_EXIT);
+                    msg_enqueue(EVT_CLOCK_SUB_SIDE_EXIT);
                     func_clock_saver();
                     reset_sleep_delay_all();
                 }
@@ -755,6 +761,10 @@ bool sleep_process(is_sleep_func is_sleep)
                     func_cb.isAod = true;
                     sys_cb.gui_sleep_sta = 1;
                     uteModuleGuiCommonDisplayOff(true);
+                    msg_enqueue(EVT_CLOCK_DROPDOWN_EXIT);
+                    msg_enqueue(EVT_MSGBOX_EXIT);
+                    msg_enqueue(EVT_CLOCK_SUB_SIDE_EXIT);
+
                     func_clock_saver();
                     reset_sleep_delay_all();
                     return false;
@@ -777,10 +787,12 @@ bool sleep_process(is_sleep_func is_sleep)
 #if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
             if (uteModuleGuiCommonCurrIsScreenSaverTimeBucket() && !uteModuleGuiCommonIsInScreenSaver())
             {
-                //uteTaskGuiStartScreen(FUNC_CLOCK_SAVER, 0, __func__);
                 func_cb.isAod = true;
                 sys_cb.gui_sleep_sta = 1;
                 uteModuleGuiCommonDisplayOff(true);
+                msg_enqueue(EVT_CLOCK_DROPDOWN_EXIT);
+                msg_enqueue(EVT_MSGBOX_EXIT);
+                msg_enqueue(EVT_CLOCK_SUB_SIDE_EXIT);
                 func_clock_saver();
                 reset_sleep_delay_all();
             }
