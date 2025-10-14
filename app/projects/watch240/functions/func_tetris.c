@@ -1521,6 +1521,11 @@ static void func_tetris_enter(void)
 
 static void func_tetris_exit(void)
 {
+    if(page_type == GAME_COME_BACK_PAGE || page_type == GAME_COME_STOP_PAGE)
+    {
+        compo_form_destroy(func_cb.frm_main);
+        page_type = GAME_RUNNING_PAGE;
+    }
     func_cb.last = FUNC_TETRIS;
 }
 
