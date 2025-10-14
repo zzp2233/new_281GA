@@ -56,6 +56,7 @@ compo_form_t *func_system_sub_system_form_create(void)
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 #define SYSTEM_LIST_CNT                       ((int)(sizeof(tbl_system_list) / sizeof(tbl_system_list[0])))
+#define SYSTEM_ICON_X                           gui_image_get_size(UI_BUF_I341001_28_SET_MENU_01_BIN).wid/2
 
 enum
 {
@@ -89,6 +90,7 @@ compo_form_t *func_system_sub_system_form_create(void)
     compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_TITLE_NORMAL);
     compo_listbox_set(listbox, tbl_system_list, SYSTEM_LIST_CNT);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
+    compo_listbox_set_item_icon_pos(listbox, SYSTEM_ICON_X, listbox->line_center_y);
 
     for(int i=0; i<SYSTEM_LIST_CNT; i++)
     {

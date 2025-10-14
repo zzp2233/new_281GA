@@ -96,7 +96,8 @@ void func_call_icon_click(void)
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 #define CALL_LIST_CNT                       ((int)(sizeof(tbl_call_list) / sizeof(tbl_call_list[0])))
-#define CALL_LIST_CNT1                       ((int)(sizeof(tbl_call_list1) / sizeof(tbl_call_list1[0])))
+#define CALL_LIST_CNT1                      ((int)(sizeof(tbl_call_list1) / sizeof(tbl_call_list1[0])))
+#define CALL_ICON_X                         gui_image_get_size(UI_BUF_I341001_11_CALL_ICON_CALL_SWITCH_BIN).wid/2
 
 static const compo_listbox_item_t tbl_call_list[] =
 {
@@ -130,7 +131,9 @@ compo_form_t *func_call_form_create(void)
     compo_listbox_set(listbox, uteModuleCallBtIsPowerOn() ? tbl_call_list : tbl_call_list1, uteModuleCallBtIsPowerOn() ? CALL_LIST_CNT : CALL_LIST_CNT1);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
     compo_listbox_set_item_height(listbox, 114);
+    comp_lisbox_set_icon_pos(listbox,0,24,listbox->line_center_y);
     compo_listbox_set_item_text(listbox, 72, 114/2-18, 196, 48, false);
+    compo_listbox_set_item_icon_pos(listbox, CALL_ICON_X, listbox->line_center_y);
     compo_setid(listbox, COMPO_ID_LISTBOX);
 
     compo_picturebox_t *pic = compo_picturebox_create_for_page(frm, listbox->page, uteModuleCallBtIsPowerOn() ? UI_BUF_I341001_28_SET_SWITCH_OPEN_BUTTON_BIN : UI_BUF_I341001_28_SET_SWITCH_CLOSE_BUTTON_BIN);

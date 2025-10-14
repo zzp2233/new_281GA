@@ -541,7 +541,7 @@ static void func_message_card_init()
     uint16_t page_height = sametype_cnt * 179 + 72 + 80 + multiNum * 20;
     if(page_height < GUI_SCREEN_HEIGHT)
     {
-        page_height = GUI_SCREEN_HEIGHT;
+        page_height = 0;
     }
 
     f_message->flag_init = false;

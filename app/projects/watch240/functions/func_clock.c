@@ -496,6 +496,10 @@ static void func_clock_message(size_msg_t msg)
 //进入时钟表盘功能
 static void func_clock_enter(void)
 {
+    if(func_cb.isAod)
+    {
+        return;
+    }
     func_cb.f_cb = func_zalloc(sizeof(f_clock_t));
     func_cb.frm_main = func_clock_form_create();
     func_cb.flag_animation = true;
@@ -542,7 +546,7 @@ void func_clock(void)
 {
     printf("%s\n", __func__);
     func_clock_enter();
-    while (func_cb.sta == FUNC_CLOCK)
+    while (func_cb.sta == FUNC_CLOCK && !func_cb.isAod)
     {
         func_clock_process();
         func_clock_message(msg_dequeue());

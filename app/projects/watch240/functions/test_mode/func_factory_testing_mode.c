@@ -2697,7 +2697,8 @@ static void func_mode_test_ring_click(void)
         {
             if (sys_cb.mp3_res_playing)
             {
-                music_control(MUSIC_MSG_STOP);
+                //music_control(MUSIC_MSG_STOP);
+                uteModuleLocalRingtoneStopRing();
             }
         }
         break;
@@ -2705,7 +2706,8 @@ static void func_mode_test_ring_click(void)
         {
             if (sys_cb.mp3_res_playing)
             {
-                music_control(MUSIC_MSG_STOP);
+                //music_control(MUSIC_MSG_STOP);
+                uteModuleLocalRingtoneStopRing();
             }
         }
         break;

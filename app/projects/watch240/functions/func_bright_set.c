@@ -109,7 +109,7 @@ compo_form_t *func_bright_set_form_create(void)
     compo_cardbox_rect_set_location(cardbox, 0, 0, 114/2, 320, 1, 16);    //画线
     compo_cardbox_rect_set_color(cardbox,0,make_color(0x29, 0x29, 0x29));
 
-    compo_cardbox_icon_set_pos(cardbox, 0, 320-20/2-160, 0);
+    compo_cardbox_icon_set_pos(cardbox, 0, 320-17-160, 0);
     compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
     compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 280, 48);
     compo_cardbox_text_set(cardbox, 0, i18n[STR_BRIGHTNESS]);
@@ -125,7 +125,7 @@ compo_form_t *func_bright_set_form_create(void)
     compo_cardbox_rect_set_location(cardbox, 0, 0, 114/2, 320, 1, 16);    //画线
     compo_cardbox_rect_set_color(cardbox,0,make_color(0x29,0x29,0x29));
 
-    compo_cardbox_icon_set_pos(cardbox, 0, 320-20/2-160, 0);
+    compo_cardbox_icon_set_pos(cardbox, 0, 320-17-160, 0);
     compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
     compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-39, 280, 48);
     compo_cardbox_text_set(cardbox, 0, i18n[STR_SETTING_DOUSING]);
@@ -177,7 +177,7 @@ compo_form_t *func_bright_set_form_create(void)
     compo_cardbox_rect_set_location(cardbox, 0, 0, 114/2, 320, 1, 16);    //画线
     compo_cardbox_rect_set_color(cardbox,0,make_color(0x29,0x29,0x29));
 
-    compo_cardbox_icon_set_pos(cardbox, 0, 320-20/2-160, 0);
+    compo_cardbox_icon_set_pos(cardbox, 0, 320-17-160, 0);
     compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
     compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 280, 48);
     compo_cardbox_text_set(cardbox, 0,i18n[STR_AOD_DAIL]);
@@ -193,7 +193,7 @@ compo_form_t *func_bright_set_form_create(void)
     //compo_cardbox_rect_set_location(cardbox, 0, 0, 114/2, 320, 1, 16);    //画线
     //compo_cardbox_rect_set_color(cardbox,0,make_color(0x29,0x29,0x29));
 
-    compo_cardbox_icon_set_pos(cardbox, 0, 320-20/2-160, 0);
+    compo_cardbox_icon_set_pos(cardbox, 0, 320-17-160, 0);
     compo_cardbox_icon_set(cardbox, 0, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
     compo_cardbox_text_set_location(cardbox, 0, -GUI_SCREEN_CENTER_X+24, 0-17, 280, 48);
     compo_cardbox_text_set(cardbox, 0,i18n[STR_EFFECT]);

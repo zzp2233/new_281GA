@@ -3563,14 +3563,14 @@ static void func_sport_sub_run_updata(void)
             snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", data->realTimeSpeedInteger,'.',data->realTimeSpeedDecimals);
             compo_textbox_set(txt_real_speed, txt_buf);
             area_t leng_size = widget_text_get_area(txt_real_speed->txt);
-            compo_textbox_set_pos(txt_speed_uint,123 + leng_size.wid,260 + 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
+            compo_textbox_set_pos(txt_speed_uint,123 + leng_size.wid,260 + 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);//
             index_space++;
         }
         if(txt_arve_speed != NULL)
         {
             memset(txt_buf,0,sizeof(txt_buf));
             snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", data->avgSpeed / 100,'.',data->avgSpeed % 100);
-            compo_textbox_set(txt_real_speed, txt_buf);
+            compo_textbox_set(txt_arve_speed, txt_buf);
             area_t leng_size = widget_text_get_area(txt_arve_speed->txt);
             compo_textbox_set_pos(txt_speed_uint1,123 + leng_size.wid,260 + 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
             index_space++;
@@ -7910,7 +7910,7 @@ static void func_sport_sub_run_process(void)
         {
             point = ctp_get_sxy();
         }
-        if(abs_s(48 + 110 / 2 - point.x) < 110 && abs_s(110/2+294 - point.y) < 110 && f_sport_sub_run->touch_flag &&(f_sport_sub_run->page_num == PAGE_2))
+        if(abs_s(48 + 110 / 2 - point.x) < 55 && abs_s(110/2+294 - point.y) < 55 && f_sport_sub_run->touch_flag &&(f_sport_sub_run->page_num == PAGE_2))
         {
             compo_arc_set_visible(arc,true);
             f_sport_sub_run->tick1 = tick_get();

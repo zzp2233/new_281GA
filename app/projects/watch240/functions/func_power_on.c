@@ -549,6 +549,10 @@ static void func_power_on_exit(void)
 {
     task_stack_init();  //任务堆栈
     latest_task_init(); //最近任务
+    if (bsp_charge_sta_get() == 1)
+    {
+        uteTaskGuiStartScreen(FUNC_CHARGE, 0, __func__);
+    }
 }
 
 //开机界面

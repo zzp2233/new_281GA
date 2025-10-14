@@ -972,7 +972,9 @@ void uteDrvBatteryCommonSetChargerPlug(bool isPlugIn)
                 if(uteModuleGuiCommonGetCurrentScreenId() == UTE_MOUDLE_SCREENS_NEW_FACTORY_AGING_ID ||
                    uteModuleGuiCommonGetCurrentScreenId() == UTE_MOUDLE_SCREENS_NEW_FACTORY_MODULE_ID ||
                    uteModuleGuiCommonGetCurrentScreenId() == UTE_MOUDLE_SCREENS_NEW_FACTORY_MODE_SELECT_ID ||
-                   uteModuleGuiCommonGetCurrentScreenId() == FUNC_ONLINE_FACTORY_TEST)
+                   uteModuleGuiCommonGetCurrentScreenId() == FUNC_ONLINE_FACTORY_TEST
+                   ||
+                   uteModuleGuiCommonGetCurrentScreenId() == UTE_MOUDLE_SCREENS_POWERON_ID)
                 {
                     return;
                 }

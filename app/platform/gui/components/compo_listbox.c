@@ -326,7 +326,6 @@ void compo_listbox_set_bgimg_by_shape(compo_listbox_t *listbox,s16 x, s16 y, s16
 //设置图标
 void comp_lisbox_set_icon_addr(compo_listbox_t *listbox,u8 index,u32 res_addr,s16 x,s16 y)
 {
-    printf("czh line %d\n",__LINE__);
     if (listbox == NULL)
     {
         halt(HALT_GUI_COMPO_LISTBOX_SET_BGIMG);
@@ -341,13 +340,29 @@ void comp_lisbox_set_icon_addr(compo_listbox_t *listbox,u8 index,u32 res_addr,s1
         }
         else
         {
-            printf("czh line %d\n",__LINE__);
             widget_icon_set(listbox->item_icon2[i], res_addr);
             widget_set_pos(listbox->item_icon2[i],x, y);
         }
     }
     compo_listbox_init_update(listbox);
 }
+
+void comp_lisbox_set_icon_pos(compo_listbox_t *listbox,u8 index,s16 x,s16 y)
+{
+    for (u8 i=0; i<LISTBOX_ITEM_CNT; i++)
+    {
+        if(index == 0)
+        {
+            widget_set_pos(listbox->item_icon[i],x, y);
+        }
+        else
+        {
+            widget_set_pos(listbox->item_icon2[i],x, y);
+        }
+    }
+    compo_listbox_update(listbox);
+}
+
 /**
  * @brief 设置列表框中心焦点背景（高亮效果）
           注意需要在设置背景后调用
@@ -381,7 +396,7 @@ void compo_listbox_set_sta_icon(compo_listbox_t *listbox, u32 res_addr1, u32 res
     if (res_addr1 != 0)
     {
         area_t area = gui_image_get_size(res_addr1);
-        int icon_x = listbox->item_width - area.wid/2 - 10;
+        int icon_x = listbox->item_width - area.wid/2;
         for (i=0; i<LISTBOX_ITEM_CNT; i++)
         {
             widget_set_pos(listbox->item_icon2[i], icon_x, listbox->line_center_y);
