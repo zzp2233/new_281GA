@@ -420,28 +420,28 @@ compo_form_t *func_sleep_form_create(void)
     ute_module_sleep_display_data_t * sleep_data = (ute_module_sleep_display_data_t *)ab_zalloc(sizeof(ute_module_sleep_display_data_t));
     uteModuleSleepGetCurrDayDataDisplay(sleep_data);
 
-//    sleep_data->totalSleepMin = 480;
-//    sleep_data->fallAsSleepTime.hour =0;
-//    sleep_data->fallAsSleepTime.min =0;
-//    sleep_data->getUpSleepTime.hour =0;
-//    sleep_data->getUpSleepTime.min = 0;
-//
-//    sleep_data->lightSleepMin= 480;
-//    sleep_data->deepSleepMin= 480;
-//    sleep_data->wakeSleepMin= 480;
-//    sleep_data->RemSleepMin= 480;
-//
-//    sleep_data->recordCnt = 5;
-//    sleep_data->sleep_record[1].state = LIGHT_SLEEP;
-//    sleep_data->sleep_record[0].state = AWAKE_SLEEP;
-//    sleep_data->sleep_record[3].state = AWAKE_SLEEP;
-//    sleep_data->sleep_record[2].state = REM_SLEEP;
-//    sleep_data->sleep_record[4].state = DEEP_SLEEP;
-//    sleep_data->sleep_record[0].period = 20;
-//    sleep_data->sleep_record[1].period = 100;
-//    sleep_data->sleep_record[2].period = 100;
-//    sleep_data->sleep_record[3].period = 120;
-//    sleep_data->sleep_record[4].period = 20;
+    sleep_data->totalSleepMin = 480;
+    sleep_data->fallAsSleepTime.hour =0;
+    sleep_data->fallAsSleepTime.min =0;
+    sleep_data->getUpSleepTime.hour =0;
+    sleep_data->getUpSleepTime.min = 0;
+
+    sleep_data->lightSleepMin= 480;
+    sleep_data->deepSleepMin= 480;
+    sleep_data->wakeSleepMin= 480;
+    sleep_data->RemSleepMin= 480;
+
+    sleep_data->recordCnt = 5;
+    sleep_data->sleep_record[1].state = LIGHT_SLEEP;
+    sleep_data->sleep_record[0].state = AWAKE_SLEEP;
+    sleep_data->sleep_record[3].state = AWAKE_SLEEP;
+    sleep_data->sleep_record[2].state = REM_SLEEP;
+    sleep_data->sleep_record[4].state = DEEP_SLEEP;
+    sleep_data->sleep_record[0].period = 20;
+    sleep_data->sleep_record[1].period = 100;
+    sleep_data->sleep_record[2].period = 100;
+    sleep_data->sleep_record[3].period = 120;
+    sleep_data->sleep_record[4].period = 20;
 
     //新建窗体和背景
     compo_form_t *frm = compo_form_create(true);
@@ -458,7 +458,7 @@ compo_form_t *func_sleep_form_create(void)
         snprintf(buf, sizeof(buf), "%02d", sleep_data->totalSleepMin/60);///* 总睡眠小时*/
         txt = compo_textbox_create(frm,strlen(buf));
         compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_64_BIN);
-        compo_textbox_set_pos(txt, 75+32, 157+32 + 20);
+        compo_textbox_set_pos(txt, 75+32, 164+32);
         compo_textbox_set(txt, buf);
     }
     else
@@ -479,7 +479,7 @@ compo_form_t *func_sleep_form_create(void)
         snprintf(buf, sizeof(buf), "%02d", sleep_data->totalSleepMin%60);///* 总睡眠分钟*/
         txt = compo_textbox_create(frm,strlen(buf));
         compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_64_BIN);
-        compo_textbox_set_pos(txt, 203+32, 157+32 + 20);
+        compo_textbox_set_pos(txt, 203+32, 164+32);
         compo_textbox_set(txt, buf);
     }
     else

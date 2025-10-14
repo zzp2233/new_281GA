@@ -2758,14 +2758,26 @@ void uteModuleProtocolWomenMenstrualCycle(uint8_t*receive,uint8_t length)
         case 0x01: //open
         {
             param.reminderSwitch = true;
-            memcpy(&param.lastTimestamp[0],&receive[2],4);
-            param.keepDays = receive[6];
-            param.cycleDays = receive[7];
+            uint16_t year = receive[2]<<8|receive[3];
+            if(year >= DEFAULT_SYSTEM_TIME_YEAR)
+            {
+                memcpy(&param.lastTimestamp[0],&receive[2],4);
+                param.keepDays = receive[6];
+                param.cycleDays = receive[7];
+            }
         }
         break;
         case 0x00: //close
         {
             param.reminderSwitch = false;
+        }
+        break;
+        case 0xac:
+        {
+            param.isMenstrualRemindOpen = receive[2];
+            param.isMenstrualEndRemindOpen = receive[3];
+            param.isOvulationRemindOpen = receive[4];
+            param.isOvulationEndRemindOpen = receive[5];
         }
         break;
         default :
@@ -4158,6 +4170,7 @@ void uteModuleProtocolReadExpandFunctionSupport(uint8_t *data,uint8_t size)
 #endif
 #if UTE_MODULE_LOCAL_SET_MENSTRUAL_CYCLE_SUPPORT
     data[12] |= 0x20;
+    data[11] |= 0x80;
 #endif
     data[2] |= 0x08; //中科平台标识
 }

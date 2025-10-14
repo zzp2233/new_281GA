@@ -21,7 +21,7 @@ static uint8_t curSettingStatus;
 static uint8_t remindStatus;
 ute_menstrual_cycle_param_t uteModuleMenstrualSetParam;
 
-#define UTE_MODULE_MENSTRUAL_CYCLE_DATA_LENGTH 16
+#define UTE_MODULE_MENSTRUAL_CYCLE_DATA_LENGTH 18
 #ifndef DEFAULT_MENSTRUAL_REMIND_SWITCH
 #define DEFAULT_MENSTRUAL_REMIND_SWITCH false
 #endif
@@ -71,6 +71,8 @@ void uteModuleMenstrualCycleReadConfig(void)
     readbuff[13] = DEFAULT_OVULATION_REMIND_INADVANCE;
     readbuff[14] = (DEFAULT_OVULATION_REMIND_HOUR_MIN_VALUE >> 8) & 0xff;
     readbuff[15] = DEFAULT_OVULATION_REMIND_HOUR_MIN_VALUE & 0xff;
+    readbuff[16] = DEFAULT_MENSTRUAL_REMIND_END_SWITCH;
+    readbuff[17] = DEFAULT_OVULATION_REMIND_END_SWITCH;
 #endif
     if(uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_MENSTRUALCYCLE_INFO,&file,FS_O_RDONLY))
     {
@@ -90,6 +92,8 @@ void uteModuleMenstrualCycleReadConfig(void)
     memcpy(&uteModuleMenstrualCycleData.ovulationRemindTime[0], &readbuff[13], 3);
     memset(&uteModuleMenstrualSetParam,0,sizeof(uteModuleMenstrualSetParam));
     memcpy(&uteModuleMenstrualSetParam,&uteModuleMenstrualCycleData,sizeof(uteModuleMenstrualSetParam));
+    uteModuleMenstrualCycleData.isMenstrualEndRemindOpen = readbuff[16];
+    uteModuleMenstrualCycleData.isOvulationEndRemindOpen = readbuff[17];
 #endif
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,last time = %04d-%02d-%02d", __func__,uteModuleMenstrualCycleData.lastTimestamp[0]<<8|uteModuleMenstrualCycleData.lastTimestamp[1],uteModuleMenstrualCycleData.lastTimestamp[2],uteModuleMenstrualCycleData.lastTimestamp[3]);
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,reminderSwitch=%d,keepDays=%02d,cycleDays=%02d", __func__,uteModuleMenstrualCycleData.reminderSwitch,uteModuleMenstrualCycleData.keepDays,uteModuleMenstrualCycleData.cycleDays);
@@ -138,6 +142,8 @@ void uteModuleMenstrualCycleSetParam(ute_menstrual_cycle_param_t param)
         writeBuff[9] = uteModuleMenstrualCycleData.isOvulationRemindOpen;
         memcpy(&writeBuff[10], &uteModuleMenstrualCycleData.menstrualRemindTime[0], 3);
         memcpy(&writeBuff[13], &uteModuleMenstrualCycleData.ovulationRemindTime[0], 3);
+        writeBuff[16] = uteModuleMenstrualCycleData.isMenstrualEndRemindOpen;
+        writeBuff[17] = uteModuleMenstrualCycleData.isOvulationEndRemindOpen;
 #endif
         uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
         uteModuleFilesystemWriteData(file, &writeBuff[0], UTE_MODULE_MENSTRUAL_CYCLE_DATA_LENGTH);
@@ -147,6 +153,7 @@ void uteModuleMenstrualCycleSetParam(ute_menstrual_cycle_param_t param)
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,reminderSwitch=%d,keepDays=%02d,cycleDays=%02d", __func__,uteModuleMenstrualCycleData.reminderSwitch,uteModuleMenstrualCycleData.keepDays,uteModuleMenstrualCycleData.cycleDays);
 #if UTE_MODULE_LOCAL_SET_MENSTRUAL_CYCLE_SUPPORT
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,isInitSet=%d,isMenstrualRemindOpen=%02d,isOvulationRemindOpen=%02d", __func__, uteModuleMenstrualCycleData.isInitSet, uteModuleMenstrualCycleData.isMenstrualRemindOpen, uteModuleMenstrualCycleData.isOvulationRemindOpen);
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,isInitSet=%d,isMenstrualEndRemindOpen=%02d,isOvulationEndRemindOpen=%02d", __func__, uteModuleMenstrualCycleData.isInitSet, uteModuleMenstrualCycleData.isMenstrualEndRemindOpen, uteModuleMenstrualCycleData.isOvulationEndRemindOpen);
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,menstrualRemindTime = %d-%02d-%02d", __func__, uteModuleMenstrualCycleData.menstrualRemindTime[0], uteModuleMenstrualCycleData.menstrualRemindTime[1], uteModuleMenstrualCycleData.menstrualRemindTime[2] );
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,ovulationRemindTime = %d-%02d-%02d", __func__, uteModuleMenstrualCycleData.ovulationRemindTime[0], uteModuleMenstrualCycleData.ovulationRemindTime[1], uteModuleMenstrualCycleData.ovulationRemindTime[2]);
 #endif
@@ -235,12 +242,16 @@ bool uteModuleMenstrualCycleGetStatus(uint8_t *menstrualStatus)
 bool uteModuleMenstrualCycleIsOpen(void)
 {
     bool ret = false;
+#if !APP_MODULE_MENSTRUAL_CYCLE_NOT_GENDER_SUPPORT
     ute_personal_info_t personal;
     uteApplicationCommonGetPersonalInfo(&personal);
     if(uteModuleMenstrualCycleData.reminderSwitch && (!personal.isMan))
     {
         return true;
     }
+#else
+    ret = uteModuleMenstrualCycleData.reminderSwitch;
+#endif
     return ret;
 }
 #if UTE_MODULE_LOCAL_SET_MENSTRUAL_CYCLE_SUPPORT
@@ -450,9 +461,45 @@ void uteModuleMenstrualCycleRemindCb(void)
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);
     remainday = uteModuleMenstrualCycleGetRemaindays();
+#if 0
+    if(time.sec==0)
+    {
+        if (
+            (remainday == uteModuleMenstrualCycleData.menstrualRemindTime[0])&&
+            (time.hour == uteModuleMenstrualCycleData.menstrualRemindTime[1]) &&
+            (time.min == uteModuleMenstrualCycleData.menstrualRemindTime[2]) &&
+            uteModuleMenstrualCycleData.isMenstrualRemindOpen)
+        {
+            //uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_MENSTRUAL_NOTIFY_ID);
+            sys_cb.cover_index = REMIND_COVER_MENSTRUAL;
+            sys_cb.remind_tag = true;
+            uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+            remindStatus = REMIND_MENSTRUAL;
+        }
+        else if (
+            (remainday == (uteModuleMenstrualCycleData.ovulationRemindTime[0]+14))&&
+            (time.hour == uteModuleMenstrualCycleData.ovulationRemindTime[1]) &&
+            (time.min == uteModuleMenstrualCycleData.ovulationRemindTime[2]) &&
+            uteModuleMenstrualCycleData.isOvulationRemindOpen)
+        {
+            //uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_MENSTRUAL_NOTIFY_ID);
+            sys_cb.cover_index = REMIND_COVER_MENSTRUAL;
+            sys_cb.remind_tag = true;
+            uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+            remindStatus = REMIND_OVULATION;
+        }
+        else
+        {
+            remindStatus = REMIND_IDLE;
+        }
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s isMenstrualRemindOpen = %d,isOvulationRemindOpen=%d",__func__,remainday);
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "mensday = %d,menshour = %d,mensmin = %d",uteModuleMenstrualCycleData.menstrualRemindTime[0],uteModuleMenstrualCycleData.menstrualRemindTime[1],uteModuleMenstrualCycleData.menstrualRemindTime[2]);
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "ovusday = %d,ovuhour = %d,ovumin = %d",uteModuleMenstrualCycleData.ovulationRemindTime[0],uteModuleMenstrualCycleData.ovulationRemindTime[1],uteModuleMenstrualCycleData.ovulationRemindTime[2]);
+    }
+#else
     if(time.hour == 8 && time.min == 0)
     {
-        if (uteModuleMenstrualCycleData.keepDays == 0 || uteModuleMenstrualCycleData.lastTimestamp[3] == 0 || uteModuleMenstrualCycleData.cycleDays < 28 || !uteModuleMenstrualCycleIsOpen())
+        if (uteModuleMenstrualCycleData.keepDays == 0 || uteModuleMenstrualCycleData.lastTimestamp[3] == 0 || uteModuleMenstrualCycleData.cycleDays < 15 || !uteModuleMenstrualCycleIsOpen())
         {
             return;
         }
@@ -461,30 +508,43 @@ void uteModuleMenstrualCycleRemindCb(void)
             u8 menstrualStatus = uteModuleMenstrualCycleGetStatusByTime(time.year,time.month,time.day);
             if(remainday == uteModuleMenstrualCycleData.cycleDays && (menstrualStatus == 1))
             {
-                sys_cb.cover_index = REMIND_COVER_MENSTRUAL;
-                remindStatus = 1;
-                sys_cb.remind_tag = true;
+                if (uteModuleMenstrualCycleData.isMenstrualRemindOpen)
+                {
+                    sys_cb.cover_index = REMIND_COVER_MENSTRUAL;
+                    remindStatus = 1;
+                    sys_cb.remind_tag = true;
+                }
             }
             else if(remainday == (uteModuleMenstrualCycleData.cycleDays - uteModuleMenstrualCycleData.keepDays + 1) && (menstrualStatus == 1))
             {
-                sys_cb.cover_index = REMIND_COVER_MENSTRUAL;
-                remindStatus = 2;
-                sys_cb.remind_tag = true;
+                if (uteModuleMenstrualCycleData.isMenstrualEndRemindOpen)
+                {
+                    sys_cb.cover_index = REMIND_COVER_MENSTRUAL;
+                    remindStatus = 2;
+                    sys_cb.remind_tag = true;
+                }
             }
             else if(remainday == (uteModuleMenstrualCycleData.cycleDays - 9) && (menstrualStatus == 2))
             {
-                sys_cb.cover_index = REMIND_COVER_MENSTRUAL;
-                remindStatus = 3;
-                sys_cb.remind_tag = true;
+                if (uteModuleMenstrualCycleData.isOvulationRemindOpen)
+                {
+                    sys_cb.cover_index = REMIND_COVER_MENSTRUAL;
+                    remindStatus = 3;
+                    sys_cb.remind_tag = true;
+                }
             }
             else if(remainday == (uteModuleMenstrualCycleData.cycleDays - 19 + 1) && (menstrualStatus == 2))
             {
-                sys_cb.cover_index = REMIND_COVER_MENSTRUAL;
-                remindStatus = 4;
-                sys_cb.remind_tag = true;
+                if (uteModuleMenstrualCycleData.isOvulationEndRemindOpen)
+                {
+                    sys_cb.cover_index = REMIND_COVER_MENSTRUAL;
+                    remindStatus = 4;
+                    sys_cb.remind_tag = true;
+                }
             }
         }
     }
+#endif
 }
 #endif
 /**

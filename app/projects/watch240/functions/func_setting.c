@@ -233,6 +233,7 @@ compo_form_t *func_set_sub_list_form_create(void)
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 #define SET_LIST_CNT                       ((int)(sizeof(tbl_setting_list) / sizeof(tbl_setting_list[0])))
+#define SETTING_ICON_X                      gui_image_get_size(UI_BUF_I341001_28_SET_ICON_DIAL_BIN).wid/2
 
 enum
 {
@@ -242,7 +243,6 @@ enum
 typedef struct f_set_list_t_
 {
     compo_listbox_t *listbox;
-
 } f_set_list_t;
 
 static const compo_listbox_item_t tbl_setting_list[] =
@@ -289,7 +289,8 @@ compo_form_t *func_set_sub_list_form_create(void)
     compo_listbox_set(listbox, tbl_setting_list, SET_LIST_CNT);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
     compo_listbox_set_item_height(listbox, 114);
-    comp_lisbox_set_icon_pos(listbox,0,24,listbox->line_center_y);
+    compo_listbox_set_item_text(listbox, 80, (listbox->line_height - widget_text_get_height() + 2) >> 1, 210, listbox->line_height, false);
+    compo_listbox_set_item_icon_pos(listbox, SETTING_ICON_X, listbox->line_center_y);
     compo_setid(listbox, COMPO_ID_LISTBOX);
 
     compo_picturebox_t *pic;
@@ -297,7 +298,7 @@ compo_form_t *func_set_sub_list_form_create(void)
     for(int i=0; i<SET_LIST_CNT; i++)
     {
         pic = compo_picturebox_create_for_page(frm, listbox->page, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
-        compo_picturebox_set_pos(pic, 340, 110/2 + i*128);
+        compo_picturebox_set_pos(pic, 327, 114/2 + i*128);
 
         if (i > 0)
         {
