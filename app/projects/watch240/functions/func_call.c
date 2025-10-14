@@ -130,6 +130,7 @@ compo_form_t *func_call_form_create(void)
     compo_listbox_set(listbox, uteModuleCallBtIsPowerOn() ? tbl_call_list : tbl_call_list1, uteModuleCallBtIsPowerOn() ? CALL_LIST_CNT : CALL_LIST_CNT1);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
     compo_listbox_set_item_height(listbox, 114);
+    comp_lisbox_set_icon_pos(listbox,0,24,listbox->line_center_y);
     compo_listbox_set_item_text(listbox, 72, 114/2-18, 196, 48, false);
     compo_setid(listbox, COMPO_ID_LISTBOX);
 
