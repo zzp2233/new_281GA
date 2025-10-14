@@ -49,6 +49,8 @@ typedef struct
     uint8_t menstrualRemindTime[3]; //(days in advance)-hour-min  d-hh-mm
     uint8_t ovulationRemindTime[3];
     ute_menstrual_cycle_each_phase_date_t eachPhaseDate;
+    bool isMenstrualEndRemindOpen;
+    bool isOvulationEndRemindOpen;
 #endif
 } ute_menstrual_cycle_param_t;
 
