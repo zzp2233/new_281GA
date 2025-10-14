@@ -1196,6 +1196,7 @@ extern u32 func_sport_get_current_idx(void);
 extern u32 func_sport_get_str(u8 sport_idx);
 extern u32 func_sport_get_ui(u8 sport_idx);
 
+extern const compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM];
 //创建室内跑步窗体，创建窗体中不要使用功能结构体 func_cb.f_cb
 static ute_module_sports_record_data_t sportsHistoryRecordData;
 compo_form_t *func_sport_finish_form_create(void)
@@ -1220,9 +1221,8 @@ compo_form_t *func_sport_finish_form_create(void)
         u8 index = sportsHistoryRecordData.displayIndex;
         u8 mode = sportsHistoryRecordData.oneHistoryRecordData[index].sportsType;
         sport_type = uteModuleSportGetCurrSportShowDataType(mode);
-        u8 add = uteModuleSportFindHundredSportIndexByMode(mode);
-        str_id = func_sport_get_str(add);
-        icon_addr = func_sport_get_ui(add);
+        icon_addr = tbl_sport_list[mode].res_addr;
+        str_id = tbl_sport_list[mode].str_idx;
         memcpy(&sport_data.saveData,&sportsHistoryRecordData.oneHistoryRecordData[index],sizeof(ute_sports_save_data_t));
     }
     else
