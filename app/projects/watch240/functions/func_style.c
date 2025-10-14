@@ -390,6 +390,7 @@ static void func_set_sub_list_switch_to_clock(void)
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
 #define SET_LIST_CNT                       ((int)(sizeof(tbl_style_list) / sizeof(tbl_style_list[0])))
+#define STYLE_ICON_X                        gui_image_get_size(UI_BUF_I341001_28_SET_THEME_00_BIN).wid/2
 
 u8 func_menu_sub_skyrer_get_first_idx(void);
 
@@ -450,6 +451,7 @@ compo_form_t *func_style_form_create(void)
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
     compo_listbox_set_sta_icon(listbox, UI_BUF_I341001_28_SET_CHECKED_BIN, UI_BUF_I341001_28_SET_UNCHECKED_BIN);
     compo_listbox_set_bithook(listbox, func_sel_style_bit);
+    compo_listbox_set_item_icon_pos(listbox, STYLE_ICON_X, listbox->line_center_y);
     compo_setid(listbox, COMPO_ID_LISTBOX);
 
     // uint8_t set_idx = 0;//sys_cb.set_idx;
