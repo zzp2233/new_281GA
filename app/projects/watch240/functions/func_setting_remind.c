@@ -1,10 +1,12 @@
 #include "include.h"
 #include "func.h"
+#include "ute_application_common.h"
 #include "ute_module_settingremind.h"
 #include "ute_module_liftwrist.h"
 #include "ute_module_localRingtone.h"
 #include "ute_module_gui_common.h"
 #include "ute_module_notdisturb.h"
+#include "ute_module_sport.h"
 
 #if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
 
@@ -55,7 +57,34 @@ time_12hour_convert_t time12Hourconversion(u8 time)
     return hour12;
 }
 
+//bool UserNotDisturbIsTimeBucket(void)
+//{
+//    bool isNotDisturbTimeNow = false;
+//    uint16_t hourMin = 0;
+//    {
+//        ute_module_systemtime_time_t time;
+//        uteModuleSystemtimeGetTime(&time);
+//        hourMin = time.hour*60+time.min;
+//        if(uteModuleNotDisturbGetTime(NOT_DISTURB_START_TIME) < uteModuleNotDisturbGetTime(NOT_DISTURB_END_TIME))
+//        {
+//            if((hourMin >= uteModuleNotDisturbGetTime(NOT_DISTURB_START_TIME)) && (hourMin <= uteModuleNotDisturbGetTime(NOT_DISTURB_END_TIME)))
+//            {
+//                isNotDisturbTimeNow = true;
+//            }
+//        }
+//        else
+//        {
+//            if((hourMin >= uteModuleNotDisturbGetTime(NOT_DISTURB_START_TIME)) || (hourMin <= uteModuleNotDisturbGetTime(NOT_DISTURB_END_TIME)))
+//            {
+//                isNotDisturbTimeNow = true;
+//            }
+//        }
+//    }
+//    return isNotDisturbTimeNow;
+//}
+
 extern bool savingState;
+extern bool scheduleOldState;
 compo_form_t *func_setting_remind_form_create(void)
 {
     compo_form_t *frm = compo_form_create(true);
@@ -85,9 +114,17 @@ compo_form_t *func_setting_remind_form_create(void)
         compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT/5*2, 328, 240);
         compo_textbox_set_multiline(textbox, true);
         widget_text_set_ellipsis(textbox->txt, false);
-        if (uteModuleLiftWristIsOpenScheduled() || uteModuleLiftWristIsOpen())
+        if (uteModuleLiftWristIsTimeBucket() || uteModuleLiftWristIsOpen())
         {
-            if(uteModuleLiftWristGetOldScheduledOpenStatus())
+            compo_textbox_set(textbox,  i18n[STR_WRIST_OFF]);
+            if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_height())
+            {
+                compo_textbox_set_multiline(textbox, false);
+            }
+        }
+        else
+        {
+            if(uteModuleLiftWristGetOldScheduledOpenStatus() && !uteModuleLiftWristIsOpenScheduled())
             {
                 if(uteModuleSystemtime12HOn())
                 {
@@ -115,14 +152,6 @@ compo_form_t *func_setting_remind_form_create(void)
                 }
             }
         }
-        else
-        {
-            compo_textbox_set(textbox,  i18n[STR_WRIST_OFF]);
-            if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_height())
-            {
-                compo_textbox_set_multiline(textbox, false);
-            }
-        }
     }
     else if (uteModuleSettingRemindGetRemindId() == SETTING_REMIND_ID_DISTUB)
     {
@@ -130,9 +159,17 @@ compo_form_t *func_setting_remind_form_create(void)
         compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT/5*2, 328, 240);
         compo_textbox_set_multiline(textbox, true);
         widget_text_set_ellipsis(textbox->txt, false);
-        if (uteModuleNotDisturbGetOpenStatus() || uteModuleNotDisturbIsOpenScheduled())
+        if (uteModuleNotDisturbGetOpenStatus() || uteModuleNotDisturbIsTimeBucket())
         {
-            if (uteModuleNotDisturbIsOpenScheduled())
+            compo_textbox_set(textbox,  i18n[STR_DISTURD_CLOSE]);
+            if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_height())
+            {
+                compo_textbox_set_multiline(textbox, false);
+            }
+        }
+        else
+        {
+            if (scheduleOldState && !uteModuleNotDisturbIsOpenScheduled())
             {
                 if(uteModuleSystemtime12HOn())
                 {
@@ -159,14 +196,6 @@ compo_form_t *func_setting_remind_form_create(void)
                 }
             }
         }
-        else
-        {
-            compo_textbox_set(textbox,  i18n[STR_DISTURD_CLOSE]);
-            if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_height())
-            {
-                compo_textbox_set_multiline(textbox, false);
-            }
-        }
     }
     else if (uteModuleSettingRemindGetRemindId() == SETTING_REMIND_ID_MUTE)
     {
@@ -174,7 +203,7 @@ compo_form_t *func_setting_remind_form_create(void)
         compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT/5*2, 328, 240);
         compo_textbox_set_multiline(textbox, true);
         widget_text_set_ellipsis(textbox->txt, false);
-        if(uteModuleLocalRingtoneGetMuteStatus())
+        if(!uteModuleLocalRingtoneGetMuteStatus())
         {
             compo_textbox_set(textbox, i18n[STR_SILENT_ON]);
             if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_height())
@@ -218,6 +247,24 @@ compo_form_t *func_setting_remind_form_create(void)
     return frm;
 }
 
+static void switch_set_sub_wrist(void)
+{
+    ute_quick_switch_t quick;
+    uteApplicationCommonGetQuickSwitchStatus(&quick);
+    if (quick.isTurnTheWrist)
+    {
+        if (!uteModuleLiftWristIsTimeBucket() && !uteModuleLiftWristIsOpen())
+        {
+            return;
+        }
+    }
+    quick.isTurnTheWrist = !quick.isTurnTheWrist;
+    bool isHandOpen = quick.isTurnTheWrist;
+    uteModuleSportSaveHandScreenOnStepsTargetCnt(isHandOpen,uteModuleSportGetStepsTargetCnt());
+    uteApplicationCommonSetQuickSwitchStatus(&quick);
+    //uteApplicationCommonSendQuickSwitchStatus();
+}
+
 //单击按钮
 static void func_setting_remind_click(void)
 {
@@ -233,12 +280,95 @@ static void func_setting_remind_click(void)
             {
                 uteModuleSettingRemindSetNotNeedShowId(uteModuleSettingRemindGetRemindId());
             }
-            if (savingState && \
-                (uteModuleSettingRemindGetRemindId() == SETTING_REMIND_ID_SAVING))
+            if (uteModuleSettingRemindGetRemindId() == SETTING_REMIND_ID_SAVING)
             {
-                uteModuleGuiCommonSetPowerSavingModeOpen(true);
-                tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
+                if (savingState)
+                {
+                    uteModuleGuiCommonSetPowerSavingModeOpen(true);
+                    tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
+                }
+                else
+                {
+                    uteModuleGuiCommonSetPowerSavingModeOpen(false);
+                    tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
+                }
                 //uteTaskGuiStartScreen(FUNC_SAVING_SUB_SHOW, 0, __func__);
+            }
+            else if (uteModuleSettingRemindGetRemindId() == SETTING_REMIND_ID_MUTE)
+            {
+                if (uteModuleLocalRingtoneGetMuteStatus())
+                {
+                    uteModuleLocalRingtoneSetMuteStatus(false, true);
+                }
+                else
+                {
+                    uteModuleLocalRingtoneSetMuteStatus(true, true);
+                }
+            }
+            else if (uteModuleSettingRemindGetRemindId() == SETTING_REMIND_ID_DISTUB)
+            {
+                ute_quick_switch_t quick;
+                uteApplicationCommonGetQuickSwitchStatus(&quick);
+                if(!quick.isNotDisturb)
+                {
+                    if (scheduleOldState)
+                    {
+                        uteModuleNotDisturbScheduledSwitch();
+                    }
+                    else
+                    {
+                        uteModuleNotDisturbAllDaySwitch();
+                    }
+                }
+                else
+                {
+                    if (uteModuleNotDisturbGetOpenStatus())
+                    {
+                        uteModuleNotDisturbAllDaySwitch();
+                    }
+                    else
+                    {
+                        if (!uteModuleNotDisturbIsTimeBucket())
+                        {
+                            uteModuleNotDisturbScheduledSwitch();
+                            uteModuleNotDisturbAllDaySwitch();
+                            scheduleOldState = false;
+                        }
+                        else
+                        {
+                            uteModuleNotDisturbScheduledSwitch();
+                        }
+                    }
+                }
+            }
+            else if (uteModuleSettingRemindGetRemindId() == SETTING_REMIND_ID_WRIST)
+            {
+                switch_set_sub_wrist();
+                ute_quick_switch_t quick;
+                uteApplicationCommonGetQuickSwitchStatus(&quick);
+                if (quick.isTurnTheWrist)
+                {
+                    if (uteModuleLiftWristGetOldScheduledOpenStatus())
+                    {
+                        uteModuleLiftWristSetScheduled(true);
+                        if (!uteModuleLiftWristIsTimeBucket())
+                        {
+                            uteModuleLiftWristSetOpenStatus(true);
+                            uteModuleLiftWristSetScheduled(false);
+                        }
+                    }
+                    else
+                    {
+                        uteModuleLiftWristSetOpenStatus(true);
+                    }
+                    uteModuleLiftWristRecordOpenStatus();
+                }
+                else
+                {
+                    uteModuleLiftWristSetOpenStatus(false);
+                    uteModuleLiftWristSetScheduled(false);
+                    uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_CLOSE);
+                }
             }
             func_back_to();
         }
