@@ -1895,6 +1895,7 @@ static void func_bird_message(size_msg_t msg)
             break;
         case KU_BACK:
         case KU_DELAY_BACK:
+        case MSG_CHECK_LANGUAGE:
             if(bird->status == BIRD_STATUS_RUNING)
             {
                 bird->status = BIRD_STATUS_WAIT_RUN;
@@ -1918,6 +1919,10 @@ static void func_bird_message(size_msg_t msg)
             break;
 
         default:
+            if(page_type == GAME_COME_BACK_PAGE)
+            {
+                return;
+            }
             func_message(msg);
             break;
     }
@@ -1937,6 +1942,12 @@ static void func_bird_enter(void)
 //退出游戏功能
 static void func_bird_exit(void)
 {
+    if(page_type == GAME_COME_BACK_PAGE)
+    {
+        compo_form_destroy(func_cb.frm_main);
+        page_type = GAME_RUNNING_PAGE;
+        func_cb.frm_main = __this;
+    }
     func_cb.last = FUNC_BIRD;
 }
 
