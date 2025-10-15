@@ -1329,7 +1329,7 @@ static func_alarm_sub_edithour_format_t func_alarm_sub_edit_convert_to_12hour(s8
 static bool isData = false;
 compo_form_t *func_alarm_clock_sub_edit_form_create(void)
 {
-    char str_buff[50];
+    char str_buff[100];
     const uint32_t clock_off_day[14]=
     {
         UI_BUF_I341001_20_ALARM_CLOCK_DEFAULT_01_BIN,
@@ -1592,9 +1592,9 @@ static void func_alarm_clock_sub_edit_card_click(void)
                 }
                 else if(compo_id == COMPO_ID_CARD_SET_CONFIRE)
                 {
-                    char str_buff[101];
+                    char str_buff[151];
                     memset(str_buff,0,sizeof(str_buff));
-                    u8 data_len = 101 ;//uteModuleSystemtimeGetAlarmLableDataLen(sys_cb.alarm_edit_idx);
+                    u8 data_len = 150 ;//uteModuleSystemtimeGetAlarmLableDataLen(sys_cb.alarm_edit_idx);
                     char* data = ab_zalloc(sizeof(char) * data_len);
                     uteModuleSystemtimeGetAlarmLableData(data,&data_len,sys_cb.alarm_edit_idx);
                     if(data_len && data != NULL)
