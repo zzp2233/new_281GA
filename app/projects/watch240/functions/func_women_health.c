@@ -445,11 +445,6 @@ compo_form_t *func_women_health_form_create(void)
     compo_textbox_t* text;
     //日期
     char date[128];
-    if (1 == month || 2 == month)
-    {
-        month = month + 12;
-        year--;
-    }
     // year = 2025; month = 7; day = 7;        //test
     uint16_t current_day_week = CAL_DAY_OF_WEEK(year, month, day);
     snprintf(date, sizeof(date), "  %02d/%02d  %s  ", month, day, i18n[week_txt[current_day_week]]);
