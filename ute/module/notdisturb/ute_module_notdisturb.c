@@ -529,7 +529,7 @@ void uteModuleNotDisturbScheduledSwitch(void)
         uteModuleNotDisturbSetScheduled(true);
         if (uteModuleNotDisturbIsTimeBucket())
         {
-            quick.isTurnTheWrist = false;
+            /*quick.isTurnTheWrist = false;
             if (!uteModuleGuiCommonGetPowerSavingModeOpen())
             {
                 uteModuleLiftWristRecordOpenStatus();
@@ -542,7 +542,7 @@ void uteModuleNotDisturbScheduledSwitch(void)
             else if(uteModuleLiftWristGetOldScheduledOpenStatus())
             {
                 uteModuleLiftWristSetScheduled(false);
-            }
+            }*/
             if (uteModuleNotDisturbGetOpenStatus())
             {
                 uteModuleNotDisturbSetOpenStatus(false);
@@ -552,7 +552,7 @@ void uteModuleNotDisturbScheduledSwitch(void)
     else
     {
         uteModuleNotDisturbSetScheduled(false);
-        if (uteModuleLiftWristGetOldOpenStatus())
+        /*if (uteModuleLiftWristGetOldOpenStatus())
         {
             uteModuleLiftWristSetOpenStatus(true);
             quick.isTurnTheWrist = true;
@@ -561,7 +561,7 @@ void uteModuleNotDisturbScheduledSwitch(void)
         {
             uteModuleLiftWristSetScheduled(true);
             quick.isTurnTheWrist = true;
-        }
+        }*/
     }
     uteApplicationCommonSetQuickSwitchStatus(&quick);
 }
@@ -582,7 +582,7 @@ void uteModuleNotDisturbAllDaySwitch(void)
     if (quick.isNotDisturb)
     {
         isopen = true;
-        quick.isTurnTheWrist = false;
+        /*quick.isTurnTheWrist = false;
         if (!uteModuleGuiCommonGetPowerSavingModeOpen())
         {
             uteModuleLiftWristRecordOpenStatus();
@@ -595,13 +595,13 @@ void uteModuleNotDisturbAllDaySwitch(void)
         else if (uteModuleLiftWristGetOldScheduledOpenStatus())
         {
             uteModuleLiftWristSetScheduled(false);
-        }
+        }*/
         if (uteModuleNotDisturbIsOpenScheduled())
         {
             uteModuleNotDisturbSetScheduled(false);
         }
     }
-    else
+    /*else
     {
         if (!uteModuleGuiCommonGetPowerSavingModeOpen())
         {
@@ -616,7 +616,7 @@ void uteModuleNotDisturbAllDaySwitch(void)
                 quick.isTurnTheWrist = true;
             }
         }
-    }
+    }*/
     uteModuleNotDisturbSetOpenStatus(isopen);
     uteApplicationCommonSetQuickSwitchStatus(&quick);
 }

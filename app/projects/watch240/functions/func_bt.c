@@ -729,8 +729,16 @@ compo_form_t *func_bt_form_create(void)
 //    compo_form_set_title(frm, i18n[STR_MUSIC]);
 
     //bg
-    compo_picturebox_t *bg_pic = compo_picturebox_create(frm, (!bt_a2dp_profile_completely_connected() && !ble_is_connect()) ? UI_BUF_I341001_13_MUSIC_BG1_BIN : UI_BUF_I341001_13_MUSIC_BG_BIN);
+    compo_picturebox_t *bg_pic = compo_picturebox_create(frm, UI_BUF_I341001_13_MUSIC_BG_BIN);
     compo_setid(bg_pic, COMPO_ID_MUSIC_BG_FIG);
+    if(!bt_a2dp_profile_completely_connected() && !ble_is_connect())
+    {
+        compo_picturebox_set_alpha(bg_pic, 120);
+    }
+    else
+    {
+        compo_picturebox_set_alpha(bg_pic, 255);
+    }
     compo_picturebox_set_pos(bg_pic, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
 
     //歌名
@@ -905,7 +913,7 @@ static void func_bt_music_refresh_disp(void)
         compo_button_set_bgimg(btn_play, UI_BUF_I341001_13_MUSIC_PLAY_NOT_CONNECTED_BIN);     /// 灰色的暂停按钮
 //        compo_button_set_bgimg(btn_vol_up, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MAX_01_BIN);   /// 灰色的音量+
 //        compo_button_set_bgimg(btn_vol_down, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MIN_01_BIN); /// 灰色的音量-
-        compo_picturebox_set(picbg, UI_BUF_I341001_13_MUSIC_BG1_BIN);
+        compo_picturebox_set_alpha(picbg, 120);
         compo_button_set_alpha(btn_pre, 120);
         compo_button_set_alpha(btn_next, 120);
         compo_button_set_alpha(btn_vol_up, 120);
@@ -917,7 +925,7 @@ static void func_bt_music_refresh_disp(void)
         compo_button_set_bgimg(btn_play, !uteModuleMusicGetPlayerPaused() ? UI_BUF_I341001_13_MUSIC_PLAY_BIN : UI_BUF_I341001_13_MUSIC_PAUSE_BIN); /// 暂停 播放
 //        compo_button_set_bgimg(btn_vol_up, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MAX_00_BIN);                                                        /// 音量+
 //        compo_button_set_bgimg(btn_vol_down, UI_BUF_I341001_13_MUSIC_ICON_VOLUME_MIN_00_BIN);                                                      /// 音量-
-        compo_picturebox_set(picbg, UI_BUF_I341001_13_MUSIC_BG_BIN);
+        compo_picturebox_set_alpha(picbg, 255);
         compo_button_set_alpha(btn_pre, 255);
         compo_button_set_alpha(btn_next, 255);
         compo_button_set_alpha(btn_vol_up, 255);

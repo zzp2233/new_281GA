@@ -132,12 +132,12 @@ compo_form_t *func_call_form_create(void)
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
     compo_listbox_set_item_height(listbox, 114);
     comp_lisbox_set_icon_pos(listbox,0,24,listbox->line_center_y);
-    compo_listbox_set_item_text(listbox, 72, 114/2-18, 196, 48, false);
+    compo_listbox_set_item_text(listbox, 62, 114/2-18, 194, 48, false);
     compo_listbox_set_item_icon_pos(listbox, CALL_ICON_X, listbox->line_center_y);
     compo_setid(listbox, COMPO_ID_LISTBOX);
 
     compo_picturebox_t *pic = compo_picturebox_create_for_page(frm, listbox->page, uteModuleCallBtIsPowerOn() ? UI_BUF_I341001_28_SET_SWITCH_OPEN_BUTTON_BIN : UI_BUF_I341001_28_SET_SWITCH_CLOSE_BUTTON_BIN);
-    compo_picturebox_set_pos(pic, 329, 110/2);
+    compo_picturebox_set_pos(pic, 315, 110/2);
 
     compo_shape_t *shape;
     for(int i = 1; i < (uteModuleCallBtIsPowerOn() ? CALL_LIST_CNT : CALL_LIST_CNT1); i++)

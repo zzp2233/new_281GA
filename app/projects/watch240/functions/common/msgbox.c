@@ -1622,16 +1622,16 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             else if (sys_cb.cover_index == REMIND_COVER_ALARM)//12小时制度闹钟特殊处理
             {
                 compo_button_t * btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_CANCEL_BIN);///确定按钮
-                compo_button_set_pos(btn_ok,49 + 110 / 2,294 + 110 / 2);
+                compo_button_set_pos(btn_ok,49 + 110 / 2,294 + 110 / 2 + 10);
                 compo_setid(btn_ok,COMPO_ID_BTN_ALARM_DELETE);
 
                 btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_SNOOZE_BIN);///确定按钮
-                compo_button_set_pos(btn_ok,209 + 110 / 2,294 + 110 / 2);
+                compo_button_set_pos(btn_ok,209 + 110 / 2,294 + 110 / 2 + 10);
                 compo_setid(btn_ok,COMPO_ID_BTN_ALARM_LATER);
 
                 u8 ringIndex = uteModuleSystemtimeGetAlarmRingIndex();//标签接口
-                u8 data_len = 100;
-                char str_buff[101] = {0};
+                u8 data_len = 150;
+                char str_buff[151] = {0};
                 memset(str_buff,0,sizeof(str_buff));
                 uteModuleSystemtimeGetAlarmLableData(str_buff,&data_len,ringIndex);
 
@@ -1668,7 +1668,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
 
                 //title
                 compo_textbox_t *txt_title = compo_textbox_create(frm, 10);   //创建文本
-                compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X, data_len ? (100 + 64 / 2 + 20) : (113 + 64 / 2 + 20));
+                compo_textbox_set_pos(txt_title, GUI_SCREEN_CENTER_X,(100 + 64 / 2 + 20));
                 compo_textbox_set_font(txt_title, UI_BUF_0FONT_FONT_NUM_64_BIN);
                 compo_textbox_set(txt_title, title);
                 //printf("alarm time = %s\n", title);
@@ -1676,11 +1676,20 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 if (msg != NULL)
                 {
                     txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
-                    compo_textbox_set_location(txt_msg, 8 + GUI_SCREEN_CENTER_X + widget_text_get_area(txt_title->txt).wid/2,
-                                               data_len ? (94 + 64 / 2 + 20) : (107 + 64 / 2 + 20),
-                                               100, 50);              //调整文本位置
+                    if(data_len)
+                    {
+                        compo_textbox_set_location(txt_msg, 8 + GUI_SCREEN_CENTER_X + widget_text_get_area(txt_title->txt).wid/2,
+                                                   (94 + 64 / 2 + 20),
+                                                   100, 50);              //调整文本位置
+                        compo_textbox_set_align_center(txt_msg, false);
+                    }
+                    else
+                    {
+                        compo_textbox_set_location(txt_msg,GUI_SCREEN_CENTER_X,
+                                                   (162 + 64 / 2 + 20),
+                                                   100, 50);              //调整文本位置
+                    }
                     compo_textbox_set_forecolor(txt_msg, make_color(0xff,0xff,0xff));
-                    compo_textbox_set_align_center(txt_msg, false);
                     compo_textbox_set(txt_msg, msg);//上下午
                 }
             }

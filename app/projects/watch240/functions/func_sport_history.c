@@ -54,7 +54,7 @@ static compo_listbox_item_t tbl_sport_history_list[20] =
 {
 
 };
-extern u32 func_sport_get_ui(u8 sport_idx);
+extern const compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM];
 extern compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM];
 extern void func_sport_list_reorder(compo_listbox_item_t *sportList);
 
@@ -92,9 +92,7 @@ static void sport_history_init(compo_listbox_item_t *list)
     for(u8 i = 0; i < uteModuleSportsHistoryGetRecordTotalCnt(); i++)
     {
         u8 mode = sportsHistoryRecordData.oneHistoryRecordData[i].sportsType;
-        u8 index = uteModuleSportFindHundredSportIndexByMode(mode);
-        func_sport_list_reorder(tbl_sport_list_sort);
-        list[i].res_addr = func_sport_get_ui(index);
+        list[i].res_addr = tbl_sport_list[mode].res_addr;
     }
 }
 
@@ -196,7 +194,7 @@ compo_form_t *func_sport_history_data_form_create(void)
 
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_20_ALARM_CLOCK_LINE_BIN);
     compo_listbox_set_item_height(listbox,118);
-
+    //comp_lisbox_set_icon_pos(listbox,0,24,listbox->line_center_y);
     compo_listbox_set_sta_icon(listbox,UI_BUF_I341001_4_SPORTS_RECORD_NEXT_BIN,0);
 
     //compo_listbox_set_focus_byidx(listbox, 0);

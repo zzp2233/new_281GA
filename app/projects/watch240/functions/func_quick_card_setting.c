@@ -130,11 +130,11 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
         }
     }
     card_info_t card_info_tmp;
-    ute_personal_info_t personal;
-    uteApplicationCommonGetPersonalInfo(&personal);
+//    ute_personal_info_t personal;
+//    uteApplicationCommonGetPersonalInfo(&personal);
     if (ui_init_flag == false)
     {
-        if (!personal.isMan)
+        if (uteModuleMenstrualCycleIsOpen())
         {
             memcpy(&card_info_tmp, &card_info_raw, sizeof(card_info_tmp));
         }
@@ -157,7 +157,7 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
     //卡片
     for (int i=0; i<COMPO_ID_CARD_END-COMPO_ID_CARD_START; i++)
     {
-        if (personal.isMan && i == COMPO_ID_CARD_END-COMPO_ID_CARD_START-1)
+        if (!uteModuleMenstrualCycleIsOpen() && i == COMPO_ID_CARD_END-COMPO_ID_CARD_START-1)
         {
             break;
         }
@@ -192,7 +192,7 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
             widget_set_alpha(card->icon[1], (card_info.added_cnt == 1)? 120 : 0xff);
             compo_cardbox_icon_set(card, 1,UI_DEL_EN_BIN);
             compo_cardbox_text_set_align_center(card, 0, false);
-            compo_cardbox_text_set_location(card, 0, CO_ELEM_POS_MAP(71, CARD_HEIGHT/2-46/2+2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 180, 46);
+            compo_cardbox_text_set_location(card, 0, CO_ELEM_POS_MAP(71, CARD_HEIGHT/2-46/2+2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 210, 46);
             compo_cardbox_text_set_forecolor(card, 0, (i == 0)? TEXT_COLOR_DIS : TEXT_COLOR_EN);
             compo_cardbox_text_set(card, 0, i18n[card_info_tmp.card_str_sta[i].str_id]);
 
@@ -235,7 +235,7 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
             compo_cardbox_icon_set(card, 1, UI_ADD_EN_BIN);
             widget_set_alpha(card->icon[1], (card_info.added_cnt >= MAX_SHOW_CNT)? 120 : 0xff);
             compo_cardbox_text_set_align_center(card, 0, false);
-            compo_cardbox_text_set_location(card, 0, CO_ELEM_POS_MAP(19, CARD_HEIGHT/2-46/2+2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 180, 46);
+            compo_cardbox_text_set_location(card, 0, CO_ELEM_POS_MAP(19, CARD_HEIGHT/2-46/2+2, GUI_SCREEN_WIDTH, CARD_HEIGHT), 264, 46);
             compo_cardbox_text_set_forecolor(card, 0, (card_info.added_cnt >= MAX_SHOW_CNT)? make_color(0x66,0x66,0x66) : TEXT_COLOR_EN);
             compo_cardbox_text_set(card, 0, i18n[card_info_tmp.card_str_sta[i].str_id]);
 
@@ -276,9 +276,9 @@ static void func_card_setting_process(void)
 {
     f_card_setting_t *f_card_setting = (f_card_setting_t*)func_cb.f_cb;
 
-    ute_personal_info_t personal;
-    uteApplicationCommonGetPersonalInfo(&personal);
-    if (personal.isMan != f_card_setting->womenFlag)
+//    ute_personal_info_t personal;
+//    uteApplicationCommonGetPersonalInfo(&personal);
+    if (uteModuleMenstrualCycleIsOpen() != f_card_setting->womenFlag)
     {
         msg_enqueue(MSG_CHECK_LANGUAGE);
         return;
@@ -287,7 +287,7 @@ static void func_card_setting_process(void)
 
     for (int i=0; i<COMPO_ID_CARD_END-COMPO_ID_CARD_START; i++)
     {
-        if (personal.isMan && i == COMPO_ID_CARD_END-COMPO_ID_CARD_START-1)
+        if (!uteModuleMenstrualCycleIsOpen() && i == COMPO_ID_CARD_END-COMPO_ID_CARD_START-1)
         {
             break;
         }
@@ -328,11 +328,11 @@ static u16 func_card_setting_click_card_id(point_t pt)
     u16 ret = 0;
     rect_t rect;
     compo_cardbox_t *cardbox;
-    ute_personal_info_t personal;
-    uteApplicationCommonGetPersonalInfo(&personal);
+//    ute_personal_info_t personal;
+//    uteApplicationCommonGetPersonalInfo(&personal);
     for(i=0; i<COMPO_ID_CARD_END - COMPO_ID_CARD_START; i++)
     {
-        if (personal.isMan && i == COMPO_ID_CARD_END-COMPO_ID_CARD_START-1)
+        if (!uteModuleMenstrualCycleIsOpen() && i == COMPO_ID_CARD_END-COMPO_ID_CARD_START-1)
         {
             break;
         }
@@ -358,8 +358,8 @@ static void func_card_setting_click(void)
     compo_cardbox_t* cardup = compo_getobj_byid(compo_id-1);
     rect_t up_icon_pos = compo_cardbox_get_icon_absolute(card, 0);
     rect_t add_del_icon_pos = compo_cardbox_get_icon_absolute(card, 1);
-    ute_personal_info_t personal;
-    uteApplicationCommonGetPersonalInfo(&personal);
+//    ute_personal_info_t personal;
+//    uteApplicationCommonGetPersonalInfo(&personal);
 
     u16 index = compo_id - COMPO_ID_CARD_START;
 
@@ -464,7 +464,7 @@ static void func_card_setting_click(void)
 
         for (int i=0; i<COMPO_ID_CARD_END-COMPO_ID_CARD_START; i++)
         {
-            if (personal.isMan && i == COMPO_ID_CARD_END-COMPO_ID_CARD_START-1)
+            if (!uteModuleMenstrualCycleIsOpen() && i == COMPO_ID_CARD_END-COMPO_ID_CARD_START-1)
             {
                 break;
             }
@@ -553,12 +553,12 @@ static void custom_sort(u8 *a, uint16_t a_size, card_str_t *b, uint16_t b_size, 
 
     u8 tmp[CARD_SETTING_ITEM_CNT] = {0};
     u8 tmp_size = 0;
-    ute_personal_info_t personal;
-    uteApplicationCommonGetPersonalInfo(&personal);
+//    ute_personal_info_t personal;
+//    uteApplicationCommonGetPersonalInfo(&personal);
     printf("tmp[");
     for (uint16_t i=0; i<a_size; i++)
     {
-        for (uint16_t j=0; j<b_size; j++)
+        for (uint16_t j=0; j<CARD_SETTING_ITEM_CNT; j++)
         {
             if (a[i] == b[j].func_sta)
             {
@@ -576,7 +576,7 @@ static void custom_sort(u8 *a, uint16_t a_size, card_str_t *b, uint16_t b_size, 
     for (uint16_t i=0; i<tmp_size; i++)
     {
         result[i].func_sta = tmp[i];
-        for (uint16_t j=0; j<b_size; j++)
+        for (uint16_t j=0; j<CARD_SETTING_ITEM_CNT; j++)
         {
             if (tmp[i] == b[j].func_sta)
             {
@@ -591,13 +591,13 @@ static void custom_sort(u8 *a, uint16_t a_size, card_str_t *b, uint16_t b_size, 
 
     for (uint16_t i = 0; i < b_size; i++)
     {
-        if (!personal.isMan && b[i].func_sta == 0)
+        if (uteModuleMenstrualCycleIsOpen() && b[i].func_sta == 0)
         {
             b[i].func_sta = FUNC_WOMEN_HEALTH;
             b[i].str_id   = STR_WOMEN_HEALTH;
         }
 
-        if (personal.isMan && b[i].func_sta == FUNC_WOMEN_HEALTH)
+        if (!uteModuleMenstrualCycleIsOpen() && b[i].func_sta == FUNC_WOMEN_HEALTH)
         {
             removeArrElement(&b[i], b_size - i, FUNC_WOMEN_HEALTH);
         }
@@ -616,11 +616,11 @@ static void func_card_setting_enter(void)
     func_cb.f_cb = func_zalloc(sizeof(f_card_setting_t));
 
     f_card_setting_t *f_card_setting = (f_card_setting_t*)func_cb.f_cb;
-    ute_personal_info_t personal;
-    uteApplicationCommonGetPersonalInfo(&personal);
-    f_card_setting->womenFlag = personal.isMan;
+//    ute_personal_info_t personal;
+//    uteApplicationCommonGetPersonalInfo(&personal);
+    f_card_setting->womenFlag = uteModuleMenstrualCycleIsOpen();
 
-    if (personal.isMan)
+    if (!uteModuleMenstrualCycleIsOpen())
     {
         miniTotalCnt = CARD_SETTING_ITEM_CNT - 1;
         for(u8 k = 0; k < func_cb.mini_sort_cnt; k++)
@@ -636,7 +636,7 @@ static void func_card_setting_enter(void)
     card_str_t result[CARD_SETTING_ITEM_CNT];  // 栈分配，避免 malloc
     if (ui_init_flag == false)
     {
-        if (!personal.isMan)
+        if (uteModuleMenstrualCycleIsOpen())
         {
             memcpy(&card_info, &card_info_raw, sizeof(card_info));
         }
@@ -656,7 +656,7 @@ static void func_card_setting_enter(void)
 
     for(int i=0; i<miniTotalCnt; i++)
     {
-//        printf("[%d,%d]\n",result[i].str_id, result[i].func_sta);
+        printf("[%d,%d]\n",result[i].str_id, result[i].func_sta);
         card_info.card_str_sta[i].func_sta = result[i].func_sta;
         card_info.card_str_sta[i].str_id = result[i].str_id;
     }
@@ -666,7 +666,7 @@ static void func_card_setting_enter(void)
     page_move_info_t info =
     {
         .title_used = true,
-        .page_size = personal.isMan ? 1260 : 1360,
+        .page_size = uteModuleMenstrualCycleIsOpen() ? 1360 : 1260,
         .page_count = 1,
         .quick_jump_perc = 80,
     };

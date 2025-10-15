@@ -2459,7 +2459,6 @@ enum
 {
     MAIN_PAGE,
     HEART_ABOUT,
-    TARGET_REMIND,
     GPS_CONNECT,
 };
 static void func_sport_sub_run_updata(void);
@@ -3063,63 +3062,6 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
     return frm;
 }
 
-//运动中目标提醒
-enum
-{
-    LAST_SPEED_REMIND,          //上一公里配速
-    LAST_KCAL_REMID,            //上一小时消耗
-    TIME_TARGET_ACHIEVEMENT,    //时间目标达成
-    KCAL_TARGET_ACHIEVEMENT,    //卡路里目标达成
-    DANST_TARGET_ACHIEVEMENT,   //里程目标达成
-    HEART_ALARM,                //心率警报
-};
-static compo_form_t *func_sport_sub_target_remind_form_create(u8 index)
-{
-    char txt_buf[30];
-    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,0xff);
-    int heart_value = (uteModuleHeartGetHeartValue() < uteModuleHeartGetHeartWaringMaxValue()) ? uteModuleHeartGetHeartWaringMaxValue() : uteModuleHeartGetHeartValue();
-    //新建窗体和背景
-    compo_form_t *frm = compo_form_create(true);
-    //设置标题栏
-    compo_picturebox_t* pic = NULL;
-    pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_HIGH_HEART_RATE_BIN);///心率进度指针
-    compo_picturebox_set_pos(pic,GUI_SCREEN_CENTER_X,22 + 260 / 2);
-
-    compo_textbox_t *txt_uint = compo_textbox_create(frm,10);
-    compo_textbox_set_align_center(txt_uint, false);
-    compo_textbox_t *txt_data = compo_textbox_create(frm,20);
-    compo_textbox_t *txt_mess = compo_textbox_create(frm,20);
-    memset(txt_buf,0,sizeof(txt_buf));
-    compo_textbox_set_font(txt_data, UI_BUF_0FONT_FONT_NUM_64_BIN);
-    compo_textbox_set_align_center(txt_data, false);
-    compo_textbox_set_location(txt_data,100,196 + 76 / 2 + 20, 180, 90);
-    compo_textbox_set_location(txt_mess,GUI_SCREEN_CENTER_X,357 + 48 / 2, 340, 48);
-    compo_textbox_set_forecolor(txt_mess,make_color(0x66,0x66,0x66));
-
-    switch(index)
-    {
-        case HEART_ALARM:
-        {
-            snprintf(txt_buf, sizeof(txt_buf), "%d", heart_value);
-            compo_textbox_set(txt_data, txt_buf);
-            area_t leng_size = widget_text_get_area(txt_data->txt);
-            compo_textbox_set_location(txt_uint,123 +leng_size.wid,238 + 76 / 2, 130, 40);
-            compo_textbox_set(txt_uint, i18n[STR_PER_MINUTE]);
-
-            memset(txt_buf,0,sizeof(txt_buf));
-            snprintf(txt_buf, sizeof(txt_buf), "%s%c", i18n[STR_HEART_HIGHT],'!');
-            compo_textbox_set(txt_mess, txt_buf);
-            compo_textbox_set_forecolor(txt_mess,make_color(0xf9,0x34,0x34));
-        }
-        break;
-        default :
-            break;
-    }
-
-    page_type = TARGET_REMIND;
-    return frm;
-}
-
 static compo_form_t *func_sport_sub_gps_connect_remind_form_create(u8 index)
 {
     //新建窗体和背景
@@ -3337,7 +3279,7 @@ static void func_sport_sub_run_click_handler(void)
         return;
     }
 
-    if(page_type == HEART_ABOUT || page_type == TARGET_REMIND || page_type == GPS_CONNECT)
+    if(page_type == HEART_ABOUT || page_type == GPS_CONNECT)
     {
         return;
     }
@@ -3376,7 +3318,7 @@ static void func_sport_sub_run_updata(void)
     f_sport_sub_run_t *f_sleep = (f_sport_sub_run_t *)func_cb.f_cb;
     u8 sport_type = uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType());
 
-    if(page_type == HEART_ABOUT || page_type == TARGET_REMIND || page_type == GPS_CONNECT)
+    if(page_type == HEART_ABOUT || page_type == GPS_CONNECT)
     {
         return;
     }
@@ -3614,14 +3556,6 @@ static void func_sport_sub_run_updata(void)
             area_t leng_size_uint = widget_text_get_area(uint_heart->txt);
             compo_picturebox_set_pos(pic_heart_about,110 + leng_size.wid + leng_size_uint.wid + 30 / 2, 245 + 32/2);
             compo_button_set_pos(btn_heart_about,100 + leng_size.wid + leng_size_uint.wid + 30 / 2, 245 + 32/2);
-            extern bool sport_heart_waring;
-            if(sport_heart_waring)
-            {
-                compo_form_destroy(func_cb.frm_main);
-                func_cb.frm_main = func_sport_sub_target_remind_form_create(HEART_ALARM);
-                return;
-            }
-
         }
         if(pic_heart_lever != NULL)
         {
@@ -7892,7 +7826,7 @@ static void func_sport_sub_run_process(void)
     func_sport_sub_run_updata();
     func_sport_sub_run_move_handle();
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-    if(page_type == HEART_ABOUT || page_type == TARGET_REMIND || page_type == GPS_CONNECT)
+    if(page_type == HEART_ABOUT || page_type == GPS_CONNECT)
     {
         func_process();
         return;
@@ -8007,7 +7941,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
             }
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             f_sport_sub_run->touch = true;
-            if(page_type == HEART_ABOUT ||page_type == TARGET_REMIND || page_type == GPS_CONNECT)
+            if(page_type == HEART_ABOUT || page_type == GPS_CONNECT)
             {
                 f_sport_sub_run->touch_flag = false;
                 return;
@@ -8027,15 +7961,14 @@ static void func_sport_sub_run_message(size_msg_t msg)
                 func_cb.frm_main = func_sport_sub_gps_connect_remind_form_create(f_sport_sub_run->ble_is_connect);
                 return;
             }
-            if(page_type == GPS_CONNECT || page_type == TARGET_REMIND)
+            if(page_type == GPS_CONNECT)
             {
                 f_sport_sub_run->ble_connect_count++;
                 if(f_sport_sub_run->ble_connect_count > 10)
                 {
-                    extern bool sport_heart_waring;
-                    sport_heart_waring = false;
                     f_sport_sub_run->ble_connect_count = 0;
                     compo_form_destroy(func_cb.frm_main);
+                    uteDrvMotorStop();
                     func_cb.frm_main = func_sport_sub_run_form_create();
                 }
             }
@@ -8085,11 +8018,9 @@ static void func_sport_sub_run_message(size_msg_t msg)
         case MSG_CTP_LONG_RIGHT:
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             f_sport_sub_run->touch = false;
-            if((msg == MSG_CTP_LONG_RIGHT) &&(page_type == HEART_ABOUT || page_type == TARGET_REMIND || page_type == GPS_CONNECT))
+            if((msg == MSG_CTP_LONG_RIGHT) &&(page_type == HEART_ABOUT|| page_type == GPS_CONNECT))
             {
-                extern bool sport_heart_waring;
                 uteDrvMotorStop();
-                sport_heart_waring = false;
                 f_sport_sub_run->ble_connect_count = 0;
                 compo_form_destroy(func_cb.frm_main);
                 func_cb.frm_main = func_sport_sub_run_form_create();
@@ -8115,9 +8046,10 @@ static void func_sport_sub_run_message(size_msg_t msg)
         case KU_BACK:
         case KU_DELAY_BACK:
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-            if(page_type == HEART_ABOUT || page_type == TARGET_REMIND || page_type == GPS_CONNECT)
+            if(page_type == HEART_ABOUT || page_type == GPS_CONNECT)
             {
                 compo_form_destroy(func_cb.frm_main);
+                uteDrvMotorStop();
                 func_cb.frm_main = func_sport_sub_run_form_create();
                 func_sport_sub_run_updata();
                 break;

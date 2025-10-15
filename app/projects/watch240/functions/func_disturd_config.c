@@ -1711,22 +1711,22 @@ static void func_disturd_sub_set_button_click(void)
                 uteModuleNotDisturbSetTime(sys_cb.disturd_start_time_sec / 60);
             }
 
-            if (uteModuleNotDisturbIsTimeBucket())
-            {
-                ute_quick_switch_t quick;
-                uteApplicationCommonGetQuickSwitchStatus(&quick);
-                quick.isTurnTheWrist = false;
-                uteApplicationCommonSetQuickSwitchStatus(&quick);
-                uteModuleLiftWristRecordOpenStatus();
-                if(uteModuleLiftWristGetOldOpenStatus())
-                {
-                    uteModuleLiftWristSetOpenStatus(false);
-                }
-                else if(uteModuleLiftWristGetOldScheduledOpenStatus())
-                {
-                    uteModuleLiftWristSetScheduled(false);
-                }
-            }
+//            if (uteModuleNotDisturbIsTimeBucket())
+//            {
+//                ute_quick_switch_t quick;
+//                uteApplicationCommonGetQuickSwitchStatus(&quick);
+//                quick.isTurnTheWrist = false;
+//                uteApplicationCommonSetQuickSwitchStatus(&quick);
+//                uteModuleLiftWristRecordOpenStatus();
+//                if(uteModuleLiftWristGetOldOpenStatus())
+//                {
+//                    uteModuleLiftWristSetOpenStatus(false);
+//                }
+//                else if(uteModuleLiftWristGetOldScheduledOpenStatus())
+//                {
+//                    uteModuleLiftWristSetScheduled(false);
+//                }
+//            }
             uteTaskGuiStartScreen(FUNC_SET_SUB_DISTURD, 0, __func__);
         }
         break;

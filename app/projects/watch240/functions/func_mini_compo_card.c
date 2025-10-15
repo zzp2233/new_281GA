@@ -163,10 +163,7 @@ void removeElement(u8 *arr, u8 *size, u8 func)
 
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 extern void func_get_world_time(ute_module_systemtime_time_t *buffer,ute_module_timezonesetting_data_t worldClockData,uint8_t index);
-extern compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM];
-extern void func_sport_list_reorder(compo_listbox_item_t *sportList);
-extern bool func_sport_list_get_need_reorder_flag(void);
-extern u32 func_sport_get_str(u8 sport_idx);
+extern compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM];
 static u16 music_len = 0;
 static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_create)
 {
@@ -1020,12 +1017,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 memset(tmp, 0, sizeof(tmp));
                 if (sport_type)
                 {
-                    if(func_sport_list_get_need_reorder_flag())
-                    {
-                        func_sport_list_reorder(tbl_sport_list_sort);
-                    }
-                    u8 index = uteModuleSportFindHundredSportIndexByMode(sport_type);
-                    snprintf(tmp, sizeof(tmp), "%s", i18n[func_sport_get_str(index)]);
+                    snprintf(tmp, sizeof(tmp), "%s", i18n[tbl_sport_list[sport_type].str_idx]);
                 }
                 else
                 {
@@ -1855,9 +1847,9 @@ static void func_mini_compo_card_process(void)
 {
     f_mini_compo_card_t *f_mini_compo_card = (f_mini_compo_card_t*)func_cb.f_cb;
 
-    ute_personal_info_t personal;
-    uteApplicationCommonGetPersonalInfo(&personal);
-    if (personal.isMan && f_mini_compo_card->womenFlag)
+//    ute_personal_info_t personal;
+//    uteApplicationCommonGetPersonalInfo(&personal);
+    if (!uteModuleMenstrualCycleIsOpen() && f_mini_compo_card->womenFlag)
     {
         msg_enqueue(MSG_CHECK_LANGUAGE);
         return;
@@ -2114,9 +2106,9 @@ static void func_mini_compo_card_enter(void)
 
     f_mini_compo_card_t *f_mini_compo_card = (f_mini_compo_card_t*)func_cb.f_cb;
 
-    ute_personal_info_t personal;
-    uteApplicationCommonGetPersonalInfo(&personal);
-    if (personal.isMan)
+//    ute_personal_info_t personal;
+//    uteApplicationCommonGetPersonalInfo(&personal);
+    if (!uteModuleMenstrualCycleIsOpen())
     {
         removeElement(func_cb.mini_tbl_sort, &func_cb.mini_sort_cnt, FUNC_WOMEN_HEALTH);
         uteModuleGuiCommonSaveMiniCardTblSort(func_cb.mini_tbl_sort, func_cb.mini_sort_cnt);

@@ -657,25 +657,12 @@ static compo_form_t *func_tetris_stop_form_create(void)
     compo_shape_t * shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);
     ute_compo_shape_set(shape,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,GUI_SCREEN_WIDTH,GUI_SCREEN_HEIGHT,25,0x80,make_color(0x00,0x00,0x00));
 
-    compo_textbox_t* textbox = compo_textbox_create(frm, strlen(i18n[STR_PERSONAL_BEST]));
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X - 120,330 - 30,300,46);
-    compo_textbox_set(textbox,i18n[STR_PERSONAL_BEST]);
-    compo_textbox_set_align_center(textbox,false);
-
-    area_t txt_css = widget_text_get_area(textbox->txt);
     memset(str_buff,0,sizeof(str_buff));
-    snprintf(str_buff,sizeof(str_buff),"%d",tetris_get_score_max());
-    textbox = compo_textbox_create(frm, 10);
-    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_38_BIN);
-    compo_textbox_set_align_center(textbox,false);
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X - 100 + txt_css.wid,330 - 30,300,46);
-    compo_textbox_set(textbox,str_buff);
-    area_t txt_area = widget_text_get_area(textbox->txt);
+    snprintf(str_buff,sizeof(str_buff),"%s %d %s",i18n[STR_PERSONAL_BEST],tetris_get_score_max(),i18n[STR_POINT]);
 
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_POINT]));
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X - 90 + txt_css.wid + txt_area.wid,330 - 30,300,46);
-    compo_textbox_set_align_center(textbox,false);
-    compo_textbox_set(textbox,i18n[STR_POINT]);
+    compo_textbox_t* textbox = compo_textbox_create(frm, strlen(str_buff));
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,330 - 30,GUI_SCREEN_WIDTH - 20,46);
+    compo_textbox_set(textbox,str_buff);
 
     compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_17_GAME_TETRIS_PAUSE_BIN);
     compo_setid(btn, COMPO_ID_BTN_STAR);
@@ -1462,6 +1449,7 @@ static void func_tetris_message(size_msg_t msg)
             break;
         case KU_BACK:
         case KU_DELAY_BACK:
+        case MSG_CHECK_LANGUAGE:
             if(page_type == GAME_COME_BACK_PAGE || page_type == GAME_COME_STOP_PAGE)
             {
                 compo_form_destroy(func_cb.frm_main);
@@ -1489,6 +1477,10 @@ static void func_tetris_message(size_msg_t msg)
             break;
 
         default:
+            if(page_type == GAME_COME_BACK_PAGE || page_type == GAME_COME_STOP_PAGE)
+            {
+                return;
+            }
             func_message(msg);
             break;
     }
@@ -1521,6 +1513,12 @@ static void func_tetris_enter(void)
 
 static void func_tetris_exit(void)
 {
+    if(page_type == GAME_COME_BACK_PAGE || page_type == GAME_COME_STOP_PAGE)
+    {
+        compo_form_destroy(func_cb.frm_main);
+        page_type = GAME_RUNNING_PAGE;
+        func_cb.frm_main = __this;
+    }
     func_cb.last = FUNC_TETRIS;
 }
 

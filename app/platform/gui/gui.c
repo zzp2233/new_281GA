@@ -125,21 +125,15 @@ void gui_wakeup(void)
         bool isScreenSaver = false;
         if (uteModuleGuiCommonIsInScreenSaver())
         {
-            func_cb.isAod = false;
-            if(func_cb.frmAod != NULL)
+            if (uteModuleGuiCommonGetTempScreenId())
             {
-                compo_form_destroy(func_cb.frmAod);
+                func_cb.sta = uteModuleGuiCommonGetTempScreenId();
+                uteModuleGuiCommonSetTempScreenId(FUNC_NULL);
             }
-
-            // if (uteModuleGuiCommonGetTempScreenId())
-            // {
-            //func_cb.sta = uteModuleGuiCommonGetTempScreenId();
-            // uteModuleGuiCommonSetTempScreenId(FUNC_NULL);
-            // }
-            // else
-            // {
-            // func_directly_back_to();
-            // }
+            else
+            {
+                func_directly_back_to();
+            }
             isScreenSaver = true;
             uteModuleGuiCommonSetInScreenSaver(false);
         }

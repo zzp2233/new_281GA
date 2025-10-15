@@ -278,9 +278,9 @@ typedef struct f_message_card_t_
 static const f_message_card_t message_card[]=
 {
     {
-        .pic_x  = -136,     .pic_y  = -64,  .pic_w  = 44,    .pic_h = 44,
-        .time_x = 9,        .time_y = -78,  .time_w = 160,   .time_h= 34,
-        .msg_x  = -156,     .msg_y  = -15,   .msg_w = 310,   .msg_h = 82,
+        .pic_x  = -136,     .pic_y  = -64,  .pic_w  = 44,    .pic_h  = 44,
+        .time_x = 0,        .time_y = -78,  .time_w = 158,   .time_h = 34,
+        .msg_x  = -156,     .msg_y  = -15,  .msg_w  = 310,   .msg_h  = 82,
     },
 };
 
@@ -492,8 +492,8 @@ compo_form_t *func_message_form_create(void)
         compo_cardbox_text_set_location(cardbox, 0, message_card[0].time_x, message_card[0].time_y + y_offer, message_card[0].time_w, message_card[0].time_h);
         widget_set_align_center(cardbox->text[0], false);
         widget_text_set_color(cardbox->text[0], make_color(0x94, 0x94, 0x94));
-        compo_cardbox_text_set(cardbox, 0, time_buf);
         widget_text_set_right_align(cardbox->text[0], true);
+        compo_cardbox_text_set(cardbox, 0, time_buf);
 
         compo_cardbox_text_set_location(cardbox, 1, message_card[0].msg_x, message_card[0].msg_y + y_offer, message_card[0].msg_w, message_card[0].msg_h);
         widget_set_align_center(cardbox->text[1], false);

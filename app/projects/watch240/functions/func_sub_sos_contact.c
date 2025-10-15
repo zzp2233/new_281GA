@@ -223,7 +223,8 @@ compo_form_t *func_sos_book_form_create(void)
 //    compo_listbox_set_text_modify_by_idx_callback2(listbox, address_book_update_callback2);       //双行显示名字加号码
     compo_listbox_set_text_modify_by_idx_callback(listbox, address_book_update_callback);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
-    compo_listbox_set_focus_byidx(listbox, 1);
+    compo_listbox_set_focus(listbox, 160);
+    compo_listbox_set_item_icon_pos(listbox, gui_image_get_size(UI_BUF_I341001_11_CALL_CONTACTS_BIN).wid/2, listbox->line_center_y);
     compo_listbox_update_with_text_scroll_rst(listbox);
     compo_listbox_update(listbox);
     compo_listbox_set_visible(listbox, false);
@@ -441,7 +442,7 @@ static void func_sos_book_enter(void)
         halt(HALT_GUI_COMPO_LISTBOX_TYPE);
     }
     //listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
-    compo_listbox_move_init_modify(f_book->listbox, 127-30, compo_listbox_gety_byidx(f_book->listbox, (address_book_cnt - 2 > 0) ? address_book_cnt - 2 : 1));
+    compo_listbox_move_init_modify(f_book->listbox, 160, compo_listbox_gety_byidx(f_book->listbox, (address_book_cnt - 2 > 0) ? address_book_cnt - 2 : 1));
     func_cb.enter_tick = tick_get();
 #endif
 }

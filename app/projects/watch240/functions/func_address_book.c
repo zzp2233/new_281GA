@@ -562,8 +562,9 @@ compo_form_t *func_address_book_form_create(void)
     //compo_listbox_set_text_modify_by_idx_callback2(listbox, address_book_update_callback2);   //双行显示名字加和系人
     compo_listbox_set_text_modify_by_idx_callback(listbox, address_book_update_callback);       //一行显示名字或联系人
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
-    compo_listbox_set_focus_byidx(listbox, 1);
+    compo_listbox_set_focus(listbox, 160);
     compo_listbox_update_with_text_scroll_rst(listbox);
+    compo_listbox_set_item_icon_pos(listbox, gui_image_get_size(UI_BUF_I341001_11_CALL_CONTACTS_BIN).wid/2, listbox->line_center_y);
     compo_listbox_update(listbox);
 
     compo_textbox_set_visible(txt, address_book_cnt > 0 ? false : true);

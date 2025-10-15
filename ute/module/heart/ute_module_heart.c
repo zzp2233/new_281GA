@@ -1097,11 +1097,12 @@ void uteModuleHeartMinMaxWarningValueProcess(void)
         if ((heart < uteModuleHeartData.warning.setMinHeart) || (heart > uteModuleHeartData.warning.setMaxHeart))
         {
             uteModuleHeartData.autoTestSecond = 0;
-            sport_heart_waring = true;
-            if (sys_cb.gui_sleep_sta)
+            if (uteModuleGuiCommonGetCurrentScreenId() != FUNC_HEART_WARNING && uteModuleGuiCommonGetCurrentScreenId() != FUNC_UP_WATCH_DIAL)
             {
-                sys_cb.gui_need_wakeup = 1;
+                uteTaskGuiStartScreen(FUNC_HEART_WARNING, 0, __func__);
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 5);
             }
+
         }
     }
 #endif

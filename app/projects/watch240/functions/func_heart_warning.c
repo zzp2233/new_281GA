@@ -454,22 +454,21 @@ compo_form_t *func_heart_warning_form_create(void)
 
 static void func_heart_warning_updata(void)
 {
-    compo_textbox_t *textbox = compo_getobj_byid(COMPO_ID_TEXT_HEART_VALUE);
-    compo_textbox_t *text_uint = compo_getobj_byid(COMPO_ID_TEXT_UINT);
-    uint8_t heart_value = uteModuleHeartGetHeartValue();
+    //compo_textbox_t *textbox = compo_getobj_byid(COMPO_ID_TEXT_HEART_VALUE);
+    //compo_textbox_t *text_uint = compo_getobj_byid(COMPO_ID_TEXT_UINT);
+    //uint8_t heart_value = uteModuleHeartGetHeartValue();
     f_heart_warning_t* f_heart_warning = (f_heart_warning_t*)func_cb.f_cb;
     f_heart_warning->time++;
-    if(heart_value > 0 && heart_value < 0xff)
-    {
-        char txt_buf[10];
-        memset(txt_buf, 0, sizeof(txt_buf));
-        snprintf(txt_buf, sizeof(txt_buf), "%d", heart_value);
-        compo_textbox_set(textbox, txt_buf);
-        area_t leng_size = widget_text_get_area(textbox->txt);
-        compo_textbox_set_location(text_uint,123 +leng_size.wid,238 + 76 / 2, 130, 40);
-    }
-    if ((uteModuleHeartGetHeartValue() < uteModuleHeartGetHeartWaringMaxValue() && uteModuleHeartGetHeartValue() > uteModuleHeartGetHeartWaringMinValue())\
-        || f_heart_warning->time > 10)
+    //if(heart_value > 0 && heart_value < 0xff)
+    //{
+    //    char txt_buf[10];
+    //    memset(txt_buf, 0, sizeof(txt_buf));
+    //    snprintf(txt_buf, sizeof(txt_buf), "%d", heart_value);
+    //    compo_textbox_set(textbox, txt_buf);
+    //    area_t leng_size = widget_text_get_area(textbox->txt);
+    //    compo_textbox_set_location(text_uint,123 +leng_size.wid,238 + 76 / 2, 130, 40);
+    //}
+    if (f_heart_warning->time > 10)
     {
         f_heart_warning->time = 0;
         uteModuleGuiCommonGoBackLastScreen();
@@ -779,12 +778,14 @@ static void func_heart_warning_message(size_msg_t msg)
 static void func_heart_warning_enter(void)
 {
     func_cb.f_cb = func_zalloc(sizeof(f_heart_warning_t));
+    reset_sleep_delay_all();
     func_cb.frm_main = func_heart_warning_form_create();
 }
 
 //退出心率预警功能
 static void func_heart_warning_exit(void)
 {
+    uteDrvMotorStop();
     func_cb.last = FUNC_HEART_WARNING;
     uteTaskGuiStackRemoveScreenId(FUNC_HEART_WARNING);
 }
