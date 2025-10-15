@@ -493,8 +493,10 @@ void uteModuleNotifyAncsSetFlag(uint32_t flag)
 
     if(uteModuleNotifyData.ancsSetOpenFlag)
     {
-        uteModuleNotifyAncsStartPair();
+        // uteModuleNotifyAncsStartPair();
     }
+
+    uteModuleCallBtStartOnePair();
 
 #if (!APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT)
     uteModuleNotifyAncsSaveFlag(flag);
@@ -569,11 +571,16 @@ void uteModuleNotifyAncsStartPairHandlerMsg(void)
             UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,ancs pair", __func__);
             ble_ancs_start();
         }
+        else if (bt_is_connected() && !ble_ancs_is_connected())
+        {
+            UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,ancs pair", __func__);
+            ble_ancs_start();
+        }
         else
         {
             UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,one pair", __func__);
             bsp_change_bt_mac();
-            if (!bt_is_connected()) // IOS
+            if (!bt_is_connected() && bt_get_curr_scan() == BT_STA_SCANNING) // IOS
             {
                 if (uteModuleCallIsHasConnection()) // 如果存在配对信息
                 {

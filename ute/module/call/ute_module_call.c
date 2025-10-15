@@ -176,6 +176,7 @@ void uteModuleCallBtPowerOff(UTE_BT_POWER_OFF_REASON reason)
 
     uteModuleCallData.isPowerOn = false;
     uteModuleCallData.callData.isAutoWakupFromBle = false;
+    uteModuleCallData.isNeedStartOnePair = false;
     uteModulePlatformDlpsEnable(UTE_MODULE_PLATFORM_DLPS_BIT_ONE_PAIR);
 }
 
@@ -325,6 +326,18 @@ void uteModuleCallEverySecond(void)
                 }
             }
 #endif
+            if (uteModuleCallData.isNeedStartOnePair)
+            {
+                if (bt_get_curr_scan() == BT_STA_SCANNING)
+                {
+                    uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_MODULE_NOTIFY_ANCS_START_PAIR, 0);
+                    uteModuleCallData.isNeedStartOnePair = false;
+                }
+                else if (bt_get_curr_scan() > BT_STA_SCANNING)
+                {
+                    uteModuleCallData.isNeedStartOnePair = false;
+                }
+            }
             UTE_MODULE_LOG(UTE_LOG_BT_AUDIO_LVL, "%s,.powerOnTimeSecond = %d", __func__, uteModuleCallData.powerOnTimeSecond);
         }
 
@@ -548,7 +561,11 @@ void uteModuleProtocolCtrlBT(uint8_t*receive,uint8_t length)
                 if (uteModuleCallAppCtrlData.phoneOS == 0x01)
                 {
                     // 一键双连
-                    uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_MODULE_NOTIFY_ANCS_START_PAIR, 0);
+                    if(bt_get_curr_scan() == BT_STA_SCANNING)
+                    {
+                        uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_MODULE_NOTIFY_ANCS_START_PAIR, 0);
+                        uteModuleCallData.isNeedStartOnePair = false;
+                    }
                 }
                 uteModuleCallData.onePairTimeoutSec = UTE_MODULE_BT_ONCE_PAIR_TIMEOUT_SECOND;
                 uteModulePlatformDlpsDisable(UTE_MODULE_PLATFORM_DLPS_BIT_ONE_PAIR);
@@ -623,6 +640,27 @@ bool uteModuleCallBtGetAutomaticPair(void)
 {
     return (uteModuleCallAppCtrlData.btAutomaticPair||uteModuleCallAppCtrlData.isSetBondFlag);
     //return uteModuleCallAppCtrlData.btAutomaticPair;
+}
+
+void uteModuleCallBtStartOnePair(void)
+{
+    uteModuleCallData.onePairTimeoutSec = UTE_MODULE_BT_ONCE_PAIR_TIMEOUT_SECOND;
+    uteModulePlatformDlpsDisable(UTE_MODULE_PLATFORM_DLPS_BIT_ONE_PAIR);
+
+    uteModuleCallData.isNeedStartOnePair = false;
+    if (!uteModuleCallBtIsPowerOn())
+    {
+        uteModuleCallBtPowerOn(UTE_BT_POWER_ON_NORMAL);
+        uteModuleCallData.isNeedStartOnePair = true;
+    }
+    else if (bt_get_curr_scan() != BT_STA_SCANNING)
+    {
+        uteModuleCallData.isNeedStartOnePair = true;
+    }
+    else
+    {
+        uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_MODULE_NOTIFY_ANCS_START_PAIR, 0);
+    }
 }
 
 /**

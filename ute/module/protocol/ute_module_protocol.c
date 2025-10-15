@@ -3794,6 +3794,10 @@ void uteModuleProtocolFromPhone(uint8_t *receive,uint8_t length,bool isPublic)
         {
             UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL,"%s,receice debug data",__func__);
         }
+        else if (receive[0] == CMD_SET_ANCS_PARAM)
+        {
+            UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL,"%s,receice ANCS data",__func__);
+        }
         else
         {
 #if UTE_LOG_CONNECTION_PROTOCOL_LVL&&UTE_LOG_SYSTEM_LVL
