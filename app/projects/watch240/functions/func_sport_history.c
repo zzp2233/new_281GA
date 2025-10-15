@@ -194,7 +194,7 @@ compo_form_t *func_sport_history_data_form_create(void)
 
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_20_ALARM_CLOCK_LINE_BIN);
     compo_listbox_set_item_height(listbox,118);
-    comp_lisbox_set_icon_pos(listbox,0,24,listbox->line_center_y);
+    //comp_lisbox_set_icon_pos(listbox,0,24,listbox->line_center_y);
     compo_listbox_set_sta_icon(listbox,UI_BUF_I341001_4_SPORTS_RECORD_NEXT_BIN,0);
 
     //compo_listbox_set_focus_byidx(listbox, 0);
