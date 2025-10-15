@@ -1017,7 +1017,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 memset(tmp, 0, sizeof(tmp));
                 if (sport_type)
                 {
-                    snprintf(tmp, sizeof(tmp), "%s", i18n[tbl_sport_list[sport_type].res_addr]);
+                    snprintf(tmp, sizeof(tmp), "%s", i18n[tbl_sport_list[sport_type].str_idx]);
                 }
                 else
                 {
