@@ -602,7 +602,7 @@ compo_form_t *func_weather_form_create(void)
 
         //背景选择
         u8 get_weather_typeBg = weather_date.DayWeather[0] >> 8;
-        if (get_weather_typeBg > WEATHER_TYPE_CLOUDY && get_weather_typeBg < WEATHER_TYPE_SNOW)
+        if ((get_weather_typeBg > WEATHER_TYPE_OVERCAST && get_weather_typeBg < WEATHER_TYPE_SNOW) || get_weather_typeBg == WEATHER_TYPE_CLOUDY)
         {
             weather_bg = UI_BUF_I341001_12_WEATHER_BG_BG_CLOUDY_SHOWERS_BIN;
         }
