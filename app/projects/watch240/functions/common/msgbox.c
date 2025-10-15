@@ -1622,16 +1622,16 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             else if (sys_cb.cover_index == REMIND_COVER_ALARM)//12小时制度闹钟特殊处理
             {
                 compo_button_t * btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_CANCEL_BIN);///确定按钮
-                compo_button_set_pos(btn_ok,49 + 110 / 2,294 + 110 / 2);
+                compo_button_set_pos(btn_ok,49 + 110 / 2,294 + 110 / 2 + 10);
                 compo_setid(btn_ok,COMPO_ID_BTN_ALARM_DELETE);
 
                 btn_ok = compo_button_create_by_image(frm,UI_BUF_I341001_20_ALARM_CLOCK_SNOOZE_BIN);///确定按钮
-                compo_button_set_pos(btn_ok,209 + 110 / 2,294 + 110 / 2);
+                compo_button_set_pos(btn_ok,209 + 110 / 2,294 + 110 / 2 + 10);
                 compo_setid(btn_ok,COMPO_ID_BTN_ALARM_LATER);
 
                 u8 ringIndex = uteModuleSystemtimeGetAlarmRingIndex();//标签接口
-                u8 data_len = 100;
-                char str_buff[101] = {0};
+                u8 data_len = 150;
+                char str_buff[151] = {0};
                 memset(str_buff,0,sizeof(str_buff));
                 uteModuleSystemtimeGetAlarmLableData(str_buff,&data_len,ringIndex);
 
