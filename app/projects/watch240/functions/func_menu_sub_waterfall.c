@@ -705,9 +705,9 @@ compo_form_t *func_menu_sub_waterfall_form_create(void)
     int j, k;
     for (j=0, k=0; j<MENU_WF_CNT; j++,k++)
     {
-        ute_personal_info_t personal;
-        uteApplicationCommonGetPersonalInfo(&personal);
-        if ((personal.isMan && (coo_menu_list[j].func_sta == FUNC_WOMEN_HEALTH)) || \
+//        ute_personal_info_t personal;
+//        uteApplicationCommonGetPersonalInfo(&personal);
+        if ((!uteModuleMenstrualCycleIsOpen() && (coo_menu_list[j].func_sta == FUNC_WOMEN_HEALTH)) || \
             (!uteModuleSystemtimeGetSupportRemindSetting() && (coo_menu_list[j].func_sta == FUNC_REMIND_PRAYER)))
         {
             k--;
