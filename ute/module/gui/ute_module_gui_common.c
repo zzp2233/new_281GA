@@ -1557,7 +1557,7 @@ RESTART_LINE:
 void uteModuleGuiCommonSetPowerSavingModeOpen(bool isPowerSavingModeOpen)
 {
     uteModuleGuiCommonData.isPowerSavingOpen = isPowerSavingModeOpen;
-#if UTE_MODULE_SCREENS_SCREEN_LIFT_WRIST_HANDLE_SUPPORT
+#if 0//UTE_MODULE_SCREENS_SCREEN_LIFT_WRIST_HANDLE_SUPPORT
     ute_quick_switch_t quick;
     uteApplicationCommonGetQuickSwitchStatus(&quick);
     quick.isTurnTheWrist = !isPowerSavingModeOpen;

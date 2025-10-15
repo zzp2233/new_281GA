@@ -391,7 +391,7 @@ static void switch_set_sub_wrist(void)
     bool isHandOpen = quick.isTurnTheWrist;
     uteModuleSportSaveHandScreenOnStepsTargetCnt(isHandOpen,uteModuleSportGetStepsTargetCnt());
     uteApplicationCommonSetQuickSwitchStatus(&quick);
-    uteApplicationCommonSendQuickSwitchStatus();
+    //uteApplicationCommonSendQuickSwitchStatus();
 }
 //下拉抬婉亮屏按钮更新
 static void func_clock_sub_dropdown_wrist_pic_update(void)
@@ -577,73 +577,64 @@ static void func_clock_sub_dropdown_click_handler(void)
             break;
         case COMPO_ID_BTN_DISCURD:
         {
-#if UTE_MODULE_LOCAL_SET_NOT_DISTURB_SUPPORT
-            ute_quick_switch_t quick;
-            uteApplicationCommonGetQuickSwitchStatus(&quick);
-            if(!quick.isNotDisturb)
-            {
-                if (scheduleOldState)
-                {
-                    uteModuleNotDisturbScheduledSwitch();
-                }
-                else
-                {
-                    uteModuleNotDisturbAllDaySwitch();
-                }
-            }
-            else
-            {
-                if (uteModuleNotDisturbGetOpenStatus())
-                {
-                    uteModuleNotDisturbAllDaySwitch();
-                }
-                else
-                {
-                    if (!uteModuleNotDisturbIsTimeBucket())
-                    {
-                        uteModuleNotDisturbScheduledSwitch();
-                        uteModuleNotDisturbAllDaySwitch();
-                        scheduleOldState = false;
-                    }
-                    else
-                    {
-                        uteModuleNotDisturbScheduledSwitch();
-                    }
-                }
-            }
-#else
-            ute_module_not_disturb_data_t param;
-            uteModuleNotDisturbGetParam(&param);
-            param.isOpen = !param.isOpen;
-            uteModuleNotDisturbSaveParam(param);
-
-            ute_quick_switch_t quick;
-            uteApplicationCommonGetQuickSwitchStatus(&quick);
-            quick.isNotDisturb = !quick.isNotDisturb;
-            uteApplicationCommonSetQuickSwitchStatus(&quick);
-#endif
 #if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
             if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_DISTUB))
             {
                 uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_DISTUB);
                 uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
             }
+            else
 #endif
-            uteApplicationCommonSendQuickSwitchStatus();
-            if (uteModuleNotDisturbGetOpenStatus() || uteModuleNotDisturbIsTimeBucket())
             {
-                dropdown_disturb_sw = !quick.isNotDisturb;
+                ute_quick_switch_t quick;
+                uteApplicationCommonGetQuickSwitchStatus(&quick);
+                if(!quick.isNotDisturb)
+                {
+                    if (scheduleOldState)
+                    {
+                        uteModuleNotDisturbScheduledSwitch();
+                    }
+                    else
+                    {
+                        uteModuleNotDisturbAllDaySwitch();
+                    }
+                }
+                else
+                {
+                    if (uteModuleNotDisturbGetOpenStatus())
+                    {
+                        uteModuleNotDisturbAllDaySwitch();
+                    }
+                    else
+                    {
+                        if (!uteModuleNotDisturbIsTimeBucket())
+                        {
+                            uteModuleNotDisturbScheduledSwitch();
+                            uteModuleNotDisturbAllDaySwitch();
+                            scheduleOldState = false;
+                        }
+                        else
+                        {
+                            uteModuleNotDisturbScheduledSwitch();
+                        }
+                    }
+                }
+                //uteApplicationCommonSendQuickSwitchStatus();
+                if (uteModuleNotDisturbGetOpenStatus() || uteModuleNotDisturbIsTimeBucket())
+                {
+                    dropdown_disturb_sw = !quick.isNotDisturb;
+                }
+                func_clock_sub_dropdown_disturb_pic_update();
+                //func_clock_sub_dropdown_wrist_pic_update();
             }
-            func_clock_sub_dropdown_disturb_pic_update();
-            func_clock_sub_dropdown_wrist_pic_update();
         }
         break;
 #if UTE_MODULE_POWER_SAVING_SUPPORT
         case COMPO_ID_BTN_POWER_SAVE:
             if (uteModuleGuiCommonGetPowerSavingModeOpen())
             {
-                uteModuleGuiCommonSetPowerSavingModeOpen(false);
-                tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
+//                uteModuleGuiCommonSetPowerSavingModeOpen(false);
+//                tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(), true);
             }
             else
             {
@@ -662,22 +653,25 @@ static void func_clock_sub_dropdown_click_handler(void)
             break;
 #endif
         case COMPO_ID_BTN_MUTE:
-            if(uteModuleLocalRingtoneGetMuteStatus())
-            {
-                uteModuleLocalRingtoneSetMuteStatus(false,true);
-            }
-            else
-            {
-                uteModuleLocalRingtoneSetMuteStatus(true,true);
-            }
 #if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
             if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_MUTE))
             {
                 uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_MUTE);
                 uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
             }
+            else
 #endif
-            func_clock_sub_dropdown_mute_pic_update();          //静音更新
+            {
+                if(uteModuleLocalRingtoneGetMuteStatus())
+                {
+                    uteModuleLocalRingtoneSetMuteStatus(false,true);
+                }
+                else
+                {
+                    uteModuleLocalRingtoneSetMuteStatus(true,true);
+                }
+                func_clock_sub_dropdown_mute_pic_update();          //静音更新
+            }
             break;
         //点击任务跳转
         case COMPO_ID_BTN_FLASHLIGHT:
@@ -701,43 +695,46 @@ static void func_clock_sub_dropdown_click_handler(void)
 #endif
             break;
         case COMPO_ID_BTN_WIRST:
-            if (uteModuleNotDisturbGetOpenStatus() || uteModuleNotDisturbIsTimeBucket() \
-                || uteModuleGuiCommonGetPowerSavingModeOpen())
-                break;
-            switch_set_sub_wrist();
-            ute_quick_switch_t quick;
-            uteApplicationCommonGetQuickSwitchStatus(&quick);
-            if (quick.isTurnTheWrist)
-            {
-                if (uteModuleLiftWristGetOldScheduledOpenStatus())
-                {
-                    uteModuleLiftWristSetScheduled(true);
-                    if (!uteModuleLiftWristIsTimeBucket())
-                    {
-                        uteModuleLiftWristSetOpenStatus(true);
-                        uteModuleLiftWristSetScheduled(false);
-                    }
-                }
-                else
-                {
-                    uteModuleLiftWristSetOpenStatus(true);
-                }
-                uteModuleLiftWristRecordOpenStatus();
-            }
-            else
-            {
-                uteModuleLiftWristSetOpenStatus(false);
-                uteModuleLiftWristSetScheduled(false);
-                uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_CLOSE);
-            }
+//            if (uteModuleNotDisturbGetOpenStatus() || uteModuleNotDisturbIsTimeBucket() \
+//                || uteModuleGuiCommonGetPowerSavingModeOpen())
+//                break;
 #if UTE_MODULE_SCREENS_SETTING_REMIND_SUPPORT
             if (uteModuleSettingRemindGetWhetherShowId(SETTING_REMIND_ID_WRIST))
             {
                 uteModuleSettingRemindSetRemindId(SETTING_REMIND_ID_WRIST);
                 uteTaskGuiStartScreen(FUNC_SETTING_REMIND, 0, __func__);
             }
+            else
 #endif
-            func_clock_sub_dropdown_wrist_pic_update();
+            {
+                switch_set_sub_wrist();
+                ute_quick_switch_t quick;
+                uteApplicationCommonGetQuickSwitchStatus(&quick);
+                if (quick.isTurnTheWrist)
+                {
+                    if (uteModuleLiftWristGetOldScheduledOpenStatus())
+                    {
+                        uteModuleLiftWristSetScheduled(true);
+                        if (!uteModuleLiftWristIsTimeBucket())
+                        {
+                            uteModuleLiftWristSetOpenStatus(true);
+                            uteModuleLiftWristSetScheduled(false);
+                        }
+                    }
+                    else
+                    {
+                        uteModuleLiftWristSetOpenStatus(true);
+                    }
+                    uteModuleLiftWristRecordOpenStatus();
+                }
+                else
+                {
+                    uteModuleLiftWristSetOpenStatus(false);
+                    uteModuleLiftWristSetScheduled(false);
+                    uteModuleLiftWristSetNowOpenStatus(LIFT_WRIST_CLOSE);
+                }
+                func_clock_sub_dropdown_wrist_pic_update();
+            }
             break;
 #if UTE_MODULE_BEDSIDE_MODE_SUPPORT
         case COMPO_ID_BTN_BEDSIDE_MODE:

@@ -518,7 +518,7 @@ compo_form_t *func_pressure_form_create(void)
     textbox = compo_textbox_create(frm, 10);///最高数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,75,344,100,56);
+    compo_textbox_set_location(textbox,90,344,100,56);
     compo_textbox_set(textbox,txt_buf);
     compo_textbox_set_visible(textbox,!isWoking);
     compo_setid(textbox,COMPO_ID_MAX_VLA);
@@ -536,18 +536,18 @@ compo_form_t *func_pressure_form_create(void)
     textbox = compo_textbox_create(frm, 10);///最低数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,240,344,100,56);
+    compo_textbox_set_location(textbox,257,344,100,56);
     compo_textbox_set(textbox,txt_buf);
     compo_textbox_set_visible(textbox,!isWoking);
     compo_setid(textbox,COMPO_ID_MIN_VLA);
 
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_16_PRESSURE_ICON_MAX_1_BIN);
-    compo_picturebox_set_pos(picbox, 46 + 26 / 2,358+21/2);
+    compo_picturebox_set_pos(picbox, 59 + 26 / 2, 358+21/2);
     compo_picturebox_set_visible(picbox,!isWoking);
     compo_setid(picbox,COMPO_ID_PIC_MAX);
 
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_16_PRESSURE_ICON_MINI_1_BIN);
-    compo_picturebox_set_pos(picbox, 209 + 26 / 2,358+21/2);
+    compo_picturebox_set_pos(picbox, 222 + 26 / 2, 358+21/2);
     compo_picturebox_set_visible(picbox,!isWoking);
     compo_setid(picbox,COMPO_ID_PIC_MIN);
 

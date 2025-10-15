@@ -203,7 +203,7 @@ static void switch_set_sub_wrist(void)
     bool isHandOpen = quick.isTurnTheWrist;
     uteModuleSportSaveHandScreenOnStepsTargetCnt(isHandOpen,uteModuleSportGetStepsTargetCnt());
     uteApplicationCommonSetQuickSwitchStatus(&quick);
-    uteApplicationCommonSendQuickSwitchStatus();
+    //uteApplicationCommonSendQuickSwitchStatus();
 }
 
 enum
@@ -1557,9 +1557,9 @@ static void func_set_sub_wrist_message(size_msg_t msg)
     {
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
         case MSG_CTP_CLICK:
-            if ((uteModuleNotDisturbGetOpenStatus() == NOT_DISTURB_ALLDAY_OPEN) || uteModuleNotDisturbIsTimeBucket() \
-                || uteModuleGuiCommonGetPowerSavingModeOpen())
-                break;
+//            if ((uteModuleNotDisturbGetOpenStatus() == NOT_DISTURB_ALLDAY_OPEN) || uteModuleNotDisturbIsTimeBucket() \
+//                || uteModuleGuiCommonGetPowerSavingModeOpen())
+//                break;
             func_wrist_card_click();
             break;
         case MSG_CTP_SHORT_UP:
