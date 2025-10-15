@@ -235,7 +235,7 @@ void func_women_health_update(void)
         }
 
         //文本描述更新
-        if (periodParam.keepDays == 0 || periodParam.lastTimestamp[3] == 0 || periodParam.cycleDays < 28 || !uteModuleMenstrualCycleIsOpen())
+        if (periodParam.keepDays == 0 || periodParam.lastTimestamp[3] == 0 || !uteModuleMenstrualCycleIsOpen())
         {
             compo_textbox_set_visible(no_data_text, true);
             compo_textbox_set_visible(sync_data_text, true);
