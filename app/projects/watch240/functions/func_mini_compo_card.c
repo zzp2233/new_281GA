@@ -1847,9 +1847,9 @@ static void func_mini_compo_card_process(void)
 {
     f_mini_compo_card_t *f_mini_compo_card = (f_mini_compo_card_t*)func_cb.f_cb;
 
-    ute_personal_info_t personal;
-    uteApplicationCommonGetPersonalInfo(&personal);
-    if (personal.isMan && f_mini_compo_card->womenFlag)
+//    ute_personal_info_t personal;
+//    uteApplicationCommonGetPersonalInfo(&personal);
+    if (!uteModuleMenstrualCycleIsOpen() && f_mini_compo_card->womenFlag)
     {
         msg_enqueue(MSG_CHECK_LANGUAGE);
         return;
@@ -2106,9 +2106,9 @@ static void func_mini_compo_card_enter(void)
 
     f_mini_compo_card_t *f_mini_compo_card = (f_mini_compo_card_t*)func_cb.f_cb;
 
-    ute_personal_info_t personal;
-    uteApplicationCommonGetPersonalInfo(&personal);
-    if (personal.isMan)
+//    ute_personal_info_t personal;
+//    uteApplicationCommonGetPersonalInfo(&personal);
+    if (!uteModuleMenstrualCycleIsOpen())
     {
         removeElement(func_cb.mini_tbl_sort, &func_cb.mini_sort_cnt, FUNC_WOMEN_HEALTH);
         uteModuleGuiCommonSaveMiniCardTblSort(func_cb.mini_tbl_sort, func_cb.mini_sort_cnt);
