@@ -181,6 +181,14 @@ void compo_set_bonddata(component_t *compo, tm_t tm)
     {
         sys_cb.weather_idx = WEATHER_TYPE_SNOW;
     }
+    else if (sys_cb.weather_idx == WEATHER_TYPE_OVERCAST)
+    {
+        sys_cb.weather_idx = WEATHER_TYPE_CLOUDY;
+    }
+    else if (sys_cb.weather_idx == WEATHER_TYPE_CLOUDY)
+    {
+        sys_cb.weather_idx = WEATHER_TYPE_OVERCAST;
+    }
 #endif
     if (uteModuleSystemtimeIsNight())
     {

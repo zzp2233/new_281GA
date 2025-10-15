@@ -806,7 +806,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                         case WEATHER_TYPE_SUNNY:
                             index = WEATHER_TYPE_NIGHT;
                             break;
-                        case WEATHER_TYPE_CLOUDY:
+                        case WEATHER_TYPE_OVERCAST:
                             index = WEATHER_TYPE_NIGHT + 1;
                             break;
                         case WEATHER_TYPE_SHOWER_RAIN:
@@ -866,8 +866,8 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 {
                     STR_UNKNOWN,       // 未知
                     STR_SUNNY,         // 晴天
-                    STR_SUN_CLOUDY,    // 晴间多云
                     STR_CLOUDY,        // 阴天
+                    STR_SUN_CLOUDY,    // 晴间多云
                     STR_MODERATE_RAIN, // 阵雨
                     STR_RAINY_SHOWERS, // 雷阵雨
                     STR_SLEET,         // 雨夹雪
@@ -899,8 +899,8 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 {
                     UI_BUF_I341001_12_WEATHER_WEATHER_00_UNKNOWEN_BIN,
                     UI_BUF_I341001_12_WEATHER_WEATHER_01_SUNNY_BIN,
-                    UI_BUF_I341001_12_WEATHER_WEATHER_02_CLOUDY_BIN,
                     UI_BUF_I341001_12_WEATHER_WEATHER_03_OVERCAST_BIN,
+                    UI_BUF_I341001_12_WEATHER_WEATHER_02_CLOUDY_BIN,
                     UI_BUF_I341001_12_WEATHER_WEATHER_04_SHOWER_BIN,
                     UI_BUF_I341001_12_WEATHER_WEATHER_05_T_STORM_BIN,
                     UI_BUF_I341001_12_WEATHER_WEATHER_06_SLEET_BIN,
