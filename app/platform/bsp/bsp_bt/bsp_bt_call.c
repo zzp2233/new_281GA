@@ -557,7 +557,14 @@ void bsp_bt_call_exit(void)
     }
 
 #if !CALL_MGR_EN
+#if UTE_MODULE_CALL_NOT_SHOW_CALL_SCREEN_WHEN_SCO_OFF_SUPPORT
+    if (bt_cb.disp_status != BT_STA_INCALL)
+    {
+        hfp_hf_call_notice(BT_NOTICE_ENDCALL);
+    }
+#else
     hfp_hf_call_notice(BT_NOTICE_ENDCALL);
+#endif
 #endif
 }
 

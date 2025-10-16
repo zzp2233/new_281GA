@@ -1653,7 +1653,7 @@ void app_ute_msg_pop_up(uint8_t index)
 
 void gui_cover_msg_enqueue(uint8_t index)
 {
-    if (bt_cb.disp_status >= BT_STA_INCOMING && bt_cb.disp_status <= BT_STA_INCALL)
+    if (func_cb.sta == FUNC_BT_RING || func_cb.sta == FUNC_BT_CALL)
     {
         return;
     }
