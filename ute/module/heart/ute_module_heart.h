@@ -11,8 +11,7 @@
 #include "ute_project_config.h"
 #include "ute_module_platform.h"
 #include "ute_module_systemtime.h"
-#include ""
-
+#include "func_cover.h"
 #if UTE_MODULE_HEART_SUPPORT
 
 /*! 心率24小时自动测试数据保存目录 zn.zeng, 2021-08-30  */

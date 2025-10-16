@@ -12,8 +12,6 @@
 #define TRACE(...)
 #endif
 
-static co_timer_t timer;
-
 #define BLOCK_BEGIN_X                   (18 + TETRIS_BLOCK_SIZE * 4 + TETRIS_BLOCK_SIZE / 2)
 #define BLOCK_BEGIN_Y                   (0)
 #define LOWER_BEGIN_Y                   (BLOCK_BEGIN_Y + TETRIS_BLOCK_SIZE)
@@ -724,25 +722,6 @@ static void func_tetris_init(void)
     }
 }
 
-static void score_calculate_process(co_timer_t *timer, void *param)
-{
-    compo_cardbox_t *compo_total_score = compo_getobj_byid(COMPO_ID_CARDBOX_TOTAL_SCORE);
-    f_tetris_t *f_tetris = (f_tetris_t *)func_cb.f_cb;
-    char str_buff[16];
-    f_tetris->clear_line_count_once = 0;
-    co_timer_enable(timer, 0);
-    f_tetris->isinto_timer = 0;
-    f_tetris->total_score += f_tetris->clear_line_score_once;
-    if(sys_cb.max_score < f_tetris->total_score)
-    {
-        sys_cb.max_score = f_tetris->total_score;
-    }
-    sprintf(str_buff,"%d",f_tetris->total_score);
-    compo_cardbox_text_set(compo_total_score, 0, str_buff);
-
-
-}
-
 static void func_tetris_process(void)
 {
     f_tetris_t *f_tetris = (f_tetris_t *)func_cb.f_cb;
@@ -945,14 +924,15 @@ static void func_tetris_process(void)
                     f_tetris->clear_line_score_once = 300;
                 else if(f_tetris->clear_line_count_once == 4)
                     f_tetris->clear_line_score_once = 400;
-
+                f_tetris->total_score = f_tetris->total_score + f_tetris->clear_line_score_once;
+                sprintf(str_buff,"%d",f_tetris->total_score);
+                compo_cardbox_text_set(compo_total_score, 0, str_buff);
                 sprintf(str_buff,"+%d",f_tetris->clear_line_score_once);
                 compo_cardbox_text_set(compo_line_score, 0, str_buff);
 
                 if(f_tetris->isinto_timer == 0)
                 {
                     f_tetris->isinto_timer = 1;
-                    co_timer_enable(&timer, 1);
 
                 }
 
@@ -1566,9 +1546,6 @@ static void func_tetris_enter(void)
     }
     compo_cardbox_set_visible(compo_total_score, 1);
     compo_cardbox_set_visible(compo_line_score, 1);
-
-    co_timer_set(&timer, 50, TIMER_REPEAT, LEVEL_LOW_PRI, score_calculate_process, NULL);
-    co_timer_enable(&timer, 0);
 }
 
 
