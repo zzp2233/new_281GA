@@ -100,7 +100,6 @@ static void func_clock_saver_enter(void)
 #endif
     uteDrvScreenCommonSetBacklightInIdleMode();
     uteModuleGuiCommonSetUpdateScreenSaver(false);
-    func_cb.f_cb = func_zalloc(sizeof(f_clock_saver_t));
     func_cb.frm_main = func_clock_saver_form_create();
     uteModuleGuiCommonSetInScreenSaver(true);
 }
