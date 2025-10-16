@@ -646,7 +646,7 @@ void uteModuleGuiCommonDisplayDepthClearTop(bool isAllClear)
     msg_enqueue(EVT_MSGBOX_EXIT);
     msg_enqueue(EVT_CLOCK_SUB_SIDE_EXIT);
 
-    if ((bt_cb.disp_status >= BT_STA_INCOMING && bt_cb.disp_status <= BT_STA_OTA) || func_cb.sta == FUNC_OTA_UI_MODE || is_fot_start())
+    if (bt_cb.disp_status == BT_STA_OTA || func_cb.sta == FUNC_OTA_UI_MODE || is_fot_start() || func_cb.sta == FUNC_BT_RING || func_cb.sta == FUNC_BT_CALL)
     {
         return;
     }
@@ -1122,23 +1122,22 @@ void uteTaskGuiStartScreen(uint8_t screenId, uint16_t switchMode, const char *fo
     }
     reset_sleep_delay_all();
 
-    if ((bt_cb.disp_status >= BT_STA_INCOMING && bt_cb.disp_status <= BT_STA_OTA) || func_cb.sta == FUNC_OTA_UI_MODE || is_fot_start() || screenId == FUNC_NULL)
+    if (func_cb.sta == FUNC_BT_RING || func_cb.sta == FUNC_BT_CALL || func_cb.sta == FUNC_OTA_UI_MODE || is_fot_start() || screenId == FUNC_NULL)
     {
         return;
     }
 
-    if (func_cb.flag_sort
-#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
-        && screenId != FUNC_CLOCK_SAVER
-#endif
-       ) // 在快捷任务界面跳转到其他界面
-    {
-        func_cb.flag_sort_jump = true;
-        func_cb.flag_sort = false;
-    }
-
     if (func_cb.sta != screenId)
     {
+        if (func_cb.flag_sort
+#if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
+            && screenId != FUNC_CLOCK_SAVER
+#endif
+           ) // 在快捷任务界面跳转到其他界面
+        {
+            func_cb.flag_sort_jump = true;
+            func_cb.flag_sort = false;
+        }
 #if UTE_MODULE_SCREENS_SCREEN_SAVER_SUPPORT
         if (screenId == FUNC_CLOCK_SAVER)
         {

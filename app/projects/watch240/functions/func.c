@@ -1207,7 +1207,9 @@ void func_watch_bt_process(void)
         if (func_cb.sta != FUNC_BT_RING)
         {
             func_cb.sta = FUNC_BT_RING;
+            msg_enqueue(EVT_CLOCK_DROPDOWN_EXIT);
             msg_enqueue(EVT_MSGBOX_EXIT);
+            msg_enqueue(EVT_CLOCK_SUB_SIDE_EXIT);
         }
 
 #if BT_VOIP_REJECT_EN
@@ -1219,11 +1221,23 @@ void func_watch_bt_process(void)
     else if (bt_cb.disp_status >= BT_STA_OUTGOING)
     {
 #endif
+#if UTE_MODULE_CALL_NOT_SHOW_CALL_SCREEN_WHEN_SCO_OFF_SUPPORT
+        if (func_cb.sta != FUNC_BT_CALL && sys_cb.sco_state)
+        {
+            func_cb.sta = FUNC_BT_CALL;
+            msg_enqueue(EVT_CLOCK_DROPDOWN_EXIT);
+            msg_enqueue(EVT_MSGBOX_EXIT);
+            msg_enqueue(EVT_CLOCK_SUB_SIDE_EXIT);
+        }
+#else
         if (func_cb.sta != FUNC_BT_CALL)
         {
             func_cb.sta = FUNC_BT_CALL;
+            msg_enqueue(EVT_CLOCK_DROPDOWN_EXIT);
             msg_enqueue(EVT_MSGBOX_EXIT);
+            msg_enqueue(EVT_CLOCK_SUB_SIDE_EXIT);
         }
+#endif
     }
 #endif
 }
@@ -1339,7 +1353,7 @@ void func_process(void)
         charge_detect(1);
         if (bsp_charge_sta_get())
         {
-            if (bt_cb.disp_status <= BT_STA_PLAYING && func_cb.sta != FUNC_OTA_UI_MODE && is_fot_start() == 0)
+            if (func_cb.sta != FUNC_BT_RING && func_cb.sta != FUNC_BT_CALL && func_cb.sta != FUNC_OTA_UI_MODE && is_fot_start() == 0)
             {
                 if (charge_dc_change_detect())
                 {
@@ -2073,21 +2087,19 @@ void func_message(size_msg_t msg)
             break;
 
         case KL_BACK:   //堆栈后台
-            if (bt_cb.disp_status < BT_STA_INCOMING && func_cb.sta != FUNC_MENUSTYLE)
+        {
+            if (func_cb.sta == FUNC_CLOCK)  //|| func_cb.flag_sort
             {
-                if (func_cb.sta == FUNC_CLOCK)  //|| func_cb.flag_sort
+                f_clock_t *f_clk = (f_clock_t *)func_cb.f_cb;
+                if (f_clk->sub_frm)
                 {
-                    f_clock_t *f_clk = (f_clock_t *)func_cb.f_cb;
-                    if (f_clk->sub_frm)
-                    {
-                        compo_form_destroy(f_clk->sub_frm);     //下拉界面存在双窗体
-                    }
+                    compo_form_destroy(f_clk->sub_frm);     //下拉界面存在双窗体
                 }
-                //func_switch_to(FUNC_SMARTSTACK, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO);
-//                func_switch_to(FUNC_LONG_PRESS, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO);
-                func_cb.sta = FUNC_LONG_PRESS;
             }
-            break;
+            //func_switch_to(FUNC_SMARTSTACK, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO);
+            uteTaskGuiStartScreen(FUNC_LONG_PRESS, 0, __func__);
+        }
+        break;
 
         case KU_LEFT:
 #if UTE_MODULE_KEY_SET_FUNCTION_SUPPORT
@@ -2215,6 +2227,19 @@ void func_message(size_msg_t msg)
     }
 }
 
+static bool get_destroy_fcb(void)
+{
+    if((func_cb.sta == FUNC_CLOCK_SAVER) && (func_cb.last == FUNC_TETRIS))
+    {
+        return false;
+    }
+    else if((func_cb.last == FUNC_CLOCK_SAVER) && (func_cb.sta == FUNC_TETRIS))
+    {
+        return false;
+    }
+    return true;
+}
+
 ///进入一个功能的总入口
 AT(.text.func)
 void func_enter(void)
@@ -2264,10 +2289,13 @@ void func_exit(void)
     //释放FUNC控制结构体
     if (func_cb.f_cb != NULL)
     {
-        func_free(func_cb.f_cb);
+        if(get_destroy_fcb())
+        {
+            func_free(func_cb.f_cb);
+            func_cb.f_cb = NULL;
+        }
     }
     func_cb.frm_main = NULL;
-    func_cb.f_cb = NULL;
 }
 
 AT(.text.func)

@@ -704,10 +704,17 @@ void func_bt_ring_process(void)
     if(bt_cb.disp_status != BT_STA_INCOMING)  //退出来电页面
     {
         func_directly_back_to();
+#if UTE_MODULE_CALL_NOT_SHOW_CALL_SCREEN_WHEN_SCO_OFF_SUPPORT
+        if ((bt_cb.disp_status == BT_STA_OUTGOING || bt_cb.disp_status == BT_STA_INCALL) && sys_cb.sco_state)
+        {
+            func_cb.sta = FUNC_BT_CALL;
+        }
+#else
         if (bt_cb.disp_status == BT_STA_OUTGOING || bt_cb.disp_status == BT_STA_INCALL)
         {
             func_cb.sta = FUNC_BT_CALL;
         }
+#endif
     }
 #endif
 }

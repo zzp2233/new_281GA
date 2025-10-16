@@ -102,6 +102,7 @@ void gui_sleep(void)
         }
         sys_cb.gui_sleep_sta = 1;
         tft_cb.tft_bglight_first_set = false;
+        sys_cb.gui_need_wakeup = false;
         uteModuleGuiCommonDisplayOff(true);
 
         if (sys_cb.stopwatch_sta && (uteModuleGuiCommonGetCurrentScreenId() == FUNC_STOPWATCH))
