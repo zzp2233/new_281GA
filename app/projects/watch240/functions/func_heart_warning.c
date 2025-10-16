@@ -409,45 +409,45 @@ compo_form_t *func_heart_warning_form_create(void)
     //新建窗体
     compo_form_t *frm = compo_form_create(true);
 
-    compo_animation_t *animation = compo_animation_create(frm, UI_BUF_I341001_6_HEART_HEART_GIF_BIN);
-    compo_animation_set_pos(animation,GUI_SCREEN_CENTER_X,22 + 260 / 2);  //需要更替为弹窗图标
-    compo_animation_set_radix(animation,3);
-    compo_animation_set_interval(animation,30);
-
-    char txt_buf[30];
-    memset(txt_buf,0,sizeof(txt_buf));
-    snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleHeartGetHeartValue());
-    compo_textbox_t *textbox = compo_textbox_create(frm, 3);
-    compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_64_BIN);
-    compo_textbox_set_align_center(textbox,false);
-    compo_textbox_set_location(textbox,100,196 + 76 / 2 + 20, 180, 90);
-    compo_textbox_set(textbox,txt_buf);
-    compo_textbox_set_align_center(textbox, false);
-    compo_setid(textbox,COMPO_ID_TEXT_HEART_VALUE);
-    area_t leng_size = widget_text_get_area(textbox->txt);
-
-    textbox = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]));
-    compo_textbox_set_align_center(textbox,false);
-    compo_textbox_set_location(textbox,123 +leng_size.wid,238 + 76 / 2, 130, 40);
-    compo_textbox_set_forecolor(textbox,make_color(0x66,0x66,0x66));
-    compo_textbox_set(textbox,i18n[STR_PER_MINUTE]);
-    compo_setid(textbox,COMPO_ID_TEXT_UINT);
-
-    textbox = compo_textbox_create(frm, 20);
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,357 + 48 / 2, 340, 48);
-    compo_textbox_set_forecolor(textbox,make_color(255,69,46));
-    if(uteModuleHeartGetHeartValue() >= uteModuleHeartGetHeartWaringMaxValue())
-    {
-        memset(txt_buf,0,sizeof(txt_buf));
-        snprintf(txt_buf,sizeof(txt_buf),"%s!",i18n[STR_HEART_HIGHT]);
-
-    }
-    else if (uteModuleHeartGetHeartValue() < uteModuleHeartGetMinHeartValue())
-    {
-        memset(txt_buf,0,sizeof(txt_buf));
-        snprintf(txt_buf,sizeof(txt_buf),"%s!",i18n[STR_HEART_LOW]);
-    }
-    compo_textbox_set(textbox,txt_buf);
+    // compo_animation_t *animation = compo_animation_create(frm, UI_BUF_I341001_6_HEART_HEART_GIF_BIN);
+    // compo_animation_set_pos(animation,GUI_SCREEN_CENTER_X,22 + 260 / 2);  //需要更替为弹窗图标
+    // compo_animation_set_radix(animation,3);
+    // compo_animation_set_interval(animation,30);
+//
+    // char txt_buf[30];
+    // memset(txt_buf,0,sizeof(txt_buf));
+    // snprintf(txt_buf,sizeof(txt_buf),"%d",uteModuleHeartGetHeartValue());
+    // compo_textbox_t *textbox = compo_textbox_create(frm, 3);
+    // compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_64_BIN);
+    // compo_textbox_set_align_center(textbox,false);
+    // compo_textbox_set_location(textbox,100,196 + 76 / 2 + 20, 180, 90);
+    // compo_textbox_set(textbox,txt_buf);
+    // compo_textbox_set_align_center(textbox, false);
+    // compo_setid(textbox,COMPO_ID_TEXT_HEART_VALUE);
+    // area_t leng_size = widget_text_get_area(textbox->txt);
+//
+    // textbox = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]));
+    // compo_textbox_set_align_center(textbox,false);
+    // compo_textbox_set_location(textbox,123 +leng_size.wid,238 + 76 / 2, 130, 40);
+    // compo_textbox_set_forecolor(textbox,make_color(0x66,0x66,0x66));
+    // compo_textbox_set(textbox,i18n[STR_PER_MINUTE]);
+    // compo_setid(textbox,COMPO_ID_TEXT_UINT);
+//
+    // textbox = compo_textbox_create(frm, 20);
+    // compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,357 + 48 / 2, 340, 48);
+    // compo_textbox_set_forecolor(textbox,make_color(255,69,46));
+    // if(uteModuleHeartGetHeartValue() >= uteModuleHeartGetHeartWaringMaxValue())
+    // {
+    // memset(txt_buf,0,sizeof(txt_buf));
+    // snprintf(txt_buf,sizeof(txt_buf),"%s!",i18n[STR_HEART_HIGHT]);
+//
+    // }
+    // else if (uteModuleHeartGetHeartValue() < uteModuleHeartGetMinHeartValue())
+    // {
+    // memset(txt_buf,0,sizeof(txt_buf));
+    // snprintf(txt_buf,sizeof(txt_buf),"%s!",i18n[STR_HEART_LOW]);
+    // }
+    // compo_textbox_set(textbox,txt_buf);
     return frm;
 }
 
@@ -777,7 +777,7 @@ static void func_heart_warning_message(size_msg_t msg)
 //进入心率预警功能
 static void func_heart_warning_enter(void)
 {
-    func_cb.f_cb = func_zalloc(sizeof(f_heart_warning_t));
+    //func_cb.f_cb = func_zalloc(sizeof(f_heart_warning_t));
     reset_sleep_delay_all();
     func_cb.frm_main = func_heart_warning_form_create();
 }

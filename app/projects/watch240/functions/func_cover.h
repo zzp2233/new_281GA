@@ -34,6 +34,7 @@ enum
     REMIND_SPORT_TIME_TARGET,    //时间目标达成
     REMIND_SPORT_KCAL_TARGET,    //卡路里目标达成
     REMIND_SPORT_DANST_TARGET,   //里程目标达成
+    REMIND_HEART_WARING,         //心率预警
 };
 
 /////消息弹窗界面
