@@ -283,7 +283,7 @@ void bt_emit_notice(uint evt, void *params)
             sys_cb.sco_state = false;
             bt_cb.call_type = CALL_TYPE_NONE;
 #if UTE_MODULE_CALL_NOT_SHOW_CALL_SCREEN_WHEN_SCO_OFF_SUPPORT
-            if (bt_cb.disp_status == BT_STA_INCALL && func_cb.sta == FUNC_BT_CALL)
+            if (bt_cb.disp_status > BT_STA_INCOMING && func_cb.sta == FUNC_BT_CALL)
             {
                 if (sys_cb.gui_sleep_sta)
                 {

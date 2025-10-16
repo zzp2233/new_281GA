@@ -3590,9 +3590,12 @@ static void func_bt_call_message(size_msg_t msg)
 #if GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT
 
 #else
-#if !UTE_MODULE_CALL_ALLOW_SCREEN_OFF_SUPPORT
-            reset_sleep_delay_all();                           //来电不休眠
+#if UTE_MODULE_CALL_ALLOW_SCREEN_OFF_SUPPORT
+            if (bt_cb.disp_status < BT_STA_INCALL)
 #endif
+            {
+                reset_sleep_delay_all(); // 来电不休眠
+            }
 #endif
             break;
 #if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT \
