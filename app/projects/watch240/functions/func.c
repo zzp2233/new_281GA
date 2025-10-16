@@ -2215,6 +2215,19 @@ void func_message(size_msg_t msg)
     }
 }
 
+static bool get_destroy_fcb(void)
+{
+    if((func_cb.sta == FUNC_CLOCK_SAVER) && (func_cb.last == FUNC_TETRIS))
+    {
+        return false;
+    }
+    else if((func_cb.last == FUNC_CLOCK_SAVER) && (func_cb.sta == FUNC_TETRIS))
+    {
+        return false;
+    }
+    return true;
+}
+
 ///进入一个功能的总入口
 AT(.text.func)
 void func_enter(void)
@@ -2264,10 +2277,13 @@ void func_exit(void)
     //释放FUNC控制结构体
     if (func_cb.f_cb != NULL)
     {
-        func_free(func_cb.f_cb);
+        if(get_destroy_fcb())
+        {
+            func_free(func_cb.f_cb);
+            func_cb.f_cb = NULL;
+        }
     }
     func_cb.frm_main = NULL;
-    func_cb.f_cb = NULL;
 }
 
 AT(.text.func)
