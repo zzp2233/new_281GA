@@ -29,6 +29,7 @@
 #endif
 #if UTE_MODULE_ONE_CLICK_MEASURE_SUPPORT
 #include "ute_module_one_click_measure.h"
+#include "func_cover.h"
 #endif
 #define HEART_COUNT 288 //144：10分钟自动测量一次; 288 : 5分钟测量一次
 #if UTE_MODULE_HEART_SUPPORT
@@ -1082,9 +1083,11 @@ void uteModuleHeartMinMaxWarningValueProcess(void)
                 if (uteModuleHeartWaringOpenCtrl(0, 0))
 #endif
                 {
-                    if (uteModuleGuiCommonGetCurrentScreenId() != FUNC_HEART_WARNING && uteModuleGuiCommonGetCurrentScreenId() != FUNC_UP_WATCH_DIAL)
+                    if ((sys_cb.cover_index != REMIND_HEART_WARING) && uteModuleGuiCommonGetCurrentScreenId() != FUNC_UP_WATCH_DIAL)
                     {
-                        uteTaskGuiStartScreen(FUNC_HEART_WARNING, 0, __func__);
+                        //uteTaskGuiStartScreen(FUNC_HEART_WARNING, 0, __func__);
+                        sys_cb.cover_index = REMIND_HEART_WARING;
+                        sys_cb.remind_tag = true;
                         uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 5);
                     }
                 }
@@ -1097,9 +1100,11 @@ void uteModuleHeartMinMaxWarningValueProcess(void)
         if ((heart < uteModuleHeartData.warning.setMinHeart) || (heart > uteModuleHeartData.warning.setMaxHeart))
         {
             uteModuleHeartData.autoTestSecond = 0;
-            if (uteModuleGuiCommonGetCurrentScreenId() != FUNC_HEART_WARNING && uteModuleGuiCommonGetCurrentScreenId() != FUNC_UP_WATCH_DIAL)
+            if ((sys_cb.cover_index != REMIND_HEART_WARING) && uteModuleGuiCommonGetCurrentScreenId() != FUNC_UP_WATCH_DIAL)
             {
-                uteTaskGuiStartScreen(FUNC_HEART_WARNING, 0, __func__);
+                //uteTaskGuiStartScreen(FUNC_HEART_WARNING, 0, __func__);
+                sys_cb.cover_index = REMIND_HEART_WARING;
+                sys_cb.remind_tag = true;
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 5);
             }
 

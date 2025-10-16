@@ -242,6 +242,7 @@ const f_cover_remind_item_t tbl_cover_remind_item[] =
     [REMIND_SPORT_DANST_TARGET]      = {UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN,     STR_GOAL_ACHIEVE,          22 + 130,        GUI_SCREEN_HEIGHT*5/6,      318},
     [REMIND_SPORT_LAST_SPEED]      = {UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN,     STR_PACE_IN_LAST,          22 + 130,        GUI_SCREEN_HEIGHT*5/6,      318},
     [REMIND_SPORT_LAST_KCAL]      = {UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN,     STR_LAST_HOUR_BURN,          22 + 130,        GUI_SCREEN_HEIGHT*5/6,      318},
+    [REMIND_HEART_WARING]     = {NULL,                                   STR_NULL,                 0,                          0,                          0},  //自定义
 };
 
 ///消息弹窗界面（简略）
@@ -1857,6 +1858,10 @@ void gui_set_cover_index(uint8_t index)
             snprintf(title,sizeof(title),"%d%c%d%c",uteModuleSportMoreSportsGetLastKMPace() / 60,'\'',uteModuleSportMoreSportsGetLastKMPace() % 60,'"');
         }
 #endif
+        else if(sys_cb.cover_index == REMIND_HEART_WARING)
+        {
+            snprintf(title,sizeof(title),"%d",uteModuleHeartGetHeartValue());
+        }
         int res=0;
         u8 cover_index_last = sys_cb.cover_index;
 
@@ -1965,7 +1970,7 @@ void gui_set_cover_index(uint8_t index)
                 sys_cb.timer_sta = TIMER_STA_WORKING;
                 extern bool mini_comp_timer_start;
                 mini_comp_timer_start = true;
-                func_cb.sta = FUNC_TIMER;
+                uteTaskGuiStartScreen(FUNC_TIMER, 0, __func__);
             }
         }
         else if(res == MSGBOX_RES_DELETE)

@@ -129,21 +129,21 @@ compo_form_t *func_call_form_create(void)
     //新建列表
     compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_TITLE_NORMAL);
     compo_listbox_set(listbox, uteModuleCallBtIsPowerOn() ? tbl_call_list : tbl_call_list1, uteModuleCallBtIsPowerOn() ? CALL_LIST_CNT : CALL_LIST_CNT1);
-    compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
-    compo_listbox_set_item_height(listbox, 114);
-    comp_lisbox_set_icon_pos(listbox,0,24,listbox->line_center_y);
-    compo_listbox_set_item_text(listbox, 62, 114/2-18, 194, 48, false);
+    //compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
+    compo_listbox_set_item_height(listbox, 90);
+    compo_listbox_set_item_width(listbox, 320);
+    compo_listbox_set_item_text(listbox, 62, 90/2 - 17, 194, 48, false);
     compo_listbox_set_item_icon_pos(listbox, CALL_ICON_X, listbox->line_center_y);
     compo_setid(listbox, COMPO_ID_LISTBOX);
 
     compo_picturebox_t *pic = compo_picturebox_create_for_page(frm, listbox->page, uteModuleCallBtIsPowerOn() ? UI_BUF_I341001_28_SET_SWITCH_OPEN_BUTTON_BIN : UI_BUF_I341001_28_SET_SWITCH_CLOSE_BUTTON_BIN);
-    compo_picturebox_set_pos(pic, 315, 110/2);
+    compo_picturebox_set_pos(pic, 315, listbox->line_center_y);
 
     compo_shape_t *shape;
     for(int i = 1; i < (uteModuleCallBtIsPowerOn() ? CALL_LIST_CNT : CALL_LIST_CNT1); i++)
     {
         pic = compo_picturebox_create_for_page(frm, listbox->page, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
-        compo_picturebox_set_pos(pic, 333, 110/2 + i*128);
+        compo_picturebox_set_pos(pic, 333, listbox->line_height_total * i + listbox->line_height_total / 2 - listbox->line_space / 2);
 
         shape = compo_shape_create_for_page(frm, listbox->page, COMPO_SHAPE_TYPE_RECTANGLE); //画线
         compo_shape_set_location(shape, GUI_SCREEN_CENTER_X, listbox->line_height_total * i - listbox->line_space / 2, 320, 1);

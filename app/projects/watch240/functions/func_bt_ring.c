@@ -18,6 +18,8 @@ enum
     COMPO_ID_BTN_REJECT,
 
     COMPO_ID_COLOR_BLACK,//刷黑
+    COMPO_ID_TXT_TIT,
+    COMPO_ID_TXT_TIM,
     COMPO_ID_BTN_QUICKREPLY,
     COMPO_ID_TEXT_QUICK_START,
     COMPO_ID_TEXT_QUICK_END = COMPO_ID_TEXT_QUICK_START+UTE_MODUEL_QUICK_REPLY_MAX_MSG_COUNT,
@@ -150,6 +152,38 @@ compo_form_t *func_bt_ring_form_create(void)
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 
+typedef struct
+{
+    u8 hour;
+    u8 am_pm;
+} quick_12hour_convert_t;
+
+quick_12hour_convert_t quick_convert_to_12hour(u8 time)
+{
+    u8 am_pm = (time >= 12) ? 2 : 1;    //2 PM, 1 AM
+    quick_12hour_convert_t hour12;
+    if(uteModuleSystemtime12HOn())
+    {
+        if (time == 0)
+        {
+            hour12.hour = 12;
+        }
+        else if (time > 12)
+        {
+            hour12.hour = time - 12;
+        }
+        else
+        {
+            hour12.hour = time;
+        }
+        hour12.am_pm = am_pm;
+        return hour12;
+    }
+    hour12.hour = time;
+    hour12.am_pm = 0;
+    return hour12;
+}
+
 static bool call_quick_msg_flag = false;
 
 static void func_bt_call_quick_click_handle(void)
@@ -257,15 +291,41 @@ compo_form_t *func_bt_ring_form_create(void)
     compo_shape_set_color(shape, COLOR_BLACK);
     compo_shape_set_visible(shape, false);
 
+    ute_module_systemtime_time_t time;
+    uteModuleSystemtimeGetTime(&time);  //获取系统时间
+    char time_buff[20] = {0};
+    quick_12hour_convert_t timeHour = quick_convert_to_12hour(time.hour);
+    if (timeHour.am_pm > 0)
+    {
+        snprintf(time_buff, sizeof(time_buff), "%s%02d:%02d", timeHour.am_pm == 2 ? i18n[STR_PM] : i18n[STR_AM], timeHour.hour, time.min);
+    }
+    else
+    {
+        snprintf(time_buff, sizeof(time_buff), "%02d:%02d", timeHour.hour, time.min);
+    }
+    compo_textbox_t *txtTil = compo_textbox_create(frm, strlen(i18n[STR_QUICK_REPLY]));
+    compo_textbox_set_location(txtTil, FORM_TITLE_LEFT, GUI_SCREEN_HEIGHT / 8 - FORM_TITLE_HEIGHT, GUI_SCREEN_CENTER_X + GUI_SCREEN_CENTER_X / 4 - FORM_TITLE_LEFT, 50);
+    compo_textbox_set_align_center(txtTil, false);
+    compo_textbox_set(txtTil, i18n[STR_QUICK_REPLY]);
+    compo_setid(txtTil, COMPO_ID_TXT_TIT);
+    compo_textbox_set_visible(txtTil, false);
+    compo_textbox_t *txtTime = compo_textbox_create(frm, 20);
+    compo_textbox_set_location(txtTime, FORM_TITLE_RIGHT + 20, GUI_SCREEN_HEIGHT / 8 - FORM_TITLE_HEIGHT, GUI_SCREEN_WIDTH - FORM_TITLE_RIGHT - GUI_SCREEN_WIDTH/12, FORM_TITLE_HEIGHT);
+    compo_textbox_set_align_center(txtTime, false);
+    compo_textbox_set_multiline(txtTime, false);
+    compo_textbox_set(txtTime, time_buff);
+    compo_setid(txtTime, COMPO_ID_TXT_TIM);
+    compo_textbox_set_visible(txtTime, false);
+
     ute_quickReply_receive_t quick_data[UTE_MODUEL_QUICK_REPLY_MAX_MSG_COUNT] = {0};
     uteModuleQuickReplyGetContentData(quick_data);
     for (int i=0; i<uteModuleQuickReplyGetTotalContentCnt(); i++)
     {
         compo_cardbox_t *quick_card = compo_cardbox_create(frm, 1, 1, 1, GUI_SCREEN_WIDTH, 80);
-        compo_cardbox_set_location(quick_card, GUI_SCREEN_CENTER_X, 20+80/2+80*i, GUI_SCREEN_WIDTH, 80);
+        compo_cardbox_set_location(quick_card, GUI_SCREEN_CENTER_X, 40+80/2+80*i, GUI_SCREEN_WIDTH, 80);
         if (i != uteModuleQuickReplyGetTotalContentCnt() - 1)
         {
-            compo_cardbox_rect_set_color(quick_card, 0, COLOR_GRAY);
+            compo_cardbox_rect_set_color(quick_card, 0, make_color(0x29, 0x29, 0x29));
             compo_cardbox_rect_set_location(quick_card, 0, 0, 80/2-1, 320, 1, 0);
         }
         compo_cardbox_icon_set(quick_card, 0, UI_BUF_I341001_QUICK_MESSAGE_SEND_BIN);
@@ -294,8 +354,12 @@ static void func_bt_call_quick_msg_update(void)
     else call_quick_msg_flag_rev = call_quick_msg_flag;
     compo_shape_t *shape = compo_getobj_byid(COMPO_ID_COLOR_BLACK);
     compo_button_t* quickbtn = compo_getobj_byid(COMPO_ID_BTN_QUICKREPLY);
+    compo_textbox_t *time = compo_getobj_byid(COMPO_ID_TXT_TIM);
+    compo_textbox_t *title = compo_getobj_byid(COMPO_ID_TXT_TIT);
     if(call_quick_msg_flag)
     {
+        compo_textbox_set_visible(time, true);
+        compo_textbox_set_visible(title, true);
         for (int i=0; i<uteModuleQuickReplyGetTotalContentCnt(); i++)
         {
             compo_cardbox_t *quick_card = compo_getobj_byid(COMPO_ID_TEXT_QUICK_START + i);
@@ -306,6 +370,8 @@ static void func_bt_call_quick_msg_update(void)
     }
     else
     {
+        compo_textbox_set_visible(time, false);
+        compo_textbox_set_visible(title, false);
         for (int i=0; i<uteModuleQuickReplyGetTotalContentCnt(); i++)
         {
             compo_cardbox_t *quick_card = compo_getobj_byid(COMPO_ID_TEXT_QUICK_START + i);
@@ -722,6 +788,8 @@ static void func_bt_ring_message(size_msg_t msg)
         case MSG_QDEC_FORWARD:
         case MSG_QDEC_BACKWARD:
             break;
+        case KU_BACK:
+        case KU_DELAY_BACK:
         case MSG_CTP_SHORT_RIGHT:
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             if (call_quick_msg_flag)                            //退出快速消息回复页面

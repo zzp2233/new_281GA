@@ -468,7 +468,7 @@ compo_form_t *func_pressure_form_create(void)
 
     textbox = compo_textbox_create(frm, 3);/// 数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_64_BIN);
-    compo_textbox_set_pos(textbox,92,60 + 20);
+    compo_textbox_set_pos(textbox, 99, 60 + 20);
     compo_textbox_set_align_center(textbox, false);
     if(press_vaule_flage)
     {
@@ -1028,7 +1028,7 @@ static void func_pressure_refresh(void)
             else if (!uteModuleEmotionPressureIsTesting() && uteModuleEmotionPressureGetStopReasion() == EP_STOP_REASION_SUCCESS)
             {
                 time_count = 0;
-                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 2);
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 1);
                 f_pressure->press_state = PRESS_STA_SUCCSEE;
                 func_press_layout_init(f_pressure->press_state);
             }

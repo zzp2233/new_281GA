@@ -121,17 +121,20 @@ static bool address_book_update_callback(u32 item_cnt, char* str_txt, u16 index)
                     (uint8_t*)name_utf8,
                     &name_utf8_len,
                     sizeof(name_utf8));
-            //        printf("name=%s",name_utf8);
-
+            //printf("name=%s",name_utf8);
             if (name_utf8_len >= UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH)
             {
-
                 uteModuleCharencodeGetUtf8String((uint8_t*)name_utf8, name_utf8_len, (uint8_t*)name_utf8_l, &name_utf8_len_l);
                 memcpy(str_txt, name_utf8_l, name_utf8_len_l);
+                memcpy(str_txt + name_utf8_len_l, "...", 3);
             }
             else
             {
                 memcpy(str_txt, name_utf8, sizeof(name_utf8));
+                if (address_book_tbl[index].nameUnicodeLen >= UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH - 1)
+                {
+                    memcpy(str_txt + name_utf8_len, "...", 3);
+                }
             }
         }
         else
@@ -253,7 +256,7 @@ compo_form_t *func_sos_book_form_create(void)
 void func_sos_book_icon_click(void)
 {
     int icon_idx;
-    u8 i = 0;
+    //u8 i = 0;
     f_sos_book_list_t *f_book = (f_sos_book_list_t *)func_cb.f_cb;
     compo_listbox_t *listbox = f_book->listbox;
     icon_idx = compo_listbox_select(listbox, ctp_get_sxy());
@@ -442,7 +445,7 @@ static void func_sos_book_enter(void)
         halt(HALT_GUI_COMPO_LISTBOX_TYPE);
     }
     //listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
-    compo_listbox_move_init_modify(f_book->listbox, 160, compo_listbox_gety_byidx(f_book->listbox, (address_book_cnt - 2 > 0) ? address_book_cnt - 2 : 1));
+    //compo_listbox_move_init_modify(f_book->listbox, 160, compo_listbox_gety_byidx(f_book->listbox, (address_book_cnt - 2 > 0) ? address_book_cnt - 2 : 1));
     func_cb.enter_tick = tick_get();
 #endif
 }
@@ -452,7 +455,7 @@ static void func_sos_book_enter(void)
 static void func_sos_book_exit(void)
 {
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
-    f_sos_book_list_t *f_book = (f_sos_book_list_t *)func_cb.f_cb;
+    //f_sos_book_list_t *f_book = (f_sos_book_list_t *)func_cb.f_cb;
     //compo_listbox_t *listbox = f_book->listbox;
 
     if (address_book_tbl != NULL)

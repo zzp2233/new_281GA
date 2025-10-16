@@ -1947,6 +1947,46 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                                           func_cover_get_title_txt_y(msg_type) - 5);
                 }
             }
+            else if(sys_cb.cover_index == REMIND_HEART_WARING)
+            {
+                reset_sleep_delay_all();
+                char txt_buf[20] = {0};
+                compo_animation_t *animation = compo_animation_create(frm, UI_BUF_I341001_6_HEART_HEART_GIF_BIN);
+                compo_animation_set_pos(animation,GUI_SCREEN_CENTER_X,22 + 260 / 2);  //需要更替为弹窗图标
+                compo_animation_set_radix(animation,3);
+                compo_animation_set_interval(animation,30);
+
+                compo_textbox_t *textbox = compo_textbox_create(frm, 3);
+                compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_64_BIN);
+                compo_textbox_set_align_center(textbox,false);
+                compo_textbox_set_location(textbox,100,196 + 76 / 2 + 20, 180, 90);
+                compo_textbox_set(textbox,title);
+                compo_textbox_set_align_center(textbox, false);
+                area_t leng_size = widget_text_get_area(textbox->txt);
+
+                textbox = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]));
+                compo_textbox_set_align_center(textbox,false);
+                compo_textbox_set_location(textbox,123 +leng_size.wid,238 + 76 / 2, 130, 40);
+                compo_textbox_set_forecolor(textbox,make_color(0x66,0x66,0x66));
+                compo_textbox_set(textbox,i18n[STR_PER_MINUTE]);
+
+                textbox = compo_textbox_create(frm, 20);
+                compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,357 + 48 / 2, 340, 48);
+                compo_textbox_set_forecolor(textbox,make_color(255,69,46));
+                if(uteModuleHeartGetHeartValue() >= uteModuleHeartGetHeartWaringMaxValue())
+                {
+                    memset(txt_buf,0,sizeof(txt_buf));
+                    snprintf(txt_buf,sizeof(txt_buf),"%s!",i18n[STR_HEART_HIGHT]);
+
+                }
+                else if (uteModuleHeartGetHeartValue() < uteModuleHeartGetMinHeartValue())
+                {
+                    memset(txt_buf,0,sizeof(txt_buf));
+                    snprintf(txt_buf,sizeof(txt_buf),"%s!",i18n[STR_HEART_LOW]);
+                }
+                compo_textbox_set(textbox,txt_buf);
+
+            }
             else
             {
                 if (sys_cb.cover_index == REMIND_COVER_HEALTH_SEDENTARY)
@@ -4531,7 +4571,7 @@ static void msgbox_process(void)
 {
     msg_cb_t *msg_cb = func_cb.msg_cb;
     u32 wid, hei;
-
+    reset_sleep_delay_all();
     if (msg_cb->flag_animation)
     {
         if (tick_check_expire(msg_cb->tick, ANIMATION_TICK_EXPIRE))
