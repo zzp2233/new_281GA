@@ -22,7 +22,7 @@
 #define LIST_CUSTOM_AREA_Y_MAX                 -60                          //点击列表中Y坐标的最大差值
 
 //移动相关控制
-#define FOCUS_AUTO_TICK_EXPIRE              10                  //松手后自动对齐焦点单位时间(ms)
+#define FOCUS_AUTO_TICK_EXPIRE              5                  //松手后自动对齐焦点单位时间(ms)
 #define FOCUS_AUTO_STEP                     5                   //松手后自动对齐焦点单位时间步进
 #define FOCUS_AUTO_STEP_DIV                 16
 
