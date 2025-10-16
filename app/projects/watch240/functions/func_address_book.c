@@ -464,19 +464,20 @@ static bool address_book_update_callback(u32 item_cnt, char* str_txt, u16 index)
                     (uint8_t*)name_utf8,
                     &name_utf8_len,
                     sizeof(name_utf8));
-            //        printf("name=%s",name_utf8);
 
             if (name_utf8_len >= UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH)
             {
-
                 uteModuleCharencodeGetUtf8String((uint8_t*)name_utf8, name_utf8_len, (uint8_t*)name_utf8_l, &name_utf8_len_l);
                 memcpy(str_txt, name_utf8_l, name_utf8_len_l);
-                //            printf("[%d, %d] -> %s, %s\n", name_utf8_len, name_utf8_len_l,  name_utf8, name_utf8_l);
+                memcpy(str_txt + name_utf8_len_l, "...", 3);
             }
             else
             {
                 memcpy(str_txt, name_utf8, sizeof(name_utf8));
-                //            printf("****[%d] -> %s\n", name_utf8_len, name_utf8);
+                if (address_book_tbl[index].nameUnicodeLen >= UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH - 1)
+                {
+                    memcpy(str_txt + name_utf8_len, "...", 3);
+                }
             }
         }
         else

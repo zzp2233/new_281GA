@@ -1321,7 +1321,7 @@ static void func_heartrate_refresh(void)
                     f_heartrate->heart_state = HEART_STA_SUCCSEE;
                     uteModuleHeartStopSingleTesting(TYPE_HEART);
                     uteModuleGuiCommonDisplayOffAllowGoBack(true);
-                    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+                    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
                     func_heart_layout_init(f_heartrate->heart_state);
                 }
             }

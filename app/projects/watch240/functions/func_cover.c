@@ -1965,7 +1965,7 @@ void gui_set_cover_index(uint8_t index)
                 sys_cb.timer_sta = TIMER_STA_WORKING;
                 extern bool mini_comp_timer_start;
                 mini_comp_timer_start = true;
-                func_cb.sta = FUNC_TIMER;
+                uteTaskGuiStartScreen(FUNC_TIMER, 0, __func__);
             }
         }
         else if(res == MSGBOX_RES_DELETE)
