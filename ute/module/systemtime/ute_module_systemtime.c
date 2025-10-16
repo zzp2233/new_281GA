@@ -3163,8 +3163,7 @@ void uteModuleSystemtimeCustomRemindShow(uint8_t index)
         return;
     }
 #if UTE_BT30_CALL_SUPPORT
-    uint disp_status = bsp_bt_disp_status();
-    if (uteModuleGuiCommonGetCurrentScreenId() == FUNC_BT_CALL || disp_status >= BT_STA_INCOMING)
+    if (uteModuleGuiCommonGetCurrentScreenId() == FUNC_BT_CALL || uteModuleGuiCommonGetCurrentScreenId() == FUNC_BT_RING)
     {
         return;
     }

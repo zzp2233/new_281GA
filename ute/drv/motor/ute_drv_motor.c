@@ -185,8 +185,12 @@ void uteDrvMotorStart(uint32_t durationTimeMsec,uint32_t intervalTimeMsec,uint8_
         return;
     }
 #if UTE_BT30_CALL_SUPPORT
+#if !UTE_MODULE_CALL_NOT_SHOW_CALL_SCREEN_WHEN_SCO_OFF_SUPPORT
     uint disp_status = bsp_bt_disp_status();
-    if (uteModuleGuiCommonGetCurrentScreenId() == FUNC_BT_CALL || disp_status > BT_STA_INCOMING)//=BT_STA_INCOMING时，BT来电没有震动
+    if (uteModuleGuiCommonGetCurrentScreenId() == FUNC_BT_CALL || disp_status > BT_STA_INCOMING) //=BT_STA_INCOMING时，BT来电没有震动
+#else
+    if (uteModuleGuiCommonGetCurrentScreenId() == FUNC_BT_CALL)
+#endif
     {
         UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,BT calling not allow motor!", __func__);
         return;

@@ -1066,7 +1066,18 @@ compo_form_t *func_bt_call_form_create(void)
 
     compo_textbox_t *time_txt = compo_textbox_create(frm, 10);
     compo_textbox_set_location(time_txt, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y/1.5+GUI_SCREEN_CENTER_Y/6+16, GUI_SCREEN_WIDTH/1.2, widget_text_get_max_height());
-    compo_textbox_set(time_txt, "00:00");
+    char str_time[20] = {0};
+    memset(str_time, 0, sizeof(str_time));
+    uint16_t calling_second = uteModuleCallGetCallingTimeSecond();
+    if (calling_second >= 60 * 60)
+    {
+        sprintf(str_time, "%02d:%02d:%02d", calling_second / 3600, (calling_second % 3600) / 60, calling_second % 60);
+    }
+    else
+    {
+        sprintf(str_time, "%02d:%02d", calling_second / 60, calling_second % 60);
+    }
+    compo_textbox_set(time_txt, str_time);
     compo_setid(time_txt, COMPO_ID_TXT_TIME);
     compo_textbox_set_forecolor(time_txt, COLOR_WHITE);
 
@@ -3579,7 +3590,9 @@ static void func_bt_call_message(size_msg_t msg)
 #if GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT
 
 #else
+#if !UTE_MODULE_CALL_ALLOW_SCREEN_OFF_SUPPORT
             reset_sleep_delay_all();                           //来电不休眠
+#endif
 #endif
             break;
 #if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT \
