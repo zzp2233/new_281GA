@@ -1459,6 +1459,8 @@ void uteModuleWatchOnlineSetInfo(uint8_t *data)
 
     data[8] = UTE_MODULE_SCREENS_WATCH_CNT_MAX;
     data[9] = index;
+    data[10] = UTE_MODULE_WATCHONLINE_MULTIPLE_MAX_CNT;
+    data[11] = uteModuleWatchOnlineData.multipleValidWatchCnt;
 }
 
 /**
