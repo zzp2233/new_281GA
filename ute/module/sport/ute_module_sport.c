@@ -7414,8 +7414,8 @@ uint16_t uteModuleSportLoadTodayEveryHourKcalHistoryData(uint16_t *everyHourKcal
     }
     else
     {
-        u8 temp = (maxKcal % 100) ? 1 : 0;
-        intKcal100 = (maxKcal / 100 + temp) * 100;
+        u8 temp = (maxKcal % 10) ? 1 : 0;
+        intKcal100 = (maxKcal / 10 + temp) * 10;
     }
     for(uint8_t i = 0; i < 24; i++)
     {
@@ -9325,7 +9325,7 @@ uint8_t uteModuleSportLoadTodayEveryHourExerciseTimeHistoryData(uint8_t *everyHo
     if (sportTime > 30)
     {
         u8 temp = (sportTime % 10) ? 1 : 0;
-        maxSportTime = (sportTime / 10 + temp) * 10;
+        maxSportTime = (sportTime / 10 + temp) * 10;//
     }
     else
     {
