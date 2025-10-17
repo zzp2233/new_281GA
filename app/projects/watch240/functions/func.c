@@ -2229,11 +2229,15 @@ void func_message(size_msg_t msg)
 
 static bool get_destroy_fcb(void)
 {
-    if((func_cb.sta == FUNC_CLOCK_SAVER) && (func_cb.last == FUNC_TETRIS))
+    if((func_cb.sta == FUNC_CLOCK_SAVER) && ((func_cb.last == FUNC_TETRIS)\
+            || (func_cb.last == FUNC_BIRD)\
+                                            ))
     {
         return false;
     }
-    else if((func_cb.last == FUNC_CLOCK_SAVER) && (func_cb.sta == FUNC_TETRIS))
+    else if((func_cb.last == FUNC_CLOCK_SAVER) && ((func_cb.sta == FUNC_TETRIS)\
+            || (func_cb.sta == FUNC_BIRD)\
+                                                  ))
     {
         return false;
     }

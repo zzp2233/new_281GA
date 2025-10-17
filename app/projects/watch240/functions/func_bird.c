@@ -56,6 +56,7 @@ enum
     BIRD_STATUS_BIRDOVER,
     BIRD_STATUS_FINISH,
     BIRD_STATUS_RESULT_WAIT,
+    BIRD_STATUS_RUNNING_STOP,
 };
 
 
@@ -392,6 +393,7 @@ typedef struct cloud_t_
 static cloud_t cloud[3] = {0};
 static u8 page_type = 0;
 static compo_form_t* __this = NULL;
+static u32 bridIndex = 0;
 //创建游戏界面
 compo_form_t *func_bird_form_create(void)
 {
@@ -407,20 +409,9 @@ compo_form_t *func_bird_form_create(void)
     compo_picturebox_set_pos((compo_picturebox_t *)compo, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
 
 
-    int rand_x = get_random(GUI_SCREEN_CENTER_X) / 2 + 80;
-    cloud[0].x = rand_x;
-    cloud[1].x = cloud[0].x + CLOUD_GAP;
-    cloud[2].x = cloud[0].x + CLOUD_GAP * 2;
     for(uint8_t i = 0; i < 3; i++)
     {
-        u8 index_add = get_random(3);
-        cloud[i].add = cloud_css[index_add][0];
-        cloud[i].width = get_random(20) +  cloud_css[index_add][1];
-        cloud[i].hight = get_random(20) + cloud_css[index_add][2] - 10;
         compo = (component_t *)compo_picturebox_create(frm, cloud[i].add);
-        int rand_y = get_random(100) + 80;
-        cloud[i].y = rand_y;
-        compo_picturebox_set_location((compo_picturebox_t *)compo, cloud[i].x, cloud[i].y,cloud[i].width,cloud[i].hight);
         compo_setid(compo, COMPO_ID_PIC_CLOUD1 + i);
     }
     //stop pic
@@ -429,8 +420,7 @@ compo_form_t *func_bird_form_create(void)
     compo_picturebox_set_pos((compo_picturebox_t *)compo, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
 
     //bird pic
-    u32 index = get_random(2) ? UI_BUF_I341001_17_GAME_BIRD_BIRD01_BIN : UI_BUF_I341001_17_GAME_BIRD_BIRD03_BIN;
-    compo = (component_t *)compo_picturebox_create(frm, index);
+    compo = (component_t *)compo_picturebox_create(frm, bridIndex);
     compo_setid(compo, COMPO_ID_BIRD_BIRD_PIC);
     compo_picturebox_cut((compo_picturebox_t *)compo, 0, 3);
     compo_picturebox_set_pos((compo_picturebox_t *)compo, BIRD_X_POS, GUI_SCREEN_CENTER_Y);
@@ -539,8 +529,8 @@ static void func_bird_init(void)
     compo = compo_getobj_byid(COMPO_ID_BIRD_BIRD_PIC);
     if(compo)
     {
-        u32 index = get_random(2) ? UI_BUF_I341001_17_GAME_BIRD_BIRD01_BIN : UI_BUF_I341001_17_GAME_BIRD_BIRD03_BIN;
-        compo_picturebox_set(compo,index);
+        bridIndex = get_random(2) ? UI_BUF_I341001_17_GAME_BIRD_BIRD01_BIN : UI_BUF_I341001_17_GAME_BIRD_BIRD03_BIN;
+        compo_picturebox_set(compo,bridIndex);
         compo_picturebox_set_visible(compo, false);
         compo_picturebox_set_pos((compo_picturebox_t *)compo, GUI_SCREEN_CENTER_X / 2, GUI_SCREEN_CENTER_Y);
     }
@@ -1635,6 +1625,34 @@ static void func_bird_fail(void)
 }
 #endif // GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
 
+static void func_bird_start(void)
+{
+    int btn_id = compo_get_button_id();
+    f_bird_t *bird = (f_bird_t *)func_cb.f_cb;
+    compo_picturebox_t *compo;
+    uint8_t i;
+
+    compo = compo_getobj_byid(COMPO_ID_BIRD_STOP_PIC);
+    if(compo)
+    {
+        compo_picturebox_set_visible(compo, false);
+    }
+    compo = compo_getobj_byid(COMPO_ID_BIRD_BIRD_PIC);
+    if(compo)
+    {
+        compo_picturebox_set_visible(compo, true);
+    }
+
+    for(i = 0; i < 4; i++)
+    {
+        compo = compo_getobj_byid(i + COMPO_ID_BIRD_PIPE_PIC_START);
+        if(compo)
+        {
+            compo_picturebox_set_visible(compo, true);
+        }
+    }
+}
+
 //游戏过程状态机
 static void func_bird_process(void)
 {
@@ -1677,48 +1695,11 @@ static void func_bird_click(void)
 
     if (BIRD_STATUS_WAIT_RUN == bird->status)
     {
-        compo = compo_getobj_byid(COMPO_ID_BIRD_STOP_PIC);
-        if(compo)
-        {
-            compo_picturebox_set_visible(compo, false);
-        }
-        compo = compo_getobj_byid(COMPO_ID_BIRD_BIRD_PIC);
-        if(compo)
-        {
-            compo_picturebox_set_visible(compo, true);
-        }
-
-        for(i = 0; i < 4; i++)
-        {
-            compo = compo_getobj_byid(i + COMPO_ID_BIRD_PIPE_PIC_START);
-            if(compo)
-            {
-                compo_picturebox_set_visible(compo, true);
-            }
-        }
+        func_bird_start();
         if(page_type == GAME_RUNNING_PAGE)
         {
             bird->status = BIRD_STATUS_RUNING;
         }
-        else if(page_type == GAME_COME_BACK_PAGE)
-        {
-            if (COMPO_ID_BTN_NO == btn_id)
-            {
-                compo_form_destroy(func_cb.frm_main);
-                page_type = GAME_RUNNING_PAGE;
-                func_cb.frm_main = __this;
-                bird->status = BIRD_STATUS_RUNING;
-                return;
-            }
-            else if (COMPO_ID_BTN_YES == btn_id)
-            {
-                compo_form_destroy(func_cb.frm_main);
-                func_cb.frm_main = __this;
-                func_back_to();
-                return;
-            }
-        }
-
     }
     else if (BIRD_STATUS_RUNING == bird->status)
     {
@@ -1749,28 +1730,32 @@ static void func_bird_click(void)
         {
             func_bird_init();
 
-            compo = compo_getobj_byid(COMPO_ID_BIRD_STOP_PIC);
-            if(compo)
-            {
-                compo_picturebox_set_visible(compo, false);
-            }
-            compo = compo_getobj_byid(COMPO_ID_BIRD_BIRD_PIC);
-            if(compo)
-            {
-                compo_picturebox_set_visible(compo, true);
-            }
-
-            for(i = 0; i < 4; i++)
-            {
-                compo = compo_getobj_byid(i + COMPO_ID_BIRD_PIPE_PIC_START);
-                if(compo)
-                {
-                    compo_picturebox_set_visible(compo, true);
-                }
-            }
+            func_bird_start();
             delay_ms(40);
             bird->status = BIRD_STATUS_RUNING;
         }
+    }
+    else if (BIRD_STATUS_RUNNING_STOP == bird->status)
+    {
+        if(page_type == GAME_COME_BACK_PAGE)
+        {
+            if (COMPO_ID_BTN_NO == btn_id)
+            {
+                compo_form_destroy(func_cb.frm_main);
+                page_type = GAME_RUNNING_PAGE;
+                func_cb.frm_main = __this;
+                bird->status = BIRD_STATUS_RUNING;
+                return;
+            }
+            else if (COMPO_ID_BTN_YES == btn_id)
+            {
+                compo_form_destroy(func_cb.frm_main);
+                func_cb.frm_main = __this;
+                func_back_to();
+                return;
+            }
+        }
+
     }
 }
 #else
@@ -1898,11 +1883,11 @@ static void func_bird_message(size_msg_t msg)
         case MSG_CHECK_LANGUAGE:
             if(bird->status == BIRD_STATUS_RUNING)
             {
-                bird->status = BIRD_STATUS_WAIT_RUN;
+                bird->status = BIRD_STATUS_RUNNING_STOP;
                 func_cb.frm_main = func_tetris_come_back_form_create();
                 return;
             }
-            else if (bird->status == BIRD_STATUS_WAIT_RUN)
+            else if (bird->status == BIRD_STATUS_RUNNING_STOP)
             {
                 compo_form_destroy(func_cb.frm_main);
                 page_type = GAME_RUNNING_PAGE;
@@ -1932,10 +1917,23 @@ static void func_bird_message(size_msg_t msg)
 //进入游戏功能
 static void func_bird_enter(void)
 {
-    func_cb.f_cb = func_zalloc(sizeof(f_bird_t));
+    if(func_cb.f_cb == NULL)
+    {
+        func_cb.f_cb = func_zalloc(sizeof(f_bird_t));
+    }
     func_cb.frm_main = func_bird_form_create();
     f_bird_t *bird = (f_bird_t *)func_cb.f_cb;
-    bird->status = BIRD_STATUS_STOP;
+    if(func_cb.last != FUNC_CLOCK_SAVER || bird->status != BIRD_STATUS_RUNNING_STOP)
+    {
+        bird->status = BIRD_STATUS_STOP;
+        func_bird_init();
+    }
+    else
+    {
+        func_bird_start();
+        func_bird_runing();
+        func_cb.frm_main = func_tetris_come_back_form_create();
+    }
 }
 
 

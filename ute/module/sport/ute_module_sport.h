@@ -15,7 +15,7 @@
 #include "ute_all_sports_int_algorithms.h"
 #include "ute_module_systemtime.h"
 #include "include.h"
-
+#include "ute_module_sportTarget.h"
 
 /*! sport 计步数据保存目录 zn.zeng, 2021-08-23  */
 #define UTE_MODULE_FILESYSTEM_SPORT_STEP_DIR "sportStep"

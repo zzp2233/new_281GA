@@ -228,9 +228,9 @@ static int tetris_offsets[7][4][4][5] =
     },
     // TETRIS_SHAPE_I
     {
-        {{0, 1, -1, -4, -9}, {1, 1, -1, -4, -9}, {2, 1, -1, -4, -9}, {3, 1, -1, -4, -9}},
+        {{0, 1, -1, -4, -9}, {1, 1, -1, -4, -9}, {2, 1, -1, -4, -9}, {3, 1, -1, -8, -9}},
         {{0, 0, -3, 15, -19}, {0, 1, -3, 15, -19}, {0, 2, -3, 15, -19}, {0, 3, -3, 15, -19}},
-        {{0, 1, -1, -4, -9}, {1, 1, -1, -4, -9}, {2, 1, -1, -4, -9}, {3, 1, -1, -4, -9}},
+        {{0, 1, -1, -4, -9}, {1, 1, -1, -4, -9}, {2, 1, -1, -4, -9}, {3, 1, -1, -8, -9}},
         {{0, 0, -3, 15, -19}, {0, 1, -3, 15, -19}, {0, 2, -3, 15, -19}, {0, 3, -3, 15, -19}},
     },
     // TETRIS_SHAPE_T
@@ -335,16 +335,15 @@ void next_block_pos_init(f_tetris_t *f_tetris)
 {
     int shape_index = f_tetris->random_shape;
     int status_index = f_tetris->random_status;
-    float rate = 0.8;
     for (int i = 0; i < 4; i++)
     {
-        f_tetris->nextblock[i].x = NEXT_BLOCK_BEGIN_X + tetris_offsets[shape_index][status_index][i][0] * TETRIS_NEXTBLOCK_SIZE * rate + tetris_offsets[shape_index][status_index][i][3];
-        f_tetris->nextblock[i].y = NEXT_BLOCK_BEGIN_Y + tetris_offsets[shape_index][status_index][i][1] * TETRIS_NEXTBLOCK_SIZE * rate + tetris_offsets[shape_index][status_index][i][4];
+        f_tetris->nextblock[i].x = NEXT_BLOCK_BEGIN_X + tetris_offsets[shape_index][status_index][i][0] * (TETRIS_NEXTBLOCK_SIZE - 5) + tetris_offsets[shape_index][status_index][i][3];
+        f_tetris->nextblock[i].y = NEXT_BLOCK_BEGIN_Y + tetris_offsets[shape_index][status_index][i][1] * (TETRIS_NEXTBLOCK_SIZE - 5) + tetris_offsets[shape_index][status_index][i][4];
     }
 
     for (int i = 0; i < 4; ++i)
     {
-        widget_set_location(f_tetris->next_image_block[i], f_tetris->nextblock[i].x, f_tetris->nextblock[i].y, TETRIS_NEXTBLOCK_SIZE * rate, TETRIS_NEXTBLOCK_SIZE * rate);
+        widget_set_location(f_tetris->next_image_block[i], f_tetris->nextblock[i].x, f_tetris->nextblock[i].y, (TETRIS_NEXTBLOCK_SIZE - 5), (TETRIS_NEXTBLOCK_SIZE - 5));
     }
 }
 

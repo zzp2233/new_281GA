@@ -826,7 +826,7 @@ compo_form_t *func_camera_form_create(void)
         compo_textbox_set_align_center(txt, true);
         compo_textbox_set(txt, i18n[STR_CONNECT_BLUETOOTH]);
     }
-    else if (!open_camera_sta) //相机未打开
+    else if (!open_camera_sta && !ble_ancs_is_connected()) //相机未打开
     {
         // icon
         compo_picturebox_t *icon = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_PHONE_BIN);
@@ -853,12 +853,12 @@ compo_form_t *func_camera_form_create(void)
         //图片
         compo_picturebox_t *pic = compo_picturebox_create(frm, UI_BUF_I341001_27_MORE_PHOTO_BIN);
         compo_picturebox_cut(pic, 0, 7);
-        compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 117+132/2);
+        compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 100+192/2);
         compo_setid(pic, START_PIC_ID);
 
         //创建提示文本
         compo_textbox_t *txt_start = compo_textbox_create(frm, strlen(i18n[STR_CLICK_START_PIC]));
-        compo_textbox_set_location(txt_start, GUI_SCREEN_CENTER_X, 350, 320, 88);
+        compo_textbox_set_location(txt_start, GUI_SCREEN_CENTER_X, 357, 320, 88);
         compo_textbox_set_align_center(txt_start, true);
         compo_textbox_set(txt_start, i18n[STR_CLICK_START_PIC]);
     }
@@ -1477,7 +1477,7 @@ static void func_camera_message(size_msg_t msg)
 
         case MSG_SYS_500MS:
 #if UTE_MODULE_SPORT_TAKE_PICTURE_OPEN_APP_SCREEN
-            if(!uteModuleSportIsTakePicture() && !uteApplicationCommonIsAppClosed())
+            if(!uteModuleSportIsTakePicture() && ble_ancs_is_connected())   //!uteApplicationCommonIsAppClosed()
             {
                 uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_TAKE_PICTURE_OPEN_APP_SCREEN,0);
             }
@@ -1506,7 +1506,7 @@ static void func_camera_enter(void)
     func_cb.frm_main = func_camera_form_create();
 
 #if UTE_MODULE_SPORT_TAKE_PICTURE_OPEN_APP_SCREEN
-    if(!uteModuleSportIsTakePicture())
+    if(!uteModuleSportIsTakePicture() && ble_ancs_is_connected())
     {
         uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_TAKE_PICTURE_OPEN_APP_SCREEN,0);
     }

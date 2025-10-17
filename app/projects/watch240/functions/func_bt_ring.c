@@ -272,6 +272,7 @@ compo_form_t *func_bt_ring_form_create(void)
     uteModuleQuickReplyGetContentData(quick_data);
     compo_button_t* quickbtn = compo_button_create_by_image(frm, UI_BUF_I341001_QUICK_MESSAGE_REPLY_MESSAGE_BIN);
     compo_button_set_location(quickbtn, 146+76/2, 228+76/2, 76, 76);
+    compo_button_set_visible(quickbtn, false);
     printf("uteModuleCallIsCurrentConnectionIphone = %d\n", uteModuleCallIsCurrentConnectionIphone());
     if (uteModuleCallIsCurrentConnectionIphone() == false)   // 是否连接的是IOS; true: Iphone; false: 安卓
     {
@@ -279,10 +280,6 @@ compo_form_t *func_bt_ring_form_create(void)
         {
             compo_button_set_visible(quickbtn, true);
         }
-    }
-    else
-    {
-        compo_button_set_visible(quickbtn, false);
     }
     compo_setid(quickbtn, COMPO_ID_BTN_QUICKREPLY);
 
