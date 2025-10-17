@@ -6495,7 +6495,7 @@ void uteModuleSportTodayTargetHandler(void)
 
         if(uteModuleSportMoreSportGetStatus() == ALL_SPORT_STATUS_CONTINUE || uteModuleSportMoreSportGetStatus() == ALL_SPORT_STATUS_OPEN)
         {
-            if((((uteModuleSprotData.moreSportData.totalSportTime % 3600) / 60 >= uteModuleSportTargetGetTimeGoal() /60) &&uteModuleSportTargetGetTimeGoal() != 0) && uteModuleSportTargetGetIsNoTarget())
+            if((((uteModuleSprotData.moreSportData.totalSportTime % 3600) / 60 >= uteModuleSportTargetGetTimeGoal() /60) &&uteModuleSportTargetGetTimeGoal() != 0) && (uteModuleSportTargetGetIsNoTarget() == SPORT_TARGET_TIME_SET))
             {
                 if(!uteModuleSportTargetGetTimeGoalNotify())
                 {
@@ -6506,7 +6506,7 @@ void uteModuleSportTodayTargetHandler(void)
 
                 }
             }
-            else if(((uteModuleSprotData.moreSportData.saveData.sportCaloire >= uteModuleSportTargetGetKcalGoal() ) &&uteModuleSportTargetGetKcalGoal() != 0) && uteModuleSportTargetGetIsNoTarget())
+            else if(((uteModuleSprotData.moreSportData.saveData.sportCaloire >= uteModuleSportTargetGetKcalGoal() ) &&uteModuleSportTargetGetKcalGoal() != 0) && (uteModuleSportTargetGetIsNoTarget() == SPORT_TARGET_KCAL_SET))
             {
                 if(!uteModuleSportTargetGetKcalGoalNotify())
                 {
