@@ -1559,8 +1559,8 @@ compo_form_t *func_sport_finish_form_create(void)
             compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
             memset(txt_buf,0,sizeof(txt_buf));
 
-            uint16_t max_speed = (sport_data.saveData.minTimeMinute == 0 && sport_data.saveData.minTimeSecond == 0) \
-                                 ? 0 : (uint16_t)(360000 / (sport_data.saveData.minTimeMinute * 60 + sport_data.saveData.minTimeSecond));
+            uint16_t max_speed = (sport_data.saveData.maxTimeMinute == 0 && sport_data.saveData.maxTimeSecond == 0) \
+                                 ? 0 : (uint16_t)(360000 / (sport_data.saveData.maxTimeMinute * 60 + sport_data.saveData.maxTimeSecond));
 
             snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", max_speed / 100,'.',max_speed% 100);
             compo_textbox_set(textbox, txt_buf);
@@ -1592,8 +1592,8 @@ compo_form_t *func_sport_finish_form_create(void)
             compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
             memset(txt_buf,0,sizeof(txt_buf));
 
-            uint16_t min_speed = (sport_data.saveData.maxTimeMinute  == 0 && sport_data.saveData.maxTimeSecond == 0) \
-                                 ? 0 : (uint16_t)(360000 / (sport_data.saveData.maxTimeMinute  * 60 + sport_data.saveData.maxTimeSecond));
+            uint16_t min_speed = (sport_data.saveData.minTimeMinute  == 0 && sport_data.saveData.minTimeSecond == 0) \
+                                 ? 0 : (uint16_t)(360000 / (sport_data.saveData.minTimeMinute  * 60 + sport_data.saveData.minTimeSecond));
 
 
             snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", min_speed / 100,'.',min_speed% 100);
