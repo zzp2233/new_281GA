@@ -3661,7 +3661,7 @@ static void func_sport_sub_run_init(void)
 }
 static void func_sport_sub_run_exit_data(void)
 {
-    ;
+    printf("czh line %d,func %s\n",__LINE__,__func__);
 }
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
