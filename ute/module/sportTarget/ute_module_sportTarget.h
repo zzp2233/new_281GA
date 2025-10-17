@@ -1,6 +1,6 @@
 /**
 *@file
-*@brief        �˶�Ŀ�����ô���ģ��
+*@brief        运动目标设置处理模块
 *@details
 *@author       dengli.lu
 *@date       2022-03-08
@@ -12,7 +12,7 @@
 #include "ute_project_config.h"
 #include "ute_module_platform.h"
 
-/*�˶�Ŀ�����ñ���*/
+/*运动目标设置保存*/
 #define UTE_MODULE_FILESYSTEM_MORE_SPORTS_TARGET_DATA "systemparam/moreSportTarget"
 #if APP_MODULE_SCREENS_TARGET_MORE_SUPPORT
 #define UTE_MODULE_FILESYSTEM_MORE_SPORTS_TARGET_SET_DATA "systemparam/SportTargetSet"
@@ -20,20 +20,20 @@
 
 typedef struct
 {
-    uint32_t sportDistanceTargeCnt;//��
-    bool isSportDistanceTargetNotify;//Ŀ���������
-    bool isSportDistanceTargetHasNotify;//Ŀ��ʱ�����Ѿ����ѹ�
+    uint32_t sportDistanceTargeCnt;//米
+    bool isSportDistanceTargetNotify;//目标距离提醒
+    bool isSportDistanceTargetHasNotify;//目标时距离已经提醒过
     uint32_t sportTimeTargetSec;
-    bool isSportTimeTargetNotify;//Ŀ��ʱ������
-    bool isSportTimeTargetHasNotify;//Ŀ��ʱ���Ѿ����ѹ�
+    bool isSportTimeTargetNotify;//目标时间提醒
+    bool isSportTimeTargetHasNotify;//目标时间已经提醒过
     uint16_t sportKcalTarget;
     bool isSportKcalTargetNotify;
     bool isSportKcalTargetHasNotify;
-    bool isSportOneHourNotify;//�˶�һСʱ����
+    bool isSportOneHourNotify;//运动一小时提醒
     bool isSportOneHourHasNotify;
-    bool isSportOneKmNotify;//�˶�һǧ������
+    bool isSportOneKmNotify;//运动一千米提醒
     bool isSportOneKmHasNotify;
-    uint8_t isNoTarget;//��Ŀ��
+    uint8_t isNoTarget;//无目标
     uint8_t editStatus;
     uint8_t showType;
     uint8_t showIndex;
@@ -42,24 +42,24 @@ typedef struct
 #if APP_MODULE_SCREENS_TARGET_MORE_SUPPORT
 typedef struct
 {
-    uint32_t sportDistanceTargeCnt;//��
+    uint32_t sportDistanceTargeCnt;//米
     uint32_t sportTimeTargetSec;
     uint16_t sportKcalTarget;
-    uint8_t isNoTarget;//��Ŀ��
+    uint8_t isNoTarget;//无目标
     uint8_t showType;
 } ute_module_sport_target_set_data_t;
 #endif
 
 typedef enum
 {
-    SPORT_TARGET_IDLE = 0,    //��ʾ�˶�Ŀ�꿪ʼ����
-    SPORT_TARGET_SELECT = 1,            //��ʾ�˶�Ŀ��ѡ�����
-    SPORT_TARGET_DISTANCE_SET = 2,      //��ʾ�˶�Ŀ��������ý���
-    SPORT_TARGET_TIME_SET = 3,          //��ʾ�˶�Ŀ��ʱ�����ý���
-    SPORT_TARGET_KCAL_SET = 4,          //��ʾ�˶�Ŀ�꿨·�����ý���
-    SPORT_TARGET_HEART_INFO = 5,          //��ʾ�����������
-    SPORT_TARGET_START = 6,          //��ʼ�˶�
-} sport_target_edit_status; //�����ж�Ŀǰ��ʾ�ĸ�״̬
+    SPORT_TARGET_IDLE = 0,    //显示运动目标开始界面
+    SPORT_TARGET_SELECT = 1,            //显示运动目标选择界面
+    SPORT_TARGET_DISTANCE_SET = 2,      //显示运动目标距离设置界面
+    SPORT_TARGET_TIME_SET = 3,          //显示运动目标时间设置界面
+    SPORT_TARGET_KCAL_SET = 4,          //显示运动目标卡路里设置界面
+    SPORT_TARGET_HEART_INFO = 5,          //显示佩戴测试心率
+    SPORT_TARGET_START = 6,          //开始运动
+} sport_target_edit_status; //用于判断目前显示哪个状态
 
 void uteModuleSportTargetInit(void);
 void uteModuleSportTargetReadConfig(void);

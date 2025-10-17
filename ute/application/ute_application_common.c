@@ -283,7 +283,9 @@ void uteApplicationCommonStartupSecond(void)
         //uteModuleDrinkWaterInit();
 #endif
         uteModuleLiftWristInit();
+#if UTE_MODULE_SCREENS_SPORT_TARGET_NOTIFY_SUPPORT
         uteModuleSportMoreSportsTargetInit();
+#endif
 #if UTE_MODULE_KEY_SET_FUNCTION_SUPPORT
         uteModuleKeySetFuncInit();
 #endif

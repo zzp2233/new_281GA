@@ -46,7 +46,9 @@
 #include "ute_module_ship_mode.h"
 #endif
 #include "ute_module_localRingtone.h"
+#if UTE_MODULE_SCREENS_TARGET_SELECT_SUPPORT
 #include "ute_module_sportTarget.h"
+#endif
 
 /**
 *@brief        设置时间12H或者24H格式，公里英里设置
