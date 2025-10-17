@@ -148,7 +148,6 @@ compo_form_t *func_setting_remind_form_create(void)
                 if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_height())
                 {
                     compo_textbox_set_multiline(textbox, false);
-
                 }
             }
         }

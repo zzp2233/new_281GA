@@ -14,6 +14,7 @@
 #include "ute_application_common.h"
 #include "ute_drv_motor.h"
 #include "ute_module_message.h"
+#include "ute_module_gui_common.h"
 #include "ute_module_charencode.h"
 #include "ute_module_notdisturb.h"
 #include "func_cover.h"
@@ -271,6 +272,14 @@ void uteModuleNotifySaveNotifycationData(void)
 */
 void uteModuleNotifyNotifycationHandlerMsg(void)
 {
+#if UTE_MODULE_POWER_SAVING_SUPPORT
+    if(uteModuleGuiCommonGetPowerSavingModeOpen())  //省电模式下不接收通知消息
+    {
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,saving mode is not allow notify", __func__);
+        return;
+    }
+#endif
+
     if(!uteModuleNotDisturbIsAllowNotify() && uteModuleNotifyData.currNotify.type == MSG_CALL)
     {
         UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,is not allow notify", __func__);

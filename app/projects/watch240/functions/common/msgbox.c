@@ -1880,6 +1880,8 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
 #endif
             else if((sys_cb.cover_index >= REMIND_SPORT_LAST_SPEED) && (sys_cb.cover_index <= REMIND_SPORT_DANST_TARGET))
             {
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,3);
+
                 u16 totalWid = 0;
                 compo_form_add_image(frm, func_cover_get_pic_res_addr(msg_type),
                                      GUI_SCREEN_CENTER_X,
