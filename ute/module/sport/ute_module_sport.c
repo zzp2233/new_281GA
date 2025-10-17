@@ -7748,14 +7748,20 @@ void uteModuleSportMoreSportsTargetsProcess(void)
     distance = (float)(uteModuleSprotData.moreSportData.saveData.sportDistanceInteger + (float)(uteModuleSprotData.moreSportData.saveData.sportDistanceDecimals*0.01f));
     distance = distance * 1000.0f; //放大1000倍,m
     sportDistancemi = (uint32_t)distance;
-    UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,status =%d", __func__,uteModuleSprotData.moreSportData.status);
+    UTE_MODULE_LOG(UTE_LOG_STEP_LVL, "%s,status=%d,Target=%d", __func__,uteModuleSprotData.moreSportData.status,uteModuleSportTargetGetIsNoTarget());
+#if APP_MODULE_SCREENS_TARGET_MORE_SUPPORT
+    if ((uteModuleSprotData.moreSportData.totalSportTime > 0) && (uteModuleSportTargetGetIsNoTarget()))//启动运动目标提醒
+#else
     if ((uteModuleSprotData.moreSportData.totalSportTime > 0) && (!uteModuleSportTargetGetIsNoTarget()))//启动运动目标提醒
+#endif
     {
         if(0)
         {}
         else if ((uteModuleSprotData.moreSportData.totalSportTime >= uteModuleSportTargetGetTimeGoal()) && (uteModuleSportTargetGetTimeGoal() > 0) && uteModuleSportTargetGetTimeGoalHasNotify() == false)
         {
-            //if (uteModuleSportTargetGetTimeGoalHasNotify() == false)
+#if APP_MODULE_SCREENS_TARGET_MORE_REMIND_ONLY_ONE_TARGET
+            if (uteModuleSportTargetGetIsNoTarget() == SPORT_TARGET_TIME_SET)
+#endif
             {
                 uteModuleSportTargetSetOneKmNotify(false);
                 uteModuleSportTargetSetTimeGoalNotify(true);
@@ -7773,7 +7779,9 @@ void uteModuleSportMoreSportsTargetsProcess(void)
         }
         else if ((uteModuleSprotData.moreSportData.saveData.sportCaloire >= uteModuleSportTargetGetKcalGoal()) && (uteModuleSportTargetGetKcalGoal() > 0) && uteModuleSportTargetGetKcalGoalHasNotify() == false)
         {
-            //if (uteModuleSportTargetGetKcalGoalHasNotify() == false)
+#if APP_MODULE_SCREENS_TARGET_MORE_REMIND_ONLY_ONE_TARGET
+            if (uteModuleSportTargetGetIsNoTarget() == SPORT_TARGET_KCAL_SET)
+#endif
             {
                 uteModuleSportTargetSetOneKmNotify(false);
                 uteModuleSportTargetSetTimeGoalNotify(false);
@@ -7791,7 +7799,9 @@ void uteModuleSportMoreSportsTargetsProcess(void)
         }
         else if ((sportDistancemi >= uteModuleSportTargetGetDistanceGoal()) && (uteModuleSportTargetGetDistanceGoal() > 0) && uteModuleSportTargetGetDistanceGoalHasNotify() == false)
         {
-            //if (uteModuleSportTargetGetDistanceGoalHasNotify() == false)
+#if APP_MODULE_SCREENS_TARGET_MORE_REMIND_ONLY_ONE_TARGET
+            if (uteModuleSportTargetGetIsNoTarget() == SPORT_TARGET_DISTANCE_SET)
+#endif
             {
                 uteModuleSportTargetSetOneKmNotify(false);
                 uteModuleSportTargetSetTimeGoalNotify(false);
