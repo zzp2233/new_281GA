@@ -960,6 +960,8 @@ static void func_bt_call_volume_handle(void)
     compo_picturebox_t *volume_pic = compo_getobj_byid(COMPO_ID_PIC_VOLUME);
     if (sys_cb.hfp_vol > 15)
         compo_picturebox_cut(volume_pic, 14, 15);
+    else if (sys_cb.hfp_vol < 1)
+        compo_picturebox_cut(volume_pic, 0, 15);
     else
         compo_picturebox_cut(volume_pic, sys_cb.hfp_vol-1, 15);
 }
@@ -968,6 +970,8 @@ static void func_bt_call_volume_pic_update(void)
     compo_picturebox_t *volume_pic = compo_getobj_byid(COMPO_ID_PIC_VOLUME);
     if (sys_cb.hfp_vol > 15)
         compo_picturebox_cut(volume_pic, 14, 15);
+    else if (sys_cb.hfp_vol < 1)
+        compo_picturebox_cut(volume_pic, 0, 15);
     else
         compo_picturebox_cut(volume_pic, sys_cb.hfp_vol-1, 15);
     compo_shape_t *shape = compo_getobj_byid(COMPO_ID_COLOR_BLACK);

@@ -268,12 +268,14 @@ compo_form_t *func_bt_ring_form_create(void)
     compo_button_set_pos(btn, GUI_SCREEN_CENTER_X-GUI_SCREEN_CENTER_X/2, 310+48);
 
     //快捷回复按钮
+    ute_quickReply_receive_t quick_data[UTE_MODUEL_QUICK_REPLY_MAX_MSG_COUNT] = {0};
+    uteModuleQuickReplyGetContentData(quick_data);
     compo_button_t* quickbtn = compo_button_create_by_image(frm, UI_BUF_I341001_QUICK_MESSAGE_REPLY_MESSAGE_BIN);
     compo_button_set_location(quickbtn, 146+76/2, 228+76/2, 76, 76);
     printf("uteModuleCallIsCurrentConnectionIphone = %d\n", uteModuleCallIsCurrentConnectionIphone());
     if (uteModuleCallIsCurrentConnectionIphone() == false)   // 是否连接的是IOS; true: Iphone; false: 安卓
     {
-        if (uteModuleQuickReplyGetStatus())
+        if (uteModuleQuickReplyGetStatus() && uteModuleQuickReplyGetTotalContentCnt() > 0)
         {
             compo_button_set_visible(quickbtn, true);
         }
@@ -317,12 +319,10 @@ compo_form_t *func_bt_ring_form_create(void)
     compo_setid(txtTime, COMPO_ID_TXT_TIM);
     compo_textbox_set_visible(txtTime, false);
 
-    ute_quickReply_receive_t quick_data[UTE_MODUEL_QUICK_REPLY_MAX_MSG_COUNT] = {0};
-    uteModuleQuickReplyGetContentData(quick_data);
     for (int i=0; i<uteModuleQuickReplyGetTotalContentCnt(); i++)
     {
         compo_cardbox_t *quick_card = compo_cardbox_create(frm, 1, 1, 1, GUI_SCREEN_WIDTH, 80);
-        compo_cardbox_set_location(quick_card, GUI_SCREEN_CENTER_X, 40+80/2+80*i, GUI_SCREEN_WIDTH, 80);
+        compo_cardbox_set_location(quick_card, GUI_SCREEN_CENTER_X, 48+80/2+80*i, GUI_SCREEN_WIDTH, 80);
         if (i != uteModuleQuickReplyGetTotalContentCnt() - 1)
         {
             compo_cardbox_rect_set_color(quick_card, 0, make_color(0x29, 0x29, 0x29));
@@ -364,6 +364,7 @@ static void func_bt_call_quick_msg_update(void)
         {
             compo_cardbox_t *quick_card = compo_getobj_byid(COMPO_ID_TEXT_QUICK_START + i);
             compo_cardbox_set_visible(quick_card, true);
+            compo_cardbox_text_scroll_reset(quick_card);
         }
         compo_shape_set_visible(shape, true);
         compo_button_set_visible(quickbtn, false);
