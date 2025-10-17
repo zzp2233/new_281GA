@@ -1409,14 +1409,14 @@ compo_form_t *func_sport_finish_form_create(void)
         compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,130,40);
         compo_textbox_set(textbox, i18n[STR_AVG_PACE]);
 
-        textbox = compo_textbox_create(frm, 3);///配速数据文本
+        textbox = compo_textbox_create(frm, 20);///配速数据文本
         compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
         compo_textbox_set_align_center(textbox, false);
         compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
         memset(txt_buf,0,sizeof(txt_buf));
-        if(sport_data.saveData.avgTimeSecond)
+        if(sport_data.saveData.avgTimeSecond || sport_data.saveData.avgTimeMinute)
         {
-            snprintf(txt_buf,sizeof(txt_buf),"%d",sport_data.saveData.avgTimeMinute);
+            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",sport_data.saveData.avgTimeMinute,'\'',sport_data.saveData.avgTimeSecond,'"');
         }
         else
         {
@@ -1425,30 +1425,11 @@ compo_form_t *func_sport_finish_form_create(void)
         compo_textbox_set(textbox, txt_buf);
         txt_leng = widget_text_get_area(textbox->txt);
 
-        shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
-        ute_compo_shape_set(shape,117 + txt_leng.wid,250 + 27 + TXT_SPACING * index_space, 2,8,0,0XFF,make_color(0xff,0xff,0xff));
-
-        textbox = compo_textbox_create(frm, 6);///配速数据文本
-        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
-        compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_location(textbox,120 + txt_leng.wid,246 - 5 + 27 + TXT_SPACING * index_space, 130, 40);
-        memset(txt_buf,0,sizeof(txt_buf));
-        if(sport_data.saveData.avgTimeSecond)
-        {
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c",sport_data.saveData.avgTimeSecond,'"');
-        }
-        else
-        {
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c",0,'"');
-        }
-        compo_textbox_set(textbox, txt_buf);
-        area_t leng_size = widget_text_get_area(textbox->txt);
-
         memset(txt_buf,0,sizeof(txt_buf));
         snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KM]);
         textbox = compo_textbox_create(frm, strlen(txt_buf));///配速文本
         compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_location(textbox,123 + txt_leng.wid + leng_size.wid,246 + 5 + 27 + TXT_SPACING * index_space, 130, 40);
+        compo_textbox_set_location(textbox,123 + txt_leng.wid,246 + 5 + 27 + TXT_SPACING * index_space, 130, 40);
         compo_textbox_set(textbox, txt_buf);
 
         shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1465,14 +1446,14 @@ compo_form_t *func_sport_finish_form_create(void)
         compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,130,40);
         compo_textbox_set(textbox, i18n[STR_FAST_PACE]);
 
-        textbox = compo_textbox_create(frm, 3);///配速数据文本
+        textbox = compo_textbox_create(frm, 20);///配速数据文本
         compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
         compo_textbox_set_align_center(textbox, false);
         compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
         memset(txt_buf,0,sizeof(txt_buf));
-        if(sport_data.saveData.maxTimeSecond)
+        if(sport_data.saveData.maxTimeSecond || sport_data.saveData.maxTimeSecond)
         {
-            snprintf(txt_buf,sizeof(txt_buf),"%d",sport_data.saveData.maxTimeMinute);
+            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",sport_data.saveData.maxTimeMinute,'\'',sport_data.saveData.maxTimeSecond,'"');
         }
         else
         {
@@ -1481,30 +1462,11 @@ compo_form_t *func_sport_finish_form_create(void)
         compo_textbox_set(textbox, txt_buf);
         txt_leng = widget_text_get_area(textbox->txt);
 
-        shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
-        ute_compo_shape_set(shape,117 + txt_leng.wid,250 + 27 + TXT_SPACING * index_space, 2,8,0,0XFF,make_color(0xff,0xff,0xff));
-
-        textbox = compo_textbox_create(frm, 6);///配速数据文本
-        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
-        compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_location(textbox,120 + txt_leng.wid,246 - 5 + 27 + TXT_SPACING * index_space, 130, 40);
-        memset(txt_buf,0,sizeof(txt_buf));
-        if(sport_data.saveData.maxTimeSecond)
-        {
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c",sport_data.saveData.maxTimeSecond,'"');
-        }
-        else
-        {
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c",0,'"');
-        }
-        compo_textbox_set(textbox, txt_buf);
-        leng_size = widget_text_get_area(textbox->txt);
-
         memset(txt_buf,0,sizeof(txt_buf));
         snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KM]);
         textbox = compo_textbox_create(frm, strlen(txt_buf));///配速文本
         compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_location(textbox,123 + txt_leng.wid + leng_size.wid,246 + 5 + 27 + TXT_SPACING * index_space, 130, 40);
+        compo_textbox_set_location(textbox,123 + txt_leng.wid,246 + 5 + 27 + TXT_SPACING * index_space, 130, 40);
         compo_textbox_set(textbox, txt_buf);
 
         shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1522,14 +1484,14 @@ compo_form_t *func_sport_finish_form_create(void)
         compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,130,40);
         compo_textbox_set(textbox, i18n[STR_SLOW_PACE]);
 
-        textbox = compo_textbox_create(frm, 3);///配速数据文本
+        textbox = compo_textbox_create(frm, 20);///配速数据文本
         compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
         compo_textbox_set_align_center(textbox, false);
         compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
         memset(txt_buf,0,sizeof(txt_buf));
-        if(sport_data.saveData.minTimeSecond)
+        if(sport_data.saveData.minTimeSecond || sport_data.saveData.minTimeMinute)
         {
-            snprintf(txt_buf,sizeof(txt_buf),"%d",sport_data.saveData.minTimeMinute);
+            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",sport_data.saveData.minTimeMinute,'\'',sport_data.saveData.minTimeSecond,'"');
         }
         else
         {
@@ -1538,36 +1500,17 @@ compo_form_t *func_sport_finish_form_create(void)
         compo_textbox_set(textbox, txt_buf);
         txt_leng = widget_text_get_area(textbox->txt);
 
-        shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
-        ute_compo_shape_set(shape,117 + txt_leng.wid,250 + 27 + TXT_SPACING * index_space, 2,8,0,0XFF,make_color(0xff,0xff,0xff));
-
-        textbox = compo_textbox_create(frm, 6);///配速数据文本
-        compo_textbox_set_font(textbox, UI_BUF_0FONT_FONT_NUM_48_BIN);
-        compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_location(textbox,120 + txt_leng.wid,246 - 5 + 27 + TXT_SPACING * index_space, 130, 40);
-        memset(txt_buf,0,sizeof(txt_buf));
-        if(sport_data.saveData.minTimeSecond)
-        {
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c",sport_data.saveData.minTimeSecond,'"');
-        }
-        else
-        {
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c",0,'"');
-        }
-        compo_textbox_set(textbox, txt_buf);
-        leng_size = widget_text_get_area(textbox->txt);
-
         memset(txt_buf,0,sizeof(txt_buf));
         snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KM]);
         textbox = compo_textbox_create(frm, strlen(txt_buf));///配速文本
         compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_location(textbox,123 + txt_leng.wid + leng_size.wid,246 + 5 + 27 + TXT_SPACING * index_space, 130, 40);
+        compo_textbox_set_location(textbox,123 + txt_leng.wid,246 + 5 + 27 + TXT_SPACING * index_space, 130, 40);
         compo_textbox_set(textbox, txt_buf);
 
         shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
         compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,316 + 27 + TXT_SPACING * index_space,320,1);
         compo_shape_set_color(shape, make_color(0x33,0x33,0x33));
-
+        area_t leng_size = {0};
         if((sport_type == MULTIPLE_DATA) || (sport_type == LESS_DATA))
         {
             /**********************************************平均速度*******************************************************/
@@ -1742,7 +1685,7 @@ compo_form_t *func_sport_finish_form_create(void)
             compo_textbox_set_align_center(textbox, false);
             compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
             memset(txt_buf,0,sizeof(txt_buf));
-            snprintf(txt_buf,sizeof(txt_buf),"%d", sport_data.saveData.maxStepfrequency);
+            snprintf(txt_buf,sizeof(txt_buf),"%d", sport_data.saveData.minStepfrequency);
             compo_textbox_set(textbox, txt_buf);
             leng_size = widget_text_get_area(textbox->txt);
 
