@@ -85,6 +85,7 @@ typedef struct
 #if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
     bool isCoverDisplayOffOpen; //覆盖息屏
 #endif
+    u32 tetrisMaxScore;
 } ute_module_gui_common_t;
 
 typedef struct
@@ -164,5 +165,9 @@ bool uteModuleGuiCommonIsAllowTouchMultiClickScreen(void);
 void uteModuleGuiCommonSaveMiniCardTblSort(uint8_t *tblSort, uint8_t sortCnt);
 void uteModuleGuiCommonReadMiniCardTblSort(void);
 void uteModuleGuiCommonGetMiniCardTblSort(uint8_t *tblSort, uint8_t *sortCnt);
+#endif
+#if UTE_MODULE_SCREENS_TETRIS_SUPPORT
+u32 uteModuleGuiCommonReadTetrisMaxScore(void);
+void uteModuleGuiCommonSaverTetrisMaxScore(u32 score);
 #endif
 #endif //_UTE_MODULE_GUI_COMMON_H_

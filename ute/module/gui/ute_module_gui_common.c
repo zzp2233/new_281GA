@@ -517,6 +517,47 @@ void uteModuleGuiCommonGetMiniCardTblSort(uint8_t *tblSort, uint8_t *sortCnt)
 }
 #endif
 
+#if UTE_MODULE_SCREENS_TETRIS_SUPPORT
+/**
+ * @brief        读取俄罗斯方块历史最高分
+ * @details
+ * @return       u32
+ * @author       zhenhua.cai
+ * @date         2025-10-17
+ */
+u32 uteModuleGuiCommonReadTetrisMaxScore(void)
+{
+    return uteModuleGuiCommonData.tetrisMaxScore;
+}
+/**
+ * @brief        设置俄罗斯方块历史最高分
+ * @details
+ * @return       u32
+ * @author       zhenhua.cai
+ * @date         2025-10-17
+ */
+void uteModuleGuiCommonSaverTetrisMaxScore(u32 score)
+{
+    if (uteModuleGuiCommonData.tetrisMaxScore)
+    {
+        if (score != uteModuleGuiCommonData.tetrisMaxScore)
+        {
+            uteModuleGuiCommonData.tetrisMaxScore = score;
+            uteModuleGuiCommonSaveConfig();
+        }
+    }
+    else
+    {
+        if (score != uteModuleGuiCommonData.tetrisMaxScore)
+        {
+            uteModuleGuiCommonData.tetrisMaxScore = score;
+            uteModuleGuiCommonSaveConfig();
+        }
+    }
+}
+
+#endif
+
 /**
 *@brief        读取显示参数
 *@details
@@ -526,7 +567,7 @@ void uteModuleGuiCommonGetMiniCardTblSort(uint8_t *tblSort, uint8_t *sortCnt)
 void uteModuleGuiCommonReadConfig(void)
 {
     void *file;
-    uint8_t readbuff[19];
+    uint8_t readbuff[22];
     memset(readbuff,0,sizeof(readbuff));
     /*! 显示参数zn.zeng, 2021-08-20  */
     readbuff[0] = DEFAULT_SCREEN_ON_TIME_SECOND;
@@ -549,6 +590,12 @@ void uteModuleGuiCommonReadConfig(void)
     readbuff[17] = (UTE_MODULE_SCREEN_SAVE_DEFAULT_TIME_BUCKET_END >> 8) & 0xff;
     readbuff[18] = (UTE_MODULE_SCREEN_SAVE_DEFAULT_TIME_BUCKET_END) & 0xff;
 #endif
+#if UTE_MODULE_SCREENS_TETRIS_SUPPORT
+    readbuff[19] = 0;
+    readbuff[20] = 0;
+    readbuff[21] = 0;
+#endif
+
     if(uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_DISPLAYINFO,&file,FS_O_RDONLY))
     {
         uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
@@ -574,6 +621,9 @@ void uteModuleGuiCommonReadConfig(void)
     uteModuleGuiCommonData.displayCtrl.switchMode = readbuff[12];
 #if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
     uteModuleGuiCommonData.isCoverDisplayOffOpen = readbuff[13];
+#endif
+#if UTE_MODULE_SCREENS_TETRIS_SUPPORT
+    uteModuleGuiCommonData.tetrisMaxScore = readbuff[19]<<16|readbuff[20]<<8|readbuff[21];
 #endif
 #if EN_CUM_SWITCH_LR_MODE_CHOOSE
     switch (uteModuleGuiCommonData.displayCtrl.switchMode)
@@ -949,7 +999,7 @@ void uteModuleGuiCommonSaveConfig(void)
 {
     /*! 保存到文件zn.zeng, 2021-08-20*/
     void *file;
-    uint8_t writebuff[19];
+    uint8_t writebuff[22];
     memset(writebuff,0,sizeof(writebuff));
     writebuff[0] = uteModuleGuiCommonData.displayCtrl.displayOffTimeSecond;
     writebuff[1] = uteModuleGuiCommonData.displayCtrl.isFahrenheit;
@@ -979,6 +1029,11 @@ void uteModuleGuiCommonSaveConfig(void)
     writebuff[16] = (uteModuleGuiCommonData.displayCtrl.screenSaverStartTimeHourMin)&0xff;
     writebuff[17] = (uteModuleGuiCommonData.displayCtrl.screenSaverEndTimeHourMin>>8)&0xff;
     writebuff[18] = (uteModuleGuiCommonData.displayCtrl.screenSaverEndTimeHourMin)&0xff;
+#endif
+#if UTE_MODULE_SCREENS_TETRIS_SUPPORT
+    writebuff[19] = (uteModuleGuiCommonData.tetrisMaxScore>>16)&0xff;
+    writebuff[20] = (uteModuleGuiCommonData.tetrisMaxScore>>8)&0xff;
+    writebuff[21] = (uteModuleGuiCommonData.tetrisMaxScore)&0xff;
 #endif
     if( uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_DISPLAYINFO,&file,FS_O_WRONLY|FS_O_CREAT|FS_O_TRUNC))
     {
