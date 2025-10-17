@@ -3291,6 +3291,9 @@ static void func_sport_sub_run_click_handler(void)
                 case ALL_SPORT_STATUS_CLOSE:
                 case ALL_SPORT_STATUS_PAUSE:
                     uteModuleSportSyncAppSportStatus(ALL_SPORT_STATUS_CONTINUE);
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+                    uteModuleSportSendMoreSportsStatusToAPPWhenChange(ALL_SPORT_STATUS_CONTINUE);
+#endif
                     compo_button_set_bgimg(btn_play,UI_BUF_I341001_3_EXERCISE_5_EXERCISING_CONTINUE_BIN);
                     compo_textbox_set_visible(textbox,false);
                     break;
@@ -3298,6 +3301,9 @@ static void func_sport_sub_run_click_handler(void)
                 case ALL_SPORT_STATUS_OPEN:
                 case ALL_SPORT_STATUS_CONTINUE:
                     uteModuleSportSyncAppSportStatus(ALL_SPORT_STATUS_PAUSE);
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+                    uteModuleSportSendMoreSportsStatusToAPPWhenChange(ALL_SPORT_STATUS_PAUSE);
+#endif
                     compo_button_set_bgimg(btn_play,UI_BUF_I341001_3_EXERCISE_5_EXERCISING_PAUSE_BIN);
                     compo_textbox_set_visible(textbox,true);
                     break;
@@ -3655,21 +3661,7 @@ static void func_sport_sub_run_init(void)
 }
 static void func_sport_sub_run_exit_data(void)
 {
-    f_sport_sub_run_t *f_sport_sub_run = (f_sport_sub_run_t*)func_cb.f_cb;
-
-    if(sys_cb.refresh_language_flag == false || sport_start_flag == true)//刷新语言时不清除数据
-    {
-        uteModuleHeartStopSingleTesting(TYPE_HEART);
-        uteModuleGuiCommonDisplayOffAllowGoBack(true);
-        uteModuleSportTargetSetKcalGoalNotify(false);
-        uteModuleSportTargetSetDistanceGoalNotify(false);
-        uteModuleSportTargetSetTimeGoalNotify(false);
-        if (task_stack_get_top() == FUNC_SPORT_SUB_RUN)
-        {
-            task_stack_pop();
-        }
-    }
-
+    printf("czh line %d,func %s\n",__LINE__,__func__);
 }
 
 #elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT

@@ -756,7 +756,7 @@ static void func_sport_sub_set_exit(void)
     {
         uteModuleHeartStopSingleTesting(TYPE_HEART);
         uteModuleSportSetGPSStatus(GPS_LACATION_IDLE);
-        uteModuleSportSendMoreSportsStatusToAPPWhenChange(0x00);
+        uteModuleSportSendMoreSportsStatusToAPPWhenChange(ALL_SPORT_STATUS_CLOSE);
     }
 }
 
