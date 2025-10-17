@@ -922,9 +922,6 @@ static void func_tetris_process(void)
                     f_tetris->clear_line_score_once = 300;
                 else if(f_tetris->clear_line_count_once == 4)
                     f_tetris->clear_line_score_once = 400;
-                f_tetris->total_score = f_tetris->total_score + f_tetris->clear_line_score_once;
-                sprintf(str_buff,"%d",f_tetris->total_score);
-                compo_cardbox_text_set(compo_total_score, 0, str_buff);
                 sprintf(str_buff,"+%d",f_tetris->clear_line_score_once);
                 compo_cardbox_text_set(compo_line_score, 0, str_buff);
 
