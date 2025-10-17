@@ -3291,6 +3291,9 @@ static void func_sport_sub_run_click_handler(void)
                 case ALL_SPORT_STATUS_CLOSE:
                 case ALL_SPORT_STATUS_PAUSE:
                     uteModuleSportSyncAppSportStatus(ALL_SPORT_STATUS_CONTINUE);
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+                    uteModuleSportSendMoreSportsStatusToAPPWhenChange(ALL_SPORT_STATUS_CONTINUE);
+#endif
                     compo_button_set_bgimg(btn_play,UI_BUF_I341001_3_EXERCISE_5_EXERCISING_CONTINUE_BIN);
                     compo_textbox_set_visible(textbox,false);
                     break;
@@ -3298,6 +3301,9 @@ static void func_sport_sub_run_click_handler(void)
                 case ALL_SPORT_STATUS_OPEN:
                 case ALL_SPORT_STATUS_CONTINUE:
                     uteModuleSportSyncAppSportStatus(ALL_SPORT_STATUS_PAUSE);
+#if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
+                    uteModuleSportSendMoreSportsStatusToAPPWhenChange(ALL_SPORT_STATUS_PAUSE);
+#endif
                     compo_button_set_bgimg(btn_play,UI_BUF_I341001_3_EXERCISE_5_EXERCISING_PAUSE_BIN);
                     compo_textbox_set_visible(textbox,true);
                     break;
