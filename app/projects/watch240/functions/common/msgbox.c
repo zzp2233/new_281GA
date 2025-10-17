@@ -1527,16 +1527,17 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 msgbox_12hour_convert_t timeHour = msgbox_convert_to_12hour(time.hour);
                 if (timeHour.am_pm > 0)
                 {
-                    snprintf(time_buff, sizeof(time_buff), "%02d:%02d %s", timeHour.hour, time.min, timeHour.am_pm == 2 ? i18n[STR_PM] : i18n[STR_AM]);
+                    snprintf(time_buff, sizeof(time_buff), "%s%02d:%02d", timeHour.am_pm == 2 ? i18n[STR_PM] : i18n[STR_AM], timeHour.hour, time.min);
                 }
                 else
                 {
                     snprintf(time_buff, sizeof(time_buff), "%02d:%02d", timeHour.hour, time.min);
                 }
-                titleUser = compo_textbox_create(frm, 10);
+                titleUser = compo_textbox_create(frm, 20);
                 compo_textbox_set_location(titleUser, FORM_TITLE_RIGHT + 20, GUI_SCREEN_HEIGHT / 8 - FORM_TITLE_HEIGHT, GUI_SCREEN_WIDTH - FORM_TITLE_RIGHT - GUI_SCREEN_WIDTH/12, FORM_TITLE_HEIGHT);
-                compo_textbox_set(titleUser, time_buff);
+                compo_textbox_set_multiline(titleUser, false);
                 compo_textbox_set_align_center(titleUser, false);
+                compo_textbox_set(titleUser, time_buff);
                 //msg1
 //                compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
 //                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,

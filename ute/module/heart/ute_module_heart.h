@@ -37,6 +37,10 @@
 #define UTE_MODULE_FILESYSTEM_SYSTEMPARM_HEART_SYNC_TIME_INFO "systemparam/heartSyncTime"
 #endif
 
+#if APP_MODULE_HEART_MAX_HEARTRATE_SET_SUPPORT
+#define UTE_MODULE_FILESYSTEM_SYSTEMPARM_HEART_MAXVALUE_INFO "systemparam/heartMaxValue"
+#endif
+
 /*! 最小心率值zn.zeng, 2021-07-16  */
 #define UTE_MODULE_HEART_MIN_VALUE 40
 /*! 最大心率值zn.zeng, 2021-07-16  */
@@ -64,6 +68,7 @@ typedef struct
     uint8_t minHeartValue;
     bool isMinHeartOpen;
     uint32_t warningSecond;
+    bool isFristhHasNotify;
 } ute_module_heart_sport_warning_t;
 #endif
 /*! 类型枚举zn.zeng, 2021-07-19*/
@@ -123,6 +128,9 @@ typedef struct
 #if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
     ute_module_systemtime_measure_time_t syncTime;
 #endif
+#if APP_MODULE_HEART_MAX_HEARTRATE_SET_SUPPORT
+    uint8_t maxheartValue;
+#endif
 } ute_module_heart_data_t;
 
 void uteModuleHeartInit(void);
@@ -170,6 +178,8 @@ uint8_t uteModuleHeartGetSportHeartWaringMinValue(void);
 bool uteModuleHeartGetSportHeartWaringMinIsOpen(void);
 void uteModuleHeartSetSportHeartWaringSecond(uint32_t warningSecond);
 uint32_t uteModuleHeartGetSportHeartWaringSecond(void);
+bool uteModuleHeartGetSportHeartWaringIsFristHasNotify(void);
+void uteModuleHeartSetSportHeartWaringIsFristHasNotify(bool isFristhHasNotify);
 #endif
 void uteModuleHeartSystemtimeChange(ute_module_systemtime_time_t curr,ute_module_systemtime_time_t newSet);
 #if UTE_MODULE_HEART_WEEK_STATIC_SUPPORT
@@ -179,6 +189,10 @@ void uteModuleHeartWeekStaticSecond(ute_module_systemtime_time_t time);
 uint8_t uteModuleHeartrGetCurrDayStaticHeartData(void);
 uint8_t uteModuleHeartrGetLast7DayAvgStaticHeartData(void);
 void uteModuleHeartrGetWeekDayStaticHeartData(uint8_t *weekDayStaticHeart);
+#endif
+#if APP_MODULE_HEART_MAX_HEARTRATE_SET_SUPPORT
+void uteModuleHeartSetMaxValue(uint8_t maxvalue);
+uint8_t uteModuleHeartGetSaveMaxHeartValue(void);
 #endif
 #if APP_MODULE_HEART_RESTING_HEARTRATE_SUPPORT
 void uteModuleHeartRestingHeartrateSend(void);

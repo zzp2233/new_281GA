@@ -7952,8 +7952,8 @@ void uteModuleSportMoreSportsHeartWarningProcess(void)
             {
                 if(uteModuleHeartGetSportHeartWaringIsFristHasNotify() == false)
                 {
-                    uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_HEART_WARNING_SCREEN_ID);
-                    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+                    sys_cb.cover_index = REMIND_HEART_WARING;
+                    sys_cb.remind_tag = true;
                     uteModuleHeartSetSportHeartWaringIsFristHasNotify(true);
                     warningSecond = 0;
                 }
@@ -7961,7 +7961,8 @@ void uteModuleSportMoreSportsHeartWarningProcess(void)
                 {
                     if(warningSecond >= UTE_MODULE_SPORT_HEART_MIN_MAX_WARNING_RELOAD_SECOND_CNT)
                     {
-                        uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_HEART_WARNING_SCREEN_ID);
+                        sys_cb.cover_index = REMIND_HEART_WARING;
+                        sys_cb.remind_tag = true;
                         uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
                         warningSecond = 0;
                     }
@@ -7986,7 +7987,8 @@ void uteModuleSportMoreSportsHeartWarningProcess(void)
                 {
                     if((((warningSecond - UTE_MODULE_SPORT_HEART_MIN_MAX_WARNING_FRIST_SECOND_CNT) % UTE_MODULE_SPORT_HEART_MIN_MAX_WARNING_RELOAD_SECOND_CNT) == 0))
                     {
-                        uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_HEART_WARNING_SCREEN_ID);
+                        sys_cb.cover_index = REMIND_HEART_WARING;
+                        sys_cb.remind_tag = true;
                         uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
                     }
                 }

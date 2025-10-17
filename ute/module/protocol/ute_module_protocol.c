@@ -46,6 +46,7 @@
 #include "ute_module_ship_mode.h"
 #endif
 #include "ute_module_localRingtone.h"
+#include "ute_module_sportTarget.h"
 
 /**
 *@brief        设置时间12H或者24H格式，公里英里设置
@@ -2877,6 +2878,55 @@ void uteModuleProtocolSportsTargetSelect(uint8_t*receive,uint8_t length)
     uint16_t sportKcalTarget = 0;
     uint8_t response[3];
     memset(response,0,3);
+#if UTE_MODULE_SCREENS_TARGET_SELECT_SUPPORT
+    if (receive[1] == 0x01)//多运动心率预警设置
+    {
+#if UTE_SPORTS_HEART_MAX_MIN_WARNING_NOTIFY_SUPPORT
+        uteModuleHeartSetSportHeartWaringInfo(receive[2],receive[3],receive[4],receive[5]);
+        UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL,"%s,maxHeart = %d,isMaxHeartOpen = %d,minHeart = %d,isMinHeartOpen = %d",__func__,receive[2],receive[3],receive[4],receive[5]);
+#endif
+    }
+    else if (receive[1] == 0x02)//多运动目标距离
+    {
+        sportDistanceTargetCnt = receive[2] << 24 | receive[3] << 16| receive[4] << 8 | receive[5];
+        if (sportDistanceTargetCnt > 0)
+        {
+            uteModuleSportTargetSetDistanceGoal(sportDistanceTargetCnt);
+            uteModuleSportTargetSetIsNoTarget(false);
+        }
+    }
+    else if (receive[1] == 0x03)//多运动目标时长
+    {
+        sportTimeTargetSec = receive[2] << 24 | receive[3] << 16 | receive[4] << 8 | receive[5];
+        if (sportTimeTargetSec > 0)
+        {
+            uteModuleSportTargetSetTimeGoal(sportTimeTargetSec);
+            uteModuleSportTargetSetIsNoTarget(false);
+        }
+    }
+    else if (receive[1] == 0x04)//多运动目标kcal
+    {
+        sportKcalTarget = receive[2] << 8 | receive[3];
+        if (sportKcalTarget > 0)
+        {
+            uteModuleSportTargetSetKcalGoal(sportKcalTarget);
+            uteModuleSportTargetSetIsNoTarget(false);
+        }
+    }
+    else if (receive[1] == 0x05)//最大心率值设置
+    {
+#if APP_MODULE_HEART_MAX_HEARTRATE_SET_SUPPORT
+        if (receive[2] > 0)
+        {
+            uteModuleHeartSetMaxValue(receive[2]);
+        }
+#endif
+    }
+    response[0] = receive[0];
+    response[1] = receive[1];
+    response[2] = 0xFD;
+    uteModuleProfileBleSendToPhone((uint8_t *)&response[0],3);
+#else
     ute_module_sports_target_data_t sportsTargetData;
     uteModuleSportGetMoreSportsTargetData(&sportsTargetData);
     if(receive[1] == 0x01)//多运动心率预警设置
@@ -2916,11 +2966,21 @@ void uteModuleProtocolSportsTargetSelect(uint8_t*receive,uint8_t length)
             sportsTargetData.isNoTarget = false;
         }
     }
+    else if (receive[1] == 0x05)//最大心率值设置
+    {
+#if APP_MODULE_HEART_MAX_HEARTRATE_SET_SUPPORT
+        if (receive[2] > 0)
+        {
+            uteModuleHeartSetMaxValue(receive[2]);
+        }
+#endif
+    }
     response[0] = receive[0];
     response[1] = receive[1];
     response[2] = 0xFD;
     uteModuleProfileBleSendToPhone((uint8_t *)&response[0],3);
     uteModuleSportSetMoreSportsTargetData(sportsTargetData);
+#endif
 #endif
 }
 

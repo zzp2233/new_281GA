@@ -246,7 +246,7 @@ void uteModuleMusicGetPlayerTitle(uint8_t *data,uint16_t *size)
 {
     uteModulePlatformTakeMutex(uteModuleMusicMute);
     memcpy(data,&uteModuleMusicData.playerTitle[0],uteModuleMusicData.playerTitleSize);
-    *size = uteModuleMusicData.playerTitleSize;
+    *size = uteModuleMusicData.playerTitleSize == 1 ? strlen(data) : uteModuleMusicData.playerTitleSize;
     uteModulePlatformGiveMutex(uteModuleMusicMute);
 }
 
@@ -262,7 +262,7 @@ void uteModuleMusicGetPlayerArtistSize(uint8_t *data,uint16_t *size)
 {
     uteModulePlatformTakeMutex(uteModuleMusicMute);
     memcpy(data,&uteModuleMusicData.playerArtist[0],uteModuleMusicData.playerArtistSize);
-    *size = uteModuleMusicData.playerArtistSize;
+    *size = uteModuleMusicData.playerArtistSize == 1 ? strlen(data) : uteModuleMusicData.playerArtistSize;
     uteModulePlatformGiveMutex(uteModuleMusicMute);
 }
 

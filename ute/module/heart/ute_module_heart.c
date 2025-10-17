@@ -141,6 +141,17 @@ void uteModuleHeartReadConfig(void)
 #if UTE_MODULE_HEART_WEEK_STATIC_SUPPORT
     uteModuleHeartrReadStaticHeartData();
 #endif
+#if APP_MODULE_HEART_MAX_HEARTRATE_SET_SUPPORT
+    /*! 心率最大值,用于计算心率区间  */
+    readbuff[0] = 220 - DEFAULT_PERSONALINFO_AGE;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_HEART_MAXVALUE_INFO, &file, FS_O_RDONLY))
+    {
+        uteModuleFilesystemSeek(file, 0, FS_SEEK_SET);
+        uteModuleFilesystemReadData(file, &readbuff[0], 1);
+        uteModuleFilesystemCloseFile(file);
+    }
+    uteModuleHeartData.maxheartValue = readbuff[0];
+#endif
 }
 /**
 *@brief        同步心率最大最小跟平均值
@@ -1067,7 +1078,7 @@ void uteModuleHeartMinMaxWarningValueProcess(void)
     }
 
     // UTE_MODULE_LOG(UTE_LOG_HEART_LVL, ".warning.isOpen = %d, isAutoTestFlag = %d, heart = %d, needRemind = %d", uteModuleHeartData.warning.isOpen, autoTestFlag, heart, needRemind);
-#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+#if UTE_SPORTS_HEART_MAX_MIN_WARNING_NOTIFY_SUPPORT
     if (uteModuleHeartIsWear() && (heart > 0) && uteModuleHeartData.warning.isOpen && (heart != 255) && (autoTestFlag || !uteModuleSportMoreSportIsRuning()))
 #else
     if (uteModuleHeartIsWear() && (heart > 0) && uteModuleHeartData.warning.isOpen && (heart != 255) && (autoTestFlag || uteModuleSportMoreSportIsRuning()))
@@ -1093,21 +1104,6 @@ void uteModuleHeartMinMaxWarningValueProcess(void)
                 }
 #endif
             }
-        }
-    }
-    else if(uteModuleHeartIsWear() && (heart > 0) && uteModuleHeartData.warning.isOpen && (heart != 255) && uteModuleSportMoreSportIsRuning() && uteModuleHeartData.autoTestSecond >= 10)
-    {
-        if ((heart < uteModuleHeartData.warning.setMinHeart) || (heart > uteModuleHeartData.warning.setMaxHeart))
-        {
-            uteModuleHeartData.autoTestSecond = 0;
-            if ((sys_cb.cover_index != REMIND_HEART_WARING) && uteModuleGuiCommonGetCurrentScreenId() != FUNC_UP_WATCH_DIAL)
-            {
-                //uteTaskGuiStartScreen(FUNC_HEART_WARNING, 0, __func__);
-                sys_cb.cover_index = REMIND_HEART_WARING;
-                sys_cb.remind_tag = true;
-                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 5);
-            }
-
         }
     }
 #endif
@@ -2072,6 +2068,26 @@ uint32_t uteModuleHeartGetSportHeartWaringSecond(void)
 {
     return uteModuleHeartData.sportWarning.warningSecond;
 }
+/**
+*@brief        获取运动心率首次已经提醒
+*@details
+*@author      dengli.lu
+*@date       2022-03-08
+*/
+bool uteModuleHeartGetSportHeartWaringIsFristHasNotify(void)
+{
+    return uteModuleHeartData.sportWarning.isFristhHasNotify;
+}
+/**
+*@brief        设置运动心率首次已经提醒
+*@details
+*@author      dengli.lu
+*@date       2022-03-08
+*/
+void uteModuleHeartSetSportHeartWaringIsFristHasNotify(bool isFristhHasNotify)
+{
+    uteModuleHeartData.sportWarning.isFristhHasNotify = isFristhHasNotify;
+}
 #endif
 /**
 *@brief       系统时间变化
@@ -2344,6 +2360,40 @@ uint8_t uteModuleHeartrGetLast7DayAvgStaticHeartData(void)
 void uteModuleHeartrGetWeekDayStaticHeartData(uint8_t *weekDayStaticHeart)
 {
     memcpy(weekDayStaticHeart, &uteModuleHeartData.weekDayStaticHeart[0], 7);
+}
+#endif
+
+#if APP_MODULE_HEART_MAX_HEARTRATE_SET_SUPPORT
+/**
+*@brief        设置保存最大心率值
+*@details
+*@param[in]  maxvalue
+*@author       wuhuowang
+*@date       2022-09-29
+*/
+void uteModuleHeartSetMaxValue(uint8_t maxvalue)
+{
+    void *file;
+    uint8_t writebuff[1];
+
+    uteModuleHeartData.maxheartValue = maxvalue;
+    writebuff[0] = uteModuleHeartData.maxheartValue;
+    if (uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_HEART_MAXVALUE_INFO, &file, FS_O_WRONLY | FS_O_CREAT | FS_O_TRUNC))
+    {
+        uteModuleFilesystemWriteData(file, &writebuff[0], 1);
+        uteModuleFilesystemCloseFile(file);
+    }
+}
+
+/**
+*@brief        读取设置的最大心率值
+*@details
+*@author       wuhuowang
+*@date       2022-09-29
+*/
+uint8_t uteModuleHeartGetSaveMaxHeartValue(void)
+{
+    return uteModuleHeartData.maxheartValue;
 }
 #endif
 
