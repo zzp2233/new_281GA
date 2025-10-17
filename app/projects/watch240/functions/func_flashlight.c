@@ -22,8 +22,32 @@ enum
 typedef struct f_flashlight_t_
 {
     bool flashlight_flag;
-    //u8 light_level;
+    u8 prev_light_level;
+    bool restored_brightness;
 } f_flashlight_t;
+
+#if !UTE_DRV_LED_SUPPORT
+static void flashlight_restore_backlight(void)
+{
+    f_flashlight_t *f_flashlight = (f_flashlight_t *)func_cb.f_cb;
+
+    if (f_flashlight == NULL)
+    {
+        return;
+    }
+
+    if (!f_flashlight->restored_brightness)
+    {
+        tft_bglight_set_level(f_flashlight->prev_light_level, true);
+        f_flashlight->restored_brightness = true;
+    }
+}
+#else
+static inline void flashlight_restore_backlight(void)
+{
+}
+#endif
+
 
 
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
@@ -69,7 +93,8 @@ static void func_flashlight_button_click(void)
 
     if(f_flashlight->flashlight_flag == true)
     {
-        f_flashlight ->light_level = sys_cb.light_level;
+        f_flashlight->prev_light_level = sys_cb.light_level;
+        f_flashlight->restored_brightness = false;
         sys_cb.light_level = DEFAULT_BACK_LIGHT_PERCENT_MAX / BACK_LIGHT_PERCENT_INCREASE_OR_INCREASE;
         tft_bglight_set_level(sys_cb.light_level,false);
         compo_shape_set_visible(shape, true);
@@ -78,7 +103,7 @@ static void func_flashlight_button_click(void)
     }
     else
     {
-        tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
+        flashlight_restore_backlight();
         compo_shape_set_visible(shape, false);
         compo_picturebox_set_visible(picbox, true);
         compo_textbox_set_visible(txt_idle, true);
@@ -127,7 +152,8 @@ static void func_flashlight_button_click(void)
 
     if(f_flashlight->flashlight_flag == true)
     {
-        f_flashlight ->light_level = sys_cb.light_level;
+        f_flashlight->prev_light_level = sys_cb.light_level;
+        f_flashlight->restored_brightness = false;
         sys_cb.light_level = DEFAULT_BACK_LIGHT_PERCENT_MAX / BACK_LIGHT_PERCENT_INCREASE_OR_INCREASE;
         tft_bglight_set_level(sys_cb.light_level,false);
         compo_shape_set_visible(shape, true);
@@ -136,7 +162,7 @@ static void func_flashlight_button_click(void)
     }
     else
     {
-        tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
+        flashlight_restore_backlight();
         compo_shape_set_visible(shape, false);
         compo_picturebox_set_visible(picbox, true);
         compo_textbox_set_visible(txt_idle, true);
@@ -180,7 +206,8 @@ static void func_flashlight_button_click(void)
     if(f_flashlight->flashlight_flag == true)
     {
 #if !UTE_DRV_LED_SUPPORT
-        f_flashlight ->light_level = sys_cb.light_level;
+        f_flashlight->prev_light_level = sys_cb.light_level;
+        f_flashlight->restored_brightness = false;
         sys_cb.light_level = DEFAULT_BACK_LIGHT_PERCENT_MAX / BACK_LIGHT_PERCENT_INCREASE_OR_INCREASE;
         tft_bglight_set_level(sys_cb.light_level,false);
         compo_shape_set_visible(shape, true);
@@ -190,7 +217,7 @@ static void func_flashlight_button_click(void)
     else
     {
 #if !UTE_DRV_LED_SUPPORT
-        tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
+        flashlight_restore_backlight();
         compo_shape_set_visible(shape, false);
 #endif
         compo_picturebox_set(picbox,UI_BUF_I335001_27_MORE_4_FLASHLIGHT_ICON_44X88_X98_Y98_00_BIN);
@@ -241,7 +268,7 @@ static void func_flashlight_button_click(void)
     }
     else
     {
-        tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
+        flashlight_restore_backlight();
         compo_shape_set_visible(shape, false);
         compo_picturebox_set(picbox,UI_BUF_I341001_27_MORE_FLASHLIGHT_CLOSE_BIN);
     }
@@ -282,7 +309,8 @@ static void func_flashlight_button_click(void)
 
     if(f_flashlight->flashlight_flag == true)
     {
-        f_flashlight ->light_level = sys_cb.light_level;
+        f_flashlight->prev_light_level = sys_cb.light_level;
+        f_flashlight->restored_brightness = false;
         sys_cb.light_level = DEFAULT_BACK_LIGHT_PERCENT_MAX / BACK_LIGHT_PERCENT_INCREASE_OR_INCREASE;
         tft_bglight_set_level(sys_cb.light_level,false);
         compo_shape_set_visible(shape, true);
@@ -290,7 +318,7 @@ static void func_flashlight_button_click(void)
     }
     else
     {
-        tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
+        flashlight_restore_backlight();
         compo_shape_set_visible(shape, false);
         compo_picturebox_set(picbox,UI_BUF_I343001_27_MORE_FLASHLIGHT_CLOSE_BIN);
     }
@@ -330,7 +358,8 @@ static void func_flashlight_button_click(void)
 
     if(f_flashlight->flashlight_flag == true)
     {
-        f_flashlight ->light_level = sys_cb.light_level;
+        f_flashlight->prev_light_level = sys_cb.light_level;
+        f_flashlight->restored_brightness = false;
         sys_cb.light_level = DEFAULT_BACK_LIGHT_PERCENT_MAX / BACK_LIGHT_PERCENT_INCREASE_OR_INCREASE;
         tft_bglight_set_level(sys_cb.light_level,false);
         compo_shape_set_visible(shape, true);
@@ -338,7 +367,7 @@ static void func_flashlight_button_click(void)
     }
     else
     {
-        tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
+        flashlight_restore_backlight();
         compo_shape_set_visible(shape, false);
         compo_picturebox_set(picbox,UI_BUF_I338001_27_MORE_FLASHLIGHT_1_BIN);
     }
@@ -386,7 +415,8 @@ static void func_flashlight_button_click(void)
 
     if(f_flashlight->flashlight_flag == true)
     {
-        f_flashlight ->light_level = sys_cb.light_level;
+        f_flashlight->prev_light_level = sys_cb.light_level;
+        f_flashlight->restored_brightness = false;
         sys_cb.light_level = DEFAULT_BACK_LIGHT_PERCENT_MAX / BACK_LIGHT_PERCENT_INCREASE_OR_INCREASE;
         tft_bglight_set_level(sys_cb.light_level,false);
         compo_shape_set_visible(shape, true);
@@ -395,7 +425,7 @@ static void func_flashlight_button_click(void)
     }
     else
     {
-        tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
+        flashlight_restore_backlight();
         compo_shape_set_visible(shape, false);
         compo_picturebox_set_visible(picbox, true);
         compo_textbox_set_visible(txt_idle, true);
@@ -437,7 +467,8 @@ static void func_flashlight_button_click(void)
 
     if(f_flashlight->flashlight_flag == true)
     {
-        f_flashlight ->light_level = sys_cb.light_level;
+        f_flashlight->prev_light_level = sys_cb.light_level;
+        f_flashlight->restored_brightness = false;
         sys_cb.light_level = DEFAULT_BACK_LIGHT_PERCENT_MAX / BACK_LIGHT_PERCENT_INCREASE_OR_INCREASE;
         tft_bglight_set_level(sys_cb.light_level,false);
         compo_shape_set_visible(shape, true);
@@ -445,7 +476,7 @@ static void func_flashlight_button_click(void)
     }
     else
     {
-        tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
+        flashlight_restore_backlight();
         compo_shape_set_visible(shape, false);
         compo_picturebox_set(picbox,UI_BUF_I342001_27_MORE_FLASHLIGHT_CLOSE_BIN);
     }
@@ -510,6 +541,19 @@ static void func_flashlight_message(size_msg_t msg)
             msg_enqueue(MSG_CTP_CLICK);
             break;
 
+        case KU_BACK:
+        case KU_DELAY_BACK:
+        case KL_BACK:
+        case KLH_BACK:
+        case KLH_LEFT:
+        case KLH_RIGHT:
+        case KU_MODE:
+#if !UTE_DRV_LED_SUPPORT
+            flashlight_restore_backlight();
+#endif
+            func_message(msg);
+            break;
+
         default:
             func_message(msg);
             break;
@@ -519,12 +563,15 @@ static void func_flashlight_message(size_msg_t msg)
 //进入手电筒控制功能
 static void func_flashlight_enter(void)
 {
+    func_cb.f_cb = func_zalloc(sizeof(f_flashlight_t));
+    f_flashlight_t *f_flashlight = (f_flashlight_t *)func_cb.f_cb;
+#if !UTE_DRV_LED_SUPPORT
+    f_flashlight->prev_light_level = uteModuleGuiCommonGetBackLightPercent();
+    f_flashlight->restored_brightness = false;
+#endif
     sys_cb.light_level = DEFAULT_BACK_LIGHT_PERCENT_MAX / BACK_LIGHT_PERCENT_INCREASE_OR_INCREASE;
     tft_bglight_set_level(sys_cb.light_level,false);
-//
-    func_cb.f_cb = func_zalloc(sizeof(f_flashlight_t));
     func_cb.frm_main = func_flashlight_form_create();
-    f_flashlight_t *f_flashlight = (f_flashlight_t *)func_cb.f_cb;
     f_flashlight->flashlight_flag = true;
 }
 
@@ -534,8 +581,10 @@ static void func_flashlight_exit(void)
 #if UTE_DRV_LED_SUPPORT
     uteDrvLedDisable();
     uteModuleGuiCommonDisplayOffAllowGoBack(true);
-#endif
     tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
+#else
+    flashlight_restore_backlight();
+#endif
     func_cb.last = FUNC_FLASHLIGHT;
 }
 
