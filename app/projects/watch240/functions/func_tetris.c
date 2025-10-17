@@ -12,6 +12,8 @@
 #define TRACE(...)
 #endif
 
+static co_timer_t timer;
+
 #define BLOCK_BEGIN_X                   (18 + TETRIS_BLOCK_SIZE * 4 + TETRIS_BLOCK_SIZE / 2)
 #define BLOCK_BEGIN_Y                   (0)
 #define LOWER_BEGIN_Y                   (BLOCK_BEGIN_Y + TETRIS_BLOCK_SIZE)
@@ -257,6 +259,7 @@ int tetris_get_score_max()
 void  tetris_set_score_max(int score)
 {
     score_max = (score_max < score) ? score : score_max;
+    uteModuleGuiCommonSaverTetrisMaxScore(score_max);
 }
 
 void block_pos_init(f_tetris_t *f_tetris)
@@ -573,7 +576,6 @@ compo_form_t *func_tetris_form_create(void)
     compo_cardbox_text_set_location(cardbox, 0, 0, -7, 140, 50);
     compo_cardbox_set_pos(cardbox, 262 + 100 / 2, 235 + 66 / 2);
     compo_cardbox_set_visible(cardbox,1);
-    tetris_set_score_max(sys_cb.max_score);
 
     //消行加分
     f_tetris->clear_line_score_once = 0;
@@ -710,16 +712,30 @@ static void func_tetris_init(void)
                 }
             }
 
-            if(sys_cb.max_score < f_tetris->total_score)
+            if(tetris_get_score_max() < f_tetris->total_score)
             {
-                sys_cb.max_score = f_tetris->total_score;
-                tetris_set_score_max(sys_cb.max_score);
+                tetris_set_score_max(f_tetris->total_score);
             }
-            sprintf(str_buff,"%s %d",i18n[STR_HIGHT_RECORD],sys_cb.max_score);
+            sprintf(str_buff,"%s %d",i18n[STR_HIGHT_RECORD],tetris_get_score_max());
 
         }
         break;
     }
+}
+
+static void score_calculate_process(co_timer_t *timer, void *param)
+{
+    compo_cardbox_t *compo_total_score = compo_getobj_byid(COMPO_ID_CARDBOX_TOTAL_SCORE);
+    f_tetris_t *f_tetris = (f_tetris_t *)func_cb.f_cb;
+    char str_buff[16];
+    f_tetris->clear_line_count_once = 0;
+    co_timer_enable(timer, 0);
+    f_tetris->isinto_timer = 0;
+    f_tetris->total_score += f_tetris->clear_line_score_once;
+    sprintf(str_buff,"%d",f_tetris->total_score);
+    compo_cardbox_text_set(compo_total_score, 0, str_buff);
+
+
 }
 
 static void func_tetris_process(void)
@@ -848,12 +864,11 @@ static void func_tetris_process(void)
                         }
                     }
 
-                    if(sys_cb.max_score < f_tetris->total_score)
+                    if(tetris_get_score_max()< f_tetris->total_score)
                     {
-                        sys_cb.max_score = f_tetris->total_score;
-                        tetris_set_score_max(sys_cb.max_score);
+                        tetris_set_score_max(f_tetris->total_score);
                     }
-                    sprintf(str_buff,"%s %d",i18n[STR_HIGHT_RECORD],sys_cb.max_score);
+                    sprintf(str_buff,"%s %d",i18n[STR_HIGHT_RECORD],tetris_get_score_max());
 
                     f_tetris->status = GAME_STATUS_RESULT_WAIT;
 
@@ -924,16 +939,13 @@ static void func_tetris_process(void)
                     f_tetris->clear_line_score_once = 300;
                 else if(f_tetris->clear_line_count_once == 4)
                     f_tetris->clear_line_score_once = 400;
-                f_tetris->total_score = f_tetris->total_score + f_tetris->clear_line_score_once;
-                sprintf(str_buff,"%d",f_tetris->total_score);
-                compo_cardbox_text_set(compo_total_score, 0, str_buff);
                 sprintf(str_buff,"+%d",f_tetris->clear_line_score_once);
                 compo_cardbox_text_set(compo_line_score, 0, str_buff);
 
                 if(f_tetris->isinto_timer == 0)
                 {
                     f_tetris->isinto_timer = 1;
-
+                    co_timer_enable(&timer, 1);
                 }
 
             }
@@ -1167,9 +1179,9 @@ static void func_tetris_click(void)
             compo_button_set_visible(compo_start_button, false);
             compo_cardbox_set_visible(compo_total_score, false);
             compo_cardbox_set_visible(compo_line_score, false);
-            if(sys_cb.max_score < f_tetris->total_score)
+            if(tetris_get_score_max()  < f_tetris->total_score)
             {
-                sys_cb.max_score = f_tetris->total_score;
+                tetris_set_score_max(f_tetris->total_score);
             }
 
             for(int i=0; i<15; i++)
@@ -1526,6 +1538,7 @@ static void func_tetris_enter(void)
     {
         func_cb.f_cb = func_zalloc(sizeof(f_tetris_t));
     }
+    score_max = uteModuleGuiCommonReadTetrisMaxScore();
     func_cb.frm_main = func_tetris_form_create();
     f_tetris_t *f_tetris = (f_tetris_t *)func_cb.f_cb;
     compo_cardbox_t *compo_total_score = compo_getobj_byid(COMPO_ID_CARDBOX_TOTAL_SCORE);
@@ -1546,6 +1559,9 @@ static void func_tetris_enter(void)
     }
     compo_cardbox_set_visible(compo_total_score, 1);
     compo_cardbox_set_visible(compo_line_score, 1);
+
+    co_timer_set(&timer, 50, TIMER_REPEAT, LEVEL_LOW_PRI, score_calculate_process, NULL);
+    co_timer_enable(&timer, 0);
 }
 
 

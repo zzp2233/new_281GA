@@ -194,9 +194,6 @@ typedef struct
     u8 music_src;                                   //音源
     bool dialplate_btf_ready;
 
-    //俄罗斯方块
-    u32 max_score;
-
     bool gsensor_iic_en; //用于记录当前iic配置是心率还是gsensor, ute add
     bool hand_screen_on; //抬手亮屏唤醒
     bool refresh_language_flag;
