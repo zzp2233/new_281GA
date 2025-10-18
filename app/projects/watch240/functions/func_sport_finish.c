@@ -1264,7 +1264,7 @@ compo_form_t *func_sport_finish_form_create(void)
     textbox = compo_textbox_create(frm, strlen(i18n[STR_DURATION]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_forecolor(textbox, COLOR_GRAY);
-    compo_textbox_set_location(textbox,113,207 + 27,130,40);
+    compo_textbox_set_location(textbox,113,207 + 27,220,46);
     compo_textbox_set(textbox, i18n[STR_DURATION]);
 
     /*运动时长->数据*/
@@ -1297,7 +1297,7 @@ compo_form_t *func_sport_finish_form_create(void)
         textbox = compo_textbox_create(frm, strlen(i18n[STR_DISTANCE]));
         compo_textbox_set_align_center(textbox, false);
         compo_textbox_set_forecolor(textbox, COLOR_GRAY);
-        compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,130,40);
+        compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,220,46);
         compo_textbox_set(textbox, i18n[STR_DISTANCE]);
 
         u8 km_integer  = sport_data.saveData.sportDistanceInteger;                 //距离 整数
@@ -1342,7 +1342,7 @@ compo_form_t *func_sport_finish_form_create(void)
     textbox = compo_textbox_create(frm, strlen(i18n[STR_CALORIE]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_forecolor(textbox, COLOR_GRAY);
-    compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,130,40);
+    compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,220,46);
     compo_textbox_set(textbox, i18n[STR_CALORIE]);
 
     memset(txt_buf,0,sizeof(txt_buf));
@@ -1374,7 +1374,7 @@ compo_form_t *func_sport_finish_form_create(void)
         textbox = compo_textbox_create(frm, strlen(i18n[STR_STEPS]));
         compo_textbox_set_align_center(textbox, false);
         compo_textbox_set_forecolor(textbox, COLOR_GRAY);
-        compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,130,40);
+        compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,220,46);
         compo_textbox_set(textbox, i18n[STR_STEPS]);
 
         memset(txt_buf,0,sizeof(txt_buf));
@@ -1406,7 +1406,7 @@ compo_form_t *func_sport_finish_form_create(void)
         textbox = compo_textbox_create(frm, strlen(i18n[STR_AVG_PACE]));///配速文本
         compo_textbox_set_align_center(textbox, false);
         compo_textbox_set_forecolor(textbox, COLOR_GRAY);
-        compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,130,40);
+        compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,220,46);
         compo_textbox_set(textbox, i18n[STR_AVG_PACE]);
 
         textbox = compo_textbox_create(frm, 20);///配速数据文本
@@ -1429,7 +1429,7 @@ compo_form_t *func_sport_finish_form_create(void)
         snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KM]);
         textbox = compo_textbox_create(frm, strlen(txt_buf));///配速文本
         compo_textbox_set_align_center(textbox, false);
-        compo_textbox_set_location(textbox,123 + txt_leng.wid,246 + 5 + 27 + TXT_SPACING * index_space, 130, 40);
+        compo_textbox_set_location(textbox,123 + txt_leng.wid,246 + 5 + 27 + TXT_SPACING * index_space,130,46);
         compo_textbox_set(textbox, txt_buf);
 
         shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
@@ -1443,7 +1443,7 @@ compo_form_t *func_sport_finish_form_create(void)
         textbox = compo_textbox_create(frm, strlen(i18n[STR_FAST_PACE]));///配速文本
         compo_textbox_set_align_center(textbox, false);
         compo_textbox_set_forecolor(textbox, COLOR_GRAY);
-        compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,130,40);
+        compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,220,46);
         compo_textbox_set(textbox, i18n[STR_FAST_PACE]);
 
         textbox = compo_textbox_create(frm, 20);///配速数据文本
@@ -1481,7 +1481,7 @@ compo_form_t *func_sport_finish_form_create(void)
         textbox = compo_textbox_create(frm, strlen(i18n[STR_SLOW_PACE]));///配速文本
         compo_textbox_set_align_center(textbox, false);
         compo_textbox_set_forecolor(textbox, COLOR_GRAY);
-        compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,130,40);
+        compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,220,46);
         compo_textbox_set(textbox, i18n[STR_SLOW_PACE]);
 
         textbox = compo_textbox_create(frm, 20);///配速数据文本
@@ -1519,7 +1519,7 @@ compo_form_t *func_sport_finish_form_create(void)
             compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 27 + 66 / 2 + TXT_SPACING * index_space);
 
             textbox = compo_textbox_create(frm, strlen(i18n[STR_AVG_SPEED]));//速度
-            compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,130,40);
+            compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,220,46);
             compo_textbox_set_align_center(textbox, false);
             compo_textbox_set_forecolor(textbox, COLOR_GRAY);
             compo_textbox_set(textbox, i18n[STR_AVG_SPEED]);
@@ -1548,7 +1548,7 @@ compo_form_t *func_sport_finish_form_create(void)
             compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 27 + 66 / 2 + TXT_SPACING * index_space);
 
             textbox = compo_textbox_create(frm, strlen(i18n[STR_MAX_SPEED]));//速度
-            compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,130,40);
+            compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,220,46);
             compo_textbox_set_align_center(textbox, false);
             compo_textbox_set_forecolor(textbox, COLOR_GRAY);
             compo_textbox_set(textbox, i18n[STR_MAX_SPEED]);
@@ -1581,7 +1581,7 @@ compo_form_t *func_sport_finish_form_create(void)
             compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 27 + 66 / 2 + TXT_SPACING * index_space);
 
             textbox = compo_textbox_create(frm, strlen(i18n[STR_MIN_SPEED]));//速度
-            compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,130,40);
+            compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,220,46);
             compo_textbox_set_align_center(textbox, false);
             compo_textbox_set_forecolor(textbox, COLOR_GRAY);
             compo_textbox_set(textbox, i18n[STR_MIN_SPEED]);
@@ -1617,7 +1617,7 @@ compo_form_t *func_sport_finish_form_create(void)
             compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 27 + 66 / 2 + TXT_SPACING * index_space);
 
             textbox = compo_textbox_create(frm, strlen(i18n[STR_AVG_CADENCE]));//速度
-            compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,130,40);
+            compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,220,46);
             compo_textbox_set_align_center(textbox, false);
             compo_textbox_set_forecolor(textbox, COLOR_GRAY);
             compo_textbox_set(textbox, i18n[STR_AVG_CADENCE]);
@@ -1646,7 +1646,7 @@ compo_form_t *func_sport_finish_form_create(void)
             compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 27 + 66 / 2 + TXT_SPACING * index_space);
 
             textbox = compo_textbox_create(frm, strlen(i18n[STR_MAX_CADENCE]));//速度
-            compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,130,40);
+            compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,220,46);
             compo_textbox_set_align_center(textbox, false);
             compo_textbox_set_forecolor(textbox, COLOR_GRAY);
             compo_textbox_set(textbox, i18n[STR_MAX_CADENCE]);
@@ -1675,7 +1675,7 @@ compo_form_t *func_sport_finish_form_create(void)
             compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 27 + 66 / 2 + TXT_SPACING * index_space);
 
             textbox = compo_textbox_create(frm, strlen(i18n[STR_MIN_CADENCE]));//速度
-            compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,130,40);
+            compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,220,40);
             compo_textbox_set_align_center(textbox, false);
             compo_textbox_set_forecolor(textbox, COLOR_GRAY);
             compo_textbox_set(textbox, i18n[STR_MIN_CADENCE]);
@@ -1708,7 +1708,7 @@ compo_form_t *func_sport_finish_form_create(void)
     compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 27 + 66 / 2 + TXT_SPACING * index_space);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_AVG_HEART_RATE]));//速度
-    compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,130,40);
+    compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,220,40);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_forecolor(textbox, COLOR_GRAY);
     compo_textbox_set(textbox, i18n[STR_AVG_HEART_RATE]);
@@ -1737,7 +1737,7 @@ compo_form_t *func_sport_finish_form_create(void)
     compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 27 + 66 / 2 + TXT_SPACING * index_space);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_MAX_HEART]));//速度
-    compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,130,40);
+    compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,220,46);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_forecolor(textbox, COLOR_GRAY);
     compo_textbox_set(textbox, i18n[STR_MAX_HEART]);
@@ -1766,7 +1766,7 @@ compo_form_t *func_sport_finish_form_create(void)
     compo_picturebox_set_pos(picbox, 20 + 66 / 2, 215 + 27 + 66 / 2 + TXT_SPACING * index_space);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_MIN_HEART]));//速度
-    compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,130,40);
+    compo_textbox_set_location(textbox,113,207 + 27 + TXT_SPACING * index_space,220,46);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_forecolor(textbox, COLOR_GRAY);
     compo_textbox_set(textbox, i18n[STR_MIN_HEART]);
@@ -1794,7 +1794,7 @@ compo_form_t *func_sport_finish_form_create(void)
     textbox = compo_textbox_create(frm, strlen(i18n[STR_HEART_RATE_RANGE]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_forecolor(textbox, COLOR_GRAY);
-    compo_textbox_set_pos(textbox,20,246 + 27 + TXT_SPACING * index_space);
+    compo_textbox_set_location(textbox,20,246 + 27 + TXT_SPACING * index_space,320,46);
     compo_textbox_set(textbox, i18n[STR_HEART_RATE_RANGE]);
 
 #define HEASPACE 74
@@ -1854,7 +1854,7 @@ compo_form_t *func_sport_finish_form_create(void)
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_LIMIT]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_pos(textbox,20,246 + 27 + TXT_SPACING * index_space + HEASPACE);
+    compo_textbox_set_location(textbox,20,246 + 27 + TXT_SPACING * index_space + HEASPACE,220,46);
     compo_textbox_set(textbox, i18n[STR_LIMIT]);
 
     textbox = compo_textbox_create(frm, 6);
@@ -1874,7 +1874,7 @@ compo_form_t *func_sport_finish_form_create(void)
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_ANAEROBIC_ENDURANCE]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_pos(textbox,20,246 + 27 + TXT_SPACING * index_space + HEASPACE * 2);
+    compo_textbox_set_location(textbox,20,246 + 27 + TXT_SPACING * index_space + HEASPACE * 2,220,46);
     compo_textbox_set(textbox, i18n[STR_ANAEROBIC_ENDURANCE]);
 
     textbox = compo_textbox_create(frm, 6);
@@ -1893,7 +1893,7 @@ compo_form_t *func_sport_finish_form_create(void)
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_AEROBIC_ENDURANCE]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_pos(textbox,20,246 + 27 + TXT_SPACING * index_space + HEASPACE * 3);
+    compo_textbox_set_location(textbox,20,246 + 27 + TXT_SPACING * index_space + HEASPACE * 3,220,46);
     compo_textbox_set(textbox, i18n[STR_AEROBIC_ENDURANCE]);
 
     textbox = compo_textbox_create(frm, 6);
@@ -1912,7 +1912,7 @@ compo_form_t *func_sport_finish_form_create(void)
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_FAT_BURNING]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_pos(textbox,20,246 + 27 + TXT_SPACING * index_space + HEASPACE * 4);
+    compo_textbox_set_location(textbox,20,246 + 27 + TXT_SPACING * index_space + HEASPACE * 4,220,46);
     compo_textbox_set(textbox, i18n[STR_FAT_BURNING]);
 
     textbox = compo_textbox_create(frm, 6);
@@ -1931,7 +1931,7 @@ compo_form_t *func_sport_finish_form_create(void)
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_WARN_UP]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_pos(textbox,20,246 + 27 + TXT_SPACING * index_space + HEASPACE * 5);
+    compo_textbox_set_location(textbox,20,246 + 27 + TXT_SPACING * index_space + HEASPACE * 5,220,46);
     compo_textbox_set(textbox, i18n[STR_WARN_UP]);
 
     textbox = compo_textbox_create(frm, 6);
