@@ -1658,6 +1658,19 @@ void gui_cover_msg_enqueue(uint8_t index)
 {
     if (func_cb.sta == FUNC_BT_RING || func_cb.sta == FUNC_BT_CALL)
     {
+        if (sys_cb.cover_index == REMIND_COVER_ALARM)
+        {
+            ute_module_systemtime_one_alarm_t* alarm_p = ab_zalloc(sizeof(ute_module_systemtime_one_alarm_t));
+            if (uteModuleSystemtimeGetAlarmRingIndex() != 0xff)
+            {
+                uteModuleSystemtimeGetAlarm(alarm_p, uteModuleSystemtimeGetAlarmRingIndex());
+            }
+#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
+            ute_moduleSystemtimeAlarmRepeatRemindHandle(alarm_p, uteModuleSystemtimeGetAlarmRingIndex());
+#endif
+            ab_free(alarm_p);
+            sys_cb.cover_index = REMIND_COVER_NONE;
+        }
         return;
     }
     if (sys_cb.gui_sleep_sta)

@@ -218,6 +218,9 @@ void func_women_health_update(void)
 
         compo_textbox_t* no_data_text = compo_getobj_byid(COMPO_ID_NO_DATA_TEXT);
         compo_textbox_t* sync_data_text = compo_getobj_byid(COMPO_ID_SYNC_DATA_TEXT);
+
+        compo_picturebox_t* select = compo_getobj_byid(COMPO_ID_PIC_SELECT);
+        compo_picturebox_set_visible(select, true);
         if (func_cb.sta != FUNC_WOMEN_HEALTH)
         {
             //printf("[error] func_cb.sta != FUNC_WOMEN_HEALTH\n");
@@ -438,7 +441,7 @@ compo_form_t *func_women_health_form_create(void)
 
     compo_picturebox_t* select = compo_picturebox_create(frm, UI_SELECT_BTN_RES);
     compo_picturebox_set_pos(select, func_women_health_get_btn_pos(current_checked_btn_id).x, func_women_health_get_btn_pos(current_checked_btn_id).y);
-    compo_picturebox_set_visible(select, true);
+    compo_picturebox_set_visible(select, false);
     compo_setid(select, COMPO_ID_PIC_SELECT);
 
 

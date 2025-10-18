@@ -4565,6 +4565,7 @@ static void msgbox_message(size_msg_t msg)
             break;
         default:
             evt_message(msg);
+            break;
     }
 }
 
