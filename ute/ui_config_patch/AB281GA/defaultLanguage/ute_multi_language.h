@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-11 12:01:20
+*@date   2025-10-18 20:52:49
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -257,7 +257,7 @@ enum
     STR_DO_DELAY_CLOCK, // 是否删除闹钟？
     STR_ADD_CLOCK_NO_MORE, // 当前添加闹钟个数已达上限
     STR_SYSTEM_SET, // 系统菜单
-    STR_UV, // 紫外线(UV)
+    STR_UV, // 紫外线指数
     STR_UV_VERY_WEAK, // 很弱
     STR_UV_WEAK, // 弱
     STR_UV_MODERATE, // 中等
@@ -464,7 +464,7 @@ enum
     STR_SUMMARY, // 总结
     STR_LAST_KM_PACE, // 上一公里配速
     STR_LAST_HOUR_BURN, // 上一小时消耗
-    STR_PERSONAL_BEST, // 最高纪录
+    STR_PERSONAL_BEST, // 最高记录
     STR_LAST_UPDATED, // 更新时间
     STR_DAYS_TO_PERIOD, // 距离月经期##天
     STR_DAYS_TO_FERTILE_WINDOWS, // 距离易孕期##天

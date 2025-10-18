@@ -2439,7 +2439,7 @@ compo_form_t *func_activity_form_create(void)
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_KCAL_BIN);
     compo_picturebox_set_pos(pic, 30 + 48 / 2, 25 + 48/2+GUI_SCREEN_HEIGHT);
 
-    textbox = compo_textbox_create(frm, 10);
+    textbox = compo_textbox_create(frm, strlen(i18n[STR_CALORIE]));
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_location(textbox,94,2 + GUI_SCREEN_HEIGHT,300,50);
     compo_textbox_set_align_center(textbox, false);

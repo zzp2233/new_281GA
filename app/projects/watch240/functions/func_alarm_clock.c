@@ -470,7 +470,7 @@ compo_form_t *func_alarm_clock_form_create(void)
         compo_picturebox_t *picbox = compo_picturebox_create(frm,UI_BUF_I341001_20_ALARM_CLOCK_NO_ALARM_CLOCK_BIN);
         compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 114 + 130 / 2);
 
-        textbox = compo_textbox_create(frm,strlen(i18n[STR_ADD_CLOCK]));
+        textbox = compo_textbox_create(frm,strlen(i18n[STR_NO_CLOCK]));
         compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,266 + 48 / 2,330,48);
         compo_textbox_set(textbox,i18n[STR_NO_CLOCK]);
     }
