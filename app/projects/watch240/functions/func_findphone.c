@@ -19,7 +19,8 @@
 
 typedef struct f_findphone_t_
 {
-    s16 angle;
+    u32 tick;
+    bool clickFlag;
 } f_findphone_t;
 
 enum
@@ -762,6 +763,14 @@ compo_form_t *func_findphone_form_create(void)
 //查找手机功能事件处理
 static void func_findphone_process(void)
 {
+    f_findphone_t *f_findphone = (f_findphone_t *)func_cb.f_cb;
+    if (!f_findphone->clickFlag)
+    {
+        if (tick_check_expire(f_findphone->tick, 500))
+        {
+            f_findphone->clickFlag = true;
+        }
+    }
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
     compo_picturebox_t *pic = compo_getobj_byid(COMPO_ID_PIC_FIND_BG);
     compo_button_t * btn = compo_getobj_byid(COMPO_ID_BUTTON_FIND);
@@ -1191,6 +1200,7 @@ static void func_findphone_process(void)
 //查找手机功能消息处理
 static void func_findphone_message(size_msg_t msg)
 {
+    f_findphone_t *f_findphone = (f_findphone_t *)func_cb.f_cb;
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
     switch (msg)
     {
@@ -1290,7 +1300,12 @@ static void func_findphone_message(size_msg_t msg)
         case MSG_CTP_TOUCH:
             break;
         case MSG_CTP_CLICK:
-            func_findphone_button_touch_handle();
+            if (f_findphone->clickFlag)
+            {
+                func_findphone_button_touch_handle();
+                f_findphone->tick = tick_get();
+                f_findphone->clickFlag = false;
+            }
             break;
 
         case MSG_CTP_SHORT_UP:
@@ -1379,6 +1394,8 @@ static void func_findphone_enter(void)
     func_cb.f_cb = func_zalloc(sizeof(f_findphone_t));
     func_cb.frm_main = func_findphone_form_create();
     uteModuleFindPhoneStartRing();
+    f_findphone_t *f_findphone = (f_findphone_t *)func_cb.f_cb;
+    f_findphone->clickFlag = true;
 }
 
 //退出查找手机功能
