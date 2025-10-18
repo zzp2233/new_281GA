@@ -9,6 +9,7 @@
 #endif
 #include "ute_module_watchonline.h"
 #include "ute_module_music.h"
+#include "ute_drv_battery_common.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -1351,26 +1352,20 @@ void func_process(void)
     if (xcfg_cb.charge_en)
     {
         charge_detect(1);
-        if (bsp_charge_sta_get())
-        {
-            if (func_cb.sta != FUNC_BT_RING && func_cb.sta != FUNC_BT_CALL && func_cb.sta != FUNC_OTA_UI_MODE && is_fot_start() == 0)
-            {
-                if (charge_dc_change_detect())
-                {
-                    if (sys_cb.gui_sleep_sta)           //亮屏
-                    {
-                        sys_cb.gui_need_wakeup = 1;
-                    }
-                    reset_sleep_delay_all();
-                }
-                // if (func_cb.sta != FUNC_CHARGE)
-                // {
-                //     msg_enqueue(EVT_CLOCK_DROPDOWN_EXIT);
-                //     msg_enqueue(EVT_MSGBOX_EXIT);
-                // }
-                // func_cb.sta = FUNC_CHARGE;
-            }
-        }
+        // if (bsp_charge_sta_get())
+        // {
+        //     if (func_cb.sta != FUNC_BT_RING && func_cb.sta != FUNC_BT_CALL && func_cb.sta != FUNC_OTA_UI_MODE && is_fot_start() == 0)
+        //     {
+        //         if (charge_dc_change_detect())
+        //         {
+        //             if (sys_cb.gui_sleep_sta)           //亮屏
+        //             {
+        //                 sys_cb.gui_need_wakeup = 1;
+        //             }
+        //             reset_sleep_delay_all();
+        //         }
+        //     }
+        // }
     }
 #endif // CHARGE_EN
 

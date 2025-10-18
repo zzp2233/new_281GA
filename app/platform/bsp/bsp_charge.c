@@ -14,8 +14,6 @@
 #define TRACE(...)
 #endif
 
-#define DC_IN()                  ((RTCCON >> 20) & 0x01)            //VUSB Online state:    0->not online, 1->online
-
 static charge_cfg_t charge_cfg;
 
 #if TRACE_EN

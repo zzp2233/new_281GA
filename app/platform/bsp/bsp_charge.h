@@ -9,6 +9,7 @@ typedef enum
     CHARGE_REFILL               //电池续充
 } charge_sta_m;
 
+#define DC_IN()                  ((RTCCON >> 20) & 0x01)            //VUSB Online state:    0->not online, 1->online
 
 void bsp_charge_init(void);
 void bsp_charge_off(void);

@@ -5,6 +5,7 @@
 #include "ute_module_sport.h"
 #include "ute_module_bedside_mode.h"
 #include "ute_drv_screen_common.h"
+#include "ute_drv_battery_common.h"
 
 bool power_off_check(void);
 void lock_code_pwrsave(void);
@@ -527,7 +528,7 @@ static void sfunc_sleep(void)
         if (charge_dc_change_detect())
         {
             printf("dc change\n");
-            gui_need_wkp = true;
+            // gui_need_wkp = true;
             break;
         }
 

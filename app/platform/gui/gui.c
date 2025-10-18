@@ -3,6 +3,7 @@
 #include "ute_module_log.h"
 #include "ute_module_gui_common.h"
 #include "ute_application_common.h"
+#include "ute_drv_battery_common.h"
 
 #define TRACE_EN                1
 
@@ -126,17 +127,22 @@ void gui_wakeup(void)
         bool isScreenSaver = false;
         if (uteModuleGuiCommonIsInScreenSaver())
         {
-            if (uteModuleGuiCommonGetTempScreenId())
+            if (sys_cb.charge_sta)
+            {
+                func_cb.sta = FUNC_CHARGE;
+            }
+            else if (uteModuleGuiCommonGetTempScreenId())
             {
                 func_cb.sta = uteModuleGuiCommonGetTempScreenId();
-                uteModuleGuiCommonSetTempScreenId(FUNC_NULL);
             }
             else
             {
                 func_directly_back_to();
             }
+            uteModuleGuiCommonSetTempScreenId(FUNC_NULL);
             isScreenSaver = true;
             uteModuleGuiCommonSetInScreenSaver(false);
+            printf("screen saver wakeup,func_cb.sta=%d\n", func_cb.sta);
         }
 #endif
         power_gate_3v3_on();
