@@ -26,7 +26,7 @@ typedef struct f_flashlight_t_
     bool restored_brightness;
 } f_flashlight_t;
 
-#if !UTE_DRV_LED_SUPPORT
+#if 0//!UTE_DRV_LED_SUPPORT
 static void flashlight_restore_backlight(void)
 {
     f_flashlight_t *f_flashlight = (f_flashlight_t *)func_cb.f_cb;
@@ -42,10 +42,10 @@ static void flashlight_restore_backlight(void)
         f_flashlight->restored_brightness = true;
     }
 }
-#else
-static inline void flashlight_restore_backlight(void)
-{
-}
+//#else
+//static inline void flashlight_restore_backlight(void)
+//{
+//}
 #endif
 
 
@@ -262,13 +262,16 @@ static void func_flashlight_button_click(void)
 
     if(f_flashlight->flashlight_flag == true)
     {
+        f_flashlight->prev_light_level = sys_cb.light_level;
+        f_flashlight->restored_brightness = false;
         sys_cb.light_level = DEFAULT_BACK_LIGHT_PERCENT_MAX / BACK_LIGHT_PERCENT_INCREASE_OR_INCREASE;
         tft_bglight_set_level(sys_cb.light_level,false);
         compo_shape_set_visible(shape, true);
     }
     else
     {
-        flashlight_restore_backlight();
+        //tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
+        //flashlight_restore_backlight();
         compo_shape_set_visible(shape, false);
         compo_picturebox_set(picbox,UI_BUF_I341001_27_MORE_FLASHLIGHT_CLOSE_BIN);
     }
@@ -541,18 +544,18 @@ static void func_flashlight_message(size_msg_t msg)
             msg_enqueue(MSG_CTP_CLICK);
             break;
 
-        case KU_BACK:
-        case KU_DELAY_BACK:
-        case KL_BACK:
-        case KLH_BACK:
-        case KLH_LEFT:
-        case KLH_RIGHT:
-        case KU_MODE:
-#if !UTE_DRV_LED_SUPPORT
-            flashlight_restore_backlight();
-#endif
-            func_message(msg);
-            break;
+//        case KU_BACK:
+//        case KU_DELAY_BACK:
+//        case KL_BACK:
+//        case KLH_BACK:
+//        case KLH_LEFT:
+//        case KLH_RIGHT:
+//        case KU_MODE:
+//#if !UTE_DRV_LED_SUPPORT
+//            flashlight_restore_backlight();
+//#endif
+//            func_message(msg);
+//            break;
 
         default:
             func_message(msg);
@@ -583,7 +586,8 @@ static void func_flashlight_exit(void)
     uteModuleGuiCommonDisplayOffAllowGoBack(true);
     tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
 #else
-    flashlight_restore_backlight();
+    //flashlight_restore_backlight();
+    tft_bglight_set_level(uteModuleGuiCommonGetBackLightPercent(),true);
 #endif
     func_cb.last = FUNC_FLASHLIGHT;
 }
