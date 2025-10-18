@@ -2549,7 +2549,14 @@ compo_form_t *func_sport_sub_run_form_create(void)
     compo_textbox_set_location(txt, 77,235, 82, 46);
     compo_textbox_set_align_center(txt, false);
     memset(txt_buf, 0, sizeof(txt_buf));
-    snprintf(txt_buf, sizeof(txt_buf), "%d", uteModuleHeartGetHeartValue());
+    if(uteModuleHeartGetHeartValue() == 0 || uteModuleHeartGetHeartValue() == 255)
+    {
+        snprintf(txt_buf, sizeof(txt_buf), "--");
+    }
+    else
+    {
+        snprintf(txt_buf, sizeof(txt_buf), "%d", uteModuleHeartGetHeartValue());
+    }
     compo_textbox_set(txt, txt_buf);
     compo_setid(txt,COMPO_ID_NUM_SPORT_HEARTRATE);
 
@@ -2939,14 +2946,18 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
     }
     compo_textbox_t *txt = compo_textbox_create(frm,strlen(i18n[STR_WARN_UP]));
     compo_textbox_set_align_center(txt, false);
-    compo_textbox_set_location(txt,80,94, 180, 46);
+    compo_textbox_set_location(txt,80,94, 140, 46);
     compo_textbox_set(txt, i18n[STR_WARN_UP]);
 
     uint8_t range[5],maxHeat;
     ute_personal_info_t info;
     char txt_buf[50];
+#if APP_MODULE_HEART_MAX_HEARTRATE_SET_SUPPORT
+    maxHeat = uteModuleHeartGetSaveMaxHeartValue();
+#else
     uteApplicationCommonGetPersonalInfo(&info);
     maxHeat = 220-info.age;
+#endif
     range[0] = (uint8_t)(maxHeat*0.5f);
     range[1] = (uint8_t)(maxHeat*0.6f);
     range[2] = (uint8_t)(maxHeat*0.7f);
@@ -2963,7 +2974,7 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
 
     txt = compo_textbox_create(frm,strlen(i18n[STR_FAT_BURNING]));
     compo_textbox_set_align_center(txt, false);
-    compo_textbox_set_location(txt,80,94 + 66, 180, 46);
+    compo_textbox_set_location(txt,80,94 + 66, 120, 46);
     compo_textbox_set(txt, i18n[STR_FAT_BURNING]);
 
     memset(txt_buf,0,sizeof(txt_buf));
@@ -2976,7 +2987,7 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
 
     txt = compo_textbox_create(frm,strlen(i18n[STR_AEROBIC_ENDURANCE]));
     compo_textbox_set_align_center(txt, false);
-    compo_textbox_set_location(txt,80,94 + 66 * 2, 180, 46);
+    compo_textbox_set_location(txt,80,94 + 66 * 2, 120, 46);
     compo_textbox_set(txt, i18n[STR_AEROBIC_ENDURANCE]);
 
     memset(txt_buf,0,sizeof(txt_buf));
@@ -2989,7 +3000,7 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
 
     txt = compo_textbox_create(frm,strlen(i18n[STR_ANAEROBIC_ENDURANCE]));
     compo_textbox_set_align_center(txt, false);
-    compo_textbox_set_location(txt,80,94 + 66 * 3, 180, 46);
+    compo_textbox_set_location(txt,80,94 + 66 * 3, 120, 46);
     compo_textbox_set(txt, i18n[STR_ANAEROBIC_ENDURANCE]);
 
     memset(txt_buf,0,sizeof(txt_buf));
@@ -3002,7 +3013,7 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
 
     txt = compo_textbox_create(frm,strlen(i18n[STR_LIMIT]));
     compo_textbox_set_align_center(txt, false);
-    compo_textbox_set_location(txt,80,94 + 66 * 4, 180, 46);
+    compo_textbox_set_location(txt,80,94 + 66 * 4, 120, 46);
     compo_textbox_set(txt, i18n[STR_LIMIT]);
 
     memset(txt_buf,0,sizeof(txt_buf));
@@ -3477,7 +3488,14 @@ static void func_sport_sub_run_updata(void)
         {
             int heart_value = uteModuleHeartGetHeartValue();
             memset(txt_buf, 0, sizeof(txt_buf));
-            snprintf(txt_buf, sizeof(txt_buf), "%d", heart_value);
+            if (heart_value == 0 || heart_value == 255)
+            {
+                snprintf(txt_buf, sizeof(txt_buf), "--");
+            }
+            else
+            {
+                snprintf(txt_buf, sizeof(txt_buf), "%d", heart_value);
+            }
             compo_textbox_set(txt_heart, txt_buf);
 
             area_t leng_size = widget_text_get_area(txt_heart->txt);
