@@ -200,10 +200,12 @@ void compo_set_bonddata(component_t *compo, tm_t tm)
         {
             sys_cb.weather_idx = 14;
         }
+#if !APP_MODULE_WEATHER_TYPE_EXTEND_SUPPORT
         else if (sys_cb.weather_idx >= WEATHER_TYPE_SHOWER_RAIN && sys_cb.weather_idx <= WEATHER_TYPE_HEAVY_RAIN)
         {
             sys_cb.weather_idx = 15;
         }
+#endif
     }
 
     switch (compo->bond_data)
