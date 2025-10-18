@@ -806,6 +806,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                         case WEATHER_TYPE_OVERCAST:
                             index = WEATHER_TYPE_NIGHT + 1;
                             break;
+#if !APP_MODULE_WEATHER_TYPE_EXTEND_SUPPORT
                         case WEATHER_TYPE_SHOWER_RAIN:
                         case WEATHER_TYPE_THUNDERSHOWER_RAIN:
                         case WEATHER_TYPE_RAIN_SNOW:         //雨夹雪
@@ -813,6 +814,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                         case WEATHER_TYPE_HEAVY_RAIN:        //大雨
                             index = WEATHER_TYPE_NIGHT + 2;
                             break;
+#endif
                     }
                 }
                 compo_cardbox_text_set_align_center(card, 1, false);

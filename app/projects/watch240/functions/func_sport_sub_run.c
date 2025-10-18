@@ -2349,10 +2349,8 @@ enum
     COMPO_ID_NUM_SPORT_STEP,        //计步
     COMPO_ID_NUM_SPORT_KM,          //距离
     COMPO_ID_NUM_SPORT_COUNT,       //计次
-    COMPO_ID_NUM_SPORT_SPEED,       //配速
     COMPO_ID_NUM_SPORT_SPEED_UINT,
     COMPO_ID_NUM_SPORT_SPEED_MIN,   //配速分钟
-    COMPO_ID_UINT_SPORT_SPEED_MIN,  //'
 
     COMPO_ID_UINT_SPORT_TIME,        //运动时间
     COMPO_ID_UINT_SPORT_HEARTRATE,   //心率
@@ -2373,9 +2371,7 @@ enum
 
     COMPO_ID_PIC_HEART_ABOUT,
     COMPO_ID_BTN_HEART_ABOUT,               //心率说明
-    COMPO_ID_NUM_SPORT_REAL_SPEED,          //实时配速
     COMPO_ID_NUM_SPORT_REAL_SPEED_MIN,      //实时配速分
-    COMPO_ID_NUM_SPORT_REAL_SPEED_UNT,      // '
     COMPO_ID_NUM_SPORT_REAL_SPEED_UNTX,
 
     COMPO_ID_TXT_SPORT_STEP,
@@ -2553,7 +2549,14 @@ compo_form_t *func_sport_sub_run_form_create(void)
     compo_textbox_set_location(txt, 77,235, 82, 46);
     compo_textbox_set_align_center(txt, false);
     memset(txt_buf, 0, sizeof(txt_buf));
-    snprintf(txt_buf, sizeof(txt_buf), "%d", uteModuleHeartGetHeartValue());
+    if(uteModuleHeartGetHeartValue() == 0 || uteModuleHeartGetHeartValue() == 255)
+    {
+        snprintf(txt_buf, sizeof(txt_buf), "--");
+    }
+    else
+    {
+        snprintf(txt_buf, sizeof(txt_buf), "%d", uteModuleHeartGetHeartValue());
+    }
     compo_textbox_set(txt, txt_buf);
     compo_setid(txt,COMPO_ID_NUM_SPORT_HEARTRATE);
 
@@ -2650,14 +2653,14 @@ compo_form_t *func_sport_sub_run_form_create(void)
         compo_textbox_set_forecolor(txt, COLOR_GRAY);
         compo_textbox_set(txt, i18n[STR_REAL_TIME_PACE]);
 
-        txt = compo_textbox_create(frm, 10);///配速数据文本
+        txt = compo_textbox_create(frm, 20);///配速数据文本
         compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_48_BIN);
         compo_textbox_set_align_center(txt, false);
         compo_textbox_set_location(txt,113,260 - 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 130, 40);
         memset(txt_buf,0,sizeof(txt_buf));
-        if(data->realTimeSecond)
+        if(data->realTimeSecond || data->realTimeMinute)
         {
-            snprintf(txt_buf,sizeof(txt_buf),"%d",data->realTimeMinute);
+            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",data->realTimeMinute,'\'',data->realTimeSecond,'"');
         }
         else
         {
@@ -2667,32 +2670,11 @@ compo_form_t *func_sport_sub_run_form_create(void)
         compo_setid(txt,COMPO_ID_NUM_SPORT_REAL_SPEED_MIN);
         area_t leng_size_min = widget_text_get_area(txt->txt);
 
-        shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
-        ute_compo_shape_set(shape,117 + leng_size_min.wid,268 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 2,8,0,0XFF,make_color(0xff,0xff,0xff));
-        compo_setid(shape,COMPO_ID_NUM_SPORT_REAL_SPEED_UNT);
-
-        txt = compo_textbox_create(frm, 6);///配速数据文本
-        compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_48_BIN);
-        compo_textbox_set_align_center(txt, false);
-        compo_textbox_set_location(txt,120 + leng_size_min.wid,260 - 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 130, 40);
-        memset(txt_buf,0,sizeof(txt_buf));
-        if(data->realTimeSecond)
-        {
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c",data->realTimeSecond,'"');
-        }
-        else
-        {
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c",0,'"');
-        }
-        compo_textbox_set(txt, txt_buf);
-        compo_setid(txt,COMPO_ID_NUM_SPORT_REAL_SPEED);
-        leng_size = widget_text_get_area(txt->txt);
-
         memset(txt_buf,0,sizeof(txt_buf));
         snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KM]);
         txt = compo_textbox_create(frm, strlen(txt_buf));///配速文本
         compo_textbox_set_align_center(txt, false);
-        compo_textbox_set_location(txt,123 + leng_size.wid,260 + 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 130, 40);
+        compo_textbox_set_location(txt,123 + leng_size_min.wid,260 + 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 130, 40);
         compo_textbox_set(txt, txt_buf);
         compo_setid(txt,COMPO_ID_NUM_SPORT_REAL_SPEED_UNTX);
 
@@ -2712,14 +2694,14 @@ compo_form_t *func_sport_sub_run_form_create(void)
         compo_textbox_set_forecolor(txt, COLOR_GRAY);
         compo_textbox_set(txt, i18n[STR_AVG_PACE]);
 
-        txt = compo_textbox_create(frm, 3);///配速数据文本
+        txt = compo_textbox_create(frm, 20);///配速数据文本
         compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_48_BIN);
         compo_textbox_set_align_center(txt, false);
         compo_textbox_set_location(txt,113,260 - 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 130, 40);
         memset(txt_buf,0,sizeof(txt_buf));
-        if(data->saveData.avgTimeSecond)
+        if(data->saveData.avgTimeSecond || data->saveData.avgTimeMinute)
         {
-            snprintf(txt_buf,sizeof(txt_buf),"%d",data->saveData.avgTimeMinute);
+            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",data->saveData.avgTimeSecond,'\'',data->saveData.avgTimeMinute,'"');
         }
         else
         {
@@ -2729,32 +2711,11 @@ compo_form_t *func_sport_sub_run_form_create(void)
         compo_setid(txt,COMPO_ID_NUM_SPORT_SPEED_MIN);
         leng_size_min = widget_text_get_area(txt->txt);
 
-        shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
-        ute_compo_shape_set(shape,117 + leng_size_min.wid,268 + 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 2,8,0,0XFF,make_color(0xff,0xff,0xff));
-        compo_setid(shape,COMPO_ID_UINT_SPORT_SPEED_MIN);
-
-        txt = compo_textbox_create(frm, 6);///配速数据文本
-        compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_48_BIN);
-        compo_textbox_set_align_center(txt, false);
-        compo_textbox_set_location(txt,120 + leng_size_min.wid,260 - 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 130, 40);
-        memset(txt_buf,0,sizeof(txt_buf));
-        if(data->saveData.avgTimeSecond)
-        {
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c",data->saveData.avgTimeSecond,'"');
-        }
-        else
-        {
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c",0,'"');
-        }
-        compo_textbox_set(txt, txt_buf);
-        compo_setid(txt,COMPO_ID_NUM_SPORT_SPEED);
-        leng_size = widget_text_get_area(txt->txt);
-
         memset(txt_buf,0,sizeof(txt_buf));
         snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KM]);
         txt = compo_textbox_create(frm, strlen(txt_buf));///配速文本
         compo_textbox_set_align_center(txt, false);
-        compo_textbox_set_location(txt,123 + leng_size.wid + leng_size_min.wid,260 + 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 130, 40);
+        compo_textbox_set_location(txt,123 + leng_size_min.wid,260 + 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space, 130, 40);
         compo_textbox_set(txt, txt_buf);
         compo_setid(txt,COMPO_ID_NUM_SPORT_SPEED_UINT);
 
@@ -2985,14 +2946,18 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
     }
     compo_textbox_t *txt = compo_textbox_create(frm,strlen(i18n[STR_WARN_UP]));
     compo_textbox_set_align_center(txt, false);
-    compo_textbox_set_location(txt,80,94, 180, 46);
+    compo_textbox_set_location(txt,80,94, 140, 46);
     compo_textbox_set(txt, i18n[STR_WARN_UP]);
 
     uint8_t range[5],maxHeat;
     ute_personal_info_t info;
     char txt_buf[50];
+#if APP_MODULE_HEART_MAX_HEARTRATE_SET_SUPPORT
+    maxHeat = uteModuleHeartGetSaveMaxHeartValue();
+#else
     uteApplicationCommonGetPersonalInfo(&info);
     maxHeat = 220-info.age;
+#endif
     range[0] = (uint8_t)(maxHeat*0.5f);
     range[1] = (uint8_t)(maxHeat*0.6f);
     range[2] = (uint8_t)(maxHeat*0.7f);
@@ -3009,7 +2974,7 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
 
     txt = compo_textbox_create(frm,strlen(i18n[STR_FAT_BURNING]));
     compo_textbox_set_align_center(txt, false);
-    compo_textbox_set_location(txt,80,94 + 66, 180, 46);
+    compo_textbox_set_location(txt,80,94 + 66, 120, 46);
     compo_textbox_set(txt, i18n[STR_FAT_BURNING]);
 
     memset(txt_buf,0,sizeof(txt_buf));
@@ -3022,7 +2987,7 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
 
     txt = compo_textbox_create(frm,strlen(i18n[STR_AEROBIC_ENDURANCE]));
     compo_textbox_set_align_center(txt, false);
-    compo_textbox_set_location(txt,80,94 + 66 * 2, 180, 46);
+    compo_textbox_set_location(txt,80,94 + 66 * 2, 120, 46);
     compo_textbox_set(txt, i18n[STR_AEROBIC_ENDURANCE]);
 
     memset(txt_buf,0,sizeof(txt_buf));
@@ -3035,7 +3000,7 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
 
     txt = compo_textbox_create(frm,strlen(i18n[STR_ANAEROBIC_ENDURANCE]));
     compo_textbox_set_align_center(txt, false);
-    compo_textbox_set_location(txt,80,94 + 66 * 3, 180, 46);
+    compo_textbox_set_location(txt,80,94 + 66 * 3, 120, 46);
     compo_textbox_set(txt, i18n[STR_ANAEROBIC_ENDURANCE]);
 
     memset(txt_buf,0,sizeof(txt_buf));
@@ -3048,7 +3013,7 @@ static compo_form_t *func_sport_sub_heart_about_form_create(void)
 
     txt = compo_textbox_create(frm,strlen(i18n[STR_LIMIT]));
     compo_textbox_set_align_center(txt, false);
-    compo_textbox_set_location(txt,80,94 + 66 * 4, 180, 46);
+    compo_textbox_set_location(txt,80,94 + 66 * 4, 120, 46);
     compo_textbox_set(txt, i18n[STR_LIMIT]);
 
     memset(txt_buf,0,sizeof(txt_buf));
@@ -3340,11 +3305,9 @@ static void func_sport_sub_run_updata(void)
         compo_textbox_t* txt_step       = compo_getobj_byid(COMPO_ID_NUM_SPORT_STEP);
         compo_textbox_t* unit_step       = compo_getobj_byid(COMPO_ID_TXT_SPORT_STEP);
         compo_textbox_t* txt_km         = compo_getobj_byid(COMPO_ID_NUM_SPORT_KM);
-        compo_textbox_t* txt_speed      = compo_getobj_byid(COMPO_ID_NUM_SPORT_SPEED);
         compo_textbox_t* txt_sp_uint = compo_getobj_byid(COMPO_ID_NUM_SPORT_SPEED_UINT);
 
         compo_textbox_t* txt_min        = compo_getobj_byid(COMPO_ID_NUM_SPORT_SPEED_MIN);
-        compo_shape_t *shape_am          = compo_getobj_byid(COMPO_ID_UINT_SPORT_SPEED_MIN);
         compo_textbox_t* uint_km        = compo_getobj_byid(COMPO_ID_UINT_SPORT_KM);
         compo_textbox_t* txt_count      = compo_getobj_byid(COMPO_ID_NUM_SPORT_COUNT);
         compo_button_t * btn_play       = compo_getobj_byid(COMPO_ID_BTN_SPORT_STOP);
@@ -3356,9 +3319,7 @@ static void func_sport_sub_run_updata(void)
         compo_button_t* btn_heart_about = compo_getobj_byid(COMPO_ID_BTN_HEART_ABOUT);
 
         compo_textbox_t* txt_pac_m = compo_getobj_byid(COMPO_ID_NUM_SPORT_REAL_SPEED_MIN);
-        compo_textbox_t* txt_pac_s = compo_getobj_byid(COMPO_ID_NUM_SPORT_REAL_SPEED);
 
-        compo_shape_t *shape_m = compo_getobj_byid(COMPO_ID_NUM_SPORT_REAL_SPEED_UNT);
         compo_textbox_t* txt_pac_uint = compo_getobj_byid(COMPO_ID_NUM_SPORT_REAL_SPEED_UNTX);
 
         compo_textbox_t* txt_real_speed = compo_getobj_byid(COMPO_ID_NUM_SPORT_REAL_AVER_SPEED);
@@ -3444,12 +3405,12 @@ static void func_sport_sub_run_updata(void)
             index_space++;
         }
 
-        if(txt_pac_s != NULL)
+        if(txt_pac_m != NULL)
         {
             memset(txt_buf,0,sizeof(txt_buf));
-            if(data->realTimeSecond)
+            if(data->realTimeSecond || data->realTimeMinute)
             {
-                snprintf(txt_buf,sizeof(txt_buf),"%d",data->realTimeMinute);
+                snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",data->realTimeMinute,'\'',data->realTimeSecond,'"');
             }
             else
             {
@@ -3457,29 +3418,17 @@ static void func_sport_sub_run_updata(void)
             }
             compo_textbox_set(txt_pac_m,txt_buf);
             area_t leng_size_min = widget_text_get_area(txt_pac_m->txt);
-            compo_shape_set_pos(shape_m,117 + leng_size_min.wid,268 - 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
-            memset(txt_buf,0,sizeof(txt_buf));
-            if(data->realTimeSecond)
-            {
-                snprintf(txt_buf,sizeof(txt_buf),"%d%c",data->realTimeSecond,'"');
-            }
-            else
-            {
-                snprintf(txt_buf,sizeof(txt_buf),"%d%c",0,'"');
-            }
-            compo_textbox_set(txt_pac_s,txt_buf);
-            compo_textbox_set_pos(txt_pac_s,120 + leng_size_min.wid,260 - 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
-            area_t leng_size = widget_text_get_area(txt_pac_s->txt);
-            compo_textbox_set_pos(txt_pac_uint,123 + leng_size.wid + leng_size_min.wid,260 + 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
+
+            compo_textbox_set_pos(txt_pac_uint,123 + leng_size_min.wid,260 + 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
             index_space++;
         }
-        if(txt_speed != NULL)
+        if(txt_min != NULL)
         {
 
             memset(txt_buf,0,sizeof(txt_buf));
-            if(data->realTimeSecond)
+            if(data->saveData.avgTimeSecond || data->saveData.avgTimeMinute)
             {
-                snprintf(txt_buf,sizeof(txt_buf),"%d",data->saveData.avgTimeMinute);
+                snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",data->saveData.avgTimeMinute,'\'',data->saveData.avgTimeSecond,'"');
             }
             else
             {
@@ -3487,22 +3436,7 @@ static void func_sport_sub_run_updata(void)
             }
             compo_textbox_set(txt_min,txt_buf);
             area_t leng_size_min = widget_text_get_area(txt_min->txt);
-            compo_shape_set_pos(shape_am,117 + leng_size_min.wid,268 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
-
-
-            memset(txt_buf,0,sizeof(txt_buf));
-            if(data->realTimeSecond)
-            {
-                snprintf(txt_buf,sizeof(txt_buf),"%d%c",data->saveData.avgTimeSecond,'"');
-            }
-            else
-            {
-                snprintf(txt_buf,sizeof(txt_buf),"%d%c",0,'"');
-            }
-            compo_textbox_set(txt_speed,txt_buf);
-            compo_textbox_set_pos(txt_speed,120 + leng_size_min.wid,260 - 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
-            area_t leng_size = widget_text_get_area(txt_speed->txt);
-            compo_textbox_set_pos(txt_sp_uint,123 + leng_size.wid + leng_size_min.wid,260 + 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
+            compo_textbox_set_pos(txt_sp_uint,123 + leng_size_min.wid,260 + 5 + MOVE_Y * 2 + 100 + MOVE_SCEND * index_space);
             index_space++;
         }
         if(txt_real_speed != NULL)
@@ -3554,7 +3488,14 @@ static void func_sport_sub_run_updata(void)
         {
             int heart_value = uteModuleHeartGetHeartValue();
             memset(txt_buf, 0, sizeof(txt_buf));
-            snprintf(txt_buf, sizeof(txt_buf), "%d", heart_value);
+            if (heart_value == 0 || heart_value == 255)
+            {
+                snprintf(txt_buf, sizeof(txt_buf), "--");
+            }
+            else
+            {
+                snprintf(txt_buf, sizeof(txt_buf), "%d", heart_value);
+            }
             compo_textbox_set(txt_heart, txt_buf);
 
             area_t leng_size = widget_text_get_area(txt_heart->txt);

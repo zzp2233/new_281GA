@@ -10,7 +10,7 @@
 
 #if UTE_MODULE_SCREENS_SYNC_WATCH_ONLINE_SUPPORT
 
-#define SWITCH_TIME      2000
+#define SWITCH_TIME      5000
 
 enum
 {
@@ -574,6 +574,24 @@ static void func_up_watch_dial_process(void)
     func_process();
 }
 
+//退出升级界面
+static void func_up_watch_dial_message(size_msg_t msg)
+{
+    f_up_watch_dial_t *f_up_watch_dial = (f_up_watch_dial_t *)func_cb.f_cb;
+
+    switch(msg)
+    {
+        case MSG_CTP_SHORT_RIGHT:
+            if(f_up_watch_dial->state == UPGRADE_FAILED)
+            {
+                uteTaskGuiStartScreen(FUNC_CLOCK,0,__func__);
+            }
+            break;
+        default:
+            break;
+    }
+}
+
 //进入升级界面
 static void func_up_watch_dial_enter(void)
 {
@@ -599,7 +617,7 @@ void func_up_watch_dial(void)
     while (func_cb.sta == FUNC_UP_WATCH_DIAL)
     {
         func_up_watch_dial_process();
-//        func_message(msg_dequeue());
+        func_up_watch_dial_message(msg_dequeue());
     }
     func_up_watch_dial_exit();
 }

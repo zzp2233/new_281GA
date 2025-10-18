@@ -1739,9 +1739,13 @@ uint8_t uteModuleHeartGetHeartValueRange(uint8_t heart)
 {
     uint8_t rangeIndex = 0;
     uint8_t range[5],maxHeat;
+#if APP_MODULE_HEART_MAX_HEARTRATE_SET_SUPPORT
+    maxHeat = uteModuleHeartGetSaveMaxHeartValue();
+#else
     ute_personal_info_t info;
     uteApplicationCommonGetPersonalInfo(&info);
     maxHeat = 220-info.age;
+#endif
     range[0] = (uint8_t)(maxHeat*0.5f);
     range[1] = (uint8_t)(maxHeat*0.6f);
     range[2] = (uint8_t)(maxHeat*0.7f);

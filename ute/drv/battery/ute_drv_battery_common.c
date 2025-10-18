@@ -927,8 +927,15 @@ ute_drv_battery_charger_status_t uteDrvBatteryCommonGetChargerStatus(void)
 AT(.text.charge_com.sta)
 void uteDrvBatteryCommonSetChargerPlug(bool isPlugIn)
 {
-    uteDrvBatteryCommonData.isPlugIn = isPlugIn;
-    UTE_MODULE_LOG(UTE_LOG_DRV_BAT_LVL, "%s,isPlugIn=%d", __func__, isPlugIn);
+    UTE_MODULE_LOG(UTE_LOG_DRV_BAT_LVL, "%s,isPlugIn=%d, %d", __func__, uteDrvBatteryCommonData.isPlugIn, isPlugIn);
+    if (uteDrvBatteryCommonData.isPlugIn != isPlugIn)
+    {
+        uteDrvBatteryCommonData.isPlugIn = isPlugIn;
+    }
+    else
+    {
+        return;
+    }
     if(!uteDrvBatteryCommonData.isPlugIn)
     {
 #if UTE_MODULE_BATTERY_CHARGED_DISPLAY_ON_SUPPORT
@@ -956,6 +963,11 @@ void uteDrvBatteryCommonSetChargerPlug(bool isPlugIn)
             {
                 uteModuleGuiCommonGoBackLastScreen();
             }
+        }
+        else if (sys_cb.gui_sleep_sta)
+        {
+            sys_cb.gui_need_wakeup = true;
+            reset_sleep_delay_all();
         }
     }
     else

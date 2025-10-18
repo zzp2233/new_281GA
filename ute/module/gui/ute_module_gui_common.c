@@ -1136,11 +1136,17 @@ uint8_t uteModuleGuiCommonGetDisplayOffTime(void)
 */
 void uteModuleGuiCommonGoBackLastScreen(void)
 {
+    if (sys_cb.gui_sleep_sta)
+    {
+        sys_cb.gui_need_wakeup = true;
+    }
+    reset_sleep_delay_all();
+
     msg_enqueue(EVT_CLOCK_DROPDOWN_EXIT);
     msg_enqueue(EVT_MSGBOX_EXIT);
     msg_enqueue(EVT_CLOCK_SUB_SIDE_EXIT);
 
-    if ((bt_cb.disp_status >= BT_STA_INCOMING && bt_cb.disp_status <= BT_STA_OTA) || func_cb.sta == FUNC_OTA_UI_MODE || is_fot_start())
+    if (func_cb.sta == FUNC_BT_RING || func_cb.sta == FUNC_BT_CALL || func_cb.sta == FUNC_OTA_UI_MODE || is_fot_start())
     {
         return;
     }

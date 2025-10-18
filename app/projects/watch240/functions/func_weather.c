@@ -588,6 +588,8 @@ compo_form_t *func_weather_form_create(void)
 
     if(uteModuleWeatherGetCurrDay() == time.day)        //当前日期是否与系统日期一致
     {
+        tft_set_temode(0);
+
         uteModuleGuiCommonGetDisplayInfo(&displayInfo); //获取温度
         uteModuleWeatherGetData(&weather_date);         //获取天气状态
         uteModuleWeatherGetCityName(cityName, &cityLen);
@@ -632,6 +634,7 @@ compo_form_t *func_weather_form_create(void)
                     case WEATHER_TYPE_OVERCAST:
                         get_weather_id[i] = WEATHER_TYPE_NIGHT + 1;
                         break;
+#if !APP_MODULE_WEATHER_TYPE_EXTEND_SUPPORT
                     case WEATHER_TYPE_SHOWER_RAIN:
                     case WEATHER_TYPE_THUNDERSHOWER_RAIN:
                     case WEATHER_TYPE_RAIN_SNOW:  // 雨夹雪
@@ -639,6 +642,7 @@ compo_form_t *func_weather_form_create(void)
                     case WEATHER_TYPE_HEAVY_RAIN: // 大雨
                         get_weather_id[i] = WEATHER_TYPE_NIGHT + 2;
                         break;
+#endif
                 }
             }
         }
@@ -661,6 +665,10 @@ compo_form_t *func_weather_form_create(void)
                 if(weather_date.dayTemperatureMin[i]<(-99))  weather_date.dayTemperatureMin[i]=-99;
             }
         }
+    }
+    else
+    {
+        tft_set_temode(DEFAULT_TE_MODE);
     }
 
     //新建窗体和背景
@@ -3804,6 +3812,8 @@ static void func_weather_exit(void)
     {
         func_free(f_weather->ptm);
     }
+
+    tft_set_temode(DEFAULT_TE_MODE);
 }
 
 //天气功能

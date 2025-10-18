@@ -2020,7 +2020,7 @@ static void func_message_exit(void)
         task_stack_remove(FUNC_MESSAGE);
         func_cb.left_sta = FUNC_NULL;
     }
-    else if (func_cb.pullup_sta == FUNC_MESSAGE && func_cb.sta != FUNC_MESSAGE_DETAIL)
+    else if (func_cb.pullup_sta == FUNC_MESSAGE && func_cb.sta != FUNC_MESSAGE_DETAIL && func_cb.sta != FUNC_CLOCK_SAVER)
     {
         task_stack_remove(FUNC_MESSAGE);
         func_cb.pullup_sta = FUNC_NULL;
