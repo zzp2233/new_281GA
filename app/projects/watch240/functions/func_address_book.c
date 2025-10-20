@@ -1479,13 +1479,30 @@ static void func_address_book_process(void)
             compo_picturebox_t* pic = compo_getobj_byid(COMPO_ID_COVER_PIC);
             if (address_book_cnt)
             {
+                // 保存当前滚动位置和焦点索引
+                u16 current_focus = f_book->listbox->focus_icon_idx;
+                s16 current_y = f_book->listbox->mcb->focus_y;
+
                 compo_listbox_set_visible(f_book->listbox, true);
                 compo_listbox_set(f_book->listbox, tbl_call_list, (address_book_cnt < 2) ? 2 : address_book_cnt);
                 compo_listbox_set_alike_icon(f_book->listbox, UI_BUF_I341001_11_CALL_CONTACTS_BIN);
-                compo_listbox_move_init_modify(f_book->listbox, 160, compo_listbox_gety_byidx(f_book->listbox, (address_book_cnt - 2 > 0) ? address_book_cnt - 2 : 1));
+
+                // 恢复滚动位置,而不是重置到顶部
+                if (current_focus < address_book_cnt)
+                {
+                    // 如果当前焦点索引仍然有效,恢复Y坐标和焦点
+                    f_book->listbox->mcb->focus_y = current_y;
+                    compo_listbox_set_focus_byidx(f_book->listbox, current_focus);
+                }
+                else
+                {
+                    // 如果当前焦点索引超出范围,才重新初始化位置
+                    compo_listbox_move_init_modify(f_book->listbox, 160, compo_listbox_gety_byidx(f_book->listbox, (address_book_cnt - 2 > 0) ? address_book_cnt - 2 : 1));
+                    compo_listbox_set_focus_byidx(f_book->listbox, 1);
+                }
+
                 compo_listbox_update_with_text_scroll_rst(f_book->listbox);
                 compo_listbox_set_bgimg(f_book->listbox, UI_BUF_I341001_28_SET_BG1_BIN);
-                compo_listbox_set_focus_byidx(f_book->listbox, 1);
                 compo_listbox_update(f_book->listbox);
             }
             else
