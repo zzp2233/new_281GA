@@ -1991,6 +1991,48 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_textbox_set(textbox,txt_buf);
 
             }
+            else if(sys_cb.cover_index == REMIND_SPORT_FULL_TIP || sys_cb.cover_index == REMIND_SPORT_BLE_TIP)
+            {
+                int textIndex = 0;
+                if(sys_cb.cover_index == REMIND_SPORT_FULL_TIP)
+                {
+                    textIndex = STR_STORAGE_FULL_TERMINATED;
+                }
+                else
+                {
+                    u8 sport_type = uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType());
+                    switch(ble_is_connect())
+                    {
+                        case 0: //ble断开
+                            if(sport_type == 1)
+                            {
+                                textIndex = STR_PHONE_DISCONNECT;
+                            }
+                            else
+                            {
+                                textIndex = STR_PHONE_DIS_DISTANCE;
+                            }
+                            break;
+                        case 1: //ble连接
+                            if(sport_type == 1)
+                            {
+                                textIndex = STR_PHONE_CONNECT;
+                            }
+                            else
+                            {
+                                textIndex = STR_PHONE_CONNECT_DISTANCE;
+                            }
+                            break;
+                    }
+                }
+                compo_textbox_t *textbox = compo_textbox_create(frm,strlen(i18n[textIndex]));
+                compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,200,320,180);
+                compo_textbox_set_multiline(textbox,true);
+                compo_textbox_set(textbox,i18n[textIndex]);
+                btn = compo_button_create_by_image(frm, UI_BUF_I341001_28_SET_CONFIRM_BIN);
+                compo_button_set_pos(btn,GUI_SCREEN_CENTER_X,346 + 80 / 2);
+                compo_setid(btn, COMPO_ID_BTN_OK);
+            }
             else
             {
                 if (sys_cb.cover_index == REMIND_COVER_HEALTH_SEDENTARY)
