@@ -9,6 +9,7 @@
 #include "ute_module_systemtime.h"
 #include "ute_module_sport.h"
 #include "ute_module_menstrualcycle.h"
+#include "ute_module_heart.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -2033,7 +2034,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             //msg
             compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN*3);
             compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y,
-                                       GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT);              //调整文本位置
+                                       340, GUI_SCREEN_HEIGHT);              //调整文本位置
             compo_textbox_set_multiline(txt_msg, true);
             compo_textbox_set(txt_msg, msg);
             area_t txt_leng = widget_text_get_area(txt_msg->txt);
@@ -4536,7 +4537,7 @@ static void msgbox_message(size_msg_t msg)
                 }
                 if (tick_check_expire(msg_cb->tick, 200))  //1s钟后才能手动退出弹窗
                 {
-                    msg_cb->hand_exit_flag =true;
+                    msg_cb->hand_exit_flag = true;
                 }
                 if(msg_cb->hand_exit_flag == false)
                 {
@@ -4563,6 +4564,15 @@ static void msgbox_message(size_msg_t msg)
             msg_cb->show = false;
             msg_enqueue(MSG_CHECK_LANGUAGE);//使用切换语言中断，重新刷新数据
             break;
+        case MSG_CTP_COVER:
+#if UTE_MODULE_COVER_DISPLAY_OFF_SUPPORT
+            if(msg_cb->msg_type == MSGBOX_MSG_TYPE_DETAIL && !sys_cb.gui_sleep_sta && uteModuleGuiCommonGetCoverDisplayOffSwitch() && uteModuleGuiCommonIsAllowHandGestureDisplayOff())
+            {
+                sys_cb.guioff_delay = 1; //100ms后进入休眠
+                sys_cb.sleep_delay = 1;
+            }
+#endif
+            break;
         default:
             evt_message(msg);
             break;
@@ -4575,7 +4585,10 @@ static void msgbox_process(void)
 {
     msg_cb_t *msg_cb = func_cb.msg_cb;
     u32 wid, hei;
-    reset_sleep_delay_all();
+    if (msg_cb->msg_type != MSGBOX_MSG_TYPE_DETAIL)
+    {
+        reset_sleep_delay_all();
+    }
     if (msg_cb->flag_animation)
     {
         if (tick_check_expire(msg_cb->tick, ANIMATION_TICK_EXPIRE))
