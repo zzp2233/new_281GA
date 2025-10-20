@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 德语(德国）
 *@author
-*@date   2025-10-18 20:52:52
+*@date   2025-10-20 14:23:03
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -567,6 +567,7 @@ const char * const i18n_de_rde[] =
     [STR_PERTILE_WINDOW_START] = "\x46\x72\x75\x63\x68\x74\x62\x61\x72\x65\x20\x50\x68\x61\x73\x65\x20\x42\x65\x67\x69\x6e\x6e\x00", // [551] Fruchtbare Phase Beginn
     [STR_PERTILE_WINDOW_END] = "\x46\x72\x75\x63\x68\x74\x62\x61\x72\x65\x20\x50\x68\x61\x73\x65\x20\x45\x6e\x64\x65\x00", // [552] Fruchtbare Phase Ende
     [STR_QUICK_REPLY] = "\x53\x63\x68\x6e\x65\x6c\x6c\x65\x20\x41\x6e\x74\x77\x6f\x72\x74\x00", // [553] Schnelle Antwort
+    [STR_MILE_H] = "\x6d\x65\x69\x6c\x65\x2f\x73\x74\x64\x00", // [554] meile/std
 };
 
 #endif

@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 英语(美国）
 *@author
-*@date   2025-10-18 20:52:50
+*@date   2025-10-20 14:22:59
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -567,6 +567,7 @@ const char * const i18n_en_rus[] =
     [STR_PERTILE_WINDOW_START] = "\x46\x65\x72\x74\x69\x6c\x65\x20\x57\x69\x6e\x64\x6f\x77\x20\x53\x74\x61\x72\x74\x00", // [551] Fertile Window Start
     [STR_PERTILE_WINDOW_END] = "\x46\x65\x72\x74\x69\x6c\x65\x20\x57\x69\x6e\x64\x6f\x77\x20\x45\x6e\x64\x00", // [552] Fertile Window End
     [STR_QUICK_REPLY] = "\x51\x75\x69\x63\x6b\x20\x52\x65\x70\x6c\x79\x00", // [553] Quick Reply
+    [STR_MILE_H] = "\x6d\x69\x6c\x65\x2f\x68\x00", // [554] mile/h
 };
 
 #endif

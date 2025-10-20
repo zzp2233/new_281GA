@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 意大利语(意大利）
 *@author
-*@date   2025-10-18 20:52:54
+*@date   2025-10-20 14:23:08
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -567,6 +567,7 @@ const char * const i18n_it_rit[] =
     [STR_PERTILE_WINDOW_START] = "\x49\x6e\x69\x7a\x69\x6f\x20\x70\x65\x72\x69\x6f\x64\x6f\x20\x66\x65\x72\x74\x69\x6c\x65\x00", // [551] Inizio periodo fertile
     [STR_PERTILE_WINDOW_END] = "\x46\x69\x6e\x65\x20\x70\x65\x72\x69\x6f\x64\x6f\x20\x66\x65\x72\x74\x69\x6c\x65\x00", // [552] Fine periodo fertile
     [STR_QUICK_REPLY] = "\x52\x69\x73\x70\x6f\x73\x74\x61\x20\x56\x65\x6c\x6f\x63\x65\x00", // [553] Risposta Veloce
+    [STR_MILE_H] = "\x6d\x69\x67\x6c\x69\x6f\x2f\x68\x00", // [554] miglio/h
 };
 
 #endif

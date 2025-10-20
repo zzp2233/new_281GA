@@ -434,12 +434,6 @@ compo_form_t *func_light_form_create(void)
 }
 static void func_light_disp_move_handle(void)
 {
-#if UTE_MODULE_POWER_SAVING_SUPPORT
-    if (uteModuleGuiCommonGetPowerSavingModeOpen())
-    {
-        return;
-    }
-#endif
     compo_picturebox_t *light_pic = compo_getobj_byid(COMPO_ID_LIGHT_PIC);
 
     f_light_t *f_light = (f_light_t *)func_cb.f_cb;
@@ -451,6 +445,32 @@ static void func_light_disp_move_handle(void)
         if (f_light->touch_flag)//触摸状态
         {
             s8 level_data = (dy/SPACING_COUNT) + f_light->level_old;
+            if (uteModuleGuiCommonGetPowerSavingModeOpen())
+            {
+                if (level_data > f_light->level_old)
+                {
+                    u8 msg_flag = msgbox((char *)"检测到省电模式已开启，点击确定将退出省电模式。", NULL, NULL, MSGBOX_MODE_BTN_YESNO, MSGBOX_MSG_TYPE_NONE);
+                    if (msg_flag == MSGBOX_RES_OK)
+                    {
+                        uteModuleGuiCommonSetPowerSavingModeOpen(false);
+                        level_data = f_light->level_old + 1;
+                        f_light->level_value = level_data;
+                        f_light->level_old = f_light->level_value;
+                        tft_bglight_set_level((uint8_t)level_data, false);
+                        compo_picturebox_cut(light_pic, (u8)f_light->level_value - 1, 5);
+                        return;
+                    }
+                    else
+                    {
+                        f_light->touch_flag = false;
+                        return;
+                    }
+                }
+                else
+                {
+                    return;
+                }
+            }
 
             if (level_data < 1)
             {

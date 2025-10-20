@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 印度尼西亚语(印度尼西亚）
 *@author
-*@date   2025-10-18 20:52:54
+*@date   2025-10-20 14:23:07
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -567,6 +567,7 @@ const char * const i18n_in_rid[] =
     [STR_PERTILE_WINDOW_START] = "\x41\x77\x61\x6c\x20\x4d\x61\x73\x61\x20\x53\x75\x62\x75\x72\x00", // [551] Awal Masa Subur
     [STR_PERTILE_WINDOW_END] = "\x41\x6b\x68\x69\x72\x20\x4d\x61\x73\x61\x20\x53\x75\x62\x75\x72\x00", // [552] Akhir Masa Subur
     [STR_QUICK_REPLY] = "\x42\x61\x6c\x61\x73\x61\x6e\x20\x43\x65\x70\x61\x74\x00", // [553] Balasan Cepat
+    [STR_MILE_H] = "\x6d\x69\x6c\x2f\x6a\x61\x6d\x00", // [554] mil/jam
 };
 
 #endif
