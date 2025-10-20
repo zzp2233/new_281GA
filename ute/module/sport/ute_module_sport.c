@@ -3967,9 +3967,11 @@ void uteModuleSportMoreSportsHeartDataHandler(void)
                 //空间不够自动停止运动
                 if (uteModuleSprotData.moreSportData.heartTotalCnt * 12 > (uteModuleSprotData.leftSpaceSize - 1024))//todo
                 {
-                    uteModuleSportStopMoreSportsMsgHandler();
+                    uteModuleSportStopMoreSports();
                     uteModuleSportSetMemoryFullType(FULL_TYPE_NOT_ENOUGH_ING);
-//                    uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORT_TIP_SCREEN_ID);
+
+                    sys_cb.cover_index = REMIND_SPORT_FULL_TIP;
+                    sys_cb.remind_tag = true;
                 }
             }
             else if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x02
@@ -3978,8 +3980,10 @@ void uteModuleSportMoreSportsHeartDataHandler(void)
                 UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"heartTotalCnt =%d %d", uteModuleSprotData.moreSportData.heartTotalCnt * 4, uteModuleSprotData.leftSpaceSize - 1024);
                 if (uteModuleSprotData.moreSportData.heartTotalCnt * 4 > (uteModuleSprotData.leftSpaceSize - 1024))//todo
                 {
-                    uteModuleSportStopMoreSportsMsgHandler();
+                    uteModuleSportStopMoreSports();
                     uteModuleSportSetMemoryFullType(FULL_TYPE_NOT_ENOUGH_ING);
+                    sys_cb.cover_index = REMIND_SPORT_FULL_TIP;
+                    sys_cb.remind_tag = true;
 //                    uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORT_TIP_SCREEN_ID);
                 }
             }
@@ -3987,8 +3991,10 @@ void uteModuleSportMoreSportsHeartDataHandler(void)
             {
                 if (uteModuleSprotData.moreSportData.heartTotalCnt > (uteModuleSprotData.leftSpaceSize - 1024))//todo
                 {
-                    uteModuleSportStopMoreSportsMsgHandler();
+                    uteModuleSportStopMoreSports();
                     uteModuleSportSetMemoryFullType(FULL_TYPE_NOT_ENOUGH_ING);
+                    sys_cb.cover_index = REMIND_SPORT_FULL_TIP;
+                    sys_cb.remind_tag = true;
 //                    uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORT_TIP_SCREEN_ID);
                 }
             }
