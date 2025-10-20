@@ -7999,6 +7999,7 @@ void uteModuleSportMoreSportsHeartWarningProcess(void)
                     sys_cb.remind_tag = true;
                     uteModuleHeartSetSportHeartWaringIsFristHasNotify(true);
                     warningSecond = 0;
+                    uteModuleHeartSetSportHeartWaringSecond(warningSecond);
                 }
                 else
                 {
@@ -8008,11 +8009,12 @@ void uteModuleSportMoreSportsHeartWarningProcess(void)
                         sys_cb.remind_tag = true;
                         uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
                         warningSecond = 0;
+                        uteModuleHeartSetSportHeartWaringSecond(warningSecond);
                     }
                 }
             }
         }
-        if(uteModuleHeartGetSportHeartWaringIsFristHasNotify())
+        if(uteModuleHeartGetSportHeartWaringIsFristHasNotify() && (sys_cb.cover_index != REMIND_HEART_WARING))
         {
             warningSecond++;
             uteModuleHeartSetSportHeartWaringSecond(warningSecond);
