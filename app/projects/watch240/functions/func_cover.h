@@ -36,6 +36,8 @@ enum
     REMIND_SPORT_KCAL_TARGET,    //卡路里目标达成
     REMIND_SPORT_DANST_TARGET,   //里程目标达成
     REMIND_HEART_WARING,         //心率预警
+    REMIND_SPORT_FULL_TIP,       //运动中空间不足提示
+    REMIND_SPORT_BLE_TIP,        //运动中蓝牙连接提示
 };
 
 /////消息弹窗界面

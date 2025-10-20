@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 印度尼西亚语(印度尼西亚）
 *@author
-*@date   2025-10-18 20:52:54
+*@date   2025-10-20 20:01:59
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -126,7 +126,7 @@ const char * const i18n_in_rid[] =
     [STR_HAZE] = "\x53\x6d\x6f\x67\x00", // [110] Smog
     [STR_KCAL] = "\x4b\x6b\x61\x6c\x00", // [111] Kkal
     [STR_KM] = "\x4b\x69\x6c\x6f\x6d\x65\x74\x65\x72\x00", // [112] Kilometer
-    [STR_MILE] = "\x4d\x69\x6c\x00", // [113] Mil
+    [STR_MILE] = "\x6d\x69\x6c\x00", // [113] mil
     [STR_HOUR] = "\x4a\x61\x6d\x00", // [114] Jam
     [STR_MIN] = "\x4d\x65\x6e\x69\x74\x00", // [115] Menit
     [STR_SEC] = "\x73\x00", // [116] s
@@ -215,7 +215,7 @@ const char * const i18n_in_rid[] =
     [STR_SPORT_ORDER] = "\x4b\x61\x6c\x69\x00", // [199] Kali
     [STR_PAUSE] = "\x4a\x65\x64\x61\x00", // [200] Jeda
     [STR_CLOSE] = "\x4f\x66\x66\x00", // [201] Off
-    [STR_MIN_JOINT] = "\x23\x23\x6d\x6e\x74\x00", // [202] ##mnt
+    [STR_MIN_JOINT] = "\x23\x23\x4d\x65\x6e\x69\x74\x00", // [202] ##Menit
     [STR_SECOND_JOINT] = "\x23\x23\x73\x65\x63\x00", // [203] ##sec
     [STR_ADD_CLOCK] = "\x54\x61\x6d\x62\x61\x68\x6b\x61\x6e\x20\x41\x6c\x61\x72\x6d\x00", // [204] Tambahkan Alarm
     [STR_TO_DAY] = "\x48\x61\x72\x69\x20\x69\x6e\x69\x00", // [205] Hari ini
@@ -567,6 +567,8 @@ const char * const i18n_in_rid[] =
     [STR_PERTILE_WINDOW_START] = "\x41\x77\x61\x6c\x20\x4d\x61\x73\x61\x20\x53\x75\x62\x75\x72\x00", // [551] Awal Masa Subur
     [STR_PERTILE_WINDOW_END] = "\x41\x6b\x68\x69\x72\x20\x4d\x61\x73\x61\x20\x53\x75\x62\x75\x72\x00", // [552] Akhir Masa Subur
     [STR_QUICK_REPLY] = "\x42\x61\x6c\x61\x73\x61\x6e\x20\x43\x65\x70\x61\x74\x00", // [553] Balasan Cepat
+    [STR_MILE_H] = "\x6d\x69\x6c\x2f\x6a\x61\x6d\x00", // [554] mil/jam
+    [STR_STORAGE_FULL_TERMINATED] = "\x50\x65\x6e\x79\x69\x6d\x70\x61\x6e\x61\x6e\x20\x70\x65\x6e\x75\x68\x2e\x20\x4c\x61\x74\x69\x68\x61\x6e\x20\x64\x69\x68\x65\x6e\x74\x69\x6b\x61\x6e\x20\x73\x65\x63\x61\x72\x61\x20\x6f\x74\x6f\x6d\x61\x74\x69\x73\x2e\x00", // [555] Penyimpanan penuh. Latihan dihentikan secara otomatis.
 };
 
 #endif

@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-18 20:52:49
+*@date   2025-10-20 20:01:47
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -257,7 +257,7 @@ enum
     STR_DO_DELAY_CLOCK, // 是否删除闹钟？
     STR_ADD_CLOCK_NO_MORE, // 当前添加闹钟个数已达上限
     STR_SYSTEM_SET, // 系统菜单
-    STR_UV, // 紫外线指数
+    STR_UV, // 紫外线
     STR_UV_VERY_WEAK, // 很弱
     STR_UV_WEAK, // 弱
     STR_UV_MODERATE, // 中等
@@ -468,7 +468,7 @@ enum
     STR_LAST_UPDATED, // 更新时间
     STR_DAYS_TO_PERIOD, // 距离月经期##天
     STR_DAYS_TO_FERTILE_WINDOWS, // 距离易孕期##天
-    STR_DAYS_TO_NEXT_PERIOD, // 距离下次月经期##天
+    STR_DAYS_TO_NEXT_PERIOD, // 距下次月经期##天
     STR_DAYS_TO_NEXT_FERTILE_WINDOW, // 距离下次易孕期##天
     STR_DAY, // 第##天
     STR_LONG_TIME_NO_UP, // 好久没有更新了
@@ -567,6 +567,8 @@ enum
     STR_PERTILE_WINDOW_START, // 易孕期开始
     STR_PERTILE_WINDOW_END, // 易孕期结束
     STR_QUICK_REPLY, // 快捷回复
+    STR_MILE_H, // 英里/小时
+    STR_STORAGE_FULL_TERMINATED, // 空间用尽，已自动结束运动。
 };
 
 extern const char * const *i18n;

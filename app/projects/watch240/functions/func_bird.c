@@ -576,6 +576,18 @@ static void func_bird_runing(void)
         bird->tick = tick_get();
         bird->bird_y_pos += bird->speed;
         bird->speed += BIRD_DOWN_ACC_V;
+
+        if(bird->bird_y_pos < BIRD_HEIGHT / 2)
+        {
+            bird->bird_y_pos = BIRD_HEIGHT / 2;
+            bird->speed = 0;
+        }
+
+        if(bird->bird_y_pos <= BIRD_HEIGHT / 2)
+        {
+            bird->status = BIRD_STATUS_BIRDOVER;
+        }
+
         if(bird->bird_y_pos >= GUI_SCREEN_HEIGHT)
         {
             bird->status = BIRD_STATUS_BIRDOVER;
@@ -1703,7 +1715,7 @@ static void func_bird_click(void)
     }
     else if (BIRD_STATUS_RUNING == bird->status)
     {
-        if(bird->bird_y_pos <= -BIRD_HEIGHT)
+        if(bird->bird_y_pos <= BIRD_HEIGHT / 2)
         {
             bird->speed = 0;
         }

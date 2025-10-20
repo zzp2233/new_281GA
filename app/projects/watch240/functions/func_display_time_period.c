@@ -33,7 +33,7 @@ typedef struct func_hour_format_t_
 static func_hour_format_t func_convert_to_12hour(s8 hour24)
 {
     // printf("time_apm%d\n",hour24);
-    u8 am_pm = (hour24 <= 12 && hour24) ? 2 : 1;    //1 PM, 2 AM
+    u8 am_pm = (hour24 < 12) ? 2 : 1;    //1 PM, 2 AM
     func_hour_format_t hour12;
     if(uteModuleSystemtime12HOn())
     {
