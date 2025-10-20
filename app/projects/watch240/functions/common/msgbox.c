@@ -4770,6 +4770,7 @@ static void msgbox_exit(void)
     compo_form_destroy(msg_cb->frm);
     func_free(msg_cb);
     func_cb.msg_cb = NULL;
+    sys_cb.cover_index = REMIND_COVER_NONE;
     uteDrvMotorStop();
 #if UTE_MODULE_LOCAL_RINGTONE_FIND_SUPPORT
     uteModuleLocalRingtoneStopRing();
