@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-18 20:52:49
+*@date   2025-10-20 14:22:57
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -567,6 +567,7 @@ enum
     STR_PERTILE_WINDOW_START, // 易孕期开始
     STR_PERTILE_WINDOW_END, // 易孕期结束
     STR_QUICK_REPLY, // 快捷回复
+    STR_MILE_H, // 英里/小时
 };
 
 extern const char * const *i18n;

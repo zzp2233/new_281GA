@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 西班牙(西班牙）
 *@author
-*@date   2025-10-18 20:52:53
+*@date   2025-10-20 14:23:04
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -567,6 +567,7 @@ const char * const i18n_es_res[] =
     [STR_PERTILE_WINDOW_START] = "\x49\x6e\x69\x63\x69\x6f\x20\x76\x65\x6e\x74\x61\x6e\x61\x20\x66\xc3\xa9\x72\x74\x69\x6c\x00", // [551] Inicio ventana fértil
     [STR_PERTILE_WINDOW_END] = "\x46\x69\x6e\x20\x76\x65\x6e\x74\x61\x6e\x61\x20\x66\xc3\xa9\x72\x74\x69\x6c\x00", // [552] Fin ventana fértil
     [STR_QUICK_REPLY] = "\x52\x65\x73\x70\x75\x65\x73\x74\x61\x20\x52\xc3\xa1\x70\x69\x64\x61\x00", // [553] Respuesta Rápida
+    [STR_MILE_H] = "\x6d\x69\x6c\x6c\x61\x2f\x68\x00", // [554] milla/h
 };
 
 #endif
