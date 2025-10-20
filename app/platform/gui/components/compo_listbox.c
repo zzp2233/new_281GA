@@ -591,7 +591,7 @@ void compo_listbox_update(compo_listbox_t *listbox)
                 extern void get_sport_history_uint(u8 i,char *txt);
                 u8 len = 0;
                 get_sport_history_uint(listbox->item_idx[i],text_box);
-                widget_set_location(listbox->item_text3[i], 80 + leng_size.wid + 10,36, 180, 46);
+                widget_set_location(listbox->item_text3[i], 75 + leng_size.wid + 10,36, 330 - (75 + leng_size.wid + 10), 46);
                 widget_set_align_center(listbox->item_text3[i], false);
                 widget_text_set(listbox->item_text3[i],text_box);
 

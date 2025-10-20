@@ -265,6 +265,7 @@ void uteModuleWatchOnlineUpateConfigFromFlash(void)
     {
         uteModuleWatchOnlineData.supportMultipleMaxCnt = addressCnt;
     }
+    uteModuleWatchOnlineData.isStartReceive = false;
 #if UTE_MODULE_WATCH_PHOTO_SUPPORT
     uteModuleWatchOnlineUpdatePhotoWatchInfo();
 #endif
