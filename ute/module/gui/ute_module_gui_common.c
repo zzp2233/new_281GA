@@ -784,6 +784,10 @@ uint16_t uteModuleGuiCommonGetTempScreenId(void)
         UTE_MODULE_LOG(UTE_LOG_GUI_LVL, "%s,UTE_MOUDLE_SCREENS_SPORTS_DETAIL_ID", __func__);
         return UTE_MOUDLE_SCREENS_SPORTS_DETAIL_ID;
     }
+    else if (uteModuleWatchOnlinegetIsStartReceive())
+    {
+        return UTE_MOUDLE_SCREENS_SYNC_WATCH_ONLINE_ID;
+    }
     if (uteModuleGuiCommonData.lastScreenId != UTE_MOUDLE_SCREENS_SCREEN_SAVER_ID)
     {
         UTE_MODULE_LOG(UTE_LOG_GUI_LVL, "%s,pTempUIConfig->screenId=%d", __func__, uteModuleGuiCommonData.lastScreenId);
