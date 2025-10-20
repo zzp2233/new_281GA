@@ -144,9 +144,14 @@ compo_form_t *func_sport_sub_set_main_form_create(void)
     {
         case SPORT_TARGET_DISTANCE_SET:
         {
-            int dans_t = uteModuleSportTargetGetDistanceGoal() / 1000;
-            int dans_s = (uteModuleSportTargetGetDistanceGoal() % 1000 / 100);
-            snprintf(txt_buf,sizeof(txt_buf),"%d.%d%s",dans_t,dans_s,i18n[STR_KM]);
+            int distance = uteModuleSportTargetGetDistanceGoal();
+            if(uteModuleSystemtimeGetDistanceMiType())//英里
+            {
+                distance = (int)((float)distance *0.6213712f);
+            }
+            uint8_t dans_t = distance / 1000;
+            uint8_t dans_s = (distance % 1000 / 100);
+            snprintf(txt_buf,sizeof(txt_buf),"%d.%d%s",dans_t,dans_s,uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KM]);
         }
         break;
         case SPORT_TARGET_TIME_SET:
