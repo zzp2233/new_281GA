@@ -20,30 +20,30 @@
 /*! 消息推送类型表 zn.zeng, 2021-08-25  */
 enum
 {
-    MSG_CALL   = 0x00,
-    MSG_QQ     = 0x01,
-    MSG_WECHAT = 0x02,
-    MSG_MMS    = 0x03,
-    MSG_OTHER = 0x04,
-    MSG_Facebook =0x05,
-    MSG_Twitter =0x06,
-    MSG_WhatsApp =0x07,
-    MSG_Skype =0x08,
-    MSG_FacebookMessenger=0x09,
-    MSG_Hangouts =0x0A,
-    MSG_Line =0x0B,
-    MSG_Linkedin =0x0c,
-    MSG_Instagram =0x0d,
-    MSG_Viber =0x0e,
-    MSG_KakaoTalk =0x0F,
-    MSG_VKontakte =0x10,
-    MSG_Snapchat =0x11,
-    MSG_Googleplus =0x12,
-    MSG_Gmail =0x13,
-    MSG_Flickr =0x14,
-    MSG_Tumblr =0x15,
-    MSG_Pinterest =0x16,
-    MSG_YouTube =0x17,
+    MSG_CALL   = 0x00,//来电提醒
+    MSG_QQ     = 0x01,//QQ
+    MSG_WECHAT = 0x02,//微信
+    MSG_MMS    = 0x03,//短信提醒
+    MSG_OTHER = 0x04,//其他提醒
+    MSG_Facebook =0x05,//Facebook
+    MSG_Twitter =0x06,//Twitter
+    MSG_WhatsApp =0x07,//WhatsApp
+    MSG_Skype =0x08,//Skype
+    MSG_FacebookMessenger=0x09,//Facebook  Messenger
+    MSG_Hangouts =0x0A,//Hangouts
+    MSG_Line =0x0B,//Line
+    MSG_Linkedin =0x0c,//Linked in
+    MSG_Instagram =0x0d,//Instagram
+    MSG_Viber =0x0e,//Viber
+    MSG_KakaoTalk =0x0F,//KakaoTalk
+    MSG_VKontakte =0x10,//VKontakte
+    MSG_Snapchat =0x11,//Snapchat
+    MSG_Googleplus =0x12,//Google plus
+    MSG_Gmail =0x13,//Gmail
+    MSG_Flickr =0x14,//Flickr
+    MSG_Tumblr =0x15,//Tumblr
+    MSG_Pinterest =0x16,//Pinterest
+    MSG_YouTube =0x17,//YouTube
     MSG_Telegram = 0x18,
     MSG_Truecaller =0x19,
     MSG_Paytm =0x1A,
@@ -65,7 +65,6 @@ enum
     MSG_DailyHunt =0x29,
     MSG_Inshorts =0x2a,
     MSG_BookMyShow =0x2b,
-
     MSG_Calendar =0x2c,
     MSG_JioTv =0x2d,
     MSG_MakeMyTrip =0x2e,
@@ -74,7 +73,6 @@ enum
     MSG_ReflexApp =0x31,
     MSG_Uber =0x32,
     MSG_YTMusic =0x33,
-
     //add 2022-11-22
     MSG_WhatsApp_Business =0x34,
     MSG_Dunzo  =0x35,
@@ -86,19 +84,49 @@ enum
     MSG_TitanSmartWorld =0x3B,
     MSG_Slack =0x3C,
     MSG_Spotify =0x3D,
+    MSG_Okru = 0x3E,
+    MSG_Yandex = 0x3F,
+    //2024/01/31 add
+    MSG_Magalu = 0x40,
+    MSG_Americanas = 0x41,
+    MSG_Enjoei = 0x42,
+    MSG_Aliexpress = 0x43,
+    MSG_Shopee = 0x44,
+    MSG_TikTok = 0x45,
+    MSG_99_taxi = 0x46,
+    MSG_Ifood =  0x47,
+    MSG_Mercado_livre = 0x48,
+    MSG_Alarm = 0x49,
+    MSG_Technos_Connect = 0x4A,
+    MSG_Nubank = 0x4B,
+    MSG_Bradesco = 0x4C,
+    MSG_Itau = 0x4D,
+    MSG_Banco_do_brasil = 0x4E,
+    MSG_Correios = 0x4F,
+    MSG_Banco_inter = 0x50,
+    MSG_Caixa_economica = 0x51,
+    MSG_Neon = 0x52,
+    MSG_Santander = 0x53,
+    MSG_Next = 0x54,
+    MSG_Google_calendar = 0x55,
+    MSG_Shein = 0x56,
+    MSG_Google_task = 0x57,
+    MSG_Microsoft_to_do = 0x58,
+    MSG_TickTick = 0x59,
+    MSG_Todoist = 0x5A,
 #endif
     MSG_MAX_CNT,
 };
 /*! ancs ios app id zn.zeng, 2021-11-18  */
 #define APP_ID_SMS "MobileSMS"
-#define APP_ID_QQ ".mqq"
-#define APP_ID_WECHAT ".tencent.xin"
+#define APP_ID_QQ "com.tencent.mqq"
+#define APP_ID_WECHAT "com.tencent.xin"
 #define APP_ID_CALL "mobilephone"
 #define APP_ID_FACEBOOK "Facebook"
 #define APP_ID_TWITTER "Tweetie"
 #define APP_ID_WHATSAPP "WhatsApp"
 #define APP_ID_MESSENGER "facebook.Messenger"
-#define APP_ID_SKYPE "tomskype"
+#define APP_ID_SKYPE "com.skype.skype"
 #define APP_ID_SKYPE_FOREGN "skype"
 #define APP_ID_HANGOUTS "hangouts"
 #define APP_ID_LINE "line"
@@ -127,6 +155,8 @@ enum
 //#define APP_ID_MicrosoftTeams "microsoft.skype.teams"
 
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
+#define APP_ID_OK_ru                         "OK.ru"
+#define APP_ID_Yandex                        "Yandex"
 #define APP_ID_imo0                          "babypenguin.imo"
 #define APP_ID_imo1                          "babypenguin.imolive"
 #define APP_ID_MicrosoftTeams                "microsoft.skype.teams"
@@ -166,6 +196,35 @@ enum
 #define APP_ID_TitanSmartWorld               "titan.smartworld"   //ios：com.titan.smartworld  安卓：com.titan.smartworld
 #define APP_ID_Slack                         "tinyspeck.chatlyio" //ios：com.tinyspeck.chatlyio，安卓：com.Slack
 #define APP_ID_Spotify                       "spotify.client"  //ios：com.spotify.client 安卓：com.spotify.music
+#define APP_ID_IOSMAIL                       "apple.mobilemail"  //ios：com.apple.mobilemail 安卓：仅限iOS
+//2024/01/31 add
+#define APP_ID_Magalu                        "br.com.magazineluiza"
+#define APP_ID_Americanas                    "com.b2winc.Americanas"
+#define APP_ID_Enjoei                        "com.enjoei.enjoei"
+#define APP_ID_Aliexpress                    "com.alibaba.iAliexpress"
+#define APP_ID_Shopee                        "com.beeasy.shopee.br"
+#define APP_ID_TikTok                        "com.zhiliaoapp.musically"
+#define APP_ID_99_taxi                       "com.99taxis"
+#define APP_ID_Ifood                         "br.com.brainweb.ifood"
+#define APP_ID_Mercado_livre                 "com.3mosquitos.MercadoLibre"
+#define APP_ID_Alarm                         "com.apple.alarm"
+#define APP_ID_Technos_Connect               "br.com.grupotechnos.technosmultidevice"
+#define APP_ID_Nubank                        "com.nu.iphone"
+#define APP_ID_Bradesco                      "br.com.bradescora.app"
+#define APP_ID_Itau                          "com.itau.iphone.varejo"
+#define APP_ID_Banco_do_brasil               "com.bb.bbapp"
+#define APP_ID_Correios                      "br.com.correios.PreAtendimento"
+#define APP_ID_Banco_inter                   "br.com.intermedium"
+#define APP_ID_Caixa_economica               "br.gov.caixa.CAIXA"
+#define APP_ID_Neon                          "br.com.Neon"
+#define APP_ID_Santander                     "br.com.santander.minhacontapf"
+#define APP_ID_Next                          "br.com.bradesco.next"
+#define APP_ID_Google_calendar               "com.google.calendar"
+#define APP_ID_Shein                         "zzkko.com.ZZKKO"
+#define APP_ID_Google_task                   "com.google.tasks"
+#define APP_ID_Microsoft_to_do               "com.microsoft.to-do"
+#define APP_ID_TickTick                      "com.TickTick.task"
+#define APP_ID_Todoist                       "com.todoist.ios"
 #endif
 
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -246,6 +305,40 @@ enum
 #define ANCS_OPEN_TITANSMARTWORLD 0x08
 #define ANCS_OPEN_SLACK 0x10
 #define ANCS_OPEN_SPOTIFY 0x20
+#define ANCS_OPEN_OKRU               0x40
+#define ANCS_OPEN_YANDEX             0x80
+
+//ancsAdditionalOpenFlag[9]
+#define ANCS_OPEN_MAGALU             0x01
+#define ANCS_OPEN_AMERICANAS         0x02
+#define ANCS_OPEN_ENJOEI             0x04
+#define ANCS_OPEN_ALIEXPRESS         0x08
+#define ANCS_OPEN_SHOPEE             0x10
+#define ANCS_OPEN_TIKTOK             0x20
+#define ANCS_OPEN_99_TAXI            0x40
+#define ANCS_OPEN_IFOOD              0x80
+//ancsAdditionalOpenFlag[8]
+#define ANCS_OPEN_MERCADO_LIVRE      0x01
+#define ANCS_OPEN_ALARM              0x02
+#define ANCS_OPEN_TECHNOS_CONNECT    0x04
+#define ANCS_OPEN_NUBANK             0x08
+#define ANCS_OPEN_BRADESCO           0x10
+#define ANCS_OPEN_ITAU               0x20
+#define ANCS_OPEN_BANCO_DO_BRASIL    0x40
+#define ANCS_OPEN_CORREIOS           0x80
+//ancsAdditionalOpenFlag[7]
+#define ANCS_OPEN_BANCO_INTER        0x01
+#define ANCS_OPEN_CAIXA_ECONOMICA    0x02
+#define ANCS_OPEN_NEON               0x04
+#define ANCS_OPEN_SANTANDER          0x08
+#define ANCS_OPEN_NEXT               0x10
+#define ANCS_OPEN_GOOGLE_CALENDAR    0x20
+#define ANCS_OPEN_SHEIN              0x40
+#define ANCS_OPEN_GOOGLE_TASK        0x80
+//ancsAdditionalOpenFlag[6]
+#define ANCS_OPEN_MICROSOFT_TO_DO    0x01
+#define ANCS_OPEN_TICKTICK           0x02
+#define ANCS_OPEN_TODOIST            0x04
 
 #else
 enum

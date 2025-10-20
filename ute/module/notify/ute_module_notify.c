@@ -704,12 +704,12 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
                 {
                     uteModuleNotifyData.ancsHasOpen = true;
                 }
+#endif
                 if(sys_cb.ancs_missed_call) //未接来电不提醒
                 {
                     sys_cb.ancs_missed_call = false;
                     uteModuleNotifyData.ancsHasOpen = false;
                 }
-#endif
                 uteModuleNotifyData.currNotify.type =MSG_CALL;
             }
             else if(strstr((const char*)buff,APP_ID_QQ))// qq
@@ -1548,7 +1548,332 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
                 uteModuleNotifyData.currNotify.type =MSG_Spotify;
             }
 #endif
+#if SOCIAL_APP_OKRU_SUPPORT
+            else if(strstr((const char*)buff,APP_ID_OK_ru))//APP_ID_Spotify
+            {
+                if(ANCS_OPEN_OKRU &uteModuleNotifyData.ancsAdditionalOpenFlag[10])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[10] = ANCS_OPEN_OKRU;
+                    uteModuleNotifyData.ancsHasOpen = true;
 
+                }
+                uteModuleNotifyData.currNotify.type =MSG_Okru;
+            }
+#endif
+#if SOCIAL_APP_YANDEX_SUPPORT
+            else if(strstr((const char*)buff,APP_ID_Yandex))//APP_ID_Spotify
+            {
+                if(ANCS_OPEN_YANDEX &uteModuleNotifyData.ancsAdditionalOpenFlag[10])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[10] = ANCS_OPEN_YANDEX;
+                    uteModuleNotifyData.ancsHasOpen = true;
+
+                }
+                uteModuleNotifyData.currNotify.type =MSG_Yandex;
+            }
+#endif
+#if SOCIAL_APP_MAGALU_SUPPORT
+            else if(strstr((const char*)buff,APP_ID_Magalu))//APP_ID_Spotify
+            {
+                if(ANCS_OPEN_MAGALU &uteModuleNotifyData.ancsAdditionalOpenFlag[9])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[9] = ANCS_OPEN_MAGALU;
+                    uteModuleNotifyData.ancsHasOpen = true;
+
+                }
+                uteModuleNotifyData.currNotify.type =MSG_Magalu;
+            }
+#endif
+#if SOCIAL_APP_AMERICANAS_SUPPORT
+            else if(strstr((const char*)buff,APP_ID_Americanas))//APP_ID_Spotify
+            {
+                if(ANCS_OPEN_AMERICANAS &uteModuleNotifyData.ancsAdditionalOpenFlag[9])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[9] = ANCS_OPEN_AMERICANAS;
+                    uteModuleNotifyData.ancsHasOpen = true;
+
+                }
+                uteModuleNotifyData.currNotify.type =MSG_Americanas;
+            }
+#endif
+#if SOCIAL_APP_ENJOEI_SUPPORT
+            else if(strstr((const char*)buff,APP_ID_Enjoei))//APP_ID_Spotify
+            {
+                if(ANCS_OPEN_ENJOEI &uteModuleNotifyData.ancsAdditionalOpenFlag[9])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[9] = ANCS_OPEN_ENJOEI;
+                    uteModuleNotifyData.ancsHasOpen = true;
+
+                }
+                uteModuleNotifyData.currNotify.type =MSG_Enjoei;
+            }
+#endif
+#if SOCIAL_APP_ALIEXPRESS_SUPPORT
+            else if(strstr((const char*)buff,APP_ID_Aliexpress))
+            {
+                if(ANCS_OPEN_ALIEXPRESS &uteModuleNotifyData.ancsAdditionalOpenFlag[9])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[9] = ANCS_OPEN_ALIEXPRESS;
+                    uteModuleNotifyData.ancsHasOpen = true;
+
+                }
+                uteModuleNotifyData.currNotify.type =MSG_Aliexpress;
+            }
+#endif
+#if SOCIAL_APP_SHOPEE_SUPPORT
+            else if(strstr((const char*)buff,APP_ID_Shopee))
+            {
+                if(ANCS_OPEN_SHOPEE &uteModuleNotifyData.ancsAdditionalOpenFlag[9])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[9] = ANCS_OPEN_SHOPEE;
+                    uteModuleNotifyData.ancsHasOpen = true;
+
+                }
+                uteModuleNotifyData.currNotify.type =MSG_Shopee;
+            }
+#endif
+#if SOCIAL_APP_TIKTOK_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_TikTok))
+            {
+                if (ANCS_OPEN_TIKTOK & uteModuleNotifyData.ancsAdditionalOpenFlag[9])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[9] = ANCS_OPEN_TIKTOK;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_TikTok;
+            }
+#endif
+#if SOCIAL_APP_99_TAXI_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_99_taxi))
+            {
+                if (ANCS_OPEN_99_TAXI & uteModuleNotifyData.ancsAdditionalOpenFlag[9])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[9] = ANCS_OPEN_99_TAXI;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_99_taxi;
+            }
+#endif
+#if SOCIAL_APP_IFOOD_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Ifood))
+            {
+                if (ANCS_OPEN_IFOOD & uteModuleNotifyData.ancsAdditionalOpenFlag[9])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[9] = ANCS_OPEN_IFOOD;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Ifood;
+            }
+#endif
+#if SOCIAL_APP_MERCADO_LIVRE_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Mercado_livre))
+            {
+                if (ANCS_OPEN_MERCADO_LIVRE & uteModuleNotifyData.ancsAdditionalOpenFlag[8])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[8] = ANCS_OPEN_MERCADO_LIVRE;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Mercado_livre;
+            }
+#endif
+#if SOCIAL_APP_ALARM_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Alarm))
+            {
+                if (ANCS_OPEN_ALARM & uteModuleNotifyData.ancsAdditionalOpenFlag[8])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[8] = ANCS_OPEN_ALARM;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Alarm;
+            }
+#endif
+#if SOCIAL_APP_TECHNOS_CONNECT_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Technos_Connect))
+            {
+                if (ANCS_OPEN_TECHNOS_CONNECT & uteModuleNotifyData.ancsAdditionalOpenFlag[8])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[8] = ANCS_OPEN_TECHNOS_CONNECT;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Technos_Connect;
+            }
+#endif
+#if SOCIAL_APP_NUBANK_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Nubank))
+            {
+                if (ANCS_OPEN_NUBANK & uteModuleNotifyData.ancsAdditionalOpenFlag[8])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[8] = ANCS_OPEN_NUBANK;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Nubank;
+            }
+#endif
+#if SOCIAL_APP_BRADESCO_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Bradesco))
+            {
+                if (ANCS_OPEN_BRADESCO & uteModuleNotifyData.ancsAdditionalOpenFlag[8])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[8] = ANCS_OPEN_BRADESCO;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Bradesco;
+            }
+#endif
+#if SOCIAL_APP_ITAU_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Itau))
+            {
+                if (ANCS_OPEN_ITAU & uteModuleNotifyData.ancsAdditionalOpenFlag[8])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[8] = ANCS_OPEN_ITAU;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Itau;
+            }
+#endif
+#if SOCIAL_APP_BANCO_DO_BRASIL_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Banco_do_brasil))
+            {
+                if (ANCS_OPEN_BANCO_DO_BRASIL & uteModuleNotifyData.ancsAdditionalOpenFlag[8])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[8] = ANCS_OPEN_BANCO_DO_BRASIL;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Banco_do_brasil;
+            }
+#endif
+#if SOCIAL_APP_CORREIOS_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Correios))
+            {
+                if (ANCS_OPEN_CORREIOS & uteModuleNotifyData.ancsAdditionalOpenFlag[8])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[8] = ANCS_OPEN_CORREIOS;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Correios;
+            }
+#endif
+#if SOCIAL_APP_BANCO_INTER_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Banco_inter))
+            {
+                if (ANCS_OPEN_BANCO_INTER & uteModuleNotifyData.ancsAdditionalOpenFlag[7])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[7] = ANCS_OPEN_BANCO_INTER;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Banco_inter;
+            }
+#endif
+#if SOCIAL_APP_CAIXA_ECONOMICA_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Caixa_economica))
+            {
+                if (ANCS_OPEN_CAIXA_ECONOMICA & uteModuleNotifyData.ancsAdditionalOpenFlag[7])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[7] = ANCS_OPEN_CAIXA_ECONOMICA;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Caixa_economica;
+            }
+#endif
+#if SOCIAL_APP_NEON_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Neon))
+            {
+                if (ANCS_OPEN_NEON & uteModuleNotifyData.ancsAdditionalOpenFlag[7])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[7] = ANCS_OPEN_NEON;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Neon;
+            }
+#endif
+#if SOCIAL_APP_SANTANDER_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Santander))
+            {
+                if (ANCS_OPEN_SANTANDER & uteModuleNotifyData.ancsAdditionalOpenFlag[7])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[7] = ANCS_OPEN_SANTANDER;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Santander;
+            }
+#endif
+#if SOCIAL_APP_NEXT_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Next))
+            {
+                if (ANCS_OPEN_NEXT & uteModuleNotifyData.ancsAdditionalOpenFlag[7])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[7] = ANCS_OPEN_NEXT;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Next;
+            }
+#endif
+#if SOCIAL_APP_GOOGLE_CALENDAR_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Google_calendar))
+            {
+                if (ANCS_OPEN_GOOGLE_CALENDAR & uteModuleNotifyData.ancsAdditionalOpenFlag[7])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[7] = ANCS_OPEN_GOOGLE_CALENDAR;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Google_calendar;
+            }
+#endif
+#if SOCIAL_APP_SHEIN_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Shein))
+            {
+                if (ANCS_OPEN_SHEIN & uteModuleNotifyData.ancsAdditionalOpenFlag[7])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[7] = ANCS_OPEN_SHEIN;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Shein;
+            }
+#endif
+#if SOCIAL_APP_GOOGLE_TASK_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Google_task))
+            {
+                if (ANCS_OPEN_GOOGLE_TASK & uteModuleNotifyData.ancsAdditionalOpenFlag[7])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[7] = ANCS_OPEN_GOOGLE_TASK;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Google_task;
+            }
+#endif
+#if SOCIAL_APP_MICROSOFT_TO_DO_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Microsoft_to_do))
+            {
+                if (ANCS_OPEN_MICROSOFT_TO_DO & uteModuleNotifyData.ancsAdditionalOpenFlag[6])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[6] = ANCS_OPEN_MICROSOFT_TO_DO;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Microsoft_to_do;
+            }
+#endif
+#if SOCIAL_APP_TICKTICK_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_TickTick))
+            {
+                if (ANCS_OPEN_TICKTICK & uteModuleNotifyData.ancsAdditionalOpenFlag[6])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[6] = ANCS_OPEN_TICKTICK;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_TickTick;
+            }
+#endif
+#if SOCIAL_APP_TODOIST_SUPPORT
+            else if (strstr((const char *)buff, APP_ID_Todoist))
+            {
+                if (ANCS_OPEN_TODOIST & uteModuleNotifyData.ancsAdditionalOpenFlag[6])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[6] = ANCS_OPEN_TODOIST;
+                    uteModuleNotifyData.ancsHasOpen = true;
+                }
+                uteModuleNotifyData.currNotify.type = MSG_Todoist;
+            }
+#endif
             else
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
