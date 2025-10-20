@@ -647,6 +647,8 @@ static void func_sub_sos_process(void)
                 }
                 else
                 {
+                    snprintf(buf, sizeof(buf), "%d", f_sos->Countdown);
+                    compo_textbox_set(txt, buf);
                     func_sub_sos_dial();
                     uteDrvMotorStart(500, 500, 1);
                 }
