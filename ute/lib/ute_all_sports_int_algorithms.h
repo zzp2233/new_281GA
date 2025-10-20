@@ -143,10 +143,53 @@ typedef enum
     SPORT_TYPE_BUNGEE_JUMPING      =0x71, //蹦极
     SPORT_TYPE_LONGJUMP            =0x72, //跳远
     SPORT_TYPE_MARATHON            =0x73, //马拉松
-//    SPORT_TYPE_FLEXIBILITY_TRAINING  =0x74, //灵活性训练116
-//    SPORT_TYPE_AEROBICS              =0x75, //有氧运动117
-//    SPORT_TYPE_SIDEPLANK             =0x75, //侧板118
-//    SPORT_TYPE_MIXED_CARDIO          =0x76, //混合有氧运动119
+
+    SPORT_TYPE_BELLY_DANCE         =0x78, //肚皮舞
+    SPORT_TYPE_BILLIARDS           =0x7A, //台球
+    SPORT_TYPE_CROSS_COUNTRY_SKIING =0x7C, //越野滑雪
+    SPORT_TYPE_TUG_OF_WAR          =0x7D, //拔河
+
+    SPORT_TYPE_FLY_A_KITE          =0x83, //放风筝
+    SPORT_TYPE_GATE_BALL           =0x84, //门球
+    SPORT_TYPE_JAZZ                =0x87, //爵士舞
+    SPORT_TYPE_JET_FOOTBALL        =0x88, //藤球
+
+    SPORT_TYPE_RACING_CAR          =0x92, //赛车
+    SPORT_TYPE_SNOW_CAR            =0x94, //雪车
+    SPORT_TYPE_SQUARE_DANCE        =0x95, //广场舞
+    SPORT_TYPE_TRIATHLON           =0x97, //铁人三项
+    SPORT_TYPE_WEIGHTLIFTING       =0x9B, //举重
+    SPORT_TYPE_SOCIAL_DANCE        =0x9D, //社交舞
+
+    SPORT_TYPE_WATER_BALLOON       =0xA0, //水球
+    SPORT_TYPE_PARAGLIDER          =0xA4, //滑翔伞
+
+    SPORT_TYPE_STAIR_CLIMBING_MACHINE =0xB5, //爬楼机
+    SPORT_TYPE_ZUMBA_DANCE            =0xBE, //尊巴
+
+    SPORT_TYPE_SLED                =0xD4, //雪橇
+
+    SPORT_TYPE_FREE_EXERCISE       =0xE0, //自由体操
+    SPORT_TYPE_INDOOR_FITNESS      =0xE1, //室内健身
+    SPORT_TYPE_SOFT_TRAINING       =0xE2, //柔韧训练
+    SPORT_TYPE_STEPPING_TRAINING   =0xE3, //踏步训练
+    SPORT_TYPE_DUMBBELL_TRAINING   =0xE4, //哑铃训练
+    SPORT_TYPE_BARBELL_TRAINING    =0xE5, //杠铃训练
+    SPORT_TYPE_DEADLIFT            =0xE6, //硬拉
+    SPORT_TYPE_POPPY_JUMP          =0xE7, //波比跳
+    SPORT_TYPE_UPPER_BODY          =0xE8, //上肢训练
+    SPORT_TYPE_LOWER_TRAINING      =0xE9, //下肢训练
+    SPORT_TYPE_BACK_TRAINING       =0xEA, //背部训练
+    SPORT_TYPE_ATV                 =0xEB, //沙滩车
+    SPORT_TYPE_RACKETS             =0xEC, //墙球
+    SPORT_TYPE_OUTDOOR_FOOTBALL    =0xED, //户外足球
+    SPORT_TYPE_SNOWMOBILE          =0xEE, //雪地摩托
+    SPORT_TYPE_SKI_BOARD           =0xEF, //滑雪板
+
+    SPORT_TYPE_KABABDDI            =0xF0, //卡巴迪
+    SPORT_TYPE_FOOT_KICKBOXING     =0xF1, //踢拳
+    SPORT_TYPE_THAI_BOXING         =0xF2, //泰拳
+
 #if UTE_MODULE_SCREENS_WORKOUTS_LIST_SUPPORT
     SPORT_TYPE_OTHER               =0xFD, //其他，判断此类型，跳转到其他界面
 #endif

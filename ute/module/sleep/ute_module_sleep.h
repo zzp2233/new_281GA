@@ -1,6 +1,6 @@
 /**
 *@file
-*@brief        Ë¯Ãß
+*@brief        ç¡çœ 
 *@details
 *@author       zn.zeng
 *@date       2021-10-25
@@ -20,16 +20,16 @@
 #if UTE_MODULE_CYWEE_MOTION_SUPPORT
 #include "ute_module_CyweeMotion_inactivity.h"
 #endif
-/*! Ë¯ÃßÊı¾İ±£´æÄ¿Â¼ zn.zeng, 2021-10-26  */
+/*! ç¡çœ æ•°æ®ä¿å­˜ç›®å½• zn.zeng, 2021-10-26  */
 #define UTE_MODULE_FILESYSTEM_SLEEP_DIR "sleep"
-/*!±£´æË¯Ãß²ÉÑùÔ­Ê¼Êı¾İ zn.zeng, 2021-12-29  */
+/*!ä¿å­˜ç¡çœ é‡‡æ ·åŸå§‹æ•°æ® zn.zeng, 2021-12-29  */
 #define UTE_MODULE_FILESYSTEM_LOG_SLEEP_SAMPLE_DATA  "log/sleepSampleData"
 
 #define UTE_MODULE_FILESYSTEM_LOG_SLEEP_DEBUG_DATA_DIR  "log/sleepDebug"
 
 #define UTE_MODULE_FILESYSTEM_SLEEP_TMP_DATA  "log/sleepTmpData"
 #if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
-/*!Í¬²½Ê±¼ä*/
+/*!åŒæ­¥æ—¶é—´*/
 #define UTE_MODULE_FILESYSTEM_SYSTEMPARM_SLEEP_SYNC_TIME_INFO "systemparam/sleepSyncTime"
 #endif
 typedef struct
@@ -75,7 +75,7 @@ typedef struct
 } ute_module_sleep_nap_data_t;
 typedef struct
 {
-    ute_module_sleep_nap_data_t data[UTE_SLEEP_NAP_DATA_DISPLAY_MAX_RECORD];  //×î´ó24¶ÎĞ¡Ë¯
+    ute_module_sleep_nap_data_t data[UTE_SLEEP_NAP_DATA_DISPLAY_MAX_RECORD];  //æœ€å¤§24æ®µå°ç¡
     uint8_t recordCnt;
 } ute_module_sleep_nap_display_data_t;
 void uteModuleSleepAnalysis(uteCwmSleepOnceData_t uteCwmSleepOnceData,bool isSleepMode);
