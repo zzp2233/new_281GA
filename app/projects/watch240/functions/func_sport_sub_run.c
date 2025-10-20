@@ -3569,6 +3569,10 @@ static void func_sport_sub_run_init(void)
     {
         sport_run_page = false;
     }
+    if(sport_start_flag == false)///是否正常进入运动
+    {
+        sport_start_flag = true;
+    }
     u8 sport_type = uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType());
     switch(sport_type)
     {
@@ -3602,6 +3606,10 @@ static void func_sport_sub_run_init(void)
 }
 static void func_sport_sub_run_exit_data(void)
 {
+    if(sport_start_flag == false)
+    {
+        uteModuleGuiCommonDisplayOffAllowGoBack(true);
+    }
     printf("czh line %d,func %s\n",__LINE__,__func__);
 }
 
