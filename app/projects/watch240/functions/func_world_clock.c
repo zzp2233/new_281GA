@@ -274,11 +274,11 @@ compo_form_t *func_world_clock_date_create(void)
         memset(str_buff,0,sizeof(str_buff));
         if(hour_temp >= 0 || (hour_temp == 0 && time_temp > 0))
         {
-            snprintf(str_buff,sizeof(str_buff),"+%d%s%d%s",hour_temp,i18n[STR_HOUR],time_temp,i18n[STR_MINUTE]);
+            snprintf(str_buff,sizeof(str_buff),"+%d%s%d%s",hour_temp,i18n[STR_HOUR1],time_temp,i18n[STR_MINUTE]);
         }
         else
         {
-            snprintf(str_buff,sizeof(str_buff),"%d%s%d%s", hour_temp,i18n[STR_HOUR],time_temp,i18n[STR_MINUTE]);
+            snprintf(str_buff,sizeof(str_buff),"%d%s%d%s", hour_temp,i18n[STR_HOUR1],time_temp,i18n[STR_MINUTE]);
         }
         compo_cardbox_text_set(cardbox,3,str_buff);
         widget_text_set_right_align(cardbox->text[3],true);

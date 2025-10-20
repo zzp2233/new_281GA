@@ -245,6 +245,8 @@ const f_cover_remind_item_t tbl_cover_remind_item[] =
     [REMIND_SPORT_LAST_SPEED]      = {UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN,     STR_PACE_IN_LAST,          22 + 130,        GUI_SCREEN_HEIGHT*5/6,      318},
     [REMIND_SPORT_LAST_KCAL]      = {UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN,     STR_LAST_HOUR_BURN,          22 + 130,        GUI_SCREEN_HEIGHT*5/6,      318},
     [REMIND_HEART_WARING]     = {NULL,                                   STR_NULL,                 0,                          0,                          0},  //自定义
+    [REMIND_SPORT_BLE_TIP]     = {NULL,                                   STR_NULL,                 0,                          0,                          0},  //自定义
+    [REMIND_SPORT_FULL_TIP]     = {NULL,                                   STR_NULL,                 0,                          0,                          0},  //自定义
 };
 
 ///消息弹窗界面（简略）
