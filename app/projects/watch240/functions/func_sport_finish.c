@@ -1414,9 +1414,18 @@ compo_form_t *func_sport_finish_form_create(void)
         compo_textbox_set_align_center(textbox, false);
         compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
         memset(txt_buf,0,sizeof(txt_buf));
+        uint8_t realHighValue0 = sport_data.saveData.avgTimeMinute;
+        uint8_t realLowValue0 = sport_data.saveData.avgTimeSecond;
+        if (uteModuleSystemtimeGetDistanceMiType())
+        {
+            uint16_t tempValue = sport_data.saveData.avgTimeMinute * 60 + sport_data.saveData.avgTimeSecond;
+            uint16_t totalValue = (uint16_t)((float)tempValue * 1.609344f);
+            realHighValue0 = totalValue / 60;
+            realLowValue0 = totalValue % 60;
+        }
         if(sport_data.saveData.avgTimeSecond || sport_data.saveData.avgTimeMinute)
         {
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",sport_data.saveData.avgTimeMinute,'\'',sport_data.saveData.avgTimeSecond,'"');
+            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",realHighValue0,'\'',realLowValue0,'"');
         }
         else
         {
@@ -1426,7 +1435,7 @@ compo_form_t *func_sport_finish_form_create(void)
         txt_leng = widget_text_get_area(textbox->txt);
 
         memset(txt_buf,0,sizeof(txt_buf));
-        snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KM]);
+        snprintf(txt_buf,sizeof(txt_buf),"/%s", uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KM]);
         textbox = compo_textbox_create(frm, strlen(txt_buf));///配速文本
         compo_textbox_set_align_center(textbox, false);
         compo_textbox_set_location(textbox,123 + txt_leng.wid,246 + 5 + 27 + TXT_SPACING * index_space,344 - 123 - txt_leng.wid,46);
@@ -1451,9 +1460,18 @@ compo_form_t *func_sport_finish_form_create(void)
         compo_textbox_set_align_center(textbox, false);
         compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
         memset(txt_buf,0,sizeof(txt_buf));
-        if(sport_data.saveData.maxTimeSecond || sport_data.saveData.maxTimeSecond)
+        realHighValue0 = sport_data.saveData.maxTimeMinute;
+        realLowValue0 = sport_data.saveData.maxTimeSecond;
+        if (uteModuleSystemtimeGetDistanceMiType())
         {
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",sport_data.saveData.maxTimeMinute,'\'',sport_data.saveData.maxTimeSecond,'"');
+            uint16_t tempValue = sport_data.saveData.maxTimeMinute * 60 + sport_data.saveData.maxTimeSecond;
+            uint16_t totalValue = (uint16_t)((float)tempValue * 1.609344f);
+            realHighValue0 = totalValue / 60;
+            realLowValue0 = totalValue % 60;
+        }
+        if(sport_data.saveData.maxTimeMinute || sport_data.saveData.maxTimeSecond)
+        {
+            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",realHighValue0,'\'',realLowValue0,'"');
         }
         else
         {
@@ -1463,7 +1481,7 @@ compo_form_t *func_sport_finish_form_create(void)
         txt_leng = widget_text_get_area(textbox->txt);
 
         memset(txt_buf,0,sizeof(txt_buf));
-        snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KM]);
+        snprintf(txt_buf,sizeof(txt_buf),"/%s", uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KM]);
         textbox = compo_textbox_create(frm, strlen(txt_buf));///配速文本
         compo_textbox_set_align_center(textbox, false);
         compo_textbox_set_location(textbox,123 + txt_leng.wid,246 + 5 + 27 + TXT_SPACING * index_space, 344 - 123 - txt_leng.wid, 40);
@@ -1489,9 +1507,18 @@ compo_form_t *func_sport_finish_form_create(void)
         compo_textbox_set_align_center(textbox, false);
         compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
         memset(txt_buf,0,sizeof(txt_buf));
-        if(sport_data.saveData.minTimeSecond || sport_data.saveData.minTimeMinute)
+        realHighValue0 = sport_data.saveData.minTimeMinute;
+        realLowValue0 = sport_data.saveData.minTimeSecond;
+        if (uteModuleSystemtimeGetDistanceMiType())
         {
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",sport_data.saveData.minTimeMinute,'\'',sport_data.saveData.minTimeSecond,'"');
+            uint16_t tempValue = sport_data.saveData.minTimeMinute * 60 + sport_data.saveData.minTimeSecond;
+            uint16_t totalValue = (uint16_t)((float)tempValue * 1.609344f);
+            realHighValue0 = totalValue / 60;
+            realLowValue0 = totalValue % 60;
+        }
+        if(sport_data.saveData.minTimeMinute || sport_data.saveData.minTimeSecond)
+        {
+            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",realHighValue0,'\'',realLowValue0,'"');
         }
         else
         {
@@ -1501,7 +1528,7 @@ compo_form_t *func_sport_finish_form_create(void)
         txt_leng = widget_text_get_area(textbox->txt);
 
         memset(txt_buf,0,sizeof(txt_buf));
-        snprintf(txt_buf,sizeof(txt_buf),"/%s", i18n[STR_KM]);
+        snprintf(txt_buf,sizeof(txt_buf),"/%s", uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE] : i18n[STR_KM]);
         textbox = compo_textbox_create(frm, strlen(txt_buf));///配速文本
         compo_textbox_set_align_center(textbox, false);
         compo_textbox_set_location(textbox,123 + txt_leng.wid,246 + 5 + 27 + TXT_SPACING * index_space, 344 - 123 - txt_leng.wid, 40);
@@ -1529,14 +1556,24 @@ compo_form_t *func_sport_finish_form_create(void)
             compo_textbox_set_align_center(textbox, false);
             compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
             memset(txt_buf,0,sizeof(txt_buf));
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", sport_data.avgSpeed / 100,'.',sport_data.avgSpeed % 100);
+            realHighValue0 = sport_data.avgSpeed / 100;
+            realLowValue0 = sport_data.avgSpeed % 100;
+            if (uteModuleSystemtimeGetDistanceMiType())
+            {
+                uint16_t tempValue = sport_data.avgSpeed;
+                uint16_t totalValue = (uint16_t)((float)tempValue * 0.6213712f);
+                realHighValue0 = totalValue / 100;
+                realLowValue0 = totalValue % 100;
+            }
+
+            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", realHighValue0,'.',realLowValue0);
             compo_textbox_set(textbox, txt_buf);
             leng_size = widget_text_get_area(textbox->txt);
 
-            textbox = compo_textbox_create(frm, strlen(i18n[STR_PACE_UINT]));
+            textbox = compo_textbox_create(frm, uteModuleSystemtimeGetDistanceMiType() ? strlen(i18n[STR_MILE_H]) : strlen(i18n[STR_PACE_UINT]));
             compo_textbox_set_align_center(textbox, false);
             compo_textbox_set_location(textbox,123 + leng_size.wid,246 + 5 + 27 + TXT_SPACING * index_space, 344 - leng_size.wid - 123, 48);
-            compo_textbox_set(textbox, i18n[STR_PACE_UINT]);
+            compo_textbox_set(textbox, uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE_H] : i18n[STR_PACE_UINT]);
 
             shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
             compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,316 + 27 + TXT_SPACING * index_space,320,1);
@@ -1562,14 +1599,24 @@ compo_form_t *func_sport_finish_form_create(void)
             uint16_t max_speed = (sport_data.saveData.maxTimeMinute == 0 && sport_data.saveData.maxTimeSecond == 0) \
                                  ? 0 : (uint16_t)(360000 / (sport_data.saveData.maxTimeMinute * 60 + sport_data.saveData.maxTimeSecond));
 
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", max_speed / 100,'.',max_speed% 100);
+            realHighValue0 = max_speed / 100;
+            realLowValue0 = max_speed % 100;
+            if (uteModuleSystemtimeGetDistanceMiType())
+            {
+                uint16_t tempValue = max_speed;
+                uint16_t totalValue = (uint16_t)((float)tempValue * 0.6213712f);
+                realHighValue0 = totalValue / 100;
+                realLowValue0 = totalValue % 100;
+            }
+
+            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", realHighValue0,'.',realLowValue0);
             compo_textbox_set(textbox, txt_buf);
             leng_size = widget_text_get_area(textbox->txt);
 
-            textbox = compo_textbox_create(frm, strlen(i18n[STR_PACE_UINT]));
+            textbox = compo_textbox_create(frm, uteModuleSystemtimeGetDistanceMiType() ? strlen(i18n[STR_MILE_H]) : strlen(i18n[STR_PACE_UINT]));
             compo_textbox_set_align_center(textbox, false);
             compo_textbox_set_location(textbox,123 + leng_size.wid,246 + 5 + 27 + TXT_SPACING * index_space, 344 - 123 - leng_size.wid, 48);
-            compo_textbox_set(textbox, i18n[STR_PACE_UINT]);
+            compo_textbox_set(textbox, uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE_H] : i18n[STR_PACE_UINT]);
 
             shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
             compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,316 + 27 + TXT_SPACING * index_space,320,1);
@@ -1595,15 +1642,24 @@ compo_form_t *func_sport_finish_form_create(void)
             uint16_t min_speed = (sport_data.saveData.minTimeMinute  == 0 && sport_data.saveData.minTimeSecond == 0) \
                                  ? 0 : (uint16_t)(360000 / (sport_data.saveData.minTimeMinute  * 60 + sport_data.saveData.minTimeSecond));
 
+            realHighValue0 = min_speed / 100;
+            realLowValue0 = min_speed % 100;
+            if (uteModuleSystemtimeGetDistanceMiType())
+            {
+                uint16_t tempValue = min_speed;
+                uint16_t totalValue = (uint16_t)((float)tempValue * 0.6213712f);
+                realHighValue0 = totalValue / 100;
+                realLowValue0 = totalValue % 100;
+            }
 
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", min_speed / 100,'.',min_speed% 100);
+            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d", realHighValue0,'.',realLowValue0);
             compo_textbox_set(textbox, txt_buf);
             leng_size = widget_text_get_area(textbox->txt);
 
-            textbox = compo_textbox_create(frm, strlen(i18n[STR_PACE_UINT]));
+            textbox = compo_textbox_create(frm, uteModuleSystemtimeGetDistanceMiType() ? strlen(i18n[STR_MILE_H]) : strlen(i18n[STR_PACE_UINT]));
             compo_textbox_set_align_center(textbox, false);
             compo_textbox_set_location(textbox,123 + leng_size.wid,246 + 5 + 27 + TXT_SPACING * index_space, 344 - 123 - leng_size.wid, 48);
-            compo_textbox_set(textbox, i18n[STR_PACE_UINT]);
+            compo_textbox_set(textbox, uteModuleSystemtimeGetDistanceMiType() ? i18n[STR_MILE_H] : i18n[STR_PACE_UINT]);
 
             shape = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
             compo_shape_set_location(shape,GUI_SCREEN_CENTER_X,316 + 27 + TXT_SPACING * index_space,320,1);
