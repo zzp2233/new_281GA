@@ -698,6 +698,7 @@ static void func_tetris_init(void)
                 f_tetris->isfail_clear = 1;
                 for(int i=0; i<15; i++)
                 {
+                    WDT_CLR();  // 添加喂狗操作,防止看门狗超时
                     for(int j=0; j<10; j++)
                     {
                         f_tetris->line_block_pic[i][j] = NULL;
