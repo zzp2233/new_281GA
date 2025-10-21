@@ -562,10 +562,10 @@ void compo_listbox_update(compo_listbox_t *listbox)
         }
         if (listbox->flag_text_modify == 0)         //默认用i18n里的文本内容
         {
-            widget_set_size(listbox->item_icon[i],84,84);
             widget_text_set(listbox->item_text[i], i18n[item->str_idx]);
             if(listbox->style == COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN)
             {
+                widget_set_size(listbox->item_icon[i],84,84);
                 char text_box[31];
                 memset(text_box,0,sizeof(text_box));
                 extern void get_sport_taget_txt(compo_listbox_t *list,u8 i,char *txt);
@@ -1294,6 +1294,7 @@ void compo_listbox_move(compo_listbox_t *listbox)
             else if(listbox->style == COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN)
             {
                 mcb->moveto_idx = listbox->focus_icon_idx - (last_dy * DRAG_AUTO_SPEED / 2 / GUI_SCREEN_HEIGHT);
+                mcb->moveto_idx = (mcb->moveto_idx >= listbox->item_cnt) ? (listbox->item_cnt - 1) : mcb->moveto_idx;
             }
             else
             {
