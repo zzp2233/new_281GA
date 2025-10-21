@@ -178,6 +178,7 @@ compo_form_t *func_sport_sub_set_main_form_create(void)
     compo_textbox_set_location(textbox,120,190,150, widget_text_get_max_height());
     compo_textbox_set(textbox,txt_buf);
     txt_leng = widget_text_get_area(textbox->txt);
+    if (txt_leng.wid > 150)txt_leng.wid = 150;
 
     pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_2_MOTION_TARGET_NEXT_BIN);
     compo_picturebox_set_pos(pic, 134 + txt_leng.wid, 208);
@@ -203,7 +204,7 @@ compo_form_t *func_sport_sub_target_form_create(void)
     compo_setid(button,COMPO_ID_BTN_TIME);
 
     compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_CUSTOM_TIME]));/// 数据
-    compo_textbox_set_pos(textbox,19 + 150 / 2,194 + 36 / 2);
+    compo_textbox_set_location(textbox,19 + 150 / 2,194 + 36 / 2, 150, 48);
     compo_textbox_set(textbox,i18n[STR_CUSTOM_TIME]);
 
     button = compo_button_create_by_image(frm,UI_BUF_I341001_3_EXERCISE_2_MOTION_TARGET_SETING_KCAL_BIN);
@@ -211,7 +212,7 @@ compo_form_t *func_sport_sub_target_form_create(void)
     compo_setid(button,COMPO_ID_BTN_KCAL);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_CALORIE]));/// 数据
-    compo_textbox_set_pos(textbox,198 + 150 / 2,194 + 36 / 2);
+    compo_textbox_set_location(textbox,198 + 150 / 2,194 + 36 / 2, 150, 48);
     compo_textbox_set(textbox,i18n[STR_CALORIE]);
 
     printf("czh line %d,type %d\n",__LINE__,sportsData.saveData.sportsType);
@@ -223,15 +224,15 @@ compo_form_t *func_sport_sub_target_form_create(void)
         compo_setid(button,COMPO_ID_BTN_DANS);
 
         textbox = compo_textbox_create(frm, strlen(i18n[STR_DISTANCE]));/// 数据
-        compo_textbox_set_pos(textbox,19 + 150 / 2,360 + 36 / 2);
+        compo_textbox_set_location(textbox,19 + 150 / 2,360 + 36 / 2, 150, 48);
         compo_textbox_set(textbox,i18n[STR_DISTANCE]);
 
         button = compo_button_create_by_image(frm,UI_BUF_I341001_3_EXERCISE_2_MOTION_TARGET_NO_GOAL01_BIN);
         compo_button_set_pos(button,198 + 150 / 2,264 + 90 / 2);
         compo_setid(button,COMPO_ID_BTN_NOGOL);
 
-        textbox = compo_textbox_create(frm, 10);/// 数据
-        compo_textbox_set_pos(textbox,198 + 150 / 2,360 + 36 / 2);
+        textbox = compo_textbox_create(frm, strlen(i18n[STR_NO_GOAL]));/// 数据
+        compo_textbox_set_location(textbox,198 + 150 / 2,360 + 36 / 2, 150, 48);
         compo_textbox_set(textbox,i18n[STR_NO_GOAL]);
     }
     else
@@ -240,8 +241,8 @@ compo_form_t *func_sport_sub_target_form_create(void)
         compo_button_set_pos(button,19 + 150 / 2,264 + 90 / 2);
         compo_setid(button,COMPO_ID_BTN_NOGOL);
 
-        textbox = compo_textbox_create(frm, 10);/// 数据
-        compo_textbox_set_pos(textbox,19 + 150 / 2,360 + 36 / 2);
+        textbox = compo_textbox_create(frm, strlen(i18n[STR_NO_GOAL]));/// 数据
+        compo_textbox_set_location(textbox,19 + 150 / 2,360 + 36 / 2, 150, 48);
         compo_textbox_set(textbox,i18n[STR_NO_GOAL]);
     }
 

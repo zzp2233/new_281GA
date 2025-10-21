@@ -1023,7 +1023,7 @@ u32 func_sport_get_ui(u8 sport_idx)
 
 void get_sport_taget_txt(compo_listbox_t *list,u8 i,char *txt)
 {
-    char txt_buf[30];
+    char txt_buf[50];
     uteModuleSportTargetMoreGetMoreFromIndex(i);
     u8 state = uteModuleSportTargetGetIsNoTarget();
     memset(txt_buf,0,sizeof(txt_buf));

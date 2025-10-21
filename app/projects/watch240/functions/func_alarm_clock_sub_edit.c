@@ -1382,12 +1382,12 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
     memset(str_buff,0,sizeof(str_buff));
     func_alarm_sub_edithour_format_t clock_time = func_alarm_sub_edit_convert_to_12hour(ALARM_GET_HOUR(sys_cb.alarm_edit_idx));
     snprintf(str_buff, sizeof(str_buff), "%02d:%02d %s", clock_time.hour, ALARM_GET_MIN(sys_cb.alarm_edit_idx),clock_time.am_pm ? (clock_time.am_pm ==1 ? i18n[STR_AM] : i18n[STR_PM]) : " ");
-    compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,WEEK_LOCATION_Y-25,180,34);
+    compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,WEEK_LOCATION_Y-25,260,40);
     compo_cardbox_text_set_forecolor(cardbox, 0, MAKE_GRAY(128));
     compo_cardbox_text_set_align_center(cardbox,0, false);
     compo_cardbox_text_set(cardbox,0,str_buff);
 
-    compo_cardbox_text_set_location(cardbox,1,WEEK_LOCATION_X-10,-30,180,34);
+    compo_cardbox_text_set_location(cardbox,1,WEEK_LOCATION_X-10,-30,180,40);
     compo_cardbox_text_set_align_center(cardbox,1, false);
     compo_cardbox_text_set(cardbox,1,i18n[STR_CUSTOM_TIME]);
 
@@ -1405,7 +1405,7 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
     compo_cardbox_icon_set_pos(cardbox,0,150,-16);
     compo_cardbox_icon_set(cardbox, 0,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
 
-    compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,-30,180,34);
+    compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,-30,180,40);
     compo_cardbox_text_set_align_center(cardbox,0, false);
     compo_cardbox_text_set(cardbox,0,i18n[STR_ALARM_CLOCK_REPEAT]);
 
@@ -1468,7 +1468,7 @@ compo_form_t *func_alarm_clock_sub_edit_form_create(void)
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set(textbox,i18n[STR_TAG]);
 
-    compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,20,180,34);
+    compo_cardbox_text_set_location(cardbox,0,WEEK_LOCATION_X-10,20,180,40);
     compo_cardbox_text_set_align_center(cardbox,0, false);
     u8 index = ute_moduleSystemtimeAlarmGetLabel(sys_cb.alarm_edit_idx);//标签接口
     compo_cardbox_text_set(cardbox,0,i18n[label[index]]);

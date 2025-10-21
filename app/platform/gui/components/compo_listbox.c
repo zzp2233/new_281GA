@@ -566,7 +566,7 @@ void compo_listbox_update(compo_listbox_t *listbox)
             widget_text_set(listbox->item_text[i], i18n[item->str_idx]);
             if(listbox->style == COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN)
             {
-                char text_box[31];
+                char text_box[51];
                 memset(text_box,0,sizeof(text_box));
                 extern void get_sport_taget_txt(compo_listbox_t *list,u8 i,char *txt);
                 get_sport_taget_txt(listbox,listbox->item_idx[i],text_box);

@@ -15,7 +15,7 @@
 
 #define CARD_ADD_TEXT_POS_X             15
 #define CARD_ADD_TEXT_POS_Y             85
-#define CARD_ADD_TEXT_HEI               widget_text_get_height()
+#define CARD_ADD_TEXT_HEI               40
 #define CARD_ADD_TEXT_WID               GUI_SCREEN_WIDTH - 20
 
 #define CARD_ADD_TEXT                   i18n[STR_ADDED]
@@ -166,7 +166,7 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
             if (i == 0)
             {
                 //卡片添加
-                compo_textbox_t* text_added = (is_create == true)? compo_textbox_create(frm, 20) : compo_getobj_byid(COMPO_ID_TXT_ADDED);
+                compo_textbox_t* text_added = (is_create == true)? compo_textbox_create(frm, 30) : compo_getobj_byid(COMPO_ID_TXT_ADDED);
                 compo_textbox_set_align_center(text_added, false);
                 compo_textbox_set_location(text_added, CARD_ADD_TEXT_POS_X, CARD_ADD_TEXT_POS_Y, CARD_ADD_TEXT_WID, CARD_ADD_TEXT_HEI);
                 compo_textbox_set_forecolor(text_added,make_color(0x55,0x55,0x55));
@@ -205,7 +205,7 @@ static void func_card_setting_update_o_create(compo_form_t* frm, bool is_create)
             if (i == card_info_tmp.added_cnt)
             {
                 //卡片未添加
-                compo_textbox_t* text_added = (is_create == true || unadd_text_is_create == false)? compo_textbox_create(frm, 20) : compo_getobj_byid(COMPO_ID_TXT_UNADD);
+                compo_textbox_t* text_added = (is_create == true || unadd_text_is_create == false)? compo_textbox_create(frm, 30) : compo_getobj_byid(COMPO_ID_TXT_UNADD);
                 compo_textbox_set_align_center(text_added, false);
                 compo_textbox_set_location(text_added, CARD_ADD_TEXT_POS_X, 15+CARD_ADD_TEXT_POS_Y+CARD_ADD_TEXT_HEI+CARD_HEIGHT*i, CARD_ADD_TEXT_WID, CARD_ADD_TEXT_HEI);
                 compo_textbox_set_forecolor(text_added,make_color(0x66,0x66,0x66));

@@ -1324,10 +1324,10 @@ static compo_form_t *func_timer_form_create_by_type(u8 page_type)
                 compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_48_BIN);
                 compo_textbox_set(txt, tbl_timer_txt_item[idx].text);
 
-                const char *substr = i18n[STR_MIN_JOINT] + 2;
-                txt = compo_textbox_create_for_page(frm, page, strlen(substr));
+                //const char *substr = i18n[STR_MIN_JOINT] + 2;
+                txt = compo_textbox_create_for_page(frm, page, strlen(i18n[STR_MINUTE]));
                 compo_textbox_set_pos(txt, tbl_timer_txt_item[idx].x, tbl_timer_txt_item[idx].y+28);
-                compo_textbox_set(txt, substr);
+                compo_textbox_set(txt, i18n[STR_MINUTE]);
             }
 
             if (func_cb.sta == FUNC_TIMER)
