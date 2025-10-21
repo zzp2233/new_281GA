@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-21 10:33:09
+*@date   2025-10-21 11:09:33
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -570,7 +570,7 @@ enum
     STR_MILE_H, // 英里/小时
     STR_STORAGE_FULL_TERMINATED, // 空间用尽，已自动结束运动。
     STR_OUTDOOR_SKTING, // 户外滑冰
-    STR_INDOOR_SKATING, // 室内滑冰
+    STR_INDOOR_SKATING1, // 室内滑冰
 };
 
 extern const char * const *i18n;
