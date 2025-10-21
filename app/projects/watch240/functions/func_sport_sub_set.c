@@ -313,7 +313,7 @@ static compo_form_t *func_sport_sub_tip_form_create(SPORT_TIP type)
         case GPS_WORING:
         {
             compo_textbox_t * textbox = compo_textbox_create(frm, strlen(i18n[STR_LOCATING]));
-            compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,132,320,46);
+            compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,120,320,46);
             compo_textbox_set(textbox,i18n[STR_LOCATING]);
 
             compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_20_ALARM_CLOCK_CENCEL_BIN);
@@ -325,6 +325,8 @@ static compo_form_t *func_sport_sub_tip_form_create(SPORT_TIP type)
             compo_button_set_pos(btn, 188 + 156 / 2, 347+80/2);
 
             f_sport_sub_set->sport_start = false;
+            compo_textbox_set_align_center_top(txt_remind, true);
+            compo_textbox_set_location(txt_remind,GUI_SCREEN_CENTER_X,237,320,180);
             compo_textbox_set(txt_remind,i18n[STR_SPORT_TIP3]);
             compo_button_set_visible(btn_ok,false);
             compo_textbox_set_forecolor(txt_remind,make_color(0x66,0x66,0x66));
