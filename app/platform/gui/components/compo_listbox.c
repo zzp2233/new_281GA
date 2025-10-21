@@ -227,7 +227,7 @@ static void compo_listbox_init_update(compo_listbox_t *listbox)
             else if(listbox->style == COMPO_LISTBOX_STYLE_SPORT_HISTORY_LIST)
             {
                 icon_x = 24;
-                widget_set_location(listbox->item_icon[i], icon_x, listbox->line_height_total / 2,84,84);
+                widget_set_location(listbox->item_icon[i], icon_x, listbox->line_height_total / 2,70,70);
                 font_x = listbox->item_width - 60;
                 font_y = listbox->line_height / 2;
                 widget_set_pos(listbox->item_icon2[i], 310, listbox->line_height_total / 2);
@@ -562,10 +562,10 @@ void compo_listbox_update(compo_listbox_t *listbox)
         }
         if (listbox->flag_text_modify == 0)         //默认用i18n里的文本内容
         {
-            widget_set_size(listbox->item_icon[i],84,84);
             widget_text_set(listbox->item_text[i], i18n[item->str_idx]);
             if(listbox->style == COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN)
             {
+                widget_set_size(listbox->item_icon[i],84,84);
                 char text_box[51];
                 memset(text_box,0,sizeof(text_box));
                 extern void get_sport_taget_txt(compo_listbox_t *list,u8 i,char *txt);
@@ -1282,8 +1282,7 @@ void compo_listbox_move(compo_listbox_t *listbox)
             else
             {
                 int temp = ctp_get_last_dxy().y;
-                temp = abs(temp) < UTE_DRV_SCREEN_HEIGHT / 20 ? temp / 2 : temp;
-                last_dy = abs(temp) < UTE_DRV_SCREEN_HEIGHT / 40 ? 0 : temp;
+                last_dy = abs(temp) < 5 ? 0 : temp;
             }
             mcb->focus_y = listbox->ofs_y;
             mcb->flag_move_auto = true;
@@ -1293,7 +1292,9 @@ void compo_listbox_move(compo_listbox_t *listbox)
             }
             else if(listbox->style == COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN)
             {
-                mcb->moveto_idx = listbox->focus_icon_idx - (last_dy * DRAG_AUTO_SPEED / 2 / GUI_SCREEN_HEIGHT);
+                last_dy = (last_dy < 20) ? (last_dy / 2) : last_dy;
+                mcb->moveto_idx = listbox->focus_icon_idx - (last_dy * DRAG_AUTO_SPEED / GUI_SCREEN_HEIGHT);
+                mcb->moveto_idx = (mcb->moveto_idx >= listbox->item_cnt) ? (listbox->item_cnt - 1) : mcb->moveto_idx;
             }
             else
             {

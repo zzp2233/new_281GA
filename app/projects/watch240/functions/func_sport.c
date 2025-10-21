@@ -1098,7 +1098,8 @@ compo_form_t *func_sport_form_create(void)
                                      make_color(0x25,0x25,0x25));
     compo_setid(listbox, COMPO_ID_LISTBOX);
 
-    compo_listbox_set_focus_byidx(listbox, 0);
+    int y = compo_listbox_gety_byidx(listbox, 0);
+    compo_listbox_set_focus(listbox, y + 30);
 
     compo_listbox_update(listbox);
     int move_y = compo_listbox_gety_byidx(listbox, 1);
@@ -2729,7 +2730,7 @@ static void func_sport_message(size_msg_t msg)
                 listbox = f_sport->listbox;
                 listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
                 compo_listbox_move_init(listbox);
-                compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, 8-1) + 100);
+                compo_listbox_move_init_modify(listbox, 134, compo_listbox_gety_byidx(listbox, 8-1) + 100);
                 return;
             }
             if (func_cb.flag_sort)
@@ -2755,7 +2756,7 @@ static void func_sport_message(size_msg_t msg)
                 listbox = f_sport->listbox;
                 listbox->mcb = func_zalloc(sizeof(compo_listbox_move_cb_t));        //建立移动控制块，退出时需要释放
                 compo_listbox_move_init(listbox);
-                compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, 8-1) + 100);
+                compo_listbox_move_init_modify(listbox, 134, compo_listbox_gety_byidx(listbox, 8-1) + 100);
                 return;
             }
             else
@@ -2868,7 +2869,7 @@ static void func_sport_enter(void)
     else
     {
         f_sport->page = SPORT_MAIN_PAGE;
-        compo_listbox_move_init_modify(listbox, 80, compo_listbox_gety_byidx(listbox, 8-1) + 100);
+        compo_listbox_move_init_modify(listbox, 134, compo_listbox_gety_byidx(listbox, 8-1) + 100);
     }
 #elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
     compo_listbox_move_init_modify(listbox, 100, compo_listbox_gety_byidx(listbox, uteModuleSportGetHundredSportValidNumber()-2));
