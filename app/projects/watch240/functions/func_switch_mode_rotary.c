@@ -158,7 +158,55 @@ static void func_sort_preview_message(size_msg_t msg)
     {
         case MSG_CTP_CLICK:
         {
-            compo_rotary_move_control(rotary, COMPO_ROTARY_MOVE_CMD_EXITING);
+            // 获取点击坐标
+            point_t pt = ctp_get_sxy();
+
+            // 定义旋转页面的显示区域
+#define ROTARY_ITEM_WIDTH  148
+#define ROTARY_ITEM_HEIGHT 180
+#define ROTARY_CENTER_X    (GUI_SCREEN_WIDTH / 2)
+#define ROTARY_CENTER_Y    (GUI_SCREEN_HEIGHT / 2)
+
+            // 计算点击位置相对于屏幕中心的偏移
+            s16 offset_x = pt.x - ROTARY_CENTER_X;
+            s16 offset_y = pt.y - ROTARY_CENTER_Y;
+
+            // 检查是否在有效的Y范围内(上下不超出页面高度)
+            if (abs_s(offset_y) * 2 <= ROTARY_ITEM_HEIGHT)
+            {
+                // 获取当前中心页面的索引
+                int current_idx = compo_rotary_get_idx(rotary);
+                int target_idx = current_idx;
+                u8 sort_cnt = (func_cb.sort_cnt - 1) > FUNC_SORT_CNT ? FUNC_SORT_CNT : (func_cb.sort_cnt - 1);
+
+                // 根据点击位置判断目标页面
+                if (abs_s(offset_x) * 2 <= ROTARY_ITEM_WIDTH)
+                {
+                    // 点击中心页面
+                    target_idx = current_idx;
+                }
+                else if (offset_x < 0)
+                {
+                    // 点击左侧页面,索引减1
+                    target_idx = current_idx - 1;
+                    if (target_idx < 0)
+                    {
+                        target_idx = sort_cnt - 1;  // 循环到最后一个
+                    }
+                }
+                else
+                {
+                    // 点击右侧页面,索引加1
+                    target_idx = current_idx + 1;
+                    if (target_idx >= sort_cnt)
+                    {
+                        target_idx = 0;  // 循环到第一个
+                    }
+                }
+
+                // 直接进入目标功能,不需要旋转动画
+                func_cb.sta = func_cb.tbl_sort[target_idx + 1];  // 第一个是表盘,跳过
+            }
         }
         break;
 
