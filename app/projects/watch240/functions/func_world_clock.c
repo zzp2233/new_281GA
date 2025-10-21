@@ -296,6 +296,7 @@ compo_form_t *func_world_clock_date_create(void)
     compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_APP_ADD]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X, CARD_Y + CARD_H * worldClockListTotalNumeber + 90 / 2,300,88);
     compo_textbox_set_multiline(textbox,true);
+    widget_text_set_ellipsis(textbox->txt, false);
     compo_textbox_set(textbox, i18n[STR_APP_ADD]);
     page_type = DATA_PAGE;
     return frm;

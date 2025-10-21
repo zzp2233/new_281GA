@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 印度尼西亚语(印度尼西亚）
 *@author
-*@date   2025-10-21 11:09:45
+*@date   2025-10-21 20:40:48
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
