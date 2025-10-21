@@ -2477,8 +2477,8 @@ void func_sport_list_reorder(compo_listbox_item_t *sportList)
         uint8_t sportOrder = uteModuleSportFindHundredSportIndexByMode(tbl_sport_list[i].vidx);
         if (sportOrder > 0 && sportOrder <= UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM)
         {
-            sportList[sportOrder - 1] = tbl_sport_list[i];
-            //printf("real sportList[%d] = %d\n",sportOrder - 1,sportList[sportOrder - 1].vidx);
+            memcpy(&sportList[sportOrder - 1],&tbl_sport_list[i],sizeof(compo_listbox_item_t));
+            //printf("real sportList[%d] = %d,tbl_sport_list[%d].mode = %d\n",sportOrder - 1,sportList[sportOrder - 1].vidx,i,tbl_sport_list[i].vidx);
         }
         else
         {
