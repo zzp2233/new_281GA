@@ -1282,8 +1282,7 @@ void compo_listbox_move(compo_listbox_t *listbox)
             else
             {
                 int temp = ctp_get_last_dxy().y;
-                temp = abs(temp) < UTE_DRV_SCREEN_HEIGHT / 20 ? temp / 2 : temp;
-                last_dy = abs(temp) < UTE_DRV_SCREEN_HEIGHT / 40 ? 0 : temp;
+                last_dy = abs(temp) < 5 ? 0 : temp;
             }
             mcb->focus_y = listbox->ofs_y;
             mcb->flag_move_auto = true;
@@ -1293,7 +1292,8 @@ void compo_listbox_move(compo_listbox_t *listbox)
             }
             else if(listbox->style == COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN)
             {
-                mcb->moveto_idx = listbox->focus_icon_idx - (last_dy * DRAG_AUTO_SPEED / 2 / GUI_SCREEN_HEIGHT);
+                last_dy = (last_dy < 20) ? (last_dy / 2) : last_dy;
+                mcb->moveto_idx = listbox->focus_icon_idx - (last_dy * DRAG_AUTO_SPEED / GUI_SCREEN_HEIGHT);
                 mcb->moveto_idx = (mcb->moveto_idx >= listbox->item_cnt) ? (listbox->item_cnt - 1) : mcb->moveto_idx;
             }
             else
