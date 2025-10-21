@@ -4273,7 +4273,9 @@ void uteModuleSportMoreSportsEverySecond(ute_module_systemtime_time_t *time)
 #if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
             uteModuleSportGPSDataEverySecond();
 #endif
-            //心率数据
+#if APP_MODULE_SPORT_BLE_TIP
+            uteModuleSportBleEverySecond();
+#endif            //心率数据
             uteModuleSportMoreSportsHeartDataHandler();
             /*运动跨越天数的时候：
              *1，将前一天的数据保存
@@ -10768,6 +10770,31 @@ uint8_t uteModuleSportMoreSportsIsLessDataType(void)
 
     return retVaule;
 }
+
+#if APP_MODULE_SPORT_BLE_TIP
+/*运动蓝牙通知标记*/
+void uteModuleSportBleSetNoty(bool status)
+{
+    uteModuleSprotData.bleRemind = status;
+}
+/*获取运动蓝牙通知标记*/
+bool uteModuleSportBleGetNoty(void)
+{
+    return uteModuleSprotData.bleRemind;
+}
+/*运动蓝牙状态每秒检测*/
+void uteModuleSportBleEverySecond(void)
+{
+    bool bleStatus = ble_is_connect();
+    if(uteModuleSportBleGetNoty() != bleStatus)
+    {
+        uteModuleSportBleSetNoty(bleStatus);
+        sys_cb.cover_index = REMIND_SPORT_BLE_TIP;
+        sys_cb.remind_tag = true;
+        uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
+    }
+}
+#endif
 
 /**
 *@brief     设置空间不足类型

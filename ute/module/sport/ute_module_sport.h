@@ -506,6 +506,9 @@ typedef struct
 #if APP_MODULE_SPORT_TODAY_ADD_ALL_SPORT_OTHER_DATA_SUPPORT
     ute_sports_today_other_data_t todaySportOtherData;
 #endif
+#if APP_MODULE_SPORT_BLE_TIP
+    bool bleRemind;
+#endif
 } ute_module_sport_data_t;
 
 #if UTE_MODULE_SPORTS_HISTORY_HEART_ZONE_SUPPORT
@@ -753,6 +756,11 @@ uint8_t uteModuleSportFindHundredSportIndexByMode(uint8_t sportMode);
 #if APP_MODULE_SPORT_TODAY_ADD_ALL_SPORT_OTHER_DATA_SUPPORT
 void uteModuleSportReadMoreSportsOtherInfo(void);
 void uteModuleSportSaveMoreSportsOtherInfo(ute_module_systemtime_time_t time);
+#endif
+#if APP_MODULE_SPORT_BLE_TIP
+void uteModuleSportBleSetNoty(bool status);
+bool uteModuleSportBleGetNoty(void);
+void uteModuleSportBleEverySecond(void);
 #endif
 #endif //_UTE_MODULE_SPORT_H_
 
