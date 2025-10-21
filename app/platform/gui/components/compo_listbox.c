@@ -227,7 +227,7 @@ static void compo_listbox_init_update(compo_listbox_t *listbox)
             else if(listbox->style == COMPO_LISTBOX_STYLE_SPORT_HISTORY_LIST)
             {
                 icon_x = 24;
-                widget_set_location(listbox->item_icon[i], icon_x, listbox->line_height_total / 2,84,84);
+                widget_set_location(listbox->item_icon[i], icon_x, listbox->line_height_total / 2,70,70);
                 font_x = listbox->item_width - 60;
                 font_y = listbox->line_height / 2;
                 widget_set_pos(listbox->item_icon2[i], 310, listbox->line_height_total / 2);
