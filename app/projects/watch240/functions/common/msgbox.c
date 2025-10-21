@@ -1953,6 +1953,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             }
             else if(sys_cb.cover_index == REMIND_HEART_WARING)
             {
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,3);
                 reset_sleep_delay_all();
                 char txt_buf[20] = {0};
                 compo_animation_t *animation = compo_animation_create(frm, UI_BUF_I341001_6_HEART_HEART_GIF_BIN);
@@ -1993,6 +1994,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             }
             else if(sys_cb.cover_index == REMIND_SPORT_FULL_TIP || sys_cb.cover_index == REMIND_SPORT_BLE_TIP)
             {
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,3);
                 int textIndex = 0;
                 if(sys_cb.cover_index == REMIND_SPORT_FULL_TIP)
                 {

@@ -8125,7 +8125,6 @@ void uteModuleSportMoreSportsHeartWarningProcess(void)
                     {
                         sys_cb.cover_index = REMIND_HEART_WARING;
                         sys_cb.remind_tag = true;
-                        uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
                         warningSecond = 0;
                         uteModuleHeartSetSportHeartWaringSecond(warningSecond);
                     }
@@ -10791,7 +10790,6 @@ void uteModuleSportBleEverySecond(void)
         uteModuleSportBleSetNoty(bleStatus);
         sys_cb.cover_index = REMIND_SPORT_BLE_TIP;
         sys_cb.remind_tag = true;
-        uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
     }
 }
 #endif
