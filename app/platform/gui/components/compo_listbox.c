@@ -562,6 +562,7 @@ void compo_listbox_update(compo_listbox_t *listbox)
         }
         if (listbox->flag_text_modify == 0)         //默认用i18n里的文本内容
         {
+            widget_set_size(listbox->item_icon[i],84,84);
             widget_text_set(listbox->item_text[i], i18n[item->str_idx]);
             if(listbox->style == COMPO_LISTBOX_STYLE_SPORT_LIST_BY_CHUANYIN)
             {
