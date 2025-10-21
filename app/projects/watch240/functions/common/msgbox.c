@@ -1953,6 +1953,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             }
             else if(sys_cb.cover_index == REMIND_HEART_WARING)
             {
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,3);
                 reset_sleep_delay_all();
                 char txt_buf[20] = {0};
                 compo_animation_t *animation = compo_animation_create(frm, UI_BUF_I341001_6_HEART_HEART_GIF_BIN);
@@ -1977,22 +1978,23 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 textbox = compo_textbox_create(frm, 20);
                 compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,357 + 48 / 2, 340, 48);
                 compo_textbox_set_forecolor(textbox,make_color(255,69,46));
-                if(uteModuleHeartGetHeartValue() >= uteModuleHeartGetHeartWaringMaxValue())
-                {
-                    memset(txt_buf,0,sizeof(txt_buf));
-                    snprintf(txt_buf,sizeof(txt_buf),"%s!",i18n[STR_HEART_HIGHT]);
 
-                }
-                else if (uteModuleHeartGetHeartValue() < uteModuleHeartGetMinHeartValue())
+                if (uteModuleHeartGetHeartValue() < uteModuleHeartGetMinHeartValue())
                 {
                     memset(txt_buf,0,sizeof(txt_buf));
                     snprintf(txt_buf,sizeof(txt_buf),"%s!",i18n[STR_HEART_LOW]);
+                }
+                else
+                {
+                    memset(txt_buf,0,sizeof(txt_buf));
+                    snprintf(txt_buf,sizeof(txt_buf),"%s!",i18n[STR_HEART_HIGHT]);
                 }
                 compo_textbox_set(textbox,txt_buf);
 
             }
             else if(sys_cb.cover_index == REMIND_SPORT_FULL_TIP || sys_cb.cover_index == REMIND_SPORT_BLE_TIP)
             {
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,3);
                 int textIndex = 0;
                 if(sys_cb.cover_index == REMIND_SPORT_FULL_TIP)
                 {

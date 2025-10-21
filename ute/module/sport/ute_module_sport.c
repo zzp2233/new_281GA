@@ -3967,9 +3967,11 @@ void uteModuleSportMoreSportsHeartDataHandler(void)
                 //空间不够自动停止运动
                 if (uteModuleSprotData.moreSportData.heartTotalCnt * 12 > (uteModuleSprotData.leftSpaceSize - 1024))//todo
                 {
-                    uteModuleSportStopMoreSportsMsgHandler();
+                    uteModuleSportStopMoreSports();
                     uteModuleSportSetMemoryFullType(FULL_TYPE_NOT_ENOUGH_ING);
-//                    uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORT_TIP_SCREEN_ID);
+
+                    sys_cb.cover_index = REMIND_SPORT_FULL_TIP;
+                    sys_cb.remind_tag = true;
                 }
             }
             else if (uteModuleSprotData.moreSportData.saveData.saveInfoType == 0x02
@@ -3978,8 +3980,10 @@ void uteModuleSportMoreSportsHeartDataHandler(void)
                 UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"heartTotalCnt =%d %d", uteModuleSprotData.moreSportData.heartTotalCnt * 4, uteModuleSprotData.leftSpaceSize - 1024);
                 if (uteModuleSprotData.moreSportData.heartTotalCnt * 4 > (uteModuleSprotData.leftSpaceSize - 1024))//todo
                 {
-                    uteModuleSportStopMoreSportsMsgHandler();
+                    uteModuleSportStopMoreSports();
                     uteModuleSportSetMemoryFullType(FULL_TYPE_NOT_ENOUGH_ING);
+                    sys_cb.cover_index = REMIND_SPORT_FULL_TIP;
+                    sys_cb.remind_tag = true;
 //                    uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORT_TIP_SCREEN_ID);
                 }
             }
@@ -3987,8 +3991,10 @@ void uteModuleSportMoreSportsHeartDataHandler(void)
             {
                 if (uteModuleSprotData.moreSportData.heartTotalCnt > (uteModuleSprotData.leftSpaceSize - 1024))//todo
                 {
-                    uteModuleSportStopMoreSportsMsgHandler();
+                    uteModuleSportStopMoreSports();
                     uteModuleSportSetMemoryFullType(FULL_TYPE_NOT_ENOUGH_ING);
+                    sys_cb.cover_index = REMIND_SPORT_FULL_TIP;
+                    sys_cb.remind_tag = true;
 //                    uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORT_TIP_SCREEN_ID);
                 }
             }
@@ -4267,7 +4273,9 @@ void uteModuleSportMoreSportsEverySecond(ute_module_systemtime_time_t *time)
 #if APP_MODULE_SPORT_GPS_TRANSLATE_SUPPORT
             uteModuleSportGPSDataEverySecond();
 #endif
-            //心率数据
+#if APP_MODULE_SPORT_BLE_TIP
+            uteModuleSportBleEverySecond();
+#endif            //心率数据
             uteModuleSportMoreSportsHeartDataHandler();
             /*运动跨越天数的时候：
              *1，将前一天的数据保存
@@ -8117,7 +8125,6 @@ void uteModuleSportMoreSportsHeartWarningProcess(void)
                     {
                         sys_cb.cover_index = REMIND_HEART_WARING;
                         sys_cb.remind_tag = true;
-                        uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,2);
                         warningSecond = 0;
                         uteModuleHeartSetSportHeartWaringSecond(warningSecond);
                     }
@@ -10762,6 +10769,30 @@ uint8_t uteModuleSportMoreSportsIsLessDataType(void)
 
     return retVaule;
 }
+
+#if APP_MODULE_SPORT_BLE_TIP
+/*运动蓝牙通知标记*/
+void uteModuleSportBleSetNoty(bool status)
+{
+    uteModuleSprotData.bleRemind = status;
+}
+/*获取运动蓝牙通知标记*/
+bool uteModuleSportBleGetNoty(void)
+{
+    return uteModuleSprotData.bleRemind;
+}
+/*运动蓝牙状态每秒检测*/
+void uteModuleSportBleEverySecond(void)
+{
+    bool bleStatus = ble_is_connect();
+    if(uteModuleSportBleGetNoty() != bleStatus)
+    {
+        uteModuleSportBleSetNoty(bleStatus);
+        sys_cb.cover_index = REMIND_SPORT_BLE_TIP;
+        sys_cb.remind_tag = true;
+    }
+}
+#endif
 
 /**
 *@brief     设置空间不足类型

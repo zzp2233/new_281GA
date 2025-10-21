@@ -1443,15 +1443,15 @@ static void func_mini_compo_card_update(s32 ofs_y, bool creating)
         {
             compo_cardbox_t *cardbox = (compo_cardbox_t *)compo;
             compo_cardbox_set_location(cardbox, x, y, w, h);
-            u8 level = y > CARD_SCALE_START_POS ? \
-                       (y < CARD_SCALE_STOP_POS ? \
-                        (CARD_BG_GRAY_START - (CARD_BG_GRAY_START - CARD_BG_GRAY_STOP) * (y - CARD_SCALE_START_POS) / (CARD_SCALE_STOP_POS - CARD_SCALE_START_POS)) : \
-                        CARD_BG_GRAY_STOP
-                       ) : \
-                       CARD_BG_GRAY_START;
+            // u8 level = y > CARD_SCALE_START_POS ? \
+            //            (y < CARD_SCALE_STOP_POS ? \
+            //             (CARD_BG_GRAY_START - (CARD_BG_GRAY_START - CARD_BG_GRAY_STOP) * (y - CARD_SCALE_START_POS) / (CARD_SCALE_STOP_POS - CARD_SCALE_START_POS)) : \
+            //             CARD_BG_GRAY_STOP
+            //            ) : \
+            //            CARD_BG_GRAY_START;
 //            TRACE("gray[%d]\n", level);
-            compo_cardbox_rect_set_color(cardbox, 0, GRAY_LV(level));   //背景颜色
-            compo_cardbox_rect_set_color(cardbox, 1, GRAY_LV(level));
+            compo_cardbox_rect_set_color(cardbox, 0, GRAY_LV(0x32));   //背景颜色
+            compo_cardbox_rect_set_color(cardbox, 1, GRAY_LV(0x32));
             if (unvisible)
             {
                 compo_cardbox_set_visible(cardbox, false);
