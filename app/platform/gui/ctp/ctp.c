@@ -36,8 +36,9 @@ static struct ctp_cb_t
     s32 y;
     s32 sx;         //起始坐标
     s32 sy;
-    s32 last_dx;    //最后一次相对偏移
-    s32 last_dy;
+    s32 last_dx[2];    //最后两次次相对偏移
+    s32 last_dy[2];
+    bool isSecond;
     u8 cnt;
     u8 sta;
     bool flag_last;
@@ -347,19 +348,34 @@ void ctp_isr(void)
         {
             if (ctp_cb.flag_last)
             {
-                ctp_cb.last_dx = ctp_cb.x - last_x;
-                ctp_cb.last_dy = ctp_cb.y - last_y;
+                if(ctp_cb.isSecond)
+                {
+
+                    ctp_cb.last_dx[1] = ctp_cb.x - last_x;
+                    ctp_cb.last_dy[1] = ctp_cb.y - last_y;
+                    ctp_cb.isSecond = false;
+                }
+                else
+                {
+                    ctp_cb.last_dx[0] = ctp_cb.x - last_x;
+                    ctp_cb.last_dy[0] = ctp_cb.y - last_y;
+                    ctp_cb.isSecond = true;
+                }
             }
             else
             {
+                ctp_cb.isSecond = false;
                 ctp_cb.flag_last = true;
-                ctp_cb.last_dx = 0;
-                ctp_cb.last_dy = 0;
+                ctp_cb.last_dx[0] = 0;
+                ctp_cb.last_dy[0] = 0;
+                ctp_cb.last_dx[1] = 0;
+                ctp_cb.last_dy[1] = 0;
             }
         }
         else
         {
             ctp_cb.flag_last = false;
+            ctp_cb.isSecond = false;
         }
 #if CTP_SUPPORT_COVER
         if ((ctp_cb.x == -1))
@@ -415,14 +431,14 @@ point_t ctp_get_sxy(void)
     return pt;
 }
 
-//获取最后一次偏移
+//获取最后一次偏移(最后两次取较小值，防止误触)
 AT(.com_text.ctp)
 point_t ctp_get_last_dxy(void)
 {
     point_t pt;
     GLOBAL_INT_DISABLE();
-    pt.x = ctp_cb.last_dx;
-    pt.y = ctp_cb.last_dy;
+    pt.x = (abs(ctp_cb.last_dx[0]) - abs(ctp_cb.last_dx[1])>0) ? ctp_cb.last_dx[1] : ctp_cb.last_dx[0];
+    pt.y = (abs(ctp_cb.last_dy[0]) - abs(ctp_cb.last_dy[1])>0) ? ctp_cb.last_dy[1] : ctp_cb.last_dy[0];
     GLOBAL_INT_RESTORE();
     return pt;
 }
