@@ -341,8 +341,9 @@ static void func_up_watch_dial_disp(void)
 {
     f_up_watch_dial_t *f_up_watch_dial = (f_up_watch_dial_t *)func_cb.f_cb;
 
-    if(f_up_watch_dial->state == UPGRADE_FAILED)
+    if(f_up_watch_dial->state != UPGRADING)
     {
+        reset_sleep_delay_all();
         if(tick_get() > f_up_watch_dial->switch_page_time+SWITCH_TIME)
         {
             uteTaskGuiStartScreen(FUNC_CLOCK,0,__func__);
@@ -366,6 +367,7 @@ static void func_up_watch_dial_disp(void)
                     widget_page_set_client(func_cb.frm_main->page_body, -GUI_SCREEN_WIDTH, 0);
                 }
                 f_up_watch_dial->state  = UPGRADE_SUCCESSFUL;
+                f_up_watch_dial->switch_page_time = tick_get();
             }
             char txt_buf[30];
             compo_textbox_t *txt_val   = compo_getobj_byid(PROGRESS_BAR_ID);
