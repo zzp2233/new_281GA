@@ -119,6 +119,9 @@ void uteModuleWeatherGetData(ute_module_weather_data_t *data)
         }
     }
 #if APP_MODULE_WEATHER_HOURS_INFO_SUPPORT
+    uteModuleWeatherData.fristDayWeatherHumidity = uteModuleWeatherData.dayHumidity[0];
+    uteModuleWeatherData.fristDayWeatherUltraviolet = uteModuleWeatherData.dayUltraviolet[0];
+
     if (time.hour != uteModuleWeatherData.currHour && uteModuleWeatherData.currHour < 24 && time.day == uteModuleWeatherData.updateTime.day)//at the same day
     {
         if (time.hour > uteModuleWeatherData.currHour)//must bigger than the sync hour
