@@ -24,8 +24,6 @@
 
 #if UTE_MODULE_WATCHONLINE_SUPPORT
 
-#define WATCHONLINE_SYNC_COMPLETE_DELAY_MS 5000
-
 const uint32_t uteModuleWatchOnlineMultipleBaseAddress[UTE_MODULE_WATCHONLINE_MULTIPLE_MAX_CNT] = UTE_MODULE_WATCHONLINE_MULTIPLE_BASE_ADDRESS_ARRAYS;
 
 extern void func_clock_recreate_dial(void);
@@ -38,9 +36,6 @@ void *uteModuleWatchOnlineRecvTimeoutTimerPointer = NULL;
 void *uteModuleWatchOnlineOneSecTimerPointer = NULL;
 void *uteModuleWatchOnlineWaitingStartTimerPointer = NULL;
 void *uteModuleWatchOnlineWaitingDellTimerPointer = NULL;
-void *uteModuleWatchOnlineSyncCompleteTimerPointer = NULL;
-
-void uteModuleWatchOnlineSyncCompleteTimerCallback(void *pxTimer);
 
 void uteModuleWatchOnlineDataInit(void)
 {
@@ -677,39 +672,18 @@ uint8_t uteModuleWatchOnLineTSyncComplete(void)
         if (uteDrvBatteryCommonGetChargerStatus() == BAT_STATUS_NO_CHARGE)
 #endif
         {
-            uint8_t screenId = uteModuleGuiCommonGetCurrentScreenId();
-            if (screenId == UTE_MOUDLE_SCREENS_SYNC_WATCH_ONLINE_ID)
+            if (uteModuleGuiCommonGetCurrentScreenId() != UTE_MOUDLE_SCREENS_WATCHMAIN_ID)
             {
-                if (uteModuleWatchOnlineSyncCompleteTimerPointer == NULL)
-                {
-                    uteModulePlatformCreateTimer(&uteModuleWatchOnlineSyncCompleteTimerPointer, "WatchOnlineSyncCompleteTimer", 1, WATCHONLINE_SYNC_COMPLETE_DELAY_MS, false, uteModuleWatchOnlineSyncCompleteTimerCallback);
-                }
-                if (uteModuleWatchOnlineSyncCompleteTimerPointer != NULL)
-                {
-                    uteModulePlatformRestartTimer(&uteModuleWatchOnlineSyncCompleteTimerPointer, WATCHONLINE_SYNC_COMPLETE_DELAY_MS);
-                }
+                uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_WATCHMAIN_ID, 0, __func__);
             }
             else
             {
-                if (uteModuleWatchOnlineSyncCompleteTimerPointer != NULL)
+                func_clock_recreate_dial();
+                if (sys_cb.gui_sleep_sta)
                 {
-                    uteModulePlatformStopTimer(&uteModuleWatchOnlineSyncCompleteTimerPointer);
-                    uteModulePlatformDeleteTimer(&uteModuleWatchOnlineSyncCompleteTimerPointer);
-                    uteModuleWatchOnlineSyncCompleteTimerPointer = NULL;
+                    sys_cb.gui_need_wakeup = true;
                 }
-                if (screenId != UTE_MOUDLE_SCREENS_WATCHMAIN_ID)
-                {
-                    uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_WATCHMAIN_ID, 0, __func__);
-                }
-                else
-                {
-                    func_clock_recreate_dial();
-                    if (sys_cb.gui_sleep_sta)
-                    {
-                        sys_cb.gui_need_wakeup = true;
-                    }
-                    reset_sleep_delay_all();
-                }
+                reset_sleep_delay_all();
             }
         }
     }
@@ -905,18 +879,6 @@ void uteModuleWatchOnlineWaitingDellCallback(void *pxTimer)
         uteModuleWatchOnlineWaitingDellTimerPointer = NULL;
     }
 }
-
-void uteModuleWatchOnlineSyncCompleteTimerCallback(void *pxTimer)
-{
-    uteModulePlatformStopTimer(&uteModuleWatchOnlineSyncCompleteTimerPointer);
-    uteModulePlatformDeleteTimer(&uteModuleWatchOnlineSyncCompleteTimerPointer);
-    uteModuleWatchOnlineSyncCompleteTimerPointer = NULL;
-    if (uteModuleGuiCommonGetCurrentScreenId() == UTE_MOUDLE_SCREENS_SYNC_WATCH_ONLINE_ID)
-    {
-        uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_WATCHMAIN_ID, 0, __func__);
-    }
-}
-
 
 /**
 *@brief        删除表盘数据序号
