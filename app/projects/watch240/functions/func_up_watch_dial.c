@@ -607,6 +607,7 @@ static void func_up_watch_dial_enter(void)
 //退出升级界面
 static void func_up_watch_dial_exit(void)
 {
+    uteTaskGuiStackRemoveScreenId(FUNC_UP_WATCH_DIAL);
     func_cb.last = FUNC_UP_WATCH_DIAL;
 }
 
