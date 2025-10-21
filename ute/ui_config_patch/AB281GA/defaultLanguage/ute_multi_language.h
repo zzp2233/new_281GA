@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-20 20:01:47
+*@date   2025-10-21 10:33:09
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -349,7 +349,7 @@ enum
     STR_OUTDOOR_CYCLING, // 户外骑行
     STR_INDOOR_RUNNING, // 室内跑步
     STR_STRENGTH_TRAINING, // 力量训练
-    STR_STEPER, // 踏步
+    STR_STEPER, // 踏步机
     STR_HOCKEY, // 曲棍球
     STR_TABLE_TENNIS, // 乒乓球
     STR_BADMINTON, // 羽毛球
@@ -559,7 +559,7 @@ enum
     STR_RELAXATION, // 整理放松
     STR_CROSS_COORDINATION, // 交叉配合
     STR_FLEXIBILITY, // 拉伸
-    STR_CLIMBING, // 爬楼
+    STR_CLIMBING, // 爬楼梯
     STR_SKATING, // 滑冰
     STR_SURFING, // 冲浪
     STR_PERIOD_START, // 月经期开始
@@ -569,6 +569,8 @@ enum
     STR_QUICK_REPLY, // 快捷回复
     STR_MILE_H, // 英里/小时
     STR_STORAGE_FULL_TERMINATED, // 空间用尽，已自动结束运动。
+    STR_OUTDOOR_SKTING, // 户外滑冰
+    STR_INDOOR_SKATING, // 室内滑冰
 };
 
 extern const char * const *i18n;
