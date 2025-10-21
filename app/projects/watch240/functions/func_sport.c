@@ -870,7 +870,7 @@ const compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM]  =
     [SPORT_TYPE_MIND_BODY] = {.vidx = SPORT_TYPE_MIND_BODY,             .str_idx = STR_MEDITATION,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_078CORE_TRAINING_BIN },
 #endif
 #if UTE_MODULE_SPORT_SKATING_SUPPORT
-    [SPORT_TYPE_SKATING] = {.vidx = SPORT_TYPE_SKATING,              .str_idx = STR_SKATING,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_079ICE_SKATING_BIN  },
+    [SPORT_TYPE_SKATING] = {.vidx = SPORT_TYPE_SKATING,              .str_idx = STR_OUTDOOR_SKTING,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_079ICE_SKATING_BIN  },
 #endif
 #if UTE_MODULE_SPORT_FITNESS_GAMING_SUPPORT
     [SPORT_TYPE_FITNESS_GAMING] = {.vidx = SPORT_TYPE_FITNESS_GAMING,             .str_idx = STR_FITNESS_GAMES,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_080FITNESS_GAMES_BIN },
@@ -936,7 +936,7 @@ const compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM]  =
     [SPORT_TYPE_HOVERBOARD] = {.vidx = SPORT_TYPE_HOVERBOARD,             .str_idx = STR_HOVER_BOARD,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_100HOVERBOARD_BIN   },
 #endif
 #if UTE_MODULE_SPORT_BLADING_SUPPORT
-    [SPORT_TYPE_BLADING] = {.vidx = SPORT_TYPE_BLADING,             .str_idx = STR_ROLLER_SKATING,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_101BLADING_BIN  },
+    [SPORT_TYPE_BLADING] = {.vidx = SPORT_TYPE_BLADING,             .str_idx = STR_INDOOR_SKATING,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_101BLADING_BIN  },
 #endif
 #if UTE_MODULE_SPORT_PARKOUR_SUPPORT
     [SPORT_TYPE_PARKOUR] = {.vidx = SPORT_TYPE_PARKOUR,              .str_idx = STR_PARKOUR,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_102PARKOUR_BIN },
