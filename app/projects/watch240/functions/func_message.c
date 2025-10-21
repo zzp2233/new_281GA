@@ -328,6 +328,7 @@ uint8_t comArray_val;
 u8 sametype_cnt;
 
 extern const f_cover_detail_msg_item_t tbl_cover_detail_msg_item[];
+extern bool f_cover_is_valid_msg_id(uint32_t msg_id);
 
 //创建消息窗体
 compo_form_t *func_message_form_create(void)
@@ -392,9 +393,13 @@ compo_form_t *func_message_form_create(void)
     ute_module_systemtime_time_t time_data;
     uteModuleSystemtimeGetTime(&time_data);//获取系统时间
 
-    for(int i=0; i<msg_num; i++)
+    for (int i = 0; i < msg_num; i++)
     {
         msgtype_num[i] = ute_msg->historyNotify[i].type;
+        if (!f_cover_is_valid_msg_id(msgtype_num[i]))
+        {
+            msgtype_num[i] = MSG_OTHER;
+        }
     }
 
     u8 count = 0;
@@ -502,6 +507,10 @@ compo_form_t *func_message_form_create(void)
         widget_text_set_ellipsis(cardbox->text[1], true);
 
         uint8_t type = ute_msg->historyNotify[msgtype_show[u]].type;
+        if (!f_cover_is_valid_msg_id(type))
+        {
+            type = MSG_OTHER;
+        }
         textbox = compo_textbox_create_for_page(frm, cardbox->page, strlen(i18n[tbl_cover_detail_msg_item[type].str_idx]));
         compo_textbox_set_location(textbox, message_card[0].pic_x + 28, message_card[0].pic_y - 16 + y_offer, 110, 48);
         compo_textbox_set_align_center(textbox, false);
@@ -1882,6 +1891,10 @@ static void func_message_click(void)
 
             char* msg = (char*)ute_msg->historyNotify[compo_id].content;
             sys_cb.msg_index = ute_msg->historyNotify[compo_id].type;
+            if (!f_cover_is_valid_msg_id(sys_cb.msg_index))
+            {
+                sys_cb.msg_index = MSG_OTHER;
+            }
             int res = msgbox(msg, i18n[func_cover_get_str_idx(MSGBOX_MSG_TYPE_DETAIL)], time_buf, MSGBOX_MODE_BTN_DELETE, MSGBOX_MSG_TYPE_DETAIL);
             if (res == MSGBOX_RES_DELETE)
             {

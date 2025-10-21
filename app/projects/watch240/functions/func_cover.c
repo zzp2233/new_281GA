@@ -254,140 +254,72 @@ const f_cover_remind_item_t tbl_cover_remind_item[] =
 const f_cover_brief_msg_item_t tbl_cover_brief_msg_item[] =
 {
     /*id                       res_addr,                                                        pic_y,                              txt_y,                title_y                  time_txt_y   */
-    [MSG_QQ]                = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_QQ_BIN,                 GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_QQ
-    [MSG_WECHAT]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_WECHAT_BIN,             GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_WECHAT
-    [MSG_MMS]               = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_MESSAGE_BIN,            GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_MMS
-    [MSG_OTHER]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,              GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_OTHER
-    [MSG_Facebook]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_FACEBOOK_BIN,           GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Facebook
-    [MSG_Twitter]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_X_BIN,                  GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Twitter
-    [MSG_WhatsApp]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_WHATSAPP_BIN,           GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_WhatsApp
-    [MSG_Skype]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_SKYPE_BIN,              GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Skype
-    [MSG_FacebookMessenger] = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_MESSENGER_BIN,          GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_FacebookMessenger
-    [MSG_Hangouts]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_HANGOUTS_BIN,           GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Hangouts
-    [MSG_Line]              = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_LINE_BIN,               GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Line
-    [MSG_Linkedin]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_LINK_BIN,               GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Linkedin
-    [MSG_Instagram]         = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_INS_BIN,                GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Instagram
-    [MSG_Viber]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_VIBER_BIN,              GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Viber
-    [MSG_KakaoTalk]         = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_KAKAO_BIN,              GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_KakaoTalk
-    [MSG_VKontakte]         = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_VKONTAKTE_BIN,          GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_VKontakte
-    [MSG_Snapchat]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_SNAPCHAT_BIN,           GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Snapchat
-    [MSG_Googleplus]        = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_GOOGLEPLUS_BIN,         GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Googleplus
-    [MSG_Gmail]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_GMAIL_BIN,              GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Gmail
-    [MSG_Flickr]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_FLICKR_BIN,             GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Flickr
-    [MSG_Tumblr]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_TUMBLR_BIN,             GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Tumblr
-    [MSG_Pinterest]         = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_PINTEREST_BIN,          GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Pinterest
-    [MSG_YouTube]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_YOUTUBE_BIN,            GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_YouTube
-    [MSG_Telegram]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_TELEGRAM_BIN,           GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Telegram
-    //[MSG_Truecaller]        = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_TRUECALLER_BIN,         GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Truecaller
-    //[MSG_Paytm]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_PAYTM_BIN,              GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Paytm
-    //[MSG_Zalo]              = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_ZALO_BIN,               GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Zalo
-#if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
-    [MSG_imo]               = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_imo
-    [MSG_MicrosoftTeams]    = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_MicrosoftTeams
-    [MSG_Outlook]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Outlook
-    [MSG_Swiggy]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Swiggy
-    [MSG_Zomato]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Zomato
-    [MSG_Gpay]              = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Gpay
-    [MSG_PhonePe]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_PhonePe
-    [MSG_Hotstar]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Hotstar
-    [MSG_PrimeVideo]        = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_PrimeVideo
-    [MSG_Flipkart]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Flipkart
-    [MSG_Amazon]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Amazon
-    [MSG_Myntra]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Myntra
-    [MSG_NoiseApp]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_NoiseApp
-    [MSG_DailyHunt]         = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_DailyHunt
-    [MSG_Inshorts]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Inshorts
-    [MSG_BookMyShow]        = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_BookMyShow
-    [MSG_Calendar]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Calendar
-    [MSG_JioTv]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_JioTv
-    [MSG_MakeMyTrip]        = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_MakeMyTrip
-    [MSG_Netflix]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Netflix
-    [MSG_Ola]               = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Ola
-    [MSG_ReflexApp]         = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_ReflexApp
-    [MSG_Uber]              = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Uber
-    [MSG_YTMusic]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_YTMusic
-    [MSG_WhatsApp_Business] = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_WhatsApp_Business
-    [MSG_Dunzo]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Dunzo
-    [MSG_Gaana]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Gaana
-    [MSG_Google_Drive]      = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Google_Drive
-    [MSG_googlechat]        = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_googlechat
-    [MSG_Wynkmusic]         = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Wynkmusic
-    [MSG_Yahoo]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Yahoo
-    [MSG_TitanSmartWorld]   = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_TitanSmartWorld
-    [MSG_Slack]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Slack
-    [MSG_Spotify]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},       //MSG_Spotify
-#endif // APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
+    [MSG_QQ]                = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_01_QQ_BIN,                 GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_QQ
+    [MSG_WECHAT]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_02_WECHAT_BIN,             GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_WECHAT
+    [MSG_MMS]               = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_03_MESSAGE_BIN,            GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_MMS
+    [MSG_OTHER]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_04_OTHER_BIN,              GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_OTHER
+    [MSG_Facebook]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_05_FACEBOOK_BIN,           GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50},//MSG_Facebook
+    [MSG_Twitter]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_06_TWITTER_BIN,            GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_Twitter
+    [MSG_WhatsApp]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_07_WHATSAPP_BIN,           GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_WhatsApp
+    [MSG_Skype]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_21_MICROSOFTTEAMS_BIN,     GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_Skype
+    [MSG_FacebookMessenger] = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_09_FACEBOOK_MESSENGER_BIN, GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_FacebookMessenger
+    [MSG_Line]              = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_11_LINE_BIN,               GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_Line
+    [MSG_Linkedin]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_12_LINKEDIN_BIN,           GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_Linkedin
+    [MSG_Instagram]         = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_13_INSTGRAM_BIN,           GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_Instagram
+    [MSG_Snapchat]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_17_SNAPCHAT_BIN,           GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_Snapchat
+    [MSG_Gmail]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_14_GMAIL_BIN,              GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_Gmail
+    [MSG_YouTube]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_18_YOUTUBE_BIN,            GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_YouTube
+    [MSG_Telegram]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_10_TELEGRAM_BIN,           GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_Telegram
+    [MSG_MicrosoftTeams]    = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_21_MICROSOFTTEAMS_BIN,     GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_MicrosoftTeams
+    [MSG_Outlook]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_15_OUTLOOK_BIN,            GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_Outlook
+    [MSG_WhatsApp_Business] = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_16_WHATSAPP_BUSINESS_BIN,  GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_WhatsApp_Business
+    [MSG_TikTok]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_19_TIKTOK_BIN,             GUI_SCREEN_HEIGHT/5+10,     GUI_SCREEN_HEIGHT/2 - 20,    GUI_SCREEN_HEIGHT/2-20,  GUI_SCREEN_HEIGHT/2-50}, //MSG_TikTok
 };
 
 ///消息弹窗界面（详细）
 #define COVER_DETAIL_MSG_ITEM_CNT            ((int)(sizeof(tbl_cover_detail_msg_item) / sizeof(tbl_cover_detail_msg_item[0])))
 const f_cover_detail_msg_item_t tbl_cover_detail_msg_item[] =
 {
-    /*id                       res_addr,                                                      pic_y,        txt_y,      title_y                time_txt_y    str*/
-    [MSG_QQ]                = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_QQ_BIN,                 8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_QQ},      //MSG_QQ
-    [MSG_WECHAT]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_WECHAT_BIN,             8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_WECHAT},  //MSG_WECHAT
-    [MSG_MMS]               = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_MESSAGE_BIN,            8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_ME},      //MSG_MMS
-    [MSG_OTHER]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,              8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_OTHER},   //MSG_OTHER
-    [MSG_Facebook]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_FACEBOOK_BIN,           8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_FACEBOOK},//MSG_Facebook
-    [MSG_Twitter]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_X_BIN,                  8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_X},       //MSG_Twitter
-    [MSG_WhatsApp]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_WHATSAPP_BIN,           8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_WHATS},   //MSG_WhatsApp
-    [MSG_Skype]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_SKYPE_BIN,              8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_OTHER},   //MSG_Skype
-    [MSG_FacebookMessenger] = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_MESSENGER_BIN,          8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_MGER},    //MSG_FacebookMessenger
-    [MSG_Hangouts]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_HANGOUTS_BIN,           8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_OTHER},   //MSG_Hangouts
-    [MSG_Line]              = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_LINE_BIN,               8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_LINE},    //MSG_Line
-    [MSG_Linkedin]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_LINK_BIN,               8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_LIK},     //MSG_Linkedin
-    [MSG_Instagram]         = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_INS_BIN,                8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_INS},     //MSG_Instagram
-    [MSG_Viber]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_VIBER_BIN,              8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_OTHER},   //MSG_Viber
-    [MSG_KakaoTalk]         = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_KAKAO_BIN,              8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_OTHER},   //MSG_KakaoTalk
-    [MSG_VKontakte]         = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_VKONTAKTE_BIN,          8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_OTHER},   //MSG_VKontakte
-    [MSG_Snapchat]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_SNAPCHAT_BIN,           8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_SNP},     //MSG_Snapchat
-    [MSG_Googleplus]        = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_GOOGLEPLUS_BIN,         8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_OTHER},   //MSG_Googleplus
-    [MSG_Gmail]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_GMAIL_BIN,              8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_GMAIL},   //MSG_Gmail
-    [MSG_Flickr]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_FLICKR_BIN,             8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_OTHER},   //MSG_Flickr
-    [MSG_Tumblr]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_TUMBLR_BIN,             8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_OTHER},   //MSG_Tumblr
-    [MSG_Pinterest]         = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_PINTEREST_BIN,          8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_OTHER},   //MSG_Pinterest
-    [MSG_YouTube]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_YOUTUBE_BIN,            8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_OTHER},   //MSG_YouTube
-    [MSG_Telegram]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_TELEGRAM_BIN,           8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_TELEG},   //MSG_Telegram
-    //[MSG_Truecaller]        = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_TRUECALLER_BIN,         8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Truecaller
-    //[MSG_Paytm]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_PAYTM_BIN,              8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Paytm
-    //[MSG_Zalo]              = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_ZALO_BIN,               8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Zalo
-#if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
-    [MSG_imo]               = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_imo
-    [MSG_MicrosoftTeams]    = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_MicrosoftTeams
-    [MSG_Outlook]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OUTL},      //MSG_Outlook
-    [MSG_Swiggy]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Swiggy
-    [MSG_Zomato]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Zomato
-    [MSG_Gpay]              = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Gpay
-    [MSG_PhonePe]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_PhonePe
-    [MSG_Hotstar]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Hotstar
-    [MSG_PrimeVideo]        = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_PrimeVideo
-    [MSG_Flipkart]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Flipkart
-    [MSG_Amazon]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Amazon
-    [MSG_Myntra]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Myntra
-    [MSG_NoiseApp]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_NoiseApp
-    [MSG_DailyHunt]         = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_DailyHunt
-    [MSG_Inshorts]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Inshorts
-    [MSG_BookMyShow]        = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_BookMyShow
-    [MSG_Calendar]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Calendar
-    [MSG_JioTv]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_JioTv
-    [MSG_MakeMyTrip]        = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_MakeMyTrip
-    [MSG_Netflix]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Netflix
-    [MSG_Ola]               = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Ola
-    [MSG_ReflexApp]         = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_ReflexApp
-    [MSG_Uber]              = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Uber
-    [MSG_YTMusic]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_YTMusic
-    [MSG_WhatsApp_Business] = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_BUSIN},      //MSG_WhatsApp_Business
-    [MSG_Dunzo]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Dunzo
-    [MSG_Gaana]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Gaana
-    [MSG_Google_Drive]      = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Google_Drive
-    [MSG_googlechat]        = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_googlechat
-    [MSG_Wynkmusic]         = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Wynkmusic
-    [MSG_Yahoo]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Yahoo
-    [MSG_TitanSmartWorld]   = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_TitanSmartWorld
-    [MSG_Slack]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Slack
-    [MSG_Spotify]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_OTHER_BIN,    8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_Spotify
-#endif // APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
+    /*id                      res_addr,                                                          pic_y,      txt_y,       title_y                  time_txt_y    str*/
+    [MSG_QQ]                = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_01_QQ_BIN,                 8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_QQ},      //MSG_QQ
+    [MSG_WECHAT]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_02_WECHAT_BIN,             8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_WECHAT},  //MSG_WECHAT
+    [MSG_MMS]               = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_03_MESSAGE_BIN,            8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_ME},      //MSG_MMS
+    [MSG_OTHER]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_04_OTHER_BIN,              8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_OTHER},   //MSG_OTHER
+    [MSG_Facebook]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_05_FACEBOOK_BIN,           8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_FACEBOOK},//MSG_Facebook
+    [MSG_Twitter]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_06_TWITTER_BIN,            8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_X},       //MSG_Twitter
+    [MSG_WhatsApp]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_07_WHATSAPP_BIN,           8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_WHATS},   //MSG_WhatsApp
+    [MSG_Skype]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_21_MICROSOFTTEAMS_BIN,     8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_OTHER},   //MSG_Skype
+    [MSG_FacebookMessenger] = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_09_FACEBOOK_MESSENGER_BIN, 8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_MGER},    //MSG_FacebookMessenger
+    [MSG_Line]              = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_11_LINE_BIN,               8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_LINE},    //MSG_Line
+    [MSG_Linkedin]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_12_LINKEDIN_BIN,           8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_LIK},     //MSG_Linkedin
+    [MSG_Instagram]         = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_13_INSTGRAM_BIN,           8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_INS},     //MSG_Instagram
+    [MSG_Snapchat]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_17_SNAPCHAT_BIN,           8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_SNP},     //MSG_Snapchat
+    [MSG_Gmail]             = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_14_GMAIL_BIN,              8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_GMAIL},   //MSG_Gmail
+    [MSG_YouTube]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_18_YOUTUBE_BIN,            8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_OTHER},   //MSG_YouTube
+    [MSG_Telegram]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_10_TELEGRAM_BIN,           8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_TELEG},   //MSG_Telegram
+    [MSG_MicrosoftTeams]    = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_21_MICROSOFTTEAMS_BIN,     8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_MicrosoftTeams
+    [MSG_Outlook]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_15_OUTLOOK_BIN,            8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OUTL},      //MSG_Outlook
+    [MSG_WhatsApp_Business] = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_16_WHATSAPP_BUSINESS_BIN,  8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_BUSIN},      //MSG_WhatsApp_Business
+    [MSG_TikTok]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_19_TIKTOK_BIN,              8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2, STR_MES_OTHER},      //MSG_TikTok
 };
+
+// 检查ID是否有效且对应的资源存在
+bool f_cover_is_valid_msg_id(uint32_t msg_id)
+{
+    // 检查ID是否在数组范围内
+    if (msg_id >= COVER_DETAIL_MSG_ITEM_CNT)
+    {
+        return false;
+    }
+
+    // 检查该位置是否有有效的资源地址
+    if (tbl_cover_detail_msg_item[msg_id].res_addr <= FLASH_UI_BASE || tbl_cover_detail_msg_item[msg_id].res_addr >= FLASH_UI_BASE + FLASH_UI_SIZE)
+    {
+        return false; // 这个位置未被初始化或资源地址为0
+    }
+
+    return true;
+}
 
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
 
@@ -1433,10 +1365,22 @@ u32 func_cover_get_detail_msg_cnt(void)
     return COVER_DETAIL_MSG_ITEM_CNT;
 }
 
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+u32 func_cover_get_detail_msg_ui(u8 index)
+{
+    uint8_t tmp = index;
+    if(!f_cover_is_valid_msg_id(index))
+    {
+        tmp  = MSG_OTHER;
+    }
+    return tbl_cover_detail_msg_item[tmp].res_addr;
+}
+#else
 u32 func_cover_get_detail_msg_ui(u8 index)
 {
     return tbl_cover_detail_msg_item[index].res_addr;
 }
+#endif
 
 typedef struct f_cover_t_
 {
@@ -1446,19 +1390,26 @@ typedef struct f_cover_t_
 
 u32 func_cover_get_pic_res_addr(u8 type)
 {
+    uint8_t msg_index = sys_cb.msg_index;
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    if(!f_cover_is_valid_msg_id(msg_index))
+    {
+        msg_index  = MSG_OTHER;
+    }
+#endif
     switch (type)
     {
 
         case MSGBOX_MSG_TYPE_DETAIL:
-            return tbl_cover_detail_msg_item[sys_cb.msg_index].res_addr;
+            return tbl_cover_detail_msg_item[msg_index].res_addr;
             break;
 
         case MSGBOX_MSG_TYPE_BRIEF:
-            return tbl_cover_brief_msg_item[sys_cb.msg_index].res_addr;
+            return tbl_cover_brief_msg_item[msg_index].res_addr;
             break;
 
         case MSGBOX_MSG_TYPE_REMIND_COVER:
-            return tbl_cover_remind_item[sys_cb.cover_index].res_addr;
+            return tbl_cover_remind_item[msg_index].res_addr;
             break;
 
         default:
@@ -1469,14 +1420,21 @@ u32 func_cover_get_pic_res_addr(u8 type)
 
 u16 func_cover_get_str_idx(u8 type)
 {
+    uint8_t msg_index = sys_cb.msg_index;
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    if(!f_cover_is_valid_msg_id(msg_index))
+    {
+        msg_index  = MSG_OTHER;
+    }
+#endif
     switch (type)
     {
         case MSGBOX_MSG_TYPE_REMIND_COVER:
-            return tbl_cover_remind_item[sys_cb.cover_index].str_idx;
+            return tbl_cover_remind_item[msg_index].str_idx;
             break;
 
         case MSGBOX_MSG_TYPE_DETAIL:
-            return tbl_cover_detail_msg_item[sys_cb.msg_index].str_idx;
+            return tbl_cover_detail_msg_item[msg_index].str_idx;
             break;
 
         case MSGBOX_MSG_TYPE_BRIEF:
@@ -1585,6 +1543,13 @@ void app_msg_pop_up(uint8_t index)
 
     sys_cb.msg_index = index;
 
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    if(!f_cover_is_valid_msg_id(sys_cb.msg_index))
+    {
+        sys_cb.msg_index  = MSG_OTHER;
+    }
+#endif
+
     msg_enqueue(EVT_CLOCK_DROPDOWN_EXIT);
     msg_enqueue(EVT_MSGBOX_EXIT);
     msg_enqueue(EVT_CLOCK_SUB_SIDE_EXIT);
@@ -1594,6 +1559,13 @@ static u32 ticks = 0;
 void app_ute_msg_pop_up(uint8_t index)
 {
     sys_cb.msg_index = index;
+
+#if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    if(!f_cover_is_valid_msg_id(sys_cb.msg_index))
+    {
+        sys_cb.msg_index  = MSG_OTHER;
+    }
+#endif
 
     if ((sys_cb.msg_index > MSG_CALL) && (sys_cb.msg_index < MSG_MAX_CNT))
     {
