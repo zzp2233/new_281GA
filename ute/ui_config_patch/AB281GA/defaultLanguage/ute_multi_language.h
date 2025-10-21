@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-21 11:09:33
+*@date   2025-10-21 20:40:42
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -571,6 +571,7 @@ enum
     STR_STORAGE_FULL_TERMINATED, // 空间用尽，已自动结束运动。
     STR_OUTDOOR_SKTING, // 户外滑冰
     STR_INDOOR_SKATING1, // 室内滑冰
+    STR_SAVING_EXIT, // 检测到省电模式已开启，点击确定将退出省电模式。
 };
 
 extern const char * const *i18n;

@@ -449,7 +449,7 @@ static void func_light_disp_move_handle(void)
             {
                 if (level_data > f_light->level_old)
                 {
-                    u8 msg_flag = msgbox((char *)"检测到省电模式已开启，点击确定将退出省电模式。", NULL, NULL, MSGBOX_MODE_BTN_YESNO, MSGBOX_MSG_TYPE_NONE);
+                    u8 msg_flag = msgbox(i18n[STR_SAVING_EXIT], NULL, NULL, MSGBOX_MODE_BTN_YESNO, MSGBOX_MSG_TYPE_NONE);
                     if (msg_flag == MSGBOX_RES_OK)
                     {
                         uteModuleGuiCommonSetPowerSavingModeOpen(false);
