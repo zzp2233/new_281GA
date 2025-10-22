@@ -1975,19 +1975,36 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_textbox_set_forecolor(textbox,make_color(0x66,0x66,0x66));
                 compo_textbox_set(textbox,i18n[STR_PER_MINUTE]);
 
-                textbox = compo_textbox_create(frm, 20);
+                textbox = compo_textbox_create(frm, i18n[STR_HEART_HIGHT] + 3);
                 compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,357 + 48 / 2, 340, 48);
                 compo_textbox_set_forecolor(textbox,make_color(255,69,46));
-
-                if (uteModuleHeartGetHeartValue() < uteModuleHeartGetMinHeartValue())
+#if UTE_SPORTS_HEART_MAX_MIN_WARNING_NOTIFY_SUPPORT
+                if (uteModuleSportMoreSportIsRuning())
                 {
-                    memset(txt_buf,0,sizeof(txt_buf));
-                    snprintf(txt_buf,sizeof(txt_buf),"%s!",i18n[STR_HEART_LOW]);
+                    if (uteModuleHeartGetHeartValue() < uteModuleHeartGetSportHeartWaringMinValue())
+                    {
+                        memset(txt_buf, 0, sizeof(txt_buf));
+                        snprintf(txt_buf, sizeof(txt_buf), "%s!", i18n[STR_HEART_LOW]);
+                    }
+                    else
+                    {
+                        memset(txt_buf, 0, sizeof(txt_buf));
+                        snprintf(txt_buf, sizeof(txt_buf), "%s!", i18n[STR_HEART_HIGHT]);
+                    }
                 }
                 else
+#endif
                 {
-                    memset(txt_buf,0,sizeof(txt_buf));
-                    snprintf(txt_buf,sizeof(txt_buf),"%s!",i18n[STR_HEART_HIGHT]);
+                    if (uteModuleHeartGetHeartValue() < uteModuleHeartGetHeartWaringMinValue())
+                    {
+                        memset(txt_buf, 0, sizeof(txt_buf));
+                        snprintf(txt_buf, sizeof(txt_buf), "%s!", i18n[STR_HEART_LOW]);
+                    }
+                    else
+                    {
+                        memset(txt_buf, 0, sizeof(txt_buf));
+                        snprintf(txt_buf, sizeof(txt_buf), "%s!", i18n[STR_HEART_HIGHT]);
+                    }
                 }
                 compo_textbox_set(textbox,txt_buf);
 
