@@ -674,7 +674,11 @@ uint8_t uteModuleWatchOnLineTSyncComplete(void)
         {
             if (uteModuleGuiCommonGetCurrentScreenId() != UTE_MOUDLE_SCREENS_WATCHMAIN_ID)
             {
-                //uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_WATCHMAIN_ID, 0, __func__);
+#if UTE_MODULE_SCREENS_SYNC_WATCH_ONLINE_SUPPORT
+
+#else
+                uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_WATCHMAIN_ID, 0, __func__);
+#endif
             }
             else
             {
