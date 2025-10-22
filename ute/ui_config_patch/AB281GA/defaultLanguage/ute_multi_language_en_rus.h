@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 英语(美国）
 *@author
-*@date   2025-10-21 20:40:44
+*@date   2025-10-22 14:33:27
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -160,7 +160,7 @@ const char * const i18n_en_rus[] =
     [STR_CONNECT_BLUETOOTH] = "\x42\x54\x20\x6e\x6f\x74\x20\x63\x6f\x6e\x6e\x65\x63\x74\x65\x64\x00", // [144] BT not connected
     [STR_PER_MINUTE] = "\x62\x70\x6d\x00", // [145] bpm
     [STR_CUSTOM] = "\x55\x73\x65\x72\x2d\x64\x65\x66\x69\x6e\x65\x64\x00", // [146] User-defined
-    [STR_ONCE] = "\x4f\x6e\x63\x65\x00", // [147] Once
+    [STR_ONCE] = "\x6f\x6e\x6c\x79\x20\x6f\x6e\x63\x65\x00", // [147] only once
     [STR_EVERY_DAY] = "\x41\x6c\x6c\x00", // [148] All
     [STR_NO_CLOCK] = "\x4e\x6f\x20\x61\x6c\x61\x72\x6d\x20\x63\x6c\x6f\x63\x6b\x00", // [149] No alarm clock
     [STR_SURE_OFF] = "\x53\x75\x72\x65\x20\x74\x6f\x20\x70\x6f\x77\x65\x72\x20\x6f\x66\x66\x3f\x00", // [150] Sure to power off?

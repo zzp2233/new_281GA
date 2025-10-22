@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-21 20:40:42
+*@date   2025-10-22 14:33:23
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -160,7 +160,7 @@ enum
     STR_CONNECT_BLUETOOTH, // 蓝牙未连接
     STR_PER_MINUTE, // 次/分
     STR_CUSTOM, // 自定义
-    STR_ONCE, // 一次
+    STR_ONCE, // 仅一次
     STR_EVERY_DAY, // 每天
     STR_NO_CLOCK, // 无闹钟
     STR_SURE_OFF, // 是否关机?

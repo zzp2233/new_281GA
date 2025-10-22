@@ -7952,6 +7952,17 @@ static void func_sport_sub_run_message(size_msg_t msg)
         case KLH_LEFT:
         case KLH_RIGHT:
         case KL_BACK:
+            if (page_type == HEART_ABOUT)
+            {
+                compo_form_destroy(func_cb.frm_main);
+                uteDrvMotorStop();
+                func_cb.frm_main = func_sport_sub_run_form_create();
+                func_sport_sub_run_updata();
+            }
+            // f_sport_sub_run->sport_run_state = SPORT_RUN_STOP;
+            // f_sport_sub_run->sport_run_state_updata_flag = SPORT_RUN_STOP;
+            // uteModuleSportSyncAppSportStatus(ALL_SPORT_STATUS_PAUSE);
+            func_switch_to(FUNC_LONG_PRESS, FUNC_SWITCH_ZOOM_FADE_ENTER | FUNC_SWITCH_AUTO);
             break;
         case MSG_CTP_SHORT_UP:
         case MSG_CTP_LONG_UP:

@@ -1975,19 +1975,36 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 compo_textbox_set_forecolor(textbox,make_color(0x66,0x66,0x66));
                 compo_textbox_set(textbox,i18n[STR_PER_MINUTE]);
 
-                textbox = compo_textbox_create(frm, 20);
+                textbox = compo_textbox_create(frm, i18n[STR_HEART_HIGHT] + 3);
                 compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,357 + 48 / 2, 340, 48);
                 compo_textbox_set_forecolor(textbox,make_color(255,69,46));
-
-                if (uteModuleHeartGetHeartValue() < uteModuleHeartGetMinHeartValue())
+#if UTE_SPORTS_HEART_MAX_MIN_WARNING_NOTIFY_SUPPORT
+                if (uteModuleSportMoreSportIsRuning())
                 {
-                    memset(txt_buf,0,sizeof(txt_buf));
-                    snprintf(txt_buf,sizeof(txt_buf),"%s!",i18n[STR_HEART_LOW]);
+                    if (uteModuleHeartGetHeartValue() < uteModuleHeartGetSportHeartWaringMinValue())
+                    {
+                        memset(txt_buf, 0, sizeof(txt_buf));
+                        snprintf(txt_buf, sizeof(txt_buf), "%s!", i18n[STR_HEART_LOW]);
+                    }
+                    else
+                    {
+                        memset(txt_buf, 0, sizeof(txt_buf));
+                        snprintf(txt_buf, sizeof(txt_buf), "%s!", i18n[STR_HEART_HIGHT]);
+                    }
                 }
                 else
+#endif
                 {
-                    memset(txt_buf,0,sizeof(txt_buf));
-                    snprintf(txt_buf,sizeof(txt_buf),"%s!",i18n[STR_HEART_HIGHT]);
+                    if (uteModuleHeartGetHeartValue() < uteModuleHeartGetHeartWaringMinValue())
+                    {
+                        memset(txt_buf, 0, sizeof(txt_buf));
+                        snprintf(txt_buf, sizeof(txt_buf), "%s!", i18n[STR_HEART_LOW]);
+                    }
+                    else
+                    {
+                        memset(txt_buf, 0, sizeof(txt_buf));
+                        snprintf(txt_buf, sizeof(txt_buf), "%s!", i18n[STR_HEART_HIGHT]);
+                    }
                 }
                 compo_textbox_set(textbox,txt_buf);
 
@@ -2047,10 +2064,18 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
 
                 //msg1
                 compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
-                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
-                                           func_cover_get_txt_y(msg_type),
-                                           GUI_SCREEN_WIDTH/1.1, widget_text_get_max_height());              //调整文本位置
+                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, func_cover_get_txt_y(msg_type)+widget_text_get_height()/2,\
+                                           GUI_SCREEN_WIDTH/1.1, 120);        //调整文本位置
+                compo_textbox_set_multiline(txt_msg, true);
+                compo_textbox_set_align_center(txt_msg, true);
+                widget_text_set_ellipsis(txt_msg->txt, false);
                 compo_textbox_set(txt_msg, msg);
+                if (widget_text_get_area(txt_msg->txt).hei < widget_text_get_max_height())
+                {
+                    compo_textbox_set_multiline(txt_msg, false);
+                    compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, func_cover_get_txt_y(msg_type),\
+                                               GUI_SCREEN_WIDTH/1.1, widget_text_get_max_height());        //调整文本位置
+                }
 
                 //title
                 compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本

@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 葡萄牙语(葡萄牙）
 *@author
-*@date   2025-10-21 20:40:50
+*@date   2025-10-22 14:33:41
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -160,7 +160,7 @@ const char * const i18n_pt_rpt[] =
     [STR_CONNECT_BLUETOOTH] = "\x42\x54\x20\x6e\xc3\xa3\x6f\x20\x63\x6f\x6e\x65\x63\x74\x61\x64\x6f\x00", // [144] BT não conectado
     [STR_PER_MINUTE] = "\x62\x70\x6d\x00", // [145] bpm
     [STR_CUSTOM] = "\x44\x65\x66\x69\x6e\x69\x64\x6f\x20\x70\x65\x6c\x6f\x20\x75\x73\x75\xc3\xa1\x72\x69\x6f\x00", // [146] Definido pelo usuário
-    [STR_ONCE] = "\x55\x6d\x61\x20\x76\x65\x7a\x00", // [147] Uma vez
+    [STR_ONCE] = "\x75\x6d\x61\x20\x76\x65\x7a\x00", // [147] uma vez
     [STR_EVERY_DAY] = "\x54\x6f\x64\x6f\x73\x20\x6f\x73\x20\x64\x69\x61\x73\x00", // [148] Todos os dias
     [STR_NO_CLOCK] = "\x53\x65\x6d\x20\x61\x6c\x61\x72\x6d\x65\x00", // [149] Sem alarme
     [STR_SURE_OFF] = "\x44\x65\x73\x6c\x69\x67\x61\x72\x3f\x00", // [150] Desligar?
