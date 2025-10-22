@@ -1099,12 +1099,12 @@ uint8_t uteModuleSportFindHundredSportIndexByMode(uint8_t sportMode)
         {
             UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,success, sportMode = %d i =%d order=%d", __func__, sportMode, i, uteModuleSprotData.sportSort.sportListData[i].sportOrder);
             sportOrder = uteModuleSprotData.sportSort.sportListData[i].sportOrder;
-            if (sportOrder >= UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM)
-                sportOrder = UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM ;
+            if (sportOrder >= UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM + 1)
+                sportOrder = UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM + 1;
             return sportOrder;
         }
     }
-    return UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM;
+    return UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM + 1;
 }
 
 /**

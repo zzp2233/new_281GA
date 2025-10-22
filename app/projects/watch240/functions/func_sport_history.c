@@ -54,7 +54,7 @@ static compo_listbox_item_t tbl_sport_history_list[20] =
 {
 
 };
-extern const compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM];
+extern const compo_listbox_item_t tbl_sport_list[SPORT_TYPE_MAX];
 extern compo_listbox_item_t tbl_sport_list_sort[UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM];
 extern void func_sport_list_reorder(compo_listbox_item_t *sportList);
 
