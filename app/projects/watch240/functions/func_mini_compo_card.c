@@ -163,7 +163,7 @@ void removeElement(u8 *arr, u8 *size, u8 func)
 
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
 extern void func_get_world_time(ute_module_systemtime_time_t *buffer,ute_module_timezonesetting_data_t worldClockData,uint8_t index);
-extern compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM];
+extern compo_listbox_item_t tbl_sport_list[SPORT_TYPE_MAX];
 static u16 music_len = 0;
 static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_create)
 {
