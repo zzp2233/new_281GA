@@ -1022,56 +1022,42 @@ void sw_reset_kick(uint8_t source)
 * 支持所有引脚唤醒，WKO，VUSB插入，INBOX或者RTC定时唤醒，MCLR引脚复位等
 * 唤醒后VDDCORE重新上电复位，重新load flash程序跑起来
 *               开rtc计时(时钟选择sniff rc)     开rtc计时(时钟选择ring rc)   不开rtc计时
-* 基础电流           12~13uA                    8~9uA                       5~6uA
-*使用方式：调用 func_deepsleep()函数即可进入该模式, 唤醒方式可根据具体情况修改唤醒源
-*注: 如果使用带屏幕的开发板测试, 由于屏幕用到了PA1, 如果配置了PA1唤醒, 会导致关机关不下去
+* 基础电流           12~13uA                             6~7uA                  4~5uA
+*使用方式：调用 func_deepsleep()函数即可进入该模式, 唤醒方式配置了PE6下降沿唤醒/wko唤醒,可根据具体情况修改唤醒源
+
+*功耗测量 （20250121）
+5691F开发板，带方屏，可调电源供电，接打印线，万用表测量
+关机走时使用sniff rc, 使用标准VDDIO
+--打开wko pin唤醒、io唤醒，没关vddio: 功耗57uA
+--只能wko pin唤醒，关vddio: 功耗14uA
+
+*RTC时间校准测试
+关机走时使用sniff rc, 使用标准VDDIO，挂了16小时快了3s
 ****************************************************************************************************************/
 
-typedef struct deepsleep_cfg_t_
-{
-    bool touch_wkup_en;
-    bool hall_wkup_en;
-    bool rtc_wkup_en;
-} deepsleep_cfg_t;
-deepsleep_cfg_t deepsleep;
-
-#if BOX_RTC_EN
 //关机RTC走时的时钟选择, 二选一
-#define SNF_RC_EN       1       //关机走时使用sniff rc, 走时比较准, 开了这个功耗高6~7μa
-#define RING_RC_EN      0       //关机走时使用ring rc, 走不准, 功耗高3~4μa
-#endif
+#define SNF_RC_EN           0           //关机走时使用sniff rc, 走时比较准, 功耗在12~13ua
+#define RING_RC_EN          0           //关机走时使用ring rc, 走不准, 功耗在6~7ua
 
 //关机时VDDIO LDO选择, 二选一
-#define VDDIO_EN        0       //关机时使用标准VDDIO, 3.3V, 功耗在45~46μa(开了sniff rc), 需要vddio供电时使用
-#define VDDIO_AON_EN    1       //关机时使用VDDIO_AON, 档位2.8V, 功耗在12~13μa(开了sniff rc)
+#define VDDIO_EN            0           //关机时使用标准VDDIO, 3.3V, 功耗在45~46ua(开了sniff rc)
+#define VDDIO_AON_EN        1           //关机时使用VDDIO_AON, 档位2.8V, 功耗在12~13ua(开了sniff rc)
 
-#define PWRKEY_WAKEUP   0       //pwrkey唤醒 WKO (io唤醒)
-// #define TOUCH_WAKEUP    1       //触摸唤醒
-// #define HALL_WAKEUP     HALL_EN //HALL唤醒
-#define VUSB_WAKEUP     1       //VUSB唤醒 (io唤醒 PB1)
-#define WKO_WAKEUP      1       //wko pin唤醒
+#define GPIO_WAKEUP         0           //IO唤醒
+#define GPIO_WAKEUP_PIN     IO_PE6      //IO唤醒引脚  G_INT
+#define WKO_WAKEUP          1           //wko pin唤醒
 
-void deepsleep_touch_wkup_set(bool en)
-{
-    deepsleep.touch_wkup_en = en;
-}
+#if (!GPIO_WAKEUP) //不配置其他唤醒,则可以关掉VDDIO,这种情况只能wko唤醒
+#undef VDDIO_EN
+#undef VDDIO_AON_EN
+#define VDDIO_EN            0
+#define VDDIO_AON_EN        0
+#endif
 
-void deepsleep_hall_wkup_set(bool en)
-{
-    deepsleep.hall_wkup_en = en;
-}
+#define RTC_CALC_EN         0           //是否打开时间校准功能
 
-void deepsleep_rtc_wkup_set(bool en)
-{
-    deepsleep.rtc_wkup_en = en;
-}
-
-void deepsleep_var_init(void)
-{
-    deepsleep_touch_wkup_set(true);
-    deepsleep_hall_wkup_set(true);
-    deepsleep_rtc_wkup_set(true);
-}
+bool bsp_gpio_de_en(u8 io_num);
+bool bsp_gpio_pu_en(u8 io_num);
 
 AT(.com_text.lp.deepsleep)
 void deepsleep_save_to_cache(u8 *src_addr, u32 length)
@@ -1095,72 +1081,36 @@ void port_wkup_init(void)
 {
     PORTINTEDG = 0;
     PORTINTEN = 0;
+#if GPIO_WAKEUP
+    //io下降沿唤醒
+    PORTINTEDG |= BIT(GPIO_WAKEUP_PIN - 1);    // fall edge
+    PORTINTEN |= BIT(GPIO_WAKEUP_PIN - 1);     // enable
+    WKPINMAP |= (0x3 << 12);
+    WKUPEDG |= BIT(6);              //fall edge
+    WKUPCON |= BIT(6);              //6 enable
+    WKUPCPND |= BIT(16 + 6);        //clear 6 pending
+    WKUPCON |= 1<<20;               //fall filter select
 
+//io上升沿唤醒
+//    PORTINTEDG &= ~BIT(GPIO_WAKEUP_PIN - 1);      // rise edge
+//    PORTINTEN |= BIT(GPIO_WAKEUP_PIN - 1);        // enable
+//    WKPINMAP |= (0x3 << 14);
+//    WKUPEDG &= ~BIT(7);         //rising edge
+//    WKUPCON |= BIT(7);          //7 enable
+//    WKUPCPND |= BIT(16 + 7);    //clear 7 pending
+//    WKUPCON |= 1<<22;           //rise filter select
 
-#if TOUCH_WAKEUP
-    if (deepsleep.touch_wkup_en)
-    {
-        port_wakeup_all_init(PORT_CTP_INT, 1, 1);
-    }
-#endif // TOUCH_WAKEUP
-
-#if HALL_WAKEUP
-    if (deepsleep.hall_wkup_en)
-    {
-        bsp_gpio_de_en(HALL_GPIO);
-        if (bsp_gpio_get_sta(HALL_GPIO))
-        {
-#if HALL_VDD_SEL
-            port_wakeup_all_init(HALL_GPIO, 1, 1);
-#else
-            port_wakeup_all_init(HALL_GPIO, 1, 0);
-#endif
-        }
-        else
-        {
-            port_wakeup_all_init(HALL_GPIO, 0, 0);
-        }
-    }
-#endif
-
-//#if VUSB_WAKEUP
-//#if (CHARGE_EX_IC_SELECT == CHARGE_IC_SY8827)
-//    port_wakeup_all_init(CHARGE_SDA_GPIO, 0, 0);
-//#else
-//    port_wakeup_all_init(CHARGE_SDA_GPIO, 1, 1);
-//#endif
-//#endif
-
-#if PWRKEY_WAKEUP
-    //pwrkey 唤醒
-    RTCCON11 &= ~BIT(4);
-    RTCCON1 |= BIT(0) | BIT(2) | BIT(4);    //OPEN WKO_IE  pull_up
-    WKPINMAP |= (0x3 << 0);
-    WKUPEDG |= BIT(0);                      //fall edge
-    WKUPCON |= BIT(0);                      //0 enable
-    WKUPCPND |= BIT(16);                    //clear 0 pending
-#endif
-
-#if (PWRKEY_WAKEUP || TOUCH_WAKEUP || HALL_WAKEUP || VUSB_WAKEUP)
-    WKUPCON |= 1<<20;                       //fall filter select
-#endif
-
-#if HALL_WAKEUP
-    if (deepsleep.hall_wkup_en)
-    {
-        WKUPCON |= 1<<22;                   //rise filter select
-    }
-#endif
     WKUPCON |= BIT(17);                     //wakup sniff enable
+#endif
 
 #if WKO_WAKEUP
-    RTCCON1 |= BIT(0);                      //wk0 pin ie enable
-    RTCCON1 &= ~BIT(6);                     //wk0 pin low level wakup
-    RTCCON1 |= BIT(4);                      //wk0 pin pullup_en en
-    RTCCON1 &= ~BIT(1);                     //wk0 pin pulldown dis
-    RTCCON11 |= BIT(4);                     //wko_protect en
+    RTCCON1 |= BIT(0);      //wk0 pin ie enable
+    RTCCON1 &= ~BIT(6);     //wk0 pin low level wakup
+    RTCCON1 |= BIT(4);      //wk0 pin pullup_en en
+    RTCCON1 &= ~BIT(1);     //wk0 pin pulldown dis
+    RTCCON11 |= BIT(4);     //wko_protect en
     RTCCON11 = (RTCCON11 & ~(0x3 << 0)) | (0x0 << 0);   //filter time select
-    RTCCON11 |= BIT(2);                     //wko filt en
+    RTCCON11 |= BIT(2);     //wko filt en
 #endif
 }
 
@@ -1173,6 +1123,9 @@ void deepsleep_port_state(void)
     GPIOGDE  = 0x0;
     GPIOEDE  = 0x0;
     GPIOFDE  = 0x0;
+#if GPIO_WAKEUP
+    bsp_gpio_de_en(GPIO_WAKEUP_PIN);
+#endif
 
     GPIOAFEN = 0x0;
     GPIOBFEN = 0x0;
@@ -1186,11 +1139,10 @@ void deepsleep_port_state(void)
     GPIOEPU  = 0x0;
     GPIOFPU  = 0x0;
 
-    GPIOAPD  = 0x0;
-    GPIOBPD  = 0x0;
-    GPIOGPD  = 0x0;
-    GPIOEPD  = 0x0;
-    GPIOFPD  = 0x0;
+#if GPIO_WAKEUP
+    bsp_gpio_pu_en(GPIO_WAKEUP_PIN);        //下降沿唤醒先拉高
+//    bsp_gpio_pd_en(GPIO_WAKEUP_PIN);        //上升沿唤醒先拉低
+#endif
 
     port_wkup_init();
 
@@ -1208,8 +1160,8 @@ void sfunc_deepsleep_do(void)
 {
     CLKCON0 |= BIT(0);                              //rosc_en
     CLKCON0 = (CLKCON0 & ~(0x3<<2)) | (0x0<<2);     //sys_clk sel rc2m
-    CLKGAT1 &= ~BIT(29);                            //disable x24m_clken
-    RTCCON15 &= ~(BIT(13) | BIT(14) | BIT(19));     //disable lpwr_rtc
+    CLKGAT1 &= ~BIT(29);                            //disable x26m_clken
+    RTCCON15 &= ~(BIT(13) | BIT(14) | BIT(19));     //disable lpwr rtc
     XOSCCON = 0;
     PLL0CON = 0;
 
@@ -1227,12 +1179,11 @@ void sfunc_deepsleep_do(void)
 
     RTCCON3  = //BIT(19)      //pd_core3
         BIT(17)         //wk1_en
-//            | BIT(11)       //VUSB wkup enable
 #if WKO_WAKEUP
         | BIT(10)       //wakeup pin wakeup enable
 #endif
 //            |  BIT(9)       //rtc1s_wken
-#if BOX_RTC_EN
+#if RTC_CALC_EN
         | BIT(8)        //RTC alarm wakeup enable
 #endif
 #if VDDIO_EN
@@ -1243,25 +1194,26 @@ void sfunc_deepsleep_do(void)
 //             | BIT(6)    //pd_core
         |  BIT(4)      //pd_core2
         |  BIT(3)      //rl2vlc   不用IO唤醒可以关掉这个，功耗可以省4uA左右
+        |  BIT(11)
         ;
     LPMCON |= BIT(0);                           //sleep mode
     LPMCON |= BIT(1);                           //idle mode
     while(1);
 }
 
-//AT(.com_text.str)
-//const char str2[] = "RTCCON0: %x, RTCCON3: %x, RTCCON4: %x, RTCCON5: %x, RTCCON12: %x\n";
-//
-//AT(.com_text.str)
-//const char str3[] = "GPIOAPU: %x, GPIOBPU: %x, GPIOGPU: %x\n";
+AT(.com_text.str)
+const char str2[] = "RTCCON0: %x, RTCCON3: %x, RTCCON4: %x, RTCCON5: %x, RTCCON12: %x\n";
+
+AT(.com_text.str)
+const char str3[] = "GPIOAPU: %x, GPIOBPU: %x, GPIOGPU: %x\n";
 
 AT(.com_text.lp.deepsleep)
 void sfunc_deepsleep(void)
 {
-#if BOX_RTC_EN
-    if (deepsleep.rtc_wkup_en)
+#if RTC_CALC_EN
+    if (!sys_cb.flag_shipping_mode)
     {
-        rtc_set_alarm_wakeup(900);    //15min
+        rtc_set_alarm_wakeup(900);              //15min
     }
 #endif
     PICCONCLR = BIT(0);     //关总中断
@@ -1269,20 +1221,20 @@ void sfunc_deepsleep(void)
 
 #if RING_RC_EN
     RTCCON0 &= ~(0x3f<<8);
-    RTCCON0 |= BIT(0);                          //enable PMU RC
-    RTCCON0 &= ~BIT(18);                        //disable SNIFF RC
+    RTCCON0 |= BIT(0);      //enable PMU RC
+    RTCCON0 &= ~BIT(18);    //disable SNIFF RC
     RTCCON0 = (RTCCON0 & ~(3<<8)) | (1<<8);     //CLK32K_RTC Select RC2M_RTC
 #elif SNF_RC_EN
-    RTCCON0 &= ~(0x3f<<8);                      //2m bt,tk,rtc disable
-    RTCCON0 |= BIT(18);                         //enable SNIFF RC
-    RTCCON0 = (RTCCON0 & ~(0x3<<16)) | (0x1<<16);   //SNF_BIAS      //同步zxl分支s1113
+    RTCCON0 &= ~(0x3f<<8);  //2m bt,tk,rtc disable
+    RTCCON0 |= BIT(18);     //enable SNIFF RC
+    RTCCON0 = (RTCCON0 & ~(7 << 15)) | (0x4 << 15);   //RI_BIAS = 4
     RTCCON0 = (RTCCON0 & ~(3<<8)) | (2<<8);     //CLK32K_RTC Select SNF_RC_RTC
 #else
     RTCCON0 &= ~(0x3f<<8);
-    RTCCON0 &= ~BIT(18);                            //disable SNIFF RC
-    RTCCON0 &= ~BIT(0);                             //disable PMU RC
-    RTCCON0 = (RTCCON0 & ~(0x3<<16)) | (0x0<<16);   //SNF_BIAS
-    RTCCON0 &= ~BIT(25);                            //CAP2PLL
+    RTCCON0 &= ~BIT(18);    //disable SNIFF RC
+    RTCCON0 &= ~BIT(0);     //disable PMU RC
+    RTCCON0 = (RTCCON0 & ~(0x3<<16)) | (0x0<<16);  //SNF_BIAS
+    RTCCON0 &= ~BIT(25);    //CAP2PLL
 #endif
 
 //    printf(str2, RTCCON0, RTCCON3, RTCCON4, RTCCON5, RTCCON12);
@@ -1296,7 +1248,6 @@ void sfunc_deepsleep(void)
     RTCCON3 |= BIT(7);    //VDDIO_AON enable
     RTCCON3 &= ~BIT(1);
 //    RTCCON4 |= BIT(23);    //VDDIO_AON SEL 3.3V
-    RTCCON4 = (RTCCON4 & ~(7<<24)) | (1<<24);
 #elif VDDIO_EN
     PWRCON0 = (PWRCON0 & ~(0xf<<5)) | (0x9<<5);   //VDDIO=3.3v
     RTCCON4 = (RTCCON4 & ~(3<<17)) | (0<<17);     //VIO_TC
@@ -1326,15 +1277,11 @@ void sfunc_deepsleep(void)
 AT(.text.lowpwr.deepsleep)
 void func_deepsleep(void)
 {
-    printf("%s RTCCON4[%x]\n", __func__, RTCCON4);
-
-//    bsp_charge_ex_mode_set(BOX_COMM_MODE);
-//    bsp_smart_vhouse_cmd_sned(VHOUSE_CMD_PWROFF, LEFT_CHANNEL_USER, 0, 0);
-//    bsp_smart_vhouse_cmd_sned(VHOUSE_CMD_PWROFF, RIGHT_CHANNEL_USER, 0, 0);
+    printf("%s\n", __func__);
 
     if (bt_cb.bt_is_inited)
     {
-        if (ble_is_connect())
+        if (ble_is_connected())
         {
             ble_disconnect();
         }
@@ -1346,56 +1293,25 @@ void func_deepsleep(void)
         bt_cb.bt_is_inited = 0;
     }
 
-//    bsp_charge_ex_hal_mode_set(BOX_CHK_MODE);   //入仓检测模式
-    delay_5ms(160);
-
-//#if TOUCH_WAKEUP
-//    if (deepsleep.touch_wkup_en) {
-//        ctp_int_sleep();
-//    } else {
-//        ctp_sleep();
-//    }
-//#else
-//    ctp_sleep();
-//#endif
-
+    //ctp_sleep();  //tp进低功耗，根据具体tp类型决定是否需要进，进低功耗的接口由原厂提供
     gui_sleep();
 
-    rtc_printf();
+    if (!sys_cb.flag_shipping_mode && sys_cb.first_in_deepsleep)
+    {
+        sniff_rc_init();
+        rtc_rc_sleep_enter();
+        rtc_calibration_write(PARAM_RTC_CAL_ADDR);
+        cm_write8(PARAM_RTC_CAL_VALID, 1);
+        cm_sync();
+        rtc_printf();
+    }
 
-    rtc_sleep_enter();
-//#if BOX_RTC_EN
-//    if (deepsleep.rtc_wkup_en) {
-//        rtc_calibration_write(PARAM_RTC_CAL_ADDR);
-//        cm_write8(PARAM_RTC_CAL_VALID, 1);
-//    }
-//#endif
-//    cm_write(&earphone.tws_addr[0], PARAM_EARPHONE_TWS_ADDR, 6);
-//    cm_write(&earphone.bt_addr[EARPHONE_LEFT][0], PARAM_EARPHONE_L_ADDR, 6);
-//    cm_write(&earphone.bt_addr[EARPHONE_RIGHT][0], PARAM_EARPHONE_R_ADDR, 6);
-//    if (sys_cb.deepsleep_is_pwroff) {
-//        cm_write8(PARAM_DEEP_SLEEP_FLAG, 0);
-//    } else {
-//        cm_write8(PARAM_DEEP_SLEEP_FLAG, 1);
-//    }
-//    cm_write8(PARAM_CV_PERCENT_TICKS_CNT, charge_ex_cb.percent_cv_tick_cnt + ((tick_get() - charge_ex_cb.percent_cv_tick)/1000));
-//    cm_write8(PARAM_EARPHONE_VBAT_L, earphone.vbat[EARPHONE_LEFT]);
-//    cm_write8(PARAM_EARPHONE_VBAT_R, earphone.vbat[EARPHONE_RIGHT]);
-//#if HALL_EN
-//    cm_write8(PARAM_EARPHONE_INBOX_L, earphone.inbox[EARPHONE_LEFT]);
-//    cm_write8(PARAM_EARPHONE_INBOX_R, earphone.inbox[EARPHONE_RIGHT]);
-//    cm_write8(PARAM_BOX_HALL_STA, bsp_hall_open_box());
-//#endif
-//    param_box_data_write();
-//    cm_write(&earphone.paired, PARAM_EARPHONE_PAIRED, 1);
-//    cm_sync();
-
-    rtc_printf();
-
-    dac_power_off();                    //dac power down
+    if (dac_get_power_status())
+    {
+        dac_power_off();                    //dac power down
+    }
 
     sys_set_tmr_enable(0, 0);           //关闭定时器
-    bsp_hw_timer_del(HW_TIMER3);
 
     if (CHARGE_DC_IN())
     {
