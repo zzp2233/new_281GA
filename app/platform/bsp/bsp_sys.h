@@ -233,6 +233,8 @@ typedef struct
     u16 switch_lr_left_mode_choose;
 #endif
 
+    u8 first_in_deepsleep;                          //是否是第一次进deep sleep
+
 } sys_cb_t;
 extern sys_cb_t sys_cb;
 extern volatile int micl2gnd_flag;

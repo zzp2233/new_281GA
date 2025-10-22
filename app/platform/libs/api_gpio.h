@@ -1,7 +1,8 @@
-#ifndef _BSP_GPIO_H
-#define _BSP_GPIO_H
+#ifndef _API_GPIO_H
+#define _API_GPIO_H
 
-enum {
+enum
+{
     GPIOxSET    =   0,
     GPIOxCLR,
     GPIOx,
@@ -17,7 +18,8 @@ enum {
     GPIOxPD300,
 };
 
-typedef struct {
+typedef struct
+{
     psfr_t sfr;                                             //GPIO SFR ADDR
     u8 num;
     u8 type;                                                //type = 1, 没有300R的强上下拉电阻。 type = 0, 普通IO, 有内部300R上下拉电阻。

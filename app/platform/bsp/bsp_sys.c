@@ -735,9 +735,9 @@ void rtc_pwd_calibration(void)
     param_init(sys_cb.rtc_first_pwron);
 
     u32 rtccon9 = RTCCON9;
-    if((rtccon9 & 1) == 1)                                //1000s起来一次校准rc rtc
+    if ((rtccon9 & 1) == 1) // 1000s起来一次校准rc rtc
     {
-        RTCCON9 = 0xfff;                                                    //Clr pending
+        RTCCON9 = 0xfff; // Clr pending
         if (cm_read8(PARAM_RTC_CAL_VALID) == 1)
         {
             sniff_rc_init();
@@ -748,10 +748,19 @@ void rtc_pwd_calibration(void)
             cm_sync();
             rtc_printf();
         }
+#if DEEPSLEEP_REPLACE_PWROFF
+        sys_cb.first_in_deepsleep = false;
+        func_deepsleep();
+#else
         sfunc_pwrdown(1);
+#endif
         return;
     }
-    //RTCCON9 = 0xfff;                                                    //Clr pending
+    else
+    {
+        sys_cb.first_in_deepsleep = true;
+    }
+    // RTCCON9 = 0xfff;                                                    //Clr pending
 }
 #endif
 
