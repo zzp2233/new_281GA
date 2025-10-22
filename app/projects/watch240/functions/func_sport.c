@@ -1249,7 +1249,6 @@ compo_form_t *func_sport_more_form_create(void)
     for(u8 i =0; i < count; i++)
     {
         tbl_sport_more_list[i] = tbl_sport_list_sort[i + SPORT_MAIN_NUM];
-        tbl_sport_more_list[i].res_addr = NULL;
     }
     //新建菜单列表
     compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_TITLE_NORMAL);
@@ -1257,6 +1256,7 @@ compo_form_t *func_sport_more_form_create(void)
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_20_ALARM_CLOCK_LINE_BIN);
     compo_listbox_set_item_height(listbox,107);
     compo_listbox_set_focus_byidx(listbox, 1);
+    comp_lisbox_set_icon_pos(listbox,0,30,listbox->line_center_y);
     compo_setid(listbox, COMPO_ID_LISTBOX);
     compo_listbox_update(listbox);
     __this = frm;

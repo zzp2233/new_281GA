@@ -2621,7 +2621,7 @@ compo_form_t *func_activity_form_create(void)
     if(target_kcal == 0)target_kcal = 600;
     uint16_t kcal_date[24];
     uint16_t kcal_y = uteModuleSportLoadTodayEveryHourKcalHistoryData(kcal_date);
-
+    printf("kcal_y = %d\n",kcal_y);
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf((char *)txt_buf, sizeof(txt_buf),"%d",kcal_y);///目标数据
     textbox = compo_textbox_create(frm, strlen(txt_buf));
