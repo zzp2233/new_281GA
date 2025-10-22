@@ -138,6 +138,9 @@ __STATIC_INLINE void drvScreenAmoledS368X448GC3A71193WG2014V1Init(void)
     memcpy(tmp, "\x10", 1);
     uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0xFF, tmp, 1);
 
+    memcpy(tmp, "\x20", 1);
+    uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0x53, tmp, 1);
+
     memcpy(&tmp[0], "\x00\x00", 2);
     uteDrvScreenCommonGc9c01QspiWriteCmdParams(0x51, &tmp[0], 2); // light
 }
