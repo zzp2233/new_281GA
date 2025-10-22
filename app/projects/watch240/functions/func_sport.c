@@ -630,7 +630,7 @@ enum//对应运动中显示运动数据种类->不同项目可自行添加
     LESS_DATA,      //少数据
 };
 
-const compo_listbox_item_t tbl_sport_list[243]  =
+const compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM]  =
 {
 #if UTE_MODULE_SPORT_RUNNING_SUPPORT
     [SPORT_TYPE_RUNNING] = {.vidx = SPORT_TYPE_RUNNING,         .str_idx = STR_OUTDOOR_RUN,            .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_001OUTDOOR_RUNNING_BIN},

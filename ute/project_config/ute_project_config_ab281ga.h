@@ -692,7 +692,7 @@
 
 /*! 多运动支持百种运动标志, xjc 2022-03-09  */
 #define UTE_MODULE_SPORT_HUNDRED_SUPPORT 1
-#define UTE_MODULE_SPORT_MAX_SPORT_NUM          152
+#define UTE_MODULE_SPORT_MAX_SPORT_NUM          243
 #define UTE_MODULE_SPORT_DISPLAY_MIN_SPORT_NUM  9
 #define UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM  (20)
 /*! 具体的运动类型,支持的置1,不支持置0, xjc 2222-03-29*/
