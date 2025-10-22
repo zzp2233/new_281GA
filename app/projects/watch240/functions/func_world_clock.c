@@ -217,6 +217,7 @@ compo_form_t *func_world_clock_default_create(void)
     compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_APP_ADD]));
     compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, 289 + 88 / 2, 300, 120);
     compo_textbox_set_multiline(textbox,true);
+    widget_text_set_ellipsis(textbox->txt, false);
     compo_textbox_set(textbox,i18n[STR_APP_ADD]);
     page_type = NODATA_PAGE;
     return frm;
@@ -260,6 +261,11 @@ compo_form_t *func_world_clock_date_create(void)
         compo_cardbox_text_set_align_center(cardbox,2, false);
         int txt_index = (get_time.day == time.day ) ? STR_TO_DAY : ((get_time.day > time.day) ? STR_TOMMOROW :STR_YESTERDAY);
         compo_cardbox_text_set(cardbox,2,i18n[txt_index]);
+        if (widget_text_get_area(cardbox->text[2]).wid >= 100)
+        {
+            widget_text_set_right_align(cardbox->text[2],false);
+            compo_cardbox_text_set(cardbox,2,i18n[txt_index]);
+        }
         compo_cardbox_text_set_forecolor(cardbox,2, COLOR_GRAY);
 
         memset(str_buff,0,sizeof(str_buff));
@@ -290,6 +296,7 @@ compo_form_t *func_world_clock_date_create(void)
     compo_textbox_t *textbox = compo_textbox_create(frm, strlen(i18n[STR_APP_ADD]));
     compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X, CARD_Y + CARD_H * worldClockListTotalNumeber + 90 / 2,300,88);
     compo_textbox_set_multiline(textbox,true);
+    widget_text_set_ellipsis(textbox->txt, false);
     compo_textbox_set(textbox, i18n[STR_APP_ADD]);
     page_type = DATA_PAGE;
     return frm;
@@ -395,7 +402,7 @@ static void func_world_clock_enter(void)
 #endif
 }
 
-static func_world_clock_exit(void)
+static void func_world_clock_exit(void)
 {
     worldClockListTotalNumeber = 0;
     func_cb.last = FUNC_WORLD_CLOCK;
@@ -443,7 +450,7 @@ static void func_world_clock_enter(void)
     func_cb.frm_main = func_world_clock_form_create();
 }
 
-static func_world_clock_exit(void)
+static void func_world_clock_exit(void)
 {
 
 }

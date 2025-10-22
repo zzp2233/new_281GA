@@ -10,7 +10,7 @@
 
 #define CARD_ADD_TEXT_POS_X             15
 #define CARD_ADD_TEXT_POS_Y             85
-#define CARD_ADD_TEXT_HEI               widget_text_get_height()
+#define CARD_ADD_TEXT_HEI               40
 #define CARD_ADD_TEXT_WID               GUI_SCREEN_WIDTH - 20
 
 #define CARD_ADD_TEXT                   i18n[STR_ADDED]

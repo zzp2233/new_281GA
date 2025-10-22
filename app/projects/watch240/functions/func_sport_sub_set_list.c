@@ -202,7 +202,7 @@ static compo_form_t* set_kcal_list_creat(void)
 
     compo_textbox_t *txt = compo_textbox_create_for_page(frm,page,strlen(i18n[STR_KCAL]));
     compo_textbox_set_align_center(txt,false);
-    compo_textbox_set_pos(txt,GUI_SCREEN_CENTER_X+70,SPORT_TIME_TXT_Y[2]);
+    compo_textbox_set_location(txt,GUI_SCREEN_CENTER_X+70,SPORT_TIME_TXT_Y[2], GUI_SCREEN_CENTER_X-77, 48);
     compo_textbox_set(txt,i18n[STR_KCAL]);
 
     compo_button_t * btn_min = compo_button_create(frm);///分钟滑动按钮

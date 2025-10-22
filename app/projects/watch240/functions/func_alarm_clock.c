@@ -378,7 +378,7 @@ compo_form_t *func_alarm_clock_form_create(void)
 
             memset(str_buff,0,sizeof(str_buff));
             snprintf(str_buff, sizeof(str_buff), "%s", clock_time.am_pm ? (clock_time.am_pm ==1 ? i18n[STR_AM] : i18n[STR_PM]) : " ");
-            compo_cardbox_text_set_location(cardbox,1,PRO_X(205),PRO_Y(94 + temp_y),180,35);
+            compo_cardbox_text_set_location(cardbox,1,PRO_X(205),PRO_Y(94 + temp_y),70,40);
             //compo_cardbox_text_set_forecolor(cardbox, 1, ALARM_GET_SWITCH(i) ? MAKE_GRAY(255) : MAKE_GRAY(128));
             compo_cardbox_text_set_align_center(cardbox,1, false);
             compo_cardbox_text_set(cardbox,1,str_buff);

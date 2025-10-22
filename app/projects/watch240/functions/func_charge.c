@@ -1110,7 +1110,7 @@ compo_form_t *func_charge_form_create(void)
     compo_textbox_set(textbox,txt_buf);
     compo_setid(textbox,COMPO_ID_NUM_BAT_VALUE);*/
 
-    textbox = compo_textbox_create(frm, 50);
+    textbox = compo_textbox_create(frm, MAX(strlen(i18n[STR_CHARGING_COMPLETED]), strlen(i18n[STR_CHARGING])));
     compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_HEIGHT - 70, 320, 50);
     compo_textbox_set_forecolor(textbox, COLOR_GREEN);
     compo_textbox_set(textbox, i18n[STR_CHARGING]);

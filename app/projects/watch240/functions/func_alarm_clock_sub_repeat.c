@@ -426,7 +426,7 @@ compo_form_t *func_alarm_clock_sub_repeat_form_create(void)
     u32 res_addr = (ALARM_GET_CYCLE(sys_cb.alarm_edit_idx) == 0x7f) ? UI_BUF_I341001_20_ALARM_CLOCK_OPEN_BIN : UI_BUF_I341001_20_ALARM_CLOCK_GRAY_BUTTON_BIN;
     everyday_switch = (ALARM_GET_CYCLE(sys_cb.alarm_edit_idx) == 0x7f) ? true :false;
     compo_picturebox_t *pic = compo_picturebox_create_for_page(frm, listbox->page, res_addr);
-    compo_picturebox_set_pos(pic, 286 + 58 / 2, 112/2);
+    compo_picturebox_set_pos(pic, 286 + 58 / 2, 112/2 - 10);
     compo_setid(pic, COMPO_ID_PIC_SWITCH);
 
     compo_listbox_set_bithook(listbox, bsp_sys_get_ctlbit);
@@ -442,6 +442,7 @@ compo_form_t *func_alarm_clock_sub_repeat_form_create(void)
     {
         bsp_sys_set_ctlbit(SYS_CTL_ACLOCK_SUN + i,(ALARM_GET_CYCLE(sys_cb.alarm_edit_idx) >> i) & 1);
     }
+    compo_listbox_set_item_text(listbox, 0, ((listbox->line_height - widget_text_get_height()) >> 1)-5, 244, listbox->line_height, false);
 
     compo_listbox_update(listbox);
 

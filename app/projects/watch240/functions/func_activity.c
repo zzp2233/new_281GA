@@ -2441,7 +2441,7 @@ compo_form_t *func_activity_form_create(void)
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_CALORIE]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,94,2 + GUI_SCREEN_HEIGHT,300,50);
+    compo_textbox_set_location(textbox,94,2 + GUI_SCREEN_HEIGHT,255,50);
     compo_textbox_set_align_center(textbox, false);
     compo_textbox_set_forecolor(textbox, make_color(0xff,0x48,0x6b));
     compo_textbox_set(textbox, i18n[STR_CALORIE]);
@@ -2459,7 +2459,7 @@ compo_form_t *func_activity_form_create(void)
     txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, strlen(i18n[STR_KCAL]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,104+8+txt_leng.wid,46+GUI_SCREEN_HEIGHT,230-173+8+txt_leng.wid,50);
+    compo_textbox_set_location(textbox,104+8+txt_leng.wid,46+GUI_SCREEN_HEIGHT,355-104+8+txt_leng.wid,50);
     compo_textbox_set(textbox, i18n[STR_KCAL]);
 ///////////////////////////////////////////////////////////////////////////////////
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_STEPS_BIN);
@@ -2467,7 +2467,7 @@ compo_form_t *func_activity_form_create(void)
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_STEPS]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,94,2 + GUI_SCREEN_HEIGHT + TXT_SPACING,300,50);
+    compo_textbox_set_location(textbox,94,2 + GUI_SCREEN_HEIGHT + TXT_SPACING,255,50);
     compo_textbox_set_forecolor(textbox, make_color(0x00,0xfd,0x9e));
     compo_textbox_set(textbox, i18n[STR_STEPS]);
 
@@ -2484,7 +2484,7 @@ compo_form_t *func_activity_form_create(void)
     txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, strlen(i18n[STR_STEP]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,104+8+txt_leng.wid,46+448 + TXT_SPACING,230-173+8+txt_leng.wid,50);
+    compo_textbox_set_location(textbox,104+8+txt_leng.wid,46+448 + TXT_SPACING,355-104+8+txt_leng.wid,50);
     compo_textbox_set(textbox, i18n[STR_STEP]);
     ///////////////////////////////////////////////////////////////////////////////////
     pic = compo_picturebox_create(frm, UI_BUF_I341001_5_ACTIVITY_DIS_BIN);
@@ -2492,7 +2492,7 @@ compo_form_t *func_activity_form_create(void)
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_ACTIVITY_DURATION]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,94,2 + GUI_SCREEN_HEIGHT + TXT_SPACING*2,300,50);
+    compo_textbox_set_location(textbox,94,2 + GUI_SCREEN_HEIGHT + TXT_SPACING*2,255,50);
     compo_textbox_set_forecolor(textbox, make_color(0x48,0x72,0xff));
     compo_textbox_set(textbox, i18n[STR_ACTIVITY_DURATION]);
 
@@ -2509,7 +2509,7 @@ compo_form_t *func_activity_form_create(void)
     txt_leng = widget_text_get_area(textbox->txt);
     textbox = compo_textbox_create(frm, strlen(i18n[STR_MINUTE]));
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,104+8+txt_leng.wid,46+448 + TXT_SPACING * 2,230-173+8+txt_leng.wid,50);
+    compo_textbox_set_location(textbox,104+8+txt_leng.wid,46+448 + TXT_SPACING * 2,355-104+8+txt_leng.wid,50);
     compo_textbox_set(textbox, i18n[STR_MINUTE]);
 
 ///////////////////////////////////////////////////////////////////////////////
