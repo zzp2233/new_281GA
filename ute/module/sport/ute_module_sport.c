@@ -10785,7 +10785,8 @@ bool uteModuleSportBleGetNoty(void)
 void uteModuleSportBleEverySecond(void)
 {
     bool bleStatus = ble_is_connect();
-    if(uteModuleSportBleGetNoty() != bleStatus)
+    u8 sport_type = uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType());
+    if(uteModuleSportBleGetNoty() != bleStatus && sport_type)
     {
         uteModuleSportBleSetNoty(bleStatus);
         sys_cb.cover_index = REMIND_SPORT_BLE_TIP;
