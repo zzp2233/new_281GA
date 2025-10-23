@@ -223,6 +223,7 @@ void uteModuleSystemtimeSecondCb(void);
 uint8_t uteModuleSystemtimeAlarmGetRemindingIndex(void);
 uint8_t uteModuleSystemtimeGetWeek(uint16_t year, uint8_t month, uint8_t day);
 void uteModuleSystemtimeGetTime(ute_module_systemtime_time_t *time);
+uint32_t uteModuleSystemtimeTimeToUnixTime(ute_module_systemtime_time_t time, bool isUTC);
 void uteModuleSystemtimeInputDateCalDay(ute_module_systemtime_time_t *time,uint16_t addDay);
 void uteModuleSystemtimeInputDateIncreaseDecreaseDay(ute_module_systemtime_time_t *time, int day);
 void uteModuleSystemtimeFixDateIncreaseDecreaseDay(ute_module_systemtime_time_t *time, int day);

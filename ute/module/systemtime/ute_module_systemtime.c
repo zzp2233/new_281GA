@@ -1570,6 +1570,78 @@ void uteModuleSystemtimeGetTime(ute_module_systemtime_time_t *time)
     memcpy(time, &systemTime, sizeof(ute_module_systemtime_time_t));
     uteModulePlatformGiveMutex(uteModuleSystemtimeMute);
 }
+
+/**
+ * @brief        时间转Unix时间戳
+ * @details
+ * @param[in]    ute_module_systemtime_time_t time
+ * @param[in]    bool isUTC - true: 输出0时区时间戳, false: 输出本地时间戳
+ * @return       Unix时间戳
+ * @author       Wang.Luo
+ * @date         2025-10-22
+ */
+uint32_t uteModuleSystemtimeTimeToUnixTime(ute_module_systemtime_time_t time, bool isUTC)
+{
+    uint32_t unixTime = 0;
+    uint16_t year = time.year;
+    uint8_t month = time.month;
+    uint8_t day = time.day;
+    uint8_t hour = time.hour;
+    uint8_t min = time.min;
+    uint8_t sec = time.sec;
+
+    // 每月天数表（非闰年）
+    const uint8_t everyMonDays[13] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
+
+    // 检查年份有效性
+    if (year < 1970)
+    {
+        return 0;
+    }
+
+    // 计算从1970年到当前年份的总天数
+    for (uint16_t y = 1970; y < year; y++)
+    {
+        if (uteModuleSystemtimeIsLeapYear(y))
+        {
+            unixTime += 366 * 24 * 3600;
+        }
+        else
+        {
+            unixTime += 365 * 24 * 3600;
+        }
+    }
+
+    // 计算当年已过月份的天数
+    for (uint8_t m = 1; m < month; m++)
+    {
+        if (m == 2 && uteModuleSystemtimeIsLeapYear(year))
+        {
+            unixTime += 29 * 24 * 3600; // 闰年2月
+        }
+        else
+        {
+            unixTime += everyMonDays[m] * 24 * 3600;
+        }
+    }
+
+    // 加上当月已过天数（day从1开始计算，所以要减1）
+    unixTime += (day - 1) * 24 * 3600;
+
+    // 加上当天的时间
+    unixTime += hour * 3600 + min * 60 + sec;
+
+    // 如果输入的是本地时间(isUTC为false)，则需要减去时区偏移得到UTC时间
+    if (!isUTC)
+    {
+        int64_t timezoneOffset = systemTime.zone * 3600;   // 带符号
+        printf("time.zone:%ld\n", systemTime.zone);
+        unixTime -= timezoneOffset;                  // 本地 → UTC：减掉时区偏移
+    }
+
+    return unixTime;
+}
+
 /**
 *@brief
 *@details 计算增加天数的日期
@@ -1612,25 +1684,44 @@ void uteModuleSystemtimeInputDateCalDay(ute_module_systemtime_time_t *time, uint
 *@param[in] int  增加减少的具体天数，正为增加，负为减少，0为不操作
 *@author        zn.zeng
 *@date        2022-08-19
+*@modified     修复使用systemTime错误和移除time_t依赖
 */
 void uteModuleSystemtimeInputDateIncreaseDecreaseDay(ute_module_systemtime_time_t *time, int day)
 {
-    tm_t timeptr;
-    time_t timestamp = 0;
-    timeptr.year = time->year;
-    timeptr.mon = systemTime.month;
-    timeptr.day = systemTime.day;
-    timeptr.hour = 0;
-    timeptr.min = 0;
-    timeptr.sec = 0;
-    time_t tmp = tm_to_time(timeptr);
-    timestamp = tmp + day * 86400;
-    timeptr = time_to_tm(timestamp);
-    timeptr.weekday = get_weekday(timeptr.year, timeptr.mon, timeptr.day);
-    time->year = timeptr.year;
-    time->month = timeptr.mon;
-    time->day = timeptr.day;
-    time->week = timeptr.weekday;
+    if (day > 0)
+    {
+        uteModuleSystemtimeInputDateCalDay(time, day);
+    }
+    else if (day < 0)
+    {
+        // 实现日期减少逻辑
+        for (int i = 0; i < (-day); i++)
+        {
+            time->day--;
+            if (time->day == 0)
+            {
+                time->month--;
+                if (time->month == 0)
+                {
+                    time->month = 12;
+                    time->year--;
+                }
+                // 获取上个月的天数
+                const uint8_t *monday;
+                if (uteModuleSystemtimeIsLeapYear(time->year))
+                {
+                    monday = &leapEveryMonDays[0];
+                }
+                else
+                {
+                    monday = &everyMonDays[0];
+                }
+                time->day = monday[time->month - 1]; // 注意数组索引从0开始
+            }
+        }
+        time->week = get_weekday(time->year, time->month, time->day);
+    }
+    // day == 0 时不操作
 }
 /**
 *@brief
@@ -1639,65 +1730,100 @@ void uteModuleSystemtimeInputDateIncreaseDecreaseDay(ute_module_systemtime_time_
 *@param[in] int  增加减少的具体天数，正为增加，负为减少，0为不操作
 *@author        wuhuowang
 *@date        2023-02-19
+*@modified     移除time_t依赖，直接操作日期
 */
 void uteModuleSystemtimeFixDateIncreaseDecreaseDay(ute_module_systemtime_time_t *time, int day)
 {
-    tm_t timeptr;
-    tm_t timeout;
-    time_t timestamp = 0;
-    timeptr.year = time->year;
-    timeptr.mon = time->month;
-    timeptr.day = time->day;
-    timeptr.hour = 0;
-    timeptr.min = 0;
-    timeptr.sec = 0;
-    time_t tmp = tm_to_time(timeptr);
-    timestamp = tmp + day * 86400;
-    timeout = time_to_tm(&timestamp);
-    timeout.weekday = get_weekday(timeout.year, timeout.mon, timeout.day);
-    time->year = timeout.year;
-    time->month = timeout.mon;
-    time->day = timeout.day;
-    time->week = timeout.weekday;
+    if (day > 0)
+    {
+        uteModuleSystemtimeInputDateCalDay(time, day);
+    }
+    else if (day < 0)
+    {
+        // 实现日期减少逻辑
+        for (int i = 0; i < (-day); i++)
+        {
+            time->day--;
+            if (time->day == 0)
+            {
+                time->month--;
+                if (time->month == 0)
+                {
+                    time->month = 12;
+                    time->year--;
+                }
+                const uint8_t *monday;
+                if (uteModuleSystemtimeIsLeapYear(time->year))
+                {
+                    monday = &leapEveryMonDays[0];
+                }
+                else
+                {
+                    monday = &everyMonDays[0];
+                }
+                time->day = monday[time->month - 1]; // 注意数组索引从0开始
+            }
+        }
+        time->week = get_weekday(time->year, time->month, time->day);
+    }
+    // day == 0 时不操作
 }
 /**
  *@brief
- *@details 计算两个指点日期相差天数
+ *@details 计算两个指定日期相差天数
  *@author        dengli.lu
  *@date        2023-03-14
+ *@modified     移除time_t依赖，使用日期直接计算
  */
-int uteModuleSystemtimeGetDiffDay(uint16_t year_start, uint8_t month_start, uint8_t day_start, uint16_t year_end, uint8_t month_end, uint8_t day_end)
+int uteModuleSystemtimeGetDiffDay(uint16_t year_start, uint8_t month_start, uint8_t day_start,
+                                  uint16_t year_end, uint8_t month_end, uint8_t day_end)
 {
-    int diffDay = 0;
-    tm_t timeptrFirst;
-    tm_t timeptrSecond;
-    time_t timestampFirst = 0, timestampSecond = 0;
+    // 将日期转换为天数进行计算
+    // 使用儒略日算法或其他日期差算法
 
-    timeptrFirst.year = year_start;
-    timeptrFirst.mon = month_start;
-    timeptrFirst.day = day_start;
-    timeptrFirst.hour = 0;
-    timeptrFirst.min = 0;
-    timeptrFirst.sec = 0;
-    timestampFirst = tm_to_time(timeptrFirst);
+    // 简化版本：逐年逐月计算天数差
+    int totalDaysStart = 0;
+    int totalDaysEnd = 0;
 
-    timeptrSecond.year = year_end;
-    timeptrSecond.mon = month_end;
-    timeptrSecond.day = day_end;
-    timeptrSecond.hour = 0;
-    timeptrSecond.min = 0;
-    timeptrSecond.sec = 0;
-    timestampSecond = tm_to_time(timeptrSecond);
-    if (timestampSecond >= timestampFirst)
+    // 计算起始日期到公元元年的天数（简化算法）
+    for (int y = 1; y < year_start; y++)
     {
-        diffDay = (timestampSecond - timestampFirst) / 86400;
+        totalDaysStart += uteModuleSystemtimeIsLeapYear(y) ? 366 : 365;
     }
-    else
+
+    for (int m = 1; m < month_start; m++)
     {
-        diffDay = (timestampFirst - timestampSecond) / 86400;
-        diffDay = 0 - diffDay;
+        if (uteModuleSystemtimeIsLeapYear(year_start))
+        {
+            totalDaysStart += leapEveryMonDays[m-1];
+        }
+        else
+        {
+            totalDaysStart += everyMonDays[m-1];
+        }
     }
-    return diffDay;
+    totalDaysStart += day_start;
+
+    // 计算结束日期到公元元年的天数
+    for (int y = 1; y < year_end; y++)
+    {
+        totalDaysEnd += uteModuleSystemtimeIsLeapYear(y) ? 366 : 365;
+    }
+
+    for (int m = 1; m < month_end; m++)
+    {
+        if (uteModuleSystemtimeIsLeapYear(year_end))
+        {
+            totalDaysEnd += leapEveryMonDays[m-1];
+        }
+        else
+        {
+            totalDaysEnd += everyMonDays[m-1];
+        }
+    }
+    totalDaysEnd += day_end;
+
+    return totalDaysEnd - totalDaysStart;
 }
 
 /**

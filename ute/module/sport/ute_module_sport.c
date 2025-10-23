@@ -4738,14 +4738,14 @@ void uteModuleSportFillMoreSportsSaveData(uint8_t *buff)
     buff[6] = uteModuleSprotData.moreSportData.saveData.startSportTime.hour;
     buff[7] = uteModuleSprotData.moreSportData.saveData.startSportTime.min;
     buff[8] = uteModuleSprotData.moreSportData.saveData.startSportTime.sec;
-    tm_t timeptr;
-    timeptr.year = uteModuleSprotData.moreSportData.saveData.stopSportTime.year-1900;
-    timeptr.mon = uteModuleSprotData.moreSportData.saveData.stopSportTime.month-1;
+    ute_module_systemtime_time_t timeptr;
+    timeptr.year = uteModuleSprotData.moreSportData.saveData.stopSportTime.year;
+    timeptr.month = uteModuleSprotData.moreSportData.saveData.stopSportTime.month;
     timeptr.day = uteModuleSprotData.moreSportData.saveData.stopSportTime.day;
     timeptr.hour = uteModuleSprotData.moreSportData.saveData.stopSportTime.hour;
     timeptr.min = uteModuleSprotData.moreSportData.saveData.stopSportTime.min;
     timeptr.sec = uteModuleSprotData.moreSportData.saveData.stopSportTime.sec;
-    time_t tmp = tm_to_time(timeptr);
+    time_t tmp = uteModuleSystemtimeTimeToUnixTime(timeptr, true);
     //Casen 在原时间基础上强制转换时间到GMT+8 存储
     tmp = tmp - globalTime.zone*3600 + (globalTime.zone-8)*3600;
     buff[9] = (tmp>>24&0x000000FF);
