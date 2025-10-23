@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 印度尼西亚语(印度尼西亚）
 *@author
-*@date   2025-10-23 16:10:32
+*@date   2025-10-23 17:47:40
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -120,7 +120,7 @@ const char * const i18n_in_rid[] =
     [STR_SNOW_WEAK] = "\x48\x75\x6a\x61\x6e\x20\x73\x61\x6c\x6a\x75\x20\x52\x69\x6e\x67\x61\x6e\x00", // [104] Hujan salju Ringan
     [STR_SNOW_HAV] = "\x48\x75\x6a\x61\x6e\x20\x73\x61\x6c\x6a\x75\x20\x6c\x65\x62\x61\x74\x00", // [105] Hujan salju lebat
     [STR_RAINY] = "\x52\x61\x69\x6e\x00", // [106] Rain
-    [STR_SUN_CLOUDY] = "\x43\x65\x72\x61\x68\x20\x28\x70\x61\x67\x69\x20\x26\x20\x6d\x61\x6c\x61\x6d\x29\x00", // [107] Cerah (pagi & malam)
+    [STR_SUN_CLOUDY] = "\x43\x65\x72\x61\x68\x00", // [107] Cerah
     [STR_SAND_AND_DUST] = "\x44\x75\x73\x74\x00", // [108] Dust
     [STR_WINDY] = "\x61\x6e\x67\x69\x6e\x20\x79\x61\x6e\x67\x20\x6b\x65\x72\x61\x73\x00", // [109] angin yang keras
     [STR_HAZE] = "\x53\x6d\x6f\x67\x00", // [110] Smog
