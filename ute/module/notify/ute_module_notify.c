@@ -378,8 +378,15 @@ void uteModuleNotifyNotifycationHandlerMsg(void)
         else
 #endif
         {
-            uteModuleCallSetInComingNumberName(NULL,0,&uteModuleNotifyData.currNotify.content[0],uteModuleNotifyData.currNotify.size);
+            uteModuleCallSetInComingNumberName(NULL, 0, &uteModuleNotifyData.currNotify.content[0], uteModuleNotifyData.currNotify.size);
             uteTaskGuiStartScreen(FUNC_BLE_CALL, 0, __func__);
+            if (!uteModuleCallBtIsPowerOn() && uteModuleCallGetIsBtAutoClose())
+            {
+                if (uteModuleCallIsHasConnection())
+                {
+                    uteModuleCallBtPowerOn(UTE_BT_POWER_ON_FORM_BLE_CALL_NOTIFY);
+                }
+            }
         }
     }
 }
