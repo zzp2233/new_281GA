@@ -1338,9 +1338,12 @@ static compo_form_t* alarm_remdind_later(u8 index)
     compo_shape_set_alpha(masklayer, 255);
 
     compo_textbox_t *textbox;
-    textbox = compo_textbox_create(frm, 40);
+    // textbox = compo_textbox_create(frm, 40);
+    // compo_textbox_set(textbox, (index == MSGBOX_RES_REMIND_LATER) ? i18n[STR_RING] : i18n[STR_CLOSED]);
+    // compo_textbox_set_pos(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y);
+    textbox = compo_textbox_create(frm, (index == MSGBOX_RES_REMIND_LATER) ? strlen(i18n[STR_RING]) : strlen(i18n[STR_CLOSED]));
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,UTE_DRV_SCREEN_WIDTH-40,48);
     compo_textbox_set(textbox, (index == MSGBOX_RES_REMIND_LATER) ? i18n[STR_RING] : i18n[STR_CLOSED]);
-    compo_textbox_set_pos(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y);
     return frm;
 }
 
