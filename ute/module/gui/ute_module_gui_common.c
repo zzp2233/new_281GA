@@ -1550,6 +1550,10 @@ bool uteModuleGuiCommonIsDontNeedNotificationGuiScreen(void)
     if (!uteModuleGuiCommonData.isDisplayOn)
     {
         result = false;
+        if (id == FUNC_CLOCK_SAVER)
+        {
+            result = true;
+        }
     }
     return result;
 }
