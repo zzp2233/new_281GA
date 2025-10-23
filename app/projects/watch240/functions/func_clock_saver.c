@@ -39,7 +39,7 @@ u32 *func_clock_saver_get_saver_info_array(void)
 {
     return (u32 *)dialplate_saver_info;
 }
-static u8 enterMessTime = 0;
+static u32 enterMessTime = 0;
 compo_form_t *func_clock_saver_form_create(void)
 {
     compo_form_t *frm;
@@ -83,14 +83,16 @@ static void func_clock_saver_message(size_msg_t msg)
     {
         return;
     }
+
+    if(sys_cb.enterMessage)
+    {
+        ute_module_systemtime_time_t sysTime;
+        uteModuleSystemtimeGetTime(&sysTime);
+        enterMessTime = sysTime.hour * 3600 + sysTime.min * 60 + sysTime.sec;
+    }
+
     switch (msg)
     {
-        case MSG_SYS_1S:
-            if(sys_cb.enterMessage && enterMessTime < 10)
-            {
-                enterMessTime++;
-            }
-            break;
         default:
             func_message(msg);
             break;
@@ -114,6 +116,11 @@ static void func_clock_saver_enter(void)
 //退出时钟表盘功能
 static void func_clock_saver_exit(void)
 {
+    ute_module_systemtime_time_t sysTime;
+    uteModuleSystemtimeGetTime(&sysTime);
+    u32 timeTemp = 0;
+    timeTemp = sysTime.hour * 3600 + sysTime.min * 60 + sysTime.sec;
+    enterMessTime = timeTemp - enterMessTime;
     if(sys_cb.enterMessage && (enterMessTime < 10))
     {
         func_cb.sta = FUNC_MESSAGE;
