@@ -704,8 +704,15 @@ static void func_menu_sub_skyrer_process(void)
             }
         }
     }
-
-    func_process();
+    if (func_cb.flag_animation && sys_cb.msg_tag)
+    {
+        compo_update(); // 更新组件
+        gui_process();  // 刷新UI
+    }
+    else
+    {
+        func_process();
+    }
 }
 
 //旋钮滚动处理
@@ -825,6 +832,11 @@ static void func_menu_sub_skyrer_message(size_msg_t msg)
     else
     {
         //正常模式下
+        if((msg == EVT_WATCH_MSG_POP_UP) && func_cb.flag_animation)
+        {
+            sys_cb.msg_tag = true;
+            return;
+        }
         func_menu_sub_skyrer_normal_message(msg);
     }
 }
