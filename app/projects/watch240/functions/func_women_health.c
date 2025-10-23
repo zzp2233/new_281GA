@@ -578,7 +578,7 @@ static void func_women_health_button_click(void)
                 return;
 
             case COMPO_ID_BTN_LAST:
-                if((nowMonth - total_month) > 1)
+                if((nowMonth - total_month) > 5)
                 {
                     return;
                 }
