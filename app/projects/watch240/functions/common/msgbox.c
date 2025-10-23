@@ -1338,9 +1338,12 @@ static compo_form_t* alarm_remdind_later(u8 index)
     compo_shape_set_alpha(masklayer, 255);
 
     compo_textbox_t *textbox;
-    textbox = compo_textbox_create(frm, 40);
+    // textbox = compo_textbox_create(frm, 40);
+    // compo_textbox_set(textbox, (index == MSGBOX_RES_REMIND_LATER) ? i18n[STR_RING] : i18n[STR_CLOSED]);
+    // compo_textbox_set_pos(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y);
+    textbox = compo_textbox_create(frm, (index == MSGBOX_RES_REMIND_LATER) ? strlen(i18n[STR_RING]) : strlen(i18n[STR_CLOSED]));
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y,UTE_DRV_SCREEN_WIDTH-40,48);
     compo_textbox_set(textbox, (index == MSGBOX_RES_REMIND_LATER) ? i18n[STR_RING] : i18n[STR_CLOSED]);
-    compo_textbox_set_pos(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y);
     return frm;
 }
 
@@ -2064,10 +2067,18 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
 
                 //msg1
                 compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
-                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X,
-                                           func_cover_get_txt_y(msg_type),
-                                           GUI_SCREEN_WIDTH/1.1, widget_text_get_max_height());              //调整文本位置
+                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, func_cover_get_txt_y(msg_type)+widget_text_get_height()/2,\
+                                           GUI_SCREEN_WIDTH/1.1, 120);        //调整文本位置
+                compo_textbox_set_multiline(txt_msg, true);
+                compo_textbox_set_align_center(txt_msg, true);
+                widget_text_set_ellipsis(txt_msg->txt, false);
                 compo_textbox_set(txt_msg, msg);
+                if (widget_text_get_area(txt_msg->txt).hei < widget_text_get_max_height())
+                {
+                    compo_textbox_set_multiline(txt_msg, false);
+                    compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, func_cover_get_txt_y(msg_type),\
+                                               GUI_SCREEN_WIDTH/1.1, widget_text_get_max_height());        //调整文本位置
+                }
 
                 //title
                 compo_textbox_t *txt_title = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);   //创建文本

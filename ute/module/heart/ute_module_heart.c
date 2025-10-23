@@ -2118,7 +2118,7 @@ void uteModuleHeartSystemtimeChange(ute_module_systemtime_time_t curr,ute_module
 void uteModuleHeartWeekStaticSecond(ute_module_systemtime_time_t time)
 {
 #if UTE_MODULE_HEART_STATIC_ALL_DAY_SUPPORT
-    if (uteModuleSportGetStepType() == STEP_TYPE_STEP)
+    //if (uteModuleSportGetStepType() == STEP_TYPE_STEP)
     {
         if (uteModuleSleepCurrDayIsHasSleep() && !uteModuleSleepCurrDayIsGetUp())
         {
