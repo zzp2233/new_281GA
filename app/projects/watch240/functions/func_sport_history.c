@@ -103,9 +103,17 @@ void get_sport_history_txt(u8 i,char *txt)
     u8 index = uteModuleSportFindHundredSportIndexByMode(mode);
     if(uteModuleSportGetCurrSportShowDataType(mode)!= NO_DATA)
     {
+        u8 km_integer  = sportsHistoryRecordData.oneHistoryRecordData[i].sportDistanceInteger;                 //距离 整数
+        u8 km_decimals = sportsHistoryRecordData.oneHistoryRecordData[i].sportDistanceDecimals;               //距离 小数
+        if(uteModuleSystemtimeGetDistanceMiType())//英里
+        {
+            uint16_t distance = km_integer*1000+km_decimals*10;
+            distance = distance*0.6213712;
+            km_integer  = distance/1000;
+            km_decimals = distance%1000/10;
+        }
         memset(txt_buf,0,sizeof(txt_buf));
-        snprintf(txt_buf,sizeof(txt_buf),"%d.%02d",sportsHistoryRecordData.oneHistoryRecordData[i].sportDistanceInteger,\
-                 sportsHistoryRecordData.oneHistoryRecordData[i].sportDistanceDecimals);
+        snprintf(txt_buf,sizeof(txt_buf),"%d.%02d",km_integer,km_decimals);
     }
     else
     {
@@ -151,7 +159,8 @@ void get_sport_history_uint(u8 i,char *txt)
 {
     char txt_buf[30];
     u8 mode = sportsHistoryRecordData.oneHistoryRecordData[i].sportsType;
-    int txt_index = (uteModuleSportGetCurrSportShowDataType(mode)!= NO_DATA) ? STR_KM :STR_KCAL;
+    int txt_index = (uteModuleSportGetCurrSportShowDataType(mode)!= NO_DATA) ? \
+                    (uteModuleSystemtimeGetDistanceMiType() ? STR_MILE : STR_KM):STR_KCAL;
     memset(txt_buf,0,sizeof(txt_buf));
     snprintf(txt_buf,sizeof(txt_buf), "%s", i18n[txt_index]);
     memcpy(txt,i18n[txt_index],strlen(txt_buf));
