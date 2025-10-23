@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-23 16:10:26
+*@date   2025-10-23 17:47:33
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -116,11 +116,11 @@ enum
     STR_FRIDAY, // 周五
     STR_SATURDAY, // 周六
     STR_CLOUDY, // 多云
-    STR_SUNNY, // 晴（白天&晚上）
+    STR_SUNNY, // 晴
     STR_SNOW_WEAK, // 小雪
     STR_SNOW_HAV, // 大雪
     STR_RAINY, // 雨
-    STR_SUN_CLOUDY, // 晴间多云（白天&晚上）
+    STR_SUN_CLOUDY, // 晴间多云
     STR_SAND_AND_DUST, // 沙尘
     STR_WINDY, // 大风
     STR_HAZE, // 雾霾
