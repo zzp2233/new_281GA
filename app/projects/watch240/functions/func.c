@@ -10,6 +10,7 @@
 #include "ute_module_watchonline.h"
 #include "ute_module_music.h"
 #include "ute_drv_battery_common.h"
+#include "ute_module_notdisturb.h"
 
 #if TRACE_EN
 #define TRACE(...)              printf(__VA_ARGS__)
@@ -1205,7 +1206,7 @@ void func_watch_bt_process(void)
     else if (bt_cb.disp_status == BT_STA_INCOMING)
     {
 #endif
-        if (func_cb.sta != FUNC_BT_RING)
+        if (func_cb.sta != FUNC_BT_RING && uteModuleNotDisturbIsAllowNotify())
         {
             func_cb.sta = FUNC_BT_RING;
             msg_enqueue(EVT_CLOCK_DROPDOWN_EXIT);
