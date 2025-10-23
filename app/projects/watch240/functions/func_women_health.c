@@ -561,15 +561,27 @@ static void func_women_health_button_click(void)
     }
     else
     {
+        ute_module_systemtime_time_t time;
+        uteModuleSystemtimeGetTime(&time);
+        int nowMonth = time.year *12 + time.month;
+
         switch (btn_id)
         {
             case COMPO_ID_BTN_NEXT:
+                if((total_month - nowMonth) > 1)
+                {
+                    return;
+                }
                 total_month++;
                 compo_form_destroy(func_cb.frm_main);
                 func_cb.frm_main = func_women_health_form_create();
                 return;
 
             case COMPO_ID_BTN_LAST:
+                if((nowMonth - total_month) > 1)
+                {
+                    return;
+                }
                 total_month--;
                 compo_form_destroy(func_cb.frm_main);
                 func_cb.frm_main = func_women_health_form_create();
