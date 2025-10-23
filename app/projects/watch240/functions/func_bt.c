@@ -2525,8 +2525,13 @@ void func_bt_sub_process(void)
 
 void func_bt_process(void)
 {
-
+    f_bt_t *f_bt = (f_bt_t *)func_cb.f_cb;
     func_bt_button_release_handle();
+    if(tick_check_expire(f_bt->tick,100))
+    {
+        f_bt->tick = tick_get();
+        func_bt_music_refresh_disp();
+    }
     func_process();
     func_bt_sub_process();
 
@@ -2553,7 +2558,7 @@ static void func_bt_message_do(size_msg_t msg)
             break;
 
         case MSG_SYS_500MS:
-            func_bt_music_refresh_disp();
+
 #if BT_ID3_TAG_EN
             if (bt_a2dp_profile_completely_connected())
             {

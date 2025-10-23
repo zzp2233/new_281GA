@@ -2575,7 +2575,7 @@ compo_form_t *func_sport_sub_run_form_create(void)
         compo_picturebox_set_pos(pic,20 + 36 / 2, 240 + 32/2 + MOVE_Y);
         txt = compo_textbox_create(frm, 4);///卡路里数据文本
         compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_48_BIN);
-        compo_textbox_set_location(txt,77,235 + MOVE_Y, 82, 46);
+        compo_textbox_set_location(txt,77,235 + MOVE_Y, 150, 46);
         compo_textbox_set_align_center(txt, false);
         memset(txt_buf, 0, sizeof(txt_buf));
         snprintf(txt_buf, sizeof(txt_buf), "%d", data->saveData.sportCaloire);
@@ -2617,7 +2617,7 @@ compo_form_t *func_sport_sub_run_form_create(void)
         txt = compo_textbox_create(frm, 6);///步数数据文本
         compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_48_BIN);
         compo_textbox_set_align_center(txt, false);
-        compo_textbox_set_location(txt,113,260 - 5 + MOVE_Y * 2 + 100, 130, 40);
+        compo_textbox_set_location(txt,113,260 - 5 + MOVE_Y * 2 + 100, 200, 40);
         memset(txt_buf,0,sizeof(txt_buf));
         snprintf(txt_buf,sizeof(txt_buf),"%d", data->saveData.sportStep);
         compo_textbox_set(txt, txt_buf);

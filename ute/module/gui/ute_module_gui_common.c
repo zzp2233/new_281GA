@@ -1746,6 +1746,12 @@ bool uteModuleGuiCommonIsAllowHandGestureDisplayOff(void)
             return false;
         }
 #endif
+#if UTE_MODULE_SCREENS_SUB_SOS_SUPPORT
+        if (id == FUNC_SUB_SOS)
+        {
+            return false;
+        }
+#endif
 #if UTE_MOUDLE_SCREENS_BREATH_TRAINING_ID
         if(id == UTE_MOUDLE_SCREENS_BREATH_TRAINING_ID)
         {

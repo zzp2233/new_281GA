@@ -223,8 +223,8 @@ const f_cover_remind_item_t tbl_cover_remind_item[] =
 {
     /*id                               res_addr,                               str_idx,                  pic_y,                      txt_y                       title_y   */
     [REMIND_COVER_ALARM]            = {0,                                      STR_NULL,                 GUI_SCREEN_HEIGHT/3,        GUI_SCREEN_HEIGHT/5-20,     GUI_SCREEN_CENTER_Y-20},
-    [REMIND_COVER_HEALTH_SEDENTARY] = {UI_BUF_I341001_REMIND_ICON_BIN,         STR_SEDENTARY_REMIND, GUI_SCREEN_CENTER_Y-10, GUI_SCREEN_HEIGHT*4/5,      0},
-    [REMIND_COVER_HEALTH_DRINK]     = {UI_BUF_I341001_REMIND_DRINK_WATER_BIN,  STR_DRINK_TIP,            81 + 100,                   GUI_SCREEN_HEIGHT*4/5,      0},
+    [REMIND_COVER_HEALTH_SEDENTARY] = {UI_BUF_I341001_REMIND_ICON_BIN,         STR_SEDENTARY_REMIND,     GUI_SCREEN_CENTER_Y-10,     GUI_SCREEN_HEIGHT*4/5,      0},
+    [REMIND_COVER_HEALTH_DRINK]     = {UI_BUF_I341001_REMIND_DRINK_WATER_BIN,  STR_DRINK_TIP,            101 + 100,                   GUI_SCREEN_HEIGHT*4/5,      0},
 #if APP_CUSTOM_REMIND_SETTING_SUPPORT
     [REMIND_COVER_PRAY]             = {UI_BUF_I341001_10_PRAY_PRAY_BIN,        STR_NULL,                 68 + 94,                    0,                          0},
 #endif
@@ -1409,7 +1409,7 @@ u32 func_cover_get_pic_res_addr(u8 type)
             break;
 
         case MSGBOX_MSG_TYPE_REMIND_COVER:
-            return tbl_cover_remind_item[msg_index].res_addr;
+            return tbl_cover_remind_item[sys_cb.cover_index].res_addr;
             break;
 
         default:
@@ -1430,7 +1430,7 @@ u16 func_cover_get_str_idx(u8 type)
     switch (type)
     {
         case MSGBOX_MSG_TYPE_REMIND_COVER:
-            return tbl_cover_remind_item[msg_index].str_idx;
+            return tbl_cover_remind_item[sys_cb.cover_index].str_idx;
             break;
 
         case MSGBOX_MSG_TYPE_DETAIL:

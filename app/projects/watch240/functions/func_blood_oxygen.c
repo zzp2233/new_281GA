@@ -440,7 +440,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
 
     textbox = compo_textbox_create(frm, 3);/// 数据
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_64_BIN);
-    compo_textbox_set_pos(textbox,92,64 + 20);
+    compo_textbox_set_pos(textbox,99,64 + 20);
     compo_textbox_set_align_center(textbox, false);
     if(oxygen_val)
     {
@@ -458,7 +458,7 @@ compo_form_t *func_blood_oxygen_form_create(void)
     textbox = compo_textbox_create(frm, 2);
     compo_textbox_set_font(textbox,UI_BUF_0FONT_FONT_NUM_48_BIN);
     compo_textbox_set_align_center(textbox, false);
-    compo_textbox_set_location(textbox,92+txt_leng.wid,94,100, widget_text_get_max_height());
+    compo_textbox_set_location(textbox,99+txt_leng.wid,94,100, widget_text_get_max_height());
     compo_textbox_set(textbox,"%");
     compo_textbox_set_visible(textbox,isWoking ? false : (oxygen_val ? true :false));
     compo_setid(textbox,COMPO_ID_PIC_UNIT);
@@ -677,7 +677,7 @@ static void func_blood_oxygen_date_refresh(void)
     }
     compo_textbox_set(text_value,txt_buf);
     area_t txt_leng = widget_text_get_area(text_value->txt);
-    compo_textbox_set_location(text_uint,92+txt_leng.wid,94,100, widget_text_get_max_height());
+    compo_textbox_set_location(text_uint,99+txt_leng.wid,94,100, widget_text_get_max_height());
     compo_textbox_set_visible(text_uint,oxygen_val ? true : false);
     compo_textbox_set_visible(text_tip,oxygen_val ? true : false);
 

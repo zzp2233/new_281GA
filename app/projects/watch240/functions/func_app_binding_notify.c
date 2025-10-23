@@ -32,8 +32,15 @@ compo_form_t *func_binding_notify_form_create(void)
         compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 104+72);
 
         textbox = compo_textbox_create(frm, strlen(i18n[STR_BINDING_SUCC]));
-        compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y+95,320,50);
+        compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,324+widget_text_get_height()/2,338,120);
+        compo_textbox_set_multiline(textbox, true);
         compo_textbox_set(textbox,i18n[STR_BINDING_SUCC]);
+        if (widget_text_get_area(textbox->txt).hei < widget_text_get_max_height())
+        {
+            compo_textbox_set_multiline(textbox, false);
+            compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, 324,\
+                                       338, widget_text_get_max_height());        //调整文本位置
+        }
     }
     else
     {
@@ -47,8 +54,15 @@ compo_form_t *func_binding_notify_form_create(void)
         compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X, 104+72);
 
         textbox = compo_textbox_create(frm, strlen(i18n[STR_BINDING_FAIL]));
-        compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y+95,320,50);
+        compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,324+widget_text_get_height()/2,338,120);
+        compo_textbox_set_multiline(textbox, true);
         compo_textbox_set(textbox,i18n[STR_BINDING_FAIL]);
+        if (widget_text_get_area(textbox->txt).hei < widget_text_get_max_height())
+        {
+            compo_textbox_set_multiline(textbox, false);
+            compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, 324,\
+                                       338, widget_text_get_max_height());        //调整文本位置
+        }
     }
 
     return frm;

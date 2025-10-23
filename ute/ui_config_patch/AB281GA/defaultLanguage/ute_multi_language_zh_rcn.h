@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 中文(简体）
 *@author
-*@date   2025-10-21 20:40:43
+*@date   2025-10-22 14:33:25
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -160,7 +160,7 @@ const char * const i18n_zh_rcn[] =
     [STR_CONNECT_BLUETOOTH] = "\xe8\x93\x9d\xe7\x89\x99\xe6\x9c\xaa\xe8\xbf\x9e\xe6\x8e\xa5\x00", // [144] 蓝牙未连接
     [STR_PER_MINUTE] = "\xe6\xac\xa1\x2f\xe5\x88\x86\x00", // [145] 次/分
     [STR_CUSTOM] = "\xe8\x87\xaa\xe5\xae\x9a\xe4\xb9\x89\x00", // [146] 自定义
-    [STR_ONCE] = "\xe4\xb8\x80\xe6\xac\xa1\x00", // [147] 一次
+    [STR_ONCE] = "\xe4\xbb\x85\xe4\xb8\x80\xe6\xac\xa1\x00", // [147] 仅一次
     [STR_EVERY_DAY] = "\xe6\xaf\x8f\xe5\xa4\xa9\x00", // [148] 每天
     [STR_NO_CLOCK] = "\xe6\x97\xa0\xe9\x97\xb9\xe9\x92\x9f\x00", // [149] 无闹钟
     [STR_SURE_OFF] = "\xe6\x98\xaf\xe5\x90\xa6\xe5\x85\xb3\xe6\x9c\xba\x3f\x00", // [150] 是否关机?

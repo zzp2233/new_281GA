@@ -10,7 +10,7 @@
 #define _UTE_PROJECT_CONFIG_AB281GA_H_
 
 #define DEFAULT_BLE_DEV_NAME "oraimo Watch Nova 2N"
-#define UTE_SW_VERSION "AB281GAV000316"
+#define UTE_SW_VERSION "AB281GAV000327"
 /*! 指定资源路径,如果不定义则使用对应项目号的路径,wang.luo 2025-01-07 */
 #define UTE_UI_CONFIG_PATCH "AB281GA"
 /** Log模块控制开关*/
@@ -18,7 +18,7 @@
 #define UTE_MODULE_BLE_NAME_FORMET1_SUPPORT 1
 
 // 客制化关于界面
-#define UTE_SW_CUSTOM_VERSION "V1.1.0" // 客制化版本号
+#define UTE_SW_CUSTOM_VERSION "V1.1.1" // 客制化版本号
 #define UTE_CUSTOM_VERSION_LENTH 6     // 客制化版本号的长度
 #define UTE_CUSTOM_DEVICE_MODEL "OSW-815N"
 
@@ -692,7 +692,7 @@
 
 /*! 多运动支持百种运动标志, xjc 2022-03-09  */
 #define UTE_MODULE_SPORT_HUNDRED_SUPPORT 1
-#define UTE_MODULE_SPORT_MAX_SPORT_NUM          243
+#define UTE_MODULE_SPORT_MAX_SPORT_NUM          152
 #define UTE_MODULE_SPORT_DISPLAY_MIN_SPORT_NUM  9
 #define UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM  (20)
 /*! 具体的运动类型,支持的置1,不支持置0, xjc 2222-03-29*/

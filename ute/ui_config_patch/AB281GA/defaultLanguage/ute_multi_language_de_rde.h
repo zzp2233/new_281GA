@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 德语(德国）
 *@author
-*@date   2025-10-21 20:40:46
+*@date   2025-10-22 14:33:32
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -160,7 +160,7 @@ const char * const i18n_de_rde[] =
     [STR_CONNECT_BLUETOOTH] = "\x42\x54\x20\x6e\x69\x63\x68\x74\x20\x76\x65\x72\x62\x75\x6e\x64\x65\x6e\x00", // [144] BT nicht verbunden
     [STR_PER_MINUTE] = "\x62\x70\x6d\x00", // [145] bpm
     [STR_CUSTOM] = "\x42\x65\x6e\x75\x74\x7a\x65\x72\x64\x65\x66\x69\x6e\x69\x65\x72\x74\x00", // [146] Benutzerdefiniert
-    [STR_ONCE] = "\x45\x69\x6e\x6d\x61\x6c\x00", // [147] Einmal
+    [STR_ONCE] = "\x6e\x75\x72\x20\x65\x69\x6e\x6d\x61\x6c\x00", // [147] nur einmal
     [STR_EVERY_DAY] = "\x54\xc3\xa4\x67\x6c\x69\x63\x68\x00", // [148] Täglich
     [STR_NO_CLOCK] = "\x4b\x65\x69\x6e\x20\x57\x65\x63\x6b\x65\x72\x00", // [149] Kein Wecker
     [STR_SURE_OFF] = "\x41\x75\x73\x73\x63\x68\x61\x6c\x74\x65\x6e\x3f\x00", // [150] Ausschalten?

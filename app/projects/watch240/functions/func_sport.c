@@ -630,7 +630,7 @@ enum//对应运动中显示运动数据种类->不同项目可自行添加
     LESS_DATA,      //少数据
 };
 
-const compo_listbox_item_t tbl_sport_list[UTE_MODULE_SPORT_MAX_SPORT_NUM]  =
+const compo_listbox_item_t tbl_sport_list[SPORT_TYPE_MAX]  =
 {
 #if UTE_MODULE_SPORT_RUNNING_SUPPORT
     [SPORT_TYPE_RUNNING] = {.vidx = SPORT_TYPE_RUNNING,         .str_idx = STR_OUTDOOR_RUN,            .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_001OUTDOOR_RUNNING_BIN},
@@ -2587,7 +2587,7 @@ void func_sport_list_reorder(compo_listbox_item_t *sportList)
     memset(sportList, 0, sizeof(compo_listbox_item_t) * UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM);
 
     // 根据sportOrder重新排序
-    for (uint8_t i = 0; i < UTE_MODULE_SPORT_MAX_SPORT_NUM; i++)
+    for (uint8_t i = 0; i < SPORT_TYPE_MAX; i++)
     {
         uint8_t sportOrder = uteModuleSportFindHundredSportIndexByMode(tbl_sport_list[i].vidx);
         if (sportOrder > 0 && sportOrder <= UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM)
