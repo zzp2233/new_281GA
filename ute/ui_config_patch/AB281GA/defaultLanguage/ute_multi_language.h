@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-22 14:33:23
+*@date   2025-10-23 16:10:26
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -572,6 +572,11 @@ enum
     STR_OUTDOOR_SKTING, // 户外滑冰
     STR_INDOOR_SKATING1, // 室内滑冰
     STR_SAVING_EXIT, // 检测到省电模式已开启，点击确定将退出省电模式。
+    STR_MES_WHATSBUSS, // Whatsapp Business
+    STR_MES_YTUBE, // YouTube
+    STR_MES_TIKTOK, // Tiktok
+    STR_MES_MICTEAN, // Microsoft Teams
+    STR_MES_IOSMAIL, // IOSmail
 };
 
 extern const char * const *i18n;

@@ -1724,11 +1724,11 @@ bool uteModuleEmotionPressureGetTodayPressureHistoryData(uint8_t *pressureHistor
             isHasData = true;
 
 #if (UTE_MODULE_PRESSURE_MAX_AND_MIN_VAULE_SUPPORT && !UTE_MODULE_PRESSURE_MAX_MIN_AVG_FOLLOW_HISTOGRAM_SUPPORT)
-            if (uteModuleEmotionPressureData.curDayPressureMaxValue == 0 && maxValue > 0)
+            if (maxValue > uteModuleEmotionPressureData.curDayPressureMaxValue)
             {
                 uteModuleEmotionPressureData.curDayPressureMaxValue = maxValue;
             }
-            if (uteModuleEmotionPressureData.curDayPressureMinValue == 0xff && minValue < 0xff)
+            if (minValue < uteModuleEmotionPressureData.curDayPressureMinValue)
             {
                 uteModuleEmotionPressureData.curDayPressureMinValue = minValue;
             }
