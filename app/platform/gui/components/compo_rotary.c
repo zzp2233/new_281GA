@@ -12,15 +12,15 @@
 #define ROTARY_ITEM_ANGLE                   ((3600 + ROTARY_ITEM_CNT - 1) / ROTARY_ITEM_CNT)
 
 #define ROTARY_SIGHT_DISTANCE               1280                            //视距
-#define ROTARY_OVERLOOK                     150                             //默认视角15度
-#define ROTARY_RADIUS                       (GUI_SCREEN_WIDTH/2.143f)          //转盘半径
+#define ROTARY_OVERLOOK                     180                             //默认视角15度
+#define ROTARY_RADIUS                       (GUI_SCREEN_WIDTH/1.9f)          //转盘半径
 #define ROTARY_HALF_CIRCUM                  ((int)(M_PI * ROTARY_RADIUS))   //圆周一半
 #define ROTARY_FIX_ANGLE                    845                             //从正前顺时针转过多少度后切图
 
 //移动相关控制
 #define ANIMATION_TICK_EXPIRE               18                          //动画单位时间Tick(ms)
-#define ANIMATION_CNT_ENTERING              15                          //入场动画拍数
-#define ANIMATION_CNT_EXITING               15                          //出场动画拍数
+#define ANIMATION_CNT_ENTERING              10                          //入场动画拍数
+#define ANIMATION_CNT_EXITING               10                          //出场动画拍数
 #define FOCUS_AUTO_STEP                     3                           //松手后自动对齐焦点单位时间步进
 #define FOCUS_AUTO_STEP_DIV                 12
 #define DRAG_AUTO_SPEED                     80                          //拖动松手后的速度
@@ -113,6 +113,7 @@ void compo_rotary_update(compo_rotary_t *rotary)
         compo_rotary_item_t const *item = &(rotary->item[idx]);
         widget_image3d_set(img, item->res_addr);
         widget_image3d_set_azimuth(img, angle);
+        widget_set_size(img,188,230);
         if (abs(angle) < ROTARY_ITEM_ANGLE / 2)
         {
             if (rotary->txt_vis_idx != idx)

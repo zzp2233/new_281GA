@@ -103,7 +103,7 @@ compo_form_t *func_sort_preview_form_create(void)
 
     // 创建背景
     compo_shape_t *rect = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
-    compo_shape_set_color(rect, make_color(0x22, 0x22, 0x22));
+    compo_shape_set_color(rect, make_color(0x11, 0x11, 0x11));
 #if UTE_DRV_AMOLED_S368X448_GC3A71_193WG2014V1_QSPI_SUPPORT
     compo_shape_set_radius(rect, 74);
 #else
@@ -162,8 +162,8 @@ static void func_sort_preview_message(size_msg_t msg)
             point_t pt = ctp_get_sxy();
 
             // 定义旋转页面的显示区域
-#define ROTARY_ITEM_WIDTH  148
-#define ROTARY_ITEM_HEIGHT 180
+#define ROTARY_ITEM_WIDTH  188
+#define ROTARY_ITEM_HEIGHT 230
 #define ROTARY_CENTER_X    (GUI_SCREEN_WIDTH / 2)
 #define ROTARY_CENTER_Y    (GUI_SCREEN_HEIGHT / 2)
 
