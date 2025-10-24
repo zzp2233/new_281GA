@@ -198,6 +198,7 @@ typedef struct
     ute_custom_setting_info_t customSetting;
     bool isAncsConnected;
     bool nfcSwitchOpen;/*NFC开关，用于图标显示*/
+    bool isGuestMode; /*! 访客模式跳过绑定,wang.luo 2025-10-24 */
 } ute_application_common_data_t;
 
 void uteApplicationCommonStartupFrist(void);
@@ -232,6 +233,8 @@ bool uteApplicationCommonGetHasUpdateConnectionParam(void);
 uint32_t uteApplicationCommonGetSystemPowerOnSecond(void);
 void uteApplicationCommonSaveHasConnectOurApp(void);
 bool uteApplicationCommonIsHasConnectOurApp(void);
+bool uteApplicationCommonIsGuestMode(void);
+void uteApplicationCommonSetGuestMode(bool isGuestMode);
 bool uteApplicationCommonGetIsSynchronizingData(void);
 void uteApplicationCommonSaveSoftwareVersionInfo(void);
 void uteApplicationCommonReadSoftwareVersion(void);
