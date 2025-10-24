@@ -80,7 +80,7 @@ compo_form_t *func_tbl_sort_cube_form_create(void)
 
     // 创建背景
     compo_shape_t *rect = compo_shape_create(frm, COMPO_SHAPE_TYPE_RECTANGLE);
-    compo_shape_set_color(rect, make_color(0x22, 0x22, 0x22));
+    compo_shape_set_color(rect, make_color(0x11, 0x11, 0x11));
     compo_shape_set_location(rect, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, GUI_SCREEN_WIDTH, GUI_SCREEN_HEIGHT);
 #if UTE_DRV_AMOLED_S368X448_GC3A71_193WG2014V1_QSPI_SUPPORT
     compo_shape_set_radius(rect, 74);
@@ -142,7 +142,7 @@ compo_form_t *func_tbl_sort_cube_form_create(void)
         }
     }
 
-    compo_cube_t *cube = compo_cube_create(frm, (gui_image_get_size(cube_item_tbl_curr[0].res_addr).wid) / 2, cube_item_tbl_curr, CUBE_ITEM_CNT);
+    compo_cube_t *cube = compo_cube_create(frm, 200 / 2, cube_item_tbl_curr, CUBE_ITEM_CNT);
     compo_cube_set_pos(cube, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
     compo_setid(cube, COMPO_ID_CUBE);
 
