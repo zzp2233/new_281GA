@@ -354,6 +354,11 @@ void uteModuleNotifyNotifycationHandlerMsg(void)
         {
             /*! 以上界面不弹出消息提醒界面，但是需要保存消息内容 ,xjc 2022-05-23*/
             UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,other testing,is not allow notify", __func__);
+            if (uteModuleGuiCommonGetCurrentScreenId() == FUNC_CLOCK_SAVER)
+            {
+                sys_cb.enterMessage = true;
+                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
+            }
             return;
         }
 #endif
@@ -373,8 +378,15 @@ void uteModuleNotifyNotifycationHandlerMsg(void)
         else
 #endif
         {
-            uteModuleCallSetInComingNumberName(NULL,0,&uteModuleNotifyData.currNotify.content[0],uteModuleNotifyData.currNotify.size);
+            uteModuleCallSetInComingNumberName(NULL, 0, &uteModuleNotifyData.currNotify.content[0], uteModuleNotifyData.currNotify.size);
             uteTaskGuiStartScreen(FUNC_BLE_CALL, 0, __func__);
+            if (!uteModuleCallBtIsPowerOn() && uteModuleCallGetIsBtAutoClose())
+            {
+                if (uteModuleCallIsHasConnection())
+                {
+                    uteModuleCallBtPowerOn(UTE_BT_POWER_ON_FORM_BLE_CALL_NOTIFY);
+                }
+            }
         }
     }
 }

@@ -356,7 +356,7 @@ void func_women_health_update(void)
                 memset(tmp_buf, 0, sizeof(tmp_buf));
                 memset(tmp_buf_number,0,sizeof(tmp_buf_number));
                 snprintf(tmp_buf_number,sizeof(tmp_buf_number),"%d",1 - diffDays);
-                uteModuleCharencodeReplaceSubString( i18n[STR_DAYS_TO_PERIOD],tmp_buf,"##",tmp_buf_number);
+                uteModuleCharencodeReplaceSubString( i18n[STR_DAYS_TO_NEXT_PERIOD],tmp_buf,"##",tmp_buf_number);
                 compo_textbox_set(date_txt, tmp_buf);
                 compo_textbox_set_forecolor(date_txt, make_color(253,94,181));
                 compo_textbox_set_visible(date_txt, true);
@@ -561,15 +561,27 @@ static void func_women_health_button_click(void)
     }
     else
     {
+        ute_module_systemtime_time_t time;
+        uteModuleSystemtimeGetTime(&time);
+        int nowMonth = time.year *12 + time.month;
+
         switch (btn_id)
         {
             case COMPO_ID_BTN_NEXT:
+                if((total_month - nowMonth) > 1)
+                {
+                    return;
+                }
                 total_month++;
                 compo_form_destroy(func_cb.frm_main);
                 func_cb.frm_main = func_women_health_form_create();
                 return;
 
             case COMPO_ID_BTN_LAST:
+                if((nowMonth - total_month) > 5)
+                {
+                    return;
+                }
                 total_month--;
                 compo_form_destroy(func_cb.frm_main);
                 func_cb.frm_main = func_women_health_form_create();

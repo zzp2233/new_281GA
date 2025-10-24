@@ -3836,7 +3836,7 @@ void uteModuleProtocolFromPhone(uint8_t *receive,uint8_t length,bool isPublic)
     // uteModulePlaformUpdateConnectParam(12,36,10*1000);
     /*Casen 22-04-09*/
 
-    if(uteApplicationCommonGetMtuSize == 20)
+    if(uteApplicationCommonGetMtuSize() == 20)
     {
         msg_enqueue(EVT_READY_EXCHANGE_MTU);
     }

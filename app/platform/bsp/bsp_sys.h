@@ -232,7 +232,7 @@ typedef struct
     u16 switch_lr_rigth_mode_choose;
     u16 switch_lr_left_mode_choose;
 #endif
-
+    bool enterMessage;
     u8 first_in_deepsleep;                          //是否是第一次进deep sleep
 
 } sys_cb_t;

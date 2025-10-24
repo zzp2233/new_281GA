@@ -89,7 +89,7 @@ compo_form_t *func_sport_sub_set_main_form_create(void)
     compo_form_t *frm = compo_form_create(true);
     int heart_value = uteModuleHeartGetHeartValue();
     uint8_t sportType = uteModuleSportGetAPPSendGPSType();
-    char txt_buf[20];
+    char txt_buf[50];
 
     if(sportType)
     {

@@ -714,7 +714,7 @@ void uteModuleGuiCommonDisplayDepthClearTop(bool isAllClear)
             // pass
         }
 #if UTE_USER_ID_FOR_BINDING_SUPPORT
-        else if (uteModuleAppBindingGetHasBindingBefore() != HAS_BEEN_CONNECTED)
+        else if (uteModuleAppBindingGetHasBindingBefore() != HAS_BEEN_CONNECTED && !uteApplicationCommonIsGuestMode())
         {
 
             ute_module_systemtime_time_t time;
@@ -1550,6 +1550,10 @@ bool uteModuleGuiCommonIsDontNeedNotificationGuiScreen(void)
     if (!uteModuleGuiCommonData.isDisplayOn)
     {
         result = false;
+        if (id == FUNC_CLOCK_SAVER)
+        {
+            result = true;
+        }
     }
     return result;
 }

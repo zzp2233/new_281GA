@@ -43,9 +43,9 @@ __STATIC_INLINE void drvScreenAmoledS368X448GC3A71193WG2014V1PowerOn(void)
 {
     uint8_t tmp[5];
     uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0x11,NULL,0);
-    uteModulePlatformDelayMs(50);
+    uteModulePlatformDelayMs(30);
     uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0x29,NULL,0);
-    uteModulePlatformDelayMs(50);
+    uteModulePlatformDelayMs(30);
 
     memcpy(tmp, "\x24", 1);
     uteDrvScreenCommonNv3030bQspiWrite8bitCmdParams(0xFF, tmp, 1);
