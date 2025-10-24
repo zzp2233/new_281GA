@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-23 17:47:33
+*@date   2025-10-24 11:07:28
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -54,7 +54,7 @@ enum
     STR_BREATHE_TRAIN, // 呼吸训练
     STR_BREATHE_INHALE, // 吸气
     STR_BREATHE_EXHALE, // 呼气
-    STR_EVREY_DAY_ACTIVITY, // 活动记录
+    STR_EVREY_DAY_ACTIVITY, // 每日活动
     STR_CALCULATOR, // 计算器
     STR_ALARM_CLOCK, // 闹钟
     STR_ALARM_CLOCK_EDIT, // 编辑闹钟
@@ -240,7 +240,7 @@ enum
     STR_SPANISH, // Español
     STR_THAI, // ภาษาไทย
     STR_WOMEN_HEALTH, // 女性健康
-    STR_PLEASE_APP_DATA, // 请前往“oraimo health App”同步更新
+    STR_PLEASE_APP_DATA, // 请前往oraimo health App 同步数据
     STR_MENSTRUAL_CYCLE, // 月经期
     STR_PREGNANCY, // 易孕期
     STR_SAFE_PERIOD, // 安全期
@@ -468,7 +468,7 @@ enum
     STR_LAST_UPDATED, // 更新时间
     STR_DAYS_TO_PERIOD, // 距离月经期##天
     STR_DAYS_TO_FERTILE_WINDOWS, // 距离易孕期##天
-    STR_DAYS_TO_NEXT_PERIOD, // 距下次月经期##天
+    STR_DAYS_TO_NEXT_PERIOD, // 距离下次经期##天
     STR_DAYS_TO_NEXT_FERTILE_WINDOW, // 距离下次易孕期##天
     STR_DAY, // 第##天
     STR_LONG_TIME_NO_UP, // 好久没有更新了
