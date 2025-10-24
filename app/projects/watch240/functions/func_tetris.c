@@ -649,7 +649,7 @@ static compo_form_t *func_tetris_come_back_form_create(void)
 
 static compo_form_t *func_tetris_stop_form_create(void)
 {
-    char str_buff[25];
+    char str_buff[70];
     compo_form_t *frm = compo_form_create(true);
 
     compo_shape_t * shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);

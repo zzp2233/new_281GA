@@ -961,6 +961,7 @@ static void func_clock_sub_dropdown_message(size_msg_t msg)
             break;
         case MSG_SYS_1S:
             func_clock_sub_dropdown_bluetooth_pic_update();
+            func_clock_sub_dropdown_bluetooth_btn_pic_update();//优化BT自动关闭时在下拉界面不及时刷新
             break;
         default:
             func_message(msg);
