@@ -655,6 +655,9 @@ static void func_sport_tip_page_click()
                         }
                         else
                         {
+#if APP_MODULE_SPORT_BLE_TIP
+                            uteModuleSportBleSetNoty(ble_is_connect());
+#endif
                             uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
                             uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
                         }

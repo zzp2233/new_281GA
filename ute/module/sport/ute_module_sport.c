@@ -97,9 +97,6 @@ void uteModuleSportInit(void)
     uteModuleSportReadWeekDayStep();
 #endif
 #endif
-#if APP_MODULE_SPORT_BLE_TIP
-    uteModuleSportBleSetNoty(ble_is_connect());
-#endif
 
     uteModuleSystemtimeRegisterSecond(uteModuleSportEverySecond);
     uteModuleSportStepTypeSetStep();
