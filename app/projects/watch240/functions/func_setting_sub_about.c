@@ -693,6 +693,7 @@ static void func_set_sub_about_message(size_msg_t msg)
                     task_stack_init();  //任务堆栈
                     latest_task_init(); //最近任务
                     func_switch_to(FUNC_CLOCK, FUNC_SWITCH_LR_ZOOM_LEFT | FUNC_SWITCH_AUTO);
+                    uteApplicationCommonSetGuestMode(true);
                     //sys_cb.power_on_state = true;
                 }
                 break;
