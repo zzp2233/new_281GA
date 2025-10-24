@@ -3265,7 +3265,6 @@ static void func_set_sub_record_list_process(void)
 {
     f_call_list_t *f_call = (f_call_list_t *)func_cb.f_cb;
 
-
     if (tick_check_expire(f_call->tick, 1000))
     {
         f_call->tick = tick_get();
@@ -3273,51 +3272,14 @@ static void func_set_sub_record_list_process(void)
         u8 sta = func_call_sub_record_update();
         if (sta)
         {
-            compo_textbox_t* txt = compo_getobj_byid(COMPO_ID_COVER_TXT);
-            compo_picturebox_t* pic = compo_getobj_byid(COMPO_ID_COVER_PIC);
-            if (record_cnt)
-            {
-#if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
-                compo_listbox_set_visible(f_call->listbox, true);
-                compo_listbox_set(f_call->listbox, tbl_record_list, (record_cnt < 2) ? 2 : record_cnt);
-                compo_listbox_set_alike_icon(f_call->listbox, UI_BUF_I335001_CALL_00_ICON_36X40_X24_Y64_Y140_Y216_02_BIN);
-                compo_listbox_move_init_modify(f_call->listbox, 127-30, compo_listbox_gety_byidx(f_call->listbox, (record_cnt - 2 > 0) ? record_cnt - 2 : 1)+60);
-                compo_listbox_update_with_text_scroll_rst(f_call->listbox);
-                compo_listbox_set_bgimg(f_call->listbox, UI_BUF_I335001_CALL_00_ICON_NEXT_10X16_X206_Y76_Y152_Y227_BIN);
-                compo_listbox_set_focus_byidx(f_call->listbox, 1);
-
-#elif GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT
-                compo_listbox_set_visible(f_call->listbox, true);
-                compo_listbox_set(f_call->listbox, tbl_record_list, (record_cnt < 2) ? 2 : record_cnt);
-//                compo_listbox_set_icon_area(f_call->listbox, CALL_TYPE_ICON_AREA);
-                compo_listbox_move_init_modify(f_call->listbox, 127-50, compo_listbox_gety_byidx(f_call->listbox, (record_cnt - 2 > 0) ? record_cnt - 2 : 1));
-                compo_listbox_update_with_text_scroll_rst(f_call->listbox);
-//                compo_listbox_set_bgimg(f_call->listbox, UI_BUF_I330001_FIRSTORDER_CARD_BIN);
-                compo_listbox_set_focus_byidx(f_call->listbox, 1);
-#else //区别GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
-                compo_listbox_set_visible(f_call->listbox, true);
-                compo_listbox_set(f_call->listbox, tbl_record_list, (record_cnt < 2) ? 2 : record_cnt);
-//                compo_listbox_set_icon_area(f_call->listbox, CALL_TYPE_ICON_AREA);
-                compo_listbox_move_init_modify(f_call->listbox, 155, compo_listbox_gety_byidx(f_call->listbox, (record_cnt - 2 > 0) ? record_cnt - 2 : 1));
-                compo_listbox_update_with_text_scroll_rst(f_call->listbox);
-//                compo_listbox_set_bgimg(f_call->listbox, UI_BUF_I330001_FIRSTORDER_CARD_BIN);
-                compo_listbox_set_focus_byidx(f_call->listbox, 1);
-#endif
-                compo_listbox_update(f_call->listbox);
-            }
-            else
-            {
-                compo_listbox_set_visible(f_call->listbox, false);
-                compo_listbox_set(f_call->listbox, tbl_record_list, record_cnt);
-            }
-            compo_textbox_set_visible(txt, record_cnt > 0 ? false : true);
-            compo_picturebox_set_visible(pic, record_cnt > 0 ? false : true);
+            msg_enqueue(MSG_CHECK_LANGUAGE);
         }
     }
 
-
-    compo_listbox_move(f_call->listbox);
-    compo_listbox_update(f_call->listbox);
+    if(f_call->listbox != NULL)
+    {
+        compo_listbox_move(f_call->listbox);
+    }
 
     func_process();
 }
