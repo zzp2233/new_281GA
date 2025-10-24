@@ -1,7 +1,7 @@
 #ifndef _COMPO_ROTARY_H
 #define _COMPO_ROTARY_H
 
-#define ROTARY_ITEM_CNT_MAX                     6
+#define ROTARY_ITEM_CNT_MAX                     7
 #define ROTARY_ITEM_CNT_MIN                     3
 
 
