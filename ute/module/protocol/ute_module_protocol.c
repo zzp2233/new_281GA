@@ -3859,7 +3859,19 @@ void uteModuleProtocolFromPhone(uint8_t *receive,uint8_t length,bool isPublic)
         }
         else if (receive[0] == CMD_SET_ANCS_PARAM)
         {
-            UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL,"%s,receice ANCS data",__func__);
+            if (receive[1] == 0x00 && receive[2] == 0x00)
+            {
+                if (!bt_is_connected())
+                {
+                    ble_bt_connect();
+                }
+                else if (!ble_ancs_is_connected())
+                {
+                    ble_ancs_start();
+                }
+                UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,receice ANCS pairing", __func__);
+            }
+            return;
         }
         else
         {

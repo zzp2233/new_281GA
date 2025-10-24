@@ -514,10 +514,8 @@ void uteModuleNotifyAncsSetFlag(uint32_t flag)
 
     if(uteModuleNotifyData.ancsSetOpenFlag)
     {
-        // uteModuleNotifyAncsStartPair();
+        uteModuleNotifyAncsStartPair();
     }
-
-    uteModuleCallBtStartOnePair();
 
 #if (!APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT)
     uteModuleNotifyAncsSaveFlag(flag);

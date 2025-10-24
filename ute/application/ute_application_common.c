@@ -573,6 +573,13 @@ void uteApplicationCommonSetBleConnectState(uint8_t connid,bool isConnected)
         uteModuleAppBindingSetBindingStart(false);
         uteModuleAppBindingSetBindingSecCnt(0);
 #endif
+#if UTE_USER_ID_FOR_BINDING_SUPPORT
+        if (uteModuleAppBindingGetHasBindingBefore() != HAS_BEEN_CONNECTED && uteModuleCallBtIsPowerOn() == false)
+        {
+            uteModuleCallBtPowerOn(UTE_BT_POWER_ON_NORMAL);
+            UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"%s,Open BT",__func__);
+        }
+#endif
     }
 
     if(!uteApplicationCommonData.bleConnectState.isConnected)
