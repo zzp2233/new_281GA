@@ -131,6 +131,7 @@ void uteApplicationCommonStartupFrist(void)
     uteApplicationCommonData.isAppClosed = true;
     uteApplicationCommonData.isSynchronizingData = false,
     uteApplicationCommonData.isAncsConnected = false,
+    uteApplicationCommonData.isGuestMode = false;
     uteModuleFilesystemInit();
     uteModuleFilesystemCreateDirectory(UTE_MODULE_FILESYSTEM_SYSTEMPARM_DIR);
     uteModuleFilesystemCreateDirectory(UTE_MODULE_FILESYSTEM_LOG_DIR);
@@ -1499,6 +1500,30 @@ void uteApplicationCommonSaveHasConnectOurApp(void)
 bool uteApplicationCommonIsHasConnectOurApp(void)
 {
     return uteApplicationCommonData.isHasConnectOurApp;
+}
+
+/**
+* @brief        获取访客模式标志
+* @details
+* @author       Wang.Luo
+* @date         2025-10-24
+*/
+bool uteApplicationCommonIsGuestMode(void)
+{
+    return uteApplicationCommonData.isGuestMode;
+}
+
+/**
+* @brief        设置访客模式标志
+* @details
+* @param[in]    isGuestMode 访客模式标志
+* @author       Wang.Luo
+* @date         2025-10-24
+*/
+void uteApplicationCommonSetGuestMode(bool isGuestMode)
+{
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"%s,isGuestMode=%d",__func__,isGuestMode);
+    uteApplicationCommonData.isGuestMode = isGuestMode;
 }
 
 /**
