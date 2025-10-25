@@ -252,6 +252,10 @@ static void charge_timer_callback (co_timer_t *timer, void *param)
                 TRACE("NTC STOP CHARGE:%d\n", ambientTemperature);
                 charge_ntc_stop_flag = 1;
                 charge_ctrl(0);
+                if (sys_cb.gui_sleep_sta)
+                {
+                    sys_cb.gui_need_wakeup = true;
+                }
             }
 
             if((charge_ntc_stop_flag== 1)  && (ambientTemperature < max_re_temp) && (ambientTemperature > CHARGE_NTC_ADC_MIN_RE_TEMP))
@@ -260,6 +264,10 @@ static void charge_timer_callback (co_timer_t *timer, void *param)
                 TRACE("NTC Continue CHARGE:%d\n", ambientTemperature);
                 charge_ntc_stop_flag = 0;
                 charge_ctrl(1);
+                if (sys_cb.gui_sleep_sta)
+                {
+                    sys_cb.gui_need_wakeup = true;
+                }
             }
 #endif
             break;

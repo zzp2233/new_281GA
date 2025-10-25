@@ -159,7 +159,6 @@ typedef struct
 #if UTE_MODULE_BT_ONCE_PAIR_CONNECT_SUPPORT
     UTE_BT_DISCONNECT_REASON disconnectReason;
     uint8_t onePairTimeoutSec;
-    bool isNeedStartOnePair;
 #endif
     bool muteActive; //静音键是否有效
     uint32_t muteRecordSecond; //记录音源切换的时间
@@ -257,7 +256,6 @@ void uteModuleCallSetBtDevName(uint8_t *name,uint8_t size);
 void uteModuleCallBtSaveCtrlAppData(void);
 bool uteModuleCallBtGetAutomaticPair(void);
 bool uteModuleCallBtGetAppCallForwarding(void);
-void uteModuleCallBtStartOnePair(void);
 
 #if UTE_MODULE_BT_POWER_STATUS_SAVE_SUPPORT
 void uteModuleCallSaveBtPowerOnOffStatus(void);

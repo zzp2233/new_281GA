@@ -34,6 +34,7 @@
 #include "ute_project_config.h"
 #include "ute_module_log.h"
 #include "ute_language_common.h"
+#include "ute_drv_motor.h"
 
 #ifndef sscanf
 extern int sscanf(char *s, const char *format, ...);
