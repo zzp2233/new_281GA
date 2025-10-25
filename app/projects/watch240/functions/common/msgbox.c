@@ -4872,7 +4872,6 @@ static void msgbox_enter(compo_form_t *frm)
 //退出对话框
 static void msgbox_exit(void)
 {
-    printf("11111111111\n");
     msg_cb_t *msg_cb = func_cb.msg_cb;
     compo_form_destroy(msg_cb->frm);
     func_free(msg_cb);

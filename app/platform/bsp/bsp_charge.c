@@ -3,6 +3,7 @@
 #include "ute_drv_temperature_common.h"
 #include "ute_module_newFactoryTest.h"
 #include "ute_module_factorytest.h"
+#include "ute_application_common.h"
 #include "func_cover.h"
 
 #if CHARGE_EN
@@ -188,7 +189,7 @@ static void charge_timer_callback (co_timer_t *timer, void *param)
     static uint16_t refill_curr_cnt = 0;
 #if (CHARGE_USER_NTC_EN && TS_MODE_EN) || UTE_DRV_BATTERY_CE_AUTH_SUPPORT
     static uint16_t charge_ntc_stop_flag = 0;
-    static int16_t ambientTemperature = 0;
+    static int16_t ambientTemperature = 25;
 #endif
 
 #if TS_MODE_EN
@@ -320,15 +321,18 @@ static void charge_timer_callback (co_timer_t *timer, void *param)
             break;
     }
 
-    if((int16_t)uteDrvTemperatureCommonGetAmbientValue() >= UTE_MODULE_BATTERY_CHARGING_TMP_HIGHEST_OFF)
+    if(uteApplicationCommonIsPowerOn())
     {
-        sys_cb.cover_index = REMIND_COVER_TMP_HIGH;
-        sys_cb.remind_tag = true;
-    }
-    if((int16_t)uteDrvTemperatureCommonGetAmbientValue() <= UTE_MODULE_BATTERY_CHARGING_TMP_LOWEST_OFF)
-    {
-        sys_cb.cover_index = REMIND_COVER_TMP_LOW;
-        sys_cb.remind_tag = true;
+        if(ambientTemperature >= UTE_MODULE_BATTERY_CHARGING_TMP_HIGHEST_OFF)
+        {
+            sys_cb.cover_index = REMIND_COVER_TMP_HIGH;
+            sys_cb.remind_tag = true;
+        }
+        if(ambientTemperature <= UTE_MODULE_BATTERY_CHARGING_TMP_LOWEST_OFF)
+        {
+            sys_cb.cover_index = REMIND_COVER_TMP_LOW;
+            sys_cb.remind_tag = true;
+        }
     }
 }
 
