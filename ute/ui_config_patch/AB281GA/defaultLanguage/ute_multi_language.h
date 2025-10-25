@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-25 14:14:22
+*@date   2025-10-25 17:26:19
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -581,6 +581,45 @@ enum
     STR_TMP_HOFF, // 设备温度过高，即将自动关机
     STR_TMP_LOW, // 设备温度过低，请移除充电器
     STR_TMP_LOFF, // 设备温度过低，即将关机
+    STR_TRAINING, // 踏步训练
+    STR_FITNESS, // 室内健身
+    STR_FLOOR_EXERCISE, // 自由体操
+    STR_DUMBBELL, // 哑铃训练
+    STR_BARBELL, // 杠铃训练
+    STR_DEADLIFT, // 硬拉
+    STR_WEIGHTLIFTING, // 举重
+    STR_BURPEE, // 波比跳
+    STR_UPPER_BODY, // 上肢训练
+    STR_LOWER_BODY, // 下肢训练
+    STR_BACK, // 背部训练
+    STR_ATV, // 沙滩车
+    STR_PARAGLIDING, // 滑翔伞
+    STR_GATEBALL, // 门球
+    STR_WATER_POLO, // 水球
+    STR_WALL_BALL, // 墙球
+    STR_BILLIARDS, // 台球
+    STR_SEPAK_TAKRAW, // 藤球
+    STR_OUTDOOR_SOCCER, // 户外足球
+    STR_SNOWMOBILE, // 雪地摩托
+    STR_BOBSLEIGH, // 雪车
+    STR_SLED, // 雪橇
+    STR_CROSS_COUNTRY_SKIING, // 越野滑雪
+    STR_SKIING, // 滑雪双板
+    STR_BELLY_DANCE, // 肚皮舞
+    STR_SQUARE_DANCE, // 广场舞
+    STR_BALLROOM_DANCE, // 交际舞
+    STR_ZUMBA, // 尊巴
+    STR_JAZZ_DANCE, // 爵士舞
+    STR_TUG_OF_WAR, // 拔河
+    STR_KITE_FLYING, // 放风筝
+    STR_KABADDI, // 卡巴迪
+    STR_KICKBOXING, // 踢拳
+    STR_MOTORSPORT, // 赛车
+    STR_TRIATHLON, // 铁人三项
+    STR_MUAY_THAI, // 泰拳
+    STR_STEPPER, // 踏步机
+    STR_EQUESTRIAN, // 马术
+    STR_CLIMBER, // 爬楼机
 };
 
 extern const char * const *i18n;
