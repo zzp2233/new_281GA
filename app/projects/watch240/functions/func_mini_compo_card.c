@@ -374,7 +374,11 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 ute_module_heart_test_last_info_t lastInfo;
                 uteModuleHeartGetLastTestInfo(&lastInfo);
                 u16 heart_rate_value = lastInfo.lastValue;
-
+                memset(tmp, 0, sizeof(tmp));
+                if(is_create)
+                {
+                    uteModuleHeartGetTodayHistoryData(tmp,24);//跑了这个函数才能拿到最大最小值
+                }
                 heart_rate_value = (heart_rate_value == 0xff) ? 0 : heart_rate_value;
                 u16 heart_rate_max = uteModuleHeartGetMaxHeartValue();
                 heart_rate_max = (heart_rate_max == 0xff) ? 0 : heart_rate_max;

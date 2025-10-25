@@ -2008,6 +2008,9 @@ void gui_set_cover_index(uint8_t index)
                 alarm_p->alarmRepeat.repeatRemindTimes = ALARM_REPEAT_REMIND_DEFAULT_TIMES;//所有闹钟在响铃时关闭闹钟，重复提醒次数恢复默认次数
 #endif
                 uteModuleSystemtimeSetAlarm(*alarm_p, uteModuleSystemtimeGetAlarmRingIndex());
+#if UTE_MODULE_LOCAL_ALARM_REPEAT_REMIND_SUPPORT
+                uteModuleSystemtimeStartSendAllAlarmData();
+#endif
 #if GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT || GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT || GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
                 if (uteModuleSystemtimeGetAlarmCycle(uteModuleSystemtimeGetAlarmRingIndex()) & BIT(7))//仅一次/单次的闹钟，点了取消后，显示闹钟为关闭状态
                 {
