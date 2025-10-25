@@ -699,7 +699,7 @@
 #define UTE_MODULE_SPORT_RUNNING_SUPPORT                1 //跑步
 #define UTE_MODULE_SPORT_BIKE_SUPPORT                   1 //骑行
 #define UTE_MODULE_SPORT_JUMP_ROPE_SUPPORT              1 //跳绳
-#define UTE_MODULE_SPORT_SWIMMING_SUPPORT               1 //游泳
+#define UTE_MODULE_SPORT_SWIMMING_SUPPORT               0 //游泳
 #define UTE_MODULE_SPORT_BADMINTION_SUPPORT             1 //羽毛球
 #define UTE_MODULE_SPORT_TABLE_TENNIS_SUPPORT           1 //乒乓球
 #define UTE_MODULE_SPORT_TENNIS_SUPPORT                 1 //网球
@@ -718,7 +718,7 @@
 #define UTE_MODULE_SPORT_SIT_UP_SUPPORT                 1 //仰卧起坐
 #define UTE_MODULE_SPORT_TREADMILL_SUPPORT              1 //跑步机
 #define UTE_MODULE_SPORT_GYMNASTICS_SUPPORT             1 //体操
-#define UTE_MODULE_SPORT_BOATING_SUPPORT                1 //划船
+#define UTE_MODULE_SPORT_BOATING_SUPPORT                0 //划船
 #define UTE_MODULE_SPORT_JUMPING_JACK_SUPPORT           1 //开合跳
 #define UTE_MODULE_SPORT_FREE_TRAINING_SUPPORT          1 //自由训练
 #if UTE_MODULE_SPORT_HUNDRED_SUPPORT
@@ -743,10 +743,10 @@
 #define UTE_MODULE_SPORT_ATHLETICS_SUPPORT              1 //0x2C,田径
 #define UTE_MODULE_SPORT_WAIST_TRAINING_SUPPORT         1 //0x2D,腰腹训练
 #define UTE_MODULE_SPORT_KARATE_SUPPORT                 1 //0x2E,空手道
-#define UTE_MODULE_SPORT_COOLDOWN_SUPPORT               1 //0x2F,整理放松
+#define UTE_MODULE_SPORT_COOLDOWN_SUPPORT               0 //0x2F,整理放松
 #define UTE_MODULE_SPORT_CROSS_TRAINING_SUPPORT         1 //0x30,交叉训练
 #define UTE_MODULE_SPORT_PILATES_SUPPORT                1 //0x31,普拉提
-#define UTE_MODULE_SPORT_CROSS_FIT_SUPPORT              1 //0x32,交叉配合
+#define UTE_MODULE_SPORT_CROSS_FIT_SUPPORT              0 //0x32,交叉配合
 #define UTE_MODULE_SPORT_FUNCTIONAL_TRAINING_SUPPORT    1 //0x33,功能性训练
 #define UTE_MODULE_SPORT_PHYSICAL_TRAINING_SUPPORT      1 //0x34,体能训练
 #define UTE_MODULE_SPORT_ARCHERY_SUPPORT                1 //0x35,射箭
@@ -801,9 +801,9 @@
 #define UTE_MODULE_SPORT_HOVERBOARD_SUPPORT             1 //0x66,平衡车
 #define UTE_MODULE_SPORT_BLADING_SUPPORT                1 //0x67,溜旱冰
 #define UTE_MODULE_SPORT_PARKOUR_SUPPORT                1 //0x68,跑酷
-#define UTE_MODULE_SPORT_DIVING_SUPPORT                 1 //0x69,跳水
-#define UTE_MODULE_SPORT_SURFING_SUPPORT                1 //0x6A,冲浪
-#define UTE_MODULE_SPORT_SNORKELING_SUPPORT             1 //0x6B,浮潜
+#define UTE_MODULE_SPORT_DIVING_SUPPORT                 0 //0x69,跳水
+#define UTE_MODULE_SPORT_SURFING_SUPPORT                0 //0x6A,冲浪
+#define UTE_MODULE_SPORT_SNORKELING_SUPPORT             0 //0x6B,浮潜
 #define UTE_MODULE_SPORT_PULL_UP_SUPPORT                1 //0x6C,引体向上
 #define UTE_MODULE_SPORT_PUSH_UP_SUPPORT                1 //0x6D,俯卧撑
 #define UTE_MODULE_SPORT_PLANKING_SUPPORT               1 //0x6E,平板支撑
@@ -826,7 +826,7 @@
 #define UTE_MODULE_SPORT_SQUARE_DANCE_SUPPORT           1 //0x95, //广场舞
 #define UTE_MODULE_SPORT_TRIATHLON_SUPPORT              1 //0x97, //铁人三项
 #define UTE_MODULE_SPORT_WEIGHTLIFTING_SUPPORT          1 //0x9B, //举重
-#define UTE_MODULE_SPORT_SOCIAL_DANCE_SUPPORT           1 //0x9D, //社交舞
+#define UTE_MODULE_SPORT_SOCIAL_DANCE_SUPPORT           0 //0x9D, //社交舞
 #define UTE_MODULE_SPORT_WATER_BALLOON_SUPPORT          1 //0xA0, //水球
 #define UTE_MODULE_SPORT_PARAGLIDER_SUPPORT             1 //0xA4, //滑翔伞  
 #define UTE_MODULE_SPORT_STAIR_CLIMBING_MACHINE_SUPPORT 1 //0xB5, //爬楼机
