@@ -30,7 +30,7 @@ const u16 text_str_tbl[] =
 //    STR_BAROMETER,
 //    STR_TEMPERATURE,
 //    STR_CELSIUS,
-    STR_ALTITUDE,
+    //STR_ALTITUDE,
     STR_SPORTS,
     STR_YEAR,
     STR_MON,

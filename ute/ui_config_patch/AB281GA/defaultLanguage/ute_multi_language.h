@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-25 20:57:52
+*@date   2025-10-25 21:24:05
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -181,7 +181,6 @@ enum
     STR_NO_DATA, // 暂无数据
     STR_BLOOD_OXYGEN_UINT, // 血氧饱和度
     STR_GONG_GE, // 九宫格
-    STR_CHECKERBOARD, // 棋盘
     STR_HALO, // 光环
     STR_DEL, // 删除
     STR_CLEAR, // 清除
@@ -202,7 +201,6 @@ enum
     STR_GERMAN, // Deutsch
     STR_ARABIC, // العربية
     STR_BLOOD_OXYGEN, // 血氧
-    STR_ALTITUDE, // 海拔
     STR_SOOTHING, // 舒缓
     STR_PLEASE_WEAR, // 请佩戴手表测量
     STR_CLICK_START_PIC, // 点击拍照
@@ -244,8 +242,6 @@ enum
     STR_PACE, // 配速
     STR_KILOMETRE, // 千米
     STR_STRESS, // 压力
-    STR_EMOTION, // 情绪
-    STR_TOOL_BOX, // 工具箱
     STR_SOS, // SOS
     STR_RESTING_HEART, // 静息心率
     STR_WEEK7_HEART, // 最近七天平均静息心率
@@ -516,7 +512,6 @@ enum
     STR_MARATHON, // 半马
     STR_HALF_MARATHON, // 全马
     STR_APP_DISCONNECT, // 蓝牙已断开
-    STR_REPAIR, // 将断开已连接的手机，不同账号的新手机配对，设备将会恢复出厂设置。是否继续？
     STR_DISTURD_OPEN, // 勿扰模式已开启
     STR_DISTURD_CLOSE, // 勿扰模式已关闭
     STR_EFFCT_TIME, // 生效时间
