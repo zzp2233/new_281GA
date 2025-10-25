@@ -4654,6 +4654,10 @@ bool uteModuleSportMoreSportsIsLessData(void)
         {
             ret = true;
         }
+        else if (uteModuleSprotData.moreSportData.saveData.sportCaloire == 0)
+        {
+            ret = true;
+        }
     }
 #else
     if(uteModuleSprotData.moreSportData.totalSportTime<UTE_MODULE_SPORT_MORE_SPORT_MIN_SAVE_TIME)

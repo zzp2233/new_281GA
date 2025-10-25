@@ -3515,7 +3515,7 @@ static void func_sport_sub_run_updata(void)
 
         if(txt_time != NULL)
         {
-            f_sleep->sport_less_time = (data->totalSportTime < 60) ? true : false;
+            f_sleep->sport_less_time = (data->totalSportTime < UTE_MODULE_SPORT_MORE_SPORT_MIN_SAVE_TIME) ? true : false;
             memset(txt_buf,0,sizeof(txt_buf));
             snprintf(txt_buf,sizeof(txt_buf),"%02d:%02d:%02d",(uint16_t)data->totalSportTime / 3600,(uint16_t)((data->totalSportTime) % 3600) / 60,(uint16_t)(data->totalSportTime) % 60);
             compo_textbox_set(txt_time, txt_buf);
