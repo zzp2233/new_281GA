@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 葡萄牙语(葡萄牙）
 *@author
-*@date   2025-10-25 17:26:35
+*@date   2025-10-25 17:35:12
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -618,8 +618,7 @@ const char * const i18n_pt_rpt[] =
     [STR_TRIATHLON] = "\x54\x72\x69\x61\x74\x6c\x6f\x00", // [602] Triatlo
     [STR_MUAY_THAI] = "\x4d\x75\x61\x79\x20\x54\x68\x61\x69\x00", // [603] Muay Thai
     [STR_STEPPER] = "\x53\x74\x65\x70\x70\x65\x72\x00", // [604] Stepper
-    [STR_EQUESTRIAN] = "\x45\x71\x75\x69\x74\x61\xc3\xa7\xc3\xa3\x6f\x00", // [605] Equitação
-    [STR_CLIMBER] = "\x45\x73\x63\x61\x6c\x61\x64\x6f\x72\x00", // [606] Escalador
+    [STR_CLIMBER] = "\x45\x73\x63\x61\x6c\x61\x64\x6f\x72\x00", // [605] Escalador
 };
 
 #endif

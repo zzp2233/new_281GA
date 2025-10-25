@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 中文(简体）
 *@author
-*@date   2025-10-25 17:26:21
+*@date   2025-10-25 17:34:58
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -618,8 +618,7 @@ const char * const i18n_zh_rcn[] =
     [STR_TRIATHLON] = "\xe9\x93\x81\xe4\xba\xba\xe4\xb8\x89\xe9\xa1\xb9\x00", // [602] 铁人三项
     [STR_MUAY_THAI] = "\xe6\xb3\xb0\xe6\x8b\xb3\x00", // [603] 泰拳
     [STR_STEPPER] = "\xe8\xb8\x8f\xe6\xad\xa5\xe6\x9c\xba\x00", // [604] 踏步机
-    [STR_EQUESTRIAN] = "\xe9\xa9\xac\xe6\x9c\xaf\x00", // [605] 马术
-    [STR_CLIMBER] = "\xe7\x88\xac\xe6\xa5\xbc\xe6\x9c\xba\x00", // [606] 爬楼机
+    [STR_CLIMBER] = "\xe7\x88\xac\xe6\xa5\xbc\xe6\x9c\xba\x00", // [605] 爬楼机
 };
 
 #endif

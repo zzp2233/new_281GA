@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-25 17:26:19
+*@date   2025-10-25 17:34:56
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -618,7 +618,6 @@ enum
     STR_TRIATHLON, // 铁人三项
     STR_MUAY_THAI, // 泰拳
     STR_STEPPER, // 踏步机
-    STR_EQUESTRIAN, // 马术
     STR_CLIMBER, // 爬楼机
 };
 

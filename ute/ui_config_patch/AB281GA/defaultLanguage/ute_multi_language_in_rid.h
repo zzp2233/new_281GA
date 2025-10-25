@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 印度尼西亚语(印度尼西亚）
 *@author
-*@date   2025-10-25 17:26:32
+*@date   2025-10-25 17:35:09
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -618,8 +618,7 @@ const char * const i18n_in_rid[] =
     [STR_TRIATHLON] = "\x54\x72\x69\x61\x74\x68\x6c\x6f\x6e\x00", // [602] Triathlon
     [STR_MUAY_THAI] = "\x4d\x75\x61\x79\x20\x54\x68\x61\x69\x00", // [603] Muay Thai
     [STR_STEPPER] = "\x53\x74\x65\x70\x70\x65\x72\x00", // [604] Stepper
-    [STR_EQUESTRIAN] = "\x42\x65\x72\x6b\x75\x64\x61\x00", // [605] Berkuda
-    [STR_CLIMBER] = "\xc2\xa0\x4d\x65\x73\x69\x6e\x20\x50\x61\x6e\x6a\x61\x74\x20\x54\x61\x6e\x67\x67\x61\x00", // [606]  Mesin Panjat Tangga
+    [STR_CLIMBER] = "\xc2\xa0\x4d\x65\x73\x69\x6e\x20\x50\x61\x6e\x6a\x61\x74\x20\x54\x61\x6e\x67\x67\x61\x00", // [605]  Mesin Panjat Tangga
 };
 
 #endif

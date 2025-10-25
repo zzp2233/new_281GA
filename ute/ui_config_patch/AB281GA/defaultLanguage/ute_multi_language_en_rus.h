@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 英语(美国）
 *@author
-*@date   2025-10-25 17:26:22
+*@date   2025-10-25 17:34:59
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -618,8 +618,7 @@ const char * const i18n_en_rus[] =
     [STR_TRIATHLON] = "\x54\x72\x69\x61\x74\x68\x6c\x6f\x6e\x00", // [602] Triathlon
     [STR_MUAY_THAI] = "\x4d\x75\x61\x79\x20\x54\x68\x61\x69\x00", // [603] Muay Thai
     [STR_STEPPER] = "\x53\x74\x65\x70\x70\x65\x72\x00", // [604] Stepper
-    [STR_EQUESTRIAN] = "\x45\x71\x75\x65\x73\x74\x72\x69\x61\x6e\x00", // [605] Equestrian
-    [STR_CLIMBER] = "\x43\x6c\x69\x6d\x62\x65\x72\x00", // [606] Climber
+    [STR_CLIMBER] = "\x43\x6c\x69\x6d\x62\x65\x72\x00", // [605] Climber
 };
 
 #endif
