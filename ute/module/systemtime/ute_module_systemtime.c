@@ -39,6 +39,7 @@ static ute_module_systemtime_alarm_t systemAlarms;
 /*! 注册每秒回调函数数据结构zn.zeng, 2021-07-12  */
 ute_module_systemtime_register_t systemTimeRegisterData;
 static uint8_t uteModuleSystemTimeLocalTimeStatus;
+static uint32_t uteModuleSystemTimeLastSyncTime = 0;
 /*! 平年每月天数 */
 const static uint8_t everyMonDays[13] = {0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31};
 /*! 闰年每月天数 */
@@ -217,9 +218,9 @@ void uteModuleSystemtimeReadConfig(void)
 {
     /*! 闹钟参数读取zn.zeng, 2021-08-21  */
     void *file=NULL;
-    uint8_t readbuff[15];
+    uint8_t readbuff[18];
 
-    memset(&readbuff[0], 0, 15);
+    memset(&readbuff[0], 0, sizeof(readbuff));
     uteModuleSystemtimeReadAlarmConfig();
     UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,readAlarmTotalCnt = %d", __func__,systemAlarms.alarmTotalCnt);
     /*! 时间格式，当设置语言 zn.zeng, 2021-08-18  */
@@ -238,7 +239,7 @@ void uteModuleSystemtimeReadConfig(void)
     if(uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_TIME_FORMAT,&file,FS_O_RDONLY))
     {
         uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
-        uteModuleFilesystemReadData(file,&readbuff[0],14);
+        uteModuleFilesystemReadData(file,&readbuff[0],sizeof(readbuff));
         uteModuleFilesystemCloseFile(file);
     }
     ute_module_systemtime_time_t set;
@@ -270,6 +271,9 @@ void uteModuleSystemtimeReadConfig(void)
 
     set.isWatchSetLangage = readbuff[12];
     set.AppSetlanguageId = readbuff[13];
+
+    uteModuleSystemTimeLastSyncTime = readbuff[14]<<24|readbuff[15]<<16|readbuff[16]<<8|readbuff[17];
+
     uteModuleSystemtimeSetTime(set);
     UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,isDistanceMi=%d,is12HourTime=%d,time.zone=%d,languageId=%d", __func__,systemTime.isDistanceMi,systemTime.is12HourTime,systemTime.zone,systemTime.languageId);
 }
@@ -311,6 +315,16 @@ void uteModuleSystemtimeSetTime(ute_module_systemtime_time_t set)
     systemTime.isSettingTime = true;
     systemTime.week = uteModuleSystemtimeGetWeek(systemTime.year, systemTime.month, systemTime.day);
     uteModulePlatformRtcSetTime(systemTime.year,systemTime.month,systemTime.day,systemTime.hour,systemTime.min,systemTime.sec);
+
+    tm_t rtc_tm;
+    rtc_tm.year = set.year;
+    rtc_tm.mon = set.month;
+    rtc_tm.day = set.day;
+    rtc_tm.hour = set.hour;
+    rtc_tm.min = set.min;
+    rtc_tm.sec = set.sec;
+    uteModuleSystemTimeLastSyncTime = tm_to_time(rtc_tm);
+
     uteModuleSystemtimeSaveTimeInfo();
 //    uteModulePlaformUpdateConnectParam(12,36,30*1000);
     uteModuleHeartSystemtimeChange(oldTime,set);
@@ -610,6 +624,14 @@ static void uteModuleSystemtimeChange(ute_module_systemtime_time_t *time)
     time->hour = rtc_tm.hour;
     time->min = rtc_tm.min;
     time->sec = rtc_tm.sec;
+
+    if (lowpwr_sta && allow_calibration && uteApplicationCommonIsAppClosed() && ABS(rtc_cnt - uteModuleSystemTimeLastSyncTime) > 7200)
+    {
+        // 校准RTC时间，避免时间误差
+        rtc_cnt -= 1;
+        rtc_clock_set(time_to_tm(rtc_cnt));
+        printf("[UTE] RTC time adjusted,rtc_cnt:%d\n", rtc_cnt);
+    }
 
     // if (lowpwr_sta && allow_calibration && uteApplicationCommonIsAppClosed())
     // {
@@ -2010,7 +2032,7 @@ void uteModuleSystemtimeSaveTimeInfo(void)
 {
     /*! 保存到文件zn.zeng, 2021-08-18  */
     void *file;
-    uint8_t writebuff[14];
+    uint8_t writebuff[18];
     writebuff[0] = systemTime.isDistanceMi;
     writebuff[1] = systemTime.is12HourTime;
     writebuff[2] = systemTime.zone;
@@ -2025,11 +2047,15 @@ void uteModuleSystemtimeSaveTimeInfo(void)
     writebuff[11] = systemTime.sec;
     writebuff[12] = systemTime.isWatchSetLangage;
     writebuff[13] = systemTime.AppSetlanguageId;
+    writebuff[14] = uteModuleSystemTimeLastSyncTime>>24&0xff;
+    writebuff[15] = uteModuleSystemTimeLastSyncTime>>16&0xff;
+    writebuff[16] = uteModuleSystemTimeLastSyncTime>>8&0xff;
+    writebuff[17] = uteModuleSystemTimeLastSyncTime&0xff;
     UTE_MODULE_LOG(UTE_LOG_TIME_LVL, "%s,isDistanceMi=%d,is12HourTime=%d,time.zone=%d,languageId=%d", __func__,systemTime.isDistanceMi,systemTime.is12HourTime,systemTime.zone,systemTime.languageId);
     if(uteModuleFilesystemOpenFile(UTE_MODULE_FILESYSTEM_SYSTEMPARM_TIME_FORMAT,&file,FS_O_WRONLY|FS_O_CREAT))
     {
         uteModuleFilesystemSeek(file,0,FS_SEEK_SET);
-        uteModuleFilesystemWriteData(file,&writebuff[0],14);
+        uteModuleFilesystemWriteData(file,&writebuff[0],sizeof(writebuff));
         uteModuleFilesystemCloseFile(file);
     }
 
