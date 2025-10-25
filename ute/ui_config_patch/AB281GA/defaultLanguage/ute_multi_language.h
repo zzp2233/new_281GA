@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-24 11:07:28
+*@date   2025-10-25 14:14:22
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -577,6 +577,10 @@ enum
     STR_MES_TIKTOK, // Tiktok
     STR_MES_MICTEAN, // Microsoft Teams
     STR_MES_IOSMAIL, // IOSmail
+    STR_TMP_HIGH, // 设备温度过高，请移除充电器，停止充电
+    STR_TMP_HOFF, // 设备温度过高，即将自动关机
+    STR_TMP_LOW, // 设备温度过低，请移除充电器
+    STR_TMP_LOFF, // 设备温度过低，即将关机
 };
 
 extern const char * const *i18n;
