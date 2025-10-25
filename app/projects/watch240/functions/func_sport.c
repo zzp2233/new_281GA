@@ -975,118 +975,118 @@ const compo_listbox_item_t tbl_sport_list[SPORT_TYPE_MAX]  =
     [SPORT_TYPE_MARATHON] = {.vidx = SPORT_TYPE_MARATHON,              .str_idx = STR_MATATHON,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_113MARATHON_BIN },
 #endif
 #if UTE_MODULE_SPORT_BELLY_DANCE_SUPPORT
-    [SPORT_TYPE_BELLY_DANCE] = {.vidx = SPORT_TYPE_BELLY_DANCE,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_139_BELLY_DANCE_BIN },
+    [SPORT_TYPE_BELLY_DANCE] = {.vidx = SPORT_TYPE_BELLY_DANCE,              .str_idx = STR_BELLY_DANCE,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_139_BELLY_DANCE_BIN },
 #endif
 #if UTE_MODULE_SPORT_BILLIARDS_SUPPORT
-    [SPORT_TYPE_BILLIARDS] = {.vidx = SPORT_TYPE_BILLIARDS,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_130_BILLIARDS_BIN },
+    [SPORT_TYPE_BILLIARDS] = {.vidx = SPORT_TYPE_BILLIARDS,              .str_idx = STR_BILLIARDS,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_130_BILLIARDS_BIN },
 #endif
 #if UTE_MODULE_SPORT_CROSS_COUNTRY_SKIING_SUPPORT
-    [SPORT_TYPE_CROSS_COUNTRY_SKIING] = {.vidx = SPORT_TYPE_CROSS_COUNTRY_SKIING,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_137_YUEYEHUAXUE_BIN },
+    [SPORT_TYPE_CROSS_COUNTRY_SKIING] = {.vidx = SPORT_TYPE_CROSS_COUNTRY_SKIING,              .str_idx = STR_CROSS_COUNTRY_SKIING,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_137_YUEYEHUAXUE_BIN },
 #endif
 #if UTE_MODULE_SPORT_TUG_OF_WAR_SUPPORT
-    [SPORT_TYPE_TUG_OF_WAR] = {.vidx = SPORT_TYPE_TUG_OF_WAR,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_144_BAHE_BIN },
+    [SPORT_TYPE_TUG_OF_WAR] = {.vidx = SPORT_TYPE_TUG_OF_WAR,              .str_idx = STR_TUG_OF_WAR,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_144_BAHE_BIN },
 #endif
 #if UTE_MODULE_SPORT_FLY_A_KITE_SUPPORT
-    [SPORT_TYPE_FLY_A_KITE] = {.vidx = SPORT_TYPE_FLY_A_KITE,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_145_FANGFENGZHENG_BIN },
+    [SPORT_TYPE_FLY_A_KITE] = {.vidx = SPORT_TYPE_FLY_A_KITE,              .str_idx = STR_KITE_FLYING,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_145_FANGFENGZHENG_BIN },
 #endif
 #if UTE_MODULE_SPORT_GATE_BALL_SUPPORT
-    [SPORT_TYPE_GATE_BALL] = {.vidx = SPORT_TYPE_GATE_BALL,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_127_GATEBALL_BIN },
+    [SPORT_TYPE_GATE_BALL] = {.vidx = SPORT_TYPE_GATE_BALL,              .str_idx = STR_GATEBALL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_127_GATEBALL_BIN },
 #endif
 #if UTE_MODULE_SPORT_JAZZ_SUPPORT
-    [SPORT_TYPE_JAZZ] = {.vidx = SPORT_TYPE_JAZZ,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_143_JAZZ_BIN },
+    [SPORT_TYPE_JAZZ] = {.vidx = SPORT_TYPE_JAZZ,              .str_idx = STR_JAZZ_DANCE,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_143_JAZZ_BIN },
 #endif
 #if UTE_MODULE_SPORT_JET_FOOTBALL_SUPPORT
-    [SPORT_TYPE_JET_FOOTBALL] = {.vidx = SPORT_TYPE_JET_FOOTBALL,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_132_SEPAK_TAKRAW_BIN },
+    [SPORT_TYPE_JET_FOOTBALL] = {.vidx = SPORT_TYPE_JET_FOOTBALL,              .str_idx = STR_SEPAK_TAKRAW,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_132_SEPAK_TAKRAW_BIN },
 #endif
 #if UTE_MODULE_SPORT_RACING_CAR_SUPPORT
-    [SPORT_TYPE_RACING_CAR] = {.vidx = SPORT_TYPE_RACING_CAR,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_148_SAICHE_BIN },
+    [SPORT_TYPE_RACING_CAR] = {.vidx = SPORT_TYPE_RACING_CAR,              .str_idx = STR_MOTORSPORT,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_148_SAICHE_BIN },
 #endif
 #if UTE_MODULE_SPORT_SNOW_CAR_SUPPORT
-    [SPORT_TYPE_SNOW_CAR] = {.vidx = SPORT_TYPE_SNOW_CAR,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_135_BOBSLEIGH_BIN },
+    [SPORT_TYPE_SNOW_CAR] = {.vidx = SPORT_TYPE_SNOW_CAR,              .str_idx = STR_BOBSLEIGH,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_135_BOBSLEIGH_BIN },
 #endif
 #if UTE_MODULE_SPORT_SQUARE_DANCE_SUPPORT
-    [SPORT_TYPE_SQUARE_DANCE] = {.vidx = SPORT_TYPE_SQUARE_DANCE,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_140_SQUARE_DANCING_BIN },
+    [SPORT_TYPE_SQUARE_DANCE] = {.vidx = SPORT_TYPE_SQUARE_DANCE,              .str_idx = STR_SQUARE_DANCE,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_140_SQUARE_DANCING_BIN },
 #endif
 #if UTE_MODULE_SPORT_TRIATHLON_SUPPORT
-    [SPORT_TYPE_TRIATHLON] = {.vidx = SPORT_TYPE_TRIATHLON,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_149_TIERENSANXAING_BIN },
+    [SPORT_TYPE_TRIATHLON] = {.vidx = SPORT_TYPE_TRIATHLON,              .str_idx = STR_TRIATHLON,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_149_TIERENSANXAING_BIN },
 #endif
 #if UTE_MODULE_SPORT_WEIGHTLIFTING_SUPPORT
-    [SPORT_TYPE_WEIGHTLIFTING] = {.vidx = SPORT_TYPE_WEIGHTLIFTING,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_151_WEIGHTLIFTING_BIN },
+    [SPORT_TYPE_WEIGHTLIFTING] = {.vidx = SPORT_TYPE_WEIGHTLIFTING,              .str_idx = STR_WEIGHTLIFTING,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_151_WEIGHTLIFTING_BIN },
 #endif
 #if UTE_MODULE_SPORT_SOCIAL_DANCE_SUPPORT
     [SPORT_TYPE_SOCIAL_DANCE] = {.vidx = SPORT_TYPE_SOCIAL_DANCE,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_141_BALLROOM_DANCE_BIN },
 #endif
 #if UTE_MODULE_SPORT_WATER_BALLOON_SUPPORT
-    [SPORT_TYPE_WATER_BALLOON] = {.vidx = SPORT_TYPE_WATER_BALLOON,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_128_WATER_POLO_BIN },
+    [SPORT_TYPE_WATER_BALLOON] = {.vidx = SPORT_TYPE_WATER_BALLOON,              .str_idx = STR_WATER_POLO,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_128_WATER_POLO_BIN },
 #endif
 #if UTE_MODULE_SPORT_PARAGLIDER_SUPPORT
-    [SPORT_TYPE_PARAGLIDER] = {.vidx = SPORT_TYPE_PARAGLIDER,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_126_HUIXIANGSAN_BIN },
+    [SPORT_TYPE_PARAGLIDER] = {.vidx = SPORT_TYPE_PARAGLIDER,              .str_idx = STR_PARAGLIDING,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_126_HUIXIANGSAN_BIN },
 #endif
 #if UTE_MODULE_SPORT_STAIR_CLIMBING_MACHINE_SUPPORT
-    [SPORT_TYPE_STAIR_CLIMBING_MACHINE] = {.vidx = SPORT_TYPE_STAIR_CLIMBING_MACHINE,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_115_STAIR_CLIMBING_MACHINE_BIN },
+    [SPORT_TYPE_STAIR_CLIMBING_MACHINE] = {.vidx = SPORT_TYPE_STAIR_CLIMBING_MACHINE,              .str_idx = STR_CLIMBER,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_115_STAIR_CLIMBING_MACHINE_BIN },
 #endif
 #if UTE_MODULE_SPORT_ZUMBA_DANCE_SUPPORT
-    [SPORT_TYPE_ZUMBA_DANCE] = {.vidx = SPORT_TYPE_ZUMBA_DANCE,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_142_ZUNBA_BIN },
+    [SPORT_TYPE_ZUMBA_DANCE] = {.vidx = SPORT_TYPE_ZUMBA_DANCE,              .str_idx = STR_ZUMBA,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_142_ZUNBA_BIN },
 #endif
 #if UTE_MODULE_SPORT_SLED_SUPPORT
-    [SPORT_TYPE_SLED] = {.vidx = SPORT_TYPE_SLED,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_136_XUEQIAO_BIN },
+    [SPORT_TYPE_SLED] = {.vidx = SPORT_TYPE_SLED,              .str_idx = STR_SLED,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_136_XUEQIAO_BIN },
 #endif
 #if UTE_MODULE_SPORT_FREE_EXERCISE_SUPPORT
-    [SPORT_TYPE_FREE_EXERCISE] = {.vidx = SPORT_TYPE_FREE_EXERCISE,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_116FLOOR_EXERCISE_BIN },
+    [SPORT_TYPE_FREE_EXERCISE] = {.vidx = SPORT_TYPE_FREE_EXERCISE,              .str_idx = STR_FLOOR_EXERCISE,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_116FLOOR_EXERCISE_BIN },
 #endif
 #if UTE_MODULE_SPORT_INDOOR_FITNESS_SUPPORT
-    [SPORT_TYPE_INDOOR_FITNESS] = {.vidx = SPORT_TYPE_INDOOR_FITNESS,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_114INDOOR_FITNESS_BIN },
+    [SPORT_TYPE_INDOOR_FITNESS] = {.vidx = SPORT_TYPE_INDOOR_FITNESS,              .str_idx = STR_FITNESS,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_114INDOOR_FITNESS_BIN },
 #endif
 #if UTE_MODULE_SPORT_SOFT_TRAINING_SUPPORT
-    [SPORT_TYPE_SOFT_TRAINING] = {.vidx = SPORT_TYPE_SOFT_TRAINING,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_139_BELLY_DANCE_BIN },
+    [SPORT_TYPE_SOFT_TRAINING] = {.vidx = SPORT_TYPE_SOFT_TRAINING,              .str_idx = STR_FLEXIBILITY_TRAINING,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_139_BELLY_DANCE_BIN },
 #endif
 #if UTE_MODULE_SPORT_STEPPING_TRAINING_SUPPORT
-    [SPORT_TYPE_STEPPING_TRAINING] = {.vidx = SPORT_TYPE_STEPPING_TRAINING,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_029STEPPING_BIN },
+    [SPORT_TYPE_STEPPING_TRAINING] = {.vidx = SPORT_TYPE_STEPPING_TRAINING,              .str_idx = STR_TRAINING,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_029STEPPING_BIN },
 #endif
 #if UTE_MODULE_SPORT_DUMBBELL_TRAINING_SUPPORT
-    [SPORT_TYPE_DUMBBELL_TRAINING] = {.vidx = SPORT_TYPE_DUMBBELL_TRAINING,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_118DUMBBELL_TRAINING_BIN },
+    [SPORT_TYPE_DUMBBELL_TRAINING] = {.vidx = SPORT_TYPE_DUMBBELL_TRAINING,              .str_idx = STR_DUMBBELL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_118DUMBBELL_TRAINING_BIN },
 #endif
 #if UTE_MODULE_SPORT_BARBELL_TRAINING_SUPPORT
-    [SPORT_TYPE_BARBELL_TRAINING] = {.vidx = SPORT_TYPE_BARBELL_TRAINING,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_119_BARBELL_TRAINING_BIN },
+    [SPORT_TYPE_BARBELL_TRAINING] = {.vidx = SPORT_TYPE_BARBELL_TRAINING,              .str_idx = STR_BARBELL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_119_BARBELL_TRAINING_BIN },
 #endif
 #if UTE_MODULE_SPORT_DEADLIFT_SUPPORT
-    [SPORT_TYPE_DEADLIFT] = {.vidx = SPORT_TYPE_DEADLIFT,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_120_PULL_HARD_BIN },
+    [SPORT_TYPE_DEADLIFT] = {.vidx = SPORT_TYPE_DEADLIFT,              .str_idx = STR_DEADLIFT,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_120_PULL_HARD_BIN },
 #endif
 #if UTE_MODULE_SPORT_POPPY_JUMP_SUPPORT
-    [SPORT_TYPE_POPPY_JUMP] = {.vidx = SPORT_TYPE_POPPY_JUMP,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_121_BOBBY_JUMP_BIN },
+    [SPORT_TYPE_POPPY_JUMP] = {.vidx = SPORT_TYPE_POPPY_JUMP,              .str_idx = STR_BURPEE,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_121_BOBBY_JUMP_BIN },
 #endif
 #if UTE_MODULE_SPORT_UPPER_BODY_SUPPORT
-    [SPORT_TYPE_UPPER_BODY] = {.vidx = SPORT_TYPE_UPPER_BODY,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_122UPPERLIMB_TRAINING_BIN },
+    [SPORT_TYPE_UPPER_BODY] = {.vidx = SPORT_TYPE_UPPER_BODY,              .str_idx = STR_UPPER_BODY,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_122UPPERLIMB_TRAINING_BIN },
 #endif
 #if UTE_MODULE_SPORT_LOWER_TRAINING_SUPPORT
-    [SPORT_TYPE_LOWER_TRAINING] = {.vidx = SPORT_TYPE_LOWER_TRAINING,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_123LOWER_LIMB_TRAINING_BIN },
+    [SPORT_TYPE_LOWER_TRAINING] = {.vidx = SPORT_TYPE_LOWER_TRAINING,              .str_idx = STR_LOWER_BODY,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_123LOWER_LIMB_TRAINING_BIN },
 #endif
 #if UTE_MODULE_SPORT_BACK_TRAINING_SUPPORT
-    [SPORT_TYPE_BACK_TRAINING] = {.vidx = SPORT_TYPE_BACK_TRAINING,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_124BACK_TRAINING_BIN },
+    [SPORT_TYPE_BACK_TRAINING] = {.vidx = SPORT_TYPE_BACK_TRAINING,              .str_idx = STR_BACK,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_124BACK_TRAINING_BIN },
 #endif
 #if UTE_MODULE_SPORT_ATV_SUPPORT
-    [SPORT_TYPE_ATV] = {.vidx = SPORT_TYPE_ATV,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_125BEACH_BUGGY_BIN },
+    [SPORT_TYPE_ATV] = {.vidx = SPORT_TYPE_ATV,              .str_idx = STR_ATV,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_125BEACH_BUGGY_BIN },
 #endif
 #if UTE_MODULE_SPORT_RACKETS_SUPPORT
-    [SPORT_TYPE_RACKETS] = {.vidx = SPORT_TYPE_RACKETS,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_129_RACQUETBALL_BIN },
+    [SPORT_TYPE_RACKETS] = {.vidx = SPORT_TYPE_RACKETS,              .str_idx = STR_WALL_BALL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_129_RACQUETBALL_BIN },
 #endif
 #if UTE_MODULE_SPORT_OUTDOOR_FOOTBALL_SUPPORT
-    [SPORT_TYPE_OUTDOOR_FOOTBALL] = {.vidx = SPORT_TYPE_OUTDOOR_FOOTBALL,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_133_OUTDOOR_FOOTBALL_BIN },
+    [SPORT_TYPE_OUTDOOR_FOOTBALL] = {.vidx = SPORT_TYPE_OUTDOOR_FOOTBALL,              .str_idx = STR_OUTDOOR_SOCCER,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_133_OUTDOOR_FOOTBALL_BIN },
 #endif
 #if UTE_MODULE_SPORT_SNOWMOBILE_SUPPORT
-    [SPORT_TYPE_SNOWMOBILE] = {.vidx = SPORT_TYPE_SNOWMOBILE,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_134_SNOWMOBILE_BIN },
+    [SPORT_TYPE_SNOWMOBILE] = {.vidx = SPORT_TYPE_SNOWMOBILE,              .str_idx = STR_SNOWMOBILE,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_134_SNOWMOBILE_BIN },
 #endif
 #if UTE_MODULE_SPORT_SKI_BOARD_SUPPORT
-    [SPORT_TYPE_SKI_BOARD] = {.vidx = SPORT_TYPE_SKI_BOARD,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_138_ALPINE_SKIING_BIN },
+    [SPORT_TYPE_SKI_BOARD] = {.vidx = SPORT_TYPE_SKI_BOARD,              .str_idx = STR_SKIING,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_138_ALPINE_SKIING_BIN },
 #endif
 #if UTE_MODULE_SPORT_KABABDDI_SUPPORT
-    [SPORT_TYPE_KABABDDI] = {.vidx = SPORT_TYPE_KABABDDI,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_146_KABADDI_BIN },
+    [SPORT_TYPE_KABABDDI] = {.vidx = SPORT_TYPE_KABABDDI,              .str_idx = STR_KABADDI,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_146_KABADDI_BIN },
 #endif
 #if UTE_MODULE_SPORT_FOOT_KICKBOXING_SUPPORT
-    [SPORT_TYPE_FOOT_KICKBOXING] = {.vidx = SPORT_TYPE_FOOT_KICKBOXING,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_147_KICKBOXING_BIN },
+    [SPORT_TYPE_FOOT_KICKBOXING] = {.vidx = SPORT_TYPE_FOOT_KICKBOXING,              .str_idx = STR_KICKBOXING,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_147_KICKBOXING_BIN },
 #endif
 #if UTE_MODULE_SPORT_THAI_BOXING_SUPPORT
-    [SPORT_TYPE_THAI_BOXING] = {.vidx = SPORT_TYPE_THAI_BOXING,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_150_MUAY_THAI_BIN },
+    [SPORT_TYPE_THAI_BOXING] = {.vidx = SPORT_TYPE_THAI_BOXING,              .str_idx = STR_MUAY_THAI,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_150_MUAY_THAI_BIN },
 #endif
 
 };

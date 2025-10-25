@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-25 14:14:22
+*@date   2025-10-25 18:59:27
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -21,7 +21,6 @@ enum
     STR_SPORT_RUN, // 户外跑
     STR_SPORT_RIDE_BIKE, // 骑行
     STR_SPORT_JUMP_ROPE, // 跳绳
-    STR_SPORT_SWIMMING, // 游泳
     STR_SPORT_BADMINTON, // 羽毛球
     STR_SPORT_TABLE_TENNIS, // 乒乓球
     STR_SPORT_TENNIS, // 网球
@@ -40,7 +39,6 @@ enum
     STR_SPORT_SIT_UP, // 仰卧起坐
     STR_SPORT_TREADMILL, // 跑步机
     STR_SPORT_GYMNASTICS, // 体操
-    STR_SPORT_BOATING, // 划船
     STR_SPORT_JUMPING_JACK, // 开合跳
     STR_SPORT_FREE_TRAINING, // 自由训练
     STR_SPORT_EXIT_MSG1, // 运动结束
@@ -561,7 +559,6 @@ enum
     STR_FLEXIBILITY, // 拉伸
     STR_CLIMBING, // 爬楼梯
     STR_SKATING, // 滑冰
-    STR_SURFING, // 冲浪
     STR_PERIOD_START, // 月经期开始
     STR_PERIOD_END, // 月经期结束
     STR_PERTILE_WINDOW_START, // 易孕期开始
@@ -581,6 +578,45 @@ enum
     STR_TMP_HOFF, // 设备温度过高，即将自动关机
     STR_TMP_LOW, // 设备温度过低，请移除充电器
     STR_TMP_LOFF, // 设备温度过低，即将关机
+    STR_TRAINING, // 踏步训练
+    STR_FITNESS, // 室内健身
+    STR_FLOOR_EXERCISE, // 自由体操
+    STR_DUMBBELL, // 哑铃训练
+    STR_BARBELL, // 杠铃训练
+    STR_DEADLIFT, // 硬拉
+    STR_WEIGHTLIFTING, // 举重
+    STR_BURPEE, // 波比跳
+    STR_UPPER_BODY, // 上肢训练
+    STR_LOWER_BODY, // 下肢训练
+    STR_BACK, // 背部训练
+    STR_ATV, // 沙滩车
+    STR_PARAGLIDING, // 滑翔伞
+    STR_GATEBALL, // 门球
+    STR_WATER_POLO, // 水球
+    STR_WALL_BALL, // 墙球
+    STR_BILLIARDS, // 台球
+    STR_SEPAK_TAKRAW, // 藤球
+    STR_OUTDOOR_SOCCER, // 户外足球
+    STR_SNOWMOBILE, // 雪地摩托
+    STR_BOBSLEIGH, // 雪车
+    STR_SLED, // 雪橇
+    STR_CROSS_COUNTRY_SKIING, // 越野滑雪
+    STR_SKIING, // 滑雪双板
+    STR_BELLY_DANCE, // 肚皮舞
+    STR_SQUARE_DANCE, // 广场舞
+    STR_BALLROOM_DANCE, // 交际舞
+    STR_ZUMBA, // 尊巴
+    STR_JAZZ_DANCE, // 爵士舞
+    STR_TUG_OF_WAR, // 拔河
+    STR_KITE_FLYING, // 放风筝
+    STR_KABADDI, // 卡巴迪
+    STR_KICKBOXING, // 踢拳
+    STR_MOTORSPORT, // 赛车
+    STR_TRIATHLON, // 铁人三项
+    STR_MUAY_THAI, // 泰拳
+    STR_STEPPER, // 踏步机
+    STR_CLIMBER, // 爬楼机
+    STR_FLEXIBILITY_TRAINING, // 柔韧训练
 };
 
 extern const char * const *i18n;
