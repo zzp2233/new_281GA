@@ -3845,7 +3845,7 @@ void uteModuleProtocolFromPhone(uint8_t *receive,uint8_t length,bool isPublic)
         }
         else if (receive[0] == CMD_SET_ANCS_PARAM)
         {
-            if (receive[1] == 0x00 && receive[2] == 0x00 && uteModuleAppBindingGetHasBindingBefore() != HAS_BEEN_CONNECTED)
+            if (receive[1] == 0x00 && receive[2] == 0x00 && uteModuleAppBindingGetHasBindingBefore() != HAS_BEEN_CONNECTED && !uteApplicationCommonIsNeedWaitPair())
             {
                 if (!bt_is_connected())
                 {
