@@ -999,6 +999,7 @@ void uteModuleCallSyncAddressBookStart(void)
 {
     uint8_t path[40];
     memset(&path[0],0,40);
+    uteApplicationCommonSetSyncContactInProgress(true);
     ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
     uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_CALL_DATA_DIR,dirInfo, NULL);
     UTE_MODULE_LOG(UTE_LOG_CALL_LVL, "%s,dirInfo->filesCnt = %d", __func__,dirInfo->filesCnt);
@@ -1060,6 +1061,7 @@ void uteModuleCallSyncAddressBookData(uint8_t *receive,uint8_t length)
 void uteModuleCallSyncAddressBookEnd(void)
 {
     uteModuleCallGetAddressBookSize();
+    uteApplicationCommonSetSyncContactInProgress(false);
 #if UTE_MODULE_SCREENS_SYNC_BOOK_SUCCESS_SUPPORT
     uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SYNC_BOOK_SUCCESS_ID);
 #endif

@@ -208,6 +208,7 @@ typedef struct
     bool isGuestMode; /*! 访客模式跳过绑定,wang.luo 2025-10-24 */
     bool isNeedWaitPair; /*! 正在等待ANSC配对,wang.luo 2025-10-24 */
     ute_custom_receice_binding_data_t customReceiceBindingData; /*! 缓存绑定指令，等待ANSC配对,wang.luo 2025-10-24 */
+    bool isSyncContactInProgress; /*! 联系人同步中,wang.luo 2025-10-24 */
 } ute_application_common_data_t;
 
 void uteApplicationCommonStartupFrist(void);
@@ -246,6 +247,8 @@ bool uteApplicationCommonIsHasConnectOurApp(void);
 bool uteApplicationCommonIsGuestMode(void);
 void uteApplicationCommonSetGuestMode(bool isGuestMode);
 bool uteApplicationCommonGetIsSynchronizingData(void);
+bool uteApplicationCommonIsSyncContactInProgress(void);
+void uteApplicationCommonSetSyncContactInProgress(bool isSyncContactInProgress);
 void uteApplicationCommonSaveSoftwareVersionInfo(void);
 void uteApplicationCommonReadSoftwareVersion(void);
 void uteApplicationCommonCheckSoftwareVersion(void);

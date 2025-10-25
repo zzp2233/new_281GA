@@ -133,6 +133,7 @@ void uteApplicationCommonStartupFrist(void)
     uteApplicationCommonData.isAncsConnected = false,
     uteApplicationCommonData.isGuestMode = false;
     uteApplicationCommonData.isNeedWaitPair = false;
+    uteApplicationCommonData.isSyncContactInProgress = false;
     memset(&uteApplicationCommonData.customReceiceBindingData,0,sizeof(ute_custom_receice_binding_data_t));
     uteModuleFilesystemInit();
     uteModuleFilesystemCreateDirectory(UTE_MODULE_FILESYSTEM_SYSTEMPARM_DIR);
@@ -543,6 +544,7 @@ void uteApplicationCommonSetBleConnectState(uint8_t connid,bool isConnected)
     uteApplicationCommonData.bleConnectState.isConnected = isConnected;
     uteApplicationCommonData.bleConnectState.connectedSecond = 0;
     uteApplicationCommonData.bleConnectState.isParired = false;
+    uteApplicationCommonData.isSyncContactInProgress = false;
     uteModuleNotifyAncsTimerConnectHandler(isConnected);
 
     if (!isConnected) /* ellison add ,2022-Jun-15 断开以后回到20 byte 兼容部分手机同步表盘失败*/
@@ -1605,6 +1607,30 @@ bool uteApplicationCommonGetIsSynchronizingData(void)
 bool uteApplicationCommonIsNeedWaitPair(void)
 {
     return uteApplicationCommonData.isNeedWaitPair;
+}
+
+/**
+* @brief        获取联系人同步中标志
+* @details
+* @author       Wang.Luo
+* @date         2025-10-24
+*/
+bool uteApplicationCommonIsSyncContactInProgress(void)
+{
+    return uteApplicationCommonData.isSyncContactInProgress;
+}
+
+/**
+* @brief        设置联系人同步中标志
+* @details
+* @param[in]    isSyncContactInProgress 联系人同步中标志
+* @author       Wang.Luo
+* @date         2025-10-24
+*/
+void uteApplicationCommonSetSyncContactInProgress(bool isSyncContactInProgress)
+{
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"%s,isSyncContactInProgress=%d",__func__,isSyncContactInProgress);
+    uteApplicationCommonData.isSyncContactInProgress = isSyncContactInProgress;
 }
 
 /**
