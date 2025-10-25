@@ -7460,7 +7460,12 @@ uint32_t uteModuleSportLoadTodayEveryHourStepHistoryData(uint32_t *everyHourStep
             }
         }
 #endif
-        uint32_t step = everySportStep + uteModuleSprotData.dailyActivity.everyHourRunStep[i] + uteModuleSprotData.dailyActivity.everyHourWalkStep[i];
+        uint32_t step = 0;
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+        step = uteModuleSprotData.dailyActivity.everyHourAllSportStep[i];
+#else
+        step = everySportStep + uteModuleSprotData.dailyActivity.everyHourRunStep[i] + uteModuleSprotData.dailyActivity.everyHourWalkStep[i];
+#endif
         if(step > 99999)
         {
             step = 99999;
@@ -7553,7 +7558,12 @@ uint16_t uteModuleSportLoadTodayEveryHourKcalHistoryData(uint16_t *everyHourKcal
                 everySportKcal = uteModuleSprotData.dailyActivity.everyHourAllSportKcal[i] - uteModuleSprotData.dailyActivity.everyHourAllSportKcal[i-1];
             }
         }
-        uint16_t kcal = everySportKcal + uteModuleSprotData.dailyActivity.everyHourKcal[i];
+        uint16_t kcal = 0;
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+        kcal = uteModuleSprotData.dailyActivity.everyHourAllSportKcal[i];
+#else
+        kcal = everySportKcal + uteModuleSprotData.dailyActivity.everyHourKcal[i];
+#endif
         if(kcal > 9999)
         {
             kcal = 9999;
