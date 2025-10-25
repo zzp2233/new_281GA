@@ -638,7 +638,7 @@ static void func_sub_sos_process(void)
                 compo_textbox_t *txt =  compo_getobj_byid(COMPO_ID_TEXT_COUNT);
                 char buf[5] = {0};
                 f_sos->tick = tick_get();
-                if (f_sos->Countdown)
+                if (f_sos->Countdown>1)
                 {
                     snprintf(buf, sizeof(buf), "%d", f_sos->Countdown);
                     compo_textbox_set(txt, buf);

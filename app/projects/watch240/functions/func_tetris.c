@@ -228,9 +228,9 @@ static int tetris_offsets[7][4][4][5] =
     },
     // TETRIS_SHAPE_I
     {
-        {{0, 1, -1, -4, -9}, {1, 1, -1, -4, -9}, {2, 1, -1, -4, -9}, {3, 1, -1, -8, -9}},
+        {{0, 1, -1, -6, -9}, {1, 1, -1, -6, -9}, {2, 1, -1, -6, -9}, {3, 1, -1, -6, -9}},
         {{0, 0, -3, 15, -19}, {0, 1, -3, 15, -19}, {0, 2, -3, 15, -19}, {0, 3, -3, 15, -19}},
-        {{0, 1, -1, -4, -9}, {1, 1, -1, -4, -9}, {2, 1, -1, -4, -9}, {3, 1, -1, -8, -9}},
+        {{0, 1, -1, -6, -9}, {1, 1, -1, -6, -9}, {2, 1, -1, -6, -9}, {3, 1, -1, -6, -9}},
         {{0, 0, -3, 15, -19}, {0, 1, -3, 15, -19}, {0, 2, -3, 15, -19}, {0, 3, -3, 15, -19}},
     },
     // TETRIS_SHAPE_T
@@ -649,7 +649,7 @@ static compo_form_t *func_tetris_come_back_form_create(void)
 
 static compo_form_t *func_tetris_stop_form_create(void)
 {
-    char str_buff[25];
+    char str_buff[70];
     compo_form_t *frm = compo_form_create(true);
 
     compo_shape_t * shape = compo_shape_create(frm,COMPO_SHAPE_TYPE_RECTANGLE);

@@ -18,6 +18,8 @@ typedef struct f_bt_call_t_
     bool touch_flag;
     s8   level_value;
     s32 old_dy;
+    u32 ui_tick;
+    bool ui_click;
 } f_bt_call_t;
 
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
@@ -1313,6 +1315,11 @@ void func_bt_call_up_date_process(void)
 }
 void func_bt_call_process(void)
 {
+    f_bt_call_t *f_bt_call = (f_bt_call_t *)func_cb.f_cb;
+    if (tick_check_expire(f_bt_call->ui_tick, 620))
+    {
+        f_bt_call->ui_click = true;
+    }
     if(call_volume_flag)
     {
         func_bt_call_volume_handle();
@@ -3660,6 +3667,8 @@ void func_bt_call_enter(void)
     func_bt_call_number_update();
     f_bt_call_t *f_bt_call = (f_bt_call_t *)func_cb.f_cb;
 
+    f_bt_call->ui_tick = tick_get();
+
     // memcpy(f_bt_call->pbap_result_Name, sys_cb.pbap_result_Name, 50);
     memset(f_bt_call->pbap_result_Name,0, sizeof(f_bt_call->pbap_result_Name));
 
@@ -3674,11 +3683,13 @@ void func_bt_call_enter(void)
 
 void func_bt_call_exit(void)
 {
+    f_bt_call_t *f_bt_call = (f_bt_call_t *)func_cb.f_cb;
 #if GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT || GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT \
     || GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT || GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
     call_volume_flag = false;//音量设置页面标志复位
 #endif
-    bsp_bt_call_exit();
+    if (f_bt_call->ui_click)
+        bsp_bt_call_exit();
 #if UTE_MODULE_SCREENS_SCAN_SUPPORT
     if (func_cb.sta == FUNC_SCAN)
 #endif // UTE_MODULE_SCREENS_SCAN_SUPPORT

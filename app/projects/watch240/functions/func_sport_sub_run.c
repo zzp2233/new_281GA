@@ -8178,8 +8178,8 @@ void func_sport_sub_run(void)
     func_sport_sub_run_enter();
     while (func_cb.sta == FUNC_SPORT_SUB_RUN)
     {
-        func_sport_sub_run_message(msg_dequeue());
         func_sport_sub_run_process();
+        func_sport_sub_run_message(msg_dequeue());
     }
     func_sport_sub_run_exit();
 }
