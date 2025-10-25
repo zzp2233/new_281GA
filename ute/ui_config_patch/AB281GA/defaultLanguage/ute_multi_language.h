@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-25 18:59:27
+*@date   2025-10-25 20:57:52
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -34,7 +34,6 @@ enum
     STR_SPORT_RUGBY, // 橄榄球
     STR_SPORT_HOCKEY, // 曲棍球
     STR_SPORT_DANCE, // 跳舞
-    STR_SPORT_SPINNING, // 动感单车
     STR_SPORT_YOGA, // 瑜伽
     STR_SPORT_SIT_UP, // 仰卧起坐
     STR_SPORT_TREADMILL, // 跑步机
@@ -182,10 +181,8 @@ enum
     STR_NO_DATA, // 暂无数据
     STR_BLOOD_OXYGEN_UINT, // 血氧饱和度
     STR_GONG_GE, // 九宫格
-    STR_SPHERE, // 球体
     STR_CHECKERBOARD, // 棋盘
     STR_HALO, // 光环
-    STR_SIX_PALACE_GRID, // 六宫格
     STR_DEL, // 删除
     STR_CLEAR, // 清除
     STR_CLEAR_ALL, // 全部清除
@@ -554,8 +551,6 @@ enum
     STR_PHONE_DIS_DISTANCE, // 手机断连，无法计算距离
     STR_PHONE_CONNECT_DISTANCE, // 手机已连接（定位成功之前将无法计算距离）
     STR_HIIT, // 高强度间歇训练
-    STR_RELAXATION, // 整理放松
-    STR_CROSS_COORDINATION, // 交叉配合
     STR_FLEXIBILITY, // 拉伸
     STR_CLIMBING, // 爬楼梯
     STR_SKATING, // 滑冰
