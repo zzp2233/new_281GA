@@ -68,6 +68,7 @@ compo_form_t *func_binding_whether_form_create(void)
     textbox = compo_textbox_create(frm, strlen(i18n[STR_WETH_BINDING]));
     compo_textbox_set_location(textbox, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y - 102 / 2, 300, 180);
     compo_textbox_set_multiline(textbox, true);
+    compo_textbox_set_align_center(textbox, true);
     compo_textbox_set(textbox, i18n[STR_WETH_BINDING]);
 
     compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_20_ALARM_CLOCK_CENCEL_BIN);
