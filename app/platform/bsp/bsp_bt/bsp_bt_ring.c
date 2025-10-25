@@ -56,6 +56,11 @@ void bt_ring_stop(void)
     bt_cb.ring_stop = 1;
 }
 
+bool bt_get_ring_stop(void)
+{
+    return bt_cb.ring_stop;
+}
+
 void hfp_ring_number_clear(void)
 {
     f_bt_ring.len = 0;

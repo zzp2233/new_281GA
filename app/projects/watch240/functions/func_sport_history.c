@@ -239,13 +239,8 @@ compo_form_t *func_sport_history_summary_form_create(void)
     compo_textbox_t *textbox = NULL;
     char txt_buf[20];
 
-    int total_time = 0;
-    int total_kcal = 0;
-    for(u8 i = 0; i < uteModuleSportsHistoryGetRecordTotalCnt(); i++)
-    {
-        total_time = total_time + sportsHistoryRecordData.oneHistoryRecordData[i].totalTime;
-        total_kcal = total_kcal + sportsHistoryRecordData.oneHistoryRecordData[i].sportCaloire;
-    }
+    int total_time = uteModuleSportsHistoryGetRecordTotalTime();
+    int total_kcal = uteModuleSportsHistoryGetRecordTotalKcal();
 #define SPACE_Y 118
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ICON_SPORTS_TIMES_BIN);
     compo_picturebox_set_pos(picbox, 20 + 66 / 2, 90 + 66 / 2);

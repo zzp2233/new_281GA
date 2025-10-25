@@ -797,8 +797,9 @@ static void func_bt_ring_message(size_msg_t msg)
             }
             else
             {
-                if (bt_is_ring())
+                if (!bt_get_ring_stop())
                 {
+                    bt_ring_stop();
                     mp3_res_play_exit();
                     music_control(MUSIC_MSG_STOP);
                     uteDrvMotorStop();

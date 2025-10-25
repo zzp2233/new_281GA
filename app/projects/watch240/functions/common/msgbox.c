@@ -2105,7 +2105,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             //msg
             compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN*3);
             compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y,
-                                       340, GUI_SCREEN_HEIGHT);              //调整文本位置
+                                       330, GUI_SCREEN_HEIGHT);              //调整文本位置
             compo_textbox_set_multiline(txt_msg, true);
             compo_textbox_set(txt_msg, msg);
             area_t txt_leng = widget_text_get_area(txt_msg->txt);
@@ -2113,10 +2113,11 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             {
                 txt_leng.hei = GUI_SCREEN_HEIGHT/2;
             }
-            if(msg == i18n[STR_ADDRESS_BOOK_SYNC])
+            if(msg == i18n[STR_ADDRESS_BOOK_SYNC] || msg == i18n[STR_TMP_HOFF] || msg == i18n[STR_TMP_LOFF])
             {
-                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y,txt_leng.wid,txt_leng.hei);              //调整文本位置
+                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, txt_leng.wid, 400);              //调整文本位置
                 compo_textbox_set_multiline(txt_msg, true);
+                compo_textbox_set_multiline_drag(txt_msg, true);
                 compo_textbox_set(txt_msg, msg);
             }
             else
