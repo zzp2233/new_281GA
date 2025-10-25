@@ -64,15 +64,6 @@ typedef struct f_cover_detail_msg_item_t_
     u16 str_idx;
 } f_cover_detail_msg_item_t;
 
-typedef struct f_cover_brief_msg_item_t_
-{
-    u32 res_addr;
-    s16 pic_y;
-    s16 txt_y;
-    s16 title_y;
-    s16 time_txt_y;
-} f_cover_brief_msg_item_t;
-
 void gui_set_cover_index(uint8_t index);
 void gui_cover_msg_enqueue(uint8_t index);
 
