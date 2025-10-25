@@ -23,7 +23,8 @@ typedef struct f_bird_t_
     int score;
     s16      pipe_x1_pos;
     s16      pipe_y1_pos;
-    u8 move_speed;
+    u8       move_speed;
+    bool     pauseReStart;
 } f_bird_t;
 
 enum
@@ -574,8 +575,15 @@ static void func_bird_runing(void)
     {
         //bird pic refresh
         bird->tick = tick_get();
-        bird->bird_y_pos += bird->speed;
-        bird->speed += BIRD_DOWN_ACC_V;
+        if(bird->pauseReStart)
+        {
+            bird->pauseReStart = false;
+        }
+        else
+        {
+            bird->bird_y_pos += bird->speed;
+            bird->speed += BIRD_DOWN_ACC_V;
+        }
 
         if(bird->bird_y_pos < BIRD_HEIGHT / 2)
         {
@@ -1942,6 +1950,7 @@ static void func_bird_enter(void)
     }
     else
     {
+        bird->pauseReStart = true;
         func_bird_start();
         func_bird_runing();
         func_cb.frm_main = func_tetris_come_back_form_create();
