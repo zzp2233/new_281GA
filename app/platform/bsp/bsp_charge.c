@@ -310,6 +310,17 @@ static void charge_timer_callback (co_timer_t *timer, void *param)
             }
             break;
     }
+
+    if((int16_t)uteDrvTemperatureCommonGetAmbientValue() >= UTE_MODULE_BATTERY_CHARGING_TMP_HIGHEST_OFF)
+    {
+        msgbox((char *)i18n[STR_TMP_HOFF], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_NONE);
+        uteApplicationCommonPoweroff();
+    }
+    if((int16_t)uteDrvTemperatureCommonGetAmbientValue() <= UTE_MODULE_BATTERY_CHARGING_TMP_LOWEST_OFF)
+    {
+        msgbox((char *)i18n[STR_TMP_LOFF], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_NONE);
+        uteApplicationCommonPoweroff();
+    }
 }
 
 
