@@ -500,6 +500,11 @@ static bool address_book_update_callback(u32 item_cnt, char* str_txt, u16 index)
 static u8 func_address_book_update(void)
 {
     //获取通讯录联系人
+    if(uteApplicationCommonIsSyncContactInProgress())
+    {
+        return false;
+    }
+
     if (address_book_cnt != uteModuleCallGetAddressBookSize())
     {
         address_book_cnt = uteModuleCallGetAddressBookSize();

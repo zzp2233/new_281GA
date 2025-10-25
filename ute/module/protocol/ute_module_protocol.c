@@ -3060,28 +3060,8 @@ void uteModuleProtocolAppBindingCtrl(uint8_t *receive, uint8_t length)
 #endif
             {
                 uteModuleAppBindingSetBindingStart(true);
-                uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 2);
 #if UTE_MODULE_SCREENS_APP_BINDING_SUPPORT
-                // uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_WHETHER_BINDING_ID);
-                uint8_t ret = uteModuleGuiCommonStartMsgbox(i18n[STR_WETH_BINDING], NULL, NULL, MSGBOX_MODE_BTN_YESNO, MSGBOX_MSG_TYPE_BINDING, 0, false);
-                if (ret == MSGBOX_RES_OK)
-                {
-                    uteModuleAppBindingStrat();
-                }
-                else
-                {
-                    uteModuleAppBindingSetBindingStart(false);
-                    uteModuleAppBindingSetOurAppConnection(false);
-                    response[1] = 0x04;
-                    response[2] = 0x05;
-                    uteModuleProfileBleSendToPhone(&response[0],3);
-                    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
-                    ute_ble_connect_state_t connectStatus;
-                    uteApplicationCommonGetBleConnectionState(&connectStatus);
-                    delay_5ms(100);
-                    uteModulePlatformBleDisconnect(connectStatus.connId);
-                    uteTaskGuiStartScreen(FUNC_BINDING_NOTIFY, 0, __func__);
-                }
+                uteTaskGuiStartScreen(FUNC_BINDING_WHETHER, 0, __func__);
 #endif
             }
         }
@@ -3850,6 +3830,12 @@ void uteModuleProtocolFromPhone(uint8_t *receive,uint8_t length,bool isPublic)
     {
         if((receive[0] == CMD_USER_ID_FOR_BINDING)||(receive[0] == PUBLIC_CMD_USER_ID_FOR_BINDING))
         {
+            if(uteApplicationCommonIsNeedWaitPair() && !uteApplicationCommonGetBlePariring())
+            {
+                uteApplicationCommonSetReceiceDataBinding(&receive[0], length, isPublic);
+                UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL,"%s,receice data binding,need wait pair",__func__);
+                return;
+            }
             // binding
             UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL,"%s,receice data binding",__func__);
         }
@@ -3859,7 +3845,22 @@ void uteModuleProtocolFromPhone(uint8_t *receive,uint8_t length,bool isPublic)
         }
         else if (receive[0] == CMD_SET_ANCS_PARAM)
         {
-            UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL,"%s,receice ANCS data",__func__);
+            if (receive[1] == 0x00 && receive[2] == 0x00 && uteModuleAppBindingGetHasBindingBefore() != HAS_BEEN_CONNECTED)
+            {
+                if (!bt_is_connected())
+                {
+                    ble_bt_connect();
+                    printf("%s,ble_bt_connect\n",__func__);
+                }
+                else if (!ble_ancs_is_connected())
+                {
+                    ble_ancs_start();
+                    printf("%s,ble_ancs_start\n",__func__);
+                }
+                uteApplicationCommonSetNeedWaitPair(true);
+                UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "%s,receice ANCS pairing", __func__);
+            }
+            return;
         }
         else
         {

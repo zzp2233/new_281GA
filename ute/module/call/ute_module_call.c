@@ -176,7 +176,6 @@ void uteModuleCallBtPowerOff(UTE_BT_POWER_OFF_REASON reason)
 
     uteModuleCallData.isPowerOn = false;
     uteModuleCallData.callData.isAutoWakupFromBle = false;
-    uteModuleCallData.isNeedStartOnePair = false;
     uteModulePlatformDlpsEnable(UTE_MODULE_PLATFORM_DLPS_BIT_ONE_PAIR);
 }
 
@@ -326,18 +325,6 @@ void uteModuleCallEverySecond(void)
                 }
             }
 #endif
-            if (uteModuleCallData.isNeedStartOnePair)
-            {
-                if (bt_get_curr_scan() == BT_STA_SCANNING)
-                {
-                    uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_MODULE_NOTIFY_ANCS_START_PAIR, 0);
-                    uteModuleCallData.isNeedStartOnePair = false;
-                }
-                else if (bt_get_curr_scan() > BT_STA_SCANNING)
-                {
-                    uteModuleCallData.isNeedStartOnePair = false;
-                }
-            }
             UTE_MODULE_LOG(UTE_LOG_BT_AUDIO_LVL, "%s,.powerOnTimeSecond = %d", __func__, uteModuleCallData.powerOnTimeSecond);
         }
 
@@ -563,8 +550,9 @@ void uteModuleProtocolCtrlBT(uint8_t*receive,uint8_t length)
                     // 一键双连
                     if(bt_get_curr_scan() == BT_STA_SCANNING)
                     {
-                        uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_MODULE_NOTIFY_ANCS_START_PAIR, 0);
-                        uteModuleCallData.isNeedStartOnePair = false;
+                        // uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_MODULE_NOTIFY_ANCS_START_PAIR, 0);
+                        ble_bt_connect();
+                        printf("%s,ble_bt_connect\n",__func__);
                     }
                 }
                 uteModuleCallData.onePairTimeoutSec = UTE_MODULE_BT_ONCE_PAIR_TIMEOUT_SECOND;
@@ -640,27 +628,6 @@ bool uteModuleCallBtGetAutomaticPair(void)
 {
     return (uteModuleCallAppCtrlData.btAutomaticPair||uteModuleCallAppCtrlData.isSetBondFlag);
     //return uteModuleCallAppCtrlData.btAutomaticPair;
-}
-
-void uteModuleCallBtStartOnePair(void)
-{
-    uteModuleCallData.onePairTimeoutSec = UTE_MODULE_BT_ONCE_PAIR_TIMEOUT_SECOND;
-    uteModulePlatformDlpsDisable(UTE_MODULE_PLATFORM_DLPS_BIT_ONE_PAIR);
-
-    uteModuleCallData.isNeedStartOnePair = false;
-    if (!uteModuleCallBtIsPowerOn())
-    {
-        uteModuleCallBtPowerOn(UTE_BT_POWER_ON_NORMAL);
-        uteModuleCallData.isNeedStartOnePair = true;
-    }
-    else if (bt_get_curr_scan() != BT_STA_SCANNING)
-    {
-        uteModuleCallData.isNeedStartOnePair = true;
-    }
-    else
-    {
-        uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_MODULE_NOTIFY_ANCS_START_PAIR, 0);
-    }
 }
 
 /**
@@ -1032,6 +999,7 @@ void uteModuleCallSyncAddressBookStart(void)
 {
     uint8_t path[40];
     memset(&path[0],0,40);
+    uteApplicationCommonSetSyncContactInProgress(true);
     ute_module_filesystem_dir_t *dirInfo = (ute_module_filesystem_dir_t *)uteModulePlatformMemoryAlloc(sizeof(ute_module_filesystem_dir_t));
     uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_CALL_DATA_DIR,dirInfo, NULL);
     UTE_MODULE_LOG(UTE_LOG_CALL_LVL, "%s,dirInfo->filesCnt = %d", __func__,dirInfo->filesCnt);
@@ -1093,6 +1061,7 @@ void uteModuleCallSyncAddressBookData(uint8_t *receive,uint8_t length)
 void uteModuleCallSyncAddressBookEnd(void)
 {
     uteModuleCallGetAddressBookSize();
+    uteApplicationCommonSetSyncContactInProgress(false);
 #if UTE_MODULE_SCREENS_SYNC_BOOK_SUCCESS_SUPPORT
     uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SYNC_BOOK_SUCCESS_ID);
 #endif

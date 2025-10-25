@@ -366,6 +366,27 @@ static void func_factory_testing_pass_fail_bnt_click(void)
     {
         if(id == PASS_ID)
         {
+#if UTE_MODULE_NEW_FACTORY_MODULE_HEART_CHECK_LIGHT_SUPPORT
+            if (test_data->moduleType == FACTORY_MODULE_HEART_CHECK_LIGHT)
+            {
+                int preV = 0;
+                int curV = 0;
+                int psV = 0;
+                bool isPass = false;
+
+                uteModuleNewFactoryTestGetVkData(&preV, &curV, &psV, &isPass);
+                if (!isPass)
+                {
+                    return;
+                }
+
+                if (uteModuleNewFactoryTestGetCheckLightMode() == NEW_FACTORY_VCXX_TEST_MODE_CROSSTALK)
+                {
+                    uteModuleNewFactoryTestSetCheckLightMode(NEW_FACTORY_VCXX_TEST_MODE_INFRARED);
+                    return;
+                }
+            }
+#endif
             test_data->moduleResult[test_data->moduleType] = MODULE_TEST_RESULT_PASS;
         }
         else
@@ -1211,6 +1232,17 @@ static void func_factory_testing_heart_light_click(void)
         {
             if (uteModuleNewFactoryTestGetCheckLightMode() == NEW_FACTORY_VCXX_TEST_MODE_CROSSTALK)
             {
+                int preV = 0;
+                int curV = 0;
+                int psV = 0;
+                bool isPass = false;
+
+                uteModuleNewFactoryTestGetVkData(&preV, &curV, &psV, &isPass);
+                if (!isPass)
+                {
+                    return;
+                }
+
                 uteModuleNewFactoryTestSetCheckLightMode(NEW_FACTORY_VCXX_TEST_MODE_INFRARED);
             }
             else
@@ -1794,6 +1826,27 @@ static void func_factory_testing_pass_fail_bnt_click(void)
     {
         if(id == PASS_ID)
         {
+#if UTE_MODULE_NEW_FACTORY_MODULE_HEART_CHECK_LIGHT_SUPPORT
+            if (test_data->moduleType == FACTORY_MODULE_HEART_CHECK_LIGHT)
+            {
+                int preV = 0;
+                int curV = 0;
+                int psV = 0;
+                bool isPass = false;
+
+                uteModuleNewFactoryTestGetVkData(&preV, &curV, &psV, &isPass);
+                if (!isPass)
+                {
+                    return; // 不合格时，阻止通过
+                }
+
+                if (uteModuleNewFactoryTestGetCheckLightMode() == NEW_FACTORY_VCXX_TEST_MODE_CROSSTALK)
+                {
+                    uteModuleNewFactoryTestSetCheckLightMode(NEW_FACTORY_VCXX_TEST_MODE_INFRARED);
+                    return; // 绿灯通过后需进行红外线检测
+                }
+            }
+#endif
 #if UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT
             if (test_data->moduleType == FACTORY_MODULE_HEART_CHECK_BIO)
             {
@@ -2777,6 +2830,17 @@ static void func_factory_testing_heart_light_click(void)
         {
             if (uteModuleNewFactoryTestGetCheckLightMode() == NEW_FACTORY_VCXX_TEST_MODE_CROSSTALK)
             {
+                int preV = 0;
+                int curV = 0;
+                int psV = 0;
+                bool isPass = false;
+
+                uteModuleNewFactoryTestGetVkData(&preV, &curV, &psV, &isPass);
+                if (!isPass)
+                {
+                    return; // 在切换到红外线之前，需要绿灯通过
+                }
+
                 uteModuleNewFactoryTestSetCheckLightMode(NEW_FACTORY_VCXX_TEST_MODE_INFRARED);
             }
             else

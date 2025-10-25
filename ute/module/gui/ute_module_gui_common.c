@@ -1891,6 +1891,10 @@ bool uteModuleGuiCommonIsAllowHandGestureDisplayOff(void)
             return false;
         }
 #endif
+        if(id == FUNC_BINDING_WHETHER)
+        {
+            return false;
+        }
     }
     return true;
 }
