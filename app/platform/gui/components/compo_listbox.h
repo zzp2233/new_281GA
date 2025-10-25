@@ -57,7 +57,7 @@ enum COMPO_LISTBOX_TIME_TYPE
 //菜单项定义
 typedef struct compo_listbox_item_t_
 {
-    u32 str_idx;                                //文字
+    u16 str_idx;                                //文字
     u32 res_addr;                               //图标
     u8 item_mode;                               //菜单模式
     union                                       //菜单参数
@@ -66,7 +66,7 @@ typedef struct compo_listbox_item_t_
         u8 menu_style;                          //菜单选择
         u16 vidx;                               //选择开关Switch绑定的系统位变量vidx
     };
-    u32 str_idx1;                               //文字
+    u16 str_idx1;                               //文字
 } compo_listbox_item_t;
 
 //菜单自定义项定义，列表中内容需要动态更新的在這里创建
