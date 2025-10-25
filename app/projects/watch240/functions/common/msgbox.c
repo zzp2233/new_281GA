@@ -1734,7 +1734,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 {
                     compo_textbox_t *txt_beind = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
                     compo_textbox_set_pos(txt_beind, GUI_SCREEN_CENTER_X,
-                                          303+18);
+                                          303+8);
                     compo_textbox_set_align_center(txt_beind, false);
                     if(hour_num < 12)
                     {
@@ -1755,7 +1755,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                     compo_textbox_set(txt_msg, str_buff);
                     width = widget_text_get_area(txt_beind->txt).wid + widget_text_get_area(txt_msg->txt).wid;
                     compo_textbox_set_pos(txt_msg, GUI_SCREEN_CENTER_X - width/2 - 6,
-                                          303-32);
+                                          323 - 32);
                     compo_textbox_set_pos(txt_beind, GUI_SCREEN_CENTER_X - width/2 + widget_text_get_area(txt_msg->txt).wid + 6,
                                           303 + 8);
                 }
@@ -1812,6 +1812,16 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 }
             }
 #endif
+            else if (sys_cb.cover_index == REMIND_COVER_TMP_HIGH || sys_cb.cover_index == REMIND_COVER_TMP_LOW)
+            {
+                //msg1
+                compo_textbox_t *txt_msg = compo_textbox_create(frm, MSGBOX_MAX_TXT_LEN);
+                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, func_cover_get_txt_y(msg_type)+widget_text_get_height()/2,\
+                                           GUI_SCREEN_WIDTH/1.1, 400);        //调整文本位置
+                compo_textbox_set_multiline(txt_msg, true);
+                widget_text_set_ellipsis(txt_msg->txt, false);
+                compo_textbox_set(txt_msg, msg);
+            }
 #if APP_STAND_SPORT_STEP_KCAL_DISTANCE_NOTIFY_SUPPORT
             else if (sys_cb.cover_index == REMIND_COVER_GOAL)
             {
@@ -2113,9 +2123,9 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             {
                 txt_leng.hei = GUI_SCREEN_HEIGHT/2;
             }
-            if(msg == i18n[STR_ADDRESS_BOOK_SYNC] || msg == i18n[STR_TMP_HOFF] || msg == i18n[STR_TMP_LOFF])
+            if(msg == i18n[STR_ADDRESS_BOOK_SYNC])
             {
-                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, txt_leng.wid, 400);              //调整文本位置
+                compo_textbox_set_location(txt_msg, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y, txt_leng.wid, txt_leng.hei);              //调整文本位置
                 compo_textbox_set_multiline(txt_msg, true);
                 compo_textbox_set_multiline_drag(txt_msg, true);
                 compo_textbox_set(txt_msg, msg);
@@ -4730,6 +4740,17 @@ static void msgbox_process(void)
                 goto __exit;
             }
         }
+        else if ((sys_cb.cover_index == REMIND_COVER_TMP_HIGH || sys_cb.cover_index == REMIND_COVER_TMP_LOW) && msg_cb->msg_type == MSGBOX_MSG_TYPE_REMIND_COVER)
+        {
+            if (tick_check_expire(msg_cb->exit_tick, 3*1000))
+            {
+                msg_cb->exit_tick = tick_get();
+                msg_cb->flag_animation = true;
+                msg_cb->flag_entering = false;
+                msg_cb->res = MSGBOX_RES_TIMEOUT_EXIT;
+            }
+            goto __exit;
+        }
         else if (msg_cb->msg_type == MSGBOX_MSG_TYPE_BINDING)
         {
             reset_sleep_delay_all();
@@ -4851,15 +4872,20 @@ static void msgbox_enter(compo_form_t *frm)
 //退出对话框
 static void msgbox_exit(void)
 {
+    printf("11111111111\n");
     msg_cb_t *msg_cb = func_cb.msg_cb;
     compo_form_destroy(msg_cb->frm);
     func_free(msg_cb);
     func_cb.msg_cb = NULL;
-    sys_cb.cover_index = REMIND_COVER_NONE;
     uteDrvMotorStop();
 #if UTE_MODULE_LOCAL_RINGTONE_FIND_SUPPORT
     uteModuleLocalRingtoneStopRing();
 #endif
+    if ((sys_cb.cover_index == REMIND_COVER_TMP_HIGH || sys_cb.cover_index == REMIND_COVER_TMP_LOW) && msg_cb->msg_type == MSGBOX_MSG_TYPE_REMIND_COVER)
+    {
+        uteApplicationCommonPoweroff();
+    }
+    sys_cb.cover_index = REMIND_COVER_NONE;
 }
 
 

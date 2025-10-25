@@ -1491,6 +1491,7 @@ static void func_address_book_process(void)
                 compo_listbox_set_visible(f_book->listbox, true);
                 compo_listbox_set(f_book->listbox, tbl_call_list, (address_book_cnt < 2) ? 2 : address_book_cnt);
                 compo_listbox_set_alike_icon(f_book->listbox, UI_BUF_I341001_11_CALL_CONTACTS_BIN);
+                compo_listbox_set_item_icon_pos(f_book->listbox, gui_image_get_size(UI_BUF_I341001_11_CALL_CONTACTS_BIN).wid/2, f_book->listbox->line_center_y);
 
                 // 恢复滚动位置,而不是重置到顶部
                 if (current_focus < address_book_cnt)
@@ -1502,7 +1503,7 @@ static void func_address_book_process(void)
                 else
                 {
                     // 如果当前焦点索引超出范围,才重新初始化位置
-                    compo_listbox_move_init_modify(f_book->listbox, 160, compo_listbox_gety_byidx(f_book->listbox, (address_book_cnt - 2 > 0) ? address_book_cnt - 2 : 1));
+                    compo_listbox_move_init_modify(f_book->listbox, 160, compo_listbox_gety_byidx(f_book->listbox, (address_book_cnt - 2 > 0) ? address_book_cnt - 1 : 1));
                     compo_listbox_set_focus_byidx(f_book->listbox, 1);
                 }
 

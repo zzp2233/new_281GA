@@ -3,6 +3,7 @@
 #include "ute_drv_temperature_common.h"
 #include "ute_module_newFactoryTest.h"
 #include "ute_module_factorytest.h"
+#include "func_cover.h"
 
 #if CHARGE_EN
 
@@ -321,13 +322,13 @@ static void charge_timer_callback (co_timer_t *timer, void *param)
 
     if((int16_t)uteDrvTemperatureCommonGetAmbientValue() >= UTE_MODULE_BATTERY_CHARGING_TMP_HIGHEST_OFF)
     {
-        msgbox((char *)i18n[STR_TMP_HOFF], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_NONE);
-        uteApplicationCommonPoweroff();
+        sys_cb.cover_index = REMIND_COVER_TMP_HIGH;
+        sys_cb.remind_tag = true;
     }
     if((int16_t)uteDrvTemperatureCommonGetAmbientValue() <= UTE_MODULE_BATTERY_CHARGING_TMP_LOWEST_OFF)
     {
-        msgbox((char *)i18n[STR_TMP_LOFF], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_NONE);
-        uteApplicationCommonPoweroff();
+        sys_cb.cover_index = REMIND_COVER_TMP_LOW;
+        sys_cb.remind_tag = true;
     }
 }
 

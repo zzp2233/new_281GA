@@ -224,7 +224,7 @@ const f_cover_remind_item_t tbl_cover_remind_item[] =
     /*id                               res_addr,                               str_idx,                  pic_y,                      txt_y                       title_y   */
     [REMIND_COVER_ALARM]            = {0,                                      STR_NULL,                 GUI_SCREEN_HEIGHT/3,        GUI_SCREEN_HEIGHT/5-20,     GUI_SCREEN_CENTER_Y-20},
     [REMIND_COVER_HEALTH_SEDENTARY] = {UI_BUF_I341001_REMIND_ICON_BIN,         STR_SEDENTARY_REMIND,     GUI_SCREEN_CENTER_Y-10,     GUI_SCREEN_HEIGHT*4/5,      0},
-    [REMIND_COVER_HEALTH_DRINK]     = {UI_BUF_I341001_REMIND_DRINK_WATER_BIN,  STR_DRINK_TIP,            101 + 100,                   GUI_SCREEN_HEIGHT*4/5,      0},
+    [REMIND_COVER_HEALTH_DRINK]     = {UI_BUF_I341001_REMIND_DRINK_WATER_BIN,  STR_DRINK_TIP,            101 + 100,                  GUI_SCREEN_HEIGHT*4/5,      0},
 #if APP_CUSTOM_REMIND_SETTING_SUPPORT
     [REMIND_COVER_PRAY]             = {UI_BUF_I341001_10_PRAY_PRAY_BIN,        STR_NULL,                 68 + 94,                    0,                          0},
 #endif
@@ -237,13 +237,15 @@ const f_cover_remind_item_t tbl_cover_remind_item[] =
     [REMIND_GCOVER_APP_CONNECT]     = {UI_BUF_I341001_23_SOS_BLUETOOTH_BIN,    STR_APP_DISCONNECT,       GUI_SCREEN_CENTER_Y,        GUI_SCREEN_HEIGHT*4/5,      0},
     [REMIND_COVER_SUCC]             = {UI_BUF_I341001_1_START_SUCCEED_BIN,     STR_QUICK_SUCC,           102 + 72,                   GUI_SCREEN_CENTER_Y+80,     0},
     [REMIND_COVER_FAIL]             = {UI_BUF_I341001_1_START_FAIL_BIN,        STR_QUICK_FAIL,           102 + 72,                   GUI_SCREEN_CENTER_Y+80,     0},
+    [REMIND_COVER_TMP_HIGH]         = {0,                                      STR_TMP_HOFF,                0,                       GUI_SCREEN_CENTER_Y,        0},
+    [REMIND_COVER_TMP_LOW]          = {0,                                      STR_TMP_LOFF,                0,                       GUI_SCREEN_CENTER_Y,        0},
     [REMIND_COVER_LOW_BATTERY]      = {UI_BUF_I341001_CHARGE_LOW_BATTERY20_BIN,STR_NULL,                 0,                          0,                          0},  //自定义
     [REMIND_COVER_TIMER_FINISH]     = {NULL,                                   STR_NULL,                 0,                          0,                          0},  //自定义
     [REMIND_SPORT_TIME_TARGET]      = {UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN,     STR_GOAL_ACHIEVE,          22 + 130,        GUI_SCREEN_HEIGHT*5/6,      318},
     [REMIND_SPORT_KCAL_TARGET]      = {UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN,     STR_GOAL_ACHIEVE,          22 + 130,        GUI_SCREEN_HEIGHT*5/6,      318},
     [REMIND_SPORT_DANST_TARGET]     = {UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN,     STR_GOAL_ACHIEVE,          22 + 130,        GUI_SCREEN_HEIGHT*5/6,      318},
     [REMIND_SPORT_LAST_SPEED]       = {UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN,     STR_PACE_IN_LAST,          22 + 130,        GUI_SCREEN_HEIGHT*5/6,      318},
-    [REMIND_SPORT_LAST_KCAL]        = {UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN,     STR_LAST_HOUR_BURN,          22 + 130,        GUI_SCREEN_HEIGHT*5/6,      318},
+    [REMIND_SPORT_LAST_KCAL]        = {UI_BUF_I341001_3_EXERCISE_REMINDER_DURING_EXERCISE_ICON_BIN,     STR_LAST_HOUR_BURN,        22 + 130,        GUI_SCREEN_HEIGHT*5/6,      318},
     [REMIND_HEART_WARING]           = {NULL,                                   STR_NULL,                 0,                          0,                          0},  //自定义
     [REMIND_SPORT_BLE_TIP]          = {NULL,                                   STR_NULL,                 0,                          0,                          0},  //自定义
     [REMIND_SPORT_FULL_TIP]         = {NULL,                                   STR_NULL,                 0,                          0,                          0},  //自定义
