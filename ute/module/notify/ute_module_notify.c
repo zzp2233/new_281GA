@@ -583,6 +583,7 @@ void uteModuleNotifyAncsGetFlag(uint32_t *flag)
 void uteModuleNotifyAncsStartPairHandlerMsg(void)
 {
     UTE_MODULE_LOG(UTE_LOG_NOTIFY_LVL, "%s, ancsConnected:%d,BtConnected:%d,automaticPair:%d,HasConnection:%d", __func__, ble_ancs_is_connected(), uteModuleCallBtIsConnected(), uteModuleCallBtGetAutomaticPair(), uteModuleCallIsHasConnection());
+#if 0
     if (!ble_ancs_is_connected() || (!uteModuleCallBtIsConnected() && uteModuleCallBtIsPowerOn()))
     {
         if (!uteModuleCallBtGetAutomaticPair())
@@ -613,6 +614,13 @@ void uteModuleNotifyAncsStartPairHandlerMsg(void)
             }
         }
     }
+#else
+    if (ble_is_connected() && !ble_ancs_is_connected())
+    {
+        UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,ancs pair", __func__);
+        ble_ancs_start();
+    }
+#endif
 }
 
 /**

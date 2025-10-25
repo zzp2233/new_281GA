@@ -160,6 +160,13 @@ typedef struct
     uint8_t femaleSet;//女性健康开关
 } ute_custom_setting_info_t;
 
+typedef struct
+{
+    uint8_t data[20]; /*! 接收绑定数据,等待ANSC配对,wang.luo 2025-10-24 */
+    uint8_t len; /*! 接收绑定数据长度,等待ANSC配对,wang.luo 2025-10-24 */
+    bool isPublic;
+} ute_custom_receice_binding_data_t;
+
 /*! app 公共数据结构zn.zeng, 2021-07-15  */
 typedef struct
 {
@@ -199,6 +206,8 @@ typedef struct
     bool isAncsConnected;
     bool nfcSwitchOpen;/*NFC开关，用于图标显示*/
     bool isGuestMode; /*! 访客模式跳过绑定,wang.luo 2025-10-24 */
+    bool isNeedWaitPair; /*! 正在等待ANSC配对,wang.luo 2025-10-24 */
+    ute_custom_receice_binding_data_t customReceiceBindingData; /*! 缓存绑定指令，等待ANSC配对,wang.luo 2025-10-24 */
 } ute_application_common_data_t;
 
 void uteApplicationCommonStartupFrist(void);
@@ -208,6 +217,7 @@ bool uteApplicationCommonIsPowerOn(void);
 void uteApplicationCommonGetPersonalInfo(ute_personal_info_t *info);
 void uteApplicationCommonSetBleConnectState(uint8_t connid,bool isConnected);
 void uteApplicationCommonSetBlePariring(bool isSuccess);
+bool uteApplicationCommonGetBlePariring(void);
 void uteApplicationCommonEverySecond(void);
 void uteApplicationCommonGetBleConnectionState(ute_ble_connect_state_t *state);
 void uteApplicationCommonReadConfig(void);
@@ -239,6 +249,9 @@ bool uteApplicationCommonGetIsSynchronizingData(void);
 void uteApplicationCommonSaveSoftwareVersionInfo(void);
 void uteApplicationCommonReadSoftwareVersion(void);
 void uteApplicationCommonCheckSoftwareVersion(void);
+bool uteApplicationCommonIsNeedWaitPair(void);
+void uteApplicationCommonSetNeedWaitPair(bool isNeedWaitPair);
+void uteApplicationCommonSetReceiceDataBinding(uint8_t *data, uint8_t len, bool isPublic);
 #if SET_THE_LOW_BATTERY_POPUP_TIME
 uint32_t uteApplicationCommonGetlowBatterySecond(void);//hcj add 2022/09/08
 void uteApplicationCommonSetlowBatterySecond(uint32_t lowBatterySecond);//hcj add 2022/09/08

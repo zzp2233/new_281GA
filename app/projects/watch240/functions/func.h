@@ -311,6 +311,8 @@ enum
 
     FUNC_TBL_SORT_CUBE,                 //快捷卡片魔方
 
+    FUNC_BINDING_WHETHER,               //是否绑定界面
+
     FUNC_MAX_NUM,           //用于计数
 };
 

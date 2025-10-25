@@ -132,6 +132,8 @@ void uteApplicationCommonStartupFrist(void)
     uteApplicationCommonData.isSynchronizingData = false,
     uteApplicationCommonData.isAncsConnected = false,
     uteApplicationCommonData.isGuestMode = false;
+    uteApplicationCommonData.isNeedWaitPair = false;
+    memset(&uteApplicationCommonData.customReceiceBindingData,0,sizeof(ute_custom_receice_binding_data_t));
     uteModuleFilesystemInit();
     uteModuleFilesystemCreateDirectory(UTE_MODULE_FILESYSTEM_SYSTEMPARM_DIR);
     uteModuleFilesystemCreateDirectory(UTE_MODULE_FILESYSTEM_LOG_DIR);
@@ -562,6 +564,8 @@ void uteApplicationCommonSetBleConnectState(uint8_t connid,bool isConnected)
             uteModuleWatchOnlineUpateConfigFromFlash();
         }
 #endif
+        uteApplicationCommonData.isNeedWaitPair = false;
+        memset(&uteApplicationCommonData.customReceiceBindingData,0,sizeof(ute_custom_receice_binding_data_t));
     }
     else
     {
@@ -647,13 +651,32 @@ void uteApplicationCommonSetBleConnectState(uint8_t connid,bool isConnected)
 void uteApplicationCommonSetBlePariring(bool isSuccess)
 {
     uteApplicationCommonData.bleConnectState.isParired = isSuccess;
-    uint8_t response[2] = {CMD_SET_ANCS_PARAM,0x01};
-    if(!isSuccess)
+    uint8_t response[2] = {CMD_SET_ANCS_PARAM, 0x01};
+    if (!isSuccess)
     {
         response[1] = 0x02;
     }
-    uteModuleProfileBleSendToPhone(&response[0],2);
+    uteModuleProfileBleSendToPhone(&response[0], 2);
 
+    if(isSuccess)
+    {
+        printf("uteApplicationCommonSetBlePariring,isNeedWaitPair=%d\n",uteApplicationCommonData.isNeedWaitPair);
+        if (uteApplicationCommonData.isNeedWaitPair)
+        {
+            printf("uteApplicationCommonSetBlePariring,data[0]=0x%02x,len=%d,isPublic=%d\n",uteApplicationCommonData.customReceiceBindingData.data[0],uteApplicationCommonData.customReceiceBindingData.len,uteApplicationCommonData.customReceiceBindingData.isPublic);
+            if (uteApplicationCommonData.customReceiceBindingData.data[0] == CMD_USER_ID_FOR_BINDING || uteApplicationCommonData.customReceiceBindingData.data[0] == PUBLIC_CMD_USER_ID_FOR_BINDING)
+            {
+                uteModuleProtocolFromPhone(uteApplicationCommonData.customReceiceBindingData.data, uteApplicationCommonData.customReceiceBindingData.len, uteApplicationCommonData.customReceiceBindingData.isPublic);
+            }
+        }
+    }
+    memset(&uteApplicationCommonData.customReceiceBindingData,0,sizeof(ute_custom_receice_binding_data_t));
+    uteApplicationCommonData.isNeedWaitPair = false;
+}
+
+bool uteApplicationCommonGetBlePariring(void)
+{
+    return uteApplicationCommonData.bleConnectState.isParired;
 }
 
 #if UTE_MODULE_LOCAL_SET_LIFT_WRIST_SUPPORT&&UTE_MODULE_LOCAL_SET_NOT_DISTURB_SUPPORT
@@ -1571,6 +1594,49 @@ bool uteApplicationCommonGetIsSynchronizingData(void)
 {
     UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,.isSynchronizingData = %d", __func__, uteApplicationCommonData.isSynchronizingData);
     return uteApplicationCommonData.isSynchronizingData;
+}
+
+/**
+* @brief        获取正在等待ANSC配对标志
+* @details
+* @author       Wang.Luo
+* @date         2025-10-24
+*/
+bool uteApplicationCommonIsNeedWaitPair(void)
+{
+    return uteApplicationCommonData.isNeedWaitPair;
+}
+
+/**
+* @brief        设置正在等待ANSC配对标志
+* @details
+* @param[in]    isNeedWaitPair 正在等待ANSC配对标志
+* @author       Wang.Luo
+* @date         2025-10-24
+*/
+void uteApplicationCommonSetNeedWaitPair(bool isNeedWaitPair)
+{
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"%s,isNeedWaitPair=%d",__func__,isNeedWaitPair);
+    uteApplicationCommonData.isNeedWaitPair = isNeedWaitPair;
+}
+
+/**
+* @brief        设置接收绑定数据
+* @details
+* @param[in]    data 接收绑定数据
+* @param[in]    len 接收绑定数据长度
+* @author       Wang.Luo
+* @date         2025-10-24
+*/
+void uteApplicationCommonSetReceiceDataBinding(uint8_t *data, uint8_t len, bool isPublic)
+{
+    uteApplicationCommonData.customReceiceBindingData.len = len > sizeof(uteApplicationCommonData.customReceiceBindingData.data) ? sizeof(uteApplicationCommonData.customReceiceBindingData.data) : len;
+    memcpy(&uteApplicationCommonData.customReceiceBindingData.data[0], &data[0], uteApplicationCommonData.customReceiceBindingData.len);
+    uteApplicationCommonData.customReceiceBindingData.isPublic = isPublic;
+
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,set receice data binding len=%d", __func__, uteApplicationCommonData.customReceiceBindingData.len);
+    UTE_MODULE_LOG_BUFF(UTE_LOG_SYSTEM_LVL, &uteApplicationCommonData.customReceiceBindingData.data[0], uteApplicationCommonData.customReceiceBindingData.len);
+    UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,isPublic=%d", __func__, uteApplicationCommonData.customReceiceBindingData.isPublic);
 }
 
 /**
