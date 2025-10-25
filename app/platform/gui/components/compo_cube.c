@@ -201,11 +201,14 @@ compo_cube_t *compo_cube_create(compo_form_t *frm, s16 radius, compo_cube_item_t
 
         widget_image3d_set_axis(img, axis);
         widget_set_pos(img, GUI_SCREEN_CENTER_X, GUI_SCREEN_CENTER_Y);
+        widget_set_size(img, 200, 200);
         widget_image3d_set_r(img, radius);
         widget_image3d_set_polar(img, tbl_cube_polar[i]);
         widget_image3d_set_azimuth(img, tbl_cube_azimuth[i]);
     }
-    cube->img_area = gui_image_get_size(item[0].res_addr);
+    //cube->img_area = gui_image_get_size(item[0].res_addr);
+    cube->img_area.hei = 200;
+    cube->img_area.wid = 200;
 
     //初始角度
     cube->sph.rotation = 0;//2250;

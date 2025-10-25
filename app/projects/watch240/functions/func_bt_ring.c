@@ -795,6 +795,22 @@ static void func_bt_ring_message(size_msg_t msg)
                 call_quick_msg_flag = false;
 //                func_bt_call_quick_msg_update();
             }
+            else
+            {
+                if (bt_is_ring())
+                {
+                    mp3_res_play_exit();
+                    music_control(MUSIC_MSG_STOP);
+                    uteDrvMotorStop();
+#if UTE_MODULE_BT_RINGTONE_USE_LOCAL_RESOURCE
+                    uteModuleLocalRingtoneStopRing();
+#endif
+                }
+                else
+                {
+                    bt_call_terminate();
+                }
+            }
 #endif // GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
             break;
 

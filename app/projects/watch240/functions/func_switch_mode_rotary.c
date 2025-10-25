@@ -162,8 +162,8 @@ static void func_sort_preview_message(size_msg_t msg)
             point_t pt = ctp_get_sxy();
 
             // 定义旋转页面的显示区域
-#define ROTARY_ITEM_WIDTH  148
-#define ROTARY_ITEM_HEIGHT 180
+#define ROTARY_ITEM_WIDTH  188
+#define ROTARY_ITEM_HEIGHT 230
 #define ROTARY_CENTER_X    (GUI_SCREEN_WIDTH / 2)
 #define ROTARY_CENTER_Y    (GUI_SCREEN_HEIGHT / 2)
 
