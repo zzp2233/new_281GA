@@ -887,6 +887,9 @@ void uteModuleSleepStartSendSleepHistoryData(ute_module_systemtime_time_t time)
 {
     ute_application_sync_data_param_t *param;
     uteApplicationCommonGetSyncDataParam(&param);
+    ute_module_systemtime_time_t readTime;
+    uteModuleSystemtimeGetTime(&readTime);
+    uint32_t currTimeSec = readTime.hour * 3600 + readTime.min * 60 + readTime.sec;
     if (!uteSleepAlgoData.isGetUp)
     {
         if (uteSleepAlgoData.saveData.recordIndex < UTE_SLEEP_ON_BAND_MAX_RECORD_SIZE)
@@ -896,8 +899,6 @@ void uteModuleSleepStartSendSleepHistoryData(ute_module_systemtime_time_t time)
                 uteSleepAlgoData.saveData.recordIndex = uteSleepAlgoData.saveData.recordIndex + 1;
             }
         }
-        ute_module_systemtime_time_t readTime;
-        uteModuleSystemtimeGetTime(&readTime);
         uteModuleSleepSaveSleepData(readTime);
     }
     param->crc = 0;
@@ -909,6 +910,17 @@ void uteModuleSleepStartSendSleepHistoryData(ute_module_systemtime_time_t time)
     param->currSendFileIndex = 0;
     param->currSendHourIndex = 0;
     uteModuleFilesystemLs(UTE_MODULE_FILESYSTEM_SLEEP_DIR, &param->dirInfo, NULL);
+
+    if (param->dirInfo.filesCnt > 0 && currTimeSec < 6 * 3600) // 小于当天6:00,不发送当天数据
+    {
+        char timeStr[16] = {0};
+        sprintf(timeStr, "%04d%02d%02d", readTime.year, readTime.month, readTime.day);
+        if (strncmp((const char *)&param->dirInfo.filesName[param->dirInfo.filesCnt - 1][0], timeStr, strlen(timeStr)) == 0)
+        {
+            param->dirInfo.filesCnt -= 1;
+        }
+    }
+
 #if APP_SYNC_RECORD_TIME_FLAG_SUPPORT
     int diffday = 0;
     ute_module_systemtime_time_t curryTime;
