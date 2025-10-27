@@ -7420,22 +7420,36 @@ uint32_t uteModuleSportLoadTodayEveryHourStepHistoryData(uint32_t *everyHourStep
                 everySportStep = uteModuleSprotData.dailyActivity.everyHourAllSportStep[i] - uteModuleSprotData.dailyActivity.everyHourAllSportStep[i-1];
             }
         }
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+        if(uteModuleSprotData.dailyActivity.everyHourAllSportStep[i] > maxStep)
+        {
+            maxStep = uteModuleSprotData.dailyActivity.everyHourAllSportStep[i];
+        }
+#else
         if((everySportStep + uteModuleSprotData.dailyActivity.everyHourRunStep[i] + uteModuleSprotData.dailyActivity.everyHourWalkStep[i]) > maxStep)
         {
             maxStep = everySportStep + uteModuleSprotData.dailyActivity.everyHourRunStep[i] + uteModuleSprotData.dailyActivity.everyHourWalkStep[i];
         }
 #endif
-        if(maxStep > 99999)
+
+#endif
+        if(maxStep > 19999)
         {
-            maxStep = 99999;
+            maxStep = 20000;
         }
         // UTE_MODULE_LOG(1, "%s,everySportStep[%d] = %d,.everyHourRunStep = %d,.everyHourWalkStep = %d", __func__, i, everySportStep, uteModuleSprotData.dailyActivity.everyHourRunStep[i], uteModuleSprotData.dailyActivity.everyHourWalkStep[i]);
     }
     // UTE_MODULE_LOG(1,"%s,maxStep = %d",__func__,maxStep);
     if(maxStep/1000)
     {
-        u8 temp = (maxStep % 100) ? 1 : 0;
-        intStep1000 = (maxStep / 100 + temp) * 100;
+        if(maxStep < 20000)
+        {
+            intStep1000 = (maxStep / 100 + 1) * 100;
+        }
+        else
+        {
+            intStep1000 = 20000;
+        }
     }
     else
     {
@@ -7526,13 +7540,20 @@ uint16_t uteModuleSportLoadTodayEveryHourKcalHistoryData(uint16_t *everyHourKcal
                 everySportKcal = uteModuleSprotData.dailyActivity.everyHourAllSportKcal[i] - uteModuleSprotData.dailyActivity.everyHourAllSportKcal[i-1];
             }
         }
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+        if(uteModuleSprotData.dailyActivity.everyHourAllSportKcal[i] > maxKcal)
+        {
+            maxKcal = uteModuleSprotData.dailyActivity.everyHourAllSportKcal[i];
+        }
+#else
         if((everySportKcal + uteModuleSprotData.dailyActivity.everyHourKcal[i]) > maxKcal)
         {
             maxKcal = everySportKcal + uteModuleSprotData.dailyActivity.everyHourKcal[i];
         }
-        if(maxKcal > 9999)
+#endif
+        if(maxKcal > 1999)
         {
-            maxKcal = 9999;
+            maxKcal = 2000;
         }
     }
     if(maxKcal < 100)
@@ -7541,8 +7562,14 @@ uint16_t uteModuleSportLoadTodayEveryHourKcalHistoryData(uint16_t *everyHourKcal
     }
     else
     {
-        u8 temp = (maxKcal % 10) ? 1 : 0;
-        intKcal100 = (maxKcal / 10 + temp) * 10;
+        if(maxKcal < 1999)
+        {
+            intKcal100 = (maxKcal / 10 + 1) * 10;
+        }
+        else
+        {
+            intKcal100 = 2000;
+        }
     }
     for(uint8_t i = 0; i < 24; i++)
     {
@@ -9455,10 +9482,16 @@ uint8_t uteModuleSportLoadTodayEveryHourExerciseTimeHistoryData(uint8_t *everyHo
             sportTime = 60;
         }
     }
-    if (sportTime > 30)
+    if (sportTime >= 30)
     {
-        u8 temp = (sportTime % 10) ? 1 : 0;
-        maxSportTime = (sportTime / 10 + temp) * 10;//
+        if(sportTime < 59)
+        {
+            maxSportTime = (sportTime / 10 + 1) * 10;
+        }
+        else
+        {
+            maxSportTime = sportTime;
+        }
     }
     else
     {

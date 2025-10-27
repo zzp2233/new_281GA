@@ -2574,7 +2574,7 @@ compo_form_t *func_activity_form_create(void)
     compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 451 + GUI_SCREEN_HEIGHT + 168 / 2);
 
     compo_chartbox_t*chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC_U, 24);///图表内的柱形图
-    compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X + 10,446 + GUI_SCREEN_HEIGHT + 168 / 2,336,113);
+    compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X + 10,446 + GUI_SCREEN_HEIGHT + 168 / 2 - 5,336,128);
     compo_chartbox_set_pixel(chart, 1);
 #if STEP_DEBUG
     for(u8 i = 0; i < 24; i ++)
@@ -2590,7 +2590,7 @@ compo_form_t *func_activity_form_create(void)
     for (int i=0; i<24; i++)
     {
         chart_info.x = i*chart_info.width + i*7 + 4;
-        chart_info.height = step_date[i]*(140*1000/setp_y)/1000;///心率数据转换为柱形条显示数据
+        chart_info.height = step_date[i]*(128*1000/setp_y)/1000;///心率数据转换为柱形条显示数据
         compo_chartbox_set_value(chart, i, chart_info, make_color(0x00,0xfd,0x9e));
     }
     /***************************热量*******************/
@@ -2618,7 +2618,7 @@ compo_form_t *func_activity_form_create(void)
 
 
     uint32_t target_kcal = targetNotifyData.todayKcalTarget;
-    if(target_kcal == 0)target_kcal = 600;
+    if(target_kcal == 0)target_kcal = 430;
     uint16_t kcal_date[24];
     uint16_t kcal_y = uteModuleSportLoadTodayEveryHourKcalHistoryData(kcal_date);
     printf("kcal_y = %d\n",kcal_y);
@@ -2654,7 +2654,7 @@ compo_form_t *func_activity_form_create(void)
     compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 451 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y);
 
     chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC_U, 24);///图表内的柱形图
-    compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X + 10,446 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y,336,113);
+    compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X + 10,446 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y - 5,336,128);
     compo_chartbox_set_pixel(chart, 1);
 
 #if STEP_DEBUG
@@ -2671,7 +2671,7 @@ compo_form_t *func_activity_form_create(void)
     for (int i=0; i<24; i++)
     {
         chart_info.x = i*chart_info.width + i*7 + 4;
-        chart_info.height = kcal_date[i]*(140*1000/kcal_y)/1000;///心率数据转换为柱形条显示数据
+        chart_info.height = kcal_date[i]*(128*1000/kcal_y)/1000;///心率数据转换为柱形条显示数据
         compo_chartbox_set_value(chart, i, chart_info, make_color(0xff,0x48,0x6b));
     }
 
@@ -2735,7 +2735,7 @@ compo_form_t *func_activity_form_create(void)
     compo_picturebox_set_pos(pic, GUI_SCREEN_CENTER_X, 451 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y*2);
 
     chart = compo_chartbox_create(frm, CHART_TYPE_BAR_ARC_U, 24);///图表内的柱形图
-    compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X + 10,446 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y*2,336,113);
+    compo_chartbox_set_location(chart, GUI_SCREEN_CENTER_X + 10,446 + GUI_SCREEN_HEIGHT + 168 / 2 + STEP_Y*2 - 5,336,128);
     compo_chartbox_set_pixel(chart, 1);
 
 #if STEP_DEBUG
@@ -2752,7 +2752,7 @@ compo_form_t *func_activity_form_create(void)
     for (int i=0; i<24; i++)
     {
         chart_info.x = i*chart_info.width + i*7 + 4;
-        chart_info.height = act_time[i]*(140*1000/time_y)/1000;///心率数据转换为柱形条显示数据
+        chart_info.height = act_time[i]*(128*1000/time_y)/1000;///心率数据转换为柱形条显示数据
         compo_chartbox_set_value(chart, i, chart_info, make_color(0x48,0x72,0xff));
     }
 
