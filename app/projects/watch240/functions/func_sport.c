@@ -767,9 +767,6 @@ const compo_listbox_item_t tbl_sport_list[SPORT_TYPE_MAX]  =
 #if UTE_MODULE_SPORT_AIR_WALKER_SUPPORT
     [SPORT_TYPE_AIR_WALKER] = {.vidx = SPORT_TYPE_AIR_WALKER,             .str_idx = STR_AIR_WALKER,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_042STROLLER_BIN },
 #endif
-#if UTE_MODULE_SPORT_HIKING_SUPPORT
-    [SPORT_TYPE_HIKING] = {.vidx = SPORT_TYPE_HIKING,             .str_idx = STR_HIKING,                               .res_addr =  NULL},
-#endif
 #if UTE_MODULE_SPORT_ATHLETICS_SUPPORT
     [SPORT_TYPE_ATHLETICS] = {.vidx = SPORT_TYPE_ATHLETICS,             .str_idx = STR_TRACK_AND_FIELD,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_043ATHLETICS_BIN },
 #endif
@@ -1014,7 +1011,7 @@ const compo_listbox_item_t tbl_sport_list[SPORT_TYPE_MAX]  =
     [SPORT_TYPE_WEIGHTLIFTING] = {.vidx = SPORT_TYPE_WEIGHTLIFTING,              .str_idx = STR_WEIGHTLIFTING,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_151_WEIGHTLIFTING_BIN },
 #endif
 #if UTE_MODULE_SPORT_SOCIAL_DANCE_SUPPORT
-    [SPORT_TYPE_SOCIAL_DANCE] = {.vidx = SPORT_TYPE_SOCIAL_DANCE,              .str_idx = NULL,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_141_BALLROOM_DANCE_BIN },
+    [SPORT_TYPE_SOCIAL_DANCE] = {.vidx = SPORT_TYPE_SOCIAL_DANCE,              .str_idx = STR_BALLROOM_DANCE,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_141_BALLROOM_DANCE_BIN },
 #endif
 #if UTE_MODULE_SPORT_WATER_BALLOON_SUPPORT
     [SPORT_TYPE_WATER_BALLOON] = {.vidx = SPORT_TYPE_WATER_BALLOON,              .str_idx = STR_WATER_POLO,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_128_WATER_POLO_BIN },
@@ -2593,7 +2590,7 @@ void func_sport_list_reorder(compo_listbox_item_t *sportList)
         if (sportOrder > 0 && sportOrder <= UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM)
         {
             memcpy(&sportList[sportOrder - 1],&tbl_sport_list[i],sizeof(compo_listbox_item_t));
-            //printf("real sportList[%d] = %d,tbl_sport_list[%d].mode = %d\n",sportOrder - 1,sportList[sportOrder - 1].vidx,i,tbl_sport_list[i].vidx);
+            printf("real sportList[%d] = %d,tbl_sport_list[%d].mode = %d\n",sportOrder - 1,sportList[sportOrder - 1].vidx,i,tbl_sport_list[i].vidx);
         }
         else
         {
