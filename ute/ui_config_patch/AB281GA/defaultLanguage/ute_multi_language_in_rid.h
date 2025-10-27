@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 印度尼西亚语(印度尼西亚）
 *@author
-*@date   2025-10-25 21:24:17
+*@date   2025-10-27 10:25:45
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -32,12 +32,12 @@ const char * const i18n_in_rid[] =
     [STR_SPORT_VOLLEYBALL] = "\x42\x61\x6c\x6c\x20\x76\x6f\x6c\x6c\x65\x79\x00", // [16] Ball volley
     [STR_SPORT_CRICKET] = "\x43\x72\x69\x63\x6b\x65\x74\x00", // [17] Cricket
     [STR_SPORT_RUGBY] = "\x52\x75\x67\x62\x79\x00", // [18] Rugby
-    [STR_SPORT_HOCKEY] = "\x48\x6f\x63\x6b\x65\x79\x00", // [19] Hockey
+    [STR_SPORT_HOCKEY] = "\x42\x6f\x6c\x61\x20\x48\x6f\x6b\x69\x00", // [19] Bola Hoki
     [STR_SPORT_DANCE] = "\x44\x61\x6e\x63\x65\x00", // [20] Dance
     [STR_SPORT_YOGA] = "\x59\x6f\x67\x61\x00", // [21] Yoga
     [STR_SPORT_SIT_UP] = "\x53\x69\x74\x2d\x75\x70\x00", // [22] Sit-up
     [STR_SPORT_TREADMILL] = "\x54\x72\x65\x61\x64\x6d\x69\x6c\x6c\x00", // [23] Treadmill
-    [STR_SPORT_GYMNASTICS] = "\x47\x79\x6d\x6e\x61\x73\x74\x69\x63\x73\x00", // [24] Gymnastics
+    [STR_SPORT_GYMNASTICS] = "\x53\x65\x6e\x61\x6d\x00", // [24] Senam
     [STR_SPORT_JUMPING_JACK] = "\x4a\x75\x6d\x70\x69\x6e\x67\x20\x6a\x61\x63\x6b\x00", // [25] Jumping jack
     [STR_SPORT_FREE_TRAINING] = "\x4f\x6c\x61\x72\x61\x67\x61\x20\x62\x65\x62\x61\x73\x0a\x00", // [26] Olaraga bebas
     [STR_SPORT_EXIT_MSG1] = "\x4f\x6c\x61\x68\x72\x61\x67\x61\x20\x62\x65\x72\x61\x6b\x68\x69\x72\x00", // [27] Olahraga berakhir

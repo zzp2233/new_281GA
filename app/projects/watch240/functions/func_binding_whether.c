@@ -70,6 +70,10 @@ compo_form_t *func_binding_whether_form_create(void)
     compo_textbox_set_multiline(textbox, true);
     compo_textbox_set_align_center(textbox, true);
     compo_textbox_set(textbox, i18n[STR_WETH_BINDING]);
+    if (widget_text_get_area(textbox->txt).hei < widget_text_get_max_height())
+    {
+        compo_textbox_set_multiline(textbox, false);
+    }
 
     compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_20_ALARM_CLOCK_CENCEL_BIN);
     compo_setid(btn, COMPO_ID_BTN_CANCEL);

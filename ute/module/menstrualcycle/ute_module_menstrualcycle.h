@@ -95,6 +95,7 @@ void uteModuleMenstrualCycleInit(void);
 void uteModuleMenstrualCycleSetParam(ute_menstrual_cycle_param_t param);
 bool uteModuleMenstrualCycleGetStatus(uint8_t *menstrualStatus);
 bool uteModuleMenstrualCycleIsOpen(void);
+bool uteModuleMenstrualCycleIsInitSet(void);
 int uteModuleMenstrualCycleGetDiffDay(int year_start, int month_start, int day_start, int year_end, int month_end, int day_end);
 
 #endif

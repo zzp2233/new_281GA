@@ -254,6 +254,20 @@ bool uteModuleMenstrualCycleIsOpen(void)
 #endif
     return ret;
 }
+
+/**
+*@brief     获取女性生理周期是否是否开启过记录经期
+*@details
+*@author      yin
+*@date        uteModuleMenstrualCycleData.isInitSet
+*/
+bool uteModuleMenstrualCycleIsInitSet(void)
+{
+    bool ret = false;
+    ret = uteModuleMenstrualCycleData.isInitSet;
+    return ret;
+}
+
 #if UTE_MODULE_LOCAL_SET_MENSTRUAL_CYCLE_SUPPORT
 /**
 *@brief  设置临时女性生理周期参数

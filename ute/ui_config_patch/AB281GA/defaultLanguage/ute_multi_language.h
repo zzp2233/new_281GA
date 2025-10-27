@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-25 21:24:05
+*@date   2025-10-27 10:25:40
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -340,7 +340,7 @@ enum
     STR_OUTDOOR_CYCLING, // 户外骑行
     STR_INDOOR_RUNNING, // 室内跑步
     STR_STRENGTH_TRAINING, // 力量训练
-    STR_STEPER, // 踏步机
+    STR_STEPER, // 踏步
     STR_HOCKEY, // 曲棍球
     STR_TABLE_TENNIS, // 乒乓球
     STR_BADMINTON, // 羽毛球

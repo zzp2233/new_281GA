@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 意大利语(意大利）
 *@author
-*@date   2025-10-25 21:24:18
+*@date   2025-10-27 10:25:45
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -340,7 +340,7 @@ const char * const i18n_it_rit[] =
     [STR_OUTDOOR_CYCLING] = "\x43\x69\x63\x6c\x69\x73\x6d\x6f\x20\x61\x6c\x6c\x27\x61\x70\x65\x72\x74\x6f\x00", // [324] Ciclismo all'aperto
     [STR_INDOOR_RUNNING] = "\x43\x6f\x72\x73\x61\x20\x69\x6e\x64\x6f\x6f\x72\x00", // [325] Corsa indoor
     [STR_STRENGTH_TRAINING] = "\x41\x6c\x6c\x65\x6e\x61\x6d\x65\x6e\x74\x6f\x20\x64\x69\x20\x66\x6f\x72\x7a\x61\x00", // [326] Allenamento di forza
-    [STR_STEPER] = "\x53\x74\x65\x70\x70\x65\x72\x00", // [327] Stepper
+    [STR_STEPER] = "\x4a\x6f\x67\x67\x69\x6e\x67\x20\x73\x74\x61\x7a\x69\x6f\x6e\x61\x72\x69\x6f\x00", // [327] Jogging stazionario
     [STR_HOCKEY] = "\x48\x6f\x63\x6b\x65\x79\x00", // [328] Hockey
     [STR_TABLE_TENNIS] = "\x70\x69\x6e\x67\x20\x70\x6f\x6e\x67\x00", // [329] ping pong
     [STR_BADMINTON] = "\x62\x61\x64\x6d\x69\x6e\x74\x6f\x6e\x00", // [330] badminton

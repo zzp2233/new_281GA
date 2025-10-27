@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 中文(简体）
 *@author
-*@date   2025-10-25 21:24:06
+*@date   2025-10-27 10:25:40
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -340,7 +340,7 @@ const char * const i18n_zh_rcn[] =
     [STR_OUTDOOR_CYCLING] = "\xe6\x88\xb7\xe5\xa4\x96\xe9\xaa\x91\xe8\xa1\x8c\x00", // [324] 户外骑行
     [STR_INDOOR_RUNNING] = "\xe5\xae\xa4\xe5\x86\x85\xe8\xb7\x91\xe6\xad\xa5\x00", // [325] 室内跑步
     [STR_STRENGTH_TRAINING] = "\xe5\x8a\x9b\xe9\x87\x8f\xe8\xae\xad\xe7\xbb\x83\x00", // [326] 力量训练
-    [STR_STEPER] = "\xe8\xb8\x8f\xe6\xad\xa5\xe6\x9c\xba\x00", // [327] 踏步机
+    [STR_STEPER] = "\xe8\xb8\x8f\xe6\xad\xa5\x00", // [327] 踏步
     [STR_HOCKEY] = "\xe6\x9b\xb2\xe6\xa3\x8d\xe7\x90\x83\x00", // [328] 曲棍球
     [STR_TABLE_TENNIS] = "\xe4\xb9\x92\xe4\xb9\x93\xe7\x90\x83\x00", // [329] 乒乓球
     [STR_BADMINTON] = "\xe7\xbe\xbd\xe6\xaf\x9b\xe7\x90\x83\x00", // [330] 羽毛球

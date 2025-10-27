@@ -187,7 +187,7 @@ static point_t func_women_health_get_btn_pos(uint16_t id)
 
 void func_women_health_update(void)
 {
-    if (uteModuleMenstrualCycleIsOpen())
+    if (uteModuleMenstrualCycleIsOpen() || uteModuleMenstrualCycleIsInitSet())
     {
         ute_module_systemtime_time_t time;
         uteModuleSystemtimeGetTime(&time);
@@ -451,7 +451,7 @@ compo_form_t *func_women_health_form_create(void)
     // year = 2025; month = 7; day = 7;        //test
     uint16_t current_day_week = CAL_DAY_OF_WEEK(year, month, day);
     snprintf(date, sizeof(date), "  %02d/%02d  %s  ", month, day, i18n[week_txt[current_day_week]]);
-    text = compo_textbox_create(frm, 20);
+    text = compo_textbox_create(frm, 40);
     compo_textbox_set_pos(text, GUI_SCREEN_CENTER_X,
                           widget_text_get_height() + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP));
     compo_textbox_set(text, date);
@@ -484,7 +484,7 @@ compo_form_t *func_women_health_form_create(void)
     //没有更新文本
     text = compo_textbox_create(frm, strlen(i18n[STR_LONG_TIME_NO_UP]));
     compo_textbox_set_location(text, GUI_SCREEN_CENTER_X,
-                               widget_text_get_height()*2 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
+                               15 + widget_text_get_height()*2 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
                                GUI_SCREEN_WIDTH-30, 48);
     compo_textbox_set(text, i18n[STR_LONG_TIME_NO_UP]);
     compo_textbox_set_visible(text, false);
@@ -497,7 +497,7 @@ compo_form_t *func_women_health_form_create(void)
     compo_textbox_set_align_center_top(text, true);
     compo_textbox_set_location(text, GUI_SCREEN_CENTER_X,
                                30 + widget_text_get_height()*3/2 + widget_text_get_height()*2 + WOMEN_HEALTH_Y_START_GAP + WOMEN_HEALTH_PIC_HEIGHT + ((mon_day_count-1) / 7 + 1) * (WOMEN_HEALTH_PIC_HEIGHT + WOMEN_HEALTH_Y_GAP),
-                               GUI_SCREEN_WIDTH - 30, 130);
+                               GUI_SCREEN_WIDTH - 30, 80);
     compo_textbox_set(text, i18n[STR_PLEASE_APP_DATA]);
     compo_textbox_set_visible(text, false);
     compo_setid(text, COMPO_ID_SYNC_DATA_TEXT);
