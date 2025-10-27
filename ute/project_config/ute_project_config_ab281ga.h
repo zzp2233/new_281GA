@@ -799,7 +799,7 @@
 #define UTE_MODULE_SPORT_TRAMPOLINE_SUPPORT             1 //0x64,蹦床
 #define UTE_MODULE_SPORT_SKATEBOARDING_SUPPORT          1 //0x65,滑板
 #define UTE_MODULE_SPORT_HOVERBOARD_SUPPORT             1 //0x66,平衡车
-#define UTE_MODULE_SPORT_BLADING_SUPPORT                1 //0x67,溜旱冰
+#define UTE_MODULE_SPORT_BLADING_SUPPORT                0 //0x67,溜旱冰
 #define UTE_MODULE_SPORT_PARKOUR_SUPPORT                1 //0x68,跑酷
 #define UTE_MODULE_SPORT_DIVING_SUPPORT                 0 //0x69,跳水
 #define UTE_MODULE_SPORT_SURFING_SUPPORT                0 //0x6A,冲浪
@@ -826,7 +826,7 @@
 #define UTE_MODULE_SPORT_SQUARE_DANCE_SUPPORT           1 //0x95, //广场舞
 #define UTE_MODULE_SPORT_TRIATHLON_SUPPORT              1 //0x97, //铁人三项
 #define UTE_MODULE_SPORT_WEIGHTLIFTING_SUPPORT          1 //0x9B, //举重
-#define UTE_MODULE_SPORT_SOCIAL_DANCE_SUPPORT           0 //0x9D, //社交舞
+#define UTE_MODULE_SPORT_SOCIAL_DANCE_SUPPORT           1 //0x9D, //社交舞
 #define UTE_MODULE_SPORT_WATER_BALLOON_SUPPORT          1 //0xA0, //水球
 #define UTE_MODULE_SPORT_PARAGLIDER_SUPPORT             1 //0xA4, //滑翔伞  
 #define UTE_MODULE_SPORT_STAIR_CLIMBING_MACHINE_SUPPORT 1 //0xB5, //爬楼机
