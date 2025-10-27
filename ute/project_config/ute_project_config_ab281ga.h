@@ -847,7 +847,7 @@
 #define UTE_MODULE_SPORT_RACKETS_SUPPORT                1 //0xEC, //墙球
 #define UTE_MODULE_SPORT_OUTDOOR_FOOTBALL_SUPPORT       1 //0xED, //户外足球
 #define UTE_MODULE_SPORT_SNOWMOBILE_SUPPORT             1 //0xEE, //雪地摩托
-#define UTE_MODULE_SPORT_SKI_BOARD_SUPPORT              1 //0xEF, //滑雪板
+#define UTE_MODULE_SPORT_SKI_BOARD_SUPPORT              0 //0xEF, //滑雪板
 #define UTE_MODULE_SPORT_KABABDDI_SUPPORT               1 //0xF0, //卡巴迪
 #define UTE_MODULE_SPORT_FOOT_KICKBOXING_SUPPORT        1 //0xF1, //踢拳
 #define UTE_MODULE_SPORT_THAI_BOXING_SUPPORT            1 //0xF2, //泰拳
