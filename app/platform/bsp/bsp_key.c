@@ -17,6 +17,8 @@ const key_shake_tbl_t key_shake_table =
     .hold_cnt = KEY_LONG_HOLD_TIMES,
 };
 
+bool is_key_wakeup = false;
+
 #if USER_ADKEY
 AT(.com_text.port.key)
 static u8 get_adkey(u8 key_val)
@@ -473,10 +475,13 @@ u16 bsp_key_process(u16 key_val)
     {
         if (sys_cb.gui_sleep_sta == 0)
         {
-            msg_enqueue(key);                   //short up key
+            if (!is_key_wakeup)
+            {
+                msg_enqueue(key);                   //short up key
 #if UTE_LOG_KEYS_LVL
-            printf(key_str, key);
+                printf(key_str, key);
 #endif
+            }
         }
     }
 #endif
@@ -546,18 +551,29 @@ u8 bsp_key_scan(void)
 
         if (sys_cb.gui_sleep_sta)
         {
-            if ((key & KEY_TYPE_MASK) == KEY_SHORT_UP || (key & KEY_TYPE_MASK) == KEY_LONG_UP || (key & KEY_TYPE_MASK) == KEY_SHORT_UP_DELAY)
+            // if ((key & KEY_TYPE_MASK) == KEY_SHORT_UP || (key & KEY_TYPE_MASK) == KEY_LONG_UP || (key & KEY_TYPE_MASK) == KEY_SHORT_UP_DELAY)
             {
                 if(uteApplicationCommonIsPowerOn())
                 {
                     sys_cb.gui_need_wakeup = 1;
+                    is_key_wakeup = true;
                     uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_RESET_ROVLLVER_SCREEN_MODE, 0);
                 }
             }
         }
         else
         {
-            msg_enqueue(key);
+            if(!is_key_wakeup)
+            {
+                msg_enqueue(key);
+            }
+
+            if (is_key_wakeup && ((key & KEY_TYPE_MASK) == KEY_SHORT_UP || (key & KEY_TYPE_MASK) == KEY_LONG_UP || (key & KEY_TYPE_MASK) == KEY_SHORT_UP_DELAY))
+            {
+                is_key_wakeup = false;
+                msg_queue_detach(key, 0);
+            }
+
             if(uteApplicationCommonIsPowerOn())
             {
                 uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_DRV_KEY_HANDLER, key);
