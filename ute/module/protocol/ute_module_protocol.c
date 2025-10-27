@@ -2755,8 +2755,8 @@ void uteModuleProtocolSyncAddressBook(uint8_t*receive,uint8_t length)
 void uteModuleProtocolWomenMenstrualCycle(uint8_t*receive,uint8_t length)
 {
     ute_menstrual_cycle_param_t param;
-    // memset(&param,0,sizeof(param));
     uteModuleMenstrualCycleGetParam(&param);
+    memset(&param.lastTimestamp[0],0,4);
     switch(receive[1])
     {
         case 0x01: //open
@@ -2786,6 +2786,15 @@ void uteModuleProtocolWomenMenstrualCycle(uint8_t*receive,uint8_t length)
         break;
         default :
             break;
+    }
+
+    if (param.lastTimestamp[2] > 0 || param.lastTimestamp[3] > 0)
+    {
+        param.isInitSet = true;
+    }
+    else
+    {
+        param.isInitSet = false;
     }
     uteModuleMenstrualCycleSetParam(param);
     uteModuleProfileBleSendToPhone(&receive[0],2);

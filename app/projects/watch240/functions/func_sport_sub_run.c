@@ -2557,10 +2557,14 @@ compo_form_t *func_sport_sub_run_form_create(void)
     area_t leng_size = widget_text_get_area(txt->txt);
     txt = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]));///心率文本
     compo_textbox_set_align_center(txt, false);
-    compo_textbox_set_location(txt, 90 + leng_size.wid,245, 130, 40);
+    compo_textbox_set_location(txt, 90 + leng_size.wid,245, 160, 40);
     compo_textbox_set(txt, i18n[STR_PER_MINUTE]);
     compo_setid(txt,COMPO_ID_UINT_SPORT_HEARTRATE);
     area_t leng_size_txt = widget_text_get_area(txt->txt);
+    if (leng_size_txt.wid > 160)
+    {
+        leng_size_txt.wid = 160;
+    }
 
     pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ABOUT_BIN);
     compo_picturebox_set_pos(pic,110 + leng_size.wid + leng_size_txt.wid + 30 / 2, 245 + 32/2);
@@ -3538,6 +3542,10 @@ static void func_sport_sub_run_updata(void)
             area_t leng_size = widget_text_get_area(txt_heart->txt);
             compo_textbox_set_pos(uint_heart, 90 + leng_size.wid,245);
             area_t leng_size_uint = widget_text_get_area(uint_heart->txt);
+            if (leng_size_uint.wid > 160)
+            {
+                leng_size_uint.wid = 160;
+            }
             compo_picturebox_set_pos(pic_heart_about,110 + leng_size.wid + leng_size_uint.wid + 30 / 2, 245 + 32/2);
             compo_button_set_pos(btn_heart_about,100 + leng_size.wid + leng_size_uint.wid + 30 / 2, 245 + 32/2);
         }
