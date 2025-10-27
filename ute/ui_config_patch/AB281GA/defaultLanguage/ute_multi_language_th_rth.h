@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 泰语(泰国）
 *@author
-*@date   2025-10-25 21:24:21
+*@date   2025-10-27 10:25:46
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 

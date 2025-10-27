@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 德语(德国）
 *@author
-*@date   2025-10-25 21:24:12
+*@date   2025-10-27 10:25:43
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -340,7 +340,7 @@ const char * const i18n_de_rde[] =
     [STR_OUTDOOR_CYCLING] = "\x52\x61\x64\x66\x61\x68\x72\x65\x6e\x20\x69\x6d\x20\x46\x72\x65\x69\x65\x6e\x00", // [324] Radfahren im Freien
     [STR_INDOOR_RUNNING] = "\x4c\x61\x75\x66\x65\x6e\x20\x69\x6e\x20\x64\x65\x72\x20\x48\x61\x6c\x6c\x65\x00", // [325] Laufen in der Halle
     [STR_STRENGTH_TRAINING] = "\x4b\x72\x61\x66\x74\x74\x72\x61\x69\x6e\x69\x6e\x67\x00", // [326] Krafttraining
-    [STR_STEPER] = "\x53\x74\x65\x70\x70\x65\x72\x00", // [327] Stepper
+    [STR_STEPER] = "\x49\x6d\x20\x53\x74\x65\x68\x65\x6e\x20\x6a\x6f\x67\x67\x65\x6e\x00", // [327] Im Stehen joggen
     [STR_HOCKEY] = "\x48\x6f\x63\x6b\x65\x79\x00", // [328] Hockey
     [STR_TABLE_TENNIS] = "\x54\x69\x73\x63\x68\x74\x65\x6e\x6e\x69\x73\x00", // [329] Tischtennis
     [STR_BADMINTON] = "\x42\x61\x64\x6d\x69\x6e\x74\x6f\x6e\x00", // [330] Badminton
