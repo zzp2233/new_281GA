@@ -2405,6 +2405,7 @@ typedef struct f_sport_sub_run_t_
     u8          page_num;
     uint32_t    tick;
     u32         tick1;
+    u32         tick2;
     u8          switch_page_state;
     page_tp_move_t *ptm;
     s16         page_hei;
@@ -7821,6 +7822,11 @@ static void func_sport_sub_run_process(void)
         compo_page_move_process(f_sport_sub_run->ptm);
     }
     func_soprt_run_move();
+    if(tick_check_expire(f_sport_sub_run->tick2, 500))
+    {
+        f_sport_sub_run->tick2 = tick_get();
+        func_sport_sub_run_updata();
+    }
     if(tick_check_expire(f_sport_sub_run->tick1, 50))
     {
         compo_arc_t *arc = compo_getobj_byid(COMPO_ID_ARC_FINISH);
@@ -7938,7 +7944,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
 #endif
             break;
         case MSG_SYS_500MS:
-            func_sport_sub_run_updata();
+            //func_sport_sub_run_updata();
             break;
         case MSG_CTP_CLICK:
             func_sport_sub_run_click_handler();
