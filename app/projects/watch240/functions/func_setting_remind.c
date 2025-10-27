@@ -117,7 +117,7 @@ compo_form_t *func_setting_remind_form_create(void)
         if (uteModuleLiftWristIsTimeBucket() || uteModuleLiftWristIsOpen())
         {
             compo_textbox_set(textbox,  i18n[STR_WRIST_OFF]);
-            if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_height())
+            if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_max_height())
             {
                 compo_textbox_set_multiline(textbox, false);
             }
@@ -145,7 +145,7 @@ compo_form_t *func_setting_remind_form_create(void)
             else
             {
                 compo_textbox_set(textbox, i18n[STR_WRIST_ON]);
-                if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_height())
+                if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_max_height())
                 {
                     compo_textbox_set_multiline(textbox, false);
                 }
@@ -161,7 +161,7 @@ compo_form_t *func_setting_remind_form_create(void)
         if (uteModuleNotDisturbGetOpenStatus() || uteModuleNotDisturbIsTimeBucket())
         {
             compo_textbox_set(textbox,  i18n[STR_DISTURD_CLOSE]);
-            if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_height())
+            if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_max_height())
             {
                 compo_textbox_set_multiline(textbox, false);
             }
@@ -189,7 +189,7 @@ compo_form_t *func_setting_remind_form_create(void)
             else
             {
                 compo_textbox_set(textbox, i18n[STR_DISTURD_OPEN]);
-                if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_height())
+                if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_max_height())
                 {
                     compo_textbox_set_multiline(textbox, false);
                 }
@@ -205,7 +205,7 @@ compo_form_t *func_setting_remind_form_create(void)
         if(!uteModuleLocalRingtoneGetMuteStatus())
         {
             compo_textbox_set(textbox, i18n[STR_SILENT_ON]);
-            if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_height())
+            if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_max_height())
             {
                 compo_textbox_set_multiline(textbox, false);
             }
@@ -213,7 +213,7 @@ compo_form_t *func_setting_remind_form_create(void)
         else
         {
             compo_textbox_set(textbox, i18n[STR_SILENT_OFF]);
-            if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_height())
+            if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_max_height())
             {
                 compo_textbox_set_multiline(textbox, false);
             }
@@ -236,7 +236,7 @@ compo_form_t *func_setting_remind_form_create(void)
         else
         {
             compo_textbox_set(textbox, i18n[STR_POWER_SAVE_OFF]);
-            if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_height())
+            if (widget_text_get_area(textbox->txt).wid <= 328 && widget_text_get_area(textbox->txt).hei < widget_text_get_max_height())
             {
                 compo_textbox_set_multiline(textbox, false);
             }

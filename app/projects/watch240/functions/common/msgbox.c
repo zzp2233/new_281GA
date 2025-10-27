@@ -1967,7 +1967,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
             {
                 uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,3);
                 reset_sleep_delay_all();
-                char txt_buf[20] = {0};
+                char txt_buf[100] = {0};
                 compo_animation_t *animation = compo_animation_create(frm, UI_BUF_I341001_6_HEART_HEART_GIF_BIN);
                 compo_animation_set_pos(animation,GUI_SCREEN_CENTER_X,22 + 260 / 2);  //需要更替为弹窗图标
                 compo_animation_set_radix(animation,3);

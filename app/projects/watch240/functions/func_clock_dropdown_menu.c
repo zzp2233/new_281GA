@@ -525,10 +525,10 @@ compo_form_t *func_clock_dropdown_menu_form_create(void)
     ute_module_systemtime_time_t time;
     uteModuleSystemtimeGetTime(&time);//获取系统时间
 
-    snprintf(txt_buf,sizeof(txt_buf),"%02d/%02d %s",time.month,time.day,i18n[STR_SUNDAY+time.week]);
-    compo_textbox_t *textbox = compo_textbox_create(frm,strlen(txt_buf));
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT/5.5,GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT/10.5);
-    compo_textbox_set(textbox,txt_buf );
+    snprintf(txt_buf,sizeof(txt_buf),"%02d/%02d %s",time.month,time.day, i18n[STR_SUNDAY+time.week]);
+    compo_textbox_t *textbox = compo_textbox_create(frm, strlen(txt_buf));
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_HEIGHT/5.5,320,GUI_SCREEN_HEIGHT/10.5);
+    compo_textbox_set(textbox, txt_buf);
 
 //#define BAT_PERCENT_VALUE       uteDrvBatteryCommonGetLvl()  //电量百分比数值
 //    memset(txt_buf,0,sizeof(txt_buf));
@@ -951,7 +951,7 @@ static void func_clock_sub_dropdown_message(size_msg_t msg)
 #endif
             break;
         case MSG_CTP_SHORT_UP:
-        case MSG_CTP_SHORT_DOWN:
+//        case MSG_CTP_SHORT_DOWN:
         {
             func_message_down_to_clock(false);//上下切换效果
         }
