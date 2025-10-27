@@ -692,7 +692,7 @@
 
 /*! 多运动支持百种运动标志, xjc 2022-03-09  */
 #define UTE_MODULE_SPORT_HUNDRED_SUPPORT 1
-#define UTE_MODULE_SPORT_MAX_SPORT_NUM          144
+#define UTE_MODULE_SPORT_MAX_SPORT_NUM          143
 #define UTE_MODULE_SPORT_DISPLAY_MIN_SPORT_NUM  9
 #define UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM  (20)
 /*! 具体的运动类型,支持的置1,不支持置0, xjc 2222-03-29*/
@@ -739,7 +739,7 @@
 #define UTE_MODULE_SPORT_VO2MAX_TEST_SUPPORT            1 //0x28,最大摄氧量测试
 #define UTE_MODULE_SPORT_ROWING_MACHING_SUPPORT         1 //0x29,划船机
 #define UTE_MODULE_SPORT_AIR_WALKER_SUPPORT             1 //0x2A,漫步机
-#define UTE_MODULE_SPORT_HIKING_SUPPORT                 1 //0x2B,徒步
+#define UTE_MODULE_SPORT_HIKING_SUPPORT                 0 //0x2B,徒步
 #define UTE_MODULE_SPORT_ATHLETICS_SUPPORT              1 //0x2C,田径
 #define UTE_MODULE_SPORT_WAIST_TRAINING_SUPPORT         1 //0x2D,腰腹训练
 #define UTE_MODULE_SPORT_KARATE_SUPPORT                 1 //0x2E,空手道
@@ -799,7 +799,7 @@
 #define UTE_MODULE_SPORT_TRAMPOLINE_SUPPORT             1 //0x64,蹦床
 #define UTE_MODULE_SPORT_SKATEBOARDING_SUPPORT          1 //0x65,滑板
 #define UTE_MODULE_SPORT_HOVERBOARD_SUPPORT             1 //0x66,平衡车
-#define UTE_MODULE_SPORT_BLADING_SUPPORT                0 //0x67,溜旱冰
+#define UTE_MODULE_SPORT_BLADING_SUPPORT                1 //0x67,溜旱冰
 #define UTE_MODULE_SPORT_PARKOUR_SUPPORT                1 //0x68,跑酷
 #define UTE_MODULE_SPORT_DIVING_SUPPORT                 0 //0x69,跳水
 #define UTE_MODULE_SPORT_SURFING_SUPPORT                0 //0x6A,冲浪
