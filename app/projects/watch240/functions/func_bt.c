@@ -687,6 +687,7 @@ typedef struct f_bt_t_
     char title_buf_old[BT_TITLE_BUF_LEN];
     char artist_buf_old[BT_ARTIST_BUF_LEN];
     bool refresh_data;
+    uint8_t vol_last;  // 添加:缓存上次音量值
 } f_bt_t;
 /*****************************************************************************
  *          func_bt_music(UI)
@@ -925,11 +926,35 @@ static void func_bt_music_refresh_disp(void)
         compo_picturebox_set_alpha(pic, 255);
     }
 
-    uint8_t vol = uteModuleMusicGetPlayerVolume() / 6;
-    if (vol > 16)
-        vol = 16;
+    uint8_t vol;
+
+    // 区分BT和BLE的音量获取方式
+    if (bt_a2dp_profile_completely_connected())
+    {
+        // BT连接:使用sys_cb.vol
+        vol = sys_cb.vol;
+        if(vol > 16) vol = 16;
+    }
+    else if (ble_is_connect())
+    {
+        // BLE连接:使用uteModuleMusicGetPlayerVolume
+        vol = uteModuleMusicGetPlayerVolume() / 6;
+        if(vol > 16) vol = 16;
+    }
+    else
+    {
+        vol = 0;
+    }
+
     compo_picturebox_cut(pic, vol, 17);
     compo_picturebox_set_size(pic, 184, 8);
+
+    // if(vol != f_bt->vol_last)
+    // {
+    //     f_bt->vol_last = vol;
+    //     compo_picturebox_cut(pic, vol, 17);
+    //     compo_picturebox_set_size(pic, 184, 8);
+    // }
 }
 
 static void func_bt_button_release_handle()
