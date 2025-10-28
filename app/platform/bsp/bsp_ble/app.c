@@ -12,7 +12,7 @@ void ble_app_init(void)
     ble_app_watch_init();
 #endif
 
-#if LE_ANCS_CLIENT_EN
+#if LE_ANCS_CLIENT_EN && (USE_APP_TYPE != USE_UTE_APP)
     ble_ancs_var_init();
 #endif
 }
