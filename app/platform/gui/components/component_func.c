@@ -149,7 +149,7 @@ void compo_set_bonddata(component_t *compo, tm_t tm)
         }
     }
 
-    sys_cb.distance_cur = uteModuleSportGetCurrDayDistanceData();
+    sys_cb.distance_cur = uteModuleSportGetCurrDayDistanceData() * 10;
     sys_cb.kcal_cur = uteModuleSportGetCurrDayKcalData();
 
     uint32_t totalStepCnt = 0;
@@ -330,6 +330,7 @@ void compo_set_bonddata(component_t *compo, tm_t tm)
                     radix -= 1;
                 }
                 value = MAX(0, MIN(radix, value));
+                printf("sys_cb.distance_cur:%d,sys_cb.distance_goal:%d,value:%d,radix:%d\n",sys_cb.distance_cur,sys_cb.distance_goal,value,radix);
             }
 #else
             if (compo->type == COMPO_TYPE_PICTUREBOX && sys_cb.step_goal)
