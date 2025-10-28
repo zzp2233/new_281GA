@@ -795,7 +795,7 @@ const compo_listbox_item_t tbl_sport_list[SPORT_TYPE_MAX]  =
     [SPORT_TYPE_ARCHERY] = {.vidx = SPORT_TYPE_ARCHERY,             .str_idx = STR_ARCHERY,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_052ARCHERY_BIN },
 #endif
 #if UTE_MODULE_SPORT_FLEXIBILITY_SUPPORT
-    [SPORT_TYPE_FLEXIBILITY] = {.vidx = SPORT_TYPE_FLEXIBILITY,             .str_idx = STR_FLEXIBILITY,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_053FLEXIBILITY_BIN },
+    [SPORT_TYPE_FLEXIBILITY] = {.vidx = SPORT_TYPE_FLEXIBILITY,             .str_idx = STR_FLEXIBILITY,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_117FLEXIBILITY_TRAINING_BIN },
 #endif
 #if UTE_MODULE_SPORT_LATIN_DANCE_SUPPORT
     [SPORT_TYPE_LATIN_DANCE] = {.vidx = SPORT_TYPE_LATIN_DANCE,             .str_idx = STR_LATIN_DANCE,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_054MIXED_AEROBIC_BIN },
@@ -1035,7 +1035,7 @@ const compo_listbox_item_t tbl_sport_list[SPORT_TYPE_MAX]  =
     [SPORT_TYPE_INDOOR_FITNESS] = {.vidx = SPORT_TYPE_INDOOR_FITNESS,              .str_idx = STR_FITNESS,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_114INDOOR_FITNESS_BIN },
 #endif
 #if UTE_MODULE_SPORT_SOFT_TRAINING_SUPPORT
-    [SPORT_TYPE_SOFT_TRAINING] = {.vidx = SPORT_TYPE_SOFT_TRAINING,              .str_idx = STR_FLEXIBILITY_TRAINING,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_139_BELLY_DANCE_BIN },
+    [SPORT_TYPE_SOFT_TRAINING] = {.vidx = SPORT_TYPE_SOFT_TRAINING,              .str_idx = STR_FLEXIBILITY_TRAINING,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_053FLEXIBILITY_BIN  },
 #endif
 #if UTE_MODULE_SPORT_STEPPING_TRAINING_SUPPORT
     [SPORT_TYPE_STEPPING_TRAINING] = {.vidx = SPORT_TYPE_STEPPING_TRAINING,              .str_idx = STR_TRAINING,                                .res_addr =  UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_029STEPPING_BIN },
