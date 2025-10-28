@@ -4315,7 +4315,6 @@ void uteModuleSportMoreSportsEverySecond(ute_module_systemtime_time_t *time)
                         void func_switch_to(u8 sta, u16 switch_mode);
 //                        func_switch_to(FUNC_SPORT, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);
 #if UTE_MODULE_SCREENS_SPORT_SUPPORT
-                        printf("czh line %d,func %s\n",__LINE__,__func__);
                         uteTaskGuiStartScreen(FUNC_SPORT, 0, __func__);
 #endif // UTE_MODULE_SCREENS_SPORT_SUPPORT
                     }
@@ -4331,13 +4330,11 @@ void uteModuleSportMoreSportsEverySecond(ute_module_systemtime_time_t *time)
 //                            extern u8 task_stack_pop(void);
 //                            task_stack_pop();
 #if UTE_MODULE_SCREENS_SPORT_SUPPORT
-                            printf("czh line %d,func %s\n",__LINE__,__func__);
                             uteTaskGuiStartScreen(FUNC_SPORT, 0, __func__);
 #endif // UTE_MODULE_SCREENS_SPORT_SUPPORT
                         }
                         else
                         {
-                            printf("czh line %d,func %s\n",__LINE__,__func__);
                             // uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORTS_REPORTS_ID);     //运动完成数据弹窗
                             uteTaskGuiStartScreen(FUNC_SPORT_FINISH, 0, __func__);
 //                            sys_cb.cover_index = REMIND_COVER_GOAL;
@@ -4345,7 +4342,6 @@ void uteModuleSportMoreSportsEverySecond(ute_module_systemtime_time_t *time)
 
                         }
                     }
-                    printf("czh line %d,func %s\n",__LINE__,__func__);
                     uteTaskGuiStackRemoveScreenId(FUNC_SPORT_SUB_RUN);
                 }
             }
@@ -5051,8 +5047,7 @@ void uteModuleSportStopMoreSportsMsgHandler(void)
         else
 #endif
 #if UTE_MODULE_SCREENS_SPORT_SUPPORT
-            printf("czh line %d,func %s\n",__LINE__,__func__);
-        uteTaskGuiStartScreen(FUNC_SPORT, 0, __func__);
+            uteTaskGuiStartScreen(FUNC_SPORT, 0, __func__);
 #endif
     }
     else if (!uteApplicationCommonIsHasConnectOurApp())
@@ -5073,7 +5068,6 @@ void uteModuleSportStopMoreSportsMsgHandler(void)
         uteModuleSprotData.sportsHistoryRecord.displayIndex = 0;
 #endif
         // uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORTS_REPORTS_ID);     //运动完成数据界面
-        printf("czh line %d,func %s\n",__LINE__,__func__);
         uteTaskGuiStartScreen(FUNC_SPORT_FINISH, 0, __func__);//FUNC_SPORT;       //todo 结束报告界面，暂时没有做，直接返回运动列表
 //        sys_cb.cover_index = REMIND_COVER_GOAL;
 //        sys_cb.remind_tag = true;
@@ -5092,7 +5086,6 @@ void uteModuleSportStopMoreSportsMsgHandler(void)
     uteModuleSprotData.moreSportData.lastKMPaceMinute = 0;
     uteModuleSprotData.moreSportData.lastKMPaceSecond = 0;
     uteTaskGuiStackRemoveScreenId(FUNC_SPORT_SUB_RUN);
-    printf("czh line %d,func %s\n",__LINE__,__func__);
 }
 /**
 *@brief     app 同步运动数据到ble
@@ -5649,7 +5642,6 @@ void uteModuleSportDisconnectHandler(void)
         // uteTaskGuiStartScreen(UTE_MOUDLE_SCREENS_SPORTS_PAUSED_ID);          //跳到暂停界面，自动暂停运动，蓝牙连接才可继续跑
         //func_switch_to(FUNC_SPORT_SUB_RUN, FUNC_SWITCH_LR_ZOOM_RIGHT | FUNC_SWITCH_AUTO);
         // func_cb.sta = FUNC_SPORT_SUB_RUN;
-        printf("czh line %d,func %s\n",__LINE__,__func__);
         uteTaskGuiStartScreen(FUNC_SPORT_SUB_RUN,0,__func__);
         sys_cb.sport_app_disconnect = true;
     }
@@ -10832,7 +10824,7 @@ bool uteModuleSportBleGetNoty(void)
 void uteModuleSportBleEverySecond(void)
 {
     bool bleStatus = ble_is_connect();
-    u8 sport_type = uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType());
+    u8 sport_type = uteModuleSportGetAPPSendGPSType();
     if(uteModuleSportBleGetNoty() != bleStatus && sport_type)
     {
         uteModuleSportBleSetNoty(bleStatus);
@@ -10884,7 +10876,6 @@ void uteModuleSportMoreSportsCalcSpaceSize(void)
     if (uteModuleSprotData.moreSportsSyncTime.year == 0)
     {
         recordCnt = dirInfo->filesCnt;
-        printf("czh line %d,recordCnt = %d\n",__LINE__,recordCnt);
     }
     else
     {

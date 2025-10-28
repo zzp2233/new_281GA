@@ -1093,7 +1093,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 memset(tmp, 0, sizeof(tmp));
                 snprintf(tmp, sizeof(tmp), "%s", i18n[STR_CURRENT_CYCLE]);
                 compo_cardbox_text_set_align_center(card, 2, false);
-                compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH - 20, 48);
+                compo_cardbox_text_set_location(card, 2, 18-CARD_WIDTH/2, 112-CARD_HEIGHT/2, CARD_WIDTH - 20 - 120, 48);
                 compo_cardbox_text_set(card, 2, tmp);
                 compo_cardbox_text_set_forecolor(card, 2,make_color(0x66,0x66,0x66));
 
@@ -1139,7 +1139,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
                 }
                 compo_cardbox_text_set_align_center(card, 1, false);
-                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (uteModuleMenstrualCycleIsOpen() ? 68 : 80)-CARD_HEIGHT/2, CARD_WIDTH - 20, 48);
+                compo_cardbox_text_set_location(card, 1, 18-CARD_WIDTH/2, (uteModuleMenstrualCycleIsOpen() ? 68 : 80)-CARD_HEIGHT/2, CARD_WIDTH - 20 - 120, 48);
                 compo_cardbox_text_set(card, 1, tmp);
             }
             break;
@@ -1311,7 +1311,11 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                     {
                         compo_cardbox_text_set_align_center(card,2, true);
                         if (widget_text_get_area(card->text[2]).wid <= 150)
+                        {
                             compo_cardbox_text_set_location(card,2,PRO_X(90),46,150,48);
+                            card->roll_cb[2].mode = TEXT_AUTOROLL_MODE_NULL;
+                            widget_text_set_client(card->text[2], 0, 0);
+                        }
                         else
                             compo_cardbox_text_set_location(card,2,PRO_X(90),46 + (48 - widget_text_get_height())/2 + 1,150,48);
 
@@ -1326,7 +1330,11 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
 
                         compo_cardbox_text_set(card,4,worldClockData.info[worldClockData.number - 2].countryNameU8);
                         if (widget_text_get_area(card->text[4]).wid <= 150)
+                        {
                             compo_cardbox_text_set_location(card,4,PRO_X(268),46,150,48);
+                            card->roll_cb[4].mode = TEXT_AUTOROLL_MODE_NULL;
+                            widget_text_set_client(card->text[4], 0, 0);
+                        }
                         else
                             compo_cardbox_text_set_location(card,4,PRO_X(268),46 + (48 - widget_text_get_height())/2 + 1,150,48);
                         compo_cardbox_text_set_forecolor(card, 4,make_color(0x66,0x66,0x66));
