@@ -630,6 +630,7 @@ static void uteModuleSystemtimeChange(ute_module_systemtime_time_t *time)
         // 校准RTC时间，避免时间误差
         rtc_cnt -= 1;
         rtc_clock_set(time_to_tm(rtc_cnt));
+        uteModuleSystemTimeLastSyncTime = rtc_cnt;
         printf("[UTE] RTC time adjusted,rtc_cnt:%d\n", rtc_cnt);
     }
 

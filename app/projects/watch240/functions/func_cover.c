@@ -303,6 +303,7 @@ const f_cover_detail_msg_item_t tbl_cover_detail_msg_item[] =
     [MSG_Outlook]           = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_15_OUTLOOK_BIN,            8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_OUTL},    //MSG_Outlook
     [MSG_WhatsApp_Business] = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_16_WHATSAPP_BUSINESS_BIN,  8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_WHATSBUSS},//MSG_WhatsApp_Business
     [MSG_TikTok]            = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_19_TIKTOK_BIN,             8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_TIKTOK},   //MSG_TikTok
+    [MSG_IOS_Mail]          = {UI_BUF_I341001_14_INFORMATION_ICON_MSG_20_MAILBOX_BIN,            8+36/2,     81+232/2,    GUI_SCREEN_HEIGHT/2-20,  50+24/2,  STR_MES_IOSMAIL},  //IOSmail
 };
 
 // 检查ID是否有效且对应的资源存在

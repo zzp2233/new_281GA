@@ -685,8 +685,11 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
     // if(uteModuleNotDisturbIsAllowNotify())
     if(length > 0)
     {
+#if !APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
         UTE_MODULE_LOG(UTE_LOG_NOTIFY_LVL, "%s,.attId=%d,uteModuleNotifyData.ancsSetOpenFlag=0x%p", __func__,attId,uteModuleNotifyData.ancsSetOpenFlag);
-
+#else
+        UTE_MODULE_LOG_BUFF(UTE_LOG_NOTIFY_LVL,uteModuleNotifyData.ancsAdditionalOpenFlag,sizeof(uteModuleNotifyData.ancsAdditionalOpenFlag));
+#endif
         UTE_MODULE_LOG(UTE_LOG_NOTIFY_LVL,"%s,len:%d,%s,",__func__,length,buff);
         UTE_MODULE_LOG_BUFF(UTE_LOG_NOTIFY_LVL,buff,length);
 
@@ -730,6 +733,7 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
                 }
                 uteModuleNotifyData.currNotify.type =MSG_CALL;
             }
+#if SOCIAL_APP_QQ_SUPPORT
             else if(strstr((const char*)buff,APP_ID_QQ))// qq
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -746,6 +750,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_QQ;
             }
+#endif
+#if SOCIAL_APP_WECHAT_SUPPORT
             else if(strstr((const char*)buff,APP_ID_WECHAT))// wechat
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -762,6 +768,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_WECHAT;
             }
+#endif
+#if SOCIAL_APP_FACEBOOK_SUPPORT
             else if(strstr((const char*)buff,APP_ID_FACEBOOK))
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -779,6 +787,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_Facebook;
             }
+#endif
+#if SOCIAL_APP_TWITTER_SUPPORT
             else if(strstr((const char*)buff,APP_ID_TWITTER))
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -796,6 +806,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_Twitter;
             }
+#endif
+#if SOCIAL_APP_WHATSAPP_SUPPORT
             else if(strstr((const char*)buff,APP_ID_WHATSAPP) && !strstr((const char*)buff,"whatsapp.WhatsAppSMB"))//
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -813,6 +825,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_WhatsApp;
             }
+#endif
+#if SOCIAL_APP_FACEBOOK_MESSENGER_SUPPORT
             else if(strstr((const char*)buff,APP_ID_MESSENGER))
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -830,6 +844,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_FacebookMessenger;
             }
+#endif
+#if SOCIAL_APP_LINE_SUPPORT
             else if(strstr((const char*)buff,APP_ID_LINE))
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -847,6 +863,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_Line;
             }
+#endif
+#if SOCIAL_APP_SKYPE_SUPPORT
             else if(strstr((const char*)buff,APP_ID_SKYPE)||(strstr((const char*)buff,APP_ID_SKYPE_FOREGN)))
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -864,6 +882,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_Skype;
             }
+#endif
+#if SOCIAL_APP_HANGOUTS_SUPPORT
             else if(strstr((const char*)buff,APP_ID_HANGOUTS))//
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -881,6 +901,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_Hangouts;
             }
+#endif
+#if SOCIAL_APP_LINKED_IN_SUPPORT
             else if(strstr((const char*)buff,APP_ID_LinkedIn))// Linkedin
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -897,6 +919,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_Linkedin;
             }
+#endif
+#if SOCIAL_APP_INSTAGRAM_SUPPORT
             else if(strstr((const char*)buff,APP_ID_Instagram))// Instagram
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -913,6 +937,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_Instagram;
             }
+#endif
+#if SOCIAL_APP_VIBER_SUPPORT
             else if(strstr((const char*)buff,APP_ID_Viber))// Viber
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -929,6 +955,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_Viber;
             }
+#endif
+#if SOCIAL_APP_KAKAO_TALK_SUPPORT
             else if(strstr((const char*)buff,APP_ID_KakaoTalk)) // KakaoTalk
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -945,6 +973,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_KakaoTalk;
             }
+#endif
+#if SOCIAL_APP_VKONTAKTE_SUPPORT
             else if(strstr((const char*)buff,APP_ID_VKontakte)) //VKontakte
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -961,6 +991,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_VKontakte;
             }
+#endif
+#if SOCIAL_APP_SNAPCHAT_SUPPORT
             else if(strstr((const char*)buff,APP_ID_Snapchat))// Snapchat
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -977,6 +1009,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_Snapchat;
             }
+#endif
+#if SOCIAL_APP_GOOGLE_PLUS_SUPPORT
             else if(strstr((const char*)buff,APP_ID_GooglePlus)) // Googleplus
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -993,6 +1027,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_Googleplus;
             }
+#endif
+#if SOCIAL_APP_GMAIL_SUPPORT
             else if(strstr((const char*)buff,APP_ID_Gmail)) //mail
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -1009,6 +1045,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_Gmail;
             }
+#endif
+#if SOCIAL_APP_FLICKR_SUPPORT
             else if(strstr((const char*)buff,APP_ID_Flickr))//Flickr
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -1025,6 +1063,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_Flickr;
             }
+#endif
+#if SOCIAL_APP_TUMBLR_SUPPORT
             else if(strstr((const char*)buff,APP_ID_Tumblr))//Tumblr
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -1041,6 +1081,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_Tumblr;
             }
+#endif
+#if SOCIAL_APP_PINTEREST_SUPPORT
             else if(strstr((const char*)buff,APP_ID_Pinterest))//Pinterest
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -1057,6 +1099,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_Pinterest;
             }
+#endif
+#if SOCIAL_APP_YOUTUBE_SUPPORT
             else if(strstr((const char*)buff,APP_ID_YouTube))//YouTube
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -1073,6 +1117,8 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_YouTube;
             }
+#endif
+#if SOCIAL_APP_TELEGRAM_SUPPORT
             else if(strstr((const char*)buff,APP_ID_Telegram))//telegram
             {
 #if APP_DYNAMIC_ADDITIONAL_SOCIAL_APP_SUPPORT
@@ -1089,6 +1135,7 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 #endif
                 uteModuleNotifyData.currNotify.type =MSG_Telegram;
             }
+#endif
 #if SOCIAL_APP_PAYTM_SUPPORT
             else if((strstr((const char*)buff,APP_ID_Paytm0))||(strstr((const char*)buff,APP_ID_Paytm1))||(strstr((const char*)buff,APP_ID_Paytm2)))//Zalo
             {
@@ -1576,6 +1623,18 @@ void uteModuleNotifySetAncsInfo(uint8_t attId,uint8_t *buff,uint16_t length)
 
                 }
                 uteModuleNotifyData.currNotify.type =MSG_Okru;
+            }
+#endif
+#if SOCIAL_APP_IOS_MAIL_SUPPORT
+            else if(strstr((const char*)buff,APP_ID_IOSMAIL))//APP_ID_IOSMAIL
+            {
+                if(ANCS_OPEN_IOS_MAIL &uteModuleNotifyData.ancsAdditionalOpenFlag[10])
+                {
+                    uteModuleNotifyData.ancsAdditionalOpenCurr[10] = ANCS_OPEN_IOS_MAIL;
+                    uteModuleNotifyData.ancsHasOpen = true;
+
+                }
+                uteModuleNotifyData.currNotify.type =MSG_IOS_Mail;
             }
 #endif
 #if SOCIAL_APP_YANDEX_SUPPORT

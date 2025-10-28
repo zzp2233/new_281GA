@@ -1140,12 +1140,6 @@ uint8_t uteModuleGuiCommonGetDisplayOffTime(void)
 */
 void uteModuleGuiCommonGoBackLastScreen(void)
 {
-    if (sys_cb.gui_sleep_sta)
-    {
-        sys_cb.gui_need_wakeup = true;
-    }
-    reset_sleep_delay_all();
-
     msg_enqueue(EVT_CLOCK_DROPDOWN_EXIT);
     msg_enqueue(EVT_MSGBOX_EXIT);
     msg_enqueue(EVT_CLOCK_SUB_SIDE_EXIT);

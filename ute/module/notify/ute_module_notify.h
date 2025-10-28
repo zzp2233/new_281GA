@@ -84,7 +84,11 @@ enum
     MSG_TitanSmartWorld =0x3B,
     MSG_Slack =0x3C,
     MSG_Spotify =0x3D,
+#if SOCIAL_APP_IOS_MAIL_SUPPORT
+    MSG_IOS_Mail = 0x3E,
+#else
     MSG_Okru = 0x3E,
+#endif
     MSG_Yandex = 0x3F,
     //2024/01/31 add
     MSG_Magalu = 0x40,
@@ -305,7 +309,11 @@ enum
 #define ANCS_OPEN_TITANSMARTWORLD 0x08
 #define ANCS_OPEN_SLACK 0x10
 #define ANCS_OPEN_SPOTIFY 0x20
+#if SOCIAL_APP_IOS_MAIL_SUPPORT
+#define ANCS_OPEN_IOS_MAIL           0x40
+#else
 #define ANCS_OPEN_OKRU               0x40
+#endif
 #define ANCS_OPEN_YANDEX             0x80
 
 //ancsAdditionalOpenFlag[9]
