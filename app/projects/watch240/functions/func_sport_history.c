@@ -237,7 +237,7 @@ compo_form_t *func_sport_history_summary_form_create(void)
 
     compo_picturebox_t *picbox = NULL;
     compo_textbox_t *textbox = NULL;
-    char txt_buf[20];
+    char txt_buf[100];
 
     int total_time = uteModuleSportsHistoryGetRecordTotalTime();
     int total_kcal = uteModuleSportsHistoryGetRecordTotalKcal();

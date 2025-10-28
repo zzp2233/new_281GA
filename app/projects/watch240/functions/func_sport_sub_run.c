@@ -2405,6 +2405,7 @@ typedef struct f_sport_sub_run_t_
     u8          page_num;
     uint32_t    tick;
     u32         tick1;
+    u32         tick2;
     u8          switch_page_state;
     page_tp_move_t *ptm;
     s16         page_hei;
@@ -2557,10 +2558,14 @@ compo_form_t *func_sport_sub_run_form_create(void)
     area_t leng_size = widget_text_get_area(txt->txt);
     txt = compo_textbox_create(frm, strlen(i18n[STR_PER_MINUTE]));///心率文本
     compo_textbox_set_align_center(txt, false);
-    compo_textbox_set_location(txt, 90 + leng_size.wid,245, 130, 40);
+    compo_textbox_set_location(txt, 90 + leng_size.wid,245, 160, 40);
     compo_textbox_set(txt, i18n[STR_PER_MINUTE]);
     compo_setid(txt,COMPO_ID_UINT_SPORT_HEARTRATE);
     area_t leng_size_txt = widget_text_get_area(txt->txt);
+    if (leng_size_txt.wid > 160)
+    {
+        leng_size_txt.wid = 160;
+    }
 
     pic = compo_picturebox_create(frm, UI_BUF_I341001_3_EXERCISE_4_COUNTDOWN_ABOUT_BIN);
     compo_picturebox_set_pos(pic,110 + leng_size.wid + leng_size_txt.wid + 30 / 2, 245 + 32/2);
@@ -3538,6 +3543,10 @@ static void func_sport_sub_run_updata(void)
             area_t leng_size = widget_text_get_area(txt_heart->txt);
             compo_textbox_set_pos(uint_heart, 90 + leng_size.wid,245);
             area_t leng_size_uint = widget_text_get_area(uint_heart->txt);
+            if (leng_size_uint.wid > 160)
+            {
+                leng_size_uint.wid = 160;
+            }
             compo_picturebox_set_pos(pic_heart_about,110 + leng_size.wid + leng_size_uint.wid + 30 / 2, 245 + 32/2);
             compo_button_set_pos(btn_heart_about,100 + leng_size.wid + leng_size_uint.wid + 30 / 2, 245 + 32/2);
         }
@@ -7813,6 +7822,11 @@ static void func_sport_sub_run_process(void)
         compo_page_move_process(f_sport_sub_run->ptm);
     }
     func_soprt_run_move();
+    if(tick_check_expire(f_sport_sub_run->tick2, 500))
+    {
+        f_sport_sub_run->tick2 = tick_get();
+        func_sport_sub_run_updata();
+    }
     if(tick_check_expire(f_sport_sub_run->tick1, 50))
     {
         compo_arc_t *arc = compo_getobj_byid(COMPO_ID_ARC_FINISH);
@@ -7930,7 +7944,7 @@ static void func_sport_sub_run_message(size_msg_t msg)
 #endif
             break;
         case MSG_SYS_500MS:
-            func_sport_sub_run_updata();
+            //func_sport_sub_run_updata();
             break;
         case MSG_CTP_CLICK:
             func_sport_sub_run_click_handler();

@@ -90,12 +90,13 @@ compo_form_t *func_system_sub_system_form_create(void)
     compo_listbox_t *listbox = compo_listbox_create(frm, COMPO_LISTBOX_STYLE_TITLE_NORMAL);
     compo_listbox_set(listbox, tbl_system_list, SYSTEM_LIST_CNT);
     compo_listbox_set_bgimg(listbox, UI_BUF_I341001_28_SET_BG1_BIN);
+    compo_listbox_set_item_text(listbox, 80, (listbox->line_height - widget_text_get_height() + 2) >> 1, 210, listbox->line_height, false);
     compo_listbox_set_item_icon_pos(listbox, SYSTEM_ICON_X, listbox->line_center_y);
 
     for(int i=0; i<SYSTEM_LIST_CNT; i++)
     {
         compo_picturebox_t *pic = compo_picturebox_create_for_page(frm, listbox->page, UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
-        compo_picturebox_set_pos(pic, 330, 112/2 + i*116);
+        compo_picturebox_set_pos(pic, 330, 112/2 + i*118);
     }
     //compo_listbox_set_sta_icon(listbox,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN,UI_BUF_I341001_20_ALARM_CLOCK_MORE_BIN);
     compo_setid(listbox, COMPO_ID_SYSTEM);

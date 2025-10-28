@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-25 21:24:05
+*@date   2025-10-27 20:47:33
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -234,7 +234,7 @@ enum
     STR_THAI, // ภาษาไทย
     STR_WOMEN_HEALTH, // 女性健康
     STR_PLEASE_APP_DATA, // 请前往oraimo health App 同步数据
-    STR_MENSTRUAL_CYCLE, // 月经期
+    STR_MENSTRUAL_CYCLE, // 经期
     STR_PREGNANCY, // 易孕期
     STR_SAFE_PERIOD, // 安全期
     STR_HEART_HIGHT, // 心率过高
@@ -248,12 +248,12 @@ enum
     STR_DO_DELAY_CLOCK, // 是否删除闹钟？
     STR_ADD_CLOCK_NO_MORE, // 当前添加闹钟个数已达上限
     STR_SYSTEM_SET, // 系统菜单
-    STR_UV, // 紫外线
-    STR_UV_VERY_WEAK, // 很弱
+    STR_UV, // 紫外线指数
     STR_UV_WEAK, // 弱
     STR_UV_MODERATE, // 中等
     STR_UV_STRONG, // 强
     STR_UV_VERY_STRONG, // 很强
+    STR_UV_DOUBLE_STRONG, // 极强
     STR_HUMIDITY, // 湿度
     STR_FUTURE_WEATHER, // 未来天气
     STR_INDONESUAN, // Indonesia
@@ -340,7 +340,7 @@ enum
     STR_OUTDOOR_CYCLING, // 户外骑行
     STR_INDOOR_RUNNING, // 室内跑步
     STR_STRENGTH_TRAINING, // 力量训练
-    STR_STEPER, // 踏步机
+    STR_STEPER, // 踏步
     STR_HOCKEY, // 曲棍球
     STR_TABLE_TENNIS, // 乒乓球
     STR_BADMINTON, // 羽毛球

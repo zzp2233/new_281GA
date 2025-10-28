@@ -456,7 +456,10 @@ static void func_sport_sub_set_process(void)
                             uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
                             uteModuleSportSetGPSStatus(GPS_LACATION_IDLE);
                             uteModuleSportSendMoreSportsGetGPSStatus(0x00);//ask APP no need send GPS
-                            uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
+#if APP_MODULE_SPORT_BLE_TIP
+                            uteModuleSportBleSetNoty(ble_is_connect());
+#endif
+                            (uteModuleSportMoreSportGetType(), 0x01, false);
                         }
                         break;
                     case GPS_WORING:
@@ -484,6 +487,9 @@ static void func_sport_sub_set_process(void)
                             f_sport_sub_set->sport_start = true;
                             f_sport_sub_set->sport_gps_time = 0;
                             uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
+#if APP_MODULE_SPORT_BLE_TIP
+                            uteModuleSportBleSetNoty(ble_is_connect());
+#endif
                             uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
                             //可点击进入
                             return;
@@ -528,6 +534,9 @@ static void func_sport_main_page_click()
                 {
                     if (uteModuleSportGetGPSStatus() == GPS_LACATION_OK)
                     {
+#if APP_MODULE_SPORT_BLE_TIP
+                        uteModuleSportBleSetNoty(ble_is_connect());
+#endif
                         uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
                         uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
                         return;
@@ -544,6 +553,9 @@ static void func_sport_main_page_click()
                     }
                     else
                     {
+#if APP_MODULE_SPORT_BLE_TIP
+                        uteModuleSportBleSetNoty(ble_is_connect());
+#endif
                         uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
                         uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
                     }
@@ -562,6 +574,9 @@ static void func_sport_main_page_click()
                     }
                     else
                     {
+#if APP_MODULE_SPORT_BLE_TIP
+                        uteModuleSportBleSetNoty(ble_is_connect());
+#endif
                         uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
                         uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
                     }
@@ -618,6 +633,9 @@ static void func_sport_tip_page_click()
             {
                 if(f_sport_sub_set->sport_tip != RECODE_FULL)
                 {
+#if APP_MODULE_SPORT_BLE_TIP
+                    uteModuleSportBleSetNoty(ble_is_connect());
+#endif
                     uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
                     uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
                 }
@@ -637,6 +655,9 @@ static void func_sport_tip_page_click()
                         }
                         else
                         {
+#if APP_MODULE_SPORT_BLE_TIP
+                            uteModuleSportBleSetNoty(ble_is_connect());
+#endif
                             uteModuleSportTargetSetEditStatus(SPORT_TARGET_START);
                             uteModuleSportStartMoreSports(uteModuleSportMoreSportGetType(), 0x01, false);
                         }

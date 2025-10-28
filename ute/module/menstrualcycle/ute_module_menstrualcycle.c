@@ -254,6 +254,20 @@ bool uteModuleMenstrualCycleIsOpen(void)
 #endif
     return ret;
 }
+
+/**
+*@brief     获取女性生理周期是否是否开启过记录经期
+*@details
+*@author      yin
+*@date        uteModuleMenstrualCycleData.isInitSet
+*/
+bool uteModuleMenstrualCycleIsInitSet(void)
+{
+    bool ret = false;
+    ret = uteModuleMenstrualCycleData.isInitSet;
+    return ret;
+}
+
 #if UTE_MODULE_LOCAL_SET_MENSTRUAL_CYCLE_SUPPORT
 /**
 *@brief  设置临时女性生理周期参数
@@ -506,7 +520,15 @@ void uteModuleMenstrualCycleRemindCb(void)
         else
         {
             u8 menstrualStatus = uteModuleMenstrualCycleGetStatusByTime(time.year,time.month,time.day);
-            if(remainday == uteModuleMenstrualCycleData.cycleDays && (menstrualStatus == 1))
+            u16 totalDya = 0;
+            u8 monthTemp = 0;
+            u8 dayTemp = 0;
+            u16 yearTemp = 0;
+            totalDya = uteModuleMenstrualCycledaysCaculate(time.year,time.month,time.day);
+            totalDya = totalDya + 1;
+            yearTemp = uteModuleMenstrualCycleCalDateFromDays(totalDya,time.year,&monthTemp,&dayTemp);
+            u8 status = uteModuleMenstrualCycleGetStatusByTime(yearTemp,monthTemp,dayTemp);
+            if(status == 1 && (menstrualStatus == 4 || menstrualStatus == 5))
             {
                 if (uteModuleMenstrualCycleData.isMenstrualRemindOpen)
                 {

@@ -200,14 +200,24 @@ static void func_bt_call_quick_click_handle(void)
 #if UTE_MODULE_SCREEN_QUICK_MESSAGE_SEND_RESAULT_SUPPORT && APP_QUICK_REPLY_DISPLAY_RESAULT_SCREEN_NOW
                 if (uteModuleQuickReplyGetIsSendSuccess())
                 {
+                    bt_ring_stop();
+                    mp3_res_play_exit();
+                    music_control(MUSIC_MSG_STOP);
+#if UTE_MODULE_BT_RINGTONE_USE_LOCAL_RESOURCE
+                    uteModuleLocalRingtoneStopRing();
+#endif
                     uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
                     sys_cb.cover_index = REMIND_COVER_SUCC;
+//                  sys_cb.remind_tag = true;
                     msgbox((char*)i18n[STR_QUICK_SUCC], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_REMIND_COVER);
+
+                    bt_call_terminate();
                 }
                 else
                 {
                     uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,1);
                     sys_cb.cover_index = REMIND_COVER_FAIL;
+//                  sys_cb.remind_tag = true;
                     msgbox((char*)i18n[STR_QUICK_FAIL], NULL, NULL, MSGBOX_MODE_BTN_NONE, MSGBOX_MSG_TYPE_REMIND_COVER);
                 }
 #endif
@@ -766,7 +776,7 @@ static void func_bt_ring_message(size_msg_t msg)
                 func_bt_call_quick_click_handle();
             }
             else
-#endif // GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#endif
             {
                 func_bt_ring_click();                         //单击按钮
             }
@@ -779,7 +789,7 @@ static void func_bt_ring_message(size_msg_t msg)
         case MSG_SYS_500MS:
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             func_bt_call_quick_msg_update();
-#endif // GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#endif
             reset_sleep_delay_all();                           //来电不休眠
             break;
 
@@ -788,7 +798,6 @@ static void func_bt_ring_message(size_msg_t msg)
             break;
         case KU_BACK:
         case KU_DELAY_BACK:
-        case MSG_CTP_SHORT_RIGHT:
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             if (call_quick_msg_flag)                            //退出快速消息回复页面
             {
@@ -812,7 +821,14 @@ static void func_bt_ring_message(size_msg_t msg)
                     bt_call_terminate();
                 }
             }
-#endif // GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+#endif
+            break;
+        case MSG_CTP_SHORT_RIGHT:
+            if (call_quick_msg_flag)                            //退出快速消息回复页面
+            {
+                call_quick_msg_flag = false;
+//                func_bt_call_quick_msg_update();
+            }
             break;
 
         case MSG_CTP_SHORT_LEFT:

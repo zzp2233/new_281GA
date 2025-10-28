@@ -477,11 +477,11 @@ static const u8 weather_list[] =
 };
 static const u16 weather_uv[5] =
 {
-    STR_UV_VERY_WEAK, // 很弱
     STR_UV_WEAK, // 弱
     STR_UV_MODERATE, // 中等
     STR_UV_STRONG, // 强
     STR_UV_VERY_STRONG, // 很强
+    STR_UV_DOUBLE_STRONG, // 极强
 };
 static const u32 future_weather_icon[] =
 {
@@ -810,22 +810,27 @@ compo_form_t *func_weather_form_create(void)
         snprintf(str_buff, sizeof(str_buff), "--:--");
     }
     txt = compo_textbox_create(frm, 20);
-    compo_textbox_set_location(txt, 0, 255, GUI_SCREEN_WIDTH-19, 40);
+    compo_textbox_set_location(txt, 200, 255, GUI_SCREEN_WIDTH-19-200, 40);
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_right_align(txt, true);
     compo_textbox_set(txt, str_buff);
+    if (widget_text_get_area(txt->txt).wid > (GUI_SCREEN_WIDTH-19-200))
+    {
+        compo_textbox_set_right_align(txt, false);
+        compo_textbox_set(txt, str_buff);
+    }
     txt = compo_textbox_create(frm, strlen(i18n[STR_LAST_UPDATED]));
-    compo_textbox_set_location(txt, 19, 255, timeHour.am_pm > 0 ? 188 : 230, 40);
+    compo_textbox_set_location(txt, 19, 255, (timeHour.am_pm > 0 && weather_date.updateTime.year == time.year) ? 173 : 230, 40);
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set(txt, i18n[STR_LAST_UPDATED]);
 
     //紫外线data txt
     txt = compo_textbox_create(frm, strlen(i18n[weather_uv[uteModuleWeatherGetUltravioletLevel(weather_date.fristDayWeatherUltraviolet)]]));
-    compo_textbox_set_location(txt, 217, 308, GUI_SCREEN_WIDTH-19-217, 40);
+    compo_textbox_set_location(txt, 200, 308, GUI_SCREEN_WIDTH-19-200, 40);
     compo_textbox_set_align_center(txt, false);
     compo_textbox_set_right_align(txt, true);
     compo_textbox_set(txt, i18n[weather_uv[uteModuleWeatherGetUltravioletLevel(weather_date.fristDayWeatherUltraviolet)]]);
-    if (widget_text_get_area(txt->txt).wid > GUI_SCREEN_WIDTH-19-217)
+    if (widget_text_get_area(txt->txt).wid > GUI_SCREEN_WIDTH-19-200)
     {
         compo_textbox_set_right_align(txt, false);
         compo_textbox_set(txt, i18n[weather_uv[uteModuleWeatherGetUltravioletLevel(weather_date.fristDayWeatherUltraviolet)]]);

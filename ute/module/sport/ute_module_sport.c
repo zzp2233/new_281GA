@@ -173,7 +173,7 @@ const ute_sports_list_param_t uteModuleSportDefaultSort[] =
     {.sportMode = SPORT_TYPE_TENNIS, .sportOnOff = UTE_MODULE_SPORT_TENNIS_ON_OFF, .sportOrder = UTE_MODULE_SPORT_TENNIS_ORDER},
 #endif
 #if UTE_MODULE_SPORT_WALKING_SUPPORT
-    {.sportMode = SPORT_TYPE_WALKING, .sportOnOff = UTE_MODULE_SPORT_WALKING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_WALKING_ORDER},
+    {.sportMode = SPORT_TYPE_WALKING, .sportOnOff = UTE_MODULE_SPORT_WALKING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_WALKING_ORDER},//
 #endif
 #if UTE_MODULE_SPORT_BASKETBALL_SUPPORT
     {.sportMode = SPORT_TYPE_BASKETBALL, .sportOnOff = UTE_MODULE_SPORT_BASKETBALL_ON_OFF, .sportOrder = UTE_MODULE_SPORT_BASKETBALL_ORDER},
@@ -260,7 +260,7 @@ const ute_sports_list_param_t uteModuleSportDefaultSort[] =
     {.sportMode = SPORT_TYPE_AIR_WALKER, .sportOnOff = UTE_MODULE_SPORT_AIR_WALKER_ON_OFF, .sportOrder = UTE_MODULE_SPORT_AIR_WALKER_ORDER},
 #endif
 #if UTE_MODULE_SPORT_HIKING_SUPPORT
-    {.sportMode = SPORT_TYPE_HIKING, .sportOnOff = UTE_MODULE_SPORT_HIKING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_HIKING_ORDER},
+    {.sportMode = SPORT_TYPE_HIKING, .sportOnOff = UTE_MODULE_SPORT_HIKING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_HIKING_ORDER},//
 #endif
 #if UTE_MODULE_SPORT_ATHLETICS_SUPPORT
     {.sportMode = SPORT_TYPE_ATHLETICS, .sportOnOff = UTE_MODULE_SPORT_ATHLETICS_ON_OFF, .sportOrder = UTE_MODULE_SPORT_ATHLETICS_ORDER},
@@ -352,9 +352,6 @@ const ute_sports_list_param_t uteModuleSportDefaultSort[] =
 #if UTE_MODULE_SPORT_DISC_SPORTS_SUPPORT
     {.sportMode = SPORT_TYPE_DISC_SPORTS, .sportOnOff = UTE_MODULE_SPORT_DISC_SPORTS_ON_OFF, .sportOrder = UTE_MODULE_SPORT_DISC_SPORTS_ORDER},
 #endif
-#if UTE_MODULE_SPORT_RUGGER_SUPPORT
-    {.sportMode = SPORT_TYPE_RUGGER, .sportOnOff = UTE_MODULE_SPORT_RUGGER_ON_OFF, .sportOrder = UTE_MODULE_SPORT_RUGGER_ORDER},
-#endif
 #if UTE_MODULE_SPORT_GOLF_SUPPORT
     {.sportMode = SPORT_TYPE_GOLF, .sportOnOff = UTE_MODULE_SPORT_GOLF_ON_OFF, .sportOrder = UTE_MODULE_SPORT_GOLF_ORDER},
 #endif
@@ -442,7 +439,7 @@ const ute_sports_list_param_t uteModuleSportDefaultSort[] =
 #if UTE_MODULE_SPORT_BLADING_SUPPORT
     {.sportMode = SPORT_TYPE_BLADING, .sportOnOff = UTE_MODULE_SPORT_BLADING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_BLADING_ORDER},
 #endif
-#if UTE_MODULE_SPORT_PARKOUR_SUPPORT
+#if UTE_MODULE_SPORT_PARKOUR_SUPPORT//
     {.sportMode = SPORT_TYPE_PARKOUR, .sportOnOff = UTE_MODULE_SPORT_PARKOUR_ON_OFF, .sportOrder = UTE_MODULE_SPORT_PARKOUR_ORDER},
 #endif
 #if UTE_MODULE_SPORT_DIVING_SUPPORT
@@ -588,6 +585,9 @@ const ute_sports_list_param_t uteModuleSportDefaultSort[] =
 #endif
 #if UTE_MODULE_SPORT_THAI_BOXING_SUPPORT
     {.sportMode = SPORT_TYPE_THAI_BOXING, .sportOnOff = UTE_MODULE_SPORT_THAI_BOXING_ON_OFF, .sportOrder = UTE_MODULE_SPORT_THAI_BOXING_ORDER},
+#endif
+#if UTE_MODULE_SPORT_SLED_SUPPORT
+    {.sportMode = SPORT_TYPE_SLED, .sportOnOff = UTE_MODULE_SPORT_SLED_SUPPORT, .sportOrder = UTE_MODULE_SPORT_SLED_ORDER},
 #endif
 #else
 #if UTE_MODULE_SPORT_RUNNING_SUPPORT
@@ -7420,22 +7420,36 @@ uint32_t uteModuleSportLoadTodayEveryHourStepHistoryData(uint32_t *everyHourStep
                 everySportStep = uteModuleSprotData.dailyActivity.everyHourAllSportStep[i] - uteModuleSprotData.dailyActivity.everyHourAllSportStep[i-1];
             }
         }
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+        if(uteModuleSprotData.dailyActivity.everyHourAllSportStep[i] > maxStep)
+        {
+            maxStep = uteModuleSprotData.dailyActivity.everyHourAllSportStep[i];
+        }
+#else
         if((everySportStep + uteModuleSprotData.dailyActivity.everyHourRunStep[i] + uteModuleSprotData.dailyActivity.everyHourWalkStep[i]) > maxStep)
         {
             maxStep = everySportStep + uteModuleSprotData.dailyActivity.everyHourRunStep[i] + uteModuleSprotData.dailyActivity.everyHourWalkStep[i];
         }
 #endif
-        if(maxStep > 99999)
+
+#endif
+        if(maxStep > 19999)
         {
-            maxStep = 99999;
+            maxStep = 20000;
         }
         // UTE_MODULE_LOG(1, "%s,everySportStep[%d] = %d,.everyHourRunStep = %d,.everyHourWalkStep = %d", __func__, i, everySportStep, uteModuleSprotData.dailyActivity.everyHourRunStep[i], uteModuleSprotData.dailyActivity.everyHourWalkStep[i]);
     }
     // UTE_MODULE_LOG(1,"%s,maxStep = %d",__func__,maxStep);
     if(maxStep/1000)
     {
-        u8 temp = (maxStep % 100) ? 1 : 0;
-        intStep1000 = (maxStep / 100 + temp) * 100;
+        if(maxStep < 20000)
+        {
+            intStep1000 = (maxStep / 100 + 1) * 100;
+        }
+        else
+        {
+            intStep1000 = 20000;
+        }
     }
     else
     {
@@ -7526,13 +7540,20 @@ uint16_t uteModuleSportLoadTodayEveryHourKcalHistoryData(uint16_t *everyHourKcal
                 everySportKcal = uteModuleSprotData.dailyActivity.everyHourAllSportKcal[i] - uteModuleSprotData.dailyActivity.everyHourAllSportKcal[i-1];
             }
         }
+#if APP_MODULE_SPORT_EXERCISE_TIME_SUPPORT
+        if(uteModuleSprotData.dailyActivity.everyHourAllSportKcal[i] > maxKcal)
+        {
+            maxKcal = uteModuleSprotData.dailyActivity.everyHourAllSportKcal[i];
+        }
+#else
         if((everySportKcal + uteModuleSprotData.dailyActivity.everyHourKcal[i]) > maxKcal)
         {
             maxKcal = everySportKcal + uteModuleSprotData.dailyActivity.everyHourKcal[i];
         }
-        if(maxKcal > 9999)
+#endif
+        if(maxKcal > 1999)
         {
-            maxKcal = 9999;
+            maxKcal = 2000;
         }
     }
     if(maxKcal < 100)
@@ -7541,8 +7562,14 @@ uint16_t uteModuleSportLoadTodayEveryHourKcalHistoryData(uint16_t *everyHourKcal
     }
     else
     {
-        u8 temp = (maxKcal % 10) ? 1 : 0;
-        intKcal100 = (maxKcal / 10 + temp) * 10;
+        if(maxKcal < 1999)
+        {
+            intKcal100 = (maxKcal / 10 + 1) * 10;
+        }
+        else
+        {
+            intKcal100 = 2000;
+        }
     }
     for(uint8_t i = 0; i < 24; i++)
     {
@@ -9455,10 +9482,16 @@ uint8_t uteModuleSportLoadTodayEveryHourExerciseTimeHistoryData(uint8_t *everyHo
             sportTime = 60;
         }
     }
-    if (sportTime > 30)
+    if (sportTime >= 30)
     {
-        u8 temp = (sportTime % 10) ? 1 : 0;
-        maxSportTime = (sportTime / 10 + temp) * 10;//
+        if(sportTime < 59)
+        {
+            maxSportTime = (sportTime / 10 + 1) * 10;
+        }
+        else
+        {
+            maxSportTime = sportTime;
+        }
     }
     else
     {

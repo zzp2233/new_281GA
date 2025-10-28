@@ -10,7 +10,7 @@
 #define _UTE_PROJECT_CONFIG_AB281GA_H_
 
 #define DEFAULT_BLE_DEV_NAME "oraimo Watch Nova 2N"
-#define UTE_SW_VERSION "AB281GAV000327"
+#define UTE_SW_VERSION "AB281GAV000331"
 /*! 指定资源路径,如果不定义则使用对应项目号的路径,wang.luo 2025-01-07 */
 #define UTE_UI_CONFIG_PATCH "AB281GA"
 /** Log模块控制开关*/
@@ -18,7 +18,7 @@
 #define UTE_MODULE_BLE_NAME_FORMET1_SUPPORT 1
 
 // 客制化关于界面
-#define UTE_SW_CUSTOM_VERSION "V1.1.1" // 客制化版本号
+#define UTE_SW_CUSTOM_VERSION "V1.1.2" // 客制化版本号
 #define UTE_CUSTOM_VERSION_LENTH 6     // 客制化版本号的长度
 #define UTE_CUSTOM_DEVICE_MODEL "OSW-815N"
 
@@ -692,7 +692,7 @@
 
 /*! 多运动支持百种运动标志, xjc 2022-03-09  */
 #define UTE_MODULE_SPORT_HUNDRED_SUPPORT 1
-#define UTE_MODULE_SPORT_MAX_SPORT_NUM          144
+#define UTE_MODULE_SPORT_MAX_SPORT_NUM          143
 #define UTE_MODULE_SPORT_DISPLAY_MIN_SPORT_NUM  9
 #define UTE_MODULE_SPORT_DISPLAY_MAX_SPORT_NUM  (20)
 /*! 具体的运动类型,支持的置1,不支持置0, xjc 2222-03-29*/
@@ -739,7 +739,7 @@
 #define UTE_MODULE_SPORT_VO2MAX_TEST_SUPPORT            1 //0x28,最大摄氧量测试
 #define UTE_MODULE_SPORT_ROWING_MACHING_SUPPORT         1 //0x29,划船机
 #define UTE_MODULE_SPORT_AIR_WALKER_SUPPORT             1 //0x2A,漫步机
-#define UTE_MODULE_SPORT_HIKING_SUPPORT                 1 //0x2B,徒步
+#define UTE_MODULE_SPORT_HIKING_SUPPORT                 0 //0x2B,徒步
 #define UTE_MODULE_SPORT_ATHLETICS_SUPPORT              1 //0x2C,田径
 #define UTE_MODULE_SPORT_WAIST_TRAINING_SUPPORT         1 //0x2D,腰腹训练
 #define UTE_MODULE_SPORT_KARATE_SUPPORT                 1 //0x2E,空手道
@@ -826,7 +826,7 @@
 #define UTE_MODULE_SPORT_SQUARE_DANCE_SUPPORT           1 //0x95, //广场舞
 #define UTE_MODULE_SPORT_TRIATHLON_SUPPORT              1 //0x97, //铁人三项
 #define UTE_MODULE_SPORT_WEIGHTLIFTING_SUPPORT          1 //0x9B, //举重
-#define UTE_MODULE_SPORT_SOCIAL_DANCE_SUPPORT           0 //0x9D, //社交舞
+#define UTE_MODULE_SPORT_SOCIAL_DANCE_SUPPORT           1 //0x9D, //社交舞
 #define UTE_MODULE_SPORT_WATER_BALLOON_SUPPORT          1 //0xA0, //水球
 #define UTE_MODULE_SPORT_PARAGLIDER_SUPPORT             1 //0xA4, //滑翔伞  
 #define UTE_MODULE_SPORT_STAIR_CLIMBING_MACHINE_SUPPORT 1 //0xB5, //爬楼机
@@ -847,7 +847,7 @@
 #define UTE_MODULE_SPORT_RACKETS_SUPPORT                1 //0xEC, //墙球
 #define UTE_MODULE_SPORT_OUTDOOR_FOOTBALL_SUPPORT       1 //0xED, //户外足球
 #define UTE_MODULE_SPORT_SNOWMOBILE_SUPPORT             1 //0xEE, //雪地摩托
-#define UTE_MODULE_SPORT_SKI_BOARD_SUPPORT              1 //0xEF, //滑雪板
+#define UTE_MODULE_SPORT_SKI_BOARD_SUPPORT              0 //0xEF, //滑雪板
 #define UTE_MODULE_SPORT_KABABDDI_SUPPORT               1 //0xF0, //卡巴迪
 #define UTE_MODULE_SPORT_FOOT_KICKBOXING_SUPPORT        1 //0xF1, //踢拳
 #define UTE_MODULE_SPORT_THAI_BOXING_SUPPORT            1 //0xF2, //泰拳

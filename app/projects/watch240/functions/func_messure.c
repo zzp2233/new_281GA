@@ -36,8 +36,9 @@ compo_form_t *func_measure_ready_form_create(void)
     compo_form_t *frm = compo_form_create(true);
     compo_textbox_t *textbox;
     textbox = compo_textbox_create(frm, strlen(i18n[STR_WEAR_CHECK]));
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y - 102 / 2,300,180);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y - 102 / 2,300,200);
     compo_textbox_set_multiline(textbox,true);
+    widget_text_set_ellipsis(textbox->txt, false);
     compo_textbox_set(textbox, i18n[STR_WEAR_CHECK]);
 
     compo_button_t *btn = compo_button_create_by_image(frm, UI_BUF_I341001_20_ALARM_CLOCK_CENCEL_BIN);
