@@ -229,6 +229,10 @@ uint8_t uteModuleQuickReplyGetTotalContentCnt(void)
 */
 void uteModuleQuickReplyGetContentData(ute_quickReply_receive_t *data)
 {
+    if(!data)
+    {
+        return;
+    }
     uteModulePlatformTakeMutex(uteModuleQuickReplyMute);
     memcpy(data,&uteModuleQuickReplyData.contentData[0],sizeof(ute_quickReply_receive_t)*UTE_MODUEL_QUICK_REPLY_MAX_MSG_COUNT);
     uteModulePlatformGiveMutex(uteModuleQuickReplyMute);

@@ -132,6 +132,7 @@ void bsp_vbat_lpwr_process(void)
         func_cb.sta = FUNC_PWROFF;                  //低电，进入关机或省电模式
         return;
     }
+#if LOWPWR_REDUCE_VOL_EN
     else if (vbat_sta == 1)                         //低电提醒状态
     {
         //低电提示音播放
@@ -163,6 +164,7 @@ void bsp_vbat_lpwr_process(void)
             }
         }
     }
+#endif
 }
 
 

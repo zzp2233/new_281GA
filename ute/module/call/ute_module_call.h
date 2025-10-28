@@ -272,7 +272,7 @@ bool uteModuleCallGetIsBtAutoClose(void);
 bool uteModuleCallIsCurrentConnectionIphone(void);
 bool uteModuleCallIsHasConnection(void);
 void uteModuleCallBleConnectState(bool isConnected);
-
+void uteModuleCallResetOnePairTimeoutSec(void);
 void uteModuleCallUpdateRecordsData(void);
 void uteModuleCallSetInComingNumberName(uint8_t *number,uint8_t numberSize,uint8_t *name,uint8_t nameSize);
 void uteModuleCallSetContactsNumberAndName(uint8_t *number,uint8_t numberSize,uint8_t *name,uint8_t nameSize);

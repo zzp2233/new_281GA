@@ -221,6 +221,7 @@ void uteApplicationCommonSetBlePariring(bool isSuccess);
 bool uteApplicationCommonGetBlePariring(void);
 void uteApplicationCommonEverySecond(void);
 void uteApplicationCommonGetBleConnectionState(ute_ble_connect_state_t *state);
+uint32_t uteApplicationCommonGetBleConnectedSecond(void);
 void uteApplicationCommonReadConfig(void);
 void uteApplicationCommonSavePersonalInfo(ute_personal_info_t personalInfo);
 void uteApplicationCommonStartPowerOffMsg(void);
