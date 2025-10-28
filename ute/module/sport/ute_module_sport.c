@@ -10824,7 +10824,7 @@ bool uteModuleSportBleGetNoty(void)
 void uteModuleSportBleEverySecond(void)
 {
     bool bleStatus = ble_is_connect();
-    u8 sport_type = uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType());
+    u8 sport_type = uteModuleSportGetAPPSendGPSType();
     if(uteModuleSportBleGetNoty() != bleStatus && sport_type)
     {
         uteModuleSportBleSetNoty(bleStatus);

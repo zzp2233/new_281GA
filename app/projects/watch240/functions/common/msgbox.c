@@ -2031,7 +2031,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                 }
                 else
                 {
-                    u8 sport_type = uteModuleSportGetCurrSportShowDataType(uteModuleSportMoreSportGetType());
+                    u8 sport_type = uteModuleSportGetAPPSendGPSType();
                     switch(ble_is_connect())
                     {
                         case 0: //ble断开
@@ -2039,7 +2039,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                             {
                                 textIndex = STR_PHONE_DISCONNECT;
                             }
-                            else
+                            else if(sport_type == 2)
                             {
                                 textIndex = STR_PHONE_DIS_DISTANCE;
                             }
@@ -2049,7 +2049,7 @@ static compo_form_t *msgbox_frm_create(char *msg, char *title, char* time, int m
                             {
                                 textIndex = STR_PHONE_CONNECT;
                             }
-                            else
+                            else if(sport_type == 2)
                             {
                                 textIndex = STR_PHONE_CONNECT_DISTANCE;
                             }
