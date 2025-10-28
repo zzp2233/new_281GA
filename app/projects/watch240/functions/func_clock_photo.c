@@ -88,7 +88,21 @@ compo_form_t *func_clock_photo_form_create(void)
         compo_textbox_set_pos(textbox, 250, 60);
 
         compo_textbox_set_right_align(txt_week, true);
-        compo_textbox_set_pos(txt_week, 250, 140);
+        s16 leng_text = widget_text_get_area(txt_week->txt).wid;
+        if (leng_text > GUI_SCREEN_WIDTH-8-250)
+        {
+            if (leng_text > GUI_SCREEN_WIDTH-8)
+            {
+                leng_text = GUI_SCREEN_WIDTH-8;
+            }
+            compo_textbox_set_right_align(txt_week, false);
+            compo_textbox_set_align_center(txt_week, false);
+            compo_textbox_set_location(txt_week, GUI_SCREEN_WIDTH-8-widget_text_get_area(txt_week->txt).wid, 140-10, widget_text_get_area(txt_week->txt).wid + 1, 40);
+        }
+        else
+        {
+            compo_textbox_set_pos(txt_week, 250, 140);
+        }
     }
     else
     {

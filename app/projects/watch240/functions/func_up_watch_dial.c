@@ -322,14 +322,14 @@ compo_form_t *func_up_watch_dial_form_create(void)
     compo_picturebox_set_pos(picbox, GUI_SCREEN_WIDTH+GUI_SCREEN_CENTER_X, 104+72);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_SYNC_SUC]));
-    compo_textbox_set_location(textbox,GUI_SCREEN_WIDTH+GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y+80,240,50);
+    compo_textbox_set_location(textbox,GUI_SCREEN_WIDTH+GUI_SCREEN_CENTER_X,GUI_SCREEN_CENTER_Y+94,240,50);
     compo_textbox_set(textbox,i18n[STR_SYNC_SUC]);
 ////////////////////////////////////////////////////////////////////////////////
     picbox = compo_picturebox_create(frm, UI_BUF_I341001_1_START_FAIL_BIN);
     compo_picturebox_set_pos(picbox, GUI_SCREEN_CENTER_X-GUI_SCREEN_WIDTH, 104+72);
 
     textbox = compo_textbox_create(frm, strlen(i18n[STR_SYNC_FAIL]));
-    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X-GUI_SCREEN_WIDTH,GUI_SCREEN_CENTER_Y+80,240,50);
+    compo_textbox_set_location(textbox,GUI_SCREEN_CENTER_X-GUI_SCREEN_WIDTH,GUI_SCREEN_CENTER_Y+94,240,50);
     compo_textbox_set(textbox,i18n[STR_SYNC_FAIL]);
 
 //////////////////////////////////////////////////////////////////////////////////////////

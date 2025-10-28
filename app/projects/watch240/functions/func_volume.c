@@ -172,7 +172,7 @@ static void func_set_sub_volume_disp(void)
         if(f_volume->touch_flag && dy != 0)//触摸状态
         {
             s8 level_data;
-            if (uteModuleLocalRingtoneGetMuteStatus())
+            if (uteModuleLocalRingtoneGetMuteStatus() || uteModuleLocalRingtoneGetVolume() == 0)
             {
                 level_data = dy/(-40);
                 muteState = true;
@@ -201,13 +201,13 @@ static void func_set_sub_volume_disp(void)
                 }
                 else
                 {
-                    compo_picturebox_set(volume_pic, UI_BUF_I341001_28_SET_SOUND_SOUND_BIN);
-                    compo_picturebox_cut(volume_pic, (uint8_t)level_data-1, 15);
                     if (muteState)
                     {
                         uteModuleLocalRingtoneSetMuteStatus(false, true);
                         uteModuleLocalRingtoneSetVolume(f_volume->level_value);
+                        compo_picturebox_set(volume_pic, UI_BUF_I341001_28_SET_SOUND_SOUND_BIN);
                     }
+                    compo_picturebox_cut(volume_pic, (uint8_t)level_data-1, 15);
                 }
             }
         }
