@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 意大利语(意大利）
 *@author
-*@date   2025-10-27 20:29:31
+*@date   2025-10-28 16:05:20
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -266,7 +266,7 @@ const char * const i18n_it_rit[] =
     [STR_NORMAL] = "\x4e\x6f\x72\x6d\x61\x6c\x65\x00", // [250] Normale
     [STR_MEDIUM] = "\x4d\x65\x64\x69\x6f\x00", // [251] Medio
     [STR_HIGH] = "\x41\x6c\x74\x6f\x00", // [252] Alto
-    [STR_VBRATION] = "\x56\x69\x62\x72\x61\x7a\x69\x6f\x6e\x65\x00", // [253] Vibrazione
+    [STR_VBRATION] = "\x46\x6f\x72\x7a\x61\x20\x64\x65\x6c\x6c\x61\x20\x76\x69\x62\x72\x61\x7a\x69\x6f\x6e\x65\x00", // [253] Forza della vibrazione
     [STR_SOUND_AND_VIBRATION] = "\x53\x75\x6f\x6e\x6f\x20\x65\x20\x76\x69\x62\x72\x61\x7a\x69\x6f\x6e\x65\x00", // [254] Suono e vibrazione
     [STR_ACTIVITY_DURATION] = "\x44\x75\x72\x61\x74\x61\x20\x64\x65\x6c\x6c\x5c\x27\x61\x74\x74\x69\x76\x69\x74\xc3\xa0\x00", // [255] Durata dell\'attività
     [STR_MINUTE] = "\x4d\x69\x6e\x75\x74\x69\x00", // [256] Minuti
