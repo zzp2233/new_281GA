@@ -1556,3 +1556,23 @@ void gcalc_btn_click_handler(u16 btn_id)
         }
     }
 }
+
+bool gcalc_state_snapshot(gcal_cb_t *dst)
+{
+    if (dst == NULL || gcal_cb == NULL)
+    {
+        return false;
+    }
+    memcpy(dst, gcal_cb, sizeof(gcal_cb_t));
+    return true;
+}
+
+void gcalc_state_restore(const gcal_cb_t *src)
+{
+    if (src == NULL || gcal_cb == NULL)
+    {
+        return;
+    }
+    memcpy(gcal_cb, src, sizeof(gcal_cb_t));
+    calc_num_set_content(gcal_cb->num_text);
+}

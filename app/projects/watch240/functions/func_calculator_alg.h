@@ -55,5 +55,7 @@ void gcal_cb_destroy(void);
 void gcalc_btn_click_handler(u16 btn_id);
 char *gcal_get_show_str(void);
 u16 gcal_get_holding_operator(void);
+bool gcalc_state_snapshot(gcal_cb_t *dst);
+void gcalc_state_restore(const gcal_cb_t *src);
 
 #endif // _FUNC_CALCULATOR_ALG_H
