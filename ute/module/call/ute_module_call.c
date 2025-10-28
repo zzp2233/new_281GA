@@ -15,6 +15,7 @@
 #include "ute_module_protocol.h"
 #include "ute_module_profile_ble.h"
 #include "ute_module_charencode.h"
+#include "ute_module_appbinding.h"
 #include "include.h"
 
 #ifndef GAP_DEVICE_NAME_LEN
@@ -384,6 +385,12 @@ void uteModuleCallInit(void)
     {
         uteModuleCallBtPowerOn(UTE_BT_POWER_ON_NORMAL);
     }
+#if UTE_USER_ID_FOR_BINDING_SUPPORT
+    else if (uteModuleAppBindingGetHasBindingBefore() != HAS_BEEN_CONNECTED)
+    {
+        uteModuleCallBtPowerOn(UTE_BT_POWER_ON_NORMAL);
+    }
+#endif
     else
     {
         uteModuleCallBtPowerOff(UTE_BT_POWER_OFF_BUTTON);
@@ -666,6 +673,18 @@ void uteModuleCallBleConnectState(bool isConnected)
     {
         uteModuleCallData.isBleLinkBackFlag = true;
     }
+}
+
+/**
+ * @brief        重置一键配对超时时间
+ * @brief
+ * @return       void*
+ * @author       Wang.Luo
+ * @date         2025-10-27
+ */
+void uteModuleCallResetOnePairTimeoutSec(void)
+{
+    uteModuleCallData.onePairTimeoutSec = UTE_MODULE_BT_ONCE_PAIR_TIMEOUT_SECOND;
 }
 
 /**

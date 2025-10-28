@@ -580,10 +580,15 @@ void uteApplicationCommonSetBleConnectState(uint8_t connid,bool isConnected)
         uteModuleAppBindingSetBindingSecCnt(0);
 #endif
 #if UTE_USER_ID_FOR_BINDING_SUPPORT
-        if (uteModuleAppBindingGetHasBindingBefore() != HAS_BEEN_CONNECTED && uteModuleCallBtIsPowerOn() == false)
+        if (uteModuleAppBindingGetHasBindingBefore() != HAS_BEEN_CONNECTED)
         {
-            uteModuleCallBtPowerOn(UTE_BT_POWER_ON_NORMAL);
-            UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL,"%s,Open BT",__func__);
+            uteModuleCallResetOnePairTimeoutSec();
+            uteModulePlatformDlpsEnable(UTE_MODULE_PLATFORM_DLPS_BIT_ONE_PAIR);
+            if (uteModuleCallBtIsPowerOn() == false)
+            {
+                uteModuleCallBtPowerOn(UTE_BT_POWER_ON_NORMAL);
+            }
+            UTE_MODULE_LOG(UTE_LOG_SYSTEM_LVL, "%s,Open BT", __func__);
         }
 #endif
     }
@@ -761,7 +766,10 @@ void uteApplicationCommonEverySecond(void)
 #endif
                 if(uteModuleAppBindingGetHasBindingBefore()==HAS_BEEN_CONNECTED)
                 {
-                    uteModuleGuiCommonGoBackLastScreen();
+                    if (uteModuleSportMoreSportGetStatus() == ALL_SPORT_STATUS_CLOSE)
+                    {
+                        uteModuleGuiCommonGoBackLastScreen();
+                    }
                 }
                 else
                 {
@@ -853,7 +861,7 @@ void uteApplicationCommonEverySecond(void)
     }
 #endif
 #if UTE_MODULE_UNBOUND_AUTO_POWER_OFF_SUPPORT
-    if (uteModuleAppBindingGetHasBindingBefore() != HAS_BEEN_CONNECTED)
+    if (uteModuleAppBindingGetHasBindingBefore() != HAS_BEEN_CONNECTED && !uteApplicationCommonIsGuestMode())
     {
         if (uteApplicationCommonData.systemPowerOnSecond >= UTE_MODULE_UNBOUND_AUTO_POWER_OFF_SECONDS)
         {
@@ -882,6 +890,19 @@ void uteApplicationCommonGetBleConnectionState(ute_ble_connect_state_t *state)
 {
     memcpy(state,&uteApplicationCommonData.bleConnectState,sizeof(ute_ble_connect_state_t));
 }
+
+/**
+*@brief        获取ble连接时长
+*@details
+*@return       连接时长
+*@author       zn.zeng
+*@date       2021-08-05
+*/
+uint32_t uteApplicationCommonGetBleConnectedSecond(void)
+{
+    return uteApplicationCommonData.bleConnectState.connectedSecond;
+}
+
 /**
 *@brief    读取配置文件
 *@details  只需要在开机的时候执行一次即可
