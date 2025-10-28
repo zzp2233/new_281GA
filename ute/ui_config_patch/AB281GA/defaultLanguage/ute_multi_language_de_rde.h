@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 德语(德国）
 *@author
-*@date   2025-10-27 20:29:26
+*@date   2025-10-28 16:05:14
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -266,7 +266,7 @@ const char * const i18n_de_rde[] =
     [STR_NORMAL] = "\x4e\x6f\x72\x6d\x61\x6c\x00", // [250] Normal
     [STR_MEDIUM] = "\x4d\x69\x74\x74\x65\x6c\x00", // [251] Mittel
     [STR_HIGH] = "\x48\x6f\x63\x68\x00", // [252] Hoch
-    [STR_VBRATION] = "\x56\x69\x62\x72\x61\x74\x69\x6f\x6e\x00", // [253] Vibration
+    [STR_VBRATION] = "\x44\x69\x65\x20\x56\x69\x62\x72\x61\x74\x69\x6f\x6e\x73\x73\x74\xc3\xa4\x72\x6b\x65\x00", // [253] Die Vibrationsstärke
     [STR_SOUND_AND_VIBRATION] = "\x4b\x6c\x61\x6e\x67\x20\x75\x6e\x64\x20\x56\x69\x62\x72\x61\x74\x69\x6f\x6e\x00", // [254] Klang und Vibration
     [STR_ACTIVITY_DURATION] = "\x54\xc3\xa4\x74\x69\x67\x6b\x65\x69\x74\x73\x64\x61\x75\x65\x72\x00", // [255] Tätigkeitsdauer
     [STR_MINUTE] = "\x4d\x69\x6e\x75\x74\x65\x00", // [256] Minute

@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 英语(美国）
 *@author
-*@date   2025-10-27 20:29:23
+*@date   2025-10-28 16:05:09
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -266,7 +266,7 @@ const char * const i18n_en_rus[] =
     [STR_NORMAL] = "\x4e\x6f\x72\x6d\x61\x6c\x00", // [250] Normal
     [STR_MEDIUM] = "\x4d\x65\x64\x69\x75\x6d\x00", // [251] Medium
     [STR_HIGH] = "\x48\x69\x67\x68\x00", // [252] High
-    [STR_VBRATION] = "\x56\x69\x62\x72\x61\x74\x69\x6f\x6e\x00", // [253] Vibration
+    [STR_VBRATION] = "\x56\x69\x62\x72\x61\x74\x69\x6f\x6e\x20\x73\x74\x72\x65\x6e\x67\x74\x68\x00", // [253] Vibration strength
     [STR_SOUND_AND_VIBRATION] = "\x53\x6f\x75\x6e\x64\x20\x61\x6e\x64\x20\x76\x69\x62\x72\x61\x74\x69\x6f\x6e\x00", // [254] Sound and vibration
     [STR_ACTIVITY_DURATION] = "\x41\x63\x74\x69\x76\x69\x74\x79\x20\x64\x75\x72\x61\x74\x69\x6f\x6e\x00", // [255] Activity duration
     [STR_MINUTE] = "\x4d\x69\x6e\x75\x74\x65\x00", // [256] Minute
