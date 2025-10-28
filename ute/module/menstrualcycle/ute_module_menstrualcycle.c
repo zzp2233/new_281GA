@@ -520,7 +520,15 @@ void uteModuleMenstrualCycleRemindCb(void)
         else
         {
             u8 menstrualStatus = uteModuleMenstrualCycleGetStatusByTime(time.year,time.month,time.day);
-            if(remainday == uteModuleMenstrualCycleData.cycleDays && (menstrualStatus == 1))
+            u16 totalDya = 0;
+            u8 monthTemp = 0;
+            u8 dayTemp = 0;
+            u16 yearTemp = 0;
+            totalDya = uteModuleMenstrualCycledaysCaculate(time.year,time.month,time.day);
+            totalDya = totalDya + 1;
+            yearTemp = uteModuleMenstrualCycleCalDateFromDays(totalDya,time.year,&monthTemp,&dayTemp);
+            u8 status = uteModuleMenstrualCycleGetStatusByTime(yearTemp,monthTemp,dayTemp);
+            if(status == 1 && (menstrualStatus == 4 || menstrualStatus == 5))
             {
                 if (uteModuleMenstrualCycleData.isMenstrualRemindOpen)
                 {
