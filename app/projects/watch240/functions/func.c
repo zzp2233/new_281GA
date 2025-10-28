@@ -1217,7 +1217,7 @@ void func_watch_bt_process(void)
     else if (bt_cb.disp_status == BT_STA_INCOMING)
     {
 #endif
-        if (func_cb.sta != FUNC_BT_RING && uteModuleNotDisturbIsAllowNotify())
+        if (func_cb.sta != FUNC_BT_RING)
         {
             func_cb.sta = FUNC_BT_RING;
             msg_enqueue(EVT_CLOCK_DROPDOWN_EXIT);

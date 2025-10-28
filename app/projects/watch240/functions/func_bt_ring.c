@@ -849,12 +849,28 @@ void func_bt_ring_enter(void)
     func_cb.mp3_res_play = func_bt_mp3_res_play;
     bsp_bt_ring_enter();
 
-    if (sys_cb.gui_sleep_sta)
-    {
-        sys_cb.gui_need_wakeup = 1;
-    }
+    bool is_dnd = uteModuleNotDisturbGetOpenStatus() || uteModuleNotDisturbIsTimeBucket();
 
-    uteDrvMotorStart(UTE_MOTOR_DURATION_TIME,UTE_MOTOR_INTERVAL_TIME,0xff);
+    // 勿扰模式下,如果屏幕已灭,不要亮屏和振动
+    if (is_dnd && !uteModuleGuiCommonIsDisplayOn())
+    {
+        // 不设置唤醒标志,不启动振动
+        // 但仍然创建来电界面,只是不显示
+    }
+    else
+    {
+        // 正常模式或屏幕已亮时的处理
+        if (sys_cb.gui_sleep_sta)
+        {
+            sys_cb.gui_need_wakeup = 1;
+        }
+
+        // 只有非勿扰模式才振动
+        if (!is_dnd)
+        {
+            uteDrvMotorStart(UTE_MOTOR_DURATION_TIME, UTE_MOTOR_INTERVAL_TIME, 0xff);
+        }
+    }
 }
 
 void func_bt_ring_exit(void)
