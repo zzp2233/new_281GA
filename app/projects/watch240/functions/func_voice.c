@@ -1304,10 +1304,10 @@ static void func_voice_process(void)
         if (f_voice->siri_Countdown == 0)
         {
             f_voice->siri_en = false;
-            if (bt_get_force_siri_status())
-            {
-                bt_hfp_siri_close();
-            }
+            // if (bt_get_force_siri_status())//
+            // {
+            // bt_hfp_siri_close();
+            // }
         }
     }
     else
