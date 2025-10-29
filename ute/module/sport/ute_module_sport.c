@@ -4942,6 +4942,7 @@ void uteModuleSportMoreSportsSaveData(bool isStopSport)
 */
 void uteModuleSportStopMoreSportsMsgHandler(void)
 {
+    uteModuleGuiCommonDisplayOffAllowGoBack(true);
     //关闭运动算法
 #if UTE_MODULE_CYWEE_MOTION_SUPPORT
     uteModuleCwmStopSportMode();
