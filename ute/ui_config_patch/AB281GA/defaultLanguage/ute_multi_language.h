@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-29 16:40:31
+*@date   2025-10-29 20:00:50
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -66,7 +66,7 @@ enum
     STR_GAME, // 游戏
     STR_SETTING, // 设置
     STR_SETTING_LIGHT, // 显示与亮度
-    STR_SETTING_DOUSING, // 自动息屏
+    STR_SETTING_DOUSING, // 自动熄屏
     STR_LIGHT_ALWAYS, // 常亮
     STR_SETTING_UP, // 抬腕亮屏
     STR_SETTING_DISTURD, // 勿扰模式
@@ -293,7 +293,7 @@ enum
     STR_STRANSLATION, // 平移
     STR_SINGLE_SCAL, // 单边缩放
     STR_DOUBLE_SCAL, // 双边缩放
-    STR_COVER_SCREEN, // 覆盖息屏
+    STR_COVER_SCREEN, // 覆盖熄屏
     STR_SAVING_TIP, // 开启后，手表将不再获取通知消息且手表亮度会为最低显示
     STR_WETH_BINDING, // 是否绑定？
     STR_BINDING_SUCC, // 绑定成功

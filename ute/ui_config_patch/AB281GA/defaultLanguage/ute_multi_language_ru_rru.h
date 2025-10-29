@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 俄语(俄罗斯）
 *@author
-*@date   2025-10-29 16:40:37
+*@date   2025-10-29 20:00:53
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 

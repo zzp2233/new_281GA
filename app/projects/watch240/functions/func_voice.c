@@ -698,7 +698,7 @@ static void func_voice_start_siri(void)
             f_voice->siri_Countdown = 6;
             f_voice->voice_count_tick = tick_get();
             f_voice->voice_over_tick = tick_get();
-            bt_hfp_siri_switch();
+            //bt_hfp_siri_switch();
             compo_textbox_set_font(txt, UI_BUF_0FONT_FONT_NUM_48_BIN);
             compo_textbox_set(txt, (char *)"6");
         }
@@ -706,11 +706,8 @@ static void func_voice_start_siri(void)
         {
             f_voice->siri_en = false;
             f_voice->siri_Countdown = 6;
-            if (bt_get_force_siri_status())
-            {
-                bt_hfp_siri_close();
-            }
         }
+        bt_hfp_siri_switch();
     }
     else
     {
@@ -1353,6 +1350,7 @@ static void func_voice_message(size_msg_t msg)
                 f_voice->siri_status = FUNC_SIRI_STATUS_CLICK;
                 compo_textbox_set_font(txt, ui_handle.text.res);
                 compo_textbox_set(txt, i18n[ui_handle.text.str_id1]);
+                bt_hfp_siri_switch();
             }
             else
             {

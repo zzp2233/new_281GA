@@ -135,7 +135,7 @@ void uteModuleLocalRingtoneSaveData(void)
 void uteModuleLocalRingtoneSetVolume(uint8_t localRingtoneVolume)
 {
     uteModuleLocalRingtoneData.localRingtoneVolume = localRingtoneVolume;
-    bsp_change_volume(localRingtoneVolume);
+    // bsp_change_volume(localRingtoneVolume);
     xcfg_cb.warning_volume = localRingtoneVolume;
 }
 /**

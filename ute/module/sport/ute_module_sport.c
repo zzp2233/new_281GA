@@ -4198,8 +4198,7 @@ void uteModuleSportMoreSportsEverySecond(ute_module_systemtime_time_t *time)
                     enableUTESport(SPORT_TYPE_WALKING, sportTime, info.isMan, info.weight, info.height);
                 }
                 else if ((uteModuleSprotData.moreSportData.saveData.sportsType == SPORT_TYPE_TRAIL_RUNNING) ||//越野跑
-                         (uteModuleSprotData.moreSportData.saveData.sportsType == SPORT_TYPE_MARATHON)  ||
-                         (uteModuleSprotData.moreSportData.saveData.sportsType == SPORT_TYPE_INDOOR_RUN)) //室内跑步
+                         (uteModuleSprotData.moreSportData.saveData.sportsType == SPORT_TYPE_MARATHON)) //马拉松
                 {
                     enableUTESport(SPORT_TYPE_RUNNING, sportTime, info.isMan, info.weight, info.height);
                 }
@@ -4943,7 +4942,6 @@ void uteModuleSportMoreSportsSaveData(bool isStopSport)
 */
 void uteModuleSportStopMoreSportsMsgHandler(void)
 {
-    uteModuleGuiCommonDisplayOffAllowGoBack(true);
     //关闭运动算法
 #if UTE_MODULE_CYWEE_MOTION_SUPPORT
     uteModuleCwmStopSportMode();

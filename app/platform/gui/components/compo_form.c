@@ -8,7 +8,7 @@
 #define TRACE(...)
 #endif
 
-#define MAX_WORD_CNT                    32                          //标题最多32个字符
+#define MAX_WORD_CNT                    40                          //标题最多32个字符
 
 #if GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT
 #define GUI_PAGE_HEAD_HEIGHT            TITLE_BAR_HIGH//(GUI_SCREEN_HEIGHT / 5)
@@ -57,7 +57,7 @@ compo_form_t *compo_form_create(bool flag_top)
 
     frm->page_body = page;
 
-    compo_textbox_t *time = compo_textbox_create(frm, MAX_WORD_CNT);
+    compo_textbox_t *time = compo_textbox_create(frm, 26);
     compo_textbox_set_align_center(time, false);
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
     compo_textbox_set_location(time, FORM_TITLE_RIGHT + 20, GUI_PAGE_HEAD_HEIGHT - FORM_TITLE_HEIGHT, GUI_PAGE_TIME_WIDTH, FORM_TITLE_HEIGHT);
