@@ -2681,7 +2681,7 @@ compo_form_t *func_sport_sub_run_form_create(void)
         }
         if(data->realTimeSecond || data->realTimeMinute)
         {
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",realHighValue0,'\'',realLowValue0,'"');
+            snprintf(txt_buf,sizeof(txt_buf),"%02d%c%02d%c",realHighValue0,'\'',realLowValue0,'"');
         }
         else
         {
@@ -2733,7 +2733,7 @@ compo_form_t *func_sport_sub_run_form_create(void)
 
         if(data->saveData.avgTimeSecond || data->saveData.avgTimeMinute)
         {
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",realHighValue0,'\'',realLowValue0,'"');
+            snprintf(txt_buf,sizeof(txt_buf),"%02d%c%02d%c",realHighValue0,'\'',realLowValue0,'"');
         }
         else
         {
@@ -3434,7 +3434,7 @@ static void func_sport_sub_run_updata(void)
             }
             if(data->realTimeSecond || data->realTimeMinute)
             {
-                snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",realHighValue0,'\'',realLowValue0,'"');
+                snprintf(txt_buf,sizeof(txt_buf),"%02d%c%02d%c",realHighValue0,'\'',realLowValue0,'"');
             }
             else
             {
@@ -3466,7 +3466,7 @@ static void func_sport_sub_run_updata(void)
 
             if(data->saveData.avgTimeSecond || data->saveData.avgTimeMinute)
             {
-                snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",realHighValue0,'\'',realLowValue0,'"');
+                snprintf(txt_buf,sizeof(txt_buf),"%02d%c%02d%c",realHighValue0,'\'',realLowValue0,'"');
             }
             else
             {

@@ -1425,7 +1425,7 @@ compo_form_t *func_sport_finish_form_create(void)
         }
         if(sport_data.saveData.avgTimeSecond || sport_data.saveData.avgTimeMinute)
         {
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",realHighValue0,'\'',realLowValue0,'"');
+            snprintf(txt_buf,sizeof(txt_buf),"%02d%c%02d%c",realHighValue0,'\'',realLowValue0,'"');
         }
         else
         {
@@ -1471,7 +1471,7 @@ compo_form_t *func_sport_finish_form_create(void)
         }
         if(sport_data.saveData.maxTimeMinute || sport_data.saveData.maxTimeSecond)
         {
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",realHighValue0,'\'',realLowValue0,'"');
+            snprintf(txt_buf,sizeof(txt_buf),"%02d%c%02d%c",realHighValue0,'\'',realLowValue0,'"');
         }
         else
         {
@@ -1518,7 +1518,7 @@ compo_form_t *func_sport_finish_form_create(void)
         }
         if(sport_data.saveData.minTimeMinute || sport_data.saveData.minTimeSecond)
         {
-            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",realHighValue0,'\'',realLowValue0,'"');
+            snprintf(txt_buf,sizeof(txt_buf),"%02d%c%02d%c",realHighValue0,'\'',realLowValue0,'"');
         }
         else
         {
