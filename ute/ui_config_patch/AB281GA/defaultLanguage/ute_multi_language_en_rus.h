@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 英语(美国）
 *@author
-*@date   2025-10-29 18:59:29
+*@date   2025-10-29 19:44:05
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -51,7 +51,7 @@ const char * const i18n_en_rus[] =
     [STR_BREATHE_TRAIN] = "\x42\x72\x65\x61\x74\x68\x65\x20\x65\x78\x65\x72\x63\x69\x73\x65\x00", // [35] Breathe exercise
     [STR_BREATHE_INHALE] = "\x49\x6e\x68\x61\x6c\x65\x00", // [36] Inhale
     [STR_BREATHE_EXHALE] = "\x45\x78\x68\x61\x6c\x65\x00", // [37] Exhale
-    [STR_EVREY_DAY_ACTIVITY] = "\x44\x61\x69\x6c\x79\x20\x61\x63\x74\x69\x76\x65\x00", // [38] Daily active
+    [STR_EVREY_DAY_ACTIVITY] = "\x41\x63\x74\x69\x76\x69\x74\x79\x20\x64\x75\x72\x61\x74\x69\x6f\x6e\x00", // [38] Activity duration
     [STR_CALCULATOR] = "\x43\x61\x6c\x63\x75\x6c\x61\x74\x6f\x72\x00", // [39] Calculator
     [STR_ALARM_CLOCK] = "\x41\x6c\x61\x72\x6d\x00", // [40] Alarm
     [STR_ALARM_CLOCK_EDIT] = "\x45\x64\x69\x74\x20\x61\x6c\x61\x72\x6d\x20\x63\x6c\x6f\x63\x6b\x00", // [41] Edit alarm clock
