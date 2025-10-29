@@ -817,7 +817,7 @@ static void func_bt_ring_message(size_msg_t msg)
             }
             else
             {
-                if (!bt_get_ring_stop())
+                if (!bt_get_ring_stop() && uteModuleNotDisturbIsAllowLocalRingtone())
                 {
                     bt_ring_stop();
                     mp3_res_play_exit();
