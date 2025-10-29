@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 法语(法国）
 *@author
-*@date   2025-10-28 16:05:17
+*@date   2025-10-29 18:59:33
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 

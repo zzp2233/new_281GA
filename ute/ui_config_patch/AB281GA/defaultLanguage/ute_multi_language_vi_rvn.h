@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 越南语(越南）
 *@author
-*@date   2025-10-28 16:05:24
+*@date   2025-10-29 18:59:37
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 

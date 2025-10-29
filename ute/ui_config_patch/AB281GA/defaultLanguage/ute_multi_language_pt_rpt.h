@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 葡萄牙语(葡萄牙）
 *@author
-*@date   2025-10-28 16:05:21
+*@date   2025-10-29 18:59:36
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
