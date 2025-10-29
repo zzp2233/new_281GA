@@ -1476,8 +1476,8 @@ static void func_camera_message(size_msg_t msg)
             break;
 
         case MSG_SYS_500MS:
-#if UTE_MODULE_SPORT_TAKE_PICTURE_OPEN_APP_SCREEN
-            if(!uteModuleSportIsTakePicture() && ble_ancs_is_connected())   //!uteApplicationCommonIsAppClosed()
+#if 0//UTE_MODULE_SPORT_TAKE_PICTURE_OPEN_APP_SCREEN
+            if(!uteModuleSportIsTakePicture())   //!uteApplicationCommonIsAppClosed()
             {
                 uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_TAKE_PICTURE_OPEN_APP_SCREEN,0);
             }
@@ -1506,7 +1506,7 @@ static void func_camera_enter(void)
     func_cb.frm_main = func_camera_form_create();
 
 #if UTE_MODULE_SPORT_TAKE_PICTURE_OPEN_APP_SCREEN
-    if(!uteModuleSportIsTakePicture() && ble_ancs_is_connected())
+    if(!uteModuleSportIsTakePicture())
     {
         uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_TAKE_PICTURE_OPEN_APP_SCREEN,0);
     }
