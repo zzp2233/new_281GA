@@ -182,7 +182,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
         }
     }
     compo_cardbox_t* card = NULL;
-    char tmp[50] = {0};
+    char tmp[100] = {0};
     memset(tmp, 0, sizeof(tmp));
     for (int i=0; i<func_cb.mini_sort_cnt; i++)
     {
