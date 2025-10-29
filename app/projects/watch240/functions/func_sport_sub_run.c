@@ -8003,6 +8003,10 @@ static void func_sport_sub_run_message(size_msg_t msg)
             break;
         case KU_BACK:
         case KU_DELAY_BACK:
+            if(sys_cb.guioff_delay < 0)
+            {
+                break;
+            }
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
             if(page_type == HEART_ABOUT)
             {
