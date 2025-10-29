@@ -287,6 +287,7 @@ compo_form_t *func_power_on_language_form_create(void)
 
 
     compo_listbox_set_sta_icon(listbox, UI_BUF_I341001_1_START_OK_BIN, 0);
+    comp_lisbox_set_icon_pos(listbox, 1, listbox->item_width - 30, listbox->line_center_y);
     compo_listbox_set_bithook(listbox, func_sel_language_bit);
 
     compo_setid(listbox, COMPO_ID_LISTBOX);
