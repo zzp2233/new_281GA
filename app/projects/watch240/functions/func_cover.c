@@ -1844,7 +1844,7 @@ void gui_set_cover_index(uint8_t index)
         }
         else if(sys_cb.cover_index == REMIND_SPORT_LAST_SPEED)
         {
-            snprintf(title,sizeof(title),"%02d%c%02d%c",uteModuleSportMoreSportsGetLastKMPace() / 60,'\'',uteModuleSportMoreSportsGetLastKMPace() % 60,'"');
+            snprintf(title,sizeof(title),"%d%c%d%c",uteModuleSportMoreSportsGetLastKMPace() / 60,'\'',uteModuleSportMoreSportsGetLastKMPace() % 60,'"');
         }
 #endif
         else if(sys_cb.cover_index == REMIND_HEART_WARING)

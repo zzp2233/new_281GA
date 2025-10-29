@@ -296,7 +296,7 @@ static compo_form_t *func_sport_sub_tip_form_create(SPORT_TIP type)
     compo_button_set_visible(btn_ok,true);
     compo_setid(btn_ok,COMPO_ID_BTN_ENTER);
 
-    compo_textbox_t *txt_remind = compo_textbox_create(frm, 149);
+    compo_textbox_t *txt_remind = compo_textbox_create(frm, 100);
     compo_textbox_set_location(txt_remind,GUI_SCREEN_CENTER_X,200,320,180);
     compo_textbox_set_forecolor(txt_remind,COLOR_WHITE);
     compo_textbox_set_multiline(txt_remind,true);

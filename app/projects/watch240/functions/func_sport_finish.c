@@ -1425,7 +1425,7 @@ compo_form_t *func_sport_finish_form_create(void)
         }
         if(sport_data.saveData.avgTimeSecond || sport_data.saveData.avgTimeMinute)
         {
-            snprintf(txt_buf,sizeof(txt_buf),"%02d%c%02d%c",realHighValue0,'\'',realLowValue0,'"');
+            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",realHighValue0,'\'',realLowValue0,'"');
         }
         else
         {
@@ -1471,7 +1471,7 @@ compo_form_t *func_sport_finish_form_create(void)
         }
         if(sport_data.saveData.maxTimeMinute || sport_data.saveData.maxTimeSecond)
         {
-            snprintf(txt_buf,sizeof(txt_buf),"%02d%c%02d%c",realHighValue0,'\'',realLowValue0,'"');
+            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",realHighValue0,'\'',realLowValue0,'"');
         }
         else
         {
@@ -1518,7 +1518,7 @@ compo_form_t *func_sport_finish_form_create(void)
         }
         if(sport_data.saveData.minTimeMinute || sport_data.saveData.minTimeSecond)
         {
-            snprintf(txt_buf,sizeof(txt_buf),"%02d%c%02d%c",realHighValue0,'\'',realLowValue0,'"');
+            snprintf(txt_buf,sizeof(txt_buf),"%d%c%d%c",realHighValue0,'\'',realLowValue0,'"');
         }
         else
         {
@@ -1556,13 +1556,11 @@ compo_form_t *func_sport_finish_form_create(void)
             compo_textbox_set_align_center(textbox, false);
             compo_textbox_set_pos(textbox,113,246 - 5 + 27 + TXT_SPACING * index_space);
             memset(txt_buf,0,sizeof(txt_buf));
-            uint16_t avg_speed = (sport_data.saveData.avgTimeMinute  == 0 && sport_data.saveData.avgTimeSecond == 0) \
-                                 ? 0 : (uint16_t)(360000 / (sport_data.saveData.avgTimeMinute  * 60 + sport_data.saveData.avgTimeSecond));
-            realHighValue0 = avg_speed / 100;
-            realLowValue0 = avg_speed % 100;
+            realHighValue0 = sport_data.avgSpeed / 100;
+            realLowValue0 = sport_data.avgSpeed % 100;
             if (uteModuleSystemtimeGetDistanceMiType())
             {
-                uint16_t tempValue = avg_speed;
+                uint16_t tempValue = sport_data.avgSpeed;
                 uint16_t totalValue = (uint16_t)((float)tempValue * 0.6213712f);
                 realHighValue0 = totalValue / 100;
                 realLowValue0 = totalValue % 100;
