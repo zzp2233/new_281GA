@@ -202,6 +202,10 @@ static void charge_timer_callback (co_timer_t *timer, void *param)
         uteDrvTemperatureCommonPowerOn(true);
         uteDrvTemperatureCommonEverySecond();
         ambientTemperature = (int16_t)uteDrvTemperatureCommonGetAmbientValue();
+        if (uteApplicationCommonGetSystemPowerOnSecond() <= 20 && (ambientTemperature >= UTE_MODULE_BATTERY_CHARGING_TMP_HIGHEST_OFF || ambientTemperature <= UTE_MODULE_BATTERY_CHARGING_TMP_LOWEST_OFF))
+        {
+            ambientTemperature = 25;
+        }
     }
     else
     {
