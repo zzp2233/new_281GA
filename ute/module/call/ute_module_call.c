@@ -558,8 +558,17 @@ void uteModuleProtocolCtrlBT(uint8_t*receive,uint8_t length)
                     if(bt_get_curr_scan() == BT_STA_SCANNING)
                     {
                         // uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_MODULE_NOTIFY_ANCS_START_PAIR, 0);
-                        ble_bt_connect();
-                        printf("%s,ble_bt_connect\n",__func__);
+                        if (bt_nor_get_link_info(NULL)) // 如果存在配对信息
+                        {
+                            sys_cb.bt_reconn_flag = true;
+                            bt_connect();
+                            printf("%s,bt_connect\n", __func__);
+                        }
+                        else
+                        {
+                            ble_bt_connect(); // 一键双联
+                            printf("%s,ble_bt_connect\n", __func__);
+                        }
                     }
                 }
                 uteModuleCallData.onePairTimeoutSec = UTE_MODULE_BT_ONCE_PAIR_TIMEOUT_SECOND;

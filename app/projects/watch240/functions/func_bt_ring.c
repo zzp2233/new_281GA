@@ -278,13 +278,14 @@ compo_form_t *func_bt_ring_form_create(void)
     compo_button_set_pos(btn, GUI_SCREEN_CENTER_X-GUI_SCREEN_CENTER_X/2, 310+48);
 
     //快捷回复按钮
-    ute_quickReply_receive_t quick_data[UTE_MODUEL_QUICK_REPLY_MAX_MSG_COUNT] = {0};
+    // ute_quickReply_receive_t quick_data[UTE_MODUEL_QUICK_REPLY_MAX_MSG_COUNT] = {0};
+    ute_quickReply_receive_t *quick_data = ab_zalloc(UTE_MODUEL_QUICK_REPLY_MAX_MSG_COUNT * sizeof(ute_quickReply_receive_t));
     uteModuleQuickReplyGetContentData(quick_data);
     compo_button_t* quickbtn = compo_button_create_by_image(frm, UI_BUF_I341001_QUICK_MESSAGE_REPLY_MESSAGE_BIN);
     compo_button_set_location(quickbtn, 146+76/2, 228+76/2, 76, 76);
     compo_button_set_visible(quickbtn, false);
-    printf("uteModuleCallIsCurrentConnectionIphone = %d\n", uteModuleCallIsCurrentConnectionIphone());
-    if (uteModuleCallIsCurrentConnectionIphone() == false)   // 是否连接的是IOS; true: Iphone; false: 安卓
+
+    if (uteModuleCallIsCurrentConnectionIphone() == false && quick_data)   // 是否连接的是IOS; true: Iphone; false: 安卓
     {
         if (uteModuleQuickReplyGetStatus() && uteModuleQuickReplyGetTotalContentCnt() > 0)
         {
@@ -339,7 +340,10 @@ compo_form_t *func_bt_ring_form_create(void)
         compo_cardbox_icon_set_location(quick_card, 0, 140, 0, 34, 34);
         compo_cardbox_text_set_location(quick_card, 0, 24-GUI_SCREEN_CENTER_X, -widget_text_get_height()/2, 253, 48);
 //        widget_text_set_wordwrap(quick_card->text[0], true);
-        compo_cardbox_text_set(quick_card, 0, quick_data[i].receiveContent);
+        if(quick_data)
+        {
+            compo_cardbox_text_set(quick_card, 0, quick_data[i].receiveContent);
+        }
 //        if (widget_text_get_area(quick_card->text[0]).hei 40)
 //        {
 //            compo_cardbox_text_set_location(quick_card, 0, 24-GUI_SCREEN_CENTER_X, -widget_text_get_height(), 253, 80);
@@ -351,14 +355,18 @@ compo_form_t *func_bt_ring_form_create(void)
         compo_cardbox_text_scroll_process(quick_card, true);
     }
 
+    ab_free(quick_data);
+
     return frm;
 }
 
 static void func_bt_call_quick_msg_update(void)
 {
     static bool call_quick_msg_flag_rev = false;
-    if (call_quick_msg_flag_rev == call_quick_msg_flag) return;
-    else call_quick_msg_flag_rev = call_quick_msg_flag;
+    if (call_quick_msg_flag_rev == call_quick_msg_flag)
+        return;
+    else
+        call_quick_msg_flag_rev = call_quick_msg_flag;
     compo_shape_t *shape = compo_getobj_byid(COMPO_ID_COLOR_BLACK);
     compo_button_t* quickbtn = compo_getobj_byid(COMPO_ID_BTN_QUICKREPLY);
     compo_textbox_t *time = compo_getobj_byid(COMPO_ID_TXT_TIM);
@@ -745,14 +753,17 @@ static void func_bt_ring_click(void)
 #if GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
         case COMPO_ID_BTN_QUICKREPLY:       //快捷回复
             //使用弹窗显示
-            if(uteModuleCallBtIsConnected())  //连接BT后，apk不会发号码下来
+            if (uteModuleCallIsCurrentConnectionIphone() == false && uteModuleQuickReplyGetStatus() && uteModuleQuickReplyGetTotalContentCnt() > 0)
             {
-                uint8_t* number = hfp_get_last_call_number(0);
-                printf("COMPO_ID_BTN_QUICKREPLY -> number=%s\n", number);
-                uteModuleQuickReplySetNumber(number, strlen(number));
+                if (uteModuleCallBtIsConnected()) // 连接BT后，apk不会发号码下来
+                {
+                    uint8_t *number = hfp_get_last_call_number(0);
+                    printf("COMPO_ID_BTN_QUICKREPLY -> number=%s\n", number);
+                    uteModuleQuickReplySetNumber(number, strlen(number));
+                }
+                uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_MODULE_QUICK_REPLY_READ_DATA, 0);
+                call_quick_msg_flag = true;
             }
-            uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_MODULE_QUICK_REPLY_READ_DATA, 0);
-            call_quick_msg_flag = true;
 
 //            int res = msgbox("测试测试", NULL, NULL, 0, 0);
             break;

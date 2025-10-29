@@ -39,6 +39,7 @@ void uteModuleQuickReplyInit(void)
     uteModulePlatformCreateMutex(&uteModuleQuickReplyMute);
     memset(&uteModuleQuickReplyData, 0, sizeof(ute_quickReply_data_t));
     uteModuleQuickReplyReadConfig();
+    uteModuleQuickReplyReadContentData();
 }
 
 /**
