@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 印度尼西亚语(印度尼西亚）
 *@author
-*@date   2025-10-28 16:05:18
+*@date   2025-10-29 20:00:57
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -51,7 +51,7 @@ const char * const i18n_in_rid[] =
     [STR_BREATHE_TRAIN] = "\x4c\x61\x74\x69\x68\x61\x6e\x20\x70\x65\x72\x6e\x61\x70\x61\x73\x61\x6e\x00", // [35] Latihan pernapasan
     [STR_BREATHE_INHALE] = "\x54\x61\x72\x69\x6b\x20\x6e\x61\x70\x61\x73\x00", // [36] Tarik napas
     [STR_BREATHE_EXHALE] = "\x42\x75\x61\x6e\x67\x20\x4e\x61\x70\x61\x73\x00", // [37] Buang Napas
-    [STR_EVREY_DAY_ACTIVITY] = "\x41\x6b\x74\x69\x66\x69\x74\x61\x73\x20\x68\x61\x72\x69\x61\x6e\x00", // [38] Aktifitas harian
+    [STR_EVREY_DAY_ACTIVITY] = "\x43\x61\x74\x61\x74\x61\x6e\x20\x41\x6b\x74\x69\x76\x69\x74\x61\x73\x00", // [38] Catatan Aktivitas
     [STR_CALCULATOR] = "\x4b\x61\x6c\x6b\x75\x6c\x61\x74\x6f\x72\x00", // [39] Kalkulator
     [STR_ALARM_CLOCK] = "\x41\x6c\x61\x72\x6d\x00", // [40] Alarm
     [STR_ALARM_CLOCK_EDIT] = "\x45\x64\x69\x74\x20\x61\x6c\x61\x72\x6d\x00", // [41] Edit alarm
