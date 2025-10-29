@@ -26,6 +26,17 @@ typedef struct calculator_disp_btn_item_t_
     u16 num_btn_old;
     u16 hold_btn_old;
 } calculator_disp_btn_item_t;
+
+#define CALCULATOR_RESULT_HOLD_MS 10000
+typedef struct
+{
+    gcal_cb_t state;
+    bool has_state;
+    bool sleeping;
+    u32 sleep_tick;
+} calc_resume_ctx_t;
+
+static calc_resume_ctx_t calc_resume_ctx = {0};
 #if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
 
 enum
@@ -1305,14 +1316,71 @@ static void func_calculator_button_click_handler(void)
 }
 #endif // GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
 
+static void func_calculator_sync_display(void)
+{
+    compo_textbox_t *txt = compo_getobj_byid(COMPO_ID_NUM_DISP);
+    if (txt == NULL)
+    {
+        return;
+    }
+    compo_textbox_set(txt, gcal_get_show_str());
+#if GUI_SCREEN_SIZE_240X284RGB_I330001_SUPPORT
+    compo_textbox_set_pos(txt, 208-widget_text_get_area(txt->txt).wid,14);
+#elif GUI_SCREEN_SIZE_360X360RGB_I332001_SUPPORT
+    compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X,60);
+#elif GUI_SCREEN_SIZE_240X284RGB_I335001_SUPPORT
+    compo_textbox_set_pos(txt, 208-widget_text_get_area(txt->txt).wid,14);
+#elif GUI_SCREEN_SIZE_368X448RGB_I345001_SUPPORT
+    compo_textbox_set_pos(txt, 308-widget_text_get_area(txt->txt).wid,24);
+#elif GUI_SCREEN_SIZE_368X448RGB_I341001_SUPPORT
+    compo_textbox_set_pos(txt, 308-widget_text_get_area(txt->txt).wid,24);
+#elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
+    compo_textbox_set_pos(txt, 290-widget_text_get_area(txt->txt).wid,24);
+#elif GUI_SCREEN_SIZE_360X360RGB_I338001_SUPPORT
+    compo_textbox_set_pos(txt, 216+60-widget_text_get_area(txt->txt).wid,63);
+#elif GUI_SCREEN_SIZE_360X360RGB_I340001_SUPPORT
+    compo_textbox_set_pos(txt, GUI_SCREEN_CENTER_X,35);
+#elif GUI_SCREEN_SIZE_240X240RGB_I342001_SUPPORT
+    compo_textbox_set_pos(txt, 149+40-widget_text_get_area(txt->txt).wid,37);
+#endif
+}
+
 //计算器功能事件处理
 static void func_calculator_process(void)
 {
-    // if (sys_cb.gui_sleep_sta)
-    // {
-    //     sys_cb.gui_need_wakeup = 1;
-    // }
-    //reset_sleep_delay_all();
+    bool sleeping_now = sys_cb.gui_sleep_sta;
+
+    if (!calc_resume_ctx.sleeping && sleeping_now)
+    {
+        if (gcalc_state_snapshot(&calc_resume_ctx.state))
+        {
+            calc_resume_ctx.has_state = true;
+            calc_resume_ctx.sleep_tick = tick_get();
+        }
+        else
+        {
+            calc_resume_ctx.has_state = false;
+        }
+        calc_resume_ctx.sleeping = true;
+    }
+    else if (calc_resume_ctx.sleeping && !sleeping_now)
+    {
+        if (calc_resume_ctx.has_state)
+        {
+            if (!tick_check_expire(calc_resume_ctx.sleep_tick, CALCULATOR_RESULT_HOLD_MS))
+            {
+                gcalc_state_restore(&calc_resume_ctx.state);
+                func_calculator_sync_display();
+            }
+            calc_resume_ctx.has_state = false;
+        }
+        calc_resume_ctx.sleeping = false;
+    }
+    else if (sleeping_now && calc_resume_ctx.has_state && tick_check_expire(calc_resume_ctx.sleep_tick, CALCULATOR_RESULT_HOLD_MS))
+    {
+        calc_resume_ctx.has_state = false;
+    }
+
     func_process();
 }
 
@@ -1356,6 +1424,10 @@ static void func_calculator_enter(void)
     func_cb.f_cb = func_zalloc(sizeof(f_calculator_t));
     func_cb.frm_main = func_calculator_form_create();
 
+    calc_resume_ctx.has_state = false;
+    calc_resume_ctx.sleeping = sys_cb.gui_sleep_sta;
+    calc_resume_ctx.sleep_tick = calc_resume_ctx.sleeping ? tick_get() : 0;
+
     calculator_disp_btn_item_t *calculator_disp_btn_item = (calculator_disp_btn_item_t *)func_cb.f_cb;
     calculator_disp_btn_item->num_btn_old = 0;
     calculator_disp_btn_item->hold_btn_old = 0;
@@ -1374,6 +1446,9 @@ static void func_calculator_enter(void)
 static void func_calculator_exit(void)
 {
     gcal_cb_destroy();
+    calc_resume_ctx.has_state = false;
+    calc_resume_ctx.sleeping = false;
+    calc_resume_ctx.sleep_tick = 0;
 }
 
 //计算器功能
