@@ -3,7 +3,7 @@
 *@brief utf8 words list
 *@details
 *@author
-*@date   2025-10-28 16:05:06
+*@date   2025-10-29 16:40:31
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -51,7 +51,7 @@ enum
     STR_BREATHE_TRAIN, // 呼吸训练
     STR_BREATHE_INHALE, // 吸气
     STR_BREATHE_EXHALE, // 呼气
-    STR_EVREY_DAY_ACTIVITY, // 每日活动
+    STR_EVREY_DAY_ACTIVITY, // 活动记录
     STR_CALCULATOR, // 计算器
     STR_ALARM_CLOCK, // 闹钟
     STR_ALARM_CLOCK_EDIT, // 编辑闹钟

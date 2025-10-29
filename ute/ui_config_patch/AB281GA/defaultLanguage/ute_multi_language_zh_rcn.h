@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 中文(简体）
 *@author
-*@date   2025-10-28 16:05:08
+*@date   2025-10-29 16:40:32
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -51,7 +51,7 @@ const char * const i18n_zh_rcn[] =
     [STR_BREATHE_TRAIN] = "\xe5\x91\xbc\xe5\x90\xb8\xe8\xae\xad\xe7\xbb\x83\x00", // [35] 呼吸训练
     [STR_BREATHE_INHALE] = "\xe5\x90\xb8\xe6\xb0\x94\x00", // [36] 吸气
     [STR_BREATHE_EXHALE] = "\xe5\x91\xbc\xe6\xb0\x94\x00", // [37] 呼气
-    [STR_EVREY_DAY_ACTIVITY] = "\xe6\xaf\x8f\xe6\x97\xa5\xe6\xb4\xbb\xe5\x8a\xa8\x00", // [38] 每日活动
+    [STR_EVREY_DAY_ACTIVITY] = "\xe6\xb4\xbb\xe5\x8a\xa8\xe8\xae\xb0\xe5\xbd\x95\x00", // [38] 活动记录
     [STR_CALCULATOR] = "\xe8\xae\xa1\xe7\xae\x97\xe5\x99\xa8\x00", // [39] 计算器
     [STR_ALARM_CLOCK] = "\xe9\x97\xb9\xe9\x92\x9f\x00", // [40] 闹钟
     [STR_ALARM_CLOCK_EDIT] = "\xe7\xbc\x96\xe8\xbe\x91\xe9\x97\xb9\xe9\x92\x9f\x00", // [41] 编辑闹钟
