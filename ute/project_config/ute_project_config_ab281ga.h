@@ -36,7 +36,7 @@
 #define UTE_MODULE_VCXX_HEART_BIO_CHECK_SUPPORT  1
 
 /*! 活体默认Bio,打开活体功能必须采5个以上最终整机的bio值，取平均值填写默认bio,wang.luo 2025-08-19 */
-#define DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT  300
+#define DRV_HEART_VCXX_CFG_READ_ERR_WEAR_BIO_DEFAULT  325
 
 #define UTE_CHIP_PACKAGE_SELECT        CHIP_5691G   //芯片选择
 
@@ -436,6 +436,7 @@
 #define UTE_MODULE_LOCAL_RINGTONE_FIND_TIME 150
 /*! 查找手环铃声的序号 xjc, 2022-05-12  */
 #define UTE_MODULE_LOCAL_RINGTONE_FIND_INDEX 0x02
+#define UTE_MODULE_FINEPHONE_NO_MOTOR_SUPPORT 1
 
 /*! 闹钟铃声时长,根据铃声长度来定，超时之后重新开始播铃声 xjc, 2022-05-12  */
 #define UTE_MODULE_LOCAL_RINGTONE_ALARM_DURATION 4

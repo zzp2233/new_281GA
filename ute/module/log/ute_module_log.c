@@ -51,6 +51,25 @@ const uint8_t uteModuleLogTagString[][32] =
     {"LOG_MEMORY"},
     {"LOG_COMPASS"},
 };
+
+void uteModuleLogPrintf(uint8_t log_lvl, const char *format, ...)
+{
+    if ((log_lvl != 0) && (log_lvl < 32))
+    {
+        va_list args;
+
+        va_start(args, format);
+
+        char logBuff[256];
+
+        vsnprintf(logBuff, 256, format, args);
+
+        va_end(args);
+
+        UTE_MODULE_LOG(log_lvl, "%s", logBuff);
+    }
+}
+
 #if UTE_MODULE_RUNING_LOG_SUPPORT
 static uint8_t writeLogTobuff(uint8_t *pLogData, uint8_t logLen);
 static uint8_t readLogFormBuff(uint8_t *pData);

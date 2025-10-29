@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 意大利语(意大利）
 *@author
-*@date   2025-10-29 18:59:35
+*@date   2025-10-29 23:00:13
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -51,7 +51,7 @@ const char * const i18n_it_rit[] =
     [STR_BREATHE_TRAIN] = "\x45\x73\x65\x72\x63\x69\x7a\x69\x20\x64\x69\x20\x72\x65\x73\x70\x69\x72\x61\x7a\x69\x6f\x6e\x65\x00", // [35] Esercizi di respirazione
     [STR_BREATHE_INHALE] = "\x49\x6e\x73\x70\x69\x72\x61\x00", // [36] Inspira
     [STR_BREATHE_EXHALE] = "\x45\x73\x70\x69\x72\x61\x00", // [37] Espira
-    [STR_EVREY_DAY_ACTIVITY] = "\x41\x74\x74\x69\x76\x69\x74\xc3\xa0\x20\x71\x75\x6f\x74\x69\x64\x69\x61\x6e\x65\x00", // [38] Attività quotidiane
+    [STR_EVREY_DAY_ACTIVITY] = "\x52\x65\x67\x69\x73\x74\x72\x69\x20\x61\x74\x74\x69\x76\x69\x74\xc3\xa0\x00", // [38] Registri attività
     [STR_CALCULATOR] = "\x43\x61\x6c\x63\x6f\x6c\x61\x74\x6f\x72\x65\x00", // [39] Calcolatore
     [STR_ALARM_CLOCK] = "\x53\x76\x65\x67\x6c\x69\x61\x00", // [40] Sveglia
     [STR_ALARM_CLOCK_EDIT] = "\x4d\x6f\x64\x69\x66\x69\x63\x61\x20\x73\x76\x65\x67\x6c\x69\x61\x00", // [41] Modifica sveglia
@@ -209,7 +209,7 @@ const char * const i18n_it_rit[] =
     [STR_PAUSE] = "\x50\x61\x75\x73\x61\x00", // [193] Pausa
     [STR_CLOSE] = "\x53\x70\x65\x6e\x74\x6f\x00", // [194] Spento
     [STR_MIN_JOINT] = "\x23\x23\x4d\x69\x6e\x75\x74\x69\x00", // [195] ##Minuti
-    [STR_SECOND_JOINT] = "\x23\x23\x73\x65\x63\x00", // [196] ##sec
+    [STR_SECOND_JOINT] = "\x73\x00", // [196] s
     [STR_ADD_CLOCK] = "\x41\x67\x67\x69\x75\x6e\x67\x69\x20\x75\x6e\x20\x61\x6c\x6c\x61\x72\x6d\x65\x00", // [197] Aggiungi un allarme
     [STR_TO_DAY] = "\x4f\x67\x67\x69\x00", // [198] Oggi
     [STR_END] = "\x54\x65\x72\x6d\x69\x6e\x61\x00", // [199] Termina

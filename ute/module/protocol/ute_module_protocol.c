@@ -2756,7 +2756,6 @@ void uteModuleProtocolWomenMenstrualCycle(uint8_t*receive,uint8_t length)
 {
     ute_menstrual_cycle_param_t param;
     uteModuleMenstrualCycleGetParam(&param);
-    memset(&param.lastTimestamp[0],0,4);
     switch(receive[1])
     {
         case 0x01: //open
@@ -2768,6 +2767,10 @@ void uteModuleProtocolWomenMenstrualCycle(uint8_t*receive,uint8_t length)
                 memcpy(&param.lastTimestamp[0],&receive[2],4);
                 param.keepDays = receive[6];
                 param.cycleDays = receive[7];
+            }
+            else
+            {
+                memset(&param.lastTimestamp[0],0,4);
             }
         }
         break;
@@ -2788,7 +2791,7 @@ void uteModuleProtocolWomenMenstrualCycle(uint8_t*receive,uint8_t length)
             break;
     }
 
-    if (param.lastTimestamp[2] > 0 || param.lastTimestamp[3] > 0)
+    if ((param.lastTimestamp[2] << 8 | param.lastTimestamp[3]) >= DEFAULT_SYSTEM_TIME_YEAR)
     {
         param.isInitSet = true;
     }
