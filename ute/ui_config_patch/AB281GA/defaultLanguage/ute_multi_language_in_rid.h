@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 印度尼西亚语(印度尼西亚）
 *@author
-*@date   2025-10-29 20:00:57
+*@date   2025-10-29 23:00:12
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -209,7 +209,7 @@ const char * const i18n_in_rid[] =
     [STR_PAUSE] = "\x4a\x65\x64\x61\x00", // [193] Jeda
     [STR_CLOSE] = "\x4f\x66\x66\x00", // [194] Off
     [STR_MIN_JOINT] = "\x23\x23\x4d\x65\x6e\x69\x74\x00", // [195] ##Menit
-    [STR_SECOND_JOINT] = "\x23\x23\x73\x65\x63\x00", // [196] ##sec
+    [STR_SECOND_JOINT] = "\x73\x00", // [196] s
     [STR_ADD_CLOCK] = "\x54\x61\x6d\x62\x61\x68\x6b\x61\x6e\x20\x41\x6c\x61\x72\x6d\x00", // [197] Tambahkan Alarm
     [STR_TO_DAY] = "\x48\x61\x72\x69\x20\x69\x6e\x69\x00", // [198] Hari ini
     [STR_END] = "\x41\x6b\x68\x69\x72\x69\x00", // [199] Akhiri

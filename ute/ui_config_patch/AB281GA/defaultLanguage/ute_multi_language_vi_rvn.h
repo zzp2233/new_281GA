@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 越南语(越南）
 *@author
-*@date   2025-10-29 20:01:00
+*@date   2025-10-29 23:00:16
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -209,7 +209,7 @@ const char * const i18n_vi_rvn[] =
     [STR_PAUSE] = "\x54\xe1\xba\xa1\x6d\x20\x64\xe1\xbb\xab\x6e\x67\x00", // [193] Tạm dừng
     [STR_CLOSE] = "\x54\xe1\xba\xaf\x74\x00", // [194] Tắt
     [STR_MIN_JOINT] = "\x23\x23\x50\x68\xc3\xba\x74\x00", // [195] ##Phút
-    [STR_SECOND_JOINT] = "\x23\x23\x20\x53\x65\x63\x00", // [196] ## Sec
+    [STR_SECOND_JOINT] = "\x73\x00", // [196] s
     [STR_ADD_CLOCK] = "\x54\x68\xc3\xaa\x6d\x20\x62\xc3\xa1\x6f\x20\x74\x68\xe1\xbb\xa9\x63\x00", // [197] Thêm báo thức
     [STR_TO_DAY] = "\x48\xc3\xb4\x6d\x20\x6e\x61\x79\x00", // [198] Hôm nay
     [STR_END] = "\x4b\xe1\xba\xbf\x74\x20\x74\x68\xc3\xba\x63\x00", // [199] Kết thúc

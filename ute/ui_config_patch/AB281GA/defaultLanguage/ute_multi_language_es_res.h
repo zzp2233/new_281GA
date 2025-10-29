@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 西班牙(西班牙）
 *@author
-*@date   2025-10-29 20:00:55
+*@date   2025-10-29 23:00:10
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -209,7 +209,7 @@ const char * const i18n_es_res[] =
     [STR_PAUSE] = "\x50\x61\x75\x73\x61\x72\x00", // [193] Pausar
     [STR_CLOSE] = "\x41\x70\x61\x67\x61\x64\x6f\x00", // [194] Apagado
     [STR_MIN_JOINT] = "\x23\x23\x4d\x69\x6e\x75\x74\x6f\x00", // [195] ##Minuto
-    [STR_SECOND_JOINT] = "\x23\x23\x73\x00", // [196] ##s
+    [STR_SECOND_JOINT] = "\x73\x00", // [196] s
     [STR_ADD_CLOCK] = "\x41\xc3\xb1\x61\x64\x69\x72\x20\x75\x6e\x61\x20\x61\x6c\x61\x72\x6d\x61\x00", // [197] Añadir una alarma
     [STR_TO_DAY] = "\x48\x6f\x79\x00", // [198] Hoy
     [STR_END] = "\x46\x69\x6e\x61\x6c\x69\x7a\x61\x72\x00", // [199] Finalizar

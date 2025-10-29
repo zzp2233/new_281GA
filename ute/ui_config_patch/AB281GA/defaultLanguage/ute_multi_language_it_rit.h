@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 意大利语(意大利）
 *@author
-*@date   2025-10-29 20:00:58
+*@date   2025-10-29 23:00:13
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -209,7 +209,7 @@ const char * const i18n_it_rit[] =
     [STR_PAUSE] = "\x50\x61\x75\x73\x61\x00", // [193] Pausa
     [STR_CLOSE] = "\x53\x70\x65\x6e\x74\x6f\x00", // [194] Spento
     [STR_MIN_JOINT] = "\x23\x23\x4d\x69\x6e\x75\x74\x69\x00", // [195] ##Minuti
-    [STR_SECOND_JOINT] = "\x23\x23\x73\x65\x63\x00", // [196] ##sec
+    [STR_SECOND_JOINT] = "\x73\x00", // [196] s
     [STR_ADD_CLOCK] = "\x41\x67\x67\x69\x75\x6e\x67\x69\x20\x75\x6e\x20\x61\x6c\x6c\x61\x72\x6d\x65\x00", // [197] Aggiungi un allarme
     [STR_TO_DAY] = "\x4f\x67\x67\x69\x00", // [198] Oggi
     [STR_END] = "\x54\x65\x72\x6d\x69\x6e\x61\x00", // [199] Termina
