@@ -260,7 +260,7 @@ void bt_emit_notice(uint evt, void *params)
 
         case BT_NOTICE_CONNECT_FAIL:
         {
-            printf("BT_NOTICE_CONNECT_FAIL\n");
+            printf("BT_NOTICE_CONNECT_FAIL, packet[0] = 0x%02x\n", packet[0]);
 #if LE_SM_SC_EN
             if (packet[0] != 0x0B)     //BB_ERROR_ACL_CON_EXISTS
             {
@@ -432,10 +432,15 @@ static void bt_onoff_timer_callback(co_timer_t *timer, void *param)
             printk("onoff 1111 a2dp[%d] hfp[%d] hid[%d] bt_get_status_do[%d]\n", bt_a2dp_profile_completely_connected(), hfp_is_connect(), bt_hid_is_connected(), bt_get_status_do());
             if (bt_connect_on_flag())
             {
-                if (uteModuleCallIsHasConnection()) // 如果存在配对信息
+                if(bt_nor_get_link_info(NULL))
                 {
+                    printf("bt_connect_on_flag %d\n",__LINE__);
                     bt_connect();
                 }
+                // if (uteModuleCallIsHasConnection()) // 如果存在配对信息
+                // {
+                //     bt_connect();
+                // }
                 bt_onoff_timer_cnt = 0;
             }
             else
@@ -447,10 +452,16 @@ static void bt_onoff_timer_callback(co_timer_t *timer, void *param)
                 }
                 else
                 {
-                    if (uteModuleCallIsHasConnection()) // 如果存在配对信息
+
+                    if (bt_nor_get_link_info(NULL)) // 如果存在配对信息
                     {
                         bt_connect();
+                        printf("bt_connect_on_flag %d\n",__LINE__);
                     }
+                    // if (uteModuleCallIsHasConnection()) // 如果存在配对信息
+                    // {
+                    //     bt_connect();
+                    // }
                 }
             }
         }
@@ -499,14 +510,15 @@ void bsp_bt_trun_on(void)
         if (bt_onoff_timer_sta == 0)
         {
             printk("on 222 a2dp[%d] hfp[%d] hid[%d] bt_get_status_do[%d]\n", bt_a2dp_profile_completely_connected(), hfp_is_connect(), bt_hid_is_connected(), bt_get_status_do());
-            if (bt_connect_on_flag())
-            {
-                if (uteModuleCallIsHasConnection()) // 如果存在配对信息
-                {
-                    bt_connect();
-                }
-            }
-            else
+            // if (bt_connect_on_flag())
+            // {
+            //     if (uteModuleCallIsHasConnection()) // 如果存在配对信息
+            //     {
+            //         printf("bt_connect_on_flag %d\n",__LINE__);
+            //         bt_connect();
+            //     }
+            // }
+            // else
             {
                 bt_onoff_timer_sta = 1;
                 co_timer_set(&bt_onoff_timer, 1000, TIMER_ONE_SHOT, LEVEL_LOW_PRI, bt_onoff_timer_callback, NULL);

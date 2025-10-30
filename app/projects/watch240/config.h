@@ -171,7 +171,7 @@
 #define BT_A2DP_EXCEPT_RESTORE_PLAY_EN  0   //是否支持异常复位后回连恢复播放
 #define BT_AVDTP_DYN_LATENCY_EN         1   //是否支持根据信号环境动态调整延迟
 #define BT_SCO_DBG_EN                   0   //是否打开无线调试通话参数功能
-#define BT_CONNECT_REQ_FROM_WATCH_EN    1   //是否使能一键双连BT连接请求由手表发起
+#define BT_CONNECT_REQ_FROM_WATCH_EN    0   //是否使能一键双连BT连接请求由手表发起
 #define BT_RF_EXT_CTL_EN                0   //是否打开rf动态功耗调节
 #define BT_HID_ONLY_FOR_IOS_EN          0   //是否使能安卓手机不建立HID
 

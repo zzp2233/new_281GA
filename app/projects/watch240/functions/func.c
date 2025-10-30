@@ -1849,6 +1849,7 @@ void evt_message(size_msg_t msg)
 #if BT_CONNECT_REQ_FROM_WATCH_EN
         case EVT_BT_CONNECT_ONCE:
             bt_connect();
+            printf("EVT_BT_CONNECT_ONCE\n");
             break;
 #endif
 

@@ -332,6 +332,7 @@ void uteModuleProtocolFactoryReset(uint8_t *receive, uint8_t length)
     UTE_MODULE_LOG(UTE_LOG_PROTOCOL_LVL, "---->uteModuleProtocolFactoryReset!!!!!!!!");
 #if UTE_USER_ID_FOR_BINDING_SUPPORT
     uteModuleAppBindingClearUserId();
+    bt_nor_delete_link_info();
 #endif
     uteModuleFilesystemDelAllData();
 #if UTE_MODULE_BATTERY_SAVE_LAST_LVL_BEFORE_FACTORY_SUPPORT

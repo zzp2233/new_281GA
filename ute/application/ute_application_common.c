@@ -134,6 +134,7 @@ void uteApplicationCommonStartupFrist(void)
     uteApplicationCommonData.isGuestMode = false;
     uteApplicationCommonData.isNeedWaitPair = false;
     uteApplicationCommonData.isSyncContactInProgress = false;
+    uteApplicationCommonData.isRestart = false;
     memset(&uteApplicationCommonData.customReceiceBindingData,0,sizeof(ute_custom_receice_binding_data_t));
     uteModuleFilesystemInit();
     uteModuleFilesystemCreateDirectory(UTE_MODULE_FILESYSTEM_SYSTEMPARM_DIR);
@@ -1119,7 +1120,10 @@ void uteApplicationCommonStartPowerOffMsg(void)
 
 // #if !UTE_MODULE_SCREENS_POWEROFF_SUPPORT
 //    uteModuleGuiCommonDisplayOff(true);
-    uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_SYSTEM_REAL_POWER_OFF,0);
+    if(!uteApplicationCommonData.isRestart)
+    {
+        uteModulePlatformSendMsgToUteApplicationTask(MSG_TYPE_SYSTEM_REAL_POWER_OFF,0);
+    }
 // #endif
 }
 
@@ -2043,6 +2047,7 @@ void uteApplicationCommonFactoryReset(void)
     gui_sleep();
 #if UTE_USER_ID_FOR_BINDING_SUPPORT
     uteModuleAppBindingClearUserId();
+    bt_nor_delete_link_info();
 #endif
     uteModuleFilesystemDelAllData();
 #if UTE_MODULE_BATTERY_SAVE_LAST_LVL_BEFORE_FACTORY_SUPPORT
@@ -2079,6 +2084,7 @@ void uteApplicationCommonRestart(void)
 {
 //    uteDrvScreenCommonDisplayOff();
     // uteApplicationCommonRealPowerOffMsg(); // 先保存数据再执行重启
+    uteApplicationCommonData.isRestart = true;
     uteApplicationCommonStartPowerOffMsg();
     uteModulePlatformSystemReboot();
 }
