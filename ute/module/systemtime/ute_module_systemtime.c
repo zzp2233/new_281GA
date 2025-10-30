@@ -2755,6 +2755,17 @@ void uteModuleSystemtimeCustomRemindInitData(void)
         }
     }
 }
+/**
+ * @brief        获取闹钟CRC校验值
+ * @param[in]    void
+ * @return       uint8_t*
+ * @author       caizhenhua
+ * @date         2025-10-30
+ */
+uint8_t uteModuleSystemtimeGetReceiveCrc(void)
+{
+    return systemAlarms.receiveCrc;
+}
 
 /**
 *@brief             保存提醒数据
