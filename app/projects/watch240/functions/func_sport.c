@@ -735,7 +735,7 @@ const compo_listbox_item_t tbl_sport_list[SPORT_TYPE_MAX]  =
     [SPORT_TYPE_INDOOR_RUN] = {.vidx = SPORT_TYPE_INDOOR_RUN,             .str_idx = STR_INDOOR_RUNNING,                               .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_027INDOOR_RUN_BIN},
 #endif
 #if UTE_MODULE_SPORT_STEP_TRAINING_SUPPORT
-    [SPORT_TYPE_STEP_TRAINING] = {.vidx = SPORT_TYPE_STEP_TRAINING,          .str_idx = STR_STEPER,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_152_STEPPER_BIN},
+    [SPORT_TYPE_STEP_TRAINING] = {.vidx = SPORT_TYPE_STEP_TRAINING,          .str_idx = STR_STEPPER,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_152_STEPPER_BIN},
 #endif
 #if UTE_MODULE_SPORT_HORSE_RIDING_SUPPORT
     [SPORT_TYPE_HORSE_RIDING] = {.vidx = SPORT_TYPE_HORSE_RIDING,           .str_idx = STR_EQUESTRIAN,                                .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_030HORSE_RIDING_BIN },
