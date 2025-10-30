@@ -28,7 +28,6 @@
 			<Add directory="." />
 			<Add directory="functions" />
 			<Add directory="port" />
-			<Add directory="i18n" />
 			<Add directory="plugin" />
 			<Add directory="../../platform/header" />
 			<Add directory="../../platform/libs" />
@@ -121,16 +120,11 @@
 			<Add library="libvoices" />
 			<Add library="libjpeg" />
 			<Add library="libgui" />
-			<Add library="../../platform/bsp/bsp_sensor/hx3605/libhx3605.a" />
-			<Add library="../../platform/bsp/bsp_sensor/hrs3300/libhrs3300.a" />
-			<Add library="../../platform/bsp/bsp_sensor/hrs3300/libhrs3300_s.a" />
-			<Add library="../../platform/bsp/bsp_sensor/hrs3300/libhrs3300_test.a" />
 			<Add library="../../../ute/module/compass/MemsicAlgo.a" />
 			<Add library="../../platform/libs/libapp.a" />
 			<Add library="../../platform/libs/libgcc.a" />
 			<Add library="../../platform/libs/libc.a" />
 			<Add library="../../platform/libs/libm.a" />
-			<Add library="../../../ute/lib/libute_all_sports_int_algorithms3_0.a" />
 			<Add library="../../../ute/lib/libUTEsleepOnBandLib.a" />
 			<Add library="../../../ute/drv/gsensor/libSL_Acc_Mtp_WR.a" />
 			<Add library="../../platform/bsp/bsp_sensor/vcc30fx/lib_BIODetect_V141_codeBlock_Riscv_01.a" />
@@ -138,6 +132,7 @@
 			<Add library="../../platform/bsp/bsp_sensor/vcc30fx/lib_stress.a" />
 			<Add library="../../platform/bsp/bsp_sensor/vcc30fx/lib_hr.a" />
 			<Add library="../../platform/bsp/bsp_sensor/vcc30fx/lib_spo2.a" />
+			<Add library="../../../ute/lib/libute_all_sports_int_algorithms3_0_ab5691_V4.1.52.1.a" />
 			<Add directory="../../platform/libs" />
 		</Linker>
 		<ExtraCommands>

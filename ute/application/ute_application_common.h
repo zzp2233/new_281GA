@@ -209,6 +209,7 @@ typedef struct
     bool isNeedWaitPair; /*! 正在等待ANSC配对,wang.luo 2025-10-24 */
     ute_custom_receice_binding_data_t customReceiceBindingData; /*! 缓存绑定指令，等待ANSC配对,wang.luo 2025-10-24 */
     bool isSyncContactInProgress; /*! 联系人同步中,wang.luo 2025-10-24 */
+    bool isRestart; /*! 重启标志,wang.luo 2025-10-24 */
 } ute_application_common_data_t;
 
 void uteApplicationCommonStartupFrist(void);

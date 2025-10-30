@@ -571,6 +571,7 @@ void uteModuleProtocolCtrlBT(uint8_t*receive,uint8_t length)
                         }
                     }
                 }
+                uteModuleCallData.powerOnTimeSecond = 0;
                 uteModuleCallData.onePairTimeoutSec = UTE_MODULE_BT_ONCE_PAIR_TIMEOUT_SECOND;
                 uteModulePlatformDlpsDisable(UTE_MODULE_PLATFORM_DLPS_BIT_ONE_PAIR);
             }
@@ -681,6 +682,7 @@ void uteModuleCallBleConnectState(bool isConnected)
     if (isConnected && !bt_is_connected() && bt_get_curr_scan() == BT_STA_SCANNING) // 回连ble时回连BT
     {
         uteModuleCallData.isBleLinkBackFlag = true;
+        uteModuleCallData.powerOnTimeSecond = 0;
     }
 }
 

@@ -300,6 +300,7 @@ static compo_form_t *func_sport_sub_tip_form_create(SPORT_TIP type)
     compo_textbox_set_location(txt_remind,GUI_SCREEN_CENTER_X,200,320,180);
     compo_textbox_set_forecolor(txt_remind,COLOR_WHITE);
     compo_textbox_set_multiline(txt_remind,true);
+    widget_text_set_ellipsis(txt_remind->txt, false);
 
     switch(type)
     {

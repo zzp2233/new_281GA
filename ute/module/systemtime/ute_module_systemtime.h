@@ -290,6 +290,7 @@ void uteModuleSystemtimeCustomRemindCb(void);
 uint8_t uteModuleSystemtimeGetRemindIndex(void);
 void uteModuleSystemTimeResetRemindData(void);
 bool uteModuleSystemtimeGetRemindSettingHaveData(void);
+uint8_t uteModuleSystemtimeGetReceiveCrc(void);
 #endif
 
 ///适配中科平台接口（闹钟）

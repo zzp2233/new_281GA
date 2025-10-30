@@ -152,6 +152,7 @@ void uteModuleAppBindingStrat(void)
         uteModuleMicRecordDeInit();
         uteModuleEarphoneBondDeleteALLByIndex();
 #endif
+        bt_nor_delete_link_info();
         uteModuleFilesystemDelAllData();
 #if UTE_MODULE_BATTERY_SAVE_LAST_LVL_BEFORE_FACTORY_SUPPORT
         uteDrvBatteryCommonSaveLastLvlToSN1();

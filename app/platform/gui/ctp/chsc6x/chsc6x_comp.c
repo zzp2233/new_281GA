@@ -4,6 +4,8 @@
 #include "chsc6x_platform.h"
 // #include "chsc6x_flash_boot.h"
 
+#if (CTP_SELECT == CTP_CHSC6X)
+
 #if UTE_DRV_TP_COMMON_FW_UPDATE_SUPPORT
 #if UTE_DRV_TFT_S240X284_JD9853_HY018214OV_QSPI_SUPPORT
 #include "YCY_AB281B_1805A_304_21_V241_V2.h" //801 new
@@ -1746,3 +1748,4 @@ int chsc6x_tp_dect(struct ts_fw_infos *pfw_infos, uint8_t *update_ret_flag)
 //     chsc6x_tp_reset_delay(HW_CMD_RESET);
 // }
 
+#endif
