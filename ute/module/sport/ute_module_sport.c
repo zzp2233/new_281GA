@@ -7977,9 +7977,11 @@ void uteModuleSportMoreSportsTargetsProcess(void)
                 uteModuleSportTargetSetOneHourNotify(false);
                 uteModuleSportTargetSetKcalGoalNotify(false);
                 uteModuleSportTargetSetDistanceGoalNotify(false);
-
-                sys_cb.cover_index = REMIND_SPORT_LAST_SPEED;
-                sys_cb.remind_tag = true;
+                if(sys_cb.cover_index == REMIND_COVER_NONE)
+                {
+                    sys_cb.cover_index = REMIND_SPORT_LAST_SPEED;
+                    sys_cb.remind_tag = true;
+                }
 
                 //uteModuleSportTargetSetOneKmHasNotify(true);
                 uteModuleSprotData.moreSportData.lastKM = uteModuleSprotData.moreSportData.saveData.sportDistanceInteger;
@@ -7998,9 +8000,11 @@ void uteModuleSportMoreSportsTargetsProcess(void)
                 uteModuleSportTargetSetOneHourNotify(true);
                 uteModuleSportTargetSetKcalGoalNotify(false);
                 uteModuleSportTargetSetDistanceGoalNotify(false);
-
-                sys_cb.cover_index = REMIND_SPORT_LAST_KCAL;
-                sys_cb.remind_tag = true;
+                if(sys_cb.cover_index == REMIND_COVER_NONE)
+                {
+                    sys_cb.cover_index = REMIND_SPORT_LAST_KCAL;
+                    sys_cb.remind_tag = true;
+                }
 
                 //uteModuleSportTargetSetOneHourHasNotify(true);
             }
