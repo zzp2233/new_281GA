@@ -379,63 +379,86 @@ static u16 address_book_cnt = 0;                                       //联系�
 static bool address_book_update_callback2(u32 item_cnt, char* str_txt1, u16 str_txt1_len, char* str_txt2, u16 str_txt2_len, u16 index)
 {
 
+//     if (index < item_cnt && index < address_book_cnt)
+//     {
+//         //需要使用静态数组作为中间变量，以防占用堆栈内存
+//         //中间缓存大小要比实际获取的名字要大
+//         //方便再接受到的名字过长时，方便后面使用uteModuleCharencodeGetUtf8String转换的时候可以自动加入省略号
+//         static char name_utf8[UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH+5] = {0};
+//         uint16_t name_utf8_len = 0;
+
+//         static char name_utf8_l[UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH+10] = {0};
+//         uint16_t name_utf8_len_l = 0;
+
+//         memset(name_utf8, 0, sizeof(name_utf8));
+//         memset(name_utf8_l, 0, sizeof(name_utf8_l));
+
+//         if (str_txt1_len > sizeof(name_utf8_l))
+//         {
+//             str_txt1_len = sizeof(name_utf8_l);
+//         }
+
+//         if (str_txt2_len > address_book_tbl[index].numberAsciiLen)
+//         {
+//             str_txt2_len = address_book_tbl[index].numberAsciiLen;
+//         }
+
+//         uteModuleCharencodeUnicodeConversionUtf8(address_book_tbl[index].nameUnicode,
+//                 address_book_tbl[index].nameUnicodeLen,
+//                 (uint8_t*)name_utf8,
+//                 &name_utf8_len,
+//                 sizeof(name_utf8));
+// //        printf("name=%s",name_utf8);
+
+//         if (name_utf8_len > 0) {
+//             memcpy(str_txt1, name_utf8, (name_utf8_len < str_txt1_len) ? name_utf8_len : str_txt1_len);
+//         }
+
+//         if (str_txt2_len > 14)
+//         {
+//             memcpy(str_txt2, address_book_tbl[index].numberAscii, 12);
+//             memcpy(str_txt2 + 12, "...", 3);
+//             str_txt2_len = 15;
+//         }
+//         else
+//         {
+//             memcpy(str_txt2, address_book_tbl[index].numberAscii, str_txt2_len);
+//         }
+//         return true;
+//     }
+
     if (index < item_cnt && index < address_book_cnt)
     {
-        //需要使用静态数组作为中间变量，以防占用堆栈内存
-        //中间缓存大小要比实际获取的名字要大
-        //方便再接受到的名字过长时，方便后面使用uteModuleCharencodeGetUtf8String转换的时候可以自动加入省略号
-        static char name_utf8[UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH+5] = {0};
+        static char name_utf8[256] = {0};
         uint16_t name_utf8_len = 0;
 
-        static char name_utf8_l[UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH+10] = {0};
-        uint16_t name_utf8_len_l = 0;
-
         memset(name_utf8, 0, sizeof(name_utf8));
-        memset(name_utf8_l, 0, sizeof(name_utf8_l));
-
-        if (str_txt1_len > sizeof(name_utf8_l))
-        {
-            str_txt1_len = sizeof(name_utf8_l);
-        }
-
-        if (str_txt2_len > address_book_tbl[index].numberAsciiLen)
-        {
-            str_txt2_len = address_book_tbl[index].numberAsciiLen;
-        }
 
         uteModuleCharencodeUnicodeConversionUtf8(address_book_tbl[index].nameUnicode,
                 address_book_tbl[index].nameUnicodeLen,
                 (uint8_t*)name_utf8,
                 &name_utf8_len,
                 sizeof(name_utf8));
-//        printf("name=%s",name_utf8);
 
-        if (name_utf8_len >= UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH)
+        // 直接复制完整名称,不限制长度
+        if (name_utf8_len > 0)
         {
-
-            uteModuleCharencodeGetUtf8String((uint8_t*)name_utf8, name_utf8_len, (uint8_t*)name_utf8_l, &name_utf8_len_l);
-            memcpy(str_txt1, name_utf8_l, str_txt1_len);
-//            printf("[%d, %d] -> %s, %s\n", name_utf8_len, name_utf8_len_l,  name_utf8, name_utf8_l);
-        }
-        else
-        {
-            memcpy(name_utf8_l, name_utf8, sizeof(name_utf8));
-            memcpy(str_txt1, name_utf8_l, str_txt1_len);
-//            printf("****[%d] -> %s\n", name_utf8_len, name_utf8);
+            u16 copy_len = (name_utf8_len < str_txt1_len - 1) ? name_utf8_len : (str_txt1_len - 1);
+            memcpy(str_txt1, name_utf8, copy_len);
+            str_txt1[copy_len] = '\0';
         }
 
-        if (str_txt2_len > 14)
+        // 电话号码也不截断
+        if (str_txt2_len > address_book_tbl[index].numberAsciiLen)
         {
-            memcpy(str_txt2, address_book_tbl[index].numberAscii, 12);
-            memcpy(str_txt2 + 12, "...", 3);
-            str_txt2_len = 15;
+            str_txt2_len = address_book_tbl[index].numberAsciiLen;
         }
-        else
-        {
-            memcpy(str_txt2, address_book_tbl[index].numberAscii, str_txt2_len);
-        }
+        memcpy(str_txt2, address_book_tbl[index].numberAscii, str_txt2_len);
+        str_txt2[str_txt2_len] = '\0';
+
         return true;
     }
+
     return false;
 }
 
@@ -443,21 +466,66 @@ static bool address_book_update_callback2(u32 item_cnt, char* str_txt1, u16 str_
 static bool address_book_update_callback(u32 item_cnt, char* str_txt, u16 index)
 {
 
+    // if (index < item_cnt && index < address_book_cnt)
+    // {
+    //     //需要使用静态数组作为中间变量，以防占用堆栈内存
+    //     //中间缓存大小要比实际获取的名字要大
+    //     //方便再接受到的名字过长时，方便后面使用uteModuleCharencodeGetUtf8String转换的时候可以自动加入省略号
+    //     if (address_book_tbl[index].nameUnicode > 0)
+    //     {
+    //         static char name_utf8[UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH+5] = {0};
+    //         uint16_t name_utf8_len = 0;
+
+    //         static char name_utf8_l[UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH+10] = {0};
+    //         uint16_t name_utf8_len_l = 0;
+
+    //         memset(name_utf8, 0, sizeof(name_utf8));
+    //         memset(name_utf8_l, 0, sizeof(name_utf8_l));
+
+    //         uteModuleCharencodeUnicodeConversionUtf8(address_book_tbl[index].nameUnicode,
+    //                 address_book_tbl[index].nameUnicodeLen,
+    //                 (uint8_t*)name_utf8,
+    //                 &name_utf8_len,
+    //                 sizeof(name_utf8));
+
+    //         if (name_utf8_len >= UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH)
+    //         {
+    //             uteModuleCharencodeGetUtf8String((uint8_t*)name_utf8, name_utf8_len, (uint8_t*)name_utf8_l, &name_utf8_len_l);
+    //             memcpy(str_txt, name_utf8_l, name_utf8_len_l);
+    //             memcpy(str_txt + name_utf8_len_l, "...", 3);
+    //         }
+    //         else
+    //         {
+    //             memcpy(str_txt, name_utf8, sizeof(name_utf8));
+    //             if (address_book_tbl[index].nameUnicodeLen >= UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH - 1)
+    //             {
+    //                 memcpy(str_txt + name_utf8_len, "...", 3);
+    //             }
+    //         }
+    //     }
+    //     else
+    //     {
+    //         if (address_book_tbl[index].numberAsciiLen > 14)
+    //         {
+    //             memcpy(str_txt, address_book_tbl[index].numberAscii, 12);
+    //             memcpy(str_txt + 12, "...", 3);
+    //         }
+    //         else
+    //         {
+    //             memcpy(str_txt, address_book_tbl[index].numberAscii, address_book_tbl[index].numberAsciiLen);
+    //         }
+    //     }
+    //     return true;
+    // }
+
     if (index < item_cnt && index < address_book_cnt)
     {
-        //需要使用静态数组作为中间变量，以防占用堆栈内存
-        //中间缓存大小要比实际获取的名字要大
-        //方便再接受到的名字过长时，方便后面使用uteModuleCharencodeGetUtf8String转换的时候可以自动加入省略号
         if (address_book_tbl[index].nameUnicode > 0)
         {
-            static char name_utf8[UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH+5] = {0};
+            static char name_utf8[256] = {0};
             uint16_t name_utf8_len = 0;
 
-            static char name_utf8_l[UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH+10] = {0};
-            uint16_t name_utf8_len_l = 0;
-
             memset(name_utf8, 0, sizeof(name_utf8));
-            memset(name_utf8_l, 0, sizeof(name_utf8_l));
 
             uteModuleCharencodeUnicodeConversionUtf8(address_book_tbl[index].nameUnicode,
                     address_book_tbl[index].nameUnicodeLen,
@@ -465,32 +533,18 @@ static bool address_book_update_callback(u32 item_cnt, char* str_txt, u16 index)
                     &name_utf8_len,
                     sizeof(name_utf8));
 
-            if (name_utf8_len >= UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH)
+            // 直接复制完整名称,不做任何截断
+            if (name_utf8_len > 0)
             {
-                uteModuleCharencodeGetUtf8String((uint8_t*)name_utf8, name_utf8_len, (uint8_t*)name_utf8_l, &name_utf8_len_l);
-                memcpy(str_txt, name_utf8_l, name_utf8_len_l);
-                memcpy(str_txt + name_utf8_len_l, "...", 3);
-            }
-            else
-            {
-                memcpy(str_txt, name_utf8, sizeof(name_utf8));
-                if (address_book_tbl[index].nameUnicodeLen >= UTE_MODULE_CALL_ADDRESSBOOK_NAME_MAX_LENGTH - 1)
-                {
-                    memcpy(str_txt + name_utf8_len, "...", 3);
-                }
+                memcpy(str_txt, name_utf8, name_utf8_len);
+                str_txt[name_utf8_len] = '\0';
             }
         }
         else
         {
-            if (address_book_tbl[index].numberAsciiLen > 14)
-            {
-                memcpy(str_txt, address_book_tbl[index].numberAscii, 12);
-                memcpy(str_txt + 12, "...", 3);
-            }
-            else
-            {
-                memcpy(str_txt, address_book_tbl[index].numberAscii, address_book_tbl[index].numberAsciiLen);
-            }
+            // 电话号码也不截断(如果需要滚动显示号码)
+            memcpy(str_txt, address_book_tbl[index].numberAscii, address_book_tbl[index].numberAsciiLen);
+            str_txt[address_book_tbl[index].numberAsciiLen] = '\0';
         }
         return true;
     }
@@ -1518,10 +1572,14 @@ static void func_address_book_process(void)
             }
             compo_textbox_set_visible(txt, address_book_cnt > 0 ? false : true);
             compo_picturebox_set_visible(pic, address_book_cnt > 0 ? false : true);
+
+            compo_listbox_update_with_text_scroll_rst(f_book->listbox);  // 重置滚动状态
+            compo_listbox_update(f_book->listbox);
         }
     }
 
     compo_listbox_move(f_book->listbox);
+    compo_listbox_update(f_book->listbox);
 
 #elif GUI_SCREEN_SIZE_320X380RGB_I343001_SUPPORT
     f_address_book_list_t *f_book = (f_address_book_list_t *)func_cb.f_cb;

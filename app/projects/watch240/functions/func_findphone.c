@@ -1078,10 +1078,6 @@ static void func_findphone_message(size_msg_t msg)
 //进入查找手机功能
 static void func_findphone_enter(void)
 {
-    if(bt_a2dp_profile_completely_connected())
-    {
-        bt_a2dp_profile_dis();
-    }
     func_cb.f_cb = func_zalloc(sizeof(f_findphone_t));
     func_cb.frm_main = func_findphone_form_create();
     uteModuleFindPhoneStartRing();
@@ -1098,7 +1094,6 @@ static void func_findphone_exit(void)
     {
         uteModuleFindPhoneStopRing();
     }
-    bt_a2dp_profile_en();
 }
 
 //查找手机功能

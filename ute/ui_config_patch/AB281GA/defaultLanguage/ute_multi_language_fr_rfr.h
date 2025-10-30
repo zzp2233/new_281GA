@@ -3,7 +3,7 @@
 *@brief utf8 words list h file
 *@details language: 法语(法国）
 *@author
-*@date   2025-10-29 20:00:56
+*@date   2025-10-29 23:00:11
 *@version  UTE WordListTool,Version 2.2.1.0
 */
 
@@ -209,7 +209,7 @@ const char * const i18n_fr_rfr[] =
     [STR_PAUSE] = "\x50\x61\x75\x73\x65\x00", // [193] Pause
     [STR_CLOSE] = "\x4f\x66\x66\x00", // [194] Off
     [STR_MIN_JOINT] = "\x23\x23\x4d\x69\x6e\x75\x74\x65\x00", // [195] ##Minute
-    [STR_SECOND_JOINT] = "\x23\x23\x73\x65\x63\x00", // [196] ##sec
+    [STR_SECOND_JOINT] = "\x73\x00", // [196] s
     [STR_ADD_CLOCK] = "\x41\x6a\x6f\x75\x74\x65\x72\x20\x75\x6e\x65\x20\x61\x6c\x61\x72\x6d\x65\x00", // [197] Ajouter une alarme
     [STR_TO_DAY] = "\x41\x75\x6a\x6f\x75\x72\x64\x27\x68\x75\x69\x00", // [198] Aujourd'hui
     [STR_END] = "\x46\x69\x6e\x00", // [199] Fin

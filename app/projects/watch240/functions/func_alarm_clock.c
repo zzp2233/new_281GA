@@ -61,6 +61,8 @@ typedef struct f_alarm_clock_t_
     page_tp_move_t *ptm;
     bool time_scale;        //时间制 0:24小时; 1:12小时
     u8 alarm_count;
+    u8 crc;
+    u32 ticks;
 } f_alarm_clock_t;
 
 static widget_icon_t *icon_add;
@@ -1952,6 +1954,22 @@ static void func_alarm_clock_disp_handle(void)
 static void func_alarm_clock_process(void)
 {
     f_alarm_clock_t *f_aclock = (f_alarm_clock_t *)func_cb.f_cb;
+    u8 receiveCrc = uteModuleSystemtimeGetReceiveCrc();
+    if(f_aclock->crc != receiveCrc)
+    {
+        if(tick_check_expire(f_aclock->ticks, 100))
+        {
+            f_aclock->crc = receiveCrc;
+            compo_form_destroy(func_cb.frm_main);
+            func_cb.frm_main = func_alarm_clock_form_create();
+            func_process();
+            return;
+        }
+    }
+    else
+    {
+        f_aclock->ticks = tick_get();
+    }
     if(f_aclock->ptm)
     {
         compo_page_move_process(f_aclock->ptm);

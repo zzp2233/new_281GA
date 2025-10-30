@@ -182,7 +182,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
         }
     }
     compo_cardbox_t* card = NULL;
-    char tmp[50] = {0};
+    char tmp[100] = {0};
     memset(tmp, 0, sizeof(tmp));
     for (int i=0; i<func_cb.mini_sort_cnt; i++)
     {
@@ -1098,7 +1098,7 @@ static void func_mini_compo_card_create_o_update(compo_form_t* frm, bool is_crea
                 compo_cardbox_text_set_forecolor(card, 2,make_color(0x66,0x66,0x66));
 
                 memset(tmp, 0, sizeof(tmp));
-                if (periodParam.keepDays == 0 || periodParam.lastTimestamp[3] == 0 || periodParam.cycleDays < 28 || !uteModuleMenstrualCycleIsOpen())
+                if (periodParam.keepDays == 0 || periodParam.lastTimestamp[3] == 0 || periodParam.cycleDays < 17 || !uteModuleMenstrualCycleIsOpen())
                 {
                     snprintf(tmp, sizeof(tmp), i18n[STR_RECORD]);
                     compo_cardbox_text_set_visible(card, 2, false);
