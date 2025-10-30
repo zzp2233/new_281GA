@@ -714,7 +714,7 @@ const compo_listbox_item_t tbl_sport_list[SPORT_TYPE_MAX]  =
     [SPORT_TYPE_HOCKEY] = {.vidx = SPORT_TYPE_HOCKEY,                 .str_idx = STR_SPORT_HOCKEY,                              .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_016HOCKEY_BIN},
 #endif
 #if UTE_MODULE_SPORT_DANCE_SUPPORT
-    [SPORT_TYPE_DANCE] = {.vidx = SPORT_TYPE_DANCE,                  .str_idx = STR_SPORT_DANCE,                              .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_017DANCE_BIN},
+    [SPORT_TYPE_DANCE] = {.vidx = SPORT_TYPE_DANCE,                  .str_idx = STR_DANCE,                              .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_017DANCE_BIN},
 #endif
 #if UTE_MODULE_SPORT_SIT_UP_SUPPORT
     [SPORT_TYPE_SIT_UP] = {.vidx = SPORT_TYPE_SIT_UP,                 .str_idx = STR_SPORT_SIT_UP,                              .res_addr = UI_BUF_I341001_3_EXERCISE_1_LIST_ICON_020SIT_UPS_BIN},
