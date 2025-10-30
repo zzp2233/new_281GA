@@ -147,7 +147,14 @@ void uteDrvGsensorCommonXYZaxisDataBitChange(ute_drv_gsensor_common_axis_bit_cha
 
         if(uteDrvGsensorCommonData.accRange ==4)//+-4G
         {
-            offsetBit = dataBit-10;
+            if(UTE_DRV_GSENSOR_ID_STK8327 == uteDrvGsensorCommonGetId())
+            {
+                offsetBit = dataBit-6;
+            }
+            else
+            {
+                offsetBit = dataBit-10;
+            }
         }
         else // +-8G
         {
@@ -156,7 +163,14 @@ void uteDrvGsensorCommonXYZaxisDataBitChange(ute_drv_gsensor_common_axis_bit_cha
     }
     else if(type==GSENSOR_DATA_BIT_VCXX)
     {
-        offsetBit = dataBit-11;
+        if(UTE_DRV_GSENSOR_ID_STK8327 == uteDrvGsensorCommonGetId())
+        {
+            offsetBit = dataBit-7;
+        }
+        else
+        {
+            offsetBit = dataBit-11;
+        }
     }
     for(uint8_t i =0 ; i<size; i++)
     {
@@ -164,9 +178,9 @@ void uteDrvGsensorCommonXYZaxisDataBitChange(ute_drv_gsensor_common_axis_bit_cha
         {
             if (offsetBit >= 0)
             {
-                bitChange->outputXaxis[i] = bitChange->inputXaxis[i] /58;
-                bitChange->outputYaxis[i] = bitChange->inputYaxis[i] /58;
-                bitChange->outputZaxis[i] = bitChange->inputZaxis[i] /58;
+                bitChange->outputXaxis[i] = bitChange->inputXaxis[i] >> offsetBit;
+                bitChange->outputYaxis[i] = bitChange->inputYaxis[i] >> offsetBit;
+                bitChange->outputZaxis[i] = bitChange->inputZaxis[i] >> offsetBit;
             }
             else
             {
@@ -190,6 +204,10 @@ void uteDrvGsensorCommonXYZaxisDataBitChange(ute_drv_gsensor_common_axis_bit_cha
                 bitChange->outputZaxis[i] = bitChange->inputZaxis[i] << (-offsetBit);
             }
         }
+        // if (type==GSENSOR_DATA_BIT_STEP)
+        // {
+        //     UTE_MODULE_LOG(1, "%s,x=%d,y=%d,z=%d", __func__,bitChange->outputXaxis[i],bitChange->outputYaxis[i], bitChange->outputZaxis[i]);
+        // }
     }
 }
 /**

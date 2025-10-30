@@ -179,8 +179,8 @@ bool uteDrvGsensorSc7a20hAccInit(ute_drv_gsensor_acc_rate_t accRate,uint8_t accR
     uteDrvGsensorSc7a20hWriteReg(0x2e,0x9f);
     uteModulePlatformDelayMs(1);
 #if 1
-    uteDrvGsensorSc7a20hWriteReg(0x1f,0x00);
-    uteDrvGsensorSc7a20hWriteReg(0x20,0x07|accPmSleepMs);
+    uteDrvGsensorSc7a20hWriteReg(0x1f,0x01);  //0x00->0x01  Gsensor工作模式由正常模式改为增强模式，防止Gsensor数据飘太厉害了,导致计步不准、抬腕亮屏异常等问题  modify by pcm 2025-10-30
+    uteDrvGsensorSc7a20hWriteReg(0x20,0x0F|accPmSleepMs);  //0x07->0x0F  Gsensor工作模式由正常模式改为增强模式，防止Gsensor数据飘太厉害了,导致计步不准、抬腕亮屏异常等问题     modify by pcm 2025-10-30
 #else
     uteDrvGsensorSc7a20hWriteReg(0x20,0x0f|accPmSleepMs);
 #endif
