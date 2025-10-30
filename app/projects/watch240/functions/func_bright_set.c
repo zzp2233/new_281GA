@@ -132,10 +132,11 @@ compo_form_t *func_bright_set_form_create(void)
     compo_cardbox_text_set_align_center(cardbox, 0, false);
     compo_cardbox_text_scroll_process(cardbox, true);
 
-    char second[4] = {0};
-    char str_buf[10] = {0};
-    snprintf(second, sizeof(second), "%d", uteModuleGuiCommonGetDisplayOffTime());
-    uteModuleCharencodeReplaceSubString(i18n[STR_SECOND_JOINT], str_buf, "##", second);
+    //char second[4] = {0};
+    char str_buf[15] = {0};
+    //snprintf(second, sizeof(second), "%d", uteModuleGuiCommonGetDisplayOffTime());
+    snprintf(str_buf, sizeof(str_buf), "%d%s", uteModuleGuiCommonGetDisplayOffTime(), i18n[STR_SEC]);
+    //uteModuleCharencodeReplaceSubString(i18n[STR_SECOND_JOINT], str_buf, "##", second);
     compo_cardbox_text_set_location(cardbox, 1, -GUI_SCREEN_CENTER_X+24, 4, 240, 48);
     compo_cardbox_text_set(cardbox, 1, str_buf);
     compo_cardbox_text_set_forecolor(cardbox, 1, make_color(102, 102, 102));
