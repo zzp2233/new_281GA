@@ -534,7 +534,7 @@ void compo_set_bonddata(component_t *compo, tm_t tm)
             break;
 
         case COMPO_BOND_DISTANCE:
-            value = sys_cb.distance_cur;
+            value = sys_cb.distance_cur / 10;
             sprintf(value_str, "%d.%d", value/100, value%100);
             break;
 
